@@ -182,6 +182,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -326,7 +340,10 @@ end
 -- Nasdaq PsxEquities Rash AsciiRash 1.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -346,25 +363,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.accepted_sequence_number.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -382,12 +401,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.accepted_session.dissect = function(buffe
   local value = trim_left_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Trade Reason
+-- ***********************************************************************
+-- Broken Trade Reason: The reason the trade was broken. See Broken Trade Reasons.
+
 nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
@@ -415,12 +436,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_reason.dissect = function(bu
   local value = nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_reason.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.broken_trade_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.broken_trade_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: The reason the order was reduced or canceled. See Cancel Order Reasons.
+
 nasdaq_psxequities_rash_asciirash_v1_0.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -457,12 +480,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.cancel_reason.dissect = function(buffer, 
   local value = nasdaq_psxequities_rash_asciirash_v1_0.cancel_reason.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity Rule 80 A Indicator
+-- ***********************************************************************
+-- Capacity Rule 80 A Indicator: Capacity code.
+
 nasdaq_psxequities_rash_asciirash_v1_0.capacity_rule_80_a_indicator = {}
 
 -- Size: Capacity Rule 80 A Indicator
@@ -483,12 +508,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.capacity_rule_80_a_indicator.dissect = fu
   local value = nasdaq_psxequities_rash_asciirash_v1_0.capacity_rule_80_a_indicator.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.capacity_rule_80_a_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.capacity_rule_80_a_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.capacity_rule_80_a_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -517,12 +544,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.client_packet_type.dissect = function(buf
   local value = nasdaq_psxequities_rash_asciirash_v1_0.client_packet_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Cross type.
+
 nasdaq_psxequities_rash_asciirash_v1_0.cross_type = {}
 
 -- Size: Cross Type
@@ -550,12 +579,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.cross_type.dissect = function(buffer, off
   local value = nasdaq_psxequities_rash_asciirash_v1_0.cross_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Terminal Id Sender Sub Id
+-- ***********************************************************************
+-- Cust Terminal Id Sender Sub Id: Client initiated; pass-thru. Must be left-justified.
+
 nasdaq_psxequities_rash_asciirash_v1_0.cust_terminal_id_sender_sub_id = {}
 
 -- Size: Cust Terminal Id Sender Sub Id
@@ -573,12 +604,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.cust_terminal_id_sender_sub_id.dissect = 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.cust_terminal_id_sender_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cust_terminal_id_sender_sub_id, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cust_terminal_id_sender_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_psxequities_rash_asciirash_v1_0.debug_text = {}
 
 -- Display: Debug Text
@@ -592,12 +625,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.debug_text.dissect = function(buffer, off
   local value = range:string()
   local display = nasdaq_psxequities_rash_asciirash_v1_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Discretion Peg Difference
+-- ***********************************************************************
+-- Discretion Peg Difference: Amount; 6.4 (implied decimal). If peg type is set to N, specify 0.
+
 nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference = {}
 
 -- Size: Discretion Peg Difference
@@ -623,13 +658,13 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Discretion Peg Difference is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -637,12 +672,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference.dissect = funct
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Discretion Peg Difference Sign
+-- ***********************************************************************
+-- Discretion Peg Difference Sign: + or -. If peg type is set to N, specify +.
+
 nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference_sign = {}
 
 -- Size: Discretion Peg Difference Sign
@@ -668,12 +705,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference_sign.dissect = 
   local value = nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference_sign.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_difference_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference_sign, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_difference_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Discretion Peg Type
+-- ***********************************************************************
+-- Discretion Peg Type: Discretion peg type.
+
 nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_type = {}
 
 -- Size: Discretion Peg Type
@@ -701,12 +740,15 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_type.dissect = function(bu
   local value = nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.discretion_peg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_peg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Discretion Price
+-- ***********************************************************************
+-- Discretion Price: Discretion Price for Discretionary Order. If set to 0, this order does not have
+-- discretion.
+
 nasdaq_psxequities_rash_asciirash_v1_0.discretion_price = {}
 
 -- Size: Discretion Price
@@ -732,13 +774,13 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, "Discretion Price: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, "Discretion Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, "Discretion Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, "Discretion Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Discretion Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -746,12 +788,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.discretion_price.dissect = function(buffe
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.discretion_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.discretion_price, range, value, display)
 
   return offset + length, value
 end
 
--- Display
+-- ***********************************************************************
+-- Display: Display instruction; see the Display values.
+
 nasdaq_psxequities_rash_asciirash_v1_0.display = {}
 
 -- Size: Display
@@ -782,12 +826,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.display.dissect = function(buffer, offset
   local value = nasdaq_psxequities_rash_asciirash_v1_0.display.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.display, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.display, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Codes.
+
 nasdaq_psxequities_rash_asciirash_v1_0.event_code = {}
 
 -- Size: Event Code
@@ -813,12 +859,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.event_code.dissect = function(buffer, off
   local value = nasdaq_psxequities_rash_asciirash_v1_0.event_code.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Client Id
+-- ***********************************************************************
+-- Firm Client Id: MPID.
+
 nasdaq_psxequities_rash_asciirash_v1_0.firm_client_id = {}
 
 -- Size: Firm Client Id
@@ -836,12 +884,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.firm_client_id.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.firm_client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.firm_client_id, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.firm_client_id, range, value, display)
 
   return offset + length, value
 end
 
--- Inter Market Sweep Eligibility
+-- ***********************************************************************
+-- Inter Market Sweep Eligibility: Inter-market sweep eligibility.
+
 nasdaq_psxequities_rash_asciirash_v1_0.inter_market_sweep_eligibility = {}
 
 -- Size: Inter Market Sweep Eligibility
@@ -868,12 +918,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.inter_market_sweep_eligibility.dissect = 
   local value = nasdaq_psxequities_rash_asciirash_v1_0.inter_market_sweep_eligibility.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.inter_market_sweep_eligibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.inter_market_sweep_eligibility, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.inter_market_sweep_eligibility, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity
+-- ***********************************************************************
+-- Liquidity: See Liquidity Flags.
+
 nasdaq_psxequities_rash_asciirash_v1_0.liquidity = {}
 
 -- Size: Liquidity
@@ -921,12 +973,15 @@ nasdaq_psxequities_rash_asciirash_v1_0.liquidity.dissect = function(buffer, offs
   local value = nasdaq_psxequities_rash_asciirash_v1_0.liquidity.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.liquidity, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Assigned to each match executed. Each match consists of one buy and one sell; the
+-- matching buy and sell executions share the same match number.
+
 nasdaq_psxequities_rash_asciirash_v1_0.match_number = {}
 
 -- Size: Match Number
@@ -946,25 +1001,28 @@ nasdaq_psxequities_rash_asciirash_v1_0.match_number.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, "Match Number: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, "Match Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, "Match Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, "Match Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Max Floor
+-- ***********************************************************************
+-- Max Floor: Shares to display. If zero this field will default to the order quantity. Use the
+-- display field to specify a hidden order.
+
 nasdaq_psxequities_rash_asciirash_v1_0.max_floor = {}
 
 -- Size: Max Floor
@@ -984,25 +1042,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.max_floor.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, "Max Floor: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, "Max Floor: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, "Max Floor: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, "Max Floor: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Max Floor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.max_floor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.max_floor, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum fill amount allowed.
+
 nasdaq_psxequities_rash_asciirash_v1_0.min_qty = {}
 
 -- Size: Min Qty
@@ -1022,25 +1082,28 @@ nasdaq_psxequities_rash_asciirash_v1_0.min_qty.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, "Min Qty: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, "Min Qty: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, "Min Qty: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, "Min Qty: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Min Qty is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: The day-unique Order Reference Number assigned by the system to this
+-- order.
+
 nasdaq_psxequities_rash_asciirash_v1_0.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -1060,25 +1123,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.order_reference_number.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, "Order Reference Number: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, "Order Reference Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, "Order Reference Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, "Order Reference Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Order Reference Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: The order Token field as entered.
+
 nasdaq_psxequities_rash_asciirash_v1_0.order_token = {}
 
 -- Size: Order Token
@@ -1096,12 +1161,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.order_token.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_token, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token Client Order Id
+-- ***********************************************************************
+-- Order Token Client Order Id: Token must be day unique for each RASH port account.
+
 nasdaq_psxequities_rash_asciirash_v1_0.order_token_client_order_id = {}
 
 -- Size: Order Token Client Order Id
@@ -1119,12 +1186,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.order_token_client_order_id.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.order_token_client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_token_client_order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.order_token_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_psxequities_rash_asciirash_v1_0.packet_length = {}
 
 -- Size: Packet Length
@@ -1145,12 +1214,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.packet_length.dissect = function(buffer, 
   local value = nasdaq_psxequities_rash_asciirash_v1_0.packet_length.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_psxequities_rash_asciirash_v1_0.password = {}
 
 -- Size: Password
@@ -1168,12 +1239,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.password.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Difference
+-- ***********************************************************************
+-- Peg Difference: Amount; 6.4 (implied decimal). If peg type is set to N, specify 0.
+
 nasdaq_psxequities_rash_asciirash_v1_0.peg_difference = {}
 
 -- Size: Peg Difference
@@ -1199,13 +1272,13 @@ nasdaq_psxequities_rash_asciirash_v1_0.peg_difference.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, "Peg Difference: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, "Peg Difference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, "Peg Difference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, "Peg Difference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Peg Difference is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1213,12 +1286,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.peg_difference.dissect = function(buffer,
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.peg_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Difference Sign
+-- ***********************************************************************
+-- Peg Difference Sign: + or -. If peg type is set to N, specify +.
+
 nasdaq_psxequities_rash_asciirash_v1_0.peg_difference_sign = {}
 
 -- Size: Peg Difference Sign
@@ -1244,12 +1319,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.peg_difference_sign.dissect = function(bu
   local value = nasdaq_psxequities_rash_asciirash_v1_0.peg_difference_sign.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.peg_difference_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference_sign, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_difference_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Type
+-- ***********************************************************************
+-- Peg Type: Peg type.
+
 nasdaq_psxequities_rash_asciirash_v1_0.peg_type = {}
 
 -- Size: Peg Type
@@ -1277,12 +1354,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.peg_type.dissect = function(buffer, offse
   local value = nasdaq_psxequities_rash_asciirash_v1_0.peg_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.peg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.peg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price, 6 whole and 4 implied decimal digits.
+
 nasdaq_psxequities_rash_asciirash_v1_0.price = {}
 
 -- Size: Price
@@ -1308,13 +1387,13 @@ nasdaq_psxequities_rash_asciirash_v1_0.price.dissect = function(buffer, offset, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1322,12 +1401,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.price.dissect = function(buffer, offset, 
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Random Reserve
+-- ***********************************************************************
+-- Random Reserve: Shares to do random reserve with.
+
 nasdaq_psxequities_rash_asciirash_v1_0.random_reserve = {}
 
 -- Size: Random Reserve
@@ -1347,25 +1428,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.random_reserve.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, "Random Reserve: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, "Random Reserve: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, "Random Reserve: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, "Random Reserve: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Random Reserve is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.random_reserve.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.random_reserve, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: See Rejected Order Reasons.
+
 nasdaq_psxequities_rash_asciirash_v1_0.reject_reason = {}
 
 -- Size: Reject Reason
@@ -1437,12 +1520,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.reject_reason.dissect = function(buffer, 
   local value = nasdaq_psxequities_rash_asciirash_v1_0.reject_reason.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_psxequities_rash_asciirash_v1_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1468,12 +1553,15 @@ nasdaq_psxequities_rash_asciirash_v1_0.reject_reason_code.dissect = function(buf
   local value = nasdaq_psxequities_rash_asciirash_v1_0.reject_reason_code.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_psxequities_rash_asciirash_v1_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1493,25 +1581,28 @@ nasdaq_psxequities_rash_asciirash_v1_0.requested_sequence_number.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_psxequities_rash_asciirash_v1_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1529,12 +1620,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.requested_session.dissect = function(buff
   local value = trim_left_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Route Dest Exec Broker
+-- ***********************************************************************
+-- Route Dest Exec Broker: Target ID: a routing strategy or a directed order destination code.
+
 nasdaq_psxequities_rash_asciirash_v1_0.route_dest_exec_broker = {}
 
 -- Size: Route Dest Exec Broker
@@ -1583,12 +1676,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.route_dest_exec_broker.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.route_dest_exec_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.route_dest_exec_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.route_dest_exec_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Code identifying the RASH outbound message type
+
 nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1619,12 +1714,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_type.dissect = function
   local value = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1654,12 +1751,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_packet_type.dissect = function(buf
   local value = nasdaq_psxequities_rash_asciirash_v1_0.server_packet_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Specify zero to cancel the order; otherwise the new intended order size.
+
 nasdaq_psxequities_rash_asciirash_v1_0.shares = {}
 
 -- Size: Shares
@@ -1679,25 +1778,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.shares.dissect = function(buffer, offset,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, "Shares: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, "Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, "Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, "Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Order Qty
+-- ***********************************************************************
+-- Shares Order Qty: Total number of shares entered. Must be greater than zero.
+
 nasdaq_psxequities_rash_asciirash_v1_0.shares_order_qty = {}
 
 -- Size: Shares Order Qty
@@ -1717,25 +1818,29 @@ nasdaq_psxequities_rash_asciirash_v1_0.shares_order_qty.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, "Shares Order Qty: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, "Shares Order Qty: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, "Shares Order Qty: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, "Shares Order Qty: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Shares Order Qty is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.shares_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.shares_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: B/S/T/E: Buy, Sell, Short, Short Exempt. For sell short and sell short exempt, the
+-- subscriber affirms the ability to borrow securities in good deliverable form for delivery within
+-- three business days.
+
 nasdaq_psxequities_rash_asciirash_v1_0.side = {}
 
 -- Size: Side
@@ -1763,12 +1868,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.side.dissect = function(buffer, offset, p
   local value = nasdaq_psxequities_rash_asciirash_v1_0.side.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol
+-- ***********************************************************************
+-- Stock Symbol: Stock symbol.
+
 nasdaq_psxequities_rash_asciirash_v1_0.stock_symbol = {}
 
 -- Size: Stock Symbol
@@ -1786,12 +1893,16 @@ nasdaq_psxequities_rash_asciirash_v1_0.stock_symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.stock_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.stock_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.stock_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: The number of seconds that this order should live before being automatically
+-- canceled; special values (0 = Immediate or Cancel, 99998 = Market Day, 99999 = system day and the
+-- others the document lists) are listed in section 2.1.1.
+
 nasdaq_psxequities_rash_asciirash_v1_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1811,25 +1922,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.time_in_force.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, "Time In Force: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, "Time In Force: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, "Time In Force: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, "Time In Force: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Time In Force is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Milliseconds past midnight Eastern, 8 ascii digits right justified and zero filled
+
 nasdaq_psxequities_rash_asciirash_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1887,25 +2000,27 @@ nasdaq_psxequities_rash_asciirash_v1_0.timestamp.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_psxequities_rash_asciirash_v1_0.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1932,12 +2047,14 @@ nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message_type.dissect = functi
   local value = nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message_type.parse(range)
   local display = nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_psxequities_rash_asciirash_v1_0.username = {}
 
 -- Size: Username
@@ -1955,7 +2072,7 @@ nasdaq_psxequities_rash_asciirash_v1_0.username.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_psxequities_rash_asciirash_v1_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1965,7 +2082,10 @@ end
 -- Dissect Nasdaq PsxEquities Rash AsciiRash 1.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_psxequities_rash_asciirash_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1982,7 +2102,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.end_of_session.dissect = function(buffer,
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1999,7 +2122,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_heartbeat.dissect = function(buffe
   return offset
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: A Broken Trade Message informs you that an execution has been broken. The
+-- trade is no longer good and will not clear.
+
 nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2033,12 +2159,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2047,7 +2173,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.broken_trade_message.dissect = function(b
   end
 end
 
--- Executed Order Message
+-- ***********************************************************************
+-- Executed Order Message: An Executed Order Message informs you that all or part of an order has
+-- been executed.
+
 nasdaq_psxequities_rash_asciirash_v1_0.executed_order_message = {}
 
 -- Size: Executed Order Message
@@ -2089,12 +2218,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.executed_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.executed_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.executed_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.executed_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.executed_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2103,7 +2232,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.executed_order_message.dissect = function
   end
 end
 
--- Rejected Order Message
+-- ***********************************************************************
+-- Rejected Order Message: A Rejected Order Message may be sent in response to an Enter Order
+-- Message if the order cannot be accepted at this time. The Token of a rejected order cannot be
+-- re-used.
+
 nasdaq_psxequities_rash_asciirash_v1_0.rejected_order_message = {}
 
 -- Size: Rejected Order Message
@@ -2133,12 +2266,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.rejected_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.rejected_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.rejected_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.rejected_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.rejected_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2147,7 +2280,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.rejected_order_message.dissect = function
   end
 end
 
--- Canceled Order Message
+-- ***********************************************************************
+-- Canceled Order Message: A Canceled Order Message informs you that an order has been reduced or
+-- canceled. Canceled shares reflect the number of shares that are out.
+
 nasdaq_psxequities_rash_asciirash_v1_0.canceled_order_message = {}
 
 -- Size: Canceled Order Message
@@ -2181,12 +2317,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.canceled_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.canceled_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.canceled_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.canceled_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.canceled_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2195,7 +2331,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.canceled_order_message.dissect = function
   end
 end
 
--- Accepted Order Message With Cross Functionality
+-- ***********************************************************************
+-- Accepted Order Message With Cross Functionality: Similar to the regular Accepted Order Message,
+-- with the additional information provided upon order entry using the Enter Order Message with
+-- Cross Functionality.
+
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message_with_cross_functionality = {}
 
 -- Size: Accepted Order Message With Cross Functionality
@@ -2313,12 +2453,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message_with_cross_functionality.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_order_message_with_cross_functionality, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_order_message_with_cross_functionality, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message_with_cross_functionality.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message_with_cross_functionality.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2327,7 +2467,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message_with_cross_functio
   end
 end
 
--- Accepted Order Message
+-- ***********************************************************************
+-- Accepted Order Message: An Accepted Order Message acknowledges the receipt of a valid Enter Order
+-- Message. The data fields from the Enter Order Message are echoed back; the accepted values may
+-- differ from the entered values for some fields.
+
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message = {}
 
 -- Size: Accepted Order Message
@@ -2437,12 +2581,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.accepted_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2451,7 +2595,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.accepted_order_message.dissect = function
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages signal events that affect the entire system.
+
 nasdaq_psxequities_rash_asciirash_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -2477,12 +2623,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2491,7 +2637,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.system_event_message.dissect = function(b
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2515,7 +2664,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message.dissect = function(buff
   return offset
 end
 
--- Sequenced Message Header
+-- ***********************************************************************
+-- Sequenced Message Header: Time Stamp and type carried ahead of every RASH outbound sequenced
+-- message
+
 nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_header = {}
 
 -- Size: Sequenced Message Header
@@ -2545,12 +2697,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_message_header, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2559,7 +2711,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_message_header.dissect = functi
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2598,8 +2754,8 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.fields = function(b
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2611,8 +2767,8 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.fields = function(b
         nasdaq_psxequities_rash_asciirash_v1_0.stream_occurrence = nasdaq_psxequities_rash_asciirash_v1_0.stream_occurrence + 1
         local value = memo[nasdaq_psxequities_rash_asciirash_v1_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2637,11 +2793,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2652,7 +2808,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.sequenced_data_packet.dissect = function(
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2678,12 +2837,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2692,7 +2851,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.login_rejected_packet.dissect = function(
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2729,12 +2891,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2743,7 +2905,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.login_accepted_packet.dissect = function(
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_psxequities_rash_asciirash_v1_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2782,12 +2947,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2796,7 +2961,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.debug_packet.dissect = function(buffer, o
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2819,7 +2986,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_payload.dissect = function(buffer,
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2849,12 +3018,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2863,7 +3032,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_packet_header.dissect = function(b
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2896,16 +3067,16 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_soup_bin_tcp_packet.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_psxequities_rash_asciirash_v1_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2942,7 +3113,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Rash Packet sent by the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2994,7 +3167,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.server_packet.dissect = function(buffer, 
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_psxequities_rash_asciirash_v1_0.logout_request = {}
 
 -- Display: Logout Request
@@ -3011,7 +3187,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.logout_request.dissect = function(buffer,
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3028,7 +3207,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.client_heartbeat.dissect = function(buffe
   return offset
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: Requests that an order be canceled. A Shares field of zero cancels the
+-- entire balance of the order; otherwise Shares is the new intended order size.
+
 nasdaq_psxequities_rash_asciirash_v1_0.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -3058,12 +3240,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.cancel_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3072,7 +3254,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.cancel_order_message.dissect = function(b
   end
 end
 
--- Enter Order Message With Cross Functionality
+-- ***********************************************************************
+-- Enter Order Message With Cross Functionality: Enters orders in much the same way as the Enter
+-- Order Message, with a few additional fields. Notably, the Cross Type Flag allows you to specify
+-- that an order begins participation in a cross.
+
 nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message_with_cross_functionality = {}
 
 -- Size: Enter Order Message With Cross Functionality
@@ -3186,12 +3372,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message_with_cross_functionality.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.enter_order_message_with_cross_functionality, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.enter_order_message_with_cross_functionality, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message_with_cross_functionality.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message_with_cross_functionality.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3200,7 +3386,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message_with_cross_functional
   end
 end
 
--- Enter Order Message
+-- ***********************************************************************
+-- Enter Order Message: The Enter Order Message lets you enter a new order. Each new order must have
+-- a Token that is unique to the day and that logical RASH Port account. If you send a valid order,
+-- you should receive an Accepted Order Message.
+
 nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message = {}
 
 -- Size: Enter Order Message
@@ -3306,12 +3496,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.enter_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.enter_order_message, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3320,7 +3510,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.enter_order_message.dissect = function(bu
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3340,7 +3533,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_message.dissect = function(bu
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3378,11 +3574,11 @@ nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_data_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3393,7 +3589,10 @@ nasdaq_psxequities_rash_asciirash_v1_0.unsequenced_data_packet.dissect = functio
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_psxequities_rash_asciirash_v1_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3431,12 +3630,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3445,7 +3644,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.login_request_packet.dissect = function(b
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3467,7 +3668,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.client_payload.dissect = function(buffer,
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3497,12 +3700,12 @@ end
 nasdaq_psxequities_rash_asciirash_v1_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_psxequities_rash_asciirash_v1_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3511,7 +3714,9 @@ nasdaq_psxequities_rash_asciirash_v1_0.client_packet_header.dissect = function(b
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3544,16 +3749,16 @@ nasdaq_psxequities_rash_asciirash_v1_0.client_soup_bin_tcp_packet.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_psxequities_rash_asciirash_v1_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_psxequities_rash_asciirash_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_psxequities_rash_asciirash_v1_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3590,7 +3795,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Rash Packet sent by the client
+
 nasdaq_psxequities_rash_asciirash_v1_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3738,12 +3945,12 @@ function omi_nasdaq_psxequities_rash_asciirash_v1_0.dissector(buffer, packet, pa
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_psxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_psxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
     return nasdaq_psxequities_rash_asciirash_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_psxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_psxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_psxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_psxequities_rash_asciirash_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

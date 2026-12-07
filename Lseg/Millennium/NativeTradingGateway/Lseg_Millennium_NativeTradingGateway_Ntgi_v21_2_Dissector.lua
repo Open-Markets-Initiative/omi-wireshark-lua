@@ -257,6 +257,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -273,7 +287,9 @@ end
 -- Lseg Millennium NativeTradingGateway Ntgi 21.2 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Optional reference of the investor the order is submitted for
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.account = {}
 
 -- Size: Account
@@ -312,12 +328,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.account.dissect = function(buffe
     display = "Account: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.account, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type
+-- ***********************************************************************
+-- Account Type: Clearing Account Type.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.account_type = {}
 
 -- Size: Account Type
@@ -342,12 +360,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.account_type.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.account_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.account_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Anonymity
+-- ***********************************************************************
+-- Anonymity: Whether the order is a named or anonymous order
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.anonymity = {}
 
 -- Size: Anonymity
@@ -373,12 +393,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.anonymity.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.anonymity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.anonymity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.anonymity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.anonymity, range, value, display)
 
   return offset + length, value
 end
 
--- App Id
+-- ***********************************************************************
+-- App Id: Partition ID
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.app_id = {}
 
 -- Size: App Id
@@ -407,12 +429,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.app_id.dissect = function(buffer
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.app_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.app_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.app_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.app_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- App Status
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.app_status = {}
 
 -- Size: App Status
@@ -439,12 +463,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.app_status.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.app_status.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.app_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.app_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.app_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Offer price
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_price = {}
 
 -- Size: Ask Price
@@ -471,12 +497,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_price.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ask_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Offer quantity
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_size = {}
 
 -- Size: Ask Size
@@ -497,12 +525,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_size.dissect = function(buff
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_size.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ask_size, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auto Cancel
+-- ***********************************************************************
+-- Auto Cancel: Cancel orders on logout/disconnection of session
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_cancel = {}
 
 -- Size: Auto Cancel
@@ -528,12 +558,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_cancel.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_cancel.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_cancel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.auto_cancel, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.auto_cancel, range, value, display)
 
   return offset + length, value
 end
 
--- Auto Rfq Exec Strategy
+-- ***********************************************************************
+-- Auto Rfq Exec Strategy: This field will include the applicable Auto RFQ Execution Strategy ‘Sub
+-- LIS Auction with Order Book Sweep or LIS Winner Takes All’ model.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_rfq_exec_strategy = {}
 
 -- Size: Auto Rfq Exec Strategy
@@ -559,12 +592,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_rfq_exec_strategy.dissect =
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_rfq_exec_strategy.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_rfq_exec_strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.auto_rfq_exec_strategy, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.auto_rfq_exec_strategy, range, value, display)
 
   return offset + length, value
 end
 
--- Avg Px
+-- ***********************************************************************
+-- Avg Px: Volume Weighted Average Price of all the executions reported so far for an RFQ on the
+-- requestor side and it will be the executed price on the quote side.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.avg_px = {}
 
 -- Size: Avg Px
@@ -591,12 +627,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.avg_px.dissect = function(buffer
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.avg_px.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.avg_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.avg_px, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.avg_px, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Id
+-- ***********************************************************************
+-- Bid Id: Unique identifier assigned to the bid side of the quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_id = {}
 
 -- Size: Bid Id
@@ -635,12 +673,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_id.dissect = function(buffer
     display = "Bid Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_price = {}
 
 -- Size: Bid Price
@@ -667,12 +707,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_price.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity
+-- ***********************************************************************
+-- Bid Quantity: Bid quantity.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_quantity = {}
 
 -- Size: Bid Quantity
@@ -693,12 +735,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_quantity.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Bid quantity
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_size = {}
 
 -- Size: Bid Size
@@ -719,12 +763,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_size.dissect = function(buff
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_size.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_size, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Reason
+-- ***********************************************************************
+-- Cancel Reject Reason: Code specifying the reason for the reject.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.cancel_reject_reason = {}
 
 -- Size: Cancel Reject Reason
@@ -745,12 +791,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.cancel_reject_reason.dissect = f
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.cancel_reject_reason.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Capacity of the order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.capacity = {}
 
 -- Size: Capacity
@@ -777,12 +825,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.capacity.dissect = function(buff
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.capacity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.capacity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account
+-- ***********************************************************************
+-- Clearing Account: Clearing Account Type.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.clearing_account = {}
 
 -- Size: Clearing Account
@@ -808,12 +858,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.clearing_account.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.clearing_account.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Id
+-- ***********************************************************************
+-- Client Id: Identifier of the client.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.client_id = {}
 
 -- Size: Client Id
@@ -840,12 +892,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.client_id.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.client_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Client specified identifier of the rejected message if it is available.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.client_order_id = {}
 
 -- Size: Client Order Id
@@ -884,12 +938,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.client_order_id.dissect = functi
     display = "Client Order Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Firm
+-- ***********************************************************************
+-- Contra Firm: For Named Models only, the server will stamp the Firm ID of the Requester to send to
+-- the Market Maker.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_firm = {}
 
 -- Size: Contra Firm
@@ -928,12 +985,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_firm.dissect = function(b
     display = "Contra Firm: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_firm, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Order Book
+-- ***********************************************************************
+-- Contra Order Book: Identifier of the order book of the contra party of an RFQ execution.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_order_book = {}
 
 -- Size: Contra Order Book
@@ -958,12 +1017,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_order_book.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_order_book.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_order_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_order_book, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_order_book, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Trader
+-- ***********************************************************************
+-- Contra Trader: For Named Models only, the server will stamp the User ID of the Requester to send
+-- to the Market Maker.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_trader = {}
 
 -- Size: Contra Trader
@@ -1002,12 +1064,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_trader.dissect = function
     display = "Contra Trader: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_trader, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_trader, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty
+-- ***********************************************************************
+-- Counterparty: Counterparty Firm.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.counterparty = {}
 
 -- Size: Counterparty
@@ -1046,12 +1110,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.counterparty.dissect = function(
     display = "Counterparty: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.counterparty, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.counterparty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Maximum quantity that may be displayed.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.display_qty = {}
 
 -- Size: Display Qty
@@ -1072,12 +1138,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.display_qty.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.display_qty.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.display_qty, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: The reason the Execution Report is being sent.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.exec_type = {}
 
 -- Size: Exec Type
@@ -1110,12 +1178,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.exec_type.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.exec_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.exec_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Price
+-- ***********************************************************************
+-- Executed Price: Value of this fill.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_price = {}
 
 -- Size: Executed Price
@@ -1142,12 +1212,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_price.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_price, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Qty
+-- ***********************************************************************
+-- Executed Qty: Quantity that was executed in this fill.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_qty = {}
 
 -- Size: Executed Qty
@@ -1168,12 +1240,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_qty.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_qty.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_qty, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Quantity executed.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -1194,12 +1268,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_quantity.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Trader
+-- ***********************************************************************
+-- Executing Trader: Identifier of the trading member/participant who made the execution decision.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.executing_trader = {}
 
 -- Size: Executing Trader
@@ -1224,12 +1300,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.executing_trader.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.executing_trader.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executing_trader, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executing_trader, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Unique ID of the Execution Report.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_id = {}
 
 -- Size: Execution Id
@@ -1268,12 +1346,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_id.dissect = function(
     display = "Execution Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Report Order Status
+-- ***********************************************************************
+-- Execution Report Order Status: The status of the order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_order_status = {}
 
 -- Size: Execution Report Order Status
@@ -1304,12 +1384,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_order_status.di
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_order_status.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_order_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Report Pegged Exec Inst
+-- ***********************************************************************
+-- Execution Report Pegged Exec Inst: The instruction for permissioning to trade against mid-priced
+-- pegged orders.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_pegged_exec_inst = {}
 
 -- Size: Execution Report Pegged Exec Inst
@@ -1335,12 +1418,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_pegged_exec_ins
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_pegged_exec_inst.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_pegged_exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_pegged_exec_inst, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_pegged_exec_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Report Ref Id
+-- ***********************************************************************
+-- Execution Report Ref Id: Reference to the trade being cancelled or corrected.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_ref_id = {}
 
 -- Size: Execution Report Ref Id
@@ -1379,12 +1464,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_ref_id.dissect 
     display = "Execution Report Ref Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_ref_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_ref_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Type
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_type = {}
 
 -- Size: Execution Type
@@ -1413,12 +1500,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_type.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Date Time
+-- ***********************************************************************
+-- Expire Date Time: This field will indicate the date or the time the order expires on.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_date_time = {}
 
 -- Size: Expire Date Time
@@ -1439,12 +1528,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_date_time.dissect = funct
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number
+-- of seconds after 1 January 1970).
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time = {}
 
 -- Size: Expire Time
@@ -1465,12 +1557,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time.dissect = function(b
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expire Time Milliseconds
+-- ***********************************************************************
+-- Expire Time Milliseconds: Indicates the number of milliseconds to be added to the date or the
+-- time the RFQ expires on specified in the ‘Expire Time’ field.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time_milliseconds = {}
 
 -- Size: Expire Time Milliseconds
@@ -1491,12 +1586,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time_milliseconds.dissect
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time_milliseconds.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time_milliseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.expire_time_milliseconds, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.expire_time_milliseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for Future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -1517,12 +1614,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.fourth_reserved_8.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: Specified by the user as order submission.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.group_id = {}
 
 -- Size: Group Id
@@ -1543,12 +1642,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.group_id.dissect = function(buff
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.group_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.group_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Identifier of the instrument for which the order is submitted.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1569,12 +1670,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.instrument_id.dissect = function
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.instrument_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Decision Maker
+-- ***********************************************************************
+-- Investment Decision Maker: Identifier of the trading member/participant who made investment
+-- decision.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.investment_decision_maker = {}
 
 -- Size: Investment Decision Maker
@@ -1599,12 +1703,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.investment_decision_maker.dissec
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.investment_decision_maker.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.investment_decision_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.investment_decision_maker, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.investment_decision_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Last Market
+-- ***********************************************************************
+-- Last Market: Market (Segment MIC) where execution took place.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.last_market = {}
 
 -- Size: Last Market
@@ -1631,12 +1737,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.last_market.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.last_market.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.last_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.last_market, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.last_market, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Quantity available for further execution.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1657,12 +1765,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_qty.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_qty.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Quantity
+-- ***********************************************************************
+-- Leaves Quantity: Remaining quantity of the quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_quantity = {}
 
 -- Size: Leaves Quantity
@@ -1683,12 +1793,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_quantity.dissect = functi
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.leaves_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.leaves_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.leaves_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Price
+-- ***********************************************************************
+-- Limit Price: Limit Price.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.limit_price = {}
 
 -- Size: Limit Price
@@ -1715,12 +1827,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.limit_price.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.limit_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.limit_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker
+-- ***********************************************************************
+-- Market Maker: The Market Maker ID who is the owner of the quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker = {}
 
 -- Size: Market Maker
@@ -1759,12 +1873,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker.dissect = function(
     display = "Market Maker: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Firm
+-- ***********************************************************************
+-- Market Maker Firm: The Market Makers’ Firm ID.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_firm = {}
 
 -- Size: Market Maker Firm
@@ -1803,12 +1919,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_firm.dissect = func
     display = "Market Maker Firm: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker_firm, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Rank
+-- ***********************************************************************
+-- Market Maker Rank: The rank of the market makers the request should be routed to.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank = {}
 
 -- Size: Market Maker Rank
@@ -1829,12 +1947,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker_rank, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker_rank, range, value, display)
 
   return offset + length, value
 end
 
--- Market Makers
+-- ***********************************************************************
+-- Market Makers: Pipe separated list of Firm IDs, if it is required to target this quote request to
+-- specific Market Makers.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.market_makers = {}
 
 -- Size: Market Makers
@@ -1873,12 +1994,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_makers.dissect = function
     display = "Market Makers: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_makers, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_makers, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Reject Reason
+-- ***********************************************************************
+-- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
+-- rejected.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
@@ -1899,12 +2023,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_reject_reason.dissec
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_reject_reason.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Request Type
+-- ***********************************************************************
+-- Mass Cancel Request Type: Type of Mass Cancellation.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
@@ -1929,12 +2055,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_request_type.dissect
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_request_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_request_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Response
+-- ***********************************************************************
+-- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_response = {}
 
 -- Size: Mass Cancel Response
@@ -1960,12 +2088,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_response.dissect = f
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_response.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.mass_cancel_response.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_response, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mass_cancel_response, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message from the Message Type field onwards
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message_length = {}
 
 -- Size: Message Length
@@ -1986,12 +2116,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message_length.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_length.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Type of message
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message_type = {}
 
 -- Size: Message Type
@@ -2037,12 +2169,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message_type.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Version
+-- ***********************************************************************
+-- Message Version: Message Version that will be used in this session.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message_version = {}
 
 -- Size: Message Version
@@ -2063,12 +2197,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message_version.dissect = functi
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_version.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_version, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_version, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity
+-- ***********************************************************************
+-- Minimum Quantity: Minimum Execution Size (MES) of an order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -2089,12 +2225,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.minimum_quantity.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.minimum_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanosecond portion of the Transact Time
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -2115,12 +2253,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.nanoseconds.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.nanoseconds.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Order Sub Type
+-- ***********************************************************************
+-- New Order Order Sub Type: Whether the order is a pegged order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_order_sub_type = {}
 
 -- Size: New Order Order Sub Type
@@ -2148,12 +2288,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_order_sub_type.dissect
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_order_sub_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_order_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_order_sub_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_order_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Pegged Exec Inst
+-- ***********************************************************************
+-- New Order Pegged Exec Inst: The instruction for permissioning to trade against mid-priced pegged
+-- orders.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_pegged_exec_inst = {}
 
 -- Size: New Order Pegged Exec Inst
@@ -2180,12 +2323,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_pegged_exec_inst.disse
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_pegged_exec_inst.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_pegged_exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_pegged_exec_inst, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_pegged_exec_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Password
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_password = {}
 
 -- Size: New Password
@@ -2224,12 +2369,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_password.dissect = function(
     display = "New Password: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_password, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
--- New Quote Pegged Exec Inst
+-- ***********************************************************************
+-- New Quote Pegged Exec Inst: The instruction for permissioning to trade against mid-priced pegged
+-- orders.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_pegged_exec_inst = {}
 
 -- Size: New Quote Pegged Exec Inst
@@ -2256,12 +2404,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_pegged_exec_inst.disse
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_pegged_exec_inst.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_pegged_exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_quote_pegged_exec_inst, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_quote_pegged_exec_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Competitors
+-- ***********************************************************************
+-- Num Of Competitors: The number of competing Respondents (the total number of market maker firms)
+-- the quote request has been routed to.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.num_of_competitors = {}
 
 -- Size: Num Of Competitors
@@ -2282,12 +2433,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.num_of_competitors.dissect = fun
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.num_of_competitors.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.num_of_competitors.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.num_of_competitors, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.num_of_competitors, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Id
+-- ***********************************************************************
+-- Offer Id: Unique identifier assigned to the offer side of the quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_id = {}
 
 -- Size: Offer Id
@@ -2326,12 +2479,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_id.dissect = function(buff
     display = "Offer Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price
+-- ***********************************************************************
+-- Offer Price: Offer price.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_price = {}
 
 -- Size: Offer Price
@@ -2358,12 +2513,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_price.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Quantity
+-- ***********************************************************************
+-- Offer Quantity: Offer quantity.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_quantity = {}
 
 -- Size: Offer Quantity
@@ -2384,12 +2541,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_quantity.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Offset
+-- ***********************************************************************
+-- Offset: Offset to the Dynamic Reference Price (in basis points) for ATC TIF orders.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.offset = {}
 
 -- Size: Offset
@@ -2410,12 +2569,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.offset.dissect = function(buffer
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.offset.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offset, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Book
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_book = {}
 
 -- Size: Order Book
@@ -2440,12 +2601,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_book.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_book.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_book, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_book, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Capacity of the RFQ.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_capacity = {}
 
 -- Size: Order Capacity
@@ -2472,12 +2635,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_capacity.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_capacity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order assigned by the matching system.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_id = {}
 
 -- Size: Order Id
@@ -2516,12 +2681,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_id.dissect = function(buff
     display = "Order Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Mass Cancel Request Order Sub Type
+-- ***********************************************************************
+-- Order Mass Cancel Request Order Sub Type: Whether cancellation should apply to orders or quotes.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_order_sub_type = {}
 
 -- Size: Order Mass Cancel Request Order Sub Type
@@ -2547,12 +2714,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_order_
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_order_sub_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_order_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_request_order_sub_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_request_order_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Total order quantity.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_qty = {}
 
 -- Size: Order Qty
@@ -2573,12 +2742,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_qty.dissect = function(buf
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_qty.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_qty, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: Quantity that the Requester is expecting to trade.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_quantity = {}
 
 -- Size: Order Quantity
@@ -2599,12 +2770,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_quantity.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_quantity.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Code
+-- ***********************************************************************
+-- Order Reject Code: Code specifying the reason for the reject or the expiry.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_reject_code = {}
 
 -- Size: Order Reject Code
@@ -2625,12 +2798,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_reject_code.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_reject_code.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_reject_code, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_type = {}
 
 -- Size: Order Type
@@ -2658,12 +2833,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_type.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Client Order Id
+-- ***********************************************************************
+-- Original Client Order Id: Client Order ID of the order being amended.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.original_client_order_id = {}
 
 -- Size: Original Client Order Id
@@ -2702,12 +2879,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.original_client_order_id.dissect
     display = "Original Client Order Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.original_client_order_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Owner Type
+-- ***********************************************************************
+-- Owner Type: Optional identification (non-public).
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.owner_type = {}
 
 -- Size: Owner Type
@@ -2734,12 +2913,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.owner_type.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.owner_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.owner_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.owner_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.owner_type, range, value, display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: The server will stamp the identifier of the matching partition for the instrument
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.partition_id = {}
 
 -- Size: Partition Id
@@ -2760,12 +2941,16 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.partition_id.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.partition_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.partition_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Passive Only Order
+-- ***********************************************************************
+-- Passive Only Order: Order level parameter to allow clients to specify that they would like their
+-- order to rest prior to execution, with flexibility for visible orders to rest at a specified
+-- price level on the book.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.passive_only_order = {}
 
 -- Size: Passive Only Order
@@ -2795,12 +2980,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.passive_only_order.dissect = fun
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.passive_only_order.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.passive_only_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.passive_only_order, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.passive_only_order, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Password
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.password = {}
 
 -- Size: Password
@@ -2839,12 +3026,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.password.dissect = function(buff
     display = "Password: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Password Expiry Day Count
+-- ***********************************************************************
+-- Password Expiry Day Count: The number of days before the password will expire
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.password_expiry_day_count = {}
 
 -- Size: Password Expiry Day Count
@@ -2883,12 +3072,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.password_expiry_day_count.dissec
     display = "Password Expiry Day Count: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password_expiry_day_count, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password_expiry_day_count, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit Price.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.price = {}
 
 -- Size: Price
@@ -2915,12 +3106,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.price.dissect = function(buffer,
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Private Quote
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.private_quote = {}
 
 -- Size: Private Quote
@@ -2945,12 +3138,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.private_quote.dissect = function
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.private_quote.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.private_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.private_quote, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.private_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Public Order Id
+-- ***********************************************************************
+-- Public Order Id: Maintained by matching engine, will be unique for each replenishment of a
+-- particular iceberg order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.public_order_id = {}
 
 -- Size: Public Order Id
@@ -2989,12 +3185,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.public_order_id.dissect = functi
     display = "Public Order Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.public_order_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.public_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Ack Status
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_status = {}
 
 -- Size: Quote Ack Status
@@ -3020,12 +3218,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_status.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_status.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_ack_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Msg Id
+-- ***********************************************************************
+-- Quote Msg Id: Identifier specified by the client in the RFQ modification/cancellation/execution
+-- request.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_msg_id = {}
 
 -- Size: Quote Msg Id
@@ -3064,12 +3265,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_msg_id.dissect = function(
     display = "Quote Msg Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_msg_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_msg_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Req Id
+-- ***********************************************************************
+-- Quote Req Id: Client specified identifier of the RFQ.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_req_id = {}
 
 -- Size: Quote Req Id
@@ -3108,12 +3311,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_req_id.dissect = function(
     display = "Quote Req Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_req_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Request Type
+-- ***********************************************************************
+-- Quote Request Type: Indicates the type of Quote Request
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_type = {}
 
 -- Size: Quote Request Type
@@ -3143,12 +3348,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_type.dissect = fun
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Resp Type
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_resp_type = {}
 
 -- Size: Quote Resp Type
@@ -3180,12 +3387,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_resp_type.dissect = functi
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_resp_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_resp_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_resp_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_resp_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Status
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status = {}
 
 -- Size: Quote Status
@@ -3211,12 +3420,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status.dissect = function(
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_status, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason for the logout.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reason = {}
 
 -- Size: Reason
@@ -3255,12 +3466,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reason.dissect = function(buffer
     display = "Reason: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Code specifying the reason for the reject.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_code = {}
 
 -- Size: Reject Code
@@ -3281,12 +3494,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_code.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_code.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_code, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: Reject Reason.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_reason = {}
 
 -- Size: Reject Reason
@@ -3325,12 +3540,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_reason.dissect = function
     display = "Reject Reason: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Message Type
+-- ***********************************************************************
+-- Rejected Message Type: Message type of the rejected message.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rejected_message_type = {}
 
 -- Size: Rejected Message Type
@@ -3351,12 +3568,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rejected_message_type.dissect = 
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.rejected_message_type.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rejected_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rejected_message_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rejected_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This will always be zero (0).
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -3377,12 +3596,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_1.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -3403,12 +3624,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_10.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 14
+-- ***********************************************************************
+-- Reserved 14: Reserved for future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_14 = {}
 
 -- Size: Reserved 14
@@ -3429,12 +3652,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_14.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_14.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_14.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_14, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_14, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -3455,12 +3680,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_4.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 5
+-- ***********************************************************************
+-- Reserved 5: Reserved for future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_5 = {}
 
 -- Size: Reserved 5
@@ -3481,12 +3708,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_5.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_5.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_5, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved for future use.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -3507,12 +3736,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_7.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_7.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for Future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -3533,12 +3764,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_8.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restatement Reason
+-- ***********************************************************************
+-- Restatement Reason: Reason order was restated or cancelled.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.restatement_reason = {}
 
 -- Size: Restatement Reason
@@ -3559,12 +3792,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.restatement_reason.dissect = fun
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.restatement_reason.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.restatement_reason, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Disclose Side
+-- ***********************************************************************
+-- Rfq Disclose Side: Instructs the system whether to disclose the side of the request as stated in
+-- the Side field to the market makers or not.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_disclose_side = {}
 
 -- Size: Rfq Disclose Side
@@ -3590,12 +3826,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_disclose_side.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_disclose_side.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_disclose_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_disclose_side, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_disclose_side, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Execution Delay
+-- ***********************************************************************
+-- Rfq Execution Delay: The minimum number of seconds from the time of RFQ submission to be elapsed
+-- for the RFQ execution to be triggered automatically.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_delay = {}
 
 -- Size: Rfq Execution Delay
@@ -3616,12 +3855,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_delay.dissect = fu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_delay.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_delay, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfq Execution Report Order Status
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_order_status = {}
 
 -- Size: Rfq Execution Report Order Status
@@ -3649,12 +3890,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_order_statu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_order_status.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_report_order_status, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_report_order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Id
+-- ***********************************************************************
+-- Rfq Id: Identifier of the initial RFQ by the Requester.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_id = {}
 
 -- Size: Rfq Id
@@ -3693,12 +3936,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_id.dissect = function(buffer
     display = "Rfq Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_id, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Min Quotes
+-- ***********************************************************************
+-- Rfq Min Quotes: The minimum number of market maker quotes to be available for the RFQ execution
+-- to be triggered automatically.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_min_quotes = {}
 
 -- Size: Rfq Min Quotes
@@ -3719,12 +3965,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_min_quotes.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_min_quotes.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_min_quotes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_min_quotes, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_min_quotes, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: This will always be zero (0).
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -3745,12 +3993,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_1.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for Future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -3771,12 +4021,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_8.dissect = func
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.seconds = {}
 
 -- Size: Seconds
@@ -3797,12 +4049,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.seconds.dissect = function(buffe
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: The segment for which the orders will be cancelled.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.segment = {}
 
 -- Size: Segment
@@ -3841,12 +4095,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.segment.dissect = function(buffe
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence No
+-- ***********************************************************************
+-- Sequence No: Sequence number of the message.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_no = {}
 
 -- Size: Sequence No
@@ -3867,12 +4123,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_no.dissect = function(b
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_no.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.sequence_no, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.sequence_no, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The server will stamp the message sequence number of the matching partition.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -3893,12 +4151,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_number.dissect = functi
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_number.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.side = {}
 
 -- Size: Side
@@ -3925,12 +4185,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.side.dissect = function(buffer, 
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.side.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: Indicates the start of the message; always the binary value 2
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message = {}
 
 -- Size: Start Of Message
@@ -3955,12 +4217,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Price
+-- ***********************************************************************
+-- Stop Price: Stop price.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.stop_price = {}
 
 -- Size: Stop Price
@@ -3987,12 +4251,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.stop_price.dissect = function(bu
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.stop_price.translate(raw)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.stop_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.stop_price, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.stop_price, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for Future use
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -4013,12 +4279,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.third_reserved_8.dissect = funct
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tif
+-- ***********************************************************************
+-- Tif: Time qualifier of the order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.tif = {}
 
 -- Size: Tif
@@ -4055,12 +4323,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.tif.dissect = function(buffer, o
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.tif.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.tif, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.tif, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Liquidity Indicator
+-- ***********************************************************************
+-- Trade Liquidity Indicator: Whether the order added or removed liquidity.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_liquidity_indicator = {}
 
 -- Size: Trade Liquidity Indicator
@@ -4087,12 +4357,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_liquidity_indicator.dissec
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_liquidity_indicator.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trade_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trade_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Match Id
+-- ***********************************************************************
+-- Trade Match Id: Identifier of the trade.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_match_id = {}
 
 -- Size: Trade Match Id
@@ -4113,12 +4385,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_match_id.dissect = functio
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_match_id.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.trade_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trade_match_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trade_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Id
+-- ***********************************************************************
+-- Trader Id: Optional Trader ID that clients may submit
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.trader_id = {}
 
 -- Size: Trader Id
@@ -4157,12 +4431,15 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.trader_id.dissect = function(buf
     display = "Trader Id: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trader_id, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Trade
+-- ***********************************************************************
+-- Type Of Trade: Indicates whether the executed portion of a passive order during continuous
+-- trading session is visible or hidden.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.type_of_trade = {}
 
 -- Size: Type Of Trade
@@ -4189,12 +4466,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.type_of_trade.dissect = function
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.type_of_trade.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.type_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.type_of_trade, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.type_of_trade, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- User Name
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.user_name = {}
 
 -- Size: User Name
@@ -4233,7 +4512,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.user_name.dissect = function(buf
     display = "User Name: No Value"
   end
 
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.user_name, range, value, display)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.user_name, range, value, display)
 
   return offset + length, value
 end
@@ -4243,7 +4522,9 @@ end
 -- Dissect Lseg Millennium NativeTradingGateway Ntgi 21.2
 -----------------------------------------------------------------------
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Composite
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.transact_time = {}
 
 -- Size: Transact Time
@@ -4294,7 +4575,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.transact_time.dissect = function
     -- The preference picks the field declared in its time base
     local field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.transact_time_utc
     if lseg_millennium_nativetradinggateway_ntgi_v21_2.timestamp_format == 2 then field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.transact_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.transact_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4304,7 +4585,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.transact_time.dissect = function
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Indicates that an application message could not be processed.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -4358,12 +4641,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.business_reject_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4372,7 +4655,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.business_reject_message.dissect 
   end
 end
 
--- Waiver Flags
+-- ***********************************************************************
+-- Waiver Flags: Pre-trade waiver flags
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags = {}
 
 -- Size: Waiver Flags
@@ -4397,13 +4682,13 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 02: 3 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_02, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_02, range, value)
 
   -- Ilqd: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ilqd, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ilqd, range, value)
 
   -- Reserved 47: 4 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_47, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_47, range, value)
 end
 
 -- Dissect: Waiver Flags
@@ -4412,7 +4697,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.dissect = function(
   local range = buffer(offset, size)
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.waiver_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.waiver_flags, range, display)
 
   if show.structs then
     lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.bits(range, value, packet, element)
@@ -4421,7 +4706,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags.dissect = function(
   return offset + size, value
 end
 
--- Rfq Execution Report Message
+-- ***********************************************************************
+-- Rfq Execution Report Message: Allows the system to notify the Requester and the Market Maker
+-- about a trade or the status of the quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_message = {}
 
 -- Size: Rfq Execution Report Message
@@ -4571,12 +4859,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_report_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4585,7 +4873,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_execution_report_message.dis
   end
 end
 
--- Quote Response Message
+-- ***********************************************************************
+-- Quote Response Message: Carries an RFQ response. Sent by the Requester to execute or cancel an
+-- RFQ Quote, and by the server to report quote and RFQ status.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_response_message = {}
 
 -- Size: Quote Response Message
@@ -4671,12 +4962,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_response_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4685,7 +4976,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_response_message.dissect =
   end
 end
 
--- Quote Ack Message
+-- ***********************************************************************
+-- Quote Ack Message: Allows the server to acknowledge a new or modified RFQ Quote to the Market
+-- Maker.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_message = {}
 
 -- Size: Quote Ack Message
@@ -4743,12 +5037,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_ack_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4757,7 +5051,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_ack_message.dissect = func
   end
 end
 
--- Party Role Qualifiers
+-- ***********************************************************************
+-- Party Role Qualifiers: Further qualification for the Client Id, Investment Decision Maker and
+-- Executing Trader identifiers
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers = {}
 
 -- Size: Party Role Qualifiers
@@ -4784,16 +5081,16 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.bits = function(range, value, packet, parent)
 
   -- Client Id Qualifier: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_id_qualifier, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_id_qualifier, range, value)
 
   -- Investor Information Qualifier: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.investor_information_qualifier, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.investor_information_qualifier, range, value)
 
   -- Executing Trader Qualifier: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executing_trader_qualifier, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.executing_trader_qualifier, range, value)
 
   -- Reserved 67: 2 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_67, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_67, range, value)
 end
 
 -- Dissect: Party Role Qualifiers
@@ -4802,7 +5099,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.dissect = 
   local range = buffer(offset, size)
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.party_role_qualifiers, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.party_role_qualifiers, range, display)
 
   if show.structs then
     lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.bits(range, value, packet, element)
@@ -4811,7 +5108,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.dissect = 
   return offset + size, value
 end
 
--- Mi Fid Flags
+-- ***********************************************************************
+-- Mi Fid Flags: Flags identifying Dea involvement, Algo and liquidity provision activity
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags = {}
 
 -- Size: Mi Fid Flags
@@ -4844,16 +5143,16 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.bits = function(range, value, packet, parent)
 
   -- Dea Flag: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.dea_flag, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.dea_flag, range, value)
 
   -- Liquidity Provision: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.liquidity_provision, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.liquidity_provision, range, value)
 
   -- Algo: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.algo, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.algo, range, value)
 
   -- Reserved 37: 5 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_37, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_37, range, value)
 end
 
 -- Dissect: Mi Fid Flags
@@ -4862,7 +5161,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.dissect = function(
   local range = buffer(offset, size)
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mi_fid_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.mi_fid_flags, range, display)
 
   if show.structs then
     lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.bits(range, value, packet, element)
@@ -4871,7 +5170,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.dissect = function(
   return offset + size, value
 end
 
--- Rfq Quote Message
+-- ***********************************************************************
+-- Rfq Quote Message: Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the
+-- server to deliver the quote to the Requester.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message = {}
 
 -- Size: Rfq Quote Message
@@ -4977,12 +5279,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_quote_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4991,7 +5293,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.dissect = func
   end
 end
 
--- Quote Request Reject Message
+-- ***********************************************************************
+-- Quote Request Reject Message: Rejects an RFQ. Sent by the Market Maker to reject, and by the
+-- server to reject or to relay a Market Maker rejection.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_reject_message = {}
 
 -- Size: Quote Request Reject Message
@@ -5057,12 +5362,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_reject_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5071,7 +5376,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_reject_message.dis
   end
 end
 
--- Quote Status Report Message
+-- ***********************************************************************
+-- Quote Status Report Message: Allows the server to communicate the status of the RFQ to the
+-- Requester.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status_report_message = {}
 
 -- Size: Quote Status Report Message
@@ -5145,12 +5453,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_status_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_status_report_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5159,7 +5467,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_status_report_message.diss
   end
 end
 
--- Quote Request Message
+-- ***********************************************************************
+-- Quote Request Message: Carries a Request For Quote. Sent by the Requester to submit an RFQ, and
+-- by the server to deliver it to the Market Maker.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -5297,12 +5608,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_request_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5311,7 +5622,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.dissect = 
   end
 end
 
--- Order Mass Cancel Report Message
+-- ***********************************************************************
+-- Order Mass Cancel Report Message: Indicates that a mass order cancel request was accepted or
+-- rejected.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_report_message = {}
 
 -- Size: Order Mass Cancel Report Message
@@ -5373,12 +5687,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_report_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5387,7 +5701,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_report_message
   end
 end
 
--- Order Cancel Reject Message
+-- ***********************************************************************
+-- Order Cancel Reject Message: Indicates that an order cancel request or order cancel/replace
+-- request has been rejected.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_reject_message = {}
 
 -- Size: Order Cancel Reject Message
@@ -5437,12 +5754,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_reject_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5451,7 +5768,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_reject_message.diss
   end
 end
 
--- Waiver Flags Post Trade Flags
+-- ***********************************************************************
+-- Waiver Flags Post Trade Flags: Pre-trade waiver and post trade flags
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags = {}
 
 -- Size: Waiver Flags Post Trade Flags
@@ -5484,25 +5803,25 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.bits = function(range, value, packet, parent)
 
   -- Reserved Bit 0: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_0, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_0, range, value)
 
   -- Clse: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.clse, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.clse, range, value)
 
   -- Reserved Bit 2: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_2, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_2, range, value)
 
   -- Ilqd: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ilqd, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.ilqd, range, value)
 
   -- Reserved Bit 4: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_4, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_bit_4, range, value)
 
   -- Rfpt: 1 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfpt, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfpt, range, value)
 
   -- Reserved 67: 2 Bit
-  parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_67, range, value)
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_67, range, value)
 end
 
 -- Dissect: Waiver Flags Post Trade Flags
@@ -5511,7 +5830,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.di
   local range = buffer(offset, size)
   local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.parse(range)
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.waiver_flags_post_trade_flags, range, display)
+  local element = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.waiver_flags_post_trade_flags, range, display)
 
   if show.structs then
     lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.bits(range, value, packet, element)
@@ -5520,7 +5839,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.waiver_flags_post_trade_flags.di
   return offset + size, value
 end
 
--- Execution Report Message
+-- ***********************************************************************
+-- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
+-- cancel/replaced, restated or suspended, or a trade cancel.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_message = {}
 
 -- Size: Execution Report Message
@@ -5670,12 +5992,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5684,7 +6006,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_message.dissect
   end
 end
 
--- Order Mass Cancel Request Message
+-- ***********************************************************************
+-- Order Mass Cancel Request Message: Allows the client to mass cancel live orders, optionally
+-- scoped to an instrument or a segment.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_message = {}
 
 -- Size: Order Mass Cancel Request Message
@@ -5746,12 +6071,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_mass_cancel_request_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5760,7 +6085,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_mass_cancel_request_messag
   end
 end
 
--- Order Cancel Request Message
+-- ***********************************************************************
+-- Order Cancel Request Message: Allows the client to cancel a live order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -5822,12 +6149,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_request_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5836,7 +6163,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_request_message.dis
   end
 end
 
--- Order Cancel Replace Request Message
+-- ***********************************************************************
+-- Order Cancel Replace Request Message: Allows the client to cancel or replace a live order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_replace_request_message = {}
 
 -- Size: Order Cancel Replace Request Message
@@ -5942,12 +6271,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_cancel_replace_request_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5956,7 +6285,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_cancel_replace_request_mes
   end
 end
 
--- New Quote Message
+-- ***********************************************************************
+-- New Quote Message: Allows the client to submit and update a quote.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_message = {}
 
 -- Size: New Quote Message
@@ -6042,12 +6373,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_quote_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6056,7 +6387,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_quote_message.dissect = func
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: Allows the client to submit a new order.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_message = {}
 
 -- Size: New Order Message
@@ -6198,12 +6531,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_order_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6212,7 +6545,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_order_message.dissect = func
   end
 end
 
--- System Status Message
+-- ***********************************************************************
+-- System Status Message: Indicates service non availability of a partition, disseminated on the
+-- recovery and realtime channels.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.system_status_message = {}
 
 -- Size: System Status Message
@@ -6242,12 +6578,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.system_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.system_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.system_status_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.system_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.system_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6256,7 +6592,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.system_status_message.dissect = 
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Used to reject a message that does not comply with the Native Trading Gateway
+-- messaging protocol.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_message = {}
 
 -- Size: Reject Message
@@ -6294,12 +6633,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6308,7 +6647,10 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_message.dissect = functio
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Allows the client and server to exercise the communication line during periods
+-- of inactivity and verify that the interfaces at each end are available.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -6325,7 +6667,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.heartbeat_message.dissect = func
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Allows the client and server to terminate a session.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logout_message = {}
 
 -- Size: Logout Message
@@ -6351,12 +6695,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logout_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6365,7 +6709,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.logout_message.dissect = functio
   end
 end
 
--- Logon Reply Message
+-- ***********************************************************************
+-- Logon Reply Message: Allows the server to acknowledge a client's Logon.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_reply_message = {}
 
 -- Size: Logon Reply Message
@@ -6395,12 +6741,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logon_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6409,7 +6755,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_reply_message.dissect = fu
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Allows the client and server to establish a session.
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_message = {}
 
 -- Size: Logon Message
@@ -6447,12 +6795,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.logon_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6461,7 +6809,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.logon_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.payload = {}
 
 -- Dispatch: Payload
@@ -6500,7 +6850,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.payload.dissect = function(buffe
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Native Trading Gateway Message Header
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message_header = {}
 
 -- Size: Message Header
@@ -6534,12 +6886,12 @@ end
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message_header, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6548,7 +6900,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message_header.dissect = functio
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Native Trading Gateway Message
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.message = {}
 
 -- Display: Message
@@ -6581,16 +6935,16 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_millennium_nativetradinggateway_ntgi_v21_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6627,7 +6981,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Native Trading Gateway Tcp Message Block
+
 lseg_millennium_nativetradinggateway_ntgi_v21_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6686,7 +7042,7 @@ function omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.dissector(buffer, p
   packet.cols.protocol = omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2, buffer(), omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2, buffer(), omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.description, "("..buffer:len().." Bytes)")
   return lseg_millennium_nativetradinggateway_ntgi_v21_2.packet.dissect(buffer, packet, protocol)
 end
 

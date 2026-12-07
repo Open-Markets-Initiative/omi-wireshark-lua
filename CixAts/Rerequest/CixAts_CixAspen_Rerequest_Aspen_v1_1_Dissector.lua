@@ -58,10 +58,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- CixAts CixAspen Rerequest Aspen 1.1 Fields
 -----------------------------------------------------------------------
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages requested
+
 cixats_cixaspen_rerequest_aspen_v1_1.count = {}
 
 -- Size: Count
@@ -82,12 +98,14 @@ cixats_cixaspen_rerequest_aspen_v1_1.count.dissect = function(buffer, offset, pa
   local value = cixats_cixaspen_rerequest_aspen_v1_1.count.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.count, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Identifier
+-- ***********************************************************************
+-- Feed Identifier: Must match Feed Identifier of rerequest server
+
 cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier = {}
 
 -- Size: Feed Identifier
@@ -117,12 +135,14 @@ cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.dissect = function(buffer, 
   local value = cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.feed_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.feed_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Day Identifier
+-- ***********************************************************************
+-- Market Day Identifier: Must match current Market Day Identifier
+
 cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier = {}
 
 -- Size: Market Day Identifier
@@ -142,25 +162,27 @@ cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
+    local item = tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
     item:add_proto_expert_info(omi_cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence number for the first requested message
+
 cixats_cixaspen_rerequest_aspen_v1_1.sequence = {}
 
 -- Size: Sequence
@@ -181,7 +203,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.sequence.dissect = function(buffer, offset,
   local value = cixats_cixaspen_rerequest_aspen_v1_1.sequence.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.sequence, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
@@ -191,7 +213,9 @@ end
 -- Dissect CixAts CixAspen Rerequest Aspen 1.1
 -----------------------------------------------------------------------
 
--- Rerequest Header
+-- ***********************************************************************
+-- Rerequest Header: Aspen Udp rerequest header
+
 cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header = {}
 
 -- Size: Rerequest Header
@@ -229,12 +253,12 @@ end
 cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.rerequest_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.rerequest_header, buffer(offset, 0))
     local index = cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -243,7 +267,9 @@ cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aspen Udp Rerequest Packet
+
 cixats_cixaspen_rerequest_aspen_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -276,7 +302,7 @@ function omi_cixats_cixaspen_rerequest_aspen_v1_1.dissector(buffer, packet, pare
   packet.cols.protocol = omi_cixats_cixaspen_rerequest_aspen_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1, buffer(), omi_cixats_cixaspen_rerequest_aspen_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cixats_cixaspen_rerequest_aspen_v1_1, buffer(), omi_cixats_cixaspen_rerequest_aspen_v1_1.description, "("..buffer:len().." Bytes)")
   return cixats_cixaspen_rerequest_aspen_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

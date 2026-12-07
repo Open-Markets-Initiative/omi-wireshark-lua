@@ -154,6 +154,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -170,7 +184,9 @@ end
 -- Cme Globex Derived Sbe 12.0 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Side
+-- ***********************************************************************
+-- Aggressor Side: Indicates which side is aggressor of the trade
+
 cme_globex_derived_sbe_v12_0.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -201,12 +217,14 @@ cme_globex_derived_sbe_v12_0.aggressor_side.dissect = function(buffer, offset, p
   local value = cme_globex_derived_sbe_v12_0.aggressor_side.parse(range)
   local display = cme_globex_derived_sbe_v12_0.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 cme_globex_derived_sbe_v12_0.block_length = {}
 
 -- Size: Block Length
@@ -227,12 +245,14 @@ cme_globex_derived_sbe_v12_0.block_length.dissect = function(buffer, offset, pac
   local value = cme_globex_derived_sbe_v12_0.block_length.parse(range)
   local display = cme_globex_derived_sbe_v12_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoding Type
+
 cme_globex_derived_sbe_v12_0.encoding_type = {}
 
 -- Size: Encoding Type
@@ -257,12 +277,14 @@ cme_globex_derived_sbe_v12_0.encoding_type.dissect = function(buffer, offset, pa
   local value = cme_globex_derived_sbe_v12_0.encoding_type.parse(range)
   local display = cme_globex_derived_sbe_v12_0.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Instrument Full Name
+-- ***********************************************************************
+-- Financial Instrument Full Name: Financial instrument long name
+
 cme_globex_derived_sbe_v12_0.financial_instrument_full_name = {}
 
 -- Size: Financial Instrument Full Name
@@ -296,12 +318,14 @@ cme_globex_derived_sbe_v12_0.financial_instrument_full_name.dissect = function(b
 
   local display = cme_globex_derived_sbe_v12_0.financial_instrument_full_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.financial_instrument_full_name, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.financial_instrument_full_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Guid
+-- ***********************************************************************
+-- Instrument Guid: External unique instrument ID
+
 cme_globex_derived_sbe_v12_0.instrument_guid = {}
 
 -- Size: Instrument Guid
@@ -322,12 +346,14 @@ cme_globex_derived_sbe_v12_0.instrument_guid.dissect = function(buffer, offset, 
   local value = cme_globex_derived_sbe_v12_0.instrument_guid.parse(range)
   local display = cme_globex_derived_sbe_v12_0.instrument_guid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.instrument_guid, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.instrument_guid, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Market Data entry price
+
 cme_globex_derived_sbe_v12_0.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -354,12 +380,14 @@ cme_globex_derived_sbe_v12_0.md_entry_px.dissect = function(buffer, offset, pack
   local value = cme_globex_derived_sbe_v12_0.md_entry_px.translate(raw)
   local display = cme_globex_derived_sbe_v12_0.md_entry_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Market Data entry size
+
 cme_globex_derived_sbe_v12_0.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -385,12 +413,15 @@ cme_globex_derived_sbe_v12_0.md_entry_size.dissect = function(buffer, offset, pa
   local value = cme_globex_derived_sbe_v12_0.md_entry_size.parse(range)
   local display = cme_globex_derived_sbe_v12_0.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Time
+-- ***********************************************************************
+-- Md Entry Time: Time of the last market event that contributed to element calculation or
+-- publication
+
 cme_globex_derived_sbe_v12_0.md_entry_time = {}
 
 -- Size: Md Entry Time
@@ -411,12 +442,14 @@ cme_globex_derived_sbe_v12_0.md_entry_time.dissect = function(buffer, offset, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Packet Sequence Number
+
 cme_globex_derived_sbe_v12_0.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -437,12 +470,14 @@ cme_globex_derived_sbe_v12_0.message_sequence_number.dissect = function(buffer, 
   local value = cme_globex_derived_sbe_v12_0.message_sequence_number.parse(range)
   local display = cme_globex_derived_sbe_v12_0.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Size
+
 cme_globex_derived_sbe_v12_0.message_size = {}
 
 -- Size: Message Size
@@ -463,12 +498,14 @@ cme_globex_derived_sbe_v12_0.message_size.dissect = function(buffer, offset, pac
   local value = cme_globex_derived_sbe_v12_0.message_size.parse(range)
   local display = cme_globex_derived_sbe_v12_0.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.message_size, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 cme_globex_derived_sbe_v12_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -489,12 +526,15 @@ cme_globex_derived_sbe_v12_0.num_in_group.dissect = function(buffer, offset, pac
   local value = cme_globex_derived_sbe_v12_0.num_in_group.parse(range)
   local display = cme_globex_derived_sbe_v12_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Settl Flag
+-- ***********************************************************************
+-- Open Close Settl Flag: Previous day elements, Global or Regional, will contain the value 4 -
+-- entry from previous business date
+
 cme_globex_derived_sbe_v12_0.open_close_settl_flag = {}
 
 -- Size: Open Close Settl Flag
@@ -520,12 +560,14 @@ cme_globex_derived_sbe_v12_0.open_close_settl_flag.dissect = function(buffer, of
   local value = cme_globex_derived_sbe_v12_0.open_close_settl_flag.parse(range)
   local display = cme_globex_derived_sbe_v12_0.open_close_settl_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.open_close_settl_flag, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.open_close_settl_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Packet Sequence Number
+
 cme_globex_derived_sbe_v12_0.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -546,12 +588,14 @@ cme_globex_derived_sbe_v12_0.packet_sequence_number.dissect = function(buffer, o
   local value = cme_globex_derived_sbe_v12_0.packet_sequence_number.parse(range)
   local display = cme_globex_derived_sbe_v12_0.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Id
+
 cme_globex_derived_sbe_v12_0.schema_id = {}
 
 -- Size: Schema Id
@@ -576,12 +620,14 @@ cme_globex_derived_sbe_v12_0.schema_id.dissect = function(buffer, offset, packet
   local value = cme_globex_derived_sbe_v12_0.schema_id.parse(range)
   local display = cme_globex_derived_sbe_v12_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: SecurityID as referenced in MDP3 and Ilink3 protocols
+
 cme_globex_derived_sbe_v12_0.security_id = {}
 
 -- Size: Security Id
@@ -602,12 +648,14 @@ cme_globex_derived_sbe_v12_0.security_id.dissect = function(buffer, offset, pack
   local value = cme_globex_derived_sbe_v12_0.security_id.parse(range)
   local display = cme_globex_derived_sbe_v12_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Trading Event
+-- ***********************************************************************
+-- Security Trading Event: Signals the start of the next Global day or a Global day roll
+
 cme_globex_derived_sbe_v12_0.security_trading_event = {}
 
 -- Size: Security Trading Event
@@ -632,12 +680,14 @@ cme_globex_derived_sbe_v12_0.security_trading_event.dissect = function(buffer, o
   local value = cme_globex_derived_sbe_v12_0.security_trading_event.parse(range)
   local display = cme_globex_derived_sbe_v12_0.security_trading_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.security_trading_event, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.security_trading_event, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Packet Sending Time
+
 cme_globex_derived_sbe_v12_0.sending_time = {}
 
 -- Size: Sending Time
@@ -658,12 +708,14 @@ cme_globex_derived_sbe_v12_0.sending_time.dissect = function(buffer, offset, pac
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spectrum Md Entry Type
+-- ***********************************************************************
+-- Spectrum Md Entry Type: Market Data entry type, identifies the element
+
 cme_globex_derived_sbe_v12_0.spectrum_md_entry_type = {}
 
 -- Size: Spectrum Md Entry Type
@@ -701,12 +753,14 @@ cme_globex_derived_sbe_v12_0.spectrum_md_entry_type.dissect = function(buffer, o
 
   local display = cme_globex_derived_sbe_v12_0.spectrum_md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.spectrum_md_entry_type, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.spectrum_md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Unique instrument symbol
+
 cme_globex_derived_sbe_v12_0.symbol = {}
 
 -- Size: Symbol
@@ -740,12 +794,14 @@ cme_globex_derived_sbe_v12_0.symbol.dissect = function(buffer, offset, packet, p
 
   local display = cme_globex_derived_sbe_v12_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tcp Sending Time
+-- ***********************************************************************
+-- Tcp Sending Time: Packet Sending Time
+
 cme_globex_derived_sbe_v12_0.tcp_sending_time = {}
 
 -- Size: Tcp Sending Time
@@ -766,12 +822,14 @@ cme_globex_derived_sbe_v12_0.tcp_sending_time.dissect = function(buffer, offset,
   local value = cme_globex_derived_sbe_v12_0.tcp_sending_time.parse(range)
   local display = cme_globex_derived_sbe_v12_0.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.tcp_sending_time, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.tcp_sending_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 cme_globex_derived_sbe_v12_0.template_id = {}
 
 -- Size: Template Id
@@ -801,12 +859,14 @@ cme_globex_derived_sbe_v12_0.template_id.dissect = function(buffer, offset, pack
   local value = cme_globex_derived_sbe_v12_0.template_id.parse(range)
   local display = cme_globex_derived_sbe_v12_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ticker Md Entry Type
+-- ***********************************************************************
+-- Ticker Md Entry Type: Market Data entry type, identifies the element
+
 cme_globex_derived_sbe_v12_0.ticker_md_entry_type = {}
 
 -- Size: Ticker Md Entry Type
@@ -874,12 +934,16 @@ cme_globex_derived_sbe_v12_0.ticker_md_entry_type.dissect = function(buffer, off
 
   local display = cme_globex_derived_sbe_v12_0.ticker_md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.ticker_md_entry_type, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.ticker_md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The associated region market hours considered for the calculation of the
+-- element. The element is calculated from market events occurring during the region's open-close
+-- hours
+
 cme_globex_derived_sbe_v12_0.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -922,12 +986,14 @@ cme_globex_derived_sbe_v12_0.trading_session_id.dissect = function(buffer, offse
   local value = cme_globex_derived_sbe_v12_0.trading_session_id.parse(range)
   local display = cme_globex_derived_sbe_v12_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Publication event time, sent in number of nanoseconds since Unix epoch
+
 cme_globex_derived_sbe_v12_0.transact_time = {}
 
 -- Size: Transact Time
@@ -948,12 +1014,14 @@ cme_globex_derived_sbe_v12_0.transact_time.dissect = function(buffer, offset, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Version
+
 cme_globex_derived_sbe_v12_0.version = {}
 
 -- Size: Version
@@ -978,7 +1046,7 @@ cme_globex_derived_sbe_v12_0.version.dissect = function(buffer, offset, packet, 
   local value = cme_globex_derived_sbe_v12_0.version.parse(range)
   local display = cme_globex_derived_sbe_v12_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.version, range, value, display)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -988,7 +1056,9 @@ end
 -- Dissect Cme Globex Derived Sbe 12.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Global Day Roll
+
 cme_globex_derived_sbe_v12_0.global_day_roll = {}
 
 -- Size: Global Day Roll
@@ -1018,12 +1088,12 @@ end
 cme_globex_derived_sbe_v12_0.global_day_roll.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.global_day_roll, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.global_day_roll, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.global_day_roll.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.global_day_roll.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1032,7 +1102,9 @@ cme_globex_derived_sbe_v12_0.global_day_roll.dissect = function(buffer, offset, 
   end
 end
 
--- Snapshot Refresh Ticker Group
+-- ***********************************************************************
+-- Snapshot Refresh Ticker Group: Number of entries in Market Data message
+
 cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group = {}
 
 -- Size: Snapshot Refresh Ticker Group
@@ -1056,8 +1128,8 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group.fields = function(buf
 
   -- Implicit Snapshot Refresh Ticker Group Index
   if snapshot_refresh_ticker_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_group_index, snapshot_refresh_ticker_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_group_index, snapshot_refresh_ticker_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Ticker Md Entry Type: TickerEntryType
@@ -1088,12 +1160,12 @@ end
 cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group.dissect = function(buffer, offset, packet, parent, snapshot_refresh_ticker_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_group, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group.fields(buffer, offset, packet, parent, snapshot_refresh_ticker_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1102,7 +1174,9 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_group.dissect = function(bu
   end
 end
 
--- Group Size
+-- ***********************************************************************
+-- Group Size: Repeating group dimensions
+
 cme_globex_derived_sbe_v12_0.group_size = {}
 
 -- Size: Group Size
@@ -1132,12 +1206,12 @@ end
 cme_globex_derived_sbe_v12_0.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.group_size, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1146,7 +1220,9 @@ cme_globex_derived_sbe_v12_0.group_size.dissect = function(buffer, offset, packe
   end
 end
 
--- Snapshot Refresh Ticker Groups
+-- ***********************************************************************
+-- Snapshot Refresh Ticker Groups: NoMDEntries Block
+
 cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_groups = {}
 
 -- Calculate size of: Snapshot Refresh Ticker Groups
@@ -1189,12 +1265,12 @@ end
 cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_ticker_groups, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1203,7 +1279,9 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_ticker_groups.dissect = function(b
   end
 end
 
--- Match Event Indicator
+-- ***********************************************************************
+-- Match Event Indicator: EventIndicator bit set
+
 cme_globex_derived_sbe_v12_0.match_event_indicator = {}
 
 -- Size: Match Event Indicator
@@ -1232,13 +1310,13 @@ end
 cme_globex_derived_sbe_v12_0.match_event_indicator.bits = function(range, value, packet, parent)
 
   -- Unused Bits 1 To 6: 6 Bit
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.unused_bits_1_to_6, range, value)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.unused_bits_1_to_6, range, value)
 
   -- Recovery Message: 1 Bit
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.recovery_message, range, value)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.recovery_message, range, value)
 
   -- End Of Event: 1 Bit
-  parent:add(omi_cme_globex_derived_sbe_v12_0.fields.end_of_event, range, value)
+  tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.end_of_event, range, value)
 end
 
 -- Dissect: Match Event Indicator
@@ -1247,7 +1325,7 @@ cme_globex_derived_sbe_v12_0.match_event_indicator.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = cme_globex_derived_sbe_v12_0.match_event_indicator.parse(range)
   local display = cme_globex_derived_sbe_v12_0.match_event_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.match_event_indicator, range, display)
+  local element = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.match_event_indicator, range, display)
 
   if show.structs then
     cme_globex_derived_sbe_v12_0.match_event_indicator.bits(range, value, packet, element)
@@ -1256,7 +1334,9 @@ cme_globex_derived_sbe_v12_0.match_event_indicator.dissect = function(buffer, of
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Md Snapshot Refresh Ticker
+
 cme_globex_derived_sbe_v12_0.md_snapshot_refresh_ticker = {}
 
 -- Calculate size of: Md Snapshot Refresh Ticker
@@ -1317,12 +1397,12 @@ end
 cme_globex_derived_sbe_v12_0.md_snapshot_refresh_ticker.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_snapshot_refresh_ticker, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_snapshot_refresh_ticker, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.md_snapshot_refresh_ticker.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.md_snapshot_refresh_ticker.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1331,7 +1411,9 @@ cme_globex_derived_sbe_v12_0.md_snapshot_refresh_ticker.dissect = function(buffe
   end
 end
 
--- Snapshot Refresh Spectrum Group
+-- ***********************************************************************
+-- Snapshot Refresh Spectrum Group: Number of entries in Market Data message
+
 cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group = {}
 
 -- Size: Snapshot Refresh Spectrum Group
@@ -1352,8 +1434,8 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group.fields = function(b
 
   -- Implicit Snapshot Refresh Spectrum Group Index
   if snapshot_refresh_spectrum_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_group_index, snapshot_refresh_spectrum_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_group_index, snapshot_refresh_spectrum_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Spectrum Md Entry Type: SpectrumEntryType
@@ -1375,12 +1457,12 @@ end
 cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group.dissect = function(buffer, offset, packet, parent, snapshot_refresh_spectrum_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_group, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group.fields(buffer, offset, packet, parent, snapshot_refresh_spectrum_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1389,7 +1471,9 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_group.dissect = function(
   end
 end
 
--- Snapshot Refresh Spectrum Groups
+-- ***********************************************************************
+-- Snapshot Refresh Spectrum Groups: NoMDEntries Block
+
 cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_groups = {}
 
 -- Calculate size of: Snapshot Refresh Spectrum Groups
@@ -1432,12 +1516,12 @@ end
 cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.snapshot_refresh_spectrum_groups, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1446,7 +1530,9 @@ cme_globex_derived_sbe_v12_0.snapshot_refresh_spectrum_groups.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Md Snapshot Refresh Spectrum
+
 cme_globex_derived_sbe_v12_0.md_snapshot_refresh_spectrum = {}
 
 -- Calculate size of: Md Snapshot Refresh Spectrum
@@ -1507,12 +1593,12 @@ end
 cme_globex_derived_sbe_v12_0.md_snapshot_refresh_spectrum.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_snapshot_refresh_spectrum, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_snapshot_refresh_spectrum, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.md_snapshot_refresh_spectrum.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.md_snapshot_refresh_spectrum.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1521,7 +1607,9 @@ cme_globex_derived_sbe_v12_0.md_snapshot_refresh_spectrum.dissect = function(buf
   end
 end
 
--- Incremental Refresh Ticker Group
+-- ***********************************************************************
+-- Incremental Refresh Ticker Group: Number of entries in Market Data message
+
 cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group = {}
 
 -- Size: Incremental Refresh Ticker Group
@@ -1549,8 +1637,8 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group.fields = function(
 
   -- Implicit Incremental Refresh Ticker Group Index
   if incremental_refresh_ticker_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_group_index, incremental_refresh_ticker_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_group_index, incremental_refresh_ticker_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Ticker Md Entry Type: TickerEntryType
@@ -1593,12 +1681,12 @@ end
 cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_ticker_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_group, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group.fields(buffer, offset, packet, parent, incremental_refresh_ticker_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1607,7 +1695,9 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_group.dissect = function
   end
 end
 
--- Incremental Refresh Ticker Groups
+-- ***********************************************************************
+-- Incremental Refresh Ticker Groups: NoMDEntries Block
+
 cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_groups = {}
 
 -- Calculate size of: Incremental Refresh Ticker Groups
@@ -1650,12 +1740,12 @@ end
 cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_ticker_groups, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1664,7 +1754,9 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_ticker_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Md Incremental Refresh Ticker
+
 cme_globex_derived_sbe_v12_0.md_incremental_refresh_ticker = {}
 
 -- Calculate size of: Md Incremental Refresh Ticker
@@ -1705,12 +1797,12 @@ end
 cme_globex_derived_sbe_v12_0.md_incremental_refresh_ticker.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_incremental_refresh_ticker, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_incremental_refresh_ticker, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.md_incremental_refresh_ticker.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.md_incremental_refresh_ticker.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1719,7 +1811,9 @@ cme_globex_derived_sbe_v12_0.md_incremental_refresh_ticker.dissect = function(bu
   end
 end
 
--- Incremental Refresh Spectrum Group
+-- ***********************************************************************
+-- Incremental Refresh Spectrum Group: Number of entries in Market Data message
+
 cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group = {}
 
 -- Size: Incremental Refresh Spectrum Group
@@ -1744,8 +1838,8 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group.fields = functio
 
   -- Implicit Incremental Refresh Spectrum Group Index
   if incremental_refresh_spectrum_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_group_index, incremental_refresh_spectrum_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_group_index, incremental_refresh_spectrum_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Spectrum Md Entry Type: SpectrumEntryType
@@ -1779,12 +1873,12 @@ end
 cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_spectrum_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_group, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group.fields(buffer, offset, packet, parent, incremental_refresh_spectrum_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1793,7 +1887,9 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_group.dissect = functi
   end
 end
 
--- Incremental Refresh Spectrum Groups
+-- ***********************************************************************
+-- Incremental Refresh Spectrum Groups: NoMDEntries Block
+
 cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_groups = {}
 
 -- Calculate size of: Incremental Refresh Spectrum Groups
@@ -1836,12 +1932,12 @@ end
 cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.incremental_refresh_spectrum_groups, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1850,7 +1946,9 @@ cme_globex_derived_sbe_v12_0.incremental_refresh_spectrum_groups.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Md Incremental Refresh Spectrum
+
 cme_globex_derived_sbe_v12_0.md_incremental_refresh_spectrum = {}
 
 -- Calculate size of: Md Incremental Refresh Spectrum
@@ -1891,12 +1989,12 @@ end
 cme_globex_derived_sbe_v12_0.md_incremental_refresh_spectrum.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.md_incremental_refresh_spectrum, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.md_incremental_refresh_spectrum, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.md_incremental_refresh_spectrum.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.md_incremental_refresh_spectrum.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1905,7 +2003,9 @@ cme_globex_derived_sbe_v12_0.md_incremental_refresh_spectrum.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Admin Heartbeat
+
 cme_globex_derived_sbe_v12_0.admin_heartbeat = {}
 
 -- Display: Admin Heartbeat
@@ -1922,7 +2022,9 @@ cme_globex_derived_sbe_v12_0.admin_heartbeat.dissect = function(buffer, offset, 
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cme_globex_derived_sbe_v12_0.payload = {}
 
 -- Dispatch: Payload
@@ -1945,7 +2047,9 @@ cme_globex_derived_sbe_v12_0.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- Simple Binary Header
+-- ***********************************************************************
+-- Simple Binary Header: Template ID and length of message root
+
 cme_globex_derived_sbe_v12_0.simple_binary_header = {}
 
 -- Size: Simple Binary Header
@@ -1983,12 +2087,12 @@ end
 cme_globex_derived_sbe_v12_0.simple_binary_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.simple_binary_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.simple_binary_header, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.simple_binary_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.simple_binary_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1997,7 +2101,9 @@ cme_globex_derived_sbe_v12_0.simple_binary_header.dissect = function(buffer, off
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Message Size followed by the Simple Binary Header
+
 cme_globex_derived_sbe_v12_0.message_header = {}
 
 -- Size: Message Header
@@ -2027,12 +2133,12 @@ end
 cme_globex_derived_sbe_v12_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.message_header, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2041,7 +2147,9 @@ cme_globex_derived_sbe_v12_0.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- Tcp Message
+-- ***********************************************************************
+-- Tcp Message: Cme Market Data Message
+
 cme_globex_derived_sbe_v12_0.tcp_message = {}
 
 -- Calculate size of: Tcp Message
@@ -2083,12 +2191,12 @@ end
 cme_globex_derived_sbe_v12_0.tcp_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.tcp_message, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.tcp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.tcp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2097,7 +2205,9 @@ cme_globex_derived_sbe_v12_0.tcp_message.dissect = function(buffer, offset, pack
   end
 end
 
--- Technical Header
+-- ***********************************************************************
+-- Technical Header: Cme Technical Header
+
 cme_globex_derived_sbe_v12_0.technical_header = {}
 
 -- Size: Technical Header
@@ -2131,12 +2241,12 @@ end
 cme_globex_derived_sbe_v12_0.technical_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.technical_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.technical_header, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.technical_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.technical_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2145,7 +2255,9 @@ cme_globex_derived_sbe_v12_0.technical_header.dissect = function(buffer, offset,
   end
 end
 
--- Tcp Frame
+-- ***********************************************************************
+-- Tcp Frame: One technical header framed Cme Sbe message
+
 cme_globex_derived_sbe_v12_0.tcp_frame = {}
 
 -- Display: Tcp Frame
@@ -2175,16 +2287,16 @@ cme_globex_derived_sbe_v12_0.tcp_frame.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.tcp_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.tcp_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_derived_sbe_v12_0.tcp_frame.fields, bounded, offset, packet, parent, size_of_tcp_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_derived_sbe_v12_0.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_derived_sbe_v12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
     end
-    parent:set_len(size_of_tcp_frame)
+    tree.set_len(parent, size_of_tcp_frame)
     local display = cme_globex_derived_sbe_v12_0.tcp_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2221,7 +2333,9 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: Cme Sbe Tcp Packet
+
 cme_globex_derived_sbe_v12_0.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2265,7 +2379,9 @@ cme_globex_derived_sbe_v12_0.tcp_packet.dissect = function(buffer, packet, paren
   return index
 end
 
--- Mdp3 Message
+-- ***********************************************************************
+-- Mdp3 Message: Cme Market Data Message
+
 cme_globex_derived_sbe_v12_0.mdp3_message = {}
 
 -- Display: Mdp3 Message
@@ -2298,16 +2414,16 @@ cme_globex_derived_sbe_v12_0.mdp3_message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.mdp3_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.mdp3_message, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_derived_sbe_v12_0.mdp3_message.fields, bounded, offset, packet, parent, size_of_mdp3_message)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_derived_sbe_v12_0.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_derived_sbe_v12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
     end
-    parent:set_len(size_of_mdp3_message)
+    tree.set_len(parent, size_of_mdp3_message)
     local display = cme_globex_derived_sbe_v12_0.mdp3_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2323,7 +2439,9 @@ cme_globex_derived_sbe_v12_0.mdp3_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Binary Packet Header
+-- ***********************************************************************
+-- Binary Packet Header: Cme Mdp Packet Header
+
 cme_globex_derived_sbe_v12_0.binary_packet_header = {}
 
 -- Size: Binary Packet Header
@@ -2353,12 +2471,12 @@ end
 cme_globex_derived_sbe_v12_0.binary_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_derived_sbe_v12_0.fields.binary_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_derived_sbe_v12_0.fields.binary_packet_header, buffer(offset, 0))
     local index = cme_globex_derived_sbe_v12_0.binary_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_derived_sbe_v12_0.binary_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2367,7 +2485,9 @@ cme_globex_derived_sbe_v12_0.binary_packet_header.dissect = function(buffer, off
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Cme Mdp Packet
+
 cme_globex_derived_sbe_v12_0.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -2434,13 +2554,13 @@ function omi_cme_globex_derived_sbe_v12_0.dissector(buffer, packet, parent)
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_globex_derived_sbe_v12_0, buffer(), omi_cme_globex_derived_sbe_v12_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_globex_derived_sbe_v12_0, buffer(), omi_cme_globex_derived_sbe_v12_0.description, "("..buffer:len().." Bytes)")
     return cme_globex_derived_sbe_v12_0.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_globex_derived_sbe_v12_0, buffer(), omi_cme_globex_derived_sbe_v12_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_globex_derived_sbe_v12_0, buffer(), omi_cme_globex_derived_sbe_v12_0.description, "("..buffer:len().." Bytes)")
     return cme_globex_derived_sbe_v12_0.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

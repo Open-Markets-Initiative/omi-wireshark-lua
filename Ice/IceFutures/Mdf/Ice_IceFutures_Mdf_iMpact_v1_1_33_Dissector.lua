@@ -365,10 +365,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Ice IceFutures Mdf iMpact 1.1.33 Fields
 -----------------------------------------------------------------------
 
--- Agg Bid Qty
+-- ***********************************************************************
+-- Agg Bid Qty: Aggregate bid quantity
+
 ice_icefutures_mdf_impact_v1_1_33.agg_bid_qty = {}
 
 -- Size: Agg Bid Qty
@@ -389,12 +405,14 @@ ice_icefutures_mdf_impact_v1_1_33.agg_bid_qty.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.agg_bid_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.agg_bid_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.agg_bid_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.agg_bid_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Agg Offer Qty
+-- ***********************************************************************
+-- Agg Offer Qty: Aggregate offer quantity
+
 ice_icefutures_mdf_impact_v1_1_33.agg_offer_qty = {}
 
 -- Size: Agg Offer Qty
@@ -415,12 +433,14 @@ ice_icefutures_mdf_impact_v1_1_33.agg_offer_qty.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.agg_offer_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.agg_offer_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.agg_offer_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.agg_offer_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Aggressor Side
+
 ice_icefutures_mdf_impact_v1_1_33.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -461,12 +481,14 @@ ice_icefutures_mdf_impact_v1_1_33.aggressor_side.dissect = function(buffer, offs
 
   local display = ice_icefutures_mdf_impact_v1_1_33.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
--- Allow Options
+-- ***********************************************************************
+-- Allow Options: Indicate if the market supports option markets, ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.allow_options = {}
 
 -- Size: Allow Options
@@ -504,12 +526,14 @@ ice_icefutures_mdf_impact_v1_1_33.allow_options.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.allow_options.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.allow_options, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.allow_options, range, value, display)
 
   return offset + length, value
 end
 
--- Allows Implied
+-- ***********************************************************************
+-- Allows Implied: ‘Y’ indicates this is a spread market, and, implied is allowed in this market
+
 ice_icefutures_mdf_impact_v1_1_33.allows_implied = {}
 
 -- Size: Allows Implied
@@ -547,12 +571,14 @@ ice_icefutures_mdf_impact_v1_1_33.allows_implied.dissect = function(buffer, offs
 
   local display = ice_icefutures_mdf_impact_v1_1_33.allows_implied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.allows_implied, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.allows_implied, range, value, display)
 
   return offset + length, value
 end
 
--- Alt High Price
+-- ***********************************************************************
+-- Alt High Price: High Eris Futures Price
+
 ice_icefutures_mdf_impact_v1_1_33.alt_high_price = {}
 
 -- Size: Alt High Price
@@ -573,12 +599,14 @@ ice_icefutures_mdf_impact_v1_1_33.alt_high_price.dissect = function(buffer, offs
   local value = ice_icefutures_mdf_impact_v1_1_33.alt_high_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.alt_high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_high_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Last Trade Price
+-- ***********************************************************************
+-- Alt Last Trade Price: Last Trade Eris Futures Price
+
 ice_icefutures_mdf_impact_v1_1_33.alt_last_trade_price = {}
 
 -- Size: Alt Last Trade Price
@@ -599,12 +627,14 @@ ice_icefutures_mdf_impact_v1_1_33.alt_last_trade_price.dissect = function(buffer
   local value = ice_icefutures_mdf_impact_v1_1_33.alt_last_trade_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.alt_last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_last_trade_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Low Price
+-- ***********************************************************************
+-- Alt Low Price: Low Eris Futures Price
+
 ice_icefutures_mdf_impact_v1_1_33.alt_low_price = {}
 
 -- Size: Alt Low Price
@@ -625,12 +655,14 @@ ice_icefutures_mdf_impact_v1_1_33.alt_low_price.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.alt_low_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.alt_low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_low_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Price
+-- ***********************************************************************
+-- Alt Price: Eris Futures Price
+
 ice_icefutures_mdf_impact_v1_1_33.alt_price = {}
 
 -- Size: Alt Price
@@ -651,12 +683,14 @@ ice_icefutures_mdf_impact_v1_1_33.alt_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.alt_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.alt_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_price, range, value, display)
 
   return offset + length, value
 end
 
--- Alt Vwap
+-- ***********************************************************************
+-- Alt Vwap: Volume-weighted Average Eris Futures Price
+
 ice_icefutures_mdf_impact_v1_1_33.alt_vwap = {}
 
 -- Size: Alt Vwap
@@ -677,12 +711,14 @@ ice_icefutures_mdf_impact_v1_1_33.alt_vwap.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.alt_vwap.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.alt_vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_vwap, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.alt_vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Aon
+-- ***********************************************************************
+-- Aon: Order is All-Or-None
+
 ice_icefutures_mdf_impact_v1_1_33.aon = {}
 
 -- Size: Aon
@@ -713,12 +749,14 @@ ice_icefutures_mdf_impact_v1_1_33.aon.dissect = function(buffer, offset, packet,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.aon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.aon, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.aon, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Date
+-- ***********************************************************************
+-- Auction Date: Date format
+
 ice_icefutures_mdf_impact_v1_1_33.auction_date = {}
 
 -- Size: Auction Date
@@ -739,12 +777,14 @@ ice_icefutures_mdf_impact_v1_1_33.auction_date.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.auction_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.auction_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.auction_date, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.auction_date, range, value, display)
 
   return offset + length, value
 end
 
--- Auction End Time
+-- ***********************************************************************
+-- Auction End Time: Date time the Auction will end
+
 ice_icefutures_mdf_impact_v1_1_33.auction_end_time = {}
 
 -- Size: Auction End Time
@@ -765,12 +805,14 @@ ice_icefutures_mdf_impact_v1_1_33.auction_end_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Begin Day
+
 ice_icefutures_mdf_impact_v1_1_33.begin_day = {}
 
 -- Size: Begin Day
@@ -791,12 +833,14 @@ ice_icefutures_mdf_impact_v1_1_33.begin_day.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.begin_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.begin_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_day, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_day, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Month
+-- ***********************************************************************
+-- Begin Month: Month range 1-12
+
 ice_icefutures_mdf_impact_v1_1_33.begin_month = {}
 
 -- Size: Begin Month
@@ -817,12 +861,14 @@ ice_icefutures_mdf_impact_v1_1_33.begin_month.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.begin_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.begin_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_month, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_month, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Year
+-- ***********************************************************************
+-- Begin Year: 4 digit year
+
 ice_icefutures_mdf_impact_v1_1_33.begin_year = {}
 
 -- Size: Begin Year
@@ -843,12 +889,14 @@ ice_icefutures_mdf_impact_v1_1_33.begin_year.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.begin_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.begin_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_year, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.begin_year, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Volume
+
 ice_icefutures_mdf_impact_v1_1_33.block_volume = {}
 
 -- Size: Block Volume
@@ -869,12 +917,14 @@ ice_icefutures_mdf_impact_v1_1_33.block_volume.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.block_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.block_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.block_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.block_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Cleared Alias
+-- ***********************************************************************
+-- Cleared Alias: Clearing limit admin related
+
 ice_icefutures_mdf_impact_v1_1_33.cleared_alias = {}
 
 -- Size: Cleared Alias
@@ -908,12 +958,14 @@ ice_icefutures_mdf_impact_v1_1_33.cleared_alias.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.cleared_alias.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.cleared_alias, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.cleared_alias, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.close_price = {}
 
 -- Size: Close Price
@@ -934,12 +986,14 @@ ice_icefutures_mdf_impact_v1_1_33.close_price.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.close_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.close_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Symbol
+
 ice_icefutures_mdf_impact_v1_1_33.contract_symbol = {}
 
 -- Size: Contract Symbol
@@ -973,12 +1027,16 @@ ice_icefutures_mdf_impact_v1_1_33.contract_symbol.dissect = function(buffer, off
 
   local display = ice_icefutures_mdf_impact_v1_1_33.contract_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.contract_symbol, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.contract_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Symbol Extra
+-- ***********************************************************************
+-- Contract Symbol Extra: Extra contract symbol. Some contract symbols might contain more than 35
+-- characters. Clients should append this field to ContractSymbol (Offset 11) to get the complete
+-- contract symbol.
+
 ice_icefutures_mdf_impact_v1_1_33.contract_symbol_extra = {}
 
 -- Size: Contract Symbol Extra
@@ -1012,12 +1070,14 @@ ice_icefutures_mdf_impact_v1_1_33.contract_symbol_extra.dissect = function(buffe
 
   local display = ice_icefutures_mdf_impact_v1_1_33.contract_symbol_extra.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.contract_symbol_extra, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.contract_symbol_extra, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Order Supported
+-- ***********************************************************************
+-- Cross Order Supported: Indicates if Cross Order is supported in the market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.cross_order_supported = {}
 
 -- Size: Cross Order Supported
@@ -1055,12 +1115,14 @@ ice_icefutures_mdf_impact_v1_1_33.cross_order_supported.dissect = function(buffe
 
   local display = ice_icefutures_mdf_impact_v1_1_33.cross_order_supported.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.cross_order_supported, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.cross_order_supported, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The currency that the market is traded on.
+
 ice_icefutures_mdf_impact_v1_1_33.currency = {}
 
 -- Size: Currency
@@ -1094,12 +1156,16 @@ ice_icefutures_mdf_impact_v1_1_33.currency.dissect = function(buffer, offset, pa
 
   local display = ice_icefutures_mdf_impact_v1_1_33.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.currency, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Price Denominator
+-- ***********************************************************************
+-- Deal Price Denominator: Denominator for the deal price fields in the market. For most markets,
+-- this is the same as OrderPriceDenominator. However, it could be different for some crack or
+-- spread markets.
+
 ice_icefutures_mdf_impact_v1_1_33.deal_price_denominator = {}
 
 -- Size: Deal Price Denominator
@@ -1130,12 +1196,14 @@ ice_icefutures_mdf_impact_v1_1_33.deal_price_denominator.dissect = function(buff
 
   local display = ice_icefutures_mdf_impact_v1_1_33.deal_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.deal_price_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.deal_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delivery Begin Date Time
+
 ice_icefutures_mdf_impact_v1_1_33.delivery_begin_date_time = {}
 
 -- Size: Delivery Begin Date Time
@@ -1156,12 +1224,14 @@ ice_icefutures_mdf_impact_v1_1_33.delivery_begin_date_time.dissect = function(bu
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delivery End Date Time
+
 ice_icefutures_mdf_impact_v1_1_33.delivery_end_date_time = {}
 
 -- Size: Delivery End Date Time
@@ -1182,12 +1252,15 @@ ice_icefutures_mdf_impact_v1_1_33.delivery_end_date_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: Apply 2 as the denominator to get the real value. For example, delta of 3.00 will be sent
+-- as 300.
+
 ice_icefutures_mdf_impact_v1_1_33.delta = {}
 
 -- Size: Delta
@@ -1214,12 +1287,15 @@ ice_icefutures_mdf_impact_v1_1_33.delta.dissect = function(buffer, offset, packe
   local value = ice_icefutures_mdf_impact_v1_1_33.delta.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_33.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.delta, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: The auction runs twice daily at 10:30am and 3:00pm London time. The values
+-- disseminated via this field are: ‘GOLD_1030’, ‘GOLD_1500’
+
 ice_icefutures_mdf_impact_v1_1_33.description = {}
 
 -- Size: Description
@@ -1253,12 +1329,14 @@ ice_icefutures_mdf_impact_v1_1_33.description.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.description, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.description, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efp Volume
+
 ice_icefutures_mdf_impact_v1_1_33.efp_volume = {}
 
 -- Size: Efp Volume
@@ -1279,12 +1357,14 @@ ice_icefutures_mdf_impact_v1_1_33.efp_volume.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.efp_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.efp_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.efp_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.efp_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efs Volume
+
 ice_icefutures_mdf_impact_v1_1_33.efs_volume = {}
 
 -- Size: Efs Volume
@@ -1305,12 +1385,14 @@ ice_icefutures_mdf_impact_v1_1_33.efs_volume.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.efs_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.efs_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.efs_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.efs_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Day
+
 ice_icefutures_mdf_impact_v1_1_33.end_day = {}
 
 -- Size: End Day
@@ -1331,12 +1413,14 @@ ice_icefutures_mdf_impact_v1_1_33.end_day.dissect = function(buffer, offset, pac
   local value = ice_icefutures_mdf_impact_v1_1_33.end_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.end_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_day, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_day, range, value, display)
 
   return offset + length, value
 end
 
--- End Month
+-- ***********************************************************************
+-- End Month: Month range 1-12
+
 ice_icefutures_mdf_impact_v1_1_33.end_month = {}
 
 -- Size: End Month
@@ -1357,12 +1441,14 @@ ice_icefutures_mdf_impact_v1_1_33.end_month.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.end_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.end_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_month, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_month, range, value, display)
 
   return offset + length, value
 end
 
--- End Year
+-- ***********************************************************************
+-- End Year: 4 digit year
+
 ice_icefutures_mdf_impact_v1_1_33.end_year = {}
 
 -- Size: End Year
@@ -1383,12 +1469,14 @@ ice_icefutures_mdf_impact_v1_1_33.end_year.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.end_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.end_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_year, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_year, range, value, display)
 
   return offset + length, value
 end
 
--- Eur Price
+-- ***********************************************************************
+-- Eur Price: Obsolete. The price will be published via the Fixing Indicative Price Message.
+
 ice_icefutures_mdf_impact_v1_1_33.eur_price = {}
 
 -- Size: Eur Price
@@ -1409,12 +1497,14 @@ ice_icefutures_mdf_impact_v1_1_33.eur_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.eur_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.eur_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.eur_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.eur_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+
 ice_icefutures_mdf_impact_v1_1_33.event_code = {}
 
 -- Size: Event Code
@@ -1455,12 +1545,14 @@ ice_icefutures_mdf_impact_v1_1_33.event_code.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.event_code, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: ‘A’ – Implication Disabled for the Market
+
 ice_icefutures_mdf_impact_v1_1_33.event_type = {}
 
 -- Size: Event Type
@@ -1495,12 +1587,14 @@ ice_icefutures_mdf_impact_v1_1_33.event_type.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.event_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Silo
+-- ***********************************************************************
+-- Exchange Silo: Exchange silo code for the market.
+
 ice_icefutures_mdf_impact_v1_1_33.exchange_silo = {}
 
 -- Size: Exchange Silo
@@ -1541,12 +1635,14 @@ ice_icefutures_mdf_impact_v1_1_33.exchange_silo.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.exchange_silo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.exchange_silo, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.exchange_silo, range, value, display)
 
   return offset + length, value
 end
 
--- Extra Data
+-- ***********************************************************************
+-- Extra Data: Message bytes past the fields this version decodes
+
 ice_icefutures_mdf_impact_v1_1_33.extra_data = {}
 
 -- Display: Extra Data
@@ -1560,12 +1656,14 @@ ice_icefutures_mdf_impact_v1_1_33.extra_data.dissect = function(buffer, offset, 
   local value = range:bytes():tohex(false, " ")
   local display = ice_icefutures_mdf_impact_v1_1_33.extra_data.display(value, packet, parent, size)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.extra_data, range, range:raw(), display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.extra_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Extra Flags
+-- ***********************************************************************
+-- Extra Flags: Flags
+
 ice_icefutures_mdf_impact_v1_1_33.extra_flags = {}
 
 -- Size: Extra Flags
@@ -1586,12 +1684,14 @@ ice_icefutures_mdf_impact_v1_1_33.extra_flags.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.extra_flags.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.extra_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.extra_flags, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.extra_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Flex Allowed
+-- ***********************************************************************
+-- Flex Allowed: Indicates if flexible strikes can be created for the option market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.flex_allowed = {}
 
 -- Size: Flex Allowed
@@ -1629,12 +1729,14 @@ ice_icefutures_mdf_impact_v1_1_33.flex_allowed.dissect = function(buffer, offset
 
   local display = ice_icefutures_mdf_impact_v1_1_33.flex_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.flex_allowed, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.flex_allowed, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Futures Contract Symbol
+
 ice_icefutures_mdf_impact_v1_1_33.futures_contract_symbol = {}
 
 -- Size: Futures Contract Symbol
@@ -1668,12 +1770,14 @@ ice_icefutures_mdf_impact_v1_1_33.futures_contract_symbol.dissect = function(buf
 
   local display = ice_icefutures_mdf_impact_v1_1_33.futures_contract_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.futures_contract_symbol, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.futures_contract_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Gbp Price
+-- ***********************************************************************
+-- Gbp Price: Obsolete. The price will be published via the Fixing Indicative Price Message.
+
 ice_icefutures_mdf_impact_v1_1_33.gbp_price = {}
 
 -- Size: Gbp Price
@@ -1694,12 +1798,14 @@ ice_icefutures_mdf_impact_v1_1_33.gbp_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.gbp_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.gbp_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.gbp_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.gbp_price, range, value, display)
 
   return offset + length, value
 end
 
--- Gt Allowed
+-- ***********************************************************************
+-- Gt Allowed: Indicates if GTC is allowed in the market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.gt_allowed = {}
 
 -- Size: Gt Allowed
@@ -1737,12 +1843,14 @@ ice_icefutures_mdf_impact_v1_1_33.gt_allowed.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.gt_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.gt_allowed, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.gt_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Guaranteed Cross Supported
+-- ***********************************************************************
+-- Guaranteed Cross Supported: Indicates if Guarantee Cross is supported in the market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.guaranteed_cross_supported = {}
 
 -- Size: Guaranteed Cross Supported
@@ -1780,12 +1888,14 @@ ice_icefutures_mdf_impact_v1_1_33.guaranteed_cross_supported.dissect = function(
 
   local display = ice_icefutures_mdf_impact_v1_1_33.guaranteed_cross_supported.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.guaranteed_cross_supported, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.guaranteed_cross_supported, range, value, display)
 
   return offset + length, value
 end
 
--- Has Pre Open Volume
+-- ***********************************************************************
+-- Has Pre Open Volume: Indicates message contains PreOpenVolume. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.has_pre_open_volume = {}
 
 -- Size: Has Pre Open Volume
@@ -1816,12 +1926,15 @@ ice_icefutures_mdf_impact_v1_1_33.has_pre_open_volume.dissect = function(buffer,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.has_pre_open_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.has_pre_open_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.has_pre_open_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Has Previous Day Settlement Price
+-- ***********************************************************************
+-- Has Previous Day Settlement Price: Indicate if the PreviousSettlementDayPrice is populated, ‘Y’
+-- or ‘N’.
+
 ice_icefutures_mdf_impact_v1_1_33.has_previous_day_settlement_price = {}
 
 -- Size: Has Previous Day Settlement Price
@@ -1859,12 +1972,14 @@ ice_icefutures_mdf_impact_v1_1_33.has_previous_day_settlement_price.dissect = fu
 
   local display = ice_icefutures_mdf_impact_v1_1_33.has_previous_day_settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.has_previous_day_settlement_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.has_previous_day_settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Body Length
+-- ***********************************************************************
+-- Hedge Body Length: Message length, including this field, for a hedge
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_body_length = {}
 
 -- Size: Hedge Body Length
@@ -1885,12 +2000,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_body_length.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.hedge_body_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_body_length, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_body_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hedge Delta
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_delta = {}
 
 -- Size: Hedge Delta
@@ -1911,12 +2028,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_delta.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.hedge_delta.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_delta, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Market Id
+-- ***********************************************************************
+-- Hedge Market Id: Future’s market id of the hedge
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_market_id = {}
 
 -- Size: Hedge Market Id
@@ -1937,12 +2056,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_market_id.dissect = function(buffer, off
   local value = ice_icefutures_mdf_impact_v1_1_33.hedge_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_market_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Only
+-- ***********************************************************************
+-- Hedge Only: Indicate if the contract is for hedge only. ‘Y’ or ‘N’.
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_only = {}
 
 -- Size: Hedge Only
@@ -1980,12 +2101,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_only.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_only, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_only, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hedge Price
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_price = {}
 
 -- Size: Hedge Price
@@ -2006,12 +2129,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_price.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.hedge_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hedge Price Denominator
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_price_denominator = {}
 
 -- Size: Hedge Price Denominator
@@ -2042,12 +2167,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_price_denominator.dissect = function(buf
 
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_price_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Security Type
+-- ***********************************************************************
+-- Hedge Security Type: Futures
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_security_type = {}
 
 -- Size: Hedge Security Type
@@ -2078,12 +2205,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_security_type.dissect = function(buffer,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_security_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Side
+-- ***********************************************************************
+-- Hedge Side: Number of futures contracts per increment quantity.
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_side = {}
 
 -- Size: Hedge Side
@@ -2124,12 +2253,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_side.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_side, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hedge Strategy Code
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_strategy_code = {}
 
 -- Size: Hedge Strategy Code
@@ -2150,12 +2281,14 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_strategy_code.dissect = function(buffer,
   local value = ice_icefutures_mdf_impact_v1_1_33.hedge_strategy_code.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hedge_strategy_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_strategy_code, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_strategy_code, range, value, display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.high = {}
 
 -- Size: High
@@ -2176,12 +2309,14 @@ ice_icefutures_mdf_impact_v1_1_33.high.dissect = function(buffer, offset, packet
   local value = ice_icefutures_mdf_impact_v1_1_33.high.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.high, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- Hub Alias
+-- ***********************************************************************
+-- Hub Alias: Alias of the hub for the contract/market
+
 ice_icefutures_mdf_impact_v1_1_33.hub_alias = {}
 
 -- Size: Hub Alias
@@ -2215,12 +2350,14 @@ ice_icefutures_mdf_impact_v1_1_33.hub_alias.dissect = function(buffer, offset, p
 
   local display = ice_icefutures_mdf_impact_v1_1_33.hub_alias.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hub_alias, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hub_alias, range, value, display)
 
   return offset + length, value
 end
 
--- Hub Id
+-- ***********************************************************************
+-- Hub Id: ID of the hub for the contract/market
+
 ice_icefutures_mdf_impact_v1_1_33.hub_id = {}
 
 -- Size: Hub Id
@@ -2241,12 +2378,14 @@ ice_icefutures_mdf_impact_v1_1_33.hub_id.dissect = function(buffer, offset, pack
   local value = ice_icefutures_mdf_impact_v1_1_33.hub_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.hub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hub_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Iba Currency
+-- ***********************************************************************
+-- Iba Currency: Currency Code
+
 ice_icefutures_mdf_impact_v1_1_33.iba_currency = {}
 
 -- Size: Iba Currency
@@ -2280,12 +2419,14 @@ ice_icefutures_mdf_impact_v1_1_33.iba_currency.dissect = function(buffer, offset
 
   local display = ice_icefutures_mdf_impact_v1_1_33.iba_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.iba_currency, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.iba_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Implied Order Count
+-- ***********************************************************************
+-- Implied Order Count: Number of implied orders at the price level
+
 ice_icefutures_mdf_impact_v1_1_33.implied_order_count = {}
 
 -- Size: Implied Order Count
@@ -2306,12 +2447,14 @@ ice_icefutures_mdf_impact_v1_1_33.implied_order_count.dissect = function(buffer,
   local value = ice_icefutures_mdf_impact_v1_1_33.implied_order_count.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.implied_order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.implied_order_count, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.implied_order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Implied Quantity
+-- ***********************************************************************
+-- Implied Quantity: Quantity that were implied
+
 ice_icefutures_mdf_impact_v1_1_33.implied_quantity = {}
 
 -- Size: Implied Quantity
@@ -2332,12 +2475,14 @@ ice_icefutures_mdf_impact_v1_1_33.implied_quantity.dissect = function(buffer, of
   local value = ice_icefutures_mdf_impact_v1_1_33.implied_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.implied_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.implied_quantity, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.implied_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Increment Premium Price
+-- ***********************************************************************
+-- Increment Premium Price: Price increment for the option market.
+
 ice_icefutures_mdf_impact_v1_1_33.increment_premium_price = {}
 
 -- Size: Increment Premium Price
@@ -2358,12 +2503,15 @@ ice_icefutures_mdf_impact_v1_1_33.increment_premium_price.dissect = function(buf
   local value = ice_icefutures_mdf_impact_v1_1_33.increment_premium_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.increment_premium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_premium_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_premium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Increment Price
+-- ***********************************************************************
+-- Increment Price: Minimum increment premium price for this market. OrderPriceDenominator should be
+-- applied to this field.
+
 ice_icefutures_mdf_impact_v1_1_33.increment_price = {}
 
 -- Size: Increment Price
@@ -2384,12 +2532,14 @@ ice_icefutures_mdf_impact_v1_1_33.increment_price.dissect = function(buffer, off
   local value = ice_icefutures_mdf_impact_v1_1_33.increment_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.increment_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_price, range, value, display)
 
   return offset + length, value
 end
 
--- Increment Qty
+-- ***********************************************************************
+-- Increment Qty: Minimum increment quantity for this market
+
 ice_icefutures_mdf_impact_v1_1_33.increment_qty = {}
 
 -- Size: Increment Qty
@@ -2410,12 +2560,14 @@ ice_icefutures_mdf_impact_v1_1_33.increment_qty.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.increment_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.increment_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.increment_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Investigation Status
+-- ***********************************************************************
+-- Investigation Status: ‘1’ – Under Investigation, ‘2’ – Investigation Completed
+
 ice_icefutures_mdf_impact_v1_1_33.investigation_status = {}
 
 -- Size: Investigation Status
@@ -2453,12 +2605,15 @@ ice_icefutures_mdf_impact_v1_1_33.investigation_status.dissect = function(buffer
 
   local display = ice_icefutures_mdf_impact_v1_1_33.investigation_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.investigation_status, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.investigation_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ipl Down
+-- ***********************************************************************
+-- Ipl Down: IPL lower bound. OrderPriceDenominator for the market should be applied to get the real
+-- price limit. >N/A when IPLHoldNotifyType = ‘E’
+
 ice_icefutures_mdf_impact_v1_1_33.ipl_down = {}
 
 -- Size: Ipl Down
@@ -2479,12 +2634,14 @@ ice_icefutures_mdf_impact_v1_1_33.ipl_down.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.ipl_down.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.ipl_down.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_down, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_down, range, value, display)
 
   return offset + length, value
 end
 
--- Ipl Hold Duration
+-- ***********************************************************************
+-- Ipl Hold Duration: Hold duration, in milliseconds. N/A when IPLHoldNotifyType = ‘E’
+
 ice_icefutures_mdf_impact_v1_1_33.ipl_hold_duration = {}
 
 -- Size: Ipl Hold Duration
@@ -2505,12 +2662,14 @@ ice_icefutures_mdf_impact_v1_1_33.ipl_hold_duration.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.ipl_hold_duration.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.ipl_hold_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_hold_duration, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_hold_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Ipl Hold Type
+-- ***********************************************************************
+-- Ipl Hold Type: IPL Hold Type: ‘S’ – IPL Hold Start, ‘E’ – IPL Hold End
+
 ice_icefutures_mdf_impact_v1_1_33.ipl_hold_type = {}
 
 -- Size: Ipl Hold Type
@@ -2548,12 +2707,15 @@ ice_icefutures_mdf_impact_v1_1_33.ipl_hold_type.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.ipl_hold_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_hold_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_hold_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ipl Up
+-- ***********************************************************************
+-- Ipl Up: IPL upper bound. OrderPriceDenominator for the market should be applied to get the real
+-- price limit. N/A when IPLHoldNotifyType = ‘E’
+
 ice_icefutures_mdf_impact_v1_1_33.ipl_up = {}
 
 -- Size: Ipl Up
@@ -2574,12 +2736,14 @@ ice_icefutures_mdf_impact_v1_1_33.ipl_up.dissect = function(buffer, offset, pack
   local value = ice_icefutures_mdf_impact_v1_1_33.ipl_up.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.ipl_up.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_up, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.ipl_up, range, value, display)
 
   return offset + length, value
 end
 
--- Is Adjusted Trade
+-- ***********************************************************************
+-- Is Adjusted Trade: Indicate if the trade is an adjusted trade, ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.is_adjusted_trade = {}
 
 -- Size: Is Adjusted Trade
@@ -2610,12 +2774,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_adjusted_trade.dissect = function(buffer, o
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_adjusted_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_adjusted_trade, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_adjusted_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Is Balanced
+-- ***********************************************************************
+-- Is Balanced: ‘Y’/’N’
+
 ice_icefutures_mdf_impact_v1_1_33.is_balanced = {}
 
 -- Size: Is Balanced
@@ -2653,12 +2819,15 @@ ice_icefutures_mdf_impact_v1_1_33.is_balanced.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_balanced.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_balanced, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_balanced, range, value, display)
 
   return offset + length, value
 end
 
--- Is Block Only
+-- ***********************************************************************
+-- Is Block Only: Indicates if Market is only tradable via ICE Block Trade. This also means the
+-- screen trading is not allowed for the market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.is_block_only = {}
 
 -- Size: Is Block Only
@@ -2696,12 +2865,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_block_only.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_block_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_block_only, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_block_only, range, value, display)
 
   return offset + length, value
 end
 
--- Is Final
+-- ***********************************************************************
+-- Is Final: ‘Y’/’N’
+
 ice_icefutures_mdf_impact_v1_1_33.is_final = {}
 
 -- Size: Is Final
@@ -2739,12 +2910,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_final.dissect = function(buffer, offset, pa
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_final.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_final, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_final, range, value, display)
 
   return offset + length, value
 end
 
--- Is Implied
+-- ***********************************************************************
+-- Is Implied: Indicate if this is an implied order or not
+
 ice_icefutures_mdf_impact_v1_1_33.is_implied = {}
 
 -- Size: Is Implied
@@ -2775,12 +2948,15 @@ ice_icefutures_mdf_impact_v1_1_33.is_implied.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_implied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_implied, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_implied, range, value, display)
 
   return offset + length, value
 end
 
--- Is Implied Spread At Market Open
+-- ***********************************************************************
+-- Is Implied Spread At Market Open: Indicate if the trade happens at market open due to spread
+-- implied. When set to ‘Y’, such deal should not be included in market stats.
+
 ice_icefutures_mdf_impact_v1_1_33.is_implied_spread_at_market_open = {}
 
 -- Size: Is Implied Spread At Market Open
@@ -2811,12 +2987,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_implied_spread_at_market_open.dissect = fun
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_implied_spread_at_market_open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_implied_spread_at_market_open, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_implied_spread_at_market_open, range, value, display)
 
   return offset + length, value
 end
 
--- Is Official
+-- ***********************************************************************
+-- Is Official: Flag to indicate this is official settlement price or not
+
 ice_icefutures_mdf_impact_v1_1_33.is_official = {}
 
 -- Size: Is Official
@@ -2854,12 +3032,15 @@ ice_icefutures_mdf_impact_v1_1_33.is_official.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_official.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_official, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_official, range, value, display)
 
   return offset + length, value
 end
 
--- Is Rfq
+-- ***********************************************************************
+-- Is Rfq: Indicate whether it is just an RFQ or not. Client should filter the order if it doesn’t
+-- care about RFQ.
+
 ice_icefutures_mdf_impact_v1_1_33.is_rfq = {}
 
 -- Size: Is Rfq
@@ -2890,12 +3071,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_rfq.dissect = function(buffer, offset, pack
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_rfq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_rfq, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_rfq, range, value, display)
 
   return offset + length, value
 end
 
--- Is Settle Price Official
+-- ***********************************************************************
+-- Is Settle Price Official: Indicate if the SettlementPrice is official, ‘Y’ or ‘N’.
+
 ice_icefutures_mdf_impact_v1_1_33.is_settle_price_official = {}
 
 -- Size: Is Settle Price Official
@@ -2933,12 +3116,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_settle_price_official.dissect = function(bu
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_settle_price_official.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_settle_price_official, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_settle_price_official, range, value, display)
 
   return offset + length, value
 end
 
--- Is System Priced Leg
+-- ***********************************************************************
+-- Is System Priced Leg: Indicate if it is a system priced leg, ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.is_system_priced_leg = {}
 
 -- Size: Is System Priced Leg
@@ -2976,12 +3161,14 @@ ice_icefutures_mdf_impact_v1_1_33.is_system_priced_leg.dissect = function(buffer
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_system_priced_leg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_system_priced_leg, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_system_priced_leg, range, value, display)
 
   return offset + length, value
 end
 
--- Is Tradable
+-- ***********************************************************************
+-- Is Tradable: Indicate if the contract is tradable. ‘Y’ or ‘N’.
+
 ice_icefutures_mdf_impact_v1_1_33.is_tradable = {}
 
 -- Size: Is Tradable
@@ -3019,12 +3206,15 @@ ice_icefutures_mdf_impact_v1_1_33.is_tradable.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_tradable, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Is Up
+-- ***********************************************************************
+-- Is Up: ‘Y’ – IPL Upper bound violation (Bidding too high), ‘N’ – IPL Lower bound violation
+-- (Asking too low), N/A when IPLHoldType = ‘E’
+
 ice_icefutures_mdf_impact_v1_1_33.is_up = {}
 
 -- Size: Is Up
@@ -3062,12 +3252,15 @@ ice_icefutures_mdf_impact_v1_1_33.is_up.dissect = function(buffer, offset, packe
 
   local display = ice_icefutures_mdf_impact_v1_1_33.is_up.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_up, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.is_up, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: The ISIN of the security this market is associated with. This is currently only populated
+-- for Liffe Equity markets.
+
 ice_icefutures_mdf_impact_v1_1_33.isin = {}
 
 -- Size: Isin
@@ -3101,12 +3294,15 @@ ice_icefutures_mdf_impact_v1_1_33.isin.dissect = function(buffer, offset, packet
 
   local display = ice_icefutures_mdf_impact_v1_1_33.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.isin, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Message Sequence Id
+-- ***********************************************************************
+-- Last Message Sequence Id: This should be used for synchronization with live update messages.
+-- Please see the main tech spec for details on how it can be done.
+
 ice_icefutures_mdf_impact_v1_1_33.last_message_sequence_id = {}
 
 -- Size: Last Message Sequence Id
@@ -3127,12 +3323,14 @@ ice_icefutures_mdf_impact_v1_1_33.last_message_sequence_id.dissect = function(bu
   local value = ice_icefutures_mdf_impact_v1_1_33.last_message_sequence_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.last_message_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_message_sequence_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_message_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Date Time
+-- ***********************************************************************
+-- Last Trade Date Time: time of last trade
+
 ice_icefutures_mdf_impact_v1_1_33.last_trade_date_time = {}
 
 -- Size: Last Trade Date Time
@@ -3153,12 +3351,14 @@ ice_icefutures_mdf_impact_v1_1_33.last_trade_date_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -3179,12 +3379,14 @@ ice_icefutures_mdf_impact_v1_1_33.last_trade_price.dissect = function(buffer, of
   local value = ice_icefutures_mdf_impact_v1_1_33.last_trade_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Trade Quantity
+
 ice_icefutures_mdf_impact_v1_1_33.last_trade_quantity = {}
 
 -- Size: Last Trade Quantity
@@ -3205,12 +3407,14 @@ ice_icefutures_mdf_impact_v1_1_33.last_trade_quantity.dissect = function(buffer,
   local value = ice_icefutures_mdf_impact_v1_1_33.last_trade_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_trade_quantity, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.last_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Body Length
+-- ***********************************************************************
+-- Leg Body Length: Message length, including this field, for a leg
+
 ice_icefutures_mdf_impact_v1_1_33.leg_body_length = {}
 
 -- Size: Leg Body Length
@@ -3231,12 +3435,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_body_length.dissect = function(buffer, off
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_body_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_body_length, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Deal Suppressed
+-- ***********************************************************************
+-- Leg Deal Suppressed: Indicates whether leg deals are suppressed. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.leg_deal_suppressed = {}
 
 -- Size: Leg Deal Suppressed
@@ -3274,12 +3480,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_deal_suppressed.dissect = function(buffer,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_deal_suppressed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_deal_suppressed, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_deal_suppressed, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Market Id
+-- ***********************************************************************
+-- Leg Market Id: Market Id of the futures leg
+
 ice_icefutures_mdf_impact_v1_1_33.leg_market_id = {}
 
 -- Size: Leg Market Id
@@ -3300,12 +3508,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_market_id.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_market_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Number of futures contracts per increment quantity.
+
 ice_icefutures_mdf_impact_v1_1_33.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -3326,12 +3536,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_ratio.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_ratio.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio Price Denominator
+
 ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_denominator = {}
 
 -- Size: Leg Ratio Price Denominator
@@ -3352,12 +3564,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_denominator.dissect = function
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_denominator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_price_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio Price Numerator
+
 ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_numerator = {}
 
 -- Size: Leg Ratio Price Numerator
@@ -3378,12 +3592,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_numerator.dissect = function(b
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_numerator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_price_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_price_numerator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_price_numerator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio Qty Denominator
+
 ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_denominator = {}
 
 -- Size: Leg Ratio Qty Denominator
@@ -3404,12 +3620,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_denominator.dissect = function(b
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_denominator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_qty_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_qty_denominator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio Qty Numerator
+
 ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_numerator = {}
 
 -- Size: Leg Ratio Qty Numerator
@@ -3430,12 +3648,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_numerator.dissect = function(buf
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_numerator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_ratio_qty_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_qty_numerator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_ratio_qty_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Number of futures contracts per increment quantity.
+
 ice_icefutures_mdf_impact_v1_1_33.leg_side = {}
 
 -- Size: Leg Side
@@ -3476,12 +3696,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_side.dissect = function(buffer, offset, pa
 
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_side, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Strategy Code
+
 ice_icefutures_mdf_impact_v1_1_33.leg_strategy_code = {}
 
 -- Size: Leg Strategy Code
@@ -3502,12 +3724,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_strategy_code.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_strategy_code.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_strategy_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_strategy_code, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_strategy_code, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Underlying Market Id
+-- ***********************************************************************
+-- Leg Underlying Market Id: Futures market id of the underlying futures market
+
 ice_icefutures_mdf_impact_v1_1_33.leg_underlying_market_id = {}
 
 -- Size: Leg Underlying Market Id
@@ -3528,12 +3752,14 @@ ice_icefutures_mdf_impact_v1_1_33.leg_underlying_market_id.dissect = function(bu
   local value = ice_icefutures_mdf_impact_v1_1_33.leg_underlying_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.leg_underlying_market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_underlying_market_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_underlying_market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of message
+
 ice_icefutures_mdf_impact_v1_1_33.length = {}
 
 -- Size: Length
@@ -3554,12 +3780,15 @@ ice_icefutures_mdf_impact_v1_1_33.length.dissect = function(buffer, offset, pack
   local value = ice_icefutures_mdf_impact_v1_1_33.length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.length, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: The lot size is minimum size of contracts in lots. It is multiplier to determine the
+-- total lots.
+
 ice_icefutures_mdf_impact_v1_1_33.lot_size = {}
 
 -- Size: Lot Size
@@ -3580,12 +3809,14 @@ ice_icefutures_mdf_impact_v1_1_33.lot_size.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.lot_size.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.lot_size, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.low = {}
 
 -- Size: Low
@@ -3606,12 +3837,14 @@ ice_icefutures_mdf_impact_v1_1_33.low.dissect = function(buffer, offset, packet,
   local value = ice_icefutures_mdf_impact_v1_1_33.low.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.low, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Market Desc
+-- ***********************************************************************
+-- Market Desc: Description of the market
+
 ice_icefutures_mdf_impact_v1_1_33.market_desc = {}
 
 -- Size: Market Desc
@@ -3645,12 +3878,14 @@ ice_icefutures_mdf_impact_v1_1_33.market_desc.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.market_desc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_desc, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_desc, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Id
+
 ice_icefutures_mdf_impact_v1_1_33.market_id = {}
 
 -- Size: Market Id
@@ -3671,12 +3906,14 @@ ice_icefutures_mdf_impact_v1_1_33.market_id.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Type
+
 ice_icefutures_mdf_impact_v1_1_33.market_type = {}
 
 -- Size: Market Type
@@ -3697,12 +3934,14 @@ ice_icefutures_mdf_impact_v1_1_33.market_type.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.market_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.market_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Type Id
+-- ***********************************************************************
+-- Market Type Id: List of market types and IDs.
+
 ice_icefutures_mdf_impact_v1_1_33.market_type_id = {}
 
 -- Size: Market Type Id
@@ -3866,12 +4105,14 @@ ice_icefutures_mdf_impact_v1_1_33.market_type_id.dissect = function(buffer, offs
   local value = ice_icefutures_mdf_impact_v1_1_33.market_type_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.market_type_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_type_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_type_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Day
+
 ice_icefutures_mdf_impact_v1_1_33.maturity_day = {}
 
 -- Size: Maturity Day
@@ -3892,12 +4133,14 @@ ice_icefutures_mdf_impact_v1_1_33.maturity_day.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.maturity_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.maturity_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_day, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_day, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Month
+-- ***********************************************************************
+-- Maturity Month: Month range 1-12
+
 ice_icefutures_mdf_impact_v1_1_33.maturity_month = {}
 
 -- Size: Maturity Month
@@ -3918,12 +4161,14 @@ ice_icefutures_mdf_impact_v1_1_33.maturity_month.dissect = function(buffer, offs
   local value = ice_icefutures_mdf_impact_v1_1_33.maturity_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.maturity_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_month, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_month, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Year
+-- ***********************************************************************
+-- Maturity Year: 4 digit year
+
 ice_icefutures_mdf_impact_v1_1_33.maturity_year = {}
 
 -- Size: Maturity Year
@@ -3944,12 +4189,14 @@ ice_icefutures_mdf_impact_v1_1_33.maturity_year.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.maturity_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.maturity_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_year, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.maturity_year, range, value, display)
 
   return offset + length, value
 end
 
--- Max Options Price
+-- ***********************************************************************
+-- Max Options Price: Maximum premium price for the option.
+
 ice_icefutures_mdf_impact_v1_1_33.max_options_price = {}
 
 -- Size: Max Options Price
@@ -3970,12 +4217,14 @@ ice_icefutures_mdf_impact_v1_1_33.max_options_price.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.max_options_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.max_options_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.max_options_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.max_options_price, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price
+-- ***********************************************************************
+-- Max Price: Maximum Price. OrderPriceDenominator should be applied to this field.
+
 ice_icefutures_mdf_impact_v1_1_33.max_price = {}
 
 -- Size: Max Price
@@ -3996,12 +4245,14 @@ ice_icefutures_mdf_impact_v1_1_33.max_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.max_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.max_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.max_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.max_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Date Time
+-- ***********************************************************************
+-- Message Date Time: Date time the trade was investigated
+
 ice_icefutures_mdf_impact_v1_1_33.message_date_time = {}
 
 -- Size: Message Date Time
@@ -4022,12 +4273,14 @@ ice_icefutures_mdf_impact_v1_1_33.message_date_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Timestamp
+-- ***********************************************************************
+-- Message Timestamp: Date time of the RFQ
+
 ice_icefutures_mdf_impact_v1_1_33.message_timestamp = {}
 
 -- Size: Message Timestamp
@@ -4048,12 +4301,14 @@ ice_icefutures_mdf_impact_v1_1_33.message_timestamp.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 ice_icefutures_mdf_impact_v1_1_33.message_type = {}
 
 -- Size: Message Type
@@ -4115,12 +4370,14 @@ ice_icefutures_mdf_impact_v1_1_33.message_type.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.message_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mic Code
+-- ***********************************************************************
+-- Mic Code: Market Identifier Code for the market.
+
 ice_icefutures_mdf_impact_v1_1_33.mic_code = {}
 
 -- Size: Mic Code
@@ -4154,12 +4411,14 @@ ice_icefutures_mdf_impact_v1_1_33.mic_code.dissect = function(buffer, offset, pa
 
   local display = ice_icefutures_mdf_impact_v1_1_33.mic_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.mic_code, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.mic_code, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Regulated Market
+-- ***********************************************************************
+-- Mifid Regulated Market: Indicates MIFID-II market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.mifid_regulated_market = {}
 
 -- Size: Mifid Regulated Market
@@ -4197,12 +4456,14 @@ ice_icefutures_mdf_impact_v1_1_33.mifid_regulated_market.dissect = function(buff
 
   local display = ice_icefutures_mdf_impact_v1_1_33.mifid_regulated_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.mifid_regulated_market, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.mifid_regulated_market, range, value, display)
 
   return offset + length, value
 end
 
--- Min Options Price
+-- ***********************************************************************
+-- Min Options Price: Minimum premium price for the option.
+
 ice_icefutures_mdf_impact_v1_1_33.min_options_price = {}
 
 -- Size: Min Options Price
@@ -4223,12 +4484,14 @@ ice_icefutures_mdf_impact_v1_1_33.min_options_price.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.min_options_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.min_options_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_options_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_options_price, range, value, display)
 
   return offset + length, value
 end
 
--- Min Price
+-- ***********************************************************************
+-- Min Price: Minimum Price. OrderPriceDenominator should be applied to this field.
+
 ice_icefutures_mdf_impact_v1_1_33.min_price = {}
 
 -- Size: Min Price
@@ -4249,12 +4512,14 @@ ice_icefutures_mdf_impact_v1_1_33.min_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.min_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.min_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_price, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum quantity for this market
+
 ice_icefutures_mdf_impact_v1_1_33.min_qty = {}
 
 -- Size: Min Qty
@@ -4275,12 +4540,14 @@ ice_icefutures_mdf_impact_v1_1_33.min_qty.dissect = function(buffer, offset, pac
   local value = ice_icefutures_mdf_impact_v1_1_33.min_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modification Timestamp
+-- ***********************************************************************
+-- Modification Timestamp: This field can be used to get the order modification time
+
 ice_icefutures_mdf_impact_v1_1_33.modification_timestamp = {}
 
 -- Size: Modification Timestamp
@@ -4301,12 +4568,14 @@ ice_icefutures_mdf_impact_v1_1_33.modification_timestamp.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Notification Date Time
+-- ***********************************************************************
+-- Notification Date Time: Date time of the IPL Hold notification
+
 ice_icefutures_mdf_impact_v1_1_33.notification_date_time = {}
 
 -- Size: Notification Date Time
@@ -4327,12 +4596,14 @@ ice_icefutures_mdf_impact_v1_1_33.notification_date_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Num Decimals Options Price
+-- ***********************************************************************
+-- Num Decimals Options Price: Only used for OffExchangeIncrementOptionPrice.
+
 ice_icefutures_mdf_impact_v1_1_33.num_decimals_options_price = {}
 
 -- Size: Num Decimals Options Price
@@ -4363,12 +4634,14 @@ ice_icefutures_mdf_impact_v1_1_33.num_decimals_options_price.dissect = function(
 
   local display = ice_icefutures_mdf_impact_v1_1_33.num_decimals_options_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_options_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_options_price, range, value, display)
 
   return offset + length, value
 end
 
--- Num Decimals Price
+-- ***********************************************************************
+-- Num Decimals Price: Number of decimals to use for Prices
+
 ice_icefutures_mdf_impact_v1_1_33.num_decimals_price = {}
 
 -- Size: Num Decimals Price
@@ -4389,12 +4662,14 @@ ice_icefutures_mdf_impact_v1_1_33.num_decimals_price.dissect = function(buffer, 
   local value = ice_icefutures_mdf_impact_v1_1_33.num_decimals_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.num_decimals_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_price, range, value, display)
 
   return offset + length, value
 end
 
--- Num Decimals Price In Gram
+-- ***********************************************************************
+-- Num Decimals Price In Gram: Number of decimals to use for PriceInGram
+
 ice_icefutures_mdf_impact_v1_1_33.num_decimals_price_in_gram = {}
 
 -- Size: Num Decimals Price In Gram
@@ -4415,12 +4690,14 @@ ice_icefutures_mdf_impact_v1_1_33.num_decimals_price_in_gram.dissect = function(
   local value = ice_icefutures_mdf_impact_v1_1_33.num_decimals_price_in_gram.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.num_decimals_price_in_gram.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_price_in_gram, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_price_in_gram, range, value, display)
 
   return offset + length, value
 end
 
--- Num Decimals Strike Price
+-- ***********************************************************************
+-- Num Decimals Strike Price: Denominator for the strike price field.
+
 ice_icefutures_mdf_impact_v1_1_33.num_decimals_strike_price = {}
 
 -- Size: Num Decimals Strike Price
@@ -4451,12 +4728,16 @@ ice_icefutures_mdf_impact_v1_1_33.num_decimals_strike_price.dissect = function(b
 
   local display = ice_icefutures_mdf_impact_v1_1_33.num_decimals_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_strike_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_decimals_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Book Entries
+-- ***********************************************************************
+-- Num Of Book Entries: Number of book entries in the market. It is the number of order messages
+-- followed for full order depth snapshot channel. In case of price level snapshot, it is the number
+-- of price level messages that followed for the market.
+
 ice_icefutures_mdf_impact_v1_1_33.num_of_book_entries = {}
 
 -- Size: Num Of Book Entries
@@ -4477,12 +4758,14 @@ ice_icefutures_mdf_impact_v1_1_33.num_of_book_entries.dissect = function(buffer,
   local value = ice_icefutures_mdf_impact_v1_1_33.num_of_book_entries.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.num_of_book_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_of_book_entries, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.num_of_book_entries, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Hedge Definitions
+
 ice_icefutures_mdf_impact_v1_1_33.number_of_hedge_definitions = {}
 
 -- Size: Number Of Hedge Definitions
@@ -4503,12 +4786,14 @@ ice_icefutures_mdf_impact_v1_1_33.number_of_hedge_definitions.dissect = function
   local value = ice_icefutures_mdf_impact_v1_1_33.number_of_hedge_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.number_of_hedge_definitions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_hedge_definitions, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_hedge_definitions, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Leg Definitions
+-- ***********************************************************************
+-- Number Of Leg Definitions: Number of strategy leg definitions. The leg info
+
 ice_icefutures_mdf_impact_v1_1_33.number_of_leg_definitions = {}
 
 -- Size: Number Of Leg Definitions
@@ -4529,12 +4814,14 @@ ice_icefutures_mdf_impact_v1_1_33.number_of_leg_definitions.dissect = function(b
   local value = ice_icefutures_mdf_impact_v1_1_33.number_of_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.number_of_leg_definitions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_leg_definitions, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_leg_definitions, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Msgs
+-- ***********************************************************************
+-- Number Of Msgs: Field indicates the number of messages contained in the block.
+
 ice_icefutures_mdf_impact_v1_1_33.number_of_msgs = {}
 
 -- Size: Number Of Msgs
@@ -4555,12 +4842,14 @@ ice_icefutures_mdf_impact_v1_1_33.number_of_msgs.dissect = function(buffer, offs
   local value = ice_icefutures_mdf_impact_v1_1_33.number_of_msgs.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.number_of_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_msgs, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Special Fields
+-- ***********************************************************************
+-- Number Of Special Fields: Number of Fields present on this message
+
 ice_icefutures_mdf_impact_v1_1_33.number_of_special_fields = {}
 
 -- Size: Number Of Special Fields
@@ -4581,12 +4870,15 @@ ice_icefutures_mdf_impact_v1_1_33.number_of_special_fields.dissect = function(bu
   local value = ice_icefutures_mdf_impact_v1_1_33.number_of_special_fields.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.number_of_special_fields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_special_fields, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_special_fields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Strategy Leg Definitions
+-- ***********************************************************************
+-- Number Of Strategy Leg Definitions: Number of strategy leg definitions. The leg info are in
+-- repeating group followed
+
 ice_icefutures_mdf_impact_v1_1_33.number_of_strategy_leg_definitions = {}
 
 -- Size: Number Of Strategy Leg Definitions
@@ -4607,12 +4899,15 @@ ice_icefutures_mdf_impact_v1_1_33.number_of_strategy_leg_definitions.dissect = f
   local value = ice_icefutures_mdf_impact_v1_1_33.number_of_strategy_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.number_of_strategy_leg_definitions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_strategy_leg_definitions, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.number_of_strategy_leg_definitions, range, value, display)
 
   return offset + length, value
 end
 
--- Off Exchange Increment Option Price
+-- ***********************************************************************
+-- Off Exchange Increment Option Price: Off exchange options increment price.
+-- NumDecimalsOptionsPrice should be applied to this field
+
 ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_option_price = {}
 
 -- Size: Off Exchange Increment Option Price
@@ -4633,12 +4928,14 @@ ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_option_price.dissect = 
   local value = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_option_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_option_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_option_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_option_price, range, value, display)
 
   return offset + length, value
 end
 
--- Off Exchange Increment Price
+-- ***********************************************************************
+-- Off Exchange Increment Price: Off exchange increment price.
+
 ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_price = {}
 
 -- Size: Off Exchange Increment Price
@@ -4659,12 +4956,15 @@ ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_price.dissect = functio
   local value = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_price, range, value, display)
 
   return offset + length, value
 end
 
--- Off Exchange Increment Qty
+-- ***********************************************************************
+-- Off Exchange Increment Qty: Off exchange increment qty. OffExchangeIncrementQtyDenominator should
+-- be applied to this field.
+
 ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty = {}
 
 -- Size: Off Exchange Increment Qty
@@ -4685,12 +4985,14 @@ ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty.dissect = function(
   local value = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Off Exchange Increment Qty Denominator
+-- ***********************************************************************
+-- Off Exchange Increment Qty Denominator: Denominator for OffExchangeIncrementQty.
+
 ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty_denominator = {}
 
 -- Size: Off Exchange Increment Qty Denominator
@@ -4721,12 +5023,18 @@ ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty_denominator.dissect
 
   local display = ice_icefutures_mdf_impact_v1_1_33.off_exchange_increment_qty_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_qty_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_exchange_increment_qty_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Off Market Trade Indicator
+-- ***********************************************************************
+-- Off Market Trade Indicator: Legacy field that supports all single character trade types on ICE.
+-- The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier
+-- than 2015), ICE anticipates the introduction of 3 character trade types that will only be
+-- available in the new field. Trade types that are longer than a single character will be
+-- represented with “#” in this field.
+
 ice_icefutures_mdf_impact_v1_1_33.off_market_trade_indicator = {}
 
 -- Size: Off Market Trade Indicator
@@ -4785,12 +5093,16 @@ ice_icefutures_mdf_impact_v1_1_33.off_market_trade_indicator.dissect = function(
 
   local display = ice_icefutures_mdf_impact_v1_1_33.off_market_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_market_trade_indicator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_market_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Off Market Trade Type
+-- ***********************************************************************
+-- Off Market Trade Type: Only for off market trade. The first character is ‘ ‘ when it is a regular
+-- trade. One or two null characters (‘\0’) will be appended to the end of this field when
+-- applicable.
+
 ice_icefutures_mdf_impact_v1_1_33.off_market_trade_type = {}
 
 -- Size: Off Market Trade Type
@@ -4850,12 +5162,15 @@ ice_icefutures_mdf_impact_v1_1_33.off_market_trade_type.dissect = function(buffe
 
   local display = ice_icefutures_mdf_impact_v1_1_33.off_market_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_market_trade_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.off_market_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Old Strip Id
+-- ***********************************************************************
+-- Old Strip Id: Not used. Kept here for backward compatibility. Client should use the new 4-byte
+-- StripID field.
+
 ice_icefutures_mdf_impact_v1_1_33.old_strip_id = {}
 
 -- Size: Old Strip Id
@@ -4876,12 +5191,14 @@ ice_icefutures_mdf_impact_v1_1_33.old_strip_id.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.old_strip_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.old_strip_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.old_strip_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.old_strip_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Interest
+
 ice_icefutures_mdf_impact_v1_1_33.open_interest = {}
 
 -- Size: Open Interest
@@ -4902,12 +5219,14 @@ ice_icefutures_mdf_impact_v1_1_33.open_interest.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.open_interest.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Interest Change
+
 ice_icefutures_mdf_impact_v1_1_33.open_interest_change = {}
 
 -- Size: Open Interest Change
@@ -4928,12 +5247,14 @@ ice_icefutures_mdf_impact_v1_1_33.open_interest_change.dissect = function(buffer
   local value = ice_icefutures_mdf_impact_v1_1_33.open_interest_change.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.open_interest_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_change, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_change, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Date
+-- ***********************************************************************
+-- Open Interest Date: The date Open Interest is effective for
+
 ice_icefutures_mdf_impact_v1_1_33.open_interest_date = {}
 
 -- Size: Open Interest Date
@@ -4954,12 +5275,14 @@ ice_icefutures_mdf_impact_v1_1_33.open_interest_date.dissect = function(buffer, 
   local value = ice_icefutures_mdf_impact_v1_1_33.open_interest_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.open_interest_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_date, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_date, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.open_price = {}
 
 -- Size: Open Price
@@ -4980,12 +5303,14 @@ ice_icefutures_mdf_impact_v1_1_33.open_price.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.open_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.opening_price = {}
 
 -- Size: Opening Price
@@ -5006,12 +5331,14 @@ ice_icefutures_mdf_impact_v1_1_33.opening_price.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.opening_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.opening_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: “C” – Call, “P” – Put
+
 ice_icefutures_mdf_impact_v1_1_33.option_type = {}
 
 -- Size: Option Type
@@ -5049,12 +5376,14 @@ ice_icefutures_mdf_impact_v1_1_33.option_type.dissect = function(buffer, offset,
 
   local display = ice_icefutures_mdf_impact_v1_1_33.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Options Expiration Day
+-- ***********************************************************************
+-- Options Expiration Day: Day of the month.
+
 ice_icefutures_mdf_impact_v1_1_33.options_expiration_day = {}
 
 -- Size: Options Expiration Day
@@ -5075,12 +5404,14 @@ ice_icefutures_mdf_impact_v1_1_33.options_expiration_day.dissect = function(buff
   local value = ice_icefutures_mdf_impact_v1_1_33.options_expiration_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.options_expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_day, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Options Expiration Month
+-- ***********************************************************************
+-- Options Expiration Month: Month range 1-12
+
 ice_icefutures_mdf_impact_v1_1_33.options_expiration_month = {}
 
 -- Size: Options Expiration Month
@@ -5101,12 +5432,14 @@ ice_icefutures_mdf_impact_v1_1_33.options_expiration_month.dissect = function(bu
   local value = ice_icefutures_mdf_impact_v1_1_33.options_expiration_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.options_expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_month, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Options Expiration Type
+-- ***********************************************************************
+-- Options Expiration Type: Options expiration type: ‘M’ – Monthly ‘D’ – Daily
+
 ice_icefutures_mdf_impact_v1_1_33.options_expiration_type = {}
 
 -- Size: Options Expiration Type
@@ -5144,12 +5477,14 @@ ice_icefutures_mdf_impact_v1_1_33.options_expiration_type.dissect = function(buf
 
   local display = ice_icefutures_mdf_impact_v1_1_33.options_expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Options Expiration Year
+-- ***********************************************************************
+-- Options Expiration Year: 4 digit year
+
 ice_icefutures_mdf_impact_v1_1_33.options_expiration_year = {}
 
 -- Size: Options Expiration Year
@@ -5170,12 +5505,15 @@ ice_icefutures_mdf_impact_v1_1_33.options_expiration_year.dissect = function(buf
   local value = ice_icefutures_mdf_impact_v1_1_33.options_expiration_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.options_expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_year, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Options Style
+-- ***********************************************************************
+-- Options Style: OptionsStyle: ‘A’ – American, ‘E’ – European, ‘0’ – None, ‘3’ – Asian, ‘4’ – One
+-- Time
+
 ice_icefutures_mdf_impact_v1_1_33.options_style = {}
 
 -- Size: Options Style
@@ -5222,12 +5560,14 @@ ice_icefutures_mdf_impact_v1_1_33.options_style.dissect = function(buffer, offse
 
   local display = ice_icefutures_mdf_impact_v1_1_33.options_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_style, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.options_style, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of all orders at the price level
+
 ice_icefutures_mdf_impact_v1_1_33.order_count = {}
 
 -- Size: Order Count
@@ -5248,12 +5588,14 @@ ice_icefutures_mdf_impact_v1_1_33.order_count.dissect = function(buffer, offset,
   local value = ice_icefutures_mdf_impact_v1_1_33.order_count.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_count, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Entry Date Time
+
 ice_icefutures_mdf_impact_v1_1_33.order_entry_date_time = {}
 
 -- Size: Order Entry Date Time
@@ -5274,12 +5616,14 @@ ice_icefutures_mdf_impact_v1_1_33.order_entry_date_time.dissect = function(buffe
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique per market
+
 ice_icefutures_mdf_impact_v1_1_33.order_id = {}
 
 -- Size: Order Id
@@ -5300,12 +5644,14 @@ ice_icefutures_mdf_impact_v1_1_33.order_id.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.order_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price Denominator
+-- ***********************************************************************
+-- Order Price Denominator: Denominator for the order price fields in this market.
+
 ice_icefutures_mdf_impact_v1_1_33.order_price_denominator = {}
 
 -- Size: Order Price Denominator
@@ -5336,12 +5682,15 @@ ice_icefutures_mdf_impact_v1_1_33.order_price_denominator.dissect = function(buf
 
   local display = ice_icefutures_mdf_impact_v1_1_33.order_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_price_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Sequence Id
+-- ***********************************************************************
+-- Order Sequence Id: Sequence ID of the order. When an order is modified, this will be incremented
+-- while OrderID remains the same. It is for legacy reason and can be ignored.
+
 ice_icefutures_mdf_impact_v1_1_33.order_sequence_id = {}
 
 -- Size: Order Sequence Id
@@ -5362,12 +5711,14 @@ ice_icefutures_mdf_impact_v1_1_33.order_sequence_id.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.order_sequence_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.order_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_sequence_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.order_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Open Price
+-- ***********************************************************************
+-- Pre Open Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.pre_open_price = {}
 
 -- Size: Pre Open Price
@@ -5388,12 +5739,14 @@ ice_icefutures_mdf_impact_v1_1_33.pre_open_price.dissect = function(buffer, offs
   local value = ice_icefutures_mdf_impact_v1_1_33.pre_open_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.pre_open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Open Volume
+-- ***********************************************************************
+-- Pre Open Volume: Indicative volume that would trade at the preOpenPrice
+
 ice_icefutures_mdf_impact_v1_1_33.pre_open_volume = {}
 
 -- Size: Pre Open Volume
@@ -5414,12 +5767,15 @@ ice_icefutures_mdf_impact_v1_1_33.pre_open_volume.dissect = function(buffer, off
   local value = ice_icefutures_mdf_impact_v1_1_33.pre_open_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.pre_open_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Day Settlement Price
+-- ***********************************************************************
+-- Previous Day Settlement Price: SettlePriceDenominator for the market should be applied to get the
+-- real previous day settlement price.
+
 ice_icefutures_mdf_impact_v1_1_33.previous_day_settlement_price = {}
 
 -- Size: Previous Day Settlement Price
@@ -5440,12 +5796,14 @@ ice_icefutures_mdf_impact_v1_1_33.previous_day_settlement_price.dissect = functi
   local value = ice_icefutures_mdf_impact_v1_1_33.previous_day_settlement_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.previous_day_settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.previous_day_settlement_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.previous_day_settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: DealPriceDenominator for the market should be applied to get the real price.
+
 ice_icefutures_mdf_impact_v1_1_33.price = {}
 
 -- Size: Price
@@ -5466,12 +5824,14 @@ ice_icefutures_mdf_impact_v1_1_33.price.dissect = function(buffer, offset, packe
   local value = ice_icefutures_mdf_impact_v1_1_33.price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price In Gram
+-- ***********************************************************************
+-- Price In Gram: Auctioneers price in gram for the round in specified currency
+
 ice_icefutures_mdf_impact_v1_1_33.price_in_gram = {}
 
 -- Size: Price In Gram
@@ -5492,12 +5852,14 @@ ice_icefutures_mdf_impact_v1_1_33.price_in_gram.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.price_in_gram.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.price_in_gram.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.price_in_gram, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.price_in_gram, range, value, display)
 
   return offset + length, value
 end
 
--- Price Level Position
+-- ***********************************************************************
+-- Price Level Position: Position of the price level
+
 ice_icefutures_mdf_impact_v1_1_33.price_level_position = {}
 
 -- Size: Price Level Position
@@ -5518,12 +5880,14 @@ ice_icefutures_mdf_impact_v1_1_33.price_level_position.dissect = function(buffer
   local value = ice_icefutures_mdf_impact_v1_1_33.price_level_position.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.price_level_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.price_level_position, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.price_level_position, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: ID of the product that the contract/market is under.
+
 ice_icefutures_mdf_impact_v1_1_33.product_id = {}
 
 -- Size: Product Id
@@ -5544,12 +5908,14 @@ ice_icefutures_mdf_impact_v1_1_33.product_id.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.product_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.product_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Product Name
+-- ***********************************************************************
+-- Product Name: Name of the product that the contract/market is under
+
 ice_icefutures_mdf_impact_v1_1_33.product_name = {}
 
 -- Size: Product Name
@@ -5583,12 +5949,14 @@ ice_icefutures_mdf_impact_v1_1_33.product_name.dissect = function(buffer, offset
 
   local display = ice_icefutures_mdf_impact_v1_1_33.product_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.product_name, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.product_name, range, value, display)
 
   return offset + length, value
 end
 
--- Published Date Time
+-- ***********************************************************************
+-- Published Date Time: The date and time the marker was put into
+
 ice_icefutures_mdf_impact_v1_1_33.published_date_time = {}
 
 -- Size: Published Date Time
@@ -5609,12 +5977,14 @@ ice_icefutures_mdf_impact_v1_1_33.published_date_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 ice_icefutures_mdf_impact_v1_1_33.quantity = {}
 
 -- Size: Quantity
@@ -5635,12 +6005,14 @@ ice_icefutures_mdf_impact_v1_1_33.quantity.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.quantity, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 ice_icefutures_mdf_impact_v1_1_33.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -5661,12 +6033,14 @@ ice_icefutures_mdf_impact_v1_1_33.reserved_2.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.reserved_2.parse(range):tohex(false, " ")
   local display = ice_icefutures_mdf_impact_v1_1_33.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 ice_icefutures_mdf_impact_v1_1_33.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -5687,12 +6061,14 @@ ice_icefutures_mdf_impact_v1_1_33.reserved_4.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.reserved_4.parse(range):tohex(false, " ")
   local display = ice_icefutures_mdf_impact_v1_1_33.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rfq System Id
+-- ***********************************************************************
+-- Rfq System Id: System ID of the RFQ
+
 ice_icefutures_mdf_impact_v1_1_33.rfq_system_id = {}
 
 -- Size: Rfq System Id
@@ -5713,12 +6089,14 @@ ice_icefutures_mdf_impact_v1_1_33.rfq_system_id.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.rfq_system_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.rfq_system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.rfq_system_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.rfq_system_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Round
+
 ice_icefutures_mdf_impact_v1_1_33.round = {}
 
 -- Size: Round
@@ -5739,12 +6117,15 @@ ice_icefutures_mdf_impact_v1_1_33.round.dissect = function(buffer, offset, packe
   local value = ice_icefutures_mdf_impact_v1_1_33.round.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.round.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.round, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.round, range, value, display)
 
   return offset + length, value
 end
 
--- Security Sub Type
+-- ***********************************************************************
+-- Security Sub Type: Contains the Strategy Code for defined market where applicable. See Appendix E
+-- for list of codes.
+
 ice_icefutures_mdf_impact_v1_1_33.security_sub_type = {}
 
 -- Size: Security Sub Type
@@ -5887,12 +6268,15 @@ ice_icefutures_mdf_impact_v1_1_33.security_sub_type.dissect = function(buffer, o
   local value = ice_icefutures_mdf_impact_v1_1_33.security_sub_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.security_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.security_sub_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.security_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sent Date Time
+-- ***********************************************************************
+-- Sent Date Time: Field is the timestamp of when the message block is sent, the number of
+-- milliseconds since Jan 1st, 1970, 00:00:00 GMT
+
 ice_icefutures_mdf_impact_v1_1_33.sent_date_time = {}
 
 -- Size: Sent Date Time
@@ -5913,12 +6297,14 @@ ice_icefutures_mdf_impact_v1_1_33.sent_date_time.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: TODO
+
 ice_icefutures_mdf_impact_v1_1_33.sequence = {}
 
 -- Size: Sequence
@@ -5939,12 +6325,15 @@ ice_icefutures_mdf_impact_v1_1_33.sequence.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.sequence.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.sequence, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Within Millis
+-- ***********************************************************************
+-- Sequence Within Millis: Can be used in conjunction with TransactDateTime field for sequence of
+-- deals within same milliseconds time.
+
 ice_icefutures_mdf_impact_v1_1_33.sequence_within_millis = {}
 
 -- Size: Sequence Within Millis
@@ -5965,12 +6354,14 @@ ice_icefutures_mdf_impact_v1_1_33.sequence_within_millis.dissect = function(buff
   local value = ice_icefutures_mdf_impact_v1_1_33.sequence_within_millis.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.sequence_within_millis.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.sequence_within_millis, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.sequence_within_millis, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: TODO
+
 ice_icefutures_mdf_impact_v1_1_33.session = {}
 
 -- Size: Session
@@ -5991,12 +6382,14 @@ ice_icefutures_mdf_impact_v1_1_33.session.dissect = function(buffer, offset, pac
   local value = ice_icefutures_mdf_impact_v1_1_33.session.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.session, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Settle Price Date Time
+-- ***********************************************************************
+-- Settle Price Date Time: Settlement price time
+
 ice_icefutures_mdf_impact_v1_1_33.settle_price_date_time = {}
 
 -- Size: Settle Price Date Time
@@ -6017,12 +6410,15 @@ ice_icefutures_mdf_impact_v1_1_33.settle_price_date_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Settle Price Denominator
+-- ***********************************************************************
+-- Settle Price Denominator: Denominator for the settlement price fields in the market. For most
+-- markets, this is the same as DealPriceDenominator.
+
 ice_icefutures_mdf_impact_v1_1_33.settle_price_denominator = {}
 
 -- Size: Settle Price Denominator
@@ -6053,12 +6449,15 @@ ice_icefutures_mdf_impact_v1_1_33.settle_price_denominator.dissect = function(bu
 
   local display = ice_icefutures_mdf_impact_v1_1_33.settle_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.settle_price_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.settle_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price
+-- ***********************************************************************
+-- Settlement Price: SettlePriceDenominator for the market should be applied to get the real
+-- settlement price.
+
 ice_icefutures_mdf_impact_v1_1_33.settlement_price = {}
 
 -- Size: Settlement Price
@@ -6079,12 +6478,15 @@ ice_icefutures_mdf_impact_v1_1_33.settlement_price.dissect = function(buffer, of
   local value = ice_icefutures_mdf_impact_v1_1_33.settlement_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price With Deal Price Precision
+-- ***********************************************************************
+-- Settlement Price With Deal Price Precision: DealPriceDenominator for the market should be applied
+-- to get this price.
+
 ice_icefutures_mdf_impact_v1_1_33.settlement_price_with_deal_price_precision = {}
 
 -- Size: Settlement Price With Deal Price Precision
@@ -6105,12 +6507,14 @@ ice_icefutures_mdf_impact_v1_1_33.settlement_price_with_deal_price_precision.dis
   local value = ice_icefutures_mdf_impact_v1_1_33.settlement_price_with_deal_price_precision.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.settlement_price_with_deal_price_precision.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price_with_deal_price_precision, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price_with_deal_price_precision, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Settlement Type: ‘0’ - financial, ‘1’ - physical
+
 ice_icefutures_mdf_impact_v1_1_33.settlement_type = {}
 
 -- Size: Settlement Type
@@ -6148,12 +6552,14 @@ ice_icefutures_mdf_impact_v1_1_33.settlement_type.dissect = function(buffer, off
 
   local display = ice_icefutures_mdf_impact_v1_1_33.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Name
+-- ***********************************************************************
+-- Short Name: The short name date of the Marker/Index. For example “Morn5Min”
+
 ice_icefutures_mdf_impact_v1_1_33.short_name = {}
 
 -- Size: Short Name
@@ -6187,12 +6593,14 @@ ice_icefutures_mdf_impact_v1_1_33.short_name.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.short_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.short_name, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.short_name, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: 1 = Bid, 2 = Offer
+
 ice_icefutures_mdf_impact_v1_1_33.side = {}
 
 -- Size: Side
@@ -6233,12 +6641,14 @@ ice_icefutures_mdf_impact_v1_1_33.side.dissect = function(buffer, offset, packet
 
   local display = ice_icefutures_mdf_impact_v1_1_33.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.side, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Special Field Id
+-- ***********************************************************************
+-- Special Field Id: Special field type
+
 ice_icefutures_mdf_impact_v1_1_33.special_field_id = {}
 
 -- Size: Special Field Id
@@ -6268,12 +6678,14 @@ ice_icefutures_mdf_impact_v1_1_33.special_field_id.dissect = function(buffer, of
   local value = ice_icefutures_mdf_impact_v1_1_33.special_field_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.special_field_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_id, range, value, display)
 
   return offset + length, value
 end
 
--- Special Field Length
+-- ***********************************************************************
+-- Special Field Length: Length of this field
+
 ice_icefutures_mdf_impact_v1_1_33.special_field_length = {}
 
 -- Size: Special Field Length
@@ -6294,12 +6706,14 @@ ice_icefutures_mdf_impact_v1_1_33.special_field_length.dissect = function(buffer
   local value = ice_icefutures_mdf_impact_v1_1_33.special_field_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.special_field_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_length, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_length, range, value, display)
 
   return offset + length, value
 end
 
--- Start Or End
+-- ***********************************************************************
+-- Start Or End: Marker
+
 ice_icefutures_mdf_impact_v1_1_33.start_or_end = {}
 
 -- Size: Start Or End
@@ -6337,12 +6751,14 @@ ice_icefutures_mdf_impact_v1_1_33.start_or_end.dissect = function(buffer, offset
 
   local display = ice_icefutures_mdf_impact_v1_1_33.start_or_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.start_or_end, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.start_or_end, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: For Endex Spot markets
+
 ice_icefutures_mdf_impact_v1_1_33.status = {}
 
 -- Size: Status
@@ -6383,12 +6799,14 @@ ice_icefutures_mdf_impact_v1_1_33.status.dissect = function(buffer, offset, pack
 
   local display = ice_icefutures_mdf_impact_v1_1_33.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.status, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Symbol
+
 ice_icefutures_mdf_impact_v1_1_33.strategy_symbol = {}
 
 -- Size: Strategy Symbol
@@ -6422,12 +6840,15 @@ ice_icefutures_mdf_impact_v1_1_33.strategy_symbol.dissect = function(buffer, off
 
   local display = ice_icefutures_mdf_impact_v1_1_33.strategy_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_symbol, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice.
+-- This is often different from the premium price decimals.
+
 ice_icefutures_mdf_impact_v1_1_33.strike_price = {}
 
 -- Size: Strike Price
@@ -6448,12 +6869,14 @@ ice_icefutures_mdf_impact_v1_1_33.strike_price.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.strike_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strike_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strip Id
+
 ice_icefutures_mdf_impact_v1_1_33.strip_id = {}
 
 -- Size: Strip Id
@@ -6474,12 +6897,14 @@ ice_icefutures_mdf_impact_v1_1_33.strip_id.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.strip_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.strip_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strip Info
+
 ice_icefutures_mdf_impact_v1_1_33.strip_info = {}
 
 -- Size: Strip Info
@@ -6513,12 +6938,14 @@ ice_icefutures_mdf_impact_v1_1_33.strip_info.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.strip_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_info, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_info, range, value, display)
 
   return offset + length, value
 end
 
--- Strip Name
+-- ***********************************************************************
+-- Strip Name: Name of the strip for the contract/market
+
 ice_icefutures_mdf_impact_v1_1_33.strip_name = {}
 
 -- Size: Strip Name
@@ -6552,12 +6979,14 @@ ice_icefutures_mdf_impact_v1_1_33.strip_name.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.strip_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_name, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strip Type
+
 ice_icefutures_mdf_impact_v1_1_33.strip_type = {}
 
 -- Size: Strip Type
@@ -6591,12 +7020,14 @@ ice_icefutures_mdf_impact_v1_1_33.strip_type.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_mdf_impact_v1_1_33.strip_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Priced Leg Type
+
 ice_icefutures_mdf_impact_v1_1_33.system_priced_leg_type = {}
 
 -- Size: System Priced Leg Type
@@ -6634,12 +7065,14 @@ ice_icefutures_mdf_impact_v1_1_33.system_priced_leg_type.dissect = function(buff
 
   local display = ice_icefutures_mdf_impact_v1_1_33.system_priced_leg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.system_priced_leg_type, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.system_priced_leg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Test Market Indicator
+-- ***********************************************************************
+-- Test Market Indicator: Indicates Test Market. ‘Y’ or ‘N’
+
 ice_icefutures_mdf_impact_v1_1_33.test_market_indicator = {}
 
 -- Size: Test Market Indicator
@@ -6677,12 +7110,14 @@ ice_icefutures_mdf_impact_v1_1_33.test_market_indicator.dissect = function(buffe
 
   local display = ice_icefutures_mdf_impact_v1_1_33.test_market_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.test_market_indicator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.test_market_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Text Message
+
 ice_icefutures_mdf_impact_v1_1_33.text_message = {}
 
 -- Size: Text Message
@@ -6716,12 +7151,15 @@ ice_icefutures_mdf_impact_v1_1_33.text_message.dissect = function(buffer, offset
 
   local display = ice_icefutures_mdf_impact_v1_1_33.text_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.text_message, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.text_message, range, value, display)
 
   return offset + length, value
 end
 
--- Text Message Extra Fld
+-- ***********************************************************************
+-- Text Message Extra Fld: Extra field for text message when TextMessage field is not big enough.
+-- This should be appended to TextMessage if it is not empty.
+
 ice_icefutures_mdf_impact_v1_1_33.text_message_extra_fld = {}
 
 -- Size: Text Message Extra Fld
@@ -6755,12 +7193,14 @@ ice_icefutures_mdf_impact_v1_1_33.text_message_extra_fld.dissect = function(buff
 
   local display = ice_icefutures_mdf_impact_v1_1_33.text_message_extra_fld.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.text_message_extra_fld, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.text_message_extra_fld, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Imbalance Qty
+
 ice_icefutures_mdf_impact_v1_1_33.threshold_imbalance_qty = {}
 
 -- Size: Threshold Imbalance Qty
@@ -6781,12 +7221,14 @@ ice_icefutures_mdf_impact_v1_1_33.threshold_imbalance_qty.dissect = function(buf
   local value = ice_icefutures_mdf_impact_v1_1_33.threshold_imbalance_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.threshold_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.threshold_imbalance_qty, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.threshold_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Value
+-- ***********************************************************************
+-- Tick Value: OrderPriceDenominator should be applied to get the real value.
+
 ice_icefutures_mdf_impact_v1_1_33.tick_value = {}
 
 -- Size: Tick Value
@@ -6807,12 +7249,14 @@ ice_icefutures_mdf_impact_v1_1_33.tick_value.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.tick_value.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.tick_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.tick_value, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.tick_value, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of last update used to derive the price level message
+
 ice_icefutures_mdf_impact_v1_1_33.timestamp = {}
 
 -- Size: Timestamp
@@ -6833,12 +7277,14 @@ ice_icefutures_mdf_impact_v1_1_33.timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: N/A if set to -1
+
 ice_icefutures_mdf_impact_v1_1_33.total_volume = {}
 
 -- Size: Total Volume
@@ -6859,12 +7305,14 @@ ice_icefutures_mdf_impact_v1_1_33.total_volume.dissect = function(buffer, offset
   local value = ice_icefutures_mdf_impact_v1_1_33.total_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.total_volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade message, unique per market.
+
 ice_icefutures_mdf_impact_v1_1_33.trade_id = {}
 
 -- Size: Trade Id
@@ -6885,12 +7333,14 @@ ice_icefutures_mdf_impact_v1_1_33.trade_id.dissect = function(buffer, offset, pa
   local value = ice_icefutures_mdf_impact_v1_1_33.trade_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.trade_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: See Appendix A on the trading status codes
+
 ice_icefutures_mdf_impact_v1_1_33.trading_status = {}
 
 -- Size: Trading Status
@@ -6937,12 +7387,14 @@ ice_icefutures_mdf_impact_v1_1_33.trading_status.dissect = function(buffer, offs
 
   local display = ice_icefutures_mdf_impact_v1_1_33.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.trading_status, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Date Time
+-- ***********************************************************************
+-- Transact Date Time: Deal date time
+
 ice_icefutures_mdf_impact_v1_1_33.transact_date_time = {}
 
 -- Size: Transact Date Time
@@ -6963,12 +7415,15 @@ ice_icefutures_mdf_impact_v1_1_33.transact_date_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Underlying Isin
+-- ***********************************************************************
+-- Underlying Isin: The ISIN of the security this market is associated with. This is currently only
+-- populated for Liffe Equity markets.
+
 ice_icefutures_mdf_impact_v1_1_33.underlying_isin = {}
 
 -- Size: Underlying Isin
@@ -7002,12 +7457,14 @@ ice_icefutures_mdf_impact_v1_1_33.underlying_isin.dissect = function(buffer, off
 
   local display = ice_icefutures_mdf_impact_v1_1_33.underlying_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.underlying_isin, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.underlying_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Market Id
+-- ***********************************************************************
+-- Underlying Market Id: Unique identifier of the underlying market
+
 ice_icefutures_mdf_impact_v1_1_33.underlying_market_id = {}
 
 -- Size: Underlying Market Id
@@ -7028,12 +7485,14 @@ ice_icefutures_mdf_impact_v1_1_33.underlying_market_id.dissect = function(buffer
   local value = ice_icefutures_mdf_impact_v1_1_33.underlying_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.underlying_market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.underlying_market_id, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.underlying_market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Unit Of Measure
+
 ice_icefutures_mdf_impact_v1_1_33.unit_of_measure = {}
 
 -- Size: Unit Of Measure
@@ -7067,12 +7526,15 @@ ice_icefutures_mdf_impact_v1_1_33.unit_of_measure.dissect = function(buffer, off
 
   local display = ice_icefutures_mdf_impact_v1_1_33.unit_of_measure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_of_measure, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_of_measure, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Qty Denominator
+-- ***********************************************************************
+-- Unit Qty Denominator: Denominator for UnitQuantity. This field will be ‘0’ for most of the
+-- markets.
+
 ice_icefutures_mdf_impact_v1_1_33.unit_qty_denominator = {}
 
 -- Size: Unit Qty Denominator
@@ -7103,12 +7565,15 @@ ice_icefutures_mdf_impact_v1_1_33.unit_qty_denominator.dissect = function(buffer
 
   local display = ice_icefutures_mdf_impact_v1_1_33.unit_qty_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_qty_denominator, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_qty_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Quantity
+-- ***********************************************************************
+-- Unit Quantity: The quantity in unit of measurement per lot. For example, it is 1000 barrels per
+-- lot for Brent.
+
 ice_icefutures_mdf_impact_v1_1_33.unit_quantity = {}
 
 -- Size: Unit Quantity
@@ -7129,12 +7594,15 @@ ice_icefutures_mdf_impact_v1_1_33.unit_quantity.dissect = function(buffer, offse
   local value = ice_icefutures_mdf_impact_v1_1_33.unit_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.unit_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_quantity, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.unit_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Price
+-- ***********************************************************************
+-- Usd Price: Auctioneers price for the round in USD. Please apply OrderPriceDenominator. Use 2
+-- decimal places for USD Price for Gold and 3 decimal places for Silver.
+
 ice_icefutures_mdf_impact_v1_1_33.usd_price = {}
 
 -- Size: Usd Price
@@ -7155,12 +7623,14 @@ ice_icefutures_mdf_impact_v1_1_33.usd_price.dissect = function(buffer, offset, p
   local value = ice_icefutures_mdf_impact_v1_1_33.usd_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.usd_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.usd_price, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.usd_price, range, value, display)
 
   return offset + length, value
 end
 
--- Valuation Date Applying Date
+-- ***********************************************************************
+-- Valuation Date Applying Date: The date this price is effective for
+
 ice_icefutures_mdf_impact_v1_1_33.valuation_date_applying_date = {}
 
 -- Size: Valuation Date Applying Date
@@ -7181,12 +7651,14 @@ ice_icefutures_mdf_impact_v1_1_33.valuation_date_applying_date.dissect = functio
   local value = ice_icefutures_mdf_impact_v1_1_33.valuation_date_applying_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.valuation_date_applying_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.valuation_date_applying_date, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.valuation_date_applying_date, range, value, display)
 
   return offset + length, value
 end
 
--- Valuation Date Time
+-- ***********************************************************************
+-- Valuation Date Time: Date time the settlement price is for
+
 ice_icefutures_mdf_impact_v1_1_33.valuation_date_time = {}
 
 -- Size: Valuation Date Time
@@ -7207,12 +7679,15 @@ ice_icefutures_mdf_impact_v1_1_33.valuation_date_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Apply 2 as the denominator to get the real value. For example, volatility of 3.00
+-- will be sent as 300.
+
 ice_icefutures_mdf_impact_v1_1_33.volatility = {}
 
 -- Size: Volatility
@@ -7239,12 +7714,14 @@ ice_icefutures_mdf_impact_v1_1_33.volatility.dissect = function(buffer, offset, 
   local value = ice_icefutures_mdf_impact_v1_1_33.volatility.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_33.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.volatility, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Electronic trade volume only, excluding block and other volumes.
+
 ice_icefutures_mdf_impact_v1_1_33.volume = {}
 
 -- Size: Volume
@@ -7265,12 +7742,15 @@ ice_icefutures_mdf_impact_v1_1_33.volume.dissect = function(buffer, offset, pack
   local value = ice_icefutures_mdf_impact_v1_1_33.volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.volume, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Weighted Average Price. DealPriceDenominator for the market should be applied to get the
+-- real price.
+
 ice_icefutures_mdf_impact_v1_1_33.vwap = {}
 
 -- Size: Vwap
@@ -7291,7 +7771,7 @@ ice_icefutures_mdf_impact_v1_1_33.vwap.dissect = function(buffer, offset, packet
   local value = ice_icefutures_mdf_impact_v1_1_33.vwap.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_33.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.vwap, range, value, display)
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.vwap, range, value, display)
 
   return offset + length, value
 end
@@ -7301,7 +7781,11 @@ end
 -- Dissect Ice IceFutures Mdf iMpact 1.1.33
 -----------------------------------------------------------------------
 
--- Old Style Options Trade And Market Stats Message
+-- ***********************************************************************
+-- Old Style Options Trade And Market Stats Message: Option settlement prices could be official or
+-- unofficial. For a given market, the exchange usually sends out unofficial price before the
+-- official one.
+
 ice_icefutures_mdf_impact_v1_1_33.old_style_options_trade_and_market_stats_message = {}
 
 -- Size: Old Style Options Trade And Market Stats Message
@@ -7387,12 +7871,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.old_style_options_trade_and_market_stats_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.old_style_options_trade_and_market_stats_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.old_style_options_trade_and_market_stats_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.old_style_options_trade_and_market_stats_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.old_style_options_trade_and_market_stats_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7401,7 +7885,10 @@ ice_icefutures_mdf_impact_v1_1_33.old_style_options_trade_and_market_stats_messa
   end
 end
 
--- Option Settlement Price Message
+-- ***********************************************************************
+-- Option Settlement Price Message: Option settlement prices could be official or unofficial. For a
+-- given market, the exchange usually sends out unofficial price before the official one.
+
 ice_icefutures_mdf_impact_v1_1_33.option_settlement_price_message = {}
 
 -- Size: Option Settlement Price Message
@@ -7455,12 +7942,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.option_settlement_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_settlement_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_settlement_price_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.option_settlement_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.option_settlement_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7469,7 +7956,9 @@ ice_icefutures_mdf_impact_v1_1_33.option_settlement_price_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Option Open Interest Message
+
 ice_icefutures_mdf_impact_v1_1_33.option_open_interest_message = {}
 
 -- Size: Option Open Interest Message
@@ -7507,12 +7996,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.option_open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.option_open_interest_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.option_open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.option_open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7521,7 +8010,9 @@ ice_icefutures_mdf_impact_v1_1_33.option_open_interest_message.dissect = functio
   end
 end
 
--- Rfq Message
+-- ***********************************************************************
+-- Rfq Message: Request for Quote Message.
+
 ice_icefutures_mdf_impact_v1_1_33.rfq_message = {}
 
 -- Size: Rfq Message
@@ -7571,12 +8062,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.rfq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.rfq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.rfq_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.rfq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.rfq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7585,7 +8076,10 @@ ice_icefutures_mdf_impact_v1_1_33.rfq_message.dissect = function(buffer, offset,
   end
 end
 
--- New Options Market Definition Message
+-- ***********************************************************************
+-- New Options Market Definition Message: New Options Market Definition messages will be sent out
+-- when new options markets are created.
+
 ice_icefutures_mdf_impact_v1_1_33.new_options_market_definition_message = {}
 
 -- Size: New Options Market Definition Message
@@ -7743,12 +8237,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.new_options_market_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_options_market_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_options_market_definition_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.new_options_market_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.new_options_market_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7757,7 +8251,9 @@ ice_icefutures_mdf_impact_v1_1_33.new_options_market_definition_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Hedge Definition
+
 ice_icefutures_mdf_impact_v1_1_33.hedge_definition = {}
 
 -- Size: Hedge Definition
@@ -7782,8 +8278,8 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_definition.fields = function(buffer, off
 
   -- Implicit Hedge Definition Index
   if hedge_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_definition_index, hedge_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_definition_index, hedge_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Hedge Body Length: Numeric
@@ -7817,12 +8313,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.hedge_definition.dissect = function(buffer, offset, packet, parent, hedge_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.hedge_definition, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.hedge_definition.fields(buffer, offset, packet, parent, hedge_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.hedge_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7831,7 +8327,9 @@ ice_icefutures_mdf_impact_v1_1_33.hedge_definition.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Strategy Leg Definition
+
 ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition = {}
 
 -- Size: Strategy Leg Definition
@@ -7858,8 +8356,8 @@ ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition.fields = function(buff
 
   -- Implicit Strategy Leg Definition Index
   if strategy_leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_leg_definition_index, strategy_leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_leg_definition_index, strategy_leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Body Length: Numeric
@@ -7899,12 +8397,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition.dissect = function(buffer, offset, packet, parent, strategy_leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strategy_leg_definition, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition.fields(buffer, offset, packet, parent, strategy_leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7913,7 +8411,10 @@ ice_icefutures_mdf_impact_v1_1_33.strategy_leg_definition.dissect = function(buf
   end
 end
 
--- New Options Strategy Definition Message
+-- ***********************************************************************
+-- New Options Strategy Definition Message: New Options Strategy Definition messages will be sent
+-- out when new UDS markets for options are created.
+
 ice_icefutures_mdf_impact_v1_1_33.new_options_strategy_definition_message = {}
 
 -- Calculate size of: New Options Strategy Definition Message
@@ -8062,12 +8563,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.new_options_strategy_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_options_strategy_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_options_strategy_definition_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.new_options_strategy_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.new_options_strategy_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8076,7 +8577,10 @@ ice_icefutures_mdf_impact_v1_1_33.new_options_strategy_definition_message.dissec
   end
 end
 
--- Delete Price Level Message
+-- ***********************************************************************
+-- Delete Price Level Message: Upon receipt of this message, client should remove the price level at
+-- the specified position in its book for the given market.
+
 ice_icefutures_mdf_impact_v1_1_33.delete_price_level_message = {}
 
 -- Size: Delete Price Level Message
@@ -8114,12 +8618,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.delete_price_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.delete_price_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.delete_price_level_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.delete_price_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.delete_price_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8128,7 +8632,10 @@ ice_icefutures_mdf_impact_v1_1_33.delete_price_level_message.dissect = function(
   end
 end
 
--- Change Price Level Message
+-- ***********************************************************************
+-- Change Price Level Message: Upon receipt of this message, client should update the price level at
+-- the specified position in its book for the given market.
+
 ice_icefutures_mdf_impact_v1_1_33.change_price_level_message = {}
 
 -- Size: Change Price Level Message
@@ -8186,12 +8693,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.change_price_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.change_price_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.change_price_level_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.change_price_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.change_price_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8200,7 +8707,11 @@ ice_icefutures_mdf_impact_v1_1_33.change_price_level_message.dissect = function(
   end
 end
 
--- Add Price Level Message
+-- ***********************************************************************
+-- Add Price Level Message: Upon receipt of this message, client should add/insert a price level at
+-- the specified position in the book for the given market, and push down the price levels that were
+-- previously at or below that position.
+
 ice_icefutures_mdf_impact_v1_1_33.add_price_level_message = {}
 
 -- Size: Add Price Level Message
@@ -8258,12 +8769,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.add_price_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.add_price_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.add_price_level_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.add_price_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.add_price_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8272,7 +8783,9 @@ ice_icefutures_mdf_impact_v1_1_33.add_price_level_message.dissect = function(buf
   end
 end
 
--- Market Snapshot Price Level Message
+-- ***********************************************************************
+-- Market Snapshot Price Level Message: This message is for price level in snapshot only.
+
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_price_level_message = {}
 
 -- Size: Market Snapshot Price Level Message
@@ -8326,12 +8839,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_price_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_price_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_price_level_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_price_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_price_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8340,7 +8853,11 @@ ice_icefutures_mdf_impact_v1_1_33.market_snapshot_price_level_message.dissect = 
   end
 end
 
--- Fixing Indicative Price Message Message
+-- ***********************************************************************
+-- Fixing Indicative Price Message Message: This message supports ICE Benchmark Administration’s
+-- (IBA) electronic Gold and Silver Auction and is disseminated at the end of the final auction when
+-- the final price is published
+
 ice_icefutures_mdf_impact_v1_1_33.fixing_indicative_price_message_message = {}
 
 -- Size: Fixing Indicative Price Message Message
@@ -8386,12 +8903,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.fixing_indicative_price_message_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_indicative_price_message_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_indicative_price_message_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.fixing_indicative_price_message_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.fixing_indicative_price_message_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8400,7 +8917,10 @@ ice_icefutures_mdf_impact_v1_1_33.fixing_indicative_price_message_message.dissec
   end
 end
 
--- Fixing Lockdown Message
+-- ***********************************************************************
+-- Fixing Lockdown Message: This message supports ICE Benchmark Administration’s (IBA) electronic
+-- Gold Auction and it is disseminated when there is a transition of the fixing market.
+
 ice_icefutures_mdf_impact_v1_1_33.fixing_lockdown_message = {}
 
 -- Size: Fixing Lockdown Message
@@ -8470,12 +8990,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.fixing_lockdown_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_lockdown_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_lockdown_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.fixing_lockdown_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.fixing_lockdown_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8484,7 +9004,10 @@ ice_icefutures_mdf_impact_v1_1_33.fixing_lockdown_message.dissect = function(buf
   end
 end
 
--- Fixing Transition Message
+-- ***********************************************************************
+-- Fixing Transition Message: This message supports ICE Benchmark Administration’s (IBA) electronic
+-- Gold Auction and it is disseminated when there is a transition of the fixing market.
+
 ice_icefutures_mdf_impact_v1_1_33.fixing_transition_message = {}
 
 -- Size: Fixing Transition Message
@@ -8526,12 +9049,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.fixing_transition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_transition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.fixing_transition_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.fixing_transition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.fixing_transition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8540,7 +9063,9 @@ ice_icefutures_mdf_impact_v1_1_33.fixing_transition_message.dissect = function(b
   end
 end
 
--- Message Bundle Marker
+-- ***********************************************************************
+-- Message Bundle Marker: This message indicates where a bundle of messages starts or ends.
+
 ice_icefutures_mdf_impact_v1_1_33.message_bundle_marker = {}
 
 -- Size: Message Bundle Marker
@@ -8566,12 +9091,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.message_bundle_marker.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_bundle_marker, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_bundle_marker, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.message_bundle_marker.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.message_bundle_marker.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8580,7 +9105,10 @@ ice_icefutures_mdf_impact_v1_1_33.message_bundle_marker.dissect = function(buffe
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: Upon receipt of this message, client should remove the order from its local
+-- book.
+
 ice_icefutures_mdf_impact_v1_1_33.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -8618,12 +9146,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.delete_order_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8632,7 +9160,10 @@ ice_icefutures_mdf_impact_v1_1_33.delete_order_message.dissect = function(buffer
   end
 end
 
--- Add Or Modify Order Message
+-- ***********************************************************************
+-- Add Or Modify Order Message: Client should add the order to book if it is not there already.
+-- Otherwise, just overwrite the existing order.
+
 ice_icefutures_mdf_impact_v1_1_33.add_or_modify_order_message = {}
 
 -- Size: Add Or Modify Order Message
@@ -8702,12 +9233,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.add_or_modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.add_or_modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.add_or_modify_order_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.add_or_modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.add_or_modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8716,7 +9247,10 @@ ice_icefutures_mdf_impact_v1_1_33.add_or_modify_order_message.dissect = function
   end
 end
 
--- Market Snapshot Order Message
+-- ***********************************************************************
+-- Market Snapshot Order Message: This message is for orders in snapshot only. It is different from
+-- the order message for incremental updates.
+
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_order_message = {}
 
 -- Size: Market Snapshot Order Message
@@ -8778,12 +9312,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_order_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8792,7 +9326,9 @@ ice_icefutures_mdf_impact_v1_1_33.market_snapshot_order_message.dissect = functi
   end
 end
 
--- Variable Field
+-- ***********************************************************************
+-- Variable Field: Branch
+
 ice_icefutures_mdf_impact_v1_1_33.variable_field = {}
 
 -- Dispatch: Variable Field
@@ -8815,7 +9351,9 @@ ice_icefutures_mdf_impact_v1_1_33.variable_field.dissect = function(buffer, offs
   return offset
 end
 
+-- ***********************************************************************
 -- Special Field
+
 ice_icefutures_mdf_impact_v1_1_33.special_field = {}
 
 -- Calculate size of: Special Field
@@ -8843,8 +9381,8 @@ ice_icefutures_mdf_impact_v1_1_33.special_field.fields = function(buffer, offset
 
   -- Implicit Special Field Index
   if special_field_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_index, special_field_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_index, special_field_index)
+    tree.set_generated(iteration)
   end
 
   -- Special Field Id: Numeric
@@ -8863,12 +9401,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.special_field.dissect = function(buffer, offset, packet, parent, special_field_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.special_field.fields(buffer, offset, packet, parent, special_field_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.special_field.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8877,7 +9415,10 @@ ice_icefutures_mdf_impact_v1_1_33.special_field.dissect = function(buffer, offse
   end
 end
 
--- Special Field Message
+-- ***********************************************************************
+-- Special Field Message: The Special Field Message is used to send extra information on existing
+-- messages.
+
 ice_icefutures_mdf_impact_v1_1_33.special_field_message = {}
 
 -- Calculate size of: Special Field Message
@@ -8918,12 +9459,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.special_field_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.special_field_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.special_field_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.special_field_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8932,7 +9473,10 @@ ice_icefutures_mdf_impact_v1_1_33.special_field_message.dissect = function(buffe
   end
 end
 
--- New Expiry Message
+-- ***********************************************************************
+-- New Expiry Message: New Expiry message will be sent out when a new equity market is created
+-- during the day.
+
 ice_icefutures_mdf_impact_v1_1_33.new_expiry_message = {}
 
 -- Size: New Expiry Message
@@ -9110,12 +9654,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.new_expiry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_expiry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_expiry_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.new_expiry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.new_expiry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9124,7 +9668,9 @@ ice_icefutures_mdf_impact_v1_1_33.new_expiry_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Leg Definition
+
 ice_icefutures_mdf_impact_v1_1_33.leg_definition = {}
 
 -- Size: Leg Definition
@@ -9150,8 +9696,8 @@ ice_icefutures_mdf_impact_v1_1_33.leg_definition.fields = function(buffer, offse
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Body Length: Numeric
@@ -9188,12 +9734,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.leg_definition, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9202,7 +9748,10 @@ ice_icefutures_mdf_impact_v1_1_33.leg_definition.dissect = function(buffer, offs
   end
 end
 
--- New Futures Strategy Definition Message
+-- ***********************************************************************
+-- New Futures Strategy Definition Message: New Futures Strategy Definition messages will be sent
+-- out when new UDS markets for futures are created.
+
 ice_icefutures_mdf_impact_v1_1_33.new_futures_strategy_definition_message = {}
 
 -- Calculate size of: New Futures Strategy Definition Message
@@ -9466,12 +10015,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.new_futures_strategy_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_futures_strategy_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.new_futures_strategy_definition_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.new_futures_strategy_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.new_futures_strategy_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9480,7 +10029,11 @@ ice_icefutures_mdf_impact_v1_1_33.new_futures_strategy_definition_message.dissec
   end
 end
 
--- Interval Price Limit Notification Message
+-- ***********************************************************************
+-- Interval Price Limit Notification Message: Interval Price Limit (IPL) might be enabled for
+-- certain markets. IPL check is to prevent sudden movements (in both directions) in the market
+-- during a short period of time.
+
 ice_icefutures_mdf_impact_v1_1_33.interval_price_limit_notification_message = {}
 
 -- Size: Interval Price Limit Notification Message
@@ -9530,12 +10083,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.interval_price_limit_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.interval_price_limit_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.interval_price_limit_notification_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.interval_price_limit_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.interval_price_limit_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9544,7 +10097,11 @@ ice_icefutures_mdf_impact_v1_1_33.interval_price_limit_notification_message.diss
   end
 end
 
--- Strip Info Message
+-- ***********************************************************************
+-- Strip Info Message: This message will be sent out if there is strip date change during the
+-- trading session. If client does not care about strip date changes, client should ignore these
+-- messages.
+
 ice_icefutures_mdf_impact_v1_1_33.strip_info_message = {}
 
 -- Size: Strip Info Message
@@ -9606,12 +10163,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.strip_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.strip_info_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.strip_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.strip_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9620,7 +10177,10 @@ ice_icefutures_mdf_impact_v1_1_33.strip_info_message.dissect = function(buffer, 
   end
 end
 
--- Pre Open Price Indicator Message
+-- ***********************************************************************
+-- Pre Open Price Indicator Message: This message contains the estimate of what the opening price
+-- could be, based on the orders in the market or previous settlement price.
+
 ice_icefutures_mdf_impact_v1_1_33.pre_open_price_indicator_message = {}
 
 -- Size: Pre Open Price Indicator Message
@@ -9662,12 +10222,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.pre_open_price_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_price_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.pre_open_price_indicator_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.pre_open_price_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.pre_open_price_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9676,7 +10236,9 @@ ice_icefutures_mdf_impact_v1_1_33.pre_open_price_indicator_message.dissect = fun
   end
 end
 
--- Market Event Message
+-- ***********************************************************************
+-- Market Event Message: End of Day Market Summary Message
+
 ice_icefutures_mdf_impact_v1_1_33.market_event_message = {}
 
 -- Size: Market Event Message
@@ -9710,12 +10272,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_event_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9724,7 +10286,10 @@ ice_icefutures_mdf_impact_v1_1_33.market_event_message.dissect = function(buffer
   end
 end
 
--- End Of Day Market Summary Message
+-- ***********************************************************************
+-- End Of Day Market Summary Message: The message is streamed to client when market is closed and
+-- settlement price is available for the current trading day.
+
 ice_icefutures_mdf_impact_v1_1_33.end_of_day_market_summary_message = {}
 
 -- Size: End Of Day Market Summary Message
@@ -9798,12 +10363,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.end_of_day_market_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_of_day_market_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.end_of_day_market_summary_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.end_of_day_market_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.end_of_day_market_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9812,7 +10377,9 @@ ice_icefutures_mdf_impact_v1_1_33.end_of_day_market_summary_message.dissect = fu
   end
 end
 
--- Index Prices Message
+-- ***********************************************************************
+-- Index Prices Message: The exchange sends out Marker/Index Prices when there is an update.
+
 ice_icefutures_mdf_impact_v1_1_33.index_prices_message = {}
 
 -- Size: Index Prices Message
@@ -9858,12 +10425,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.index_prices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.index_prices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.index_prices_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.index_prices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.index_prices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9872,7 +10439,10 @@ ice_icefutures_mdf_impact_v1_1_33.index_prices_message.dissect = function(buffer
   end
 end
 
--- Settlement Price Message
+-- ***********************************************************************
+-- Settlement Price Message: Settlement prices could be official or unofficial. For a given market,
+-- the exchange usually sends out unofficial price before the official one.
+
 ice_icefutures_mdf_impact_v1_1_33.settlement_price_message = {}
 
 -- Size: Settlement Price Message
@@ -9918,12 +10488,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.settlement_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.settlement_price_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.settlement_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.settlement_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9932,7 +10502,9 @@ ice_icefutures_mdf_impact_v1_1_33.settlement_price_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Close Price Message
+
 ice_icefutures_mdf_impact_v1_1_33.close_price_message = {}
 
 -- Size: Close Price Message
@@ -9966,12 +10538,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.close_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.close_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.close_price_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.close_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.close_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9980,7 +10552,9 @@ ice_icefutures_mdf_impact_v1_1_33.close_price_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Open Price Message
+
 ice_icefutures_mdf_impact_v1_1_33.open_price_message = {}
 
 -- Size: Open Price Message
@@ -10014,12 +10588,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.open_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_price_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.open_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.open_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10028,7 +10602,9 @@ ice_icefutures_mdf_impact_v1_1_33.open_price_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Open Interest Message
+
 ice_icefutures_mdf_impact_v1_1_33.open_interest_message = {}
 
 -- Size: Open Interest Message
@@ -10070,12 +10646,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.open_interest_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10084,7 +10660,9 @@ ice_icefutures_mdf_impact_v1_1_33.open_interest_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- System Text Message
+
 ice_icefutures_mdf_impact_v1_1_33.system_text_message = {}
 
 -- Size: System Text Message
@@ -10118,12 +10696,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.system_text_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.system_text_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.system_text_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.system_text_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.system_text_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10132,7 +10710,9 @@ ice_icefutures_mdf_impact_v1_1_33.system_text_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Market State Change Message
+
 ice_icefutures_mdf_impact_v1_1_33.market_state_change_message = {}
 
 -- Size: Market State Change Message
@@ -10166,12 +10746,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_state_change_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10180,7 +10760,9 @@ ice_icefutures_mdf_impact_v1_1_33.market_state_change_message.dissect = function
   end
 end
 
--- Market Statistics Message
+-- ***********************************************************************
+-- Market Statistics Message: This is usually sent after a trade or cancelled trade message.
+
 ice_icefutures_mdf_impact_v1_1_33.market_statistics_message = {}
 
 -- Size: Market Statistics Message
@@ -10238,12 +10820,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_statistics_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10252,7 +10834,9 @@ ice_icefutures_mdf_impact_v1_1_33.market_statistics_message.dissect = function(b
   end
 end
 
--- Cancelled Trade Message
+-- ***********************************************************************
+-- Cancelled Trade Message: This message is sent when a trade is cancelled.
+
 ice_icefutures_mdf_impact_v1_1_33.cancelled_trade_message = {}
 
 -- Size: Cancelled Trade Message
@@ -10302,12 +10886,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.cancelled_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.cancelled_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.cancelled_trade_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.cancelled_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.cancelled_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10316,7 +10900,11 @@ ice_icefutures_mdf_impact_v1_1_33.cancelled_trade_message.dissect = function(buf
   end
 end
 
--- Investigated Trade Message
+-- ***********************************************************************
+-- Investigated Trade Message: This message is sent when a trade is put under investigation or the
+-- investigation is completed. Client can use the market ID and order ID to find and flag the
+-- original trade if needed.
+
 ice_icefutures_mdf_impact_v1_1_33.investigated_trade_message = {}
 
 -- Size: Investigated Trade Message
@@ -10370,12 +10958,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.investigated_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.investigated_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.investigated_trade_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.investigated_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.investigated_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10384,7 +10972,10 @@ ice_icefutures_mdf_impact_v1_1_33.investigated_trade_message.dissect = function(
   end
 end
 
--- Spot Market Trade Message
+-- ***********************************************************************
+-- Spot Market Trade Message: This message will be sent only upon trade in spot markets and it will
+-- be rendered on spot market channels.
+
 ice_icefutures_mdf_impact_v1_1_33.spot_market_trade_message = {}
 
 -- Size: Spot Market Trade Message
@@ -10442,12 +11033,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.spot_market_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.spot_market_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.spot_market_trade_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.spot_market_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.spot_market_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10456,7 +11047,11 @@ ice_icefutures_mdf_impact_v1_1_33.spot_market_trade_message.dissect = function(b
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A trade with IsSystemPricedLeg equal to ‘Y’ should not be used for the last price,
+-- High, Low and Open. Also please refer to Appendix B on how to handle market stats for given
+-- OffTradeMarketType. This message will not be sent for trades in Endex Spot markets.
+
 ice_icefutures_mdf_impact_v1_1_33.trade_message = {}
 
 -- Size: Trade Message
@@ -10534,12 +11129,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.trade_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10548,7 +11143,10 @@ ice_icefutures_mdf_impact_v1_1_33.trade_message.dissect = function(buffer, offse
   end
 end
 
--- Market Snapshot Message
+-- ***********************************************************************
+-- Market Snapshot Message: The market snapshot message is the same for full order depth and price
+-- level snapshot channel.
+
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_message = {}
 
 -- Size: Market Snapshot Message
@@ -10674,12 +11272,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.market_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.market_snapshot_message, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.market_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10688,7 +11286,9 @@ ice_icefutures_mdf_impact_v1_1_33.market_snapshot_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 ice_icefutures_mdf_impact_v1_1_33.payload = {}
 
 -- Dispatch: Payload
@@ -10743,7 +11343,9 @@ ice_icefutures_mdf_impact_v1_1_33.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: iMpact message header
+
 ice_icefutures_mdf_impact_v1_1_33.message_header = {}
 
 -- Size: Message Header
@@ -10773,12 +11375,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_header, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10787,7 +11389,9 @@ ice_icefutures_mdf_impact_v1_1_33.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: iMpact message
+
 ice_icefutures_mdf_impact_v1_1_33.message = {}
 
 -- Read runtime size of: Message
@@ -10811,8 +11415,8 @@ ice_icefutures_mdf_impact_v1_1_33.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -10840,11 +11444,11 @@ ice_icefutures_mdf_impact_v1_1_33.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.message, buffer(offset, 0))
     local current = ice_icefutures_mdf_impact_v1_1_33.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = ice_icefutures_mdf_impact_v1_1_33.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10855,7 +11459,9 @@ ice_icefutures_mdf_impact_v1_1_33.message.dissect = function(buffer, offset, pac
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: iMpact heartbeat packet
+
 ice_icefutures_mdf_impact_v1_1_33.heartbeat = {}
 
 -- Display: Heartbeat
@@ -10872,7 +11478,9 @@ ice_icefutures_mdf_impact_v1_1_33.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 ice_icefutures_mdf_impact_v1_1_33.messages = {}
 
 -- Dispatch: Messages
@@ -10901,7 +11509,9 @@ ice_icefutures_mdf_impact_v1_1_33.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: iMpact Upd market data packet header
+
 ice_icefutures_mdf_impact_v1_1_33.packet_header = {}
 
 -- Size: Packet Header
@@ -10939,12 +11549,12 @@ end
 ice_icefutures_mdf_impact_v1_1_33.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33.fields.packet_header, buffer(offset, 0))
     local index = ice_icefutures_mdf_impact_v1_1_33.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = ice_icefutures_mdf_impact_v1_1_33.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10953,7 +11563,9 @@ ice_icefutures_mdf_impact_v1_1_33.packet_header.dissect = function(buffer, offse
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: iMpact Upd market data packet
+
 ice_icefutures_mdf_impact_v1_1_33.packet = {}
 
 -- Verify required size of Udp packet
@@ -10992,7 +11604,7 @@ function omi_ice_icefutures_mdf_impact_v1_1_33.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_ice_icefutures_mdf_impact_v1_1_33.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_ice_icefutures_mdf_impact_v1_1_33, buffer(), omi_ice_icefutures_mdf_impact_v1_1_33.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_33, buffer(), omi_ice_icefutures_mdf_impact_v1_1_33.description, "("..buffer:len().." Bytes)")
   return ice_icefutures_mdf_impact_v1_1_33.packet.dissect(buffer, packet, protocol)
 end
 

@@ -339,6 +339,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -355,7 +369,9 @@ end
 -- B3 B3Derivatives BinaryUmdf Sbe 1.6 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Aggressor Side
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -382,12 +398,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_side.dissect = function(buffer, o
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_side.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Aggressor Time
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_time = {}
 
 -- Size: Aggressor Time
@@ -408,19 +426,21 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_time.dissect = function(buffer, o
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Aggressor Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Asset
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.asset = {}
 
 -- Size: Asset
@@ -454,12 +474,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.asset.dissect = function(buffer, offset, pa
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.asset, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.asset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Avg Daily Traded Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.avg_daily_traded_qty = {}
 
 -- Size: Avg Daily Traded Qty
@@ -485,12 +507,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.avg_daily_traded_qty.dissect = function(buf
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.avg_daily_traded_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.avg_daily_traded_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.avg_daily_traded_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.avg_daily_traded_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.block_length = {}
 
 -- Size: Block Length
@@ -511,12 +535,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.block_length.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.block_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.block_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cfi Code
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.cfi_code = {}
 
 -- Size: Cfi Code
@@ -550,12 +576,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.cfi_code.dissect = function(buffer, offset,
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.cfi_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: B3 Channel Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.channel_id = {}
 
 -- Size: Channel Id
@@ -576,12 +604,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.channel_id.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.channel_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.channel_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing House Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.clearing_house_id = {}
 
 -- Size: Clearing House Id
@@ -607,12 +637,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.clearing_house_id.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.clearing_house_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.clearing_house_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.clearing_house_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.clearing_house_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Multiplier
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -649,12 +681,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.contract_multiplier.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.contract_multiplier.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.contract_multiplier.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corporate Action Event Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.corporate_action_event_id = {}
 
 -- Size: Corporate Action Event Id
@@ -680,12 +714,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.corporate_action_event_id.dissect = functio
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.corporate_action_event_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.corporate_action_event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.corporate_action_event_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.corporate_action_event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Country Of Issue
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.country_of_issue = {}
 
 -- Size: Country Of Issue
@@ -724,12 +760,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.country_of_issue.dissect = function(buffer,
     display = "Country Of Issue: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.country_of_issue, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.country_of_issue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.currency = {}
 
 -- Size: Currency
@@ -763,12 +801,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.currency.dissect = function(buffer, offset,
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.currency, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cxl Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.cxl_qty = {}
 
 -- Size: Cxl Qty
@@ -794,12 +834,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.cxl_qty.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.cxl_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.cxl_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.cxl_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.cxl_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dated Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.dated_date = {}
 
 -- Size: Dated Date
@@ -829,12 +871,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.dated_date.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.dated_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.dated_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.dated_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.dated_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.day = {}
 
 -- Size: Day
@@ -860,12 +904,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.day.dissect = function(buffer, offset, pack
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.day.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.day, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Encoding Type
+-- ***********************************************************************
+-- Encoding Type: Identifier of the encoding used in the message payload
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.encoding_type = {}
 
 -- Size: Encoding Type
@@ -890,12 +936,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.encoding_type.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.encoding_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.end_date = {}
 
 -- Size: End Date
@@ -925,12 +973,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.end_date.dissect = function(buffer, offset,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.end_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.end_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.end_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Entering Firm
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.entering_firm = {}
 
 -- Size: Entering Firm
@@ -956,12 +1006,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.entering_firm.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.entering_firm.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.entering_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.entering_firm, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.entering_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exercise Style
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.exercise_style = {}
 
 -- Size: Exercise Style
@@ -992,12 +1044,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.exercise_style.dissect = function(buffer, o
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.exercise_style.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.exercise_style, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.exercise_style, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.fill_qty = {}
 
 -- Size: Fill Qty
@@ -1018,12 +1072,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.fill_qty.dissect = function(buffer, offset,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.fill_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.fill_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.fill_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.fill_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Governance Indicator
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.governance_indicator = {}
 
 -- Size: Governance Indicator
@@ -1069,12 +1125,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.governance_indicator.dissect = function(buf
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.governance_indicator.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.governance_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.governance_indicator, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.governance_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Headline Data
+-- ***********************************************************************
+-- Headline Data: Bytes of the string, encoded in UTF-8.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.headline_data = {}
 
 -- Display: Headline Data
@@ -1088,12 +1146,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.headline_data.dissect = function(buffer, of
   local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.headline_data.display(value, packet, parent, size)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline_data, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline_data, range, value, display)
 
   return offset + size, value
 end
 
--- Headline Length
+-- ***********************************************************************
+-- Headline Length: Length of a string, in bytes. For instance, the string 'Ação', converted to
+-- UTF-8, has 6 bytes, so length = 6.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.headline_length = {}
 
 -- Size: Headline Length
@@ -1114,12 +1175,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.headline_length.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.headline_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.headline_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Price
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -1156,12 +1219,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.high_limit_price.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.high_limit_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.high_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Index Pct
+-- ***********************************************************************
+-- Index Pct: Required if this is an equity index instrument. Indicates the percentage that this
+-- underlying composes the index.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.index_pct = {}
 
 -- Size: Index Pct
@@ -1198,12 +1264,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.index_pct.dissect = function(buffer, offset
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.index_pct.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.index_pct.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.index_pct, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.index_pct, range, value, display)
 
   return offset + length, value
 end
 
--- Index Theoretical Qty
+-- ***********************************************************************
+-- Index Theoretical Qty: The theoretical quantity of this underlying composing the index. This tag
+-- is only used for index instruments.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.index_theoretical_qty = {}
 
 -- Size: Index Theoretical Qty
@@ -1240,12 +1309,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.index_theoretical_qty.dissect = function(bu
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.index_theoretical_qty.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.index_theoretical_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.index_theoretical_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.index_theoretical_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Instr Attrib Type
+-- ***********************************************************************
+-- Instr Attrib Type: Code to represent the type of instrument attributes.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_type = {}
 
 -- Size: Instr Attrib Type
@@ -1271,12 +1342,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_type.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.instr_attrib_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.instr_attrib_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instr Attrib Value
+-- ***********************************************************************
+-- Instr Attrib Value: Attribute value appropriate to the InstrAttribType (871) field.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_value = {}
 
 -- Size: Instr Attrib Value
@@ -1305,12 +1378,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_value.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_value.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.instr_attrib_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.instr_attrib_value, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.instr_attrib_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Isin Number
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.isin_number = {}
 
 -- Size: Isin Number
@@ -1349,12 +1424,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.isin_number.dissect = function(buffer, offs
     display = "Isin Number: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.isin_number, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.isin_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.issue_date = {}
 
 -- Size: Issue Date
@@ -1379,12 +1456,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.issue_date.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.issue_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.issue_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Language Code
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.language_code = {}
 
 -- Size: Language Code
@@ -1423,12 +1502,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.language_code.dissect = function(buffer, of
     display = "Language Code: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.language_code, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.language_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Fragment
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_fragment = {}
 
 -- Size: Last Fragment
@@ -1459,12 +1540,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_fragment.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.last_fragment.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Msg Seq Num Processed
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
@@ -1485,12 +1568,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_msg_seq_num_processed.dissect = functi
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.last_msg_seq_num_processed.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_msg_seq_num_processed, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_msg_seq_num_processed, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_px = {}
 
 -- Size: Last Px
@@ -1517,12 +1602,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_px.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.last_px.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_px, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Rpt Seq
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_rpt_seq = {}
 
 -- Size: Last Rpt Seq
@@ -1548,12 +1635,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_rpt_seq.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.last_rpt_seq.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_rpt_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_rpt_seq, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_rpt_seq, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Trade Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_date = {}
 
 -- Size: Last Trade Date
@@ -1579,12 +1668,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_date.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Ratio of quantity for this leg relative to the entire security.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1621,12 +1712,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.leg_ratio_qty.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_ratio_qty.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_ratio_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Id
+-- ***********************************************************************
+-- Leg Security Id: Leg's security ID.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -1647,12 +1740,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_id.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Type
+-- ***********************************************************************
+-- Leg Security Type: Leg's security type.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_type = {}
 
 -- Size: Leg Security Type
@@ -1693,12 +1788,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_type.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_security_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Side of this leg.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.leg_side = {}
 
 -- Size: Leg Side
@@ -1724,12 +1821,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.leg_side.dissect = function(buffer, offset,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_side.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_side, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Leg symbol.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1763,12 +1862,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.leg_symbol.dissect = function(buffer, offse
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.lot_type = {}
 
 -- Size: Lot Type
@@ -1802,12 +1903,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.lot_type.dissect = function(buffer, offset,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.lot_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.lot_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Price
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -1844,12 +1947,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.low_limit_price.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.low_limit_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.low_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1875,12 +1980,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.market_segment_id.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.market_segment_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1910,12 +2017,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_date.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Order Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.max_order_qty = {}
 
 -- Size: Max Order Qty
@@ -1941,12 +2050,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.max_order_qty.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.max_order_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.max_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.max_order_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.max_order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Trade Vol
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.max_trade_vol = {}
 
 -- Size: Max Trade Vol
@@ -1972,12 +2083,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.max_trade_vol.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.max_trade_vol.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.max_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.max_trade_vol, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.max_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Md Corporate Offset Price Optional
+-- ***********************************************************************
+-- Md Corporate Offset Price Optional: mDEntryPx
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_offset_price_optional = {}
 
 -- Size: Md Corporate Offset Price Optional
@@ -2014,12 +2127,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_offset_price_optional.dissect 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_offset_price_optional.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_offset_price_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_corporate_offset_price_optional, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_corporate_offset_price_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Md Corporate Price
+-- ***********************************************************************
+-- Md Corporate Price: mDEntryPx
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_price = {}
 
 -- Size: Md Corporate Price
@@ -2046,12 +2161,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_price.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_corporate_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_corporate_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_corporate_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Buyer
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_buyer = {}
 
 -- Size: Md Entry Buyer
@@ -2077,12 +2194,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_buyer.dissect = function(buffer, o
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_buyer.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_buyer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_buyer, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_buyer, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Interest Rate
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_interest_rate = {}
 
 -- Size: Md Entry Interest Rate
@@ -2119,12 +2238,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_interest_rate.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_interest_rate.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_interest_rate.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_interest_rate, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_interest_rate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Position No
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_position_no = {}
 
 -- Size: Md Entry Position No
@@ -2145,12 +2266,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_position_no.dissect = function(buf
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_position_no.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_position_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_position_no, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_position_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Seller
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_seller = {}
 
 -- Size: Md Entry Seller
@@ -2176,12 +2299,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_seller.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_seller.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_seller.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_seller, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_seller, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Size
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -2202,12 +2327,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size Optional
+-- ***********************************************************************
+-- Md Entry Size Optional: mDEntrySize
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size_optional = {}
 
 -- Size: Md Entry Size Optional
@@ -2233,12 +2360,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size_optional.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size_optional.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_size_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_size_optional, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_size_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Timestamp
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_timestamp = {}
 
 -- Size: Md Entry Timestamp
@@ -2259,19 +2388,21 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_timestamp.dissect = function(buffe
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -2366,12 +2497,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_type.dissect = function(buffer, of
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Future Price
+-- ***********************************************************************
+-- Md Future Price: mDEntryPx
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_future_price = {}
 
 -- Size: Md Future Price
@@ -2398,12 +2531,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_future_price.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_future_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_future_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_future_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_future_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Insert Timestamp
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_insert_timestamp = {}
 
 -- Size: Md Insert Timestamp
@@ -2424,19 +2559,21 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_insert_timestamp.dissect = function(buff
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Md Insert Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Update Action
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.md_update_action = {}
 
 -- Size: Md Update Action
@@ -2466,12 +2603,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_update_action.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.md_update_action.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.md_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_update_action, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Overall message length including framing and SBE headers
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.message_length = {}
 
 -- Size: Message Length
@@ -2492,12 +2631,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message_length.dissect = function(buffer, o
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.message_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Cross Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.min_cross_qty = {}
 
 -- Size: Min Cross Qty
@@ -2523,12 +2664,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.min_cross_qty.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.min_cross_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.min_cross_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_cross_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_cross_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Lot Size
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.min_lot_size = {}
 
 -- Size: Min Lot Size
@@ -2554,12 +2697,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.min_lot_size.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.min_lot_size.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.min_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_lot_size, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_lot_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Order Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.min_order_qty = {}
 
 -- Size: Min Order Qty
@@ -2585,12 +2730,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.min_order_qty.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.min_order_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.min_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_order_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Increment
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.min_price_increment = {}
 
 -- Size: Min Price Increment
@@ -2627,12 +2774,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.min_price_increment.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.min_price_increment.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_price_increment, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_price_increment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Trade Vol
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.min_trade_vol = {}
 
 -- Size: Min Trade Vol
@@ -2658,12 +2807,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.min_trade_vol.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.min_trade_vol.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.min_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_trade_vol, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.min_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Month
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.month = {}
 
 -- Size: Month
@@ -2689,12 +2840,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.month.dissect = function(buffer, offset, pa
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.month.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.month, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.month, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Multi Leg Model
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_model = {}
 
 -- Size: Multi Leg Model
@@ -2725,12 +2878,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_model.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_model.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_model.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.multi_leg_model, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.multi_leg_model, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Multi Leg Price Method
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_price_method = {}
 
 -- Size: Multi Leg Price Method
@@ -2773,12 +2928,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_price_method.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_price_method.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.multi_leg_price_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.multi_leg_price_method, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.multi_leg_price_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Chg Prev Day
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.net_chg_prev_day = {}
 
 -- Size: Net Chg Prev Day
@@ -2815,12 +2972,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.net_chg_prev_day.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.net_chg_prev_day.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.net_chg_prev_day.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.net_chg_prev_day, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.net_chg_prev_day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- News Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.news_id = {}
 
 -- Size: News Id
@@ -2846,12 +3005,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.news_id.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.news_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- News Source
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.news_source = {}
 
 -- Size: News Source
@@ -2890,12 +3051,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.news_source.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.news_source.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.news_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_source, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Seq No
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -2916,12 +3079,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.next_seq_no.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.next_seq_no.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Shares Issued
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.no_shares_issued = {}
 
 -- Size: No Shares Issued
@@ -2947,12 +3112,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.no_shares_issued.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.no_shares_issued.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.no_shares_issued.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.no_shares_issued, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.no_shares_issued, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.num_in_group = {}
 
 -- Size: Num In Group
@@ -2973,12 +3140,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.num_in_group.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.num_in_group.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Trades
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -2999,12 +3168,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.number_of_trades.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.number_of_trades.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Offset 1 Padding 3
+-- ***********************************************************************
+-- Offset 1 Padding 3: 3 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_1_padding_3 = {}
 
 -- Size: Offset 1 Padding 3
@@ -3025,12 +3196,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_1_padding_3.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_1_padding_3.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_1_padding_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_1_padding_3, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_1_padding_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 10 Padding 2
+-- ***********************************************************************
+-- Offset 10 Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_10_padding_2 = {}
 
 -- Size: Offset 10 Padding 2
@@ -3051,12 +3224,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_10_padding_2.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_10_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_10_padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_10_padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_10_padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 11 Padding 1
+-- ***********************************************************************
+-- Offset 11 Padding 1: 1 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_11_padding_1 = {}
 
 -- Size: Offset 11 Padding 1
@@ -3077,12 +3252,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_11_padding_1.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_11_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_11_padding_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_11_padding_1, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_11_padding_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 14 Padding 2
+-- ***********************************************************************
+-- Offset 14 Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_14_padding_2 = {}
 
 -- Size: Offset 14 Padding 2
@@ -3103,12 +3280,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_14_padding_2.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_14_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_14_padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_14_padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_14_padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 26 Padding 2
+-- ***********************************************************************
+-- Offset 26 Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_26_padding_2 = {}
 
 -- Size: Offset 26 Padding 2
@@ -3129,12 +3308,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_26_padding_2.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_26_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_26_padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_26_padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_26_padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 3 Padding 5
+-- ***********************************************************************
+-- Offset 3 Padding 5: 5 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_3_padding_5 = {}
 
 -- Size: Offset 3 Padding 5
@@ -3155,12 +3336,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_3_padding_5.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_3_padding_5.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_3_padding_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_3_padding_5, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_3_padding_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 34 Padding 2
+-- ***********************************************************************
+-- Offset 34 Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_34_padding_2 = {}
 
 -- Size: Offset 34 Padding 2
@@ -3181,12 +3364,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_34_padding_2.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_34_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_34_padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_34_padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_34_padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 43 Padding 1
+-- ***********************************************************************
+-- Offset 43 Padding 1: 1 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_43_padding_1 = {}
 
 -- Size: Offset 43 Padding 1
@@ -3207,12 +3392,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_43_padding_1.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_43_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_43_padding_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_43_padding_1, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_43_padding_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 8 Padding 2
+-- ***********************************************************************
+-- Offset 8 Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_8_padding_2 = {}
 
 -- Size: Offset 8 Padding 2
@@ -3233,12 +3420,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_8_padding_2.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_8_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_8_padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_8_padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_8_padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 9 Padding 1
+-- ***********************************************************************
+-- Offset 9 Padding 1: 1 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_1 = {}
 
 -- Size: Offset 9 Padding 1
@@ -3259,12 +3448,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_1.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_9_padding_1, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_9_padding_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Offset 9 Padding 3
+-- ***********************************************************************
+-- Offset 9 Padding 3: 3 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_3 = {}
 
 -- Size: Offset 9 Padding 3
@@ -3285,12 +3476,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_3.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_3.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.offset_9_padding_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_9_padding_3, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.offset_9_padding_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Close Settl Flag
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.open_close_settl_flag = {}
 
 -- Size: Open Close Settl Flag
@@ -3319,12 +3512,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.open_close_settl_flag.dissect = function(bu
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.open_close_settl_flag.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.open_close_settl_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.open_close_settl_flag, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.open_close_settl_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Time
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.orig_time = {}
 
 -- Size: Orig Time
@@ -3345,19 +3540,22 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.orig_time.dissect = function(buffer, offset
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Packet Reserved
+-- ***********************************************************************
+-- Packet Reserved: Reserved byte, carrying no meaning, between the channel id and the sequence
+-- version
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.packet_reserved = {}
 
 -- Size: Packet Reserved
@@ -3378,12 +3576,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.packet_reserved.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.packet_reserved.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.packet_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.packet_reserved, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.packet_reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Padding 2
+-- ***********************************************************************
+-- Padding 2: 2 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.padding_2 = {}
 
 -- Size: Padding 2
@@ -3404,12 +3604,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.padding_2.dissect = function(buffer, offset
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.padding_2, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Padding 3
+-- ***********************************************************************
+-- Padding 3: 3 bytes padding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.padding_3 = {}
 
 -- Size: Padding 3
@@ -3430,12 +3632,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.padding_3.dissect = function(buffer, offset
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.padding_3.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.padding_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.padding_3, range, range:raw(), display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.padding_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Part Count
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.part_count = {}
 
 -- Size: Part Count
@@ -3456,12 +3660,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.part_count.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.part_count.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.part_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.part_count, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.part_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Part Number
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.part_number = {}
 
 -- Size: Part Number
@@ -3482,12 +3688,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.part_number.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.part_number.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.part_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.part_number, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.part_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Band Midpoint Price Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_midpoint_price_type = {}
 
 -- Size: Price Band Midpoint Price Type
@@ -3521,12 +3729,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_midpoint_price_type.dissect = fu
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_midpoint_price_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_midpoint_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_midpoint_price_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_midpoint_price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Band Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_type = {}
 
 -- Size: Price Band Type
@@ -3563,12 +3773,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_type.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Divisor
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_divisor = {}
 
 -- Size: Price Divisor
@@ -3605,12 +3817,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_divisor.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.price_divisor.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_divisor.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_divisor, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_divisor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Limit Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_limit_type = {}
 
 -- Size: Price Limit Type
@@ -3644,12 +3858,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_limit_type.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.price_limit_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_limit_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_limit_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_limit_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_type = {}
 
 -- Size: Price Type
@@ -3683,12 +3899,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_type.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.price_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.product = {}
 
 -- Size: Product
@@ -3720,12 +3938,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.product.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.product.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.product, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.product, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Put Or Call
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.put_or_call = {}
 
 -- Size: Put Or Call
@@ -3756,12 +3976,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.put_or_call.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.put_or_call.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rpt Seq
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.rpt_seq = {}
 
 -- Size: Rpt Seq
@@ -3787,12 +4009,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.rpt_seq.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.rpt_seq.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.rpt_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.rpt_seq, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.rpt_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.schema_id = {}
 
 -- Size: Schema Id
@@ -3817,12 +4041,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.schema_id.dissect = function(buffer, offset
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.schema_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.schema_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secondary Order Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -3843,12 +4069,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.secondary_order_id.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.secondary_order_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Desc Data
+-- ***********************************************************************
+-- Security Desc Data: textual description for the financial instrument
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_data = {}
 
 -- Display: Security Desc Data
@@ -3862,12 +4090,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_data.dissect = function(buffe
   local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_data.display(value, packet, parent, size)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc_data, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc_data, range, value, display)
 
   return offset + size, value
 end
 
--- Security Desc Length
+-- ***********************************************************************
+-- Security Desc Length: Length in bytes of the security description text
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_length = {}
 
 -- Size: Security Desc Length
@@ -3888,12 +4118,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_length.dissect = function(buf
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Exchange
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_exchange = {}
 
 -- Size: Security Exchange
@@ -3927,12 +4159,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_exchange.dissect = function(buffer
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_group = {}
 
 -- Size: Security Group
@@ -3966,12 +4200,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_group.dissect = function(buffer, o
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_group, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_id = {}
 
 -- Size: Security Id
@@ -3992,12 +4228,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_id.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Optional
+-- ***********************************************************************
+-- Security Id Optional: Security Id as defined by B3. For the Security Id list, see the Security
+-- Definition message in the market data feed
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_optional = {}
 
 -- Size: Security Id Optional
@@ -4023,12 +4262,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_optional.dissect = function(buf
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_optional.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id_optional, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id Source
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_source = {}
 
 -- Size: Security Id Source
@@ -4066,12 +4307,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_source.dissect = function(buffe
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Match Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_match_type = {}
 
 -- Size: Security Match Type
@@ -4099,12 +4342,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_match_type.dissect = function(buff
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_match_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_match_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_match_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Strategy Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_strategy_type = {}
 
 -- Size: Security Strategy Type
@@ -4143,12 +4388,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_strategy_type.dissect = function(b
     display = "Security Strategy Type: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_strategy_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_strategy_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Sub Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_sub_type = {}
 
 -- Size: Security Sub Type
@@ -4169,12 +4416,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_sub_type.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_sub_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_sub_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_sub_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Event
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_event = {}
 
 -- Size: Security Trading Event
@@ -4208,12 +4457,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_event.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_event.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_event, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Status
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -4244,12 +4495,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_status.dissect = function(
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_status.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_type = {}
 
 -- Size: Security Type
@@ -4290,12 +4543,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_type.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Update Action
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_update_action = {}
 
 -- Size: Security Update Action
@@ -4336,12 +4591,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_update_action.dissect = function(b
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_update_action, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_update_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Validity Timestamp
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp = {}
 
 -- Size: Security Validity Timestamp
@@ -4362,14 +4619,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.dissect = funct
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Security Validity Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = value:tonumber()
   local nanos = 0
-  local item = parent:add(field, range, NSTime.new(seconds, nanos))
+  local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   if value == Int64(0xFFF4417F, 0x0000003A) then
     item:set_text("Security Validity Timestamp: No End Date (9999-12-31 23:59:59)")
@@ -4378,7 +4635,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.dissect = funct
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Seller Days
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.seller_days = {}
 
 -- Size: Seller Days
@@ -4404,12 +4663,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.seller_days.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.seller_days.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.seller_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.seller_days, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.seller_days, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Packet Sending Time
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.sending_time = {}
 
 -- Size: Sending Time
@@ -4430,12 +4691,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sending_time.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Packet Sequence Number
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -4456,12 +4719,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_number.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_number.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Version
+-- ***********************************************************************
+-- Sequence Version: Packet Sequence Version
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_version = {}
 
 -- Size: Sequence Version
@@ -4482,12 +4747,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_version.dissect = function(buffer,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_version.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_version, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Currency
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.settl_currency = {}
 
 -- Size: Settl Currency
@@ -4526,12 +4793,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.settl_currency.dissect = function(buffer, o
     display = "Settl Currency: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_currency, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.settl_date = {}
 
 -- Size: Settl Date
@@ -4561,12 +4830,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.settl_date.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.settl_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.settl_type = {}
 
 -- Size: Settl Type
@@ -4592,12 +4863,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.settl_type.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.settl_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.start_date = {}
 
 -- Size: Start Date
@@ -4627,12 +4900,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.start_date.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.start_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.start_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.start_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Currency
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.strike_currency = {}
 
 -- Size: Strike Currency
@@ -4671,12 +4946,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.strike_currency.dissect = function(buffer, 
     display = "Strike Currency: No Value"
   end
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.strike_currency, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.strike_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.strike_price = {}
 
 -- Size: Strike Price
@@ -4713,12 +4990,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.strike_price.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.strike_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.strike_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.symbol = {}
 
 -- Size: Symbol
@@ -4752,12 +5031,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.symbol.dissect = function(buffer, offset, p
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.template_id = {}
 
 -- Size: Template Id
@@ -4808,12 +5089,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.template_id.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.template_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.template_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text Data
+-- ***********************************************************************
+-- Text Data: Bytes of the string, encoded in UTF-8.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.text_data = {}
 
 -- Display: Text Data
@@ -4827,12 +5110,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.text_data.dissect = function(buffer, offset
   local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.text_data.display(value, packet, parent, size)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text_data, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text_data, range, value, display)
 
   return offset + size, value
 end
 
--- Text Length
+-- ***********************************************************************
+-- Text Length: Length of a string, in bytes. For instance, the string 'Ação', converted to UTF-8,
+-- has 6 bytes, so length = 6.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.text_length = {}
 
 -- Size: Text Length
@@ -4853,12 +5139,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.text_length.dissect = function(buffer, offs
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.text_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Size Denominator
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tick_size_denominator = {}
 
 -- Size: Tick Size Denominator
@@ -4884,12 +5172,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tick_size_denominator.dissect = function(bu
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tick_size_denominator.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tick_size_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tick_size_denominator, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tick_size_denominator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot No Related Sym
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tot_no_related_sym = {}
 
 -- Size: Tot No Related Sym
@@ -4910,12 +5200,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tot_no_related_sym.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_no_related_sym.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_no_related_sym.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_no_related_sym, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_no_related_sym, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Bids
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_bids = {}
 
 -- Size: Tot Num Bids
@@ -4936,12 +5228,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_bids.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_bids.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_bids.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_bids, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_bids, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Offers
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_offers = {}
 
 -- Size: Tot Num Offers
@@ -4962,12 +5256,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_offers.dissect = function(buffer, o
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_offers.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_offers.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_offers, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_offers, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Reports
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_reports = {}
 
 -- Size: Tot Num Reports
@@ -4988,12 +5284,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_reports.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_reports.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_reports.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_reports, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_reports, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Stats
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_stats = {}
 
 -- Size: Tot Num Stats
@@ -5014,12 +5312,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_stats.dissect = function(buffer, of
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_stats.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.tot_num_stats.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_stats, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.tot_num_stats, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Text Length
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.total_text_length = {}
 
 -- Size: Total Text Length
@@ -5040,12 +5340,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.total_text_length.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.total_text_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.total_text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.total_text_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.total_text_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Open Time
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trad_ses_open_time = {}
 
 -- Size: Trad Ses Open Time
@@ -5066,19 +5368,21 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trad_ses_open_time.dissect = function(buffe
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Open Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_date = {}
 
 -- Size: Trade Date
@@ -5099,12 +5403,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_date.dissect = function(buffer, offse
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_date.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_date, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_id = {}
 
 -- Size: Trade Id
@@ -5125,12 +5431,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_id.dissect = function(buffer, offset,
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Volume
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_volume = {}
 
 -- Size: Trade Volume
@@ -5151,12 +5459,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_volume.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_volume.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Traded Hidden Qty
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.traded_hidden_qty = {}
 
 -- Size: Traded Hidden Qty
@@ -5182,12 +5492,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.traded_hidden_qty.dissect = function(buffer
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.traded_hidden_qty.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.traded_hidden_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.traded_hidden_qty, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.traded_hidden_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Reference Price
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trading_reference_price = {}
 
 -- Size: Trading Reference Price
@@ -5224,12 +5536,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trading_reference_price.dissect = function(
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_reference_price.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_reference_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_reference_price, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -5255,12 +5569,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_id.dissect = function(buffe
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Sub Id
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -5291,12 +5607,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_sub_id.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_sub_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.transact_time = {}
 
 -- Size: Transact Time
@@ -5317,19 +5635,21 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.transact_time.dissect = function(buffer, of
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Sub Type
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trd_sub_type = {}
 
 -- Size: Trd Sub Type
@@ -5378,12 +5698,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trd_sub_type.dissect = function(buffer, off
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trd_sub_type.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trd_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trd_sub_type, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trd_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Security Id
+-- ***********************************************************************
+-- Underlying Security Id: Underlying instrument's security ID.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_security_id = {}
 
 -- Size: Underlying Security Id
@@ -5404,12 +5726,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_security_id.dissect = function(b
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_security_id.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_security_id, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying instrument's ticker symbol.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -5443,12 +5767,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_symbol.dissect = function(buffer
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Url Link Data
+-- ***********************************************************************
+-- Url Link Data: Bytes of the string, encoded in UTF-8.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_data = {}
 
 -- Display: Url Link Data
@@ -5462,12 +5788,15 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_data.dissect = function(buffer, of
   local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_data.display(value, packet, parent, size)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link_data, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link_data, range, value, display)
 
   return offset + size, value
 end
 
--- Url Link Length
+-- ***********************************************************************
+-- Url Link Length: Length of a string, in bytes. For instance, the string 'Ação', converted to
+-- UTF-8, has 6 bytes, so length = 6.
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_length = {}
 
 -- Size: Url Link Length
@@ -5488,12 +5817,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_length.dissect = function(buffer, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_length.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.url_link_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link_length, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link_length, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.version = {}
 
 -- Size: Version
@@ -5518,12 +5849,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.version.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.version.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.version, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Vwap Px
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.vwap_px = {}
 
 -- Size: Vwap Px
@@ -5560,12 +5893,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.vwap_px.dissect = function(buffer, offset, 
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.vwap_px.translate(raw)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.vwap_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.vwap_px, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.vwap_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Week
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.week = {}
 
 -- Size: Week
@@ -5591,12 +5926,14 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.week.dissect = function(buffer, offset, pac
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.week.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.week.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.week, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.week, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Year
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.year = {}
 
 -- Size: Year
@@ -5622,7 +5959,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.year.dissect = function(buffer, offset, pac
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.year.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.year, range, value, display)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -5632,7 +5969,9 @@ end
 -- Dissect B3 B3Derivatives BinaryUmdf Sbe 1.6
 -----------------------------------------------------------------------
 
--- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group
+-- ***********************************************************************
+-- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group: noMDEntries
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group = {}
 
 -- Size: Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group
@@ -5656,8 +5995,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_messag
 
   -- Implicit Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group Index
   if snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index, snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index, snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Corporate Offset Price Optional: PriceOptional
@@ -5688,12 +6027,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group.fields(buffer, offset, packet, parent, snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5702,7 +6041,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -5732,12 +6073,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.group_size_encoding, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5746,7 +6087,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.group_size_encoding.dissect = function(buff
   end
 end
 
--- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups
+-- ***********************************************************************
+-- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups: noMDEntries Block
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups = {}
 
 -- Calculate size of: Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups
@@ -5789,12 +6132,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5803,7 +6146,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
--- Snapshot Full Refresh Orders Mb O 71 Message
+-- ***********************************************************************
+-- Snapshot Full Refresh Orders Mb O 71 Message: SnapshotFullRefresh_Orders_MBO_71Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message = {}
 
 -- Calculate size of: Snapshot Full Refresh Orders Mb O 71 Message
@@ -5839,12 +6184,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5853,7 +6198,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
--- Match Event Indicator
+-- ***********************************************************************
+-- Match Event Indicator: MatchEventIndicator bit set
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator = {}
 
 -- Size: Match Event Indicator
@@ -5906,28 +6253,28 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.bits = function(range, value, packet, parent)
 
   -- Last Trade Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_msg, range, value)
 
   -- Last Volume Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_volume_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_volume_msg, range, value)
 
   -- Last Quote Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_quote_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_quote_msg, range, value)
 
   -- Last Stats Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_stats_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_stats_msg, range, value)
 
   -- Last Implied Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_implied_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_implied_msg, range, value)
 
   -- Recovery Msg: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.recovery_msg, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.recovery_msg, range, value)
 
   -- Unused: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused, range, value)
 
   -- End Of Event: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.end_of_event, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.end_of_event, range, value)
 end
 
 -- Dissect: Match Event Indicator
@@ -5936,7 +6283,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.dissect = function(bu
   local range = buffer(offset, size)
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.match_event_indicator, range, display)
+  local element = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.match_event_indicator, range, display)
 
   if show.structs then
     b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.bits(range, value, packet, element)
@@ -5945,7 +6292,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.dissect = function(bu
   return offset + size, value
 end
 
--- Trade Bust 57 Message
+-- ***********************************************************************
+-- Trade Bust 57 Message: TradeBust_57Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_bust_57_message = {}
 
 -- Size: Trade Bust 57 Message
@@ -6019,12 +6368,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_bust_57_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_bust_57_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_bust_57_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_bust_57_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_bust_57_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6033,7 +6382,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_bust_57_message.dissect = function(bu
   end
 end
 
--- Execution Statistics 56 Message
+-- ***********************************************************************
+-- Execution Statistics 56 Message: ExecutionStatistics_56Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.execution_statistics_56_message = {}
 
 -- Size: Execution Statistics 56 Message
@@ -6095,12 +6446,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.execution_statistics_56_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.execution_statistics_56_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.execution_statistics_56_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.execution_statistics_56_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.execution_statistics_56_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6109,7 +6460,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.execution_statistics_56_message.dissect = f
   end
 end
 
--- Execution Summary 55 Message
+-- ***********************************************************************
+-- Execution Summary 55 Message: ExecutionSummary_55Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.execution_summary_55_message = {}
 
 -- Size: Execution Summary 55 Message
@@ -6183,12 +6536,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.execution_summary_55_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.execution_summary_55_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.execution_summary_55_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.execution_summary_55_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.execution_summary_55_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6197,7 +6550,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.execution_summary_55_message.dissect = func
   end
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: TradeCondition bit set
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition = {}
 
 -- Size: Trade Condition
@@ -6246,34 +6601,34 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.bits = function(range, value, packet, parent)
 
   -- Opening Price: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.opening_price, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.opening_price, range, value)
 
   -- Crossed: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.crossed, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.crossed, range, value)
 
   -- Last Trade At The Same Price: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_at_the_same_price, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_at_the_same_price, range, value)
 
   -- Out Of Sequence: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.out_of_sequence, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.out_of_sequence, range, value)
 
   -- Unused Bits 5 To 6: 2 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_5_to_6, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_5_to_6, range, value)
 
   -- Trade On Behalf: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_on_behalf, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_on_behalf, range, value)
 
   -- Unused Bits 8 To 13: 6 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_8_to_13, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_8_to_13, range, value)
 
   -- Regular Trade: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.regular_trade, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.regular_trade, range, value)
 
   -- Block Trade: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.block_trade, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.block_trade, range, value)
 
   -- Reserved 16: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_16, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_16, range, value)
 end
 
 -- Dissect: Trade Condition
@@ -6282,7 +6637,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.display(range, value, packet, parent)
-  local element = parent:add_le(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_condition, range, display)
+  local element = tree.add_le(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_condition, range, display)
 
   if show.structs then
     b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.bits(range, value, packet, element)
@@ -6291,7 +6646,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_condition.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Forward Trade 54 Message
+-- ***********************************************************************
+-- Forward Trade 54 Message: ForwardTrade_54Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.forward_trade_54_message = {}
 
 -- Size: Forward Trade 54 Message
@@ -6381,12 +6738,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.forward_trade_54_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.forward_trade_54_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.forward_trade_54_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.forward_trade_54_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.forward_trade_54_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6395,7 +6752,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.forward_trade_54_message.dissect = function
   end
 end
 
--- Trade 53 Message
+-- ***********************************************************************
+-- Trade 53 Message: Trade_53Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_53_message = {}
 
 -- Size: Trade 53 Message
@@ -6477,12 +6836,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.trade_53_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_53_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trade_53_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_53_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.trade_53_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6491,7 +6850,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trade_53_message.dissect = function(buffer,
   end
 end
 
--- Mass Delete Orders Mb O 52 Message
+-- ***********************************************************************
+-- Mass Delete Orders Mb O 52 Message: MassDeleteOrders_MBO_52Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.mass_delete_orders_mb_o_52_message = {}
 
 -- Size: Mass Delete Orders Mb O 52 Message
@@ -6549,12 +6910,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.mass_delete_orders_mb_o_52_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.mass_delete_orders_mb_o_52_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.mass_delete_orders_mb_o_52_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.mass_delete_orders_mb_o_52_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.mass_delete_orders_mb_o_52_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6563,7 +6924,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.mass_delete_orders_mb_o_52_message.dissect 
   end
 end
 
--- Delete Order Mb O 51 Message
+-- ***********************************************************************
+-- Delete Order Mb O 51 Message: DeleteOrder_MBO_51Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.delete_order_mb_o_51_message = {}
 
 -- Size: Delete Order Mb O 51 Message
@@ -6633,12 +6996,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.delete_order_mb_o_51_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.delete_order_mb_o_51_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.delete_order_mb_o_51_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.delete_order_mb_o_51_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.delete_order_mb_o_51_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6647,7 +7010,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.delete_order_mb_o_51_message.dissect = func
   end
 end
 
--- Order Mb O 50 Message
+-- ***********************************************************************
+-- Order Mb O 50 Message: Order_MBO_50Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.order_mb_o_50_message = {}
 
 -- Size: Order Mb O 50 Message
@@ -6725,12 +7090,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.order_mb_o_50_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.order_mb_o_50_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.order_mb_o_50_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.order_mb_o_50_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.order_mb_o_50_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6739,7 +7104,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.order_mb_o_50_message.dissect = function(bu
   end
 end
 
--- Snapshot Full Refresh Header 30 Message
+-- ***********************************************************************
+-- Snapshot Full Refresh Header 30 Message: SnapshotFullRefresh_Header_30Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_header_30_message = {}
 
 -- Size: Snapshot Full Refresh Header 30 Message
@@ -6797,12 +7164,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_header_30_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_header_30_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_header_30_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_header_30_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_header_30_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6811,7 +7178,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.snapshot_full_refresh_header_30_message.dis
   end
 end
 
--- Last Trade Price 27 Message
+-- ***********************************************************************
+-- Last Trade Price 27 Message: LastTradePrice_27Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_price_27_message = {}
 
 -- Size: Last Trade Price 27 Message
@@ -6901,12 +7270,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_price_27_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_price_27_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.last_trade_price_27_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_price_27_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_price_27_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6915,7 +7284,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.last_trade_price_27_message.dissect = funct
   end
 end
 
--- Low Price 25 Message
+-- ***********************************************************************
+-- Low Price 25 Message: LowPrice_25Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.low_price_25_message = {}
 
 -- Size: Low Price 25 Message
@@ -6965,12 +7336,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.low_price_25_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.low_price_25_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.low_price_25_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.low_price_25_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.low_price_25_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6979,7 +7350,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.low_price_25_message.dissect = function(buf
   end
 end
 
--- High Price 24 Message
+-- ***********************************************************************
+-- High Price 24 Message: HighPrice_24Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.high_price_24_message = {}
 
 -- Size: High Price 24 Message
@@ -7029,12 +7402,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.high_price_24_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.high_price_24_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.high_price_24_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.high_price_24_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.high_price_24_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7043,7 +7416,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.high_price_24_message.dissect = function(bu
   end
 end
 
--- Quantity Band 21 Message
+-- ***********************************************************************
+-- Quantity Band 21 Message: QuantityBand_21Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.quantity_band_21_message = {}
 
 -- Size: Quantity Band 21 Message
@@ -7097,12 +7472,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.quantity_band_21_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.quantity_band_21_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.quantity_band_21_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.quantity_band_21_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.quantity_band_21_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7111,7 +7486,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.quantity_band_21_message.dissect = function
   end
 end
 
--- Price Band 20 Message
+-- ***********************************************************************
+-- Price Band 20 Message: PriceBand_20Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_20_message = {}
 
 -- Size: Price Band 20 Message
@@ -7173,12 +7550,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_20_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_20_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.price_band_20_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_20_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_20_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7187,7 +7564,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.price_band_20_message.dissect = function(bu
   end
 end
 
--- Imbalance Condition
+-- ***********************************************************************
+-- Imbalance Condition: ImbalanceCondition bit set
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition = {}
 
 -- Size: Imbalance Condition
@@ -7216,16 +7595,16 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.bits = function(range, value, packet, parent)
 
   -- Unused Bits 1 To 8: 8 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_1_to_8, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_1_to_8, range, value)
 
   -- Imbalance More Buyers: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_more_buyers, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_more_buyers, range, value)
 
   -- Imbalance More Sellers: 1 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_more_sellers, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_more_sellers, range, value)
 
   -- Reserved 11 To 16: 6 Bit
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_11_to_16, range, value)
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_11_to_16, range, value)
 end
 
 -- Dissect: Imbalance Condition
@@ -7234,7 +7613,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.dissect = function(buff
   local range = buffer(offset, size)
   local value = b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.parse(range)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.display(range, value, packet, parent)
-  local element = parent:add_le(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_condition, range, display)
+  local element = tree.add_le(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.imbalance_condition, range, display)
 
   if show.structs then
     b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.bits(range, value, packet, element)
@@ -7243,7 +7622,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.imbalance_condition.dissect = function(buff
   return offset + size, value
 end
 
--- Auction Imbalance 19 Message
+-- ***********************************************************************
+-- Auction Imbalance 19 Message: AuctionImbalance_19Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.auction_imbalance_19_message = {}
 
 -- Size: Auction Imbalance 19 Message
@@ -7293,12 +7674,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.auction_imbalance_19_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.auction_imbalance_19_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.auction_imbalance_19_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.auction_imbalance_19_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.auction_imbalance_19_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7307,7 +7688,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.auction_imbalance_19_message.dissect = func
   end
 end
 
--- Closing Price 17 Message
+-- ***********************************************************************
+-- Closing Price 17 Message: ClosingPrice_17Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.closing_price_17_message = {}
 
 -- Size: Closing Price 17 Message
@@ -7369,12 +7752,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.closing_price_17_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.closing_price_17_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.closing_price_17_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.closing_price_17_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.closing_price_17_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7383,7 +7766,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.closing_price_17_message.dissect = function
   end
 end
 
--- Theoretical Opening Price 16 Message
+-- ***********************************************************************
+-- Theoretical Opening Price 16 Message: TheoreticalOpeningPrice_16Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.theoretical_opening_price_16_message = {}
 
 -- Size: Theoretical Opening Price 16 Message
@@ -7437,12 +7822,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.theoretical_opening_price_16_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.theoretical_opening_price_16_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.theoretical_opening_price_16_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.theoretical_opening_price_16_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.theoretical_opening_price_16_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7451,7 +7836,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.theoretical_opening_price_16_message.dissec
   end
 end
 
--- Opening Price 15 Message
+-- ***********************************************************************
+-- Opening Price 15 Message: OpeningPrice_15Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.opening_price_15_message = {}
 
 -- Size: Opening Price 15 Message
@@ -7525,12 +7912,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.opening_price_15_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.opening_price_15_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.opening_price_15_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.opening_price_15_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.opening_price_15_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7539,7 +7926,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.opening_price_15_message.dissect = function
   end
 end
 
--- Channel Reset 11 Message
+-- ***********************************************************************
+-- Channel Reset 11 Message: ChannelReset_11Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.channel_reset_11_message = {}
 
 -- Size: Channel Reset 11 Message
@@ -7577,12 +7966,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.channel_reset_11_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.channel_reset_11_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.channel_reset_11_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.channel_reset_11_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.channel_reset_11_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7591,7 +7980,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.channel_reset_11_message.dissect = function
   end
 end
 
--- Empty Book Message
+-- ***********************************************************************
+-- Empty Book Message: EmptyBook_9Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.empty_book_message = {}
 
 -- Size: Empty Book Message
@@ -7633,12 +8024,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.empty_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.empty_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.empty_book_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.empty_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.empty_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7647,7 +8038,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.empty_book_message.dissect = function(buffe
   end
 end
 
--- Url Link
+-- ***********************************************************************
+-- Url Link: uRLLink data struct
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.url_link = {}
 
 -- Calculate size of: Url Link
@@ -7704,12 +8097,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.url_link.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.url_link, buffer(offset, 0))
     local index, value = b3_b3derivatives_binaryumdf_sbe_v1_6.url_link.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.url_link.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7718,7 +8111,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.url_link.dissect = function(buffer, offset,
   end
 end
 
--- Text
+-- ***********************************************************************
+-- Text: text data struct
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.text = {}
 
 -- Calculate size of: Text
@@ -7775,12 +8170,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.text, buffer(offset, 0))
     local index, value = b3_b3derivatives_binaryumdf_sbe_v1_6.text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.text.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7789,7 +8184,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.text.dissect = function(buffer, offset, pac
   end
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: headline data struct
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.headline = {}
 
 -- Calculate size of: Headline
@@ -7846,12 +8243,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.headline.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.headline, buffer(offset, 0))
     local index, value = b3_b3derivatives_binaryumdf_sbe_v1_6.headline.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.headline.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7860,7 +8257,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.headline.dissect = function(buffer, offset,
   end
 end
 
--- News 5 Message
+-- ***********************************************************************
+-- News 5 Message: News_5Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.news_5_message = {}
 
 -- Calculate size of: News 5 Message
@@ -7946,12 +8345,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.news_5_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_5_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.news_5_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.news_5_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.news_5_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7960,7 +8359,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.news_5_message.dissect = function(buffer, o
   end
 end
 
--- Security Desc
+-- ***********************************************************************
+-- Security Desc: securityDesc data struct
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc = {}
 
 -- Calculate size of: Security Desc
@@ -8017,12 +8418,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_desc, buffer(offset, 0))
     local index, value = b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8031,7 +8432,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_desc.dissect = function(buffer, of
   end
 end
 
--- Deprecated Instr Attribs Group
+-- ***********************************************************************
+-- Deprecated Instr Attribs Group: noInstrAttribs
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group = {}
 
 -- Size: Deprecated Instr Attribs Group
@@ -8050,8 +8453,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group.fields = fun
 
   -- Implicit Deprecated Instr Attribs Group Index
   if deprecated_instr_attribs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_group_index, deprecated_instr_attribs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_group_index, deprecated_instr_attribs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instr Attrib Type: InstrAttribType
@@ -8067,12 +8470,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group.dissect = function(buffer, offset, packet, parent, deprecated_instr_attribs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_group, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group.fields(buffer, offset, packet, parent, deprecated_instr_attribs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8081,7 +8484,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_group.dissect = fu
   end
 end
 
--- Deprecated Instr Attribs Groups
+-- ***********************************************************************
+-- Deprecated Instr Attribs Groups: noInstrAttribs Block
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_groups = {}
 
 -- Calculate size of: Deprecated Instr Attribs Groups
@@ -8124,12 +8529,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_instr_attribs_groups, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8138,7 +8543,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_instr_attribs_groups.dissect = f
   end
 end
 
--- Deprecated Legs Group
+-- ***********************************************************************
+-- Deprecated Legs Group: noLegs
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group = {}
 
 -- Size: Deprecated Legs Group
@@ -8160,8 +8567,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group.fields = function(buf
 
   -- Implicit Deprecated Legs Group Index
   if deprecated_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_group_index, deprecated_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_group_index, deprecated_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Security Id: SecurityID
@@ -8186,12 +8593,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group.dissect = function(buffer, offset, packet, parent, deprecated_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_group, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group.fields(buffer, offset, packet, parent, deprecated_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8200,7 +8607,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_group.dissect = function(bu
   end
 end
 
--- Deprecated Legs Groups
+-- ***********************************************************************
+-- Deprecated Legs Groups: noLegs Block
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_groups = {}
 
 -- Calculate size of: Deprecated Legs Groups
@@ -8243,12 +8652,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_groups, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8257,7 +8666,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_legs_groups.dissect = function(b
   end
 end
 
--- Deprecated Underlyings Group
+-- ***********************************************************************
+-- Deprecated Underlyings Group: noUnderlyings
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group = {}
 
 -- Size: Deprecated Underlyings Group
@@ -8278,8 +8689,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group.fields = funct
 
   -- Implicit Deprecated Underlyings Group Index
   if deprecated_underlyings_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_group_index, deprecated_underlyings_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_group_index, deprecated_underlyings_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Underlying Security Id: SecurityID
@@ -8301,12 +8712,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group.dissect = function(buffer, offset, packet, parent, deprecated_underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_group, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group.fields(buffer, offset, packet, parent, deprecated_underlyings_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8315,7 +8726,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_group.dissect = func
   end
 end
 
--- Deprecated Underlyings Groups
+-- ***********************************************************************
+-- Deprecated Underlyings Groups: noUnderlyings Block
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_groups = {}
 
 -- Calculate size of: Deprecated Underlyings Groups
@@ -8358,12 +8771,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_groups, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8372,7 +8785,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_underlyings_groups.dissect = fun
   end
 end
 
--- Contract Settl Month
+-- ***********************************************************************
+-- Contract Settl Month: SecurityDefinition_4Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.contract_settl_month = {}
 
 -- Size: Contract Settl Month
@@ -8419,12 +8834,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.contract_settl_month.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.contract_settl_month, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.contract_settl_month, buffer(offset, 0))
     local index, year, month, day, week = b3_b3derivatives_binaryumdf_sbe_v1_6.contract_settl_month.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.contract_settl_month.display(packet, parent, year, month, day, week)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8433,7 +8848,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.contract_settl_month.dissect = function(buf
   end
 end
 
--- Maturity Month Year
+-- ***********************************************************************
+-- Maturity Month Year: SecurityDefinition_4Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_month_year = {}
 
 -- Size: Maturity Month Year
@@ -8480,12 +8897,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_month_year.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.maturity_month_year, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.maturity_month_year, buffer(offset, 0))
     local index, year, month, day, week = b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_month_year.display(packet, parent, year, month, day, week)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8494,7 +8911,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.maturity_month_year.dissect = function(buff
   end
 end
 
--- Deprecated Security Definition Message
+-- ***********************************************************************
+-- Deprecated Security Definition Message: SecurityDefinition_4Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_security_definition_message = {}
 
 -- Calculate size of: Deprecated Security Definition Message
@@ -8795,12 +9214,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_security_definition_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8809,7 +9228,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.deprecated_security_definition_message.diss
   end
 end
 
--- Security Group Phase 10 Message
+-- ***********************************************************************
+-- Security Group Phase 10 Message: SecurityGroupPhase_10Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_group_phase_10_message = {}
 
 -- Size: Security Group Phase 10 Message
@@ -8879,12 +9300,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_group_phase_10_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_group_phase_10_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_group_phase_10_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.security_group_phase_10_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_group_phase_10_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8893,7 +9314,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_group_phase_10_message.dissect = f
   end
 end
 
--- Security Status 3 Message
+-- ***********************************************************************
+-- Security Status 3 Message: SecurityStatus_3Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_status_3_message = {}
 
 -- Size: Security Status 3 Message
@@ -8959,12 +9382,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_status_3_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_status_3_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_status_3_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.security_status_3_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_status_3_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8973,7 +9396,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_status_3_message.dissect = functio
   end
 end
 
--- Sequence Message
+-- ***********************************************************************
+-- Sequence Message: Sequence_2Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_message = {}
 
 -- Size: Sequence Message
@@ -8999,12 +9424,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sequence_message, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9013,7 +9438,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_message.dissect = function(buffer,
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: SequenceReset_1Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_reset_message = {}
 
 -- Display: Sequence Reset Message
@@ -9030,7 +9457,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sequence_reset_message.dissect = function(b
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.payload = {}
 
 -- Dispatch: Payload
@@ -9074,7 +9503,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: B3 Sbe message header — message identifiers and length of message root
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.message_header = {}
 
 -- Size: Message Header
@@ -9112,12 +9543,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message_header, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9126,7 +9557,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message_header.dissect = function(buffer, o
   end
 end
 
--- Framing Header
+-- ***********************************************************************
+-- Framing Header: B3 Sbe framing header
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.framing_header = {}
 
 -- Size: Framing Header
@@ -9156,12 +9589,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.framing_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.framing_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.framing_header, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.framing_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.framing_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9170,7 +9603,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.framing_header.dissect = function(buffer, o
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: B3 Market Data Message
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.message = {}
 
 -- Display: Message
@@ -9206,16 +9641,16 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(b3_b3derivatives_binaryumdf_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9231,7 +9666,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message.dissect = function(buffer, offset, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: B3 Mdp Packet Header
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.packet_header = {}
 
 -- Size: Packet Header
@@ -9277,12 +9714,12 @@ end
 b3_b3derivatives_binaryumdf_sbe_v1_6.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.packet_header, buffer(offset, 0))
     local index = b3_b3derivatives_binaryumdf_sbe_v1_6.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9291,7 +9728,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.packet_header.dissect = function(buffer, of
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: B3 Binary Umdf Packet
+
 b3_b3derivatives_binaryumdf_sbe_v1_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -9357,7 +9796,7 @@ function omi_b3_b3derivatives_binaryumdf_sbe_v1_6.dissector(buffer, packet, pare
   packet.cols.protocol = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6, buffer(), omi_b3_b3derivatives_binaryumdf_sbe_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6, buffer(), omi_b3_b3derivatives_binaryumdf_sbe_v1_6.description, "("..buffer:len().." Bytes)")
   return b3_b3derivatives_binaryumdf_sbe_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

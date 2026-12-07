@@ -102,6 +102,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -121,7 +135,9 @@ end
 -- Lme LmeSelect TradeStatistics LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -142,12 +158,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.filler.dissect = function(buffer, 
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -168,12 +186,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count.dissect = function(buffe
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -194,12 +214,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size.dissect = function(buffer
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -225,12 +247,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type.dissect = function(buffer
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -251,12 +275,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no.dissect = function(buff
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: Opening trade price for the current day, in implicit six decimal place format.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.open_price = {}
 
 -- Size: Open Price
@@ -283,12 +309,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.open_price.dissect = function(buff
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.open_price.translate(raw)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.open_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -309,12 +337,15 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size.dissect = function(buffer
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -335,12 +366,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.send_time.dissect = function(buffe
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -361,12 +394,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num.dissect = function(buffer,
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Time Of Event
+-- ***********************************************************************
+-- Time Of Event: The time LMEselect computed or derived the designated price.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.time_of_event = {}
 
 -- Size: Time Of Event
@@ -387,12 +422,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.time_of_event.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Tradable Instrument Id
+-- ***********************************************************************
+-- Tradable Instrument Id: Tradable Instrument ID.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id = {}
 
 -- Size: Tradable Instrument Id
@@ -413,12 +450,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id.dissect = f
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade High
+-- ***********************************************************************
+-- Trade High: Highest trade price for the current day, in implicit six decimal place format.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high = {}
 
 -- Size: Trade High
@@ -445,12 +484,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high.dissect = function(buff
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high.translate(raw)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_high, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low
+-- ***********************************************************************
+-- Trade Low: Lowest trade price for the current day, in implicit six decimal place format.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low = {}
 
 -- Size: Trade Low
@@ -477,12 +518,14 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low.dissect = function(buffe
   local value = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low.translate(raw)
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_low, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Venue
+-- ***********************************************************************
+-- Trading Venue: Trading venue.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.trading_venue = {}
 
 -- Size: Trading Venue
@@ -506,7 +549,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trading_venue.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_tradestatistics_lmesource_v4_18.trading_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trading_venue, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trading_venue, range, value, display)
 
   return offset + length, value
 end
@@ -516,7 +559,11 @@ end
 -- Dissect Lme LmeSelect TradeStatistics LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Trade Statistics Intraday Message
+-- ***********************************************************************
+-- Trade Statistics Intraday Message: Contains trade information for completed trades, provided on a
+-- snapshot basis. Off book trades resulting from Cross Order execution are not used in the
+-- calculation.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message = {}
 
 -- Size: Trade Statistics Intraday Message
@@ -562,12 +609,12 @@ end
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_statistics_intraday_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.trade_statistics_intraday_message, buffer(offset, 0))
     local index = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -576,7 +623,12 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message.
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -602,12 +654,12 @@ end
 lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -616,7 +668,9 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -635,7 +689,9 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.payload.dissect = function(buffer,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -665,12 +721,12 @@ end
 lme_lmeselect_tradestatistics_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_tradestatistics_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_tradestatistics_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -679,7 +735,10 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.message_header.dissect = function(
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -706,8 +765,8 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.message.fields = function(buffer, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -726,12 +785,12 @@ end
 lme_lmeselect_tradestatistics_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_tradestatistics_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_tradestatistics_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -740,7 +799,10 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.message.dissect = function(buffer,
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -782,12 +844,12 @@ end
 lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -796,7 +858,9 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header.dissect = function(b
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_tradestatistics_lmesource_v4_18.packet = {}
 
 -- Verify required size of Udp packet
@@ -837,7 +901,7 @@ function omi_lme_lmeselect_tradestatistics_lmesource_v4_18.dissector(buffer, pac
   packet.cols.protocol = omi_lme_lmeselect_tradestatistics_lmesource_v4_18.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lme_lmeselect_tradestatistics_lmesource_v4_18, buffer(), omi_lme_lmeselect_tradestatistics_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lme_lmeselect_tradestatistics_lmesource_v4_18, buffer(), omi_lme_lmeselect_tradestatistics_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
   return lme_lmeselect_tradestatistics_lmesource_v4_18.packet.dissect(buffer, packet, protocol)
 end
 

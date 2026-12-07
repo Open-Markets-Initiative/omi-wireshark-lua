@@ -149,6 +149,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -231,7 +245,9 @@ end
 -- Tmx Tsx Level1 Qrtmd 2.8 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask price for the equity.
+
 tmx_tsx_level1_qrtmd_v2_8.ask_price = {}
 
 -- Size: Ask Price
@@ -257,13 +273,13 @@ tmx_tsx_level1_qrtmd_v2_8.ask_price.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -271,12 +287,14 @@ tmx_tsx_level1_qrtmd_v2_8.ask_price.dissect = function(buffer, offset, packet, p
 
   local display = tmx_tsx_level1_qrtmd_v2_8.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Volume on the ask side.
+
 tmx_tsx_level1_qrtmd_v2_8.ask_size = {}
 
 -- Size: Ask Size
@@ -296,25 +314,27 @@ tmx_tsx_level1_qrtmd_v2_8.ask_size.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid price for the equity.
+
 tmx_tsx_level1_qrtmd_v2_8.bid_price = {}
 
 -- Size: Bid Price
@@ -340,13 +360,13 @@ tmx_tsx_level1_qrtmd_v2_8.bid_price.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -354,12 +374,14 @@ tmx_tsx_level1_qrtmd_v2_8.bid_price.dissect = function(buffer, offset, packet, p
 
   local display = tmx_tsx_level1_qrtmd_v2_8.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Volume on the bid side.
+
 tmx_tsx_level1_qrtmd_v2_8.bid_size = {}
 
 -- Size: Bid Size
@@ -379,25 +401,27 @@ tmx_tsx_level1_qrtmd_v2_8.bid_size.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot
+-- ***********************************************************************
+-- Board Lot: Board lot volume.
+
 tmx_tsx_level1_qrtmd_v2_8.board_lot = {}
 
 -- Size: Board Lot
@@ -417,25 +441,27 @@ tmx_tsx_level1_qrtmd_v2_8.board_lot.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Board Lot is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.board_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Bulletin Indicator
+-- ***********************************************************************
+-- Bulletin Indicator: Indicates the message is a bulletin.
+
 tmx_tsx_level1_qrtmd_v2_8.bulletin_indicator = {}
 
 -- Size: Bulletin Indicator
@@ -461,12 +487,14 @@ tmx_tsx_level1_qrtmd_v2_8.bulletin_indicator.dissect = function(buffer, offset, 
   local value = tmx_tsx_level1_qrtmd_v2_8.bulletin_indicator.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.bulletin_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bulletin_indicator, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bulletin_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: Business Date.
+
 tmx_tsx_level1_qrtmd_v2_8.business_date = {}
 
 -- Size: Business Date
@@ -488,12 +516,14 @@ tmx_tsx_level1_qrtmd_v2_8.business_date.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.business_date, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Maximum Quantity
+-- ***********************************************************************
+-- Buy Maximum Quantity: The maximum quantity of a mutual fund allowed to buy.
+
 tmx_tsx_level1_qrtmd_v2_8.buy_maximum_quantity = {}
 
 -- Size: Buy Maximum Quantity
@@ -513,25 +543,27 @@ tmx_tsx_level1_qrtmd_v2_8.buy_maximum_quantity.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Maximum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.buy_maximum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Minimum Quantity
+-- ***********************************************************************
+-- Buy Minimum Quantity: The minimum quantity of a mutual fund required to buy.
+
 tmx_tsx_level1_qrtmd_v2_8.buy_minimum_quantity = {}
 
 -- Size: Buy Minimum Quantity
@@ -551,25 +583,27 @@ tmx_tsx_level1_qrtmd_v2_8.buy_minimum_quantity.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Minimum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.buy_minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buyer Id
+-- ***********************************************************************
+-- Buyer Id: Identifies the buying broker.
+
 tmx_tsx_level1_qrtmd_v2_8.buyer_id = {}
 
 -- Size: Buyer Id
@@ -589,25 +623,28 @@ tmx_tsx_level1_qrtmd_v2_8.buyer_id.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buyer Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.buyer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bypass
+-- ***********************************************************************
+-- Bypass: An indicator for bypass crosses, which can be printed outside of the Protected NBBO and
+-- are not subject to cross interference.
+
 tmx_tsx_level1_qrtmd_v2_8.bypass = {}
 
 -- Size: Bypass
@@ -633,12 +670,14 @@ tmx_tsx_level1_qrtmd_v2_8.bypass.dissect = function(buffer, offset, packet, pare
   local value = tmx_tsx_level1_qrtmd_v2_8.bypass.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.bypass.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bypass, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bypass, range, value, display)
 
   return offset + length, value
 end
 
--- Ccp
+-- ***********************************************************************
+-- Ccp: The price at which the maximum amount of stock will trade.
+
 tmx_tsx_level1_qrtmd_v2_8.ccp = {}
 
 -- Size: Ccp
@@ -664,13 +703,13 @@ tmx_tsx_level1_qrtmd_v2_8.ccp.dissect = function(buffer, offset, packet, parent)
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ccp is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -678,12 +717,14 @@ tmx_tsx_level1_qrtmd_v2_8.ccp.dissect = function(buffer, offset, packet, parent)
 
   local display = tmx_tsx_level1_qrtmd_v2_8.ccp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, display)
 
   return offset + length, value
 end
 
--- Comment
+-- ***********************************************************************
+-- Comment: Free text accompanying the state change.
+
 tmx_tsx_level1_qrtmd_v2_8.comment = {}
 
 -- Size: Comment
@@ -701,12 +742,15 @@ tmx_tsx_level1_qrtmd_v2_8.comment.dissect = function(buffer, offset, packet, par
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.comment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.comment, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.comment, range, value, display)
 
   return offset + length, value
 end
 
--- Continuation Identifier
+-- ***********************************************************************
+-- Continuation Identifier: Provides for fragmentation of a message exceeding the maximum
+-- transmission unit
+
 tmx_tsx_level1_qrtmd_v2_8.continuation_identifier = {}
 
 -- Size: Continuation Identifier
@@ -731,12 +775,14 @@ tmx_tsx_level1_qrtmd_v2_8.continuation_identifier.dissect = function(buffer, off
   local value = tmx_tsx_level1_qrtmd_v2_8.continuation_identifier.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.continuation_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.continuation_identifier, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.continuation_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Cop
+-- ***********************************************************************
+-- Cop: Calculated and published by the trading engine continuously before the Tsx market opens.
+
 tmx_tsx_level1_qrtmd_v2_8.cop = {}
 
 -- Size: Cop
@@ -762,13 +808,13 @@ tmx_tsx_level1_qrtmd_v2_8.cop.dissect = function(buffer, offset, packet, parent)
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Cop is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -776,12 +822,14 @@ tmx_tsx_level1_qrtmd_v2_8.cop.dissect = function(buffer, offset, packet, parent)
 
   local display = tmx_tsx_level1_qrtmd_v2_8.cop.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Identifies the type of an intentional cross.
+
 tmx_tsx_level1_qrtmd_v2_8.cross_type = {}
 
 -- Size: Cross Type
@@ -827,12 +875,14 @@ tmx_tsx_level1_qrtmd_v2_8.cross_type.dissect = function(buffer, offset, packet, 
   local value = tmx_tsx_level1_qrtmd_v2_8.cross_type.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cross_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The currency of a price.
+
 tmx_tsx_level1_qrtmd_v2_8.currency = {}
 
 -- Size: Currency
@@ -853,12 +903,14 @@ tmx_tsx_level1_qrtmd_v2_8.currency.dissect = function(buffer, offset, packet, pa
   local value = tmx_tsx_level1_qrtmd_v2_8.currency.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.currency, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip
+-- ***********************************************************************
+-- Cusip: Clearing and settlement registration number.
+
 tmx_tsx_level1_qrtmd_v2_8.cusip = {}
 
 -- Size: Cusip
@@ -876,12 +928,14 @@ tmx_tsx_level1_qrtmd_v2_8.cusip.dissect = function(buffer, offset, packet, paren
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.cusip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cusip, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cusip, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Id
+-- ***********************************************************************
+-- Exchange Id: Identifies the exchange from which the message originated.
+
 tmx_tsx_level1_qrtmd_v2_8.exchange_id = {}
 
 -- Size: Exchange Id
@@ -899,12 +953,14 @@ tmx_tsx_level1_qrtmd_v2_8.exchange_id.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.exchange_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Identifier
+-- ***********************************************************************
+-- Exchange Identifier: Code assigned to the originating exchange
+
 tmx_tsx_level1_qrtmd_v2_8.exchange_identifier = {}
 
 -- Size: Exchange Identifier
@@ -928,12 +984,14 @@ tmx_tsx_level1_qrtmd_v2_8.exchange_identifier.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.exchange_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.exchange_identifier, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.exchange_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Face Value
+-- ***********************************************************************
+-- Face Value: The face value of a debenture.
+
 tmx_tsx_level1_qrtmd_v2_8.face_value = {}
 
 -- Size: Face Value
@@ -959,13 +1017,13 @@ tmx_tsx_level1_qrtmd_v2_8.face_value.dissect = function(buffer, offset, packet, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Face Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -973,12 +1031,15 @@ tmx_tsx_level1_qrtmd_v2_8.face_value.dissect = function(buffer, offset, packet, 
 
   local display = tmx_tsx_level1_qrtmd_v2_8.face_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, display)
 
   return offset + length, value
 end
 
--- Far Indicative Closing Price
+-- ***********************************************************************
+-- Far Indicative Closing Price: The calculated closing price that will maximize the number of
+-- shares matched based on closing interest only.
+
 tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price = {}
 
 -- Size: Far Indicative Closing Price
@@ -1004,13 +1065,13 @@ tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Far Indicative Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1018,12 +1079,15 @@ tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price.dissect = function(buffer
 
   local display = tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Reference Price
+-- ***********************************************************************
+-- Imbalance Reference Price: The price that decides if a given limit-priced Market on Close order
+-- can contribute to the MOC Imbalance.
+
 tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price = {}
 
 -- Size: Imbalance Reference Price
@@ -1049,13 +1113,13 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1063,12 +1127,14 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.dissect = function(buffer, o
 
   local display = tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: Marker to indicate which side has a Volume Imbalance for Market On Close.
+
 tmx_tsx_level1_qrtmd_v2_8.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -1099,12 +1165,14 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_side.dissect = function(buffer, offset, pack
   local value = tmx_tsx_level1_qrtmd_v2_8.imbalance_side.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Volume
+-- ***********************************************************************
+-- Imbalance Volume: Identifies the volume of shares of the Imbalance side of Market on Close.
+
 tmx_tsx_level1_qrtmd_v2_8.imbalance_volume = {}
 
 -- Size: Imbalance Volume
@@ -1124,25 +1192,27 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_volume.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Represents the Indicative Closing Price when the Price Marker is C.
+
 tmx_tsx_level1_qrtmd_v2_8.indicative_price = {}
 
 -- Size: Indicative Price
@@ -1168,13 +1238,13 @@ tmx_tsx_level1_qrtmd_v2_8.indicative_price.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1182,12 +1252,14 @@ tmx_tsx_level1_qrtmd_v2_8.indicative_price.dissect = function(buffer, offset, pa
 
   local display = tmx_tsx_level1_qrtmd_v2_8.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Is Conditional
+-- ***********************************************************************
+-- Is Conditional: Indicates a firm-up conditional to firm-up conditional execution.
+
 tmx_tsx_level1_qrtmd_v2_8.is_conditional = {}
 
 -- Size: Is Conditional
@@ -1213,12 +1285,14 @@ tmx_tsx_level1_qrtmd_v2_8.is_conditional.dissect = function(buffer, offset, pack
   local value = tmx_tsx_level1_qrtmd_v2_8.is_conditional.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.is_conditional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_conditional, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_conditional, range, value, display)
 
   return offset + length, value
 end
 
--- Is Dark
+-- ***********************************************************************
+-- Is Dark: Indicates the passive side of the trade is dark.
+
 tmx_tsx_level1_qrtmd_v2_8.is_dark = {}
 
 -- Size: Is Dark
@@ -1244,12 +1318,14 @@ tmx_tsx_level1_qrtmd_v2_8.is_dark.dissect = function(buffer, offset, packet, par
   local value = tmx_tsx_level1_qrtmd_v2_8.is_dark.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.is_dark.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_dark, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_dark, range, value, display)
 
   return offset + length, value
 end
 
--- Is Mid Only
+-- ***********************************************************************
+-- Is Mid Only: Indicates a dark Contra Midpoint Only Plus to Contra Midpoint Only Plus execution.
+
 tmx_tsx_level1_qrtmd_v2_8.is_mid_only = {}
 
 -- Size: Is Mid Only
@@ -1275,12 +1351,14 @@ tmx_tsx_level1_qrtmd_v2_8.is_mid_only.dissect = function(buffer, offset, packet,
   local value = tmx_tsx_level1_qrtmd_v2_8.is_mid_only.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.is_mid_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_mid_only, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.is_mid_only, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale
+-- ***********************************************************************
+-- Last Sale: Last sale price of the symbol.
+
 tmx_tsx_level1_qrtmd_v2_8.last_sale = {}
 
 -- Size: Last Sale
@@ -1306,13 +1384,13 @@ tmx_tsx_level1_qrtmd_v2_8.last_sale.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Last Sale is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1320,12 +1398,14 @@ tmx_tsx_level1_qrtmd_v2_8.last_sale.dissect = function(buffer, offset, packet, p
 
   local display = tmx_tsx_level1_qrtmd_v2_8.last_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: The market on which a security is listed.
+
 tmx_tsx_level1_qrtmd_v2_8.listing_market = {}
 
 -- Size: Listing Market
@@ -1356,12 +1436,14 @@ tmx_tsx_level1_qrtmd_v2_8.listing_market.dissect = function(buffer, offset, pack
   local value = tmx_tsx_level1_qrtmd_v2_8.listing_market.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.listing_market, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Imbalance Side
+-- ***********************************************************************
+-- Market Order Imbalance Side: Side of the Market Order Imbalance Volume.
+
 tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_side = {}
 
 -- Size: Market Order Imbalance Side
@@ -1392,12 +1474,14 @@ tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_side.dissect = function(buffer,
   local value = tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_side.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_side, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Imbalance Volume
+-- ***********************************************************************
+-- Market Order Imbalance Volume: Indicates the share imbalance when only MOC orders are considered.
+
 tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_volume = {}
 
 -- Size: Market Order Imbalance Volume
@@ -1417,25 +1501,27 @@ tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_volume.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Market Order Imbalance Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The indication of the current market state.
+
 tmx_tsx_level1_qrtmd_v2_8.market_state = {}
 
 -- Size: Market State
@@ -1477,12 +1563,14 @@ tmx_tsx_level1_qrtmd_v2_8.market_state.dissect = function(buffer, offset, packet
   local value = tmx_tsx_level1_qrtmd_v2_8.market_state.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_state, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total length of header and message business content, excluding Stx and Etx
+
 tmx_tsx_level1_qrtmd_v2_8.message_length = {}
 
 -- Size: Message Length
@@ -1502,25 +1590,27 @@ tmx_tsx_level1_qrtmd_v2_8.message_length.dissect = function(buffer, offset, pack
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Text
+-- ***********************************************************************
+-- Message Text: Bulletin in textual format.
+
 tmx_tsx_level1_qrtmd_v2_8.message_text = {}
 
 -- Size: Message Text
@@ -1538,12 +1628,14 @@ tmx_tsx_level1_qrtmd_v2_8.message_text.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.message_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_text, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_text, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Unique code assigned to each message type, specific to each market service
+
 tmx_tsx_level1_qrtmd_v2_8.message_type = {}
 
 -- Size: Message Type
@@ -1578,12 +1670,14 @@ tmx_tsx_level1_qrtmd_v2_8.message_type.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Moc
+-- ***********************************************************************
+-- Moc: Marks a Market On Close trade.
+
 tmx_tsx_level1_qrtmd_v2_8.moc = {}
 
 -- Size: Moc
@@ -1609,12 +1703,15 @@ tmx_tsx_level1_qrtmd_v2_8.moc.dissect = function(buffer, offset, packet, parent)
   local value = tmx_tsx_level1_qrtmd_v2_8.moc.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.moc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Eligible
+-- ***********************************************************************
+-- Moc Eligible: Identifies whether the stock is eligible to participate in the Market On Close
+-- session each day.
+
 tmx_tsx_level1_qrtmd_v2_8.moc_eligible = {}
 
 -- Size: Moc Eligible
@@ -1640,12 +1737,15 @@ tmx_tsx_level1_qrtmd_v2_8.moc_eligible.dissect = function(buffer, offset, packet
   local value = tmx_tsx_level1_qrtmd_v2_8.moc_eligible.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.moc_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_eligible, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Near Indicative Closing Price
+-- ***********************************************************************
+-- Near Indicative Closing Price: The calculated closing price that will maximize the number of
+-- shares matched based on the on-close orders and visible continuous market orders.
+
 tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price = {}
 
 -- Size: Near Indicative Closing Price
@@ -1671,13 +1771,13 @@ tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Near Indicative Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1685,12 +1785,14 @@ tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price.dissect = function(buffe
 
   local display = tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: The opening time for a stock.
+
 tmx_tsx_level1_qrtmd_v2_8.opening_time = {}
 
 -- Size: Opening Time
@@ -1715,12 +1817,15 @@ tmx_tsx_level1_qrtmd_v2_8.opening_time.dissect = function(buffer, offset, packet
   local value = tmx_tsx_level1_qrtmd_v2_8.opening_time.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.opening_time, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Trade
+-- ***********************************************************************
+-- Opening Trade: An indicator as to whether the trade occurred at the opening or was the first
+-- board lot trade of the day.
+
 tmx_tsx_level1_qrtmd_v2_8.opening_trade = {}
 
 -- Size: Opening Trade
@@ -1746,12 +1851,14 @@ tmx_tsx_level1_qrtmd_v2_8.opening_trade.dissect = function(buffer, offset, packe
   local value = tmx_tsx_level1_qrtmd_v2_8.opening_trade.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.opening_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.opening_trade, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.opening_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Id
+-- ***********************************************************************
+-- Original Trade Id: Trade number.
+
 tmx_tsx_level1_qrtmd_v2_8.original_trade_id = {}
 
 -- Size: Original Trade Id
@@ -1771,25 +1878,27 @@ tmx_tsx_level1_qrtmd_v2_8.original_trade_id.dissect = function(buffer, offset, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Original Trade Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.original_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Volume
+-- ***********************************************************************
+-- Paired Volume: The number of MOC and LOC shares that can be matched at the reference price.
+
 tmx_tsx_level1_qrtmd_v2_8.paired_volume = {}
 
 -- Size: Paired Volume
@@ -1809,25 +1918,27 @@ tmx_tsx_level1_qrtmd_v2_8.paired_volume.dissect = function(buffer, offset, packe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Paired Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.paired_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price Marker
+-- ***********************************************************************
+-- Price Marker: Identifies the price type.
+
 tmx_tsx_level1_qrtmd_v2_8.price_marker = {}
 
 -- Size: Price Marker
@@ -1853,12 +1964,15 @@ tmx_tsx_level1_qrtmd_v2_8.price_marker.dissect = function(buffer, offset, packet
   local value = tmx_tsx_level1_qrtmd_v2_8.price_marker.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.price_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_marker, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Price Variation
+-- ***********************************************************************
+-- Price Variation: The absolute value of the percentage of deviation of the Near Indicative Closing
+-- Price from the Reference Price.
+
 tmx_tsx_level1_qrtmd_v2_8.price_variation = {}
 
 -- Size: Price Variation
@@ -1884,13 +1998,13 @@ tmx_tsx_level1_qrtmd_v2_8.price_variation.dissect = function(buffer, offset, pac
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Price Variation is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1898,12 +2012,14 @@ tmx_tsx_level1_qrtmd_v2_8.price_variation.dissect = function(buffer, offset, pac
 
   local display = tmx_tsx_level1_qrtmd_v2_8.price_variation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, display)
 
   return offset + length, value
 end
 
--- Product Type
+-- ***********************************************************************
+-- Product Type: The product type for a symbol.
+
 tmx_tsx_level1_qrtmd_v2_8.product_type = {}
 
 -- Size: Product Type
@@ -1933,12 +2049,14 @@ tmx_tsx_level1_qrtmd_v2_8.product_type.dissect = function(buffer, offset, packet
   local value = tmx_tsx_level1_qrtmd_v2_8.product_type.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.product_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Qrtmd Etx
+-- ***********************************************************************
+-- Qrtmd Etx: End of Qrtmd message
+
 tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx = {}
 
 -- Size: Qrtmd Etx
@@ -1959,12 +2077,14 @@ tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.dissect = function(buffer, offset, packet, p
   local value = tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_etx, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_etx, range, value, display)
 
   return offset + length, value
 end
 
--- Qrtmd Stx
+-- ***********************************************************************
+-- Qrtmd Stx: Start of Qrtmd message
+
 tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx = {}
 
 -- Size: Qrtmd Stx
@@ -1989,12 +2109,14 @@ tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.dissect = function(buffer, offset, packet, p
   local value = tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_stx, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_stx, range, value, display)
 
   return offset + length, value
 end
 
--- Retransmission Identifier
+-- ***********************************************************************
+-- Retransmission Identifier: Marks a normal transmission, and is always blank on a heartbeat
+
 tmx_tsx_level1_qrtmd_v2_8.retransmission_identifier = {}
 
 -- Size: Retransmission Identifier
@@ -2019,12 +2141,14 @@ tmx_tsx_level1_qrtmd_v2_8.retransmission_identifier.dissect = function(buffer, o
   local value = tmx_tsx_level1_qrtmd_v2_8.retransmission_identifier.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.retransmission_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.retransmission_identifier, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.retransmission_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Maximum Quantity
+-- ***********************************************************************
+-- Sell Maximum Quantity: The maximum quantity of a mutual fund allowed to sell.
+
 tmx_tsx_level1_qrtmd_v2_8.sell_maximum_quantity = {}
 
 -- Size: Sell Maximum Quantity
@@ -2044,25 +2168,27 @@ tmx_tsx_level1_qrtmd_v2_8.sell_maximum_quantity.dissect = function(buffer, offse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Maximum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.sell_maximum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Minimum Quantity
+-- ***********************************************************************
+-- Sell Minimum Quantity: The minimum quantity of a mutual fund required to sell.
+
 tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity = {}
 
 -- Size: Sell Minimum Quantity
@@ -2082,25 +2208,27 @@ tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity.dissect = function(buffer, offse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Minimum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Seller Id
+-- ***********************************************************************
+-- Seller Id: Identifies the selling broker.
+
 tmx_tsx_level1_qrtmd_v2_8.seller_id = {}
 
 -- Size: Seller Id
@@ -2120,25 +2248,27 @@ tmx_tsx_level1_qrtmd_v2_8.seller_id.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Seller Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.seller_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Assigned at service broadcast from 000000001 to 999999999, blank on a heartbeat
+
 tmx_tsx_level1_qrtmd_v2_8.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2158,25 +2288,27 @@ tmx_tsx_level1_qrtmd_v2_8.sequence_number.dissect = function(buffer, offset, pac
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Service Identifier
+-- ***********************************************************************
+-- Service Identifier: Service code identifying the market data service carried on the feed
+
 tmx_tsx_level1_qrtmd_v2_8.service_identifier = {}
 
 -- Size: Service Identifier
@@ -2206,12 +2338,14 @@ tmx_tsx_level1_qrtmd_v2_8.service_identifier.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.service_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.service_identifier, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.service_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Terms
+-- ***********************************************************************
+-- Settlement Terms: Settlement terms associated with the order.
+
 tmx_tsx_level1_qrtmd_v2_8.settlement_terms = {}
 
 -- Size: Settlement Terms
@@ -2251,12 +2385,14 @@ tmx_tsx_level1_qrtmd_v2_8.settlement_terms.dissect = function(buffer, offset, pa
   local value = tmx_tsx_level1_qrtmd_v2_8.settlement_terms.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.settlement_terms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.settlement_terms, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.settlement_terms, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Group
+-- ***********************************************************************
+-- Stock Group: An indicator of stock group.
+
 tmx_tsx_level1_qrtmd_v2_8.stock_group = {}
 
 -- Size: Stock Group
@@ -2276,25 +2412,27 @@ tmx_tsx_level1_qrtmd_v2_8.stock_group.dissect = function(buffer, offset, packet,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Stock Group is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.stock_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, display)
 
   return offset + length, value
 end
 
--- Stock State
+-- ***********************************************************************
+-- Stock State: The state of the stock.
+
 tmx_tsx_level1_qrtmd_v2_8.stock_state = {}
 
 -- Size: Stock State
@@ -2323,12 +2461,14 @@ tmx_tsx_level1_qrtmd_v2_8.stock_state.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.stock_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_state, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_state, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Stock symbol.
+
 tmx_tsx_level1_qrtmd_v2_8.symbol = {}
 
 -- Size: Symbol
@@ -2346,12 +2486,14 @@ tmx_tsx_level1_qrtmd_v2_8.symbol.dissect = function(buffer, offset, packet, pare
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Name
+-- ***********************************************************************
+-- Symbol Name: The security or issue symbol's complete company name.
+
 tmx_tsx_level1_qrtmd_v2_8.symbol_name = {}
 
 -- Size: Symbol Name
@@ -2369,12 +2511,14 @@ tmx_tsx_level1_qrtmd_v2_8.symbol_name.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.symbol_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol_name, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol_name, range, value, display)
 
   return offset + length, value
 end
 
--- Test Symbol
+-- ***********************************************************************
+-- Test Symbol: Indicates the symbol is a test symbol.
+
 tmx_tsx_level1_qrtmd_v2_8.test_symbol = {}
 
 -- Size: Test Symbol
@@ -2400,12 +2544,14 @@ tmx_tsx_level1_qrtmd_v2_8.test_symbol.dissect = function(buffer, offset, packet,
   local value = tmx_tsx_level1_qrtmd_v2_8.test_symbol.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.test_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.test_symbol, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.test_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Stock Groups
+-- ***********************************************************************
+-- Total Number Of Stock Groups: Total number of stock groups per trading tier and exchange ID.
+
 tmx_tsx_level1_qrtmd_v2_8.total_number_of_stock_groups = {}
 
 -- Size: Total Number Of Stock Groups
@@ -2425,25 +2571,27 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_stock_groups.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Stock Groups is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.total_number_of_stock_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Symbols
+-- ***********************************************************************
+-- Total Number Of Symbols: The total number of stocks per trading tier and Exchange ID.
+
 tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols = {}
 
 -- Size: Total Number Of Symbols
@@ -2463,25 +2611,27 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Symbols is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Effective date of the trade, filled in only when it differs from the current date.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_date = {}
 
 -- Size: Trade Date
@@ -2503,12 +2653,14 @@ tmx_tsx_level1_qrtmd_v2_8.trade_date.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_date, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier per stock assigned to each trade.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_id = {}
 
 -- Size: Trade Id
@@ -2528,25 +2680,27 @@ tmx_tsx_level1_qrtmd_v2_8.trade_id.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price at which the transaction took place.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_price = {}
 
 -- Size: Trade Price
@@ -2572,13 +2726,13 @@ tmx_tsx_level1_qrtmd_v2_8.trade_price.dissect = function(buffer, offset, packet,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2586,12 +2740,14 @@ tmx_tsx_level1_qrtmd_v2_8.trade_price.dissect = function(buffer, offset, packet,
 
   local display = tmx_tsx_level1_qrtmd_v2_8.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time Stamp
+-- ***********************************************************************
+-- Trade Time Stamp: Time of trade.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_time_stamp = {}
 
 -- Size: Trade Time Stamp
@@ -2616,12 +2772,14 @@ tmx_tsx_level1_qrtmd_v2_8.trade_time_stamp.dissect = function(buffer, offset, pa
   local value = tmx_tsx_level1_qrtmd_v2_8.trade_time_stamp.parse(range)
   local display = tmx_tsx_level1_qrtmd_v2_8.trade_time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_time_stamp, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_time_stamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System Time Stamp
+-- ***********************************************************************
+-- Trading System Time Stamp: The time at which the business action occurred.
+
 tmx_tsx_level1_qrtmd_v2_8.trading_system_time_stamp = {}
 
 -- Size: Trading System Time Stamp
@@ -2643,12 +2801,14 @@ tmx_tsx_level1_qrtmd_v2_8.trading_system_time_stamp.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.trading_system_time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_system_time_stamp, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_system_time_stamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Tier Id
+-- ***********************************************************************
+-- Trading Tier Id: A Trading Engine identifier.
+
 tmx_tsx_level1_qrtmd_v2_8.trading_tier_id = {}
 
 -- Size: Trading Tier Id
@@ -2666,12 +2826,15 @@ tmx_tsx_level1_qrtmd_v2_8.trading_tier_id.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_level1_qrtmd_v2_8.trading_tier_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_tier_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_tier_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tsx Tsxv Closing Price
+-- ***********************************************************************
+-- Tsx Tsxv Closing Price: For non ETF securities the Last Sales Price of the current trading day is
+-- the closing price.
+
 tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price = {}
 
 -- Size: Tsx Tsxv Closing Price
@@ -2697,13 +2860,13 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2711,12 +2874,15 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price.dissect = function(buffer, offs
 
   local display = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Tsx Tsxv Last Ask
+-- ***********************************************************************
+-- Tsx Tsxv Last Ask: The time weighted average price of the best offers during the last ten minutes
+-- of the trading session.
+
 tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask = {}
 
 -- Size: Tsx Tsxv Last Ask
@@ -2742,13 +2908,13 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.dissect = function(buffer, offset, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Ask is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2756,12 +2922,15 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.dissect = function(buffer, offset, p
 
   local display = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Tsx Tsxv Last Bid
+-- ***********************************************************************
+-- Tsx Tsxv Last Bid: The time weighted average price of the best bids during the last ten minutes
+-- of the trading session.
+
 tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid = {}
 
 -- Size: Tsx Tsxv Last Bid
@@ -2787,13 +2956,13 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid.dissect = function(buffer, offset, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Bid is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2801,12 +2970,14 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid.dissect = function(buffer, offset, p
 
   local display = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Volume of shares traded.
+
 tmx_tsx_level1_qrtmd_v2_8.volume = {}
 
 -- Size: Volume
@@ -2826,25 +2997,27 @@ tmx_tsx_level1_qrtmd_v2_8.volume.dissect = function(buffer, offset, packet, pare
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_level1_qrtmd_v2_8.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume-weighted average price based on trades.
+
 tmx_tsx_level1_qrtmd_v2_8.vwap = {}
 
 -- Size: Vwap
@@ -2870,13 +3043,13 @@ tmx_tsx_level1_qrtmd_v2_8.vwap.dissect = function(buffer, offset, packet, parent
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: No Value")
+    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Vwap is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2884,7 +3057,7 @@ tmx_tsx_level1_qrtmd_v2_8.vwap.dissect = function(buffer, offset, packet, parent
 
   local display = tmx_tsx_level1_qrtmd_v2_8.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, display)
+  tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, display)
 
   return offset + length, value
 end
@@ -2894,7 +3067,9 @@ end
 -- Dissect Tmx Tsx Level1 Qrtmd 2.8
 -----------------------------------------------------------------------
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Correction of a trade already disseminated.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3000,12 +3175,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_correction_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3014,7 +3189,10 @@ tmx_tsx_level1_qrtmd_v2_8.trade_correction_message.dissect = function(buffer, of
   end
 end
 
--- Trading Tier Status Message
+-- ***********************************************************************
+-- Trading Tier Status Message: Statistical information on the number of symbols and stock groups
+-- for the current trading day, sent at the beginning of each trading day.
+
 tmx_tsx_level1_qrtmd_v2_8.trading_tier_status_message = {}
 
 -- Size: Trading Tier Status Message
@@ -3056,12 +3234,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.trading_tier_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_tier_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_tier_status_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.trading_tier_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.trading_tier_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3070,7 +3248,9 @@ tmx_tsx_level1_qrtmd_v2_8.trading_tier_status_message.dissect = function(buffer,
   end
 end
 
--- Market State Message
+-- ***********************************************************************
+-- Market State Message: The indication of the current market state for a stock group.
+
 tmx_tsx_level1_qrtmd_v2_8.market_state_message = {}
 
 -- Size: Market State Message
@@ -3104,12 +3284,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.market_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_state_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.market_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.market_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3118,7 +3298,10 @@ tmx_tsx_level1_qrtmd_v2_8.market_state_message.dissect = function(buffer, offset
   end
 end
 
--- Tsx Tsxv Closing Price Message
+-- ***********************************************************************
+-- Tsx Tsxv Closing Price Message: Closing price of the trading day with the last bid and ask behind
+-- it.
+
 tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price_message = {}
 
 -- Size: Tsx Tsxv Closing Price Message
@@ -3164,12 +3347,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3178,7 +3361,10 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price_message.dissect = function(buff
   end
 end
 
--- Calculated Opening Price Message
+-- ***********************************************************************
+-- Calculated Opening Price Message: Calculated Opening Price, published continuously from seven in
+-- the morning until the Tsx market opens.
+
 tmx_tsx_level1_qrtmd_v2_8.calculated_opening_price_message = {}
 
 -- Size: Calculated Opening Price Message
@@ -3220,12 +3406,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.calculated_opening_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.calculated_opening_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.calculated_opening_price_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.calculated_opening_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.calculated_opening_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3234,7 +3420,10 @@ tmx_tsx_level1_qrtmd_v2_8.calculated_opening_price_message.dissect = function(bu
   end
 end
 
--- Indicative Price Message
+-- ***********************************************************************
+-- Indicative Price Message: Indicative Closing Price, calculated and published at sixteen hundred
+-- London time on every trading day.
+
 tmx_tsx_level1_qrtmd_v2_8.indicative_price_message = {}
 
 -- Size: Indicative Price Message
@@ -3276,12 +3465,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.indicative_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.indicative_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.indicative_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3290,7 +3479,10 @@ tmx_tsx_level1_qrtmd_v2_8.indicative_price_message.dissect = function(buffer, of
   end
 end
 
--- Trade Cancellation Message
+-- ***********************************************************************
+-- Trade Cancellation Message: Cancellation of a trade, reducing total volume, value and
+-- transactions by the amount of the cancellation.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_cancellation_message = {}
 
 -- Size: Trade Cancellation Message
@@ -3360,12 +3552,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_cancellation_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3374,7 +3566,9 @@ tmx_tsx_level1_qrtmd_v2_8.trade_cancellation_message.dissect = function(buffer, 
   end
 end
 
--- General Message
+-- ***********************************************************************
+-- General Message: Bulletin in textual format.
+
 tmx_tsx_level1_qrtmd_v2_8.general_message = {}
 
 -- Size: General Message
@@ -3408,12 +3602,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.general_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.general_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.general_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.general_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.general_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3422,7 +3616,9 @@ tmx_tsx_level1_qrtmd_v2_8.general_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: Full update quote sent whenever either the bid or the ask has changed.
+
 tmx_tsx_level1_qrtmd_v2_8.quote_message = {}
 
 -- Size: Quote Message
@@ -3468,12 +3664,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.quote_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3482,7 +3678,9 @@ tmx_tsx_level1_qrtmd_v2_8.quote_message.dissect = function(buffer, offset, packe
   end
 end
 
--- Stock State Message
+-- ***********************************************************************
+-- Stock State Message: A change in the trading state of a stock.
+
 tmx_tsx_level1_qrtmd_v2_8.stock_state_message = {}
 
 -- Size: Stock State Message
@@ -3532,12 +3730,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.stock_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_state_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.stock_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.stock_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3546,7 +3744,9 @@ tmx_tsx_level1_qrtmd_v2_8.stock_state_message.dissect = function(buffer, offset,
   end
 end
 
--- Moc Price Movement Delay Message
+-- ***********************************************************************
+-- Moc Price Movement Delay Message: Transmitted when Price Movement Extension is invoked.
+
 tmx_tsx_level1_qrtmd_v2_8.moc_price_movement_delay_message = {}
 
 -- Size: Moc Price Movement Delay Message
@@ -3588,12 +3788,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.moc_price_movement_delay_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_price_movement_delay_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_price_movement_delay_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.moc_price_movement_delay_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.moc_price_movement_delay_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3602,7 +3802,10 @@ tmx_tsx_level1_qrtmd_v2_8.moc_price_movement_delay_message.dissect = function(bu
   end
 end
 
--- Moc Imbalance Notification Message
+-- ***********************************************************************
+-- Moc Imbalance Notification Message: Volume imbalance for a Market On Close eligible symbol, sent
+-- every ten seconds from the beginning of the MOC Imbalance session.
+
 tmx_tsx_level1_qrtmd_v2_8.moc_imbalance_notification_message = {}
 
 -- Size: Moc Imbalance Notification Message
@@ -3668,12 +3871,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.moc_imbalance_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_imbalance_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.moc_imbalance_notification_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.moc_imbalance_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.moc_imbalance_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3682,7 +3885,9 @@ tmx_tsx_level1_qrtmd_v2_8.moc_imbalance_notification_message.dissect = function(
   end
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Reference information for a symbol trading on the current day.
+
 tmx_tsx_level1_qrtmd_v2_8.symbol_status_message = {}
 
 -- Size: Symbol Status Message
@@ -3780,12 +3985,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.symbol_status_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3794,7 +3999,9 @@ tmx_tsx_level1_qrtmd_v2_8.symbol_status_message.dissect = function(buffer, offse
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A trade in an equity on the Tsx or Tsx Venture market.
+
 tmx_tsx_level1_qrtmd_v2_8.trade_message = {}
 
 -- Size: Trade Message
@@ -3896,12 +4103,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_message, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3910,7 +4117,9 @@ tmx_tsx_level1_qrtmd_v2_8.trade_message.dissect = function(buffer, offset, packe
   end
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 tmx_tsx_level1_qrtmd_v2_8.message_body = {}
 
 -- Dispatch: Message Body
@@ -3941,7 +4150,9 @@ tmx_tsx_level1_qrtmd_v2_8.message_body.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Twenty two byte ascii header carried on every Qrtmd message
+
 tmx_tsx_level1_qrtmd_v2_8.message_header = {}
 
 -- Size: Message Header
@@ -3991,12 +4202,12 @@ end
 tmx_tsx_level1_qrtmd_v2_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_header, buffer(offset, 0))
     local index = tmx_tsx_level1_qrtmd_v2_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_level1_qrtmd_v2_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4005,7 +4216,9 @@ tmx_tsx_level1_qrtmd_v2_8.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Qrtmd Udp Packet
+
 tmx_tsx_level1_qrtmd_v2_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -4050,7 +4263,7 @@ function omi_tmx_tsx_level1_qrtmd_v2_8.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_tmx_tsx_level1_qrtmd_v2_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8, buffer(), omi_tmx_tsx_level1_qrtmd_v2_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8, buffer(), omi_tmx_tsx_level1_qrtmd_v2_8.description, "("..buffer:len().." Bytes)")
   return tmx_tsx_level1_qrtmd_v2_8.packet.dissect(buffer, packet, protocol)
 end
 

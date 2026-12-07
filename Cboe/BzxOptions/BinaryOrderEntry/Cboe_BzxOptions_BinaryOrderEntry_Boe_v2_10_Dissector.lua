@@ -563,6 +563,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -596,7 +610,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.conversation.current = nil
 -- Cboe BzxOptions BinaryOrderEntry Boe 2.10 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Account
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.account = {}
 
 -- Size: Account
@@ -635,12 +651,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.account.dissect = function(buffer, of
     display = "Account: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.account, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Attributed Quote
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.attributed_quote = {}
 
 -- Size: Attributed Quote
@@ -689,12 +707,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.attributed_quote.dissect = function(b
     display = "Attributed Quote: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.attributed_quote, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.attributed_quote, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Avg Px
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.avg_px = {}
 
 -- Size: Avg Px
@@ -721,12 +741,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.avg_px.dissect = function(buffer, off
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.avg_px.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.avg_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.avg_px, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.avg_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Base Liquidity Indicator
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.base_liquidity_indicator = {}
 
 -- Size: Base Liquidity Indicator
@@ -775,12 +797,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.base_liquidity_indicator.dissect = fu
     display = "Base Liquidity Indicator: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.base_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.base_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Orig On Reject
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_orig_on_reject = {}
 
 -- Size: Cancel Orig On Reject
@@ -823,12 +847,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_orig_on_reject.dissect = funct
     display = "Cancel Orig On Reject: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_orig_on_reject, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_orig_on_reject, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: Todo
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -958,12 +984,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_reason.dissect = function(buff
     display = "Cancel Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Reason
+-- ***********************************************************************
+-- Cancel Reject Reason: Reason for the order cancellation.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_reject_reason = {}
 
 -- Size: Cancel Reject Reason
@@ -1093,12 +1121,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_reject_reason.dissect = functi
     display = "Cancel Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Order Count
+-- ***********************************************************************
+-- Cancelled Order Count: Number of orders cancelled. This field corresponds to CancelledOrderCount
+-- (7696) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancelled_order_count = {}
 
 -- Size: Cancelled Order Count
@@ -1119,12 +1150,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancelled_order_count.dissect = funct
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancelled_order_count.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancelled_order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancelled_order_count, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancelled_order_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Capacity
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.capacity = {}
 
 -- Size: Capacity
@@ -1182,12 +1215,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.capacity.dissect = function(buffer, o
     display = "Capacity: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.capacity, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: ID chosen by the client. Characters in the ASCII range 33-126 are allowed, except for
+-- comma, semicolon, and pipe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -1226,12 +1262,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cl_ord_id.dissect = function(buffer, 
     display = "Cl Ord Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Account
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_account = {}
 
 -- Size: Clearing Account
@@ -1270,12 +1308,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_account.dissect = function(b
     display = "Clearing Account: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Firm
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_firm = {}
 
 -- Size: Clearing Firm
@@ -1314,12 +1354,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_firm.dissect = function(buff
     display = "Clearing Firm: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_firm, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Optional Data
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_optional_data = {}
 
 -- Size: Clearing Optional Data
@@ -1358,12 +1400,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.clearing_optional_data.dissect = func
     display = "Clearing Optional Data: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_optional_data, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.clearing_optional_data, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Id Attr
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.client_id_attr = {}
 
 -- Size: Client Id Attr
@@ -1402,12 +1446,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.client_id_attr.dissect = function(buf
     display = "Client Id Attr: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.client_id_attr, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.client_id_attr, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cmta Number
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cmta_number = {}
 
 -- Size: Cmta Number
@@ -1428,12 +1474,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cmta_number.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.cmta_number.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cmta_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cmta_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cmta_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: Corresponds to ContraBroker (375) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_broker = {}
 
 -- Size: Contra Broker
@@ -1472,12 +1520,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_broker.dissect = function(buff
     display = "Contra Broker: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Capacity
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_capacity = {}
 
 -- Size: Contra Capacity
@@ -1513,12 +1563,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_capacity.dissect = function(bu
     display = "Contra Capacity: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_capacity, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Trader
+-- ***********************************************************************
+-- Contra Trader: Displays the EFID (ClearingFirm) of the contra side firm.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_trader = {}
 
 -- Size: Contra Trader
@@ -1557,12 +1609,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.contra_trader.dissect = function(buff
     display = "Contra Trader: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_trader, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.contra_trader, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Price
+-- ***********************************************************************
+-- Corrected Price: For trade corrections, this is the new trade price. For trade breaks, this is
+-- set to 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_price = {}
 
 -- Size: Corrected Price
@@ -1589,12 +1644,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_price.dissect = function(bu
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_price.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.corrected_price, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.corrected_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corrected Size
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_size = {}
 
 -- Size: Corrected Size
@@ -1615,12 +1672,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_size.dissect = function(buf
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_size.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.corrected_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.corrected_size, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.corrected_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cross Type
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cross_type = {}
 
 -- Size: Cross Type
@@ -1656,12 +1715,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cross_type.dissect = function(buffer,
     display = "Cross Type: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cross_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cum Qty
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1682,12 +1743,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cum_qty.dissect = function(buffer, of
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.cum_qty.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Custom Group Id
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.custom_group_id = {}
 
 -- Size: Custom Group Id
@@ -1708,12 +1771,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.custom_group_id.dissect = function(bu
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.custom_group_id.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.custom_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.custom_group_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.custom_group_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day Avg Px
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.day_avg_px = {}
 
 -- Size: Day Avg Px
@@ -1740,12 +1805,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.day_avg_px.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_avg_px.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_avg_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_avg_px, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_avg_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day Cum Qty
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.day_cum_qty = {}
 
 -- Size: Day Cum Qty
@@ -1766,12 +1833,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.day_cum_qty.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_cum_qty.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_cum_qty, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day Order Qty
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.day_order_qty = {}
 
 -- Size: Day Order Qty
@@ -1792,12 +1861,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.day_order_qty.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_order_qty.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.day_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_order_qty, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.day_order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Indicator
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.display_indicator = {}
 
 -- Size: Display Indicator
@@ -1858,12 +1929,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.display_indicator.dissect = function(
     display = "Display Indicator: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_indicator, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Price
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.display_price = {}
 
 -- Size: Display Price
@@ -1890,12 +1963,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.display_price.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.display_price.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.display_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_price, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Range
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.display_range = {}
 
 -- Size: Display Range
@@ -1916,12 +1991,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.display_range.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.display_range.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.display_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_range, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.display_range, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Echo Text
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.echo_text = {}
 
 -- Size: Echo Text
@@ -1960,12 +2037,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.echo_text.dissect = function(buffer, 
     display = "Echo Text: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.echo_text, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.echo_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ex Destination
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.ex_destination = {}
 
 -- Size: Ex Destination
@@ -2050,12 +2129,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.ex_destination.dissect = function(buf
     display = "Ex Destination: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ex_destination, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ex_destination, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Execution ID. Unique across all matching units on a given day. Corresponds to ExecID
+-- (17) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_id = {}
 
 -- Size: Exec Id
@@ -2076,12 +2158,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_id.dissect = function(buffer, of
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_id.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Inst
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_inst = {}
 
 -- Size: Exec Inst
@@ -2121,12 +2205,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_inst.dissect = function(buffer, 
     display = "Exec Inst: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_inst, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ref Id
+-- ***********************************************************************
+-- Exec Ref Id: Refers to the ExecID of the fill being cancelled or corrected. Corresponds to
+-- ExecRefID (19) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -2147,12 +2234,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_ref_id.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_ref_id.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expire Time
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.expire_time = {}
 
 -- Size: Expire Time
@@ -2173,12 +2262,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.expire_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ext Exec Inst
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.ext_exec_inst = {}
 
 -- Size: Ext Exec Inst
@@ -2214,12 +2305,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.ext_exec_inst.dissect = function(buff
     display = "Ext Exec Inst: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ext_exec_inst, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ext_exec_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Fee Code
+-- ***********************************************************************
+-- Fee Code: Corresponds to FeeCode (9882) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.fee_code = {}
 
 -- Size: Fee Code
@@ -2258,12 +2351,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.fee_code.dissect = function(buffer, o
     display = "Fee Code: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.fee_code, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.fee_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Floor Routing Inst
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.floor_routing_inst = {}
 
 -- Size: Floor Routing Inst
@@ -2299,12 +2394,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.floor_routing_inst.dissect = function
     display = "Floor Routing Inst: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.floor_routing_inst, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.floor_routing_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Floor Trader Acronym
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.floor_trader_acronym = {}
 
 -- Size: Floor Trader Acronym
@@ -2343,12 +2440,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.floor_trader_acronym.dissect = functi
     display = "Floor Trader Acronym: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.floor_trader_acronym, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.floor_trader_acronym, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.last_px = {}
 
 -- Size: Last Px
@@ -2375,12 +2474,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.last_px.dissect = function(buffer, of
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_px.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_px, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Received Sequence Number
+-- ***********************************************************************
+-- Last Received Sequence Number: Last inbound (Member to Cboe) message sequence number processed by
+-- Cboe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.last_received_sequence_number = {}
 
 -- Size: Last Received Sequence Number
@@ -2401,12 +2503,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.last_received_sequence_number.dissect
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_received_sequence_number.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_received_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_received_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_received_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Shares
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.last_shares = {}
 
 -- Size: Last Shares
@@ -2427,12 +2531,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.last_shares.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_shares.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_shares, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -2453,12 +2559,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.leaves_qty.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.leaves_qty.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted, or the reason for the rejection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_status = {}
 
 -- Size: Login Response Status
@@ -2522,12 +2630,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_status.dissect = funct
     display = "Login Response Status: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Text
+-- ***********************************************************************
+-- Login Response Text: Human-readable text with additional information about the reason for
+-- rejection. ASCII NUL (0x00) filled on the right, if necessary.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_text = {}
 
 -- Size: Login Response Text
@@ -2566,12 +2677,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_text.dissect = functio
     display = "Login Response Text: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_text, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_text, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: The reason why the Logout message was sent.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_reason = {}
 
 -- Size: Logout Reason
@@ -2620,12 +2733,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_reason.dissect = function(buff
     display = "Logout Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason Text
+-- ***********************************************************************
+-- Logout Reason Text: Human-readable text with additional information about the reason for logout.
+-- Particularly useful if LogoutReason = ! (Protocol Violation).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_reason_text = {}
 
 -- Size: Logout Reason Text
@@ -2664,12 +2780,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_reason_text.dissect = function
     display = "Logout Reason Text: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_reason_text, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_reason_text, range, value, display)
 
   return offset + length, value
 end
 
--- Marketing Fee Code
+-- ***********************************************************************
+-- Marketing Fee Code: Corresponds to MarketingFeeCode (5937) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.marketing_fee_code = {}
 
 -- Size: Marketing Fee Code
@@ -2708,12 +2826,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.marketing_fee_code.dissect = function
     display = "Marketing Fee Code: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.marketing_fee_code, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.marketing_fee_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel = {}
 
 -- Size: Mass Cancel
@@ -2749,12 +2869,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel.dissect = function(buffer
     display = "Mass Cancel: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Id
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_id = {}
 
 -- Size: Mass Cancel Id
@@ -2793,12 +2915,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_id.dissect = function(buf
     display = "Mass Cancel Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Inst
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_inst = {}
 
 -- Size: Mass Cancel Inst
@@ -2837,12 +2961,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_inst.dissect = function(b
     display = "Mass Cancel Inst: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_inst, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Lockout
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_lockout = {}
 
 -- Size: Mass Cancel Lockout
@@ -2885,12 +3011,16 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_lockout.dissect = functio
     display = "Mass Cancel Lockout: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_lockout, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_lockout, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Unit
+-- ***********************************************************************
+-- Matching Unit: The matching unit which created this message. Only populated on sequenced,
+-- non-session level messages sent from Cboe to the Member; 0 for inbound and all session level
+-- messages.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.matching_unit = {}
 
 -- Size: Matching Unit
@@ -2911,12 +3041,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.matching_unit.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.matching_unit.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.matching_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.matching_unit, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.matching_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.maturity_date = {}
 
 -- Size: Maturity Date
@@ -2940,12 +3072,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.maturity_date.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.maturity_date.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Floor
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.max_floor = {}
 
 -- Size: Max Floor
@@ -2966,12 +3100,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.max_floor.dissect = function(buffer, 
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.max_floor.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.max_floor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.max_floor, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.max_floor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Remove Pct
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.max_remove_pct = {}
 
 -- Size: Max Remove Pct
@@ -2992,12 +3128,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.max_remove_pct.dissect = function(buf
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.max_remove_pct.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.max_remove_pct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.max_remove_pct, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.max_remove_pct, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Number of bytes for the message, including this field but not including the two
+-- bytes of the StartOfMessage field.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.message_length = {}
 
 -- Size: Message Length
@@ -3018,12 +3157,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.message_length.dissect = function(buf
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_length.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Return message type the bitfields are being specified for (e.g. 0x25 for an Order
+-- Acknowledgment).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.message_type = {}
 
 -- Size: Message Type
@@ -3138,12 +3280,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.message_type.dissect = function(buffe
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_type.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Qty
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.min_qty = {}
 
 -- Size: Min Qty
@@ -3164,12 +3308,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.min_qty.dissect = function(buffer, of
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.min_qty.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.min_qty, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Reject Reason
+-- ***********************************************************************
+-- Modify Reject Reason: Reason for a modify rejection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_reject_reason = {}
 
 -- Size: Modify Reject Reason
@@ -3299,12 +3445,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_reject_reason.dissect = functi
     display = "Modify Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- No Unspecified Unit Replay
+-- ***********************************************************************
+-- No Unspecified Unit Replay: Echoed back from the original Login Request message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.no_unspecified_unit_replay = {}
 
 -- Size: No Unspecified Unit Replay
@@ -3330,12 +3478,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.no_unspecified_unit_replay.dissect = 
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.no_unspecified_unit_replay.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.no_unspecified_unit_replay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.no_unspecified_unit_replay, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.no_unspecified_unit_replay, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Cancel Order Bitfields
+-- ***********************************************************************
+-- Number Of Cancel Order Bitfields: Number of bitfields that follow; the fields they gate are
+-- appended to the message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_cancel_order_bitfields = {}
 
 -- Size: Number Of Cancel Order Bitfields
@@ -3356,12 +3507,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_cancel_order_bitfields.diss
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_cancel_order_bitfields.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_cancel_order_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_cancel_order_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_cancel_order_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Modify Order Bitfields
+-- ***********************************************************************
+-- Number Of Modify Order Bitfields: Number of bitfields that follow; the fields they gate are
+-- appended to the message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_modify_order_bitfields = {}
 
 -- Size: Number Of Modify Order Bitfields
@@ -3382,12 +3536,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_modify_order_bitfields.diss
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_modify_order_bitfields.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_modify_order_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_modify_order_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_modify_order_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of New Order Bitfields
+-- ***********************************************************************
+-- Number Of New Order Bitfields: Number of bitfields that follow; the fields they gate are appended
+-- to the message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_new_order_bitfields = {}
 
 -- Size: Number Of New Order Bitfields
@@ -3408,12 +3565,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_new_order_bitfields.dissect
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_new_order_bitfields.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_new_order_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_new_order_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_new_order_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Param Groups
+-- ***********************************************************************
+-- Number Of Param Groups: A number, n (possibly 0), of parameter groups to follow.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_param_groups = {}
 
 -- Size: Number Of Param Groups
@@ -3434,12 +3593,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_param_groups.dissect = func
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_param_groups.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_param_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_param_groups, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_param_groups, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Purge Order Bitfields
+-- ***********************************************************************
+-- Number Of Purge Order Bitfields: Number of bitfields that follow; the fields they gate are
+-- appended to the message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_purge_order_bitfields = {}
 
 -- Size: Number Of Purge Order Bitfields
@@ -3460,12 +3622,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_purge_order_bitfields.disse
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_purge_order_bitfields.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_purge_order_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_purge_order_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_purge_order_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quote Results
+-- ***********************************************************************
+-- Number Of Quote Results: Number of repeating groups included in this quote update. Allowed values
+-- are 1-20.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_results = {}
 
 -- Size: Number Of Quote Results
@@ -3486,12 +3651,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_results.dissect = fun
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_results.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_results.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_quote_results, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_quote_results, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quote Updates
+-- ***********************************************************************
+-- Number Of Quote Updates: Number of repeating groups included in this quote update. Allowed values
+-- are 1-20.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_updates = {}
 
 -- Size: Number Of Quote Updates
@@ -3512,12 +3680,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_updates.dissect = fun
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_updates.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_quote_updates.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_quote_updates, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_quote_updates, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Return Bitfields
+-- ***********************************************************************
+-- Number Of Return Bitfields: Number of bitfields that follow; the fields they gate are appended to
+-- the message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_return_bitfields = {}
 
 -- Size: Number Of Return Bitfields
@@ -3538,12 +3709,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_return_bitfields.dissect = 
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_return_bitfields.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_return_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_return_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_return_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Short Quote Updates
+-- ***********************************************************************
+-- Number Of Short Quote Updates: Number of repeating groups included in this quote update. Allowed
+-- values are 1-20.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_short_quote_updates = {}
 
 -- Size: Number Of Short Quote Updates
@@ -3564,12 +3738,16 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_short_quote_updates.dissect
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_short_quote_updates.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_short_quote_updates.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_short_quote_updates, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_short_quote_updates, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Units
+-- ***********************************************************************
+-- Number Of Units: A number, n, of unit/sequence pairs to follow, one per unit. A pair for every
+-- unit will be sent, even if no messages have been sent to this port today. For unsuccessful
+-- logins, this will be 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_units = {}
 
 -- Size: Number Of Units
@@ -3590,12 +3768,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_units.dissect = function(bu
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_units.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.number_of_units.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_units, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.number_of_units, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Close
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.open_close = {}
 
 -- Size: Open Close
@@ -3641,12 +3821,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.open_close.dissect = function(buffer,
     display = "Open Close: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.open_close, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.ord_type = {}
 
 -- Size: Ord Type
@@ -3695,12 +3877,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.ord_type.dissect = function(buffer, o
     display = "Ord Type: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ord_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Order identifier supplied by Cboe. This Identifier corresponds to the identifiers used
+-- in Cboe market data products
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_id = {}
 
 -- Size: Order Id
@@ -3721,12 +3906,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_id.dissect = function(buffer, o
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_id.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Origin
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_origin = {}
 
 -- Size: Order Origin
@@ -3765,12 +3952,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_origin.dissect = function(buffe
     display = "Order Origin: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_origin, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty Long
+-- ***********************************************************************
+-- Order Qty Long: Order quantity. System limit is 999,999 shares.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_long = {}
 
 -- Size: Order Qty Long
@@ -3791,12 +3980,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_long.dissect = function(buf
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_long.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_qty_long, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_qty_long, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty Short
+-- ***********************************************************************
+-- Order Qty Short: Order quantity. System limit is 999,999 contracts.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_short = {}
 
 -- Size: Order Qty Short
@@ -3817,12 +4008,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_short.dissect = function(bu
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_short.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_qty_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_qty_short, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_qty_short, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Reason
+-- ***********************************************************************
+-- Order Reject Reason: Reason for an order rejection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_reject_reason = {}
 
 -- Size: Order Reject Reason
@@ -3952,12 +4145,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_reject_reason.dissect = functio
     display = "Order Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel. For
+-- mass cancel requests, must be empty (all zeroes).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -3996,12 +4192,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.orig_cl_ord_id.dissect = function(buf
     display = "Orig Cl Ord Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Time
+-- ***********************************************************************
+-- Orig Time: The date and time of the original trade, in GMT. Corresponds to OrigTime (42).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.orig_time = {}
 
 -- Size: Orig Time
@@ -4022,12 +4220,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.orig_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Param Group Length
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_length = {}
 
 -- Size: Param Group Length
@@ -4048,12 +4248,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_length.dissect = function
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_length.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_length, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Param Group Type
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_type = {}
 
 -- Size: Param Group Type
@@ -4074,12 +4276,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_type.dissect = function(b
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_type.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.password = {}
 
 -- Size: Password
@@ -4118,12 +4322,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.password.dissect = function(buffer, o
     display = "Password: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Posting Instruction
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.posting_instruction = {}
 
 -- Size: Posting Instruction
@@ -4172,12 +4378,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.posting_instruction.dissect = functio
     display = "Posting Instruction: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.posting_instruction, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.posting_instruction, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Prevent Match
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.prevent_match = {}
 
 -- Size: Prevent Match
@@ -4216,12 +4424,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.prevent_match.dissect = function(buff
     display = "Prevent Match: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.prevent_match, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.prevent_match, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Long
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.price_long = {}
 
 -- Size: Price Long
@@ -4248,12 +4458,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.price_long.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.price_long.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Limit price. To cancel an existing quote, specify a size of 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.price_short = {}
 
 -- Size: Price Short
@@ -4280,12 +4492,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.price_short.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.price_short.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Purge Reject Reason
+-- ***********************************************************************
+-- Purge Reject Reason: Reason for a purge rejection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_reject_reason = {}
 
 -- Size: Purge Reject Reason
@@ -4415,12 +4629,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_reject_reason.dissect = functio
     display = "Purge Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Put Or Call
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.put_or_call = {}
 
 -- Size: Put Or Call
@@ -4463,12 +4679,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.put_or_call.dissect = function(buffer
     display = "Put Or Call: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Liquidity Indicator
+-- ***********************************************************************
+-- Quote Liquidity Indicator: Quote Liquidity Indicator Values
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_liquidity_indicator = {}
 
 -- Size: Quote Liquidity Indicator
@@ -4520,12 +4738,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_liquidity_indicator.dissect = f
     display = "Quote Liquidity Indicator: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Reject Reason
+-- ***********************************************************************
+-- Quote Reject Reason: Reason for rejection of an entire Quote Update message by the matching
+-- engine. If an error is indicated, then no quotes were entered or updated. QuoteCnt will be 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_reject_reason = {}
 
 -- Size: Quote Reject Reason
@@ -4634,12 +4855,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_reject_reason.dissect = functio
     display = "Quote Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Restatement Reason
+-- ***********************************************************************
+-- Quote Restatement Reason: The reason for this Quote Restated message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restatement_reason = {}
 
 -- Size: Quote Restatement Reason
@@ -4675,12 +4898,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restatement_reason.dissect = fu
     display = "Quote Restatement Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_restatement_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Result
+-- ***********************************************************************
+-- Quote Result: Result of the quote request.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result = {}
 
 -- Size: Quote Result
@@ -4768,12 +4993,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result.dissect = function(buffe
     display = "Quote Result: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Update Id
+-- ***********************************************************************
+-- Quote Update Id: ID chosen by the client. Characters in the ASCII range 33-126 are allowed,
+-- except for comma, semicolon, and pipe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_id = {}
 
 -- Size: Quote Update Id
@@ -4812,12 +5040,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_id.dissect = function(bu
     display = "Quote Update Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Todo
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4838,12 +5068,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_1.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future expansion. To maintain forward compatibility, fill with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -4864,12 +5096,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_12.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_12.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 15
+-- ***********************************************************************
+-- Reserved 15: Reserved for future expansion. To maintain forward compatibility, fill with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_15 = {}
 
 -- Size: Reserved 15
@@ -4890,12 +5124,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_15.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_15.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_15.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_15, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_15, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 17
+-- ***********************************************************************
+-- Reserved 17: Reserved for future expansion. Filled with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_17 = {}
 
 -- Size: Reserved 17
@@ -4916,12 +5152,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_17.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_17.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_17.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_17, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_17, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future expansion. To maintain forward compatibility, fill with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4942,12 +5180,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_2.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future expansion. To maintain forward compatibility, fill with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -4968,12 +5208,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_3.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_3.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future expansion. To maintain forward compatibility, fill with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4994,12 +5236,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_4.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_4.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 6
+-- ***********************************************************************
+-- Reserved 6: Reserved for future expansion. Filled with 0.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_6 = {}
 
 -- Size: Reserved 6
@@ -5020,12 +5264,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_6.dissect = function(buffer,
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_6.parse(range):tohex(false, " ")
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reserved_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_6, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reserved_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restatement Reason
+-- ***********************************************************************
+-- Restatement Reason: The reason for this Order Restated message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.restatement_reason = {}
 
 -- Size: Restatement Reason
@@ -5086,12 +5332,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.restatement_reason.dissect = function
     display = "Restatement Reason: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.restatement_reason, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Reset
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset = {}
 
 -- Size: Risk Reset
@@ -5130,12 +5378,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset.dissect = function(buffer,
     display = "Risk Reset: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Reset Result
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_result = {}
 
 -- Size: Risk Reset Result
@@ -5205,12 +5455,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_result.dissect = function(
     display = "Risk Reset Result: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset_result, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset_result, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Root
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_root = {}
 
 -- Size: Risk Root
@@ -5249,12 +5501,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_root.dissect = function(buffer, 
     display = "Risk Root: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_root, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_root, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Status Id
+-- ***********************************************************************
+-- Risk Status Id: Unique identifier for this Reset Risk request. Response message will have this
+-- corresponding identifier.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_status_id = {}
 
 -- Size: Risk Status Id
@@ -5293,12 +5548,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_status_id.dissect = function(buf
     display = "Risk Status Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_status_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_status_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rout Strategy
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.rout_strategy = {}
 
 -- Size: Rout Strategy
@@ -5337,12 +5594,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.rout_strategy.dissect = function(buff
     display = "Rout Strategy: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.rout_strategy, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.rout_strategy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Route Delivery Method
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.route_delivery_method = {}
 
 -- Size: Route Delivery Method
@@ -5381,12 +5640,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.route_delivery_method.dissect = funct
     display = "Route Delivery Method: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.route_delivery_method, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.route_delivery_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Routing Inst
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.routing_inst = {}
 
 -- Size: Routing Inst
@@ -5425,12 +5686,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.routing_inst.dissect = function(buffe
     display = "Routing Inst: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.routing_inst, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.routing_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secondary Order Id
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -5451,12 +5714,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.secondary_order_id.dissect = function
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.secondary_order_id.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Optional, may be filled with binary zero (0x00).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.send_time = {}
 
 -- Size: Send Time
@@ -5477,12 +5742,16 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.send_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number for this message. Cboe-to-Member messages sequenced
+-- distinctly per matching unit; Member-to-Cboe sequenced across all matching units with a single
+-- stream.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.sequence_number = {}
 
 -- Size: Sequence Number
@@ -5503,12 +5772,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.sequence_number.dissect = function(bu
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.sequence_number.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Eligibility
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.session_eligibility = {}
 
 -- Size: Session Eligibility
@@ -5548,12 +5819,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.session_eligibility.dissect = functio
     display = "Session Eligibility: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.session_eligibility, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.session_eligibility, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: Session Sub ID supplied by Cboe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -5592,12 +5865,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.session_sub_id.dissect = function(buf
     display = "Session Sub Id: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Corresponds to Side (54) in Cboe FIX.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.side = {}
 
 -- Size: Side
@@ -5640,12 +5915,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.side.dissect = function(buffer, offse
     display = "Side: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: BA BA (47802). Two initial bytes present to aid in message reassembly for
+-- network capture purposes.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.start_of_message = {}
 
 -- Size: Start Of Message
@@ -5666,12 +5944,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.start_of_message.dissect = function(b
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.start_of_message.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Px
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.stop_px = {}
 
 -- Size: Stop Px
@@ -5698,12 +5978,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.stop_px.dissect = function(buffer, of
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.stop_px.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.stop_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.stop_px, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.strike_price = {}
 
 -- Size: Strike Price
@@ -5730,12 +6012,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.strike_price.dissect = function(buffe
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.strike_price.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.strike_price, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sub Liquidity Indicator
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.sub_liquidity_indicator = {}
 
 -- Size: Sub Liquidity Indicator
@@ -5784,12 +6068,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.sub_liquidity_indicator.dissect = fun
     display = "Sub Liquidity Indicator: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.sub_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.sub_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Long
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.symbol_long = {}
 
 -- Size: Symbol Long
@@ -5828,12 +6114,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.symbol_long.dissect = function(buffer
     display = "Symbol Long: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.symbol_long, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.symbol_long, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Short
+-- ***********************************************************************
+-- Symbol Short: Cboe native identifier
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.symbol_short = {}
 
 -- Size: Symbol Short
@@ -5872,12 +6160,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.symbol_short.dissect = function(buffe
     display = "Symbol Short: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.symbol_short, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Human readable text with more information about the reject reason.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.text = {}
 
 -- Size: Text
@@ -5916,12 +6206,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.text.dissect = function(buffer, offse
     display = "Text: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.time_in_force = {}
 
 -- Size: Time In Force
@@ -5979,12 +6271,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.time_in_force.dissect = function(buff
     display = "Time In Force: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: The time the event occurred in the CFE matching engine.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.transact_time = {}
 
 -- Size: Transact Time
@@ -6005,12 +6299,15 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.transact_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the event occurred in the Cboe Matching Engine (not the time the
+-- message was sent).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.transaction_time = {}
 
 -- Size: Transaction Time
@@ -6031,12 +6328,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.transaction_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Unit Number
+-- ***********************************************************************
+-- Unit Number: A unit number.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_number = {}
 
 -- Size: Unit Number
@@ -6057,12 +6356,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_number.dissect = function(buffer
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_number.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_number, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Sequence Number
+-- ***********************************************************************
+-- Unit Sequence Number: Last received sequence number for the unit.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number = {}
 
 -- Size: Unit Sequence Number
@@ -6077,8 +6378,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.current = nil
 -- Generated: Unit Sequence Number
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.generated = function(value, range, packet, parent)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.display(value)
-  local unit_sequence_number = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_number, range, value, display)
-  unit_sequence_number:set_generated()
+  local unit_sequence_number = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_number, range, value, display)
+  tree.set_generated(unit_sequence_number)
 end
 
 -- Display: Unit Sequence Number
@@ -6093,12 +6394,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.dissect = functi
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.username = {}
 
 -- Size: Username
@@ -6137,12 +6440,14 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.username.dissect = function(buffer, o
     display = "Username: No Value"
   end
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Working Price
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.working_price = {}
 
 -- Size: Working Price
@@ -6169,7 +6474,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.working_price.dissect = function(buff
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.working_price.translate(raw)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.working_price, range, value, display)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.working_price, range, value, display)
 
   return offset + length, value
 end
@@ -6179,7 +6484,9 @@ end
 -- Dissect Cboe BzxOptions BinaryOrderEntry Boe 2.10
 -----------------------------------------------------------------------
 
--- Return Bitfield 17
+-- ***********************************************************************
+-- Return Bitfield 17: BitSet OrderAcknowledgment byte 17.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17 = {}
 
 -- Size: Return Bitfield 17
@@ -6232,28 +6539,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 17 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_1, range, value)
 
   -- Return Bitfield 17 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_2, range, value)
 
   -- Return Bitfield 17 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_4, range, value)
 
   -- Return Bitfield 17 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_8, range, value)
 
   -- Return Bitfield 17 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_16, range, value)
 
   -- Return Bitfield 17 Floor Trader Acronym: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_floor_trader_acronym, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_floor_trader_acronym, range, value)
 
   -- Return Bitfield 17 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_64, range, value)
 
   -- Return Bitfield 17 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 17
@@ -6262,7 +6569,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_17, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.bits(range, value, packet, element)
@@ -6271,7 +6578,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_17.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 16
+-- ***********************************************************************
+-- Return Bitfield 16: BitSet OrderAcknowledgment byte 16.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16 = {}
 
 -- Size: Return Bitfield 16
@@ -6324,28 +6633,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 16 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_1, range, value)
 
   -- Return Bitfield 16 Session Eligibility: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_session_eligibility, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_session_eligibility, range, value)
 
   -- Return Bitfield 16 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_4, range, value)
 
   -- Return Bitfield 16 Compression: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_compression, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_compression, range, value)
 
   -- Return Bitfield 16 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_16, range, value)
 
   -- Return Bitfield 16 Floor Routing Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_floor_routing_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_floor_routing_inst, range, value)
 
   -- Return Bitfield 16 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_reserved_64, range, value)
 
   -- Return Bitfield 16 Order Origin: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_order_origin, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16_order_origin, range, value)
 end
 
 -- Dissect: Return Bitfield 16
@@ -6354,7 +6663,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_16, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.bits(range, value, packet, element)
@@ -6363,7 +6672,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_16.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 15
+-- ***********************************************************************
+-- Return Bitfield 15: BitSet OrderAcknowledgment byte 15.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15 = {}
 
 -- Size: Return Bitfield 15
@@ -6416,28 +6727,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 15 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_1, range, value)
 
   -- Return Bitfield 15 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_2, range, value)
 
   -- Return Bitfield 15 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_4, range, value)
 
   -- Return Bitfield 15 Mass Cancel Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_mass_cancel_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_mass_cancel_id, range, value)
 
   -- Return Bitfield 15 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_16, range, value)
 
   -- Return Bitfield 15 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_32, range, value)
 
   -- Return Bitfield 15 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_reserved_64, range, value)
 
   -- Return Bitfield 15 Client Id Attr: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_client_id_attr, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15_client_id_attr, range, value)
 end
 
 -- Dissect: Return Bitfield 15
@@ -6446,7 +6757,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_15, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.bits(range, value, packet, element)
@@ -6455,7 +6766,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_15.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 14
+-- ***********************************************************************
+-- Return Bitfield 14: BitSet OrderAcknowledgment byte 14.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14 = {}
 
 -- Size: Return Bitfield 14
@@ -6508,28 +6821,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 14 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_1, range, value)
 
   -- Return Bitfield 14 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_2, range, value)
 
   -- Return Bitfield 14 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_4, range, value)
 
   -- Return Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_8, range, value)
 
   -- Return Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_16, range, value)
 
   -- Return Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_32, range, value)
 
   -- Return Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_64, range, value)
 
   -- Return Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 14
@@ -6538,7 +6851,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_14, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.bits(range, value, packet, element)
@@ -6547,7 +6860,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_14.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 13
+-- ***********************************************************************
+-- Return Bitfield 13: BitSet OrderAcknowledgment byte 13.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13 = {}
 
 -- Size: Return Bitfield 13
@@ -6600,28 +6915,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_cum_qty, range, value)
 
   -- Return Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_order_qty, range, value)
 
   -- Return Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_cum_qty, range, value)
 
   -- Return Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_avg_px, range, value)
 
   -- Return Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_day_avg_px, range, value)
 
   -- Return Bitfield 13 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_32, range, value)
 
   -- Return Bitfield 13 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_64, range, value)
 
   -- Return Bitfield 13 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 13
@@ -6630,7 +6945,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_13, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.bits(range, value, packet, element)
@@ -6639,7 +6954,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_13.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 12
+-- ***********************************************************************
+-- Return Bitfield 12: BitSet OrderAcknowledgment byte 12.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12 = {}
 
 -- Size: Return Bitfield 12
@@ -6692,28 +7009,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 12 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_1, range, value)
 
   -- Return Bitfield 12 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_2, range, value)
 
   -- Return Bitfield 12 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_4, range, value)
 
   -- Return Bitfield 12 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_8, range, value)
 
   -- Return Bitfield 12 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_16, range, value)
 
   -- Return Bitfield 12 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_32, range, value)
 
   -- Return Bitfield 12 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_reserved_64, range, value)
 
   -- Return Bitfield 12 Clearing Optional Data: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_clearing_optional_data, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12_clearing_optional_data, range, value)
 end
 
 -- Dissect: Return Bitfield 12
@@ -6722,7 +7039,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_12, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.bits(range, value, packet, element)
@@ -6731,7 +7048,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_12.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 11
+-- ***********************************************************************
+-- Return Bitfield 11: BitSet OrderAcknowledgment byte 11.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11 = {}
 
 -- Size: Return Bitfield 11
@@ -6784,28 +7103,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 11 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_1, range, value)
 
   -- Return Bitfield 11 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_2, range, value)
 
   -- Return Bitfield 11 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_4, range, value)
 
   -- Return Bitfield 11 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_8, range, value)
 
   -- Return Bitfield 11 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_16, range, value)
 
   -- Return Bitfield 11 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_32, range, value)
 
   -- Return Bitfield 11 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_64, range, value)
 
   -- Return Bitfield 11 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 11
@@ -6814,7 +7133,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_11, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.bits(range, value, packet, element)
@@ -6823,7 +7142,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_11.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 10
+-- ***********************************************************************
+-- Return Bitfield 10: BitSet OrderAcknowledgment byte 10.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10 = {}
 
 -- Size: Return Bitfield 10
@@ -6876,28 +7197,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_cross_id, range, value)
 
   -- Return Bitfield 10 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_2, range, value)
 
   -- Return Bitfield 10 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_4, range, value)
 
   -- Return Bitfield 10 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_8, range, value)
 
   -- Return Bitfield 10 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_16, range, value)
 
   -- Return Bitfield 10 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_32, range, value)
 
   -- Return Bitfield 10 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_64, range, value)
 
   -- Return Bitfield 10 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 10
@@ -6906,7 +7227,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.dissect = function
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_10, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.bits(range, value, packet, element)
@@ -6915,7 +7236,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_10.dissect = function
   return offset + size, value
 end
 
--- Return Bitfield 9
+-- ***********************************************************************
+-- Return Bitfield 9: BitSet OrderAcknowledgment byte 9.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9 = {}
 
 -- Size: Return Bitfield 9
@@ -6968,28 +7291,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_marketing_fee_code, range, value)
 
   -- Return Bitfield 9 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_2, range, value)
 
   -- Return Bitfield 9 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_4, range, value)
 
   -- Return Bitfield 9 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_8, range, value)
 
   -- Return Bitfield 9 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_16, range, value)
 
   -- Return Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_cmta_number, range, value)
 
   -- Return Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_cross_type, range, value)
 
   -- Return Bitfield 9 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 9
@@ -6998,7 +7321,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_9, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.bits(range, value, packet, element)
@@ -7007,7 +7330,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_9.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 8
+-- ***********************************************************************
+-- Return Bitfield 8: BitSet OrderAcknowledgment byte 8.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8 = {}
 
 -- Size: Return Bitfield 8
@@ -7060,28 +7385,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_fee_code, range, value)
 
   -- Return Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_echo_text, range, value)
 
   -- Return Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_stop_px, range, value)
 
   -- Return Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_routing_inst, range, value)
 
   -- Return Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_rout_strategy, range, value)
 
   -- Return Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_route_delivery_method, range, value)
 
   -- Return Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_ex_destination, range, value)
 
   -- Return Bitfield 8 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 8
@@ -7090,7 +7415,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_8, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.bits(range, value, packet, element)
@@ -7099,7 +7424,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_8.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 7
+-- ***********************************************************************
+-- Return Bitfield 7: BitSet OrderAcknowledgment byte 7.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7 = {}
 
 -- Size: Return Bitfield 7
@@ -7152,28 +7479,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Return Bitfield 7 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_2, range, value)
 
   -- Return Bitfield 7 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_4, range, value)
 
   -- Return Bitfield 7 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_8, range, value)
 
   -- Return Bitfield 7 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_16, range, value)
 
   -- Return Bitfield 7 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_32, range, value)
 
   -- Return Bitfield 7 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_64, range, value)
 
   -- Return Bitfield 7 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 7
@@ -7182,7 +7509,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_7, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.bits(range, value, packet, element)
@@ -7191,7 +7518,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_7.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 6
+-- ***********************************************************************
+-- Return Bitfield 6: BitSet OrderAcknowledgment byte 6.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6 = {}
 
 -- Size: Return Bitfield 6
@@ -7244,28 +7573,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_secondary_order_id, range, value)
 
   -- Return Bitfield 6 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_2, range, value)
 
   -- Return Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_contra_capacity, range, value)
 
   -- Return Bitfield 6 Attributed Quote: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_attributed_quote, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_attributed_quote, range, value)
 
   -- Return Bitfield 6 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_16, range, value)
 
   -- Return Bitfield 6 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_32, range, value)
 
   -- Return Bitfield 6 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_64, range, value)
 
   -- Return Bitfield 6 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 6
@@ -7274,7 +7603,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_6, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.bits(range, value, packet, element)
@@ -7283,7 +7612,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_6.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 5
+-- ***********************************************************************
+-- Return Bitfield 5: BitSet OrderAcknowledgment byte 5.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5 = {}
 
 -- Size: Return Bitfield 5
@@ -7336,28 +7667,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Return Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_leaves_qty, range, value)
 
   -- Return Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_last_shares, range, value)
 
   -- Return Bitfield 5 Last Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_last_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_last_px, range, value)
 
   -- Return Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_display_price, range, value)
 
   -- Return Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_working_price, range, value)
 
   -- Return Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Return Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Return Bitfield 5
@@ -7366,7 +7697,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_5, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.bits(range, value, packet, element)
@@ -7375,7 +7706,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_5.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 4
+-- ***********************************************************************
+-- Return Bitfield 4: BitSet OrderAcknowledgment byte 4.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4 = {}
 
 -- Size: Return Bitfield 4
@@ -7428,28 +7761,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_maturity_date, range, value)
 
   -- Return Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_strike_price, range, value)
 
   -- Return Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_put_or_call, range, value)
 
   -- Return Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_open_close, range, value)
 
   -- Return Bitfield 4 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_16, range, value)
 
   -- Return Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_corrected_size, range, value)
 
   -- Return Bitfield 4 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_64, range, value)
 
   -- Return Bitfield 4 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4_reserved_128, range, value)
 end
 
 -- Dissect: Return Bitfield 4
@@ -7458,7 +7791,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_4, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.bits(range, value, packet, element)
@@ -7467,7 +7800,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_4.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 3
+-- ***********************************************************************
+-- Return Bitfield 3: BitSet OrderAcknowledgment byte 3.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3 = {}
 
 -- Size: Return Bitfield 3
@@ -7520,28 +7855,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_account, range, value)
 
   -- Return Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_clearing_firm, range, value)
 
   -- Return Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_clearing_account, range, value)
 
   -- Return Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_display_indicator, range, value)
 
   -- Return Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_max_floor, range, value)
 
   -- Return Bitfield 3 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_reserved_32, range, value)
 
   -- Return Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_order_qty, range, value)
 
   -- Return Bitfield 3 Prevent Match: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_prevent_match, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3_prevent_match, range, value)
 end
 
 -- Dissect: Return Bitfield 3
@@ -7550,7 +7885,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_3, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.bits(range, value, packet, element)
@@ -7559,7 +7894,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_3.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 2
+-- ***********************************************************************
+-- Return Bitfield 2: BitSet OrderAcknowledgment byte 2.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2 = {}
 
 -- Size: Return Bitfield 2
@@ -7612,28 +7949,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_symbol, range, value)
 
   -- Return Bitfield 2 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_2, range, value)
 
   -- Return Bitfield 2 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_4, range, value)
 
   -- Return Bitfield 2 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_8, range, value)
 
   -- Return Bitfield 2 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_16, range, value)
 
   -- Return Bitfield 2 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_reserved_32, range, value)
 
   -- Return Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_capacity, range, value)
 
   -- Return Bitfield 2 Contra Trader: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_contra_trader, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2_contra_trader, range, value)
 end
 
 -- Dissect: Return Bitfield 2
@@ -7642,7 +7979,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_2, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.bits(range, value, packet, element)
@@ -7651,7 +7988,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_2.dissect = function(
   return offset + size, value
 end
 
--- Return Bitfield 1
+-- ***********************************************************************
+-- Return Bitfield 1: BitSet OrderAcknowledgment byte 1.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1 = {}
 
 -- Size: Return Bitfield 1
@@ -7704,28 +8043,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Return Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_side, range, value)
 
   -- Return Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_peg_difference, range, value)
 
   -- Return Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_price, range, value)
 
   -- Return Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_exec_inst, range, value)
 
   -- Return Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_ord_type, range, value)
 
   -- Return Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_time_in_force, range, value)
 
   -- Return Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_min_qty, range, value)
 
   -- Return Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Return Bitfield 1
@@ -7734,7 +8073,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.dissect = function(
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfield_1, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.bits(range, value, packet, element)
@@ -7743,7 +8082,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfield_1.dissect = function(
   return offset + size, value
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: An Order Execution is sent for each fill on an order.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_execution_message = {}
 
 -- Read runtime size of: Order Execution Message
@@ -8386,11 +8727,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_execution_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_execution_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_execution_message.fields(buffer, offset, packet, parent, size_of_order_execution_message)
-    parent:set_len(size_of_order_execution_message)
+    tree.set_len(parent, size_of_order_execution_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_execution_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8401,7 +8742,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_execution_message.dissect = fun
   end
 end
 
--- Mass Cancel Acknowledgment Message
+-- ***********************************************************************
+-- Mass Cancel Acknowledgment Message: A Mass Cancel Acknowledgment is an unsequenced message sent
+-- when a Cancel Order or Purge Orders message requesting a mass cancellation has completed
+-- cancelling all individual orders.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_acknowledgment_message = {}
 
 -- Read runtime size of: Mass Cancel Acknowledgment Message
@@ -8449,11 +8794,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_acknowledgment_message.di
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.mass_cancel_acknowledgment_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_mass_cancel_acknowledgment_message)
-    parent:set_len(size_of_mass_cancel_acknowledgment_message)
+    tree.set_len(parent, size_of_mass_cancel_acknowledgment_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8464,7 +8809,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.mass_cancel_acknowledgment_message.di
   end
 end
 
--- Reset Risk Acknowledgment Message
+-- ***********************************************************************
+-- Reset Risk Acknowledgment Message: Response to a Reset Risk request.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.reset_risk_acknowledgment_message = {}
 
 -- Read runtime size of: Reset Risk Acknowledgment Message
@@ -8502,11 +8849,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reset_risk_acknowledgment_message.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reset_risk_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.reset_risk_acknowledgment_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.reset_risk_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_reset_risk_acknowledgment_message)
-    parent:set_len(size_of_reset_risk_acknowledgment_message)
+    tree.set_len(parent, size_of_reset_risk_acknowledgment_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.reset_risk_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8517,7 +8864,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.reset_risk_acknowledgment_message.dis
   end
 end
 
--- Purge Rejected Message
+-- ***********************************************************************
+-- Purge Rejected Message: A Purge Rejected message is sent in response to a Purge Orders message to
+-- indicate that the mass cancellation cannot occur.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_rejected_message = {}
 
 -- Read runtime size of: Purge Rejected Message
@@ -8764,11 +9114,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_rejected_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_rejected_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_rejected_message.fields(buffer, offset, packet, parent, size_of_purge_rejected_message)
-    parent:set_len(size_of_purge_rejected_message)
+    tree.set_len(parent, size_of_purge_rejected_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_rejected_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8779,7 +9129,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_rejected_message.dissect = func
   end
 end
 
--- Trade Cancel Or Correct Message
+-- ***********************************************************************
+-- Trade Cancel Or Correct Message: Used to relay a trade which has been cancelled (busted) or
+-- corrected (price or size change only).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.trade_cancel_or_correct_message = {}
 
 -- Read runtime size of: Trade Cancel Or Correct Message
@@ -9125,11 +9478,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.trade_cancel_or_correct_message.disse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.trade_cancel_or_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.trade_cancel_or_correct_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.trade_cancel_or_correct_message.fields(buffer, offset, packet, parent, size_of_trade_cancel_or_correct_message)
-    parent:set_len(size_of_trade_cancel_or_correct_message)
+    tree.set_len(parent, size_of_trade_cancel_or_correct_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.trade_cancel_or_correct_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9140,7 +9493,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.trade_cancel_or_correct_message.disse
   end
 end
 
--- Quote Execution Message
+-- ***********************************************************************
+-- Quote Execution Message: A Quote Execution message is used to indicate an execution has occurred
+-- on a resting quote.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_execution_message = {}
 
 -- Read runtime size of: Quote Execution Message
@@ -9220,11 +9576,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_execution_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_execution_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_execution_message.fields(buffer, offset, packet, parent, size_of_quote_execution_message)
-    parent:set_len(size_of_quote_execution_message)
+    tree.set_len(parent, size_of_quote_execution_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_execution_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9235,7 +9591,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_execution_message.dissect = fun
   end
 end
 
--- Cancel Rejected Message
+-- ***********************************************************************
+-- Cancel Rejected Message: A Cancel Rejected message is sent in response to a Cancel Order message
+-- to indicate that the cancellation cannot occur. Cancel Rejected messages are unsequenced.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_rejected_message = {}
 
 -- Read runtime size of: Cancel Rejected Message
@@ -9638,11 +9997,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_rejected_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_rejected_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_rejected_message.fields(buffer, offset, packet, parent, size_of_cancel_rejected_message)
-    parent:set_len(size_of_cancel_rejected_message)
+    tree.set_len(parent, size_of_cancel_rejected_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_rejected_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9653,7 +10012,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_rejected_message.dissect = fun
   end
 end
 
--- Quote Cancelled Message
+-- ***********************************************************************
+-- Quote Cancelled Message: A Quote Cancelled message will be sent to indicate an unsolicited
+-- cancellation of a quote entered with a Quote Update message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_cancelled_message = {}
 
 -- Read runtime size of: Quote Cancelled Message
@@ -9703,11 +10065,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_cancelled_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_cancelled_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_cancelled_message.fields(buffer, offset, packet, parent, size_of_quote_cancelled_message)
-    parent:set_len(size_of_quote_cancelled_message)
+    tree.set_len(parent, size_of_quote_cancelled_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_cancelled_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9718,7 +10080,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_cancelled_message.dissect = fun
   end
 end
 
--- Order Cancelled Message
+-- ***********************************************************************
+-- Order Cancelled Message: An order has been cancelled.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_cancelled_message = {}
 
 -- Read runtime size of: Order Cancelled Message
@@ -10325,11 +10689,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_cancelled_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_cancelled_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_cancelled_message.fields(buffer, offset, packet, parent, size_of_order_cancelled_message)
-    parent:set_len(size_of_order_cancelled_message)
+    tree.set_len(parent, size_of_order_cancelled_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_cancelled_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10340,7 +10704,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_cancelled_message.dissect = fun
   end
 end
 
--- User Modify Rejected Message
+-- ***********************************************************************
+-- User Modify Rejected Message: User Modify Rejected messages are sent in response to a Modify
+-- Order for an order which cannot be modified.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.user_modify_rejected_message = {}
 
 -- Read runtime size of: User Modify Rejected Message
@@ -10581,11 +10948,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.user_modify_rejected_message.dissect 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.user_modify_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.user_modify_rejected_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.user_modify_rejected_message.fields(buffer, offset, packet, parent, size_of_user_modify_rejected_message)
-    parent:set_len(size_of_user_modify_rejected_message)
+    tree.set_len(parent, size_of_user_modify_rejected_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.user_modify_rejected_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10596,7 +10963,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.user_modify_rejected_message.dissect 
   end
 end
 
--- Quote Restated Message
+-- ***********************************************************************
+-- Quote Restated Message: Quote Restated messages are sent to inform the Member that an order has
+-- been asynchronously modified for some reason by the Exchange. For quotes, this could happen if
+-- the MTP decrement method has been used by an inbound order against a resting quote.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restated_message = {}
 
 -- Read runtime size of: Quote Restated Message
@@ -10652,11 +11023,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restated_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_restated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_restated_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restated_message.fields(buffer, offset, packet, parent, size_of_quote_restated_message)
-    parent:set_len(size_of_quote_restated_message)
+    tree.set_len(parent, size_of_quote_restated_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restated_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10667,7 +11038,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_restated_message.dissect = func
   end
 end
 
--- Order Restated Message
+-- ***********************************************************************
+-- Order Restated Message: Order Restated messages are sent to inform the Member that an order has
+-- been asynchronously modified.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_restated_message = {}
 
 -- Read runtime size of: Order Restated Message
@@ -11286,11 +11660,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_restated_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_restated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_restated_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_restated_message.fields(buffer, offset, packet, parent, size_of_order_restated_message)
-    parent:set_len(size_of_order_restated_message)
+    tree.set_len(parent, size_of_order_restated_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_restated_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11301,7 +11675,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_restated_message.dissect = func
   end
 end
 
--- Order Modified Message
+-- ***********************************************************************
+-- Order Modified Message: Order Modified messages are sent in response to a Modify Request to
+-- indicate that the order has been successfully modified.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_modified_message = {}
 
 -- Read runtime size of: Order Modified Message
@@ -11854,11 +12231,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_modified_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_modified_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_modified_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_modified_message.fields(buffer, offset, packet, parent, size_of_order_modified_message)
-    parent:set_len(size_of_order_modified_message)
+    tree.set_len(parent, size_of_order_modified_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_modified_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11869,7 +12246,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_modified_message.dissect = func
   end
 end
 
--- Quote Update Rejected Message
+-- ***********************************************************************
+-- Quote Update Rejected Message: Quote Update Rejected messages are sent in response to a Quote
+-- Update message when the entire quote block is rejected by the order handler.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_rejected_message = {}
 
 -- Read runtime size of: Quote Update Rejected Message
@@ -11917,11 +12297,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_rejected_message.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_rejected_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_rejected_message.fields(buffer, offset, packet, parent, size_of_quote_update_rejected_message)
-    parent:set_len(size_of_quote_update_rejected_message)
+    tree.set_len(parent, size_of_quote_update_rejected_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_rejected_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11932,7 +12312,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_rejected_message.dissect
   end
 end
 
--- Order Rejected Message
+-- ***********************************************************************
+-- Order Rejected Message: Order Rejected messages are sent in response to a New Order which must be
+-- rejected.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_rejected_message = {}
 
 -- Read runtime size of: Order Rejected Message
@@ -12488,11 +12871,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_rejected_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_rejected_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_rejected_message.fields(buffer, offset, packet, parent, size_of_order_rejected_message)
-    parent:set_len(size_of_order_rejected_message)
+    tree.set_len(parent, size_of_order_rejected_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_rejected_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12503,7 +12886,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_rejected_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Quote Result Group
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group = {}
 
 -- Size: Quote Result Group
@@ -12524,8 +12909,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group.fields = function(
 
   -- Implicit Quote Result Group Index
   if quote_result_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result_group_index, quote_result_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result_group_index, quote_result_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id: Binary
@@ -12551,12 +12936,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group.dissect = function(buffer, offset, packet, parent, quote_result_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_result_group, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group.fields(buffer, offset, packet, parent, quote_result_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12565,7 +12950,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_result_group.dissect = function
   end
 end
 
--- Quote Update Acknowledgment Message
+-- ***********************************************************************
+-- Quote Update Acknowledgment Message: Quote Update Acknowledgment messages are sent in response to
+-- a Quote Update message.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_acknowledgment_message = {}
 
 -- Read runtime size of: Quote Update Acknowledgment Message
@@ -12621,11 +13009,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_acknowledgment_message.d
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_acknowledgment_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_quote_update_acknowledgment_message)
-    parent:set_len(size_of_quote_update_acknowledgment_message)
+    tree.set_len(parent, size_of_quote_update_acknowledgment_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12636,7 +13024,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_acknowledgment_message.d
   end
 end
 
--- Order Acknowledgment Message
+-- ***********************************************************************
+-- Order Acknowledgment Message: An order has been acknowledged
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.order_acknowledgment_message = {}
 
 -- Read runtime size of: Order Acknowledgment Message
@@ -13279,11 +13669,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_acknowledgment_message.dissect 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.order_acknowledgment_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_order_acknowledgment_message)
-    parent:set_len(size_of_order_acknowledgment_message)
+    tree.set_len(parent, size_of_order_acknowledgment_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.order_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13294,7 +13684,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.order_acknowledgment_message.dissect 
   end
 end
 
--- Risk Reset Message
+-- ***********************************************************************
+-- Risk Reset Message: Reset or release Firm, Risk Root, or Custom Group ID level lockout conditions
+-- resulting from risk profile trips or self-imposed lockouts issued via Cancel Order or Purge
+-- Orders messages.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_message = {}
 
 -- Read runtime size of: Risk Reset Message
@@ -13348,11 +13742,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.risk_reset_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_message.fields(buffer, offset, packet, parent, size_of_risk_reset_message)
-    parent:set_len(size_of_risk_reset_message)
+    tree.set_len(parent, size_of_risk_reset_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13363,7 +13757,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.risk_reset_message.dissect = function
   end
 end
 
--- Purge Order Bitfield 2
+-- ***********************************************************************
+-- Purge Order Bitfield 2: BitSet PurgeOrder byte 2.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2 = {}
 
 -- Size: Purge Order Bitfield 2
@@ -13416,28 +13812,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Purge Order Bitfield 2 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_1, range, value)
 
   -- Purge Order Bitfield 2 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_2, range, value)
 
   -- Purge Order Bitfield 2 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_4, range, value)
 
   -- Purge Order Bitfield 2 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_8, range, value)
 
   -- Purge Order Bitfield 2 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_16, range, value)
 
   -- Purge Order Bitfield 2 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_32, range, value)
 
   -- Purge Order Bitfield 2 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_64, range, value)
 
   -- Purge Order Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Purge Order Bitfield 2
@@ -13446,7 +13842,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.dissect = func
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_2, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.bits(range, value, packet, element)
@@ -13455,7 +13851,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_2.dissect = func
   return offset + size, value
 end
 
--- Purge Order Bitfield 1
+-- ***********************************************************************
+-- Purge Order Bitfield 1: BitSet PurgeOrder byte 1.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1 = {}
 
 -- Size: Purge Order Bitfield 1
@@ -13508,28 +13906,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Purge Order Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_clearing_firm, range, value)
 
   -- Purge Order Bitfield 1 Mass Cancel Lockout: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_lockout, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_lockout, range, value)
 
   -- Purge Order Bitfield 1 Mass Cancel Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_inst, range, value)
 
   -- Purge Order Bitfield 1 Risk Root: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_risk_root, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_risk_root, range, value)
 
   -- Purge Order Bitfield 1 Mass Cancel Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_mass_cancel_id, range, value)
 
   -- Purge Order Bitfield 1 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_32, range, value)
 
   -- Purge Order Bitfield 1 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_64, range, value)
 
   -- Purge Order Bitfield 1 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1_reserved_128, range, value)
 end
 
 -- Dissect: Purge Order Bitfield 1
@@ -13538,7 +13936,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.dissect = func
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_bitfield_1, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.bits(range, value, packet, element)
@@ -13547,7 +13945,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_bitfield_1.dissect = func
   return offset + size, value
 end
 
--- Purge Order Message
+-- ***********************************************************************
+-- Purge Order Message: Request to cancel a group of orders across all the firm’s sessions.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_message = {}
 
 -- Read runtime size of: Purge Order Message
@@ -13652,11 +14052,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_message.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.purge_order_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_message.fields(buffer, offset, packet, parent, size_of_purge_order_message)
-    parent:set_len(size_of_purge_order_message)
+    tree.set_len(parent, size_of_purge_order_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13667,7 +14067,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.purge_order_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Short Quote Update
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update = {}
 
 -- Size: Short Quote Update
@@ -13690,8 +14092,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update.fields = function(
 
   -- Implicit Short Quote Update Index
   if short_quote_update_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update_index, short_quote_update_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update_index, short_quote_update_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Short: Alphanumeric
@@ -13723,12 +14125,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update.dissect = function(buffer, offset, packet, parent, short_quote_update_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update.fields(buffer, offset, packet, parent, short_quote_update_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13737,7 +14139,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update.dissect = function
   end
 end
 
--- Short Quote Update Message
+-- ***********************************************************************
+-- Short Quote Update Message: A shorter version of Quote Update which restricts the information
+-- which can be presented.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update_message = {}
 
 -- Read runtime size of: Short Quote Update Message
@@ -13808,11 +14213,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update_message.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.short_quote_update_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update_message.fields(buffer, offset, packet, parent, size_of_short_quote_update_message)
-    parent:set_len(size_of_short_quote_update_message)
+    tree.set_len(parent, size_of_short_quote_update_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13823,7 +14228,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.short_quote_update_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Quote Update
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update = {}
 
 -- Size: Quote Update
@@ -13846,8 +14253,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update.fields = function(buffer
 
   -- Implicit Quote Update Index
   if quote_update_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_index, quote_update_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_index, quote_update_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Short: Alphanumeric
@@ -13879,12 +14286,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update.dissect = function(buffer, offset, packet, parent, quote_update_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update.fields(buffer, offset, packet, parent, quote_update_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13893,7 +14300,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update.dissect = function(buffe
   end
 end
 
--- Quote Update Message
+-- ***********************************************************************
+-- Quote Update Message: Request to enter or update one or more quotes.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_message = {}
 
 -- Read runtime size of: Quote Update Message
@@ -13970,11 +14379,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_message.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.quote_update_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_message.fields(buffer, offset, packet, parent, size_of_quote_update_message)
-    parent:set_len(size_of_quote_update_message)
+    tree.set_len(parent, size_of_quote_update_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13985,7 +14394,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.quote_update_message.dissect = functi
   end
 end
 
--- Modify Order Bitfield 2
+-- ***********************************************************************
+-- Modify Order Bitfield 2: BitSet ModifyOrder byte 2.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2 = {}
 
 -- Size: Modify Order Bitfield 2
@@ -14038,28 +14449,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Modify Order Bitfield 2 Max Floor: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_max_floor, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_max_floor, range, value)
 
   -- Modify Order Bitfield 2 Stop Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_stop_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_stop_px, range, value)
 
   -- Modify Order Bitfield 2 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_4, range, value)
 
   -- Modify Order Bitfield 2 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_8, range, value)
 
   -- Modify Order Bitfield 2 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_16, range, value)
 
   -- Modify Order Bitfield 2 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_32, range, value)
 
   -- Modify Order Bitfield 2 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_64, range, value)
 
   -- Modify Order Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Modify Order Bitfield 2
@@ -14068,7 +14479,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.dissect = fun
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_2, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.bits(range, value, packet, element)
@@ -14077,7 +14488,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_2.dissect = fun
   return offset + size, value
 end
 
--- Modify Order Bitfield 1
+-- ***********************************************************************
+-- Modify Order Bitfield 1: BitSet ModifyOrder byte 1.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1 = {}
 
 -- Size: Modify Order Bitfield 1
@@ -14130,28 +14543,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Modify Order Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_clearing_firm, range, value)
 
   -- Modify Order Bitfield 1 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_reserved_2, range, value)
 
   -- Modify Order Bitfield 1 Order Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_order_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_order_qty, range, value)
 
   -- Modify Order Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_price, range, value)
 
   -- Modify Order Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_ord_type, range, value)
 
   -- Modify Order Bitfield 1 Cancel Orig On Reject: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_cancel_orig_on_reject, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_cancel_orig_on_reject, range, value)
 
   -- Modify Order Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_exec_inst, range, value)
 
   -- Modify Order Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1_side, range, value)
 end
 
 -- Dissect: Modify Order Bitfield 1
@@ -14160,7 +14573,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.dissect = fun
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_bitfield_1, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.bits(range, value, packet, element)
@@ -14169,7 +14582,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_bitfield_1.dissect = fun
   return offset + size, value
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: Request to modify an order. T.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_message = {}
 
 -- Read runtime size of: Modify Order Message
@@ -14304,11 +14719,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_message.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.modify_order_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_message.fields(buffer, offset, packet, parent, size_of_modify_order_message)
-    parent:set_len(size_of_modify_order_message)
+    tree.set_len(parent, size_of_modify_order_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14319,7 +14734,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.modify_order_message.dissect = functi
   end
 end
 
--- Cancel Order Bitfield 2
+-- ***********************************************************************
+-- Cancel Order Bitfield 2: BitSet CancelOrder byte 2.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2 = {}
 
 -- Size: Cancel Order Bitfield 2
@@ -14372,28 +14789,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Cancel Order Bitfield 2 Mass Cancel Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_mass_cancel_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_mass_cancel_inst, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_2, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_4, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_8, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_16, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_32, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_64, range, value)
 
   -- Cancel Order Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Cancel Order Bitfield 2
@@ -14402,7 +14819,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.dissect = fun
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_2, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.bits(range, value, packet, element)
@@ -14411,7 +14828,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_2.dissect = fun
   return offset + size, value
 end
 
--- Cancel Order Bitfield 1
+-- ***********************************************************************
+-- Cancel Order Bitfield 1: BitSet CancelOrder byte 1.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1 = {}
 
 -- Size: Cancel Order Bitfield 1
@@ -14464,28 +14883,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Cancel Order Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_clearing_firm, range, value)
 
   -- Cancel Order Bitfield 1 Mass Cancel Lockout: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel_lockout, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel_lockout, range, value)
 
   -- Cancel Order Bitfield 1 Mass Cancel: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel, range, value)
 
   -- Cancel Order Bitfield 1 Risk Root: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_risk_root, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_risk_root, range, value)
 
   -- Cancel Order Bitfield 1 Mass Cancel Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_mass_cancel_id, range, value)
 
   -- Cancel Order Bitfield 1 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_32, range, value)
 
   -- Cancel Order Bitfield 1 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_64, range, value)
 
   -- Cancel Order Bitfield 1 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1_reserved_128, range, value)
 end
 
 -- Dissect: Cancel Order Bitfield 1
@@ -14494,7 +14913,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.dissect = fun
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_bitfield_1, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.bits(range, value, packet, element)
@@ -14503,7 +14922,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_bitfield_1.dissect = fun
   return offset + size, value
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: Request to cancel either a single order or mass cancellation of a group of
+-- orders.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_message = {}
 
 -- Read runtime size of: Cancel Order Message
@@ -14617,11 +15039,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_message.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.cancel_order_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_message.fields(buffer, offset, packet, parent, size_of_cancel_order_message)
-    parent:set_len(size_of_cancel_order_message)
+    tree.set_len(parent, size_of_cancel_order_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14632,7 +15054,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.cancel_order_message.dissect = functi
   end
 end
 
--- New Order Bitfield 9
+-- ***********************************************************************
+-- New Order Bitfield 9: BitSet NewOrder byte 9.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9 = {}
 
 -- Size: New Order Bitfield 9
@@ -14685,28 +15109,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 9 Order Origin: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_order_origin, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_order_origin, range, value)
 
   -- New Order Bitfield 9 Reserved 2: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_2, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_2, range, value)
 
   -- New Order Bitfield 9 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_4, range, value)
 
   -- New Order Bitfield 9 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_8, range, value)
 
   -- New Order Bitfield 9 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_16, range, value)
 
   -- New Order Bitfield 9 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_32, range, value)
 
   -- New Order Bitfield 9 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_64, range, value)
 
   -- New Order Bitfield 9 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9_reserved_128, range, value)
 end
 
 -- Dissect: New Order Bitfield 9
@@ -14715,7 +15139,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_9, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.bits(range, value, packet, element)
@@ -14724,7 +15148,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_9.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 8
+-- ***********************************************************************
+-- New Order Bitfield 8: BitSet NewOrder byte 8.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8 = {}
 
 -- Size: New Order Bitfield 8
@@ -14777,28 +15203,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 8 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_1, range, value)
 
   -- New Order Bitfield 8 Custom Group Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_custom_group_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_custom_group_id, range, value)
 
   -- New Order Bitfield 8 Clearing Optional Data: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_clearing_optional_data, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_clearing_optional_data, range, value)
 
   -- New Order Bitfield 8 Client Id Attr: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_client_id_attr, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_client_id_attr, range, value)
 
   -- New Order Bitfield 8 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_16, range, value)
 
   -- New Order Bitfield 8 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_32, range, value)
 
   -- New Order Bitfield 8 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_reserved_64, range, value)
 
   -- New Order Bitfield 8 Floor Routing Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_floor_routing_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8_floor_routing_inst, range, value)
 end
 
 -- Dissect: New Order Bitfield 8
@@ -14807,7 +15233,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_8, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.bits(range, value, packet, element)
@@ -14816,7 +15242,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_8.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 7
+-- ***********************************************************************
+-- New Order Bitfield 7: BitSet NewOrder byte 7.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7 = {}
 
 -- Size: New Order Bitfield 7
@@ -14869,28 +15297,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 7 Reserved 1: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_1, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_1, range, value)
 
   -- New Order Bitfield 7 Custom Group Id: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_custom_group_id, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_custom_group_id, range, value)
 
   -- New Order Bitfield 7 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_4, range, value)
 
   -- New Order Bitfield 7 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_8, range, value)
 
   -- New Order Bitfield 7 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_16, range, value)
 
   -- New Order Bitfield 7 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_32, range, value)
 
   -- New Order Bitfield 7 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_64, range, value)
 
   -- New Order Bitfield 7 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7_reserved_128, range, value)
 end
 
 -- Dissect: New Order Bitfield 7
@@ -14899,7 +15327,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_7, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.bits(range, value, packet, element)
@@ -14908,7 +15336,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_7.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 6
+-- ***********************************************************************
+-- New Order Bitfield 6: BitSet NewOrder byte 6.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6 = {}
 
 -- Size: New Order Bitfield 6
@@ -14961,28 +15391,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 6 Display Range: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_display_range, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_display_range, range, value)
 
   -- New Order Bitfield 6 Stop Px: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_stop_px, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_stop_px, range, value)
 
   -- New Order Bitfield 6 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_rout_strategy, range, value)
 
   -- New Order Bitfield 6 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_route_delivery_method, range, value)
 
   -- New Order Bitfield 6 Ex Destination: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_ex_destination, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_ex_destination, range, value)
 
   -- New Order Bitfield 6 Echo Text: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_echo_text, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_echo_text, range, value)
 
   -- New Order Bitfield 6 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_reserved_64, range, value)
 
   -- New Order Bitfield 6 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6_reserved_128, range, value)
 end
 
 -- Dissect: New Order Bitfield 6
@@ -14991,7 +15421,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_6, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.bits(range, value, packet, element)
@@ -15000,7 +15430,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_6.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 5
+-- ***********************************************************************
+-- New Order Bitfield 5: BitSet NewOrder byte 5.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5 = {}
 
 -- Size: New Order Bitfield 5
@@ -15053,28 +15485,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 5 Session Eligibility: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_session_eligibility, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_session_eligibility, range, value)
 
   -- New Order Bitfield 5 Attributed Quote: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_attributed_quote, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_attributed_quote, range, value)
 
   -- New Order Bitfield 5 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_4, range, value)
 
   -- New Order Bitfield 5 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_ext_exec_inst, range, value)
 
   -- New Order Bitfield 5 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_16, range, value)
 
   -- New Order Bitfield 5 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_32, range, value)
 
   -- New Order Bitfield 5 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_64, range, value)
 
   -- New Order Bitfield 5 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5_reserved_128, range, value)
 end
 
 -- Dissect: New Order Bitfield 5
@@ -15083,7 +15515,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_5, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.bits(range, value, packet, element)
@@ -15092,7 +15524,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_5.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 4
+-- ***********************************************************************
+-- New Order Bitfield 4: BitSet NewOrder byte 4.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4 = {}
 
 -- Size: New Order Bitfield 4
@@ -15145,28 +15579,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_maturity_date, range, value)
 
   -- New Order Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_strike_price, range, value)
 
   -- New Order Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_put_or_call, range, value)
 
   -- New Order Bitfield 4 Risk Reset: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_risk_reset, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_risk_reset, range, value)
 
   -- New Order Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_open_close, range, value)
 
   -- New Order Bitfield 4 Cmta Number: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_cmta_number, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_cmta_number, range, value)
 
   -- New Order Bitfield 4 Reserved 64: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_reserved_64, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_reserved_64, range, value)
 
   -- New Order Bitfield 4 Reserved 128: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_reserved_128, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4_reserved_128, range, value)
 end
 
 -- Dissect: New Order Bitfield 4
@@ -15175,7 +15609,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_4, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.bits(range, value, packet, element)
@@ -15184,7 +15618,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_4.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 3
+-- ***********************************************************************
+-- New Order Bitfield 3: BitSet NewOrder byte 3.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3 = {}
 
 -- Size: New Order Bitfield 3
@@ -15237,28 +15673,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_account, range, value)
 
   -- New Order Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_display_indicator, range, value)
 
   -- New Order Bitfield 3 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_max_remove_pct, range, value)
 
   -- New Order Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_discretion_amount, range, value)
 
   -- New Order Bitfield 3 Peg Difference: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_peg_difference, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_peg_difference, range, value)
 
   -- New Order Bitfield 3 Prevent Match: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_prevent_match, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_prevent_match, range, value)
 
   -- New Order Bitfield 3 Locate Reqd: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_locate_reqd, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_locate_reqd, range, value)
 
   -- New Order Bitfield 3 Expire Time: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_expire_time, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3_expire_time, range, value)
 end
 
 -- Dissect: New Order Bitfield 3
@@ -15267,7 +15703,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_3, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.bits(range, value, packet, element)
@@ -15276,7 +15712,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_3.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 2
+-- ***********************************************************************
+-- New Order Bitfield 2: BitSet NewOrder byte 2.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2 = {}
 
 -- Size: New Order Bitfield 2
@@ -15329,28 +15767,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_symbol, range, value)
 
   -- New Order Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_symbol_sfx, range, value)
 
   -- New Order Bitfield 2 Reserved 4: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_4, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_4, range, value)
 
   -- New Order Bitfield 2 Reserved 8: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_8, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_8, range, value)
 
   -- New Order Bitfield 2 Reserved 16: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_16, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_16, range, value)
 
   -- New Order Bitfield 2 Reserved 32: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_32, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_reserved_32, range, value)
 
   -- New Order Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_capacity, range, value)
 
   -- New Order Bitfield 2 Routing Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_routing_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2_routing_inst, range, value)
 end
 
 -- Dissect: New Order Bitfield 2
@@ -15359,7 +15797,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_2, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.bits(range, value, packet, element)
@@ -15368,7 +15806,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_2.dissect = functi
   return offset + size, value
 end
 
--- New Order Bitfield 1
+-- ***********************************************************************
+-- New Order Bitfield 1: BitSet NewOrder byte 1.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1 = {}
 
 -- Size: New Order Bitfield 1
@@ -15421,28 +15861,28 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.bits = function(range, value, packet, parent)
 
   -- New Order Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_clearing_firm, range, value)
 
   -- New Order Bitfield 1 Clearing Account: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_clearing_account, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_clearing_account, range, value)
 
   -- New Order Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_price, range, value)
 
   -- New Order Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_exec_inst, range, value)
 
   -- New Order Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_ord_type, range, value)
 
   -- New Order Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_time_in_force, range, value)
 
   -- New Order Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_min_qty, range, value)
 
   -- New Order Bitfield 1 Max Floor: 1 Bit
-  parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_max_floor, range, value)
+  tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1_max_floor, range, value)
 end
 
 -- Dissect: New Order Bitfield 1
@@ -15451,7 +15891,7 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.parse(range)
   local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_bitfield_1, range, display)
 
   if show.structs then
     cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.bits(range, value, packet, element)
@@ -15460,7 +15900,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_bitfield_1.dissect = functi
   return offset + size, value
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: A new order message consists of a number of required fields followed by a
+-- number of optional fields.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_message = {}
 
 -- Read runtime size of: New Order Message
@@ -15927,11 +16370,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.new_order_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_message.fields(buffer, offset, packet, parent, size_of_new_order_message)
-    parent:set_len(size_of_new_order_message)
+    tree.set_len(parent, size_of_new_order_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15942,7 +16385,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.new_order_message.dissect = function(
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: Replay Complete.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.replay_complete_message = {}
 
 -- Display: Replay Complete Message
@@ -15959,7 +16404,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.replay_complete_message.dissect = fun
   return offset
 end
 
--- Server Heartbeat Message
+-- ***********************************************************************
+-- Server Heartbeat Message: Heartbeat.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.server_heartbeat_message = {}
 
 -- Display: Server Heartbeat Message
@@ -15976,7 +16423,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.server_heartbeat_message.dissect = fu
   return offset
 end
 
+-- ***********************************************************************
 -- Unit Sequence
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence = {}
 
 -- Size: Unit Sequence
@@ -15995,8 +16444,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence.fields = function(buffe
 
   -- Implicit Unit Sequence Index
   if unit_sequence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_index, unit_sequence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence_index, unit_sequence_index)
+    tree.set_generated(iteration)
   end
 
   -- Unit Number: Binary
@@ -16019,12 +16468,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence.dissect = function(buffer, offset, packet, parent, unit_sequence_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequence, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence.fields(buffer, offset, packet, parent, unit_sequence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16033,7 +16482,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequence.dissect = function(buff
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: A Logout is usually sent in response to a Logout Request. Any queued data is
+-- transmitted, a Logout is sent, and Cboe will close the connection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_message = {}
 
 -- Read runtime size of: Logout Message
@@ -16082,11 +16534,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.logout_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_message.fields(buffer, offset, packet, parent, size_of_logout_message)
-    parent:set_len(size_of_logout_message)
+    tree.set_len(parent, size_of_logout_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16097,7 +16549,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Return Bitfields Param Group
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfields_param_group = {}
 
 -- Calculate size of: Return Bitfields Param Group
@@ -16439,12 +16893,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfields_param_group.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfields_param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.return_bitfields_param_group, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfields_param_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfields_param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16453,7 +16907,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.return_bitfields_param_group.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Unit Sequences Param Group
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequences_param_group = {}
 
 -- Calculate size of: Unit Sequences Param Group
@@ -16498,12 +16954,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequences_param_group.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequences_param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.unit_sequences_param_group, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequences_param_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequences_param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16512,7 +16968,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.unit_sequences_param_group.dissect = 
   end
 end
 
--- ParamGroupPayload
+-- ***********************************************************************
+-- ParamGroupPayload: Raw parameter group bytes, read as the group its ParamGroupType names
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.paramgrouppayload = {}
 
 -- Dissect: ParamGroupPayload
@@ -16529,7 +16987,12 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.paramgrouppayload.dissect = function(
   return offset
 end
 
--- Param Group
+-- ***********************************************************************
+-- Param Group: Repeating parameter group appended to the Login Request and Login Response messages.
+-- NumberOfParamGroups instances follow (count may be 0). Each instance starts with the 2-byte
+-- ParamGroupLength + 1-byte ParamGroupType header; the remaining payload bytes are interpreted per
+-- ParamGroupType (0x80 = Unit Sequences Parameter Group, 0x81 = Return Bitfields Parameter Group).
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group = {}
 
 -- Calculate size of: Param Group
@@ -16559,8 +17022,8 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group.fields = function(buffer,
 
   -- Implicit Param Group Index
   if param_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_index, param_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group_index, param_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Param Group Length: Binary
@@ -16579,12 +17042,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group.dissect = function(buffer, offset, packet, parent, param_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.param_group, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group.fields(buffer, offset, packet, parent, param_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16593,7 +17056,12 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.param_group.dissect = function(buffer
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: A Login Response message is sent in response to a Login Request message.
+-- On a successful login, the LoginResponseStatus will be set to ‘A’. On a failed login,
+-- LoginResponseStatus will be set to a value other than ‘A’, and LoginResponseText will be set to
+-- an appropriate failure description.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_message = {}
 
 -- Read runtime size of: Login Response Message
@@ -16653,11 +17121,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_message.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_response_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_message.fields(buffer, offset, packet, parent, size_of_login_response_message)
-    parent:set_len(size_of_login_response_message)
+    tree.set_len(parent, size_of_login_response_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16668,7 +17136,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_response_message.dissect = func
   end
 end
 
--- Client Heartbeat Message
+-- ***********************************************************************
+-- Client Heartbeat Message: Heartbeat.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -16685,7 +17155,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.client_heartbeat_message.dissect = fu
   return offset
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: To end the session, the Member should send a Logout Request message. Cboe
+-- will finish sending any queued data and finally respond with a Logout message and close the
+-- connection.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -16702,7 +17176,12 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.logout_request_message.dissect = func
   return offset
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: A Login Response message is sent in response to a Login Request message.
+-- On a successful login, the LoginResponseStatus will be set to ‘A’. On a failed login,
+-- LoginResponseStatus will be set to a value other than ‘A’, and LoginResponseText will be set to
+-- an appropriate failure description.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.login_request_message = {}
 
 -- Read runtime size of: Login Request Message
@@ -16751,11 +17230,11 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_request_message.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.login_request_message, buffer(offset, 0))
     local current = cboe_bzxoptions_binaryorderentry_boe_v2_10.login_request_message.fields(buffer, offset, packet, parent, size_of_login_request_message)
-    parent:set_len(size_of_login_request_message)
+    tree.set_len(parent, size_of_login_request_message)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.login_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16766,7 +17245,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.login_request_message.dissect = funct
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Branch
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.message = {}
 
 -- Dissect: Message
@@ -16899,7 +17380,10 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.message.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: 10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA
+-- 0xBA.
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.message_header = {}
 
 -- Size: Message Header
@@ -16941,12 +17425,12 @@ end
 cboe_bzxoptions_binaryorderentry_boe_v2_10.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.fields.message_header, buffer(offset, 0))
     local index = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxoptions_binaryorderentry_boe_v2_10.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16955,7 +17439,9 @@ cboe_bzxoptions_binaryorderentry_boe_v2_10.message_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Binary Order Entry Tcp Packet
+
 cboe_bzxoptions_binaryorderentry_boe_v2_10.packet = {}
 
 -- Verify required size of Tcp packet
@@ -17038,9 +17524,9 @@ function omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.dissector(buffer, packet
       return length
     end
 
-    local protocol = parent:add(omi_cboe_bzxoptions_binaryorderentry_boe_v2_10, buffer(index, size), omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_bzxoptions_binaryorderentry_boe_v2_10, buffer(index, size), omi_cboe_bzxoptions_binaryorderentry_boe_v2_10.description, "("..size.." Bytes)")
     cboe_bzxoptions_binaryorderentry_boe_v2_10.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

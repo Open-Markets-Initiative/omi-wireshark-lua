@@ -155,10 +155,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Okx OkxDigital Trade Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Block Length
+
 okx_okxdigital_trade_sbe_v1_0.block_length = {}
 
 -- Size: Block Length
@@ -179,12 +195,14 @@ okx_okxdigital_trade_sbe_v1_0.block_length.dissect = function(buffer, offset, pa
   local value = okx_okxdigital_trade_sbe_v1_0.block_length.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 okx_okxdigital_trade_sbe_v1_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -210,12 +228,14 @@ okx_okxdigital_trade_sbe_v1_0.cl_ord_id.dissect = function(buffer, offset, packe
   local value = okx_okxdigital_trade_sbe_v1_0.cl_ord_id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Code
+
 okx_okxdigital_trade_sbe_v1_0.code = {}
 
 -- Size: Code
@@ -236,12 +256,14 @@ okx_okxdigital_trade_sbe_v1_0.code.dissect = function(buffer, offset, packet, pa
   local value = okx_okxdigital_trade_sbe_v1_0.code.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.code, range, value, display)
 
   return offset + length, value
 end
 
--- Code Optional
+-- ***********************************************************************
+-- Code Optional: code
+
 okx_okxdigital_trade_sbe_v1_0.code_optional = {}
 
 -- Size: Code Optional
@@ -267,12 +289,14 @@ okx_okxdigital_trade_sbe_v1_0.code_optional.dissect = function(buffer, offset, p
   local value = okx_okxdigital_trade_sbe_v1_0.code_optional.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.code_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.code_optional, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exp Time
+
 okx_okxdigital_trade_sbe_v1_0.exp_time = {}
 
 -- Size: Exp Time
@@ -293,19 +317,21 @@ okx_okxdigital_trade_sbe_v1_0.exp_time.dissect = function(buffer, offset, packet
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Exp Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Id
+
 okx_okxdigital_trade_sbe_v1_0.id = {}
 
 -- Size: Id
@@ -326,12 +352,14 @@ okx_okxdigital_trade_sbe_v1_0.id.dissect = function(buffer, offset, packet, pare
   local value = okx_okxdigital_trade_sbe_v1_0.id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- In Time
+
 okx_okxdigital_trade_sbe_v1_0.in_time = {}
 
 -- Size: In Time
@@ -352,12 +380,14 @@ okx_okxdigital_trade_sbe_v1_0.in_time.dissect = function(buffer, offset, packet,
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Inst Id Code
+
 okx_okxdigital_trade_sbe_v1_0.inst_id_code = {}
 
 -- Size: Inst Id Code
@@ -378,12 +408,14 @@ okx_okxdigital_trade_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, pa
   local value = okx_okxdigital_trade_sbe_v1_0.inst_id_code.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.inst_id_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.inst_id_code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.inst_id_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Px Exponent
+
 okx_okxdigital_trade_sbe_v1_0.new_px_exponent = {}
 
 -- Size: New Px Exponent
@@ -409,12 +441,14 @@ okx_okxdigital_trade_sbe_v1_0.new_px_exponent.dissect = function(buffer, offset,
   local value = okx_okxdigital_trade_sbe_v1_0.new_px_exponent.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.new_px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.new_px_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.new_px_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Px Mantissa
+
 okx_okxdigital_trade_sbe_v1_0.new_px_mantissa = {}
 
 -- Size: New Px Mantissa
@@ -440,12 +474,14 @@ okx_okxdigital_trade_sbe_v1_0.new_px_mantissa.dissect = function(buffer, offset,
   local value = okx_okxdigital_trade_sbe_v1_0.new_px_mantissa.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.new_px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.new_px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.new_px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Sz Exponent
+
 okx_okxdigital_trade_sbe_v1_0.new_sz_exponent = {}
 
 -- Size: New Sz Exponent
@@ -471,12 +507,14 @@ okx_okxdigital_trade_sbe_v1_0.new_sz_exponent.dissect = function(buffer, offset,
   local value = okx_okxdigital_trade_sbe_v1_0.new_sz_exponent.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.new_sz_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.new_sz_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.new_sz_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Sz Mantissa
+
 okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa = {}
 
 -- Size: New Sz Mantissa
@@ -502,12 +540,14 @@ okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa.dissect = function(buffer, offset,
   local value = okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.new_sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.new_sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 okx_okxdigital_trade_sbe_v1_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -528,12 +568,14 @@ okx_okxdigital_trade_sbe_v1_0.num_in_group.dissect = function(buffer, offset, pa
   local value = okx_okxdigital_trade_sbe_v1_0.num_in_group.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Id
+
 okx_okxdigital_trade_sbe_v1_0.ord_id = {}
 
 -- Size: Ord Id
@@ -559,12 +601,14 @@ okx_okxdigital_trade_sbe_v1_0.ord_id.dissect = function(buffer, offset, packet, 
   local value = okx_okxdigital_trade_sbe_v1_0.ord_id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 okx_okxdigital_trade_sbe_v1_0.ord_type = {}
 
 -- Size: Ord Type
@@ -593,12 +637,14 @@ okx_okxdigital_trade_sbe_v1_0.ord_type.dissect = function(buffer, offset, packet
   local value = okx_okxdigital_trade_sbe_v1_0.ord_type.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_type, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Out Time
+
 okx_okxdigital_trade_sbe_v1_0.out_time = {}
 
 -- Size: Out Time
@@ -619,12 +665,14 @@ okx_okxdigital_trade_sbe_v1_0.out_time.dissect = function(buffer, offset, packet
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Exponent
+
 okx_okxdigital_trade_sbe_v1_0.px_exponent = {}
 
 -- Size: Px Exponent
@@ -645,12 +693,14 @@ okx_okxdigital_trade_sbe_v1_0.px_exponent.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_trade_sbe_v1_0.px_exponent.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.px_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.px_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Mantissa
+
 okx_okxdigital_trade_sbe_v1_0.px_mantissa = {}
 
 -- Size: Px Mantissa
@@ -671,12 +721,14 @@ okx_okxdigital_trade_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_trade_sbe_v1_0.px_mantissa.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Req Id
+
 okx_okxdigital_trade_sbe_v1_0.req_id = {}
 
 -- Size: Req Id
@@ -702,12 +754,14 @@ okx_okxdigital_trade_sbe_v1_0.req_id.dissect = function(buffer, offset, packet, 
   local value = okx_okxdigital_trade_sbe_v1_0.req_id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.req_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.req_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rpi Taker Access
+
 okx_okxdigital_trade_sbe_v1_0.rpi_taker_access = {}
 
 -- Size: Rpi Taker Access
@@ -738,12 +792,14 @@ okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.dissect = function(buffer, offset
   local value = okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.rpi_taker_access, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.rpi_taker_access, range, value, display)
 
   return offset + length, value
 end
 
--- S Code
+-- ***********************************************************************
+-- S Code: Order-level status code.
+
 okx_okxdigital_trade_sbe_v1_0.s_code = {}
 
 -- Size: S Code
@@ -764,12 +820,14 @@ okx_okxdigital_trade_sbe_v1_0.s_code.dissect = function(buffer, offset, packet, 
   local value = okx_okxdigital_trade_sbe_v1_0.s_code.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.s_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.s_code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.s_code, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema the message belongs to
+
 okx_okxdigital_trade_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
@@ -794,12 +852,14 @@ okx_okxdigital_trade_sbe_v1_0.schema_id.dissect = function(buffer, offset, packe
   local value = okx_okxdigital_trade_sbe_v1_0.schema_id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 okx_okxdigital_trade_sbe_v1_0.side = {}
 
 -- Size: Side
@@ -825,12 +885,14 @@ okx_okxdigital_trade_sbe_v1_0.side.dissect = function(buffer, offset, packet, pa
   local value = okx_okxdigital_trade_sbe_v1_0.side.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sub Code
+
 okx_okxdigital_trade_sbe_v1_0.sub_code = {}
 
 -- Size: Sub Code
@@ -856,12 +918,14 @@ okx_okxdigital_trade_sbe_v1_0.sub_code.dissect = function(buffer, offset, packet
   local value = okx_okxdigital_trade_sbe_v1_0.sub_code.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.sub_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.sub_code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.sub_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Exponent
+
 okx_okxdigital_trade_sbe_v1_0.sz_exponent = {}
 
 -- Size: Sz Exponent
@@ -882,12 +946,14 @@ okx_okxdigital_trade_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_trade_sbe_v1_0.sz_exponent.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.sz_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.sz_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.sz_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Mantissa
+
 okx_okxdigital_trade_sbe_v1_0.sz_mantissa = {}
 
 -- Size: Sz Mantissa
@@ -908,12 +974,14 @@ okx_okxdigital_trade_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_trade_sbe_v1_0.sz_mantissa.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tag
+
 okx_okxdigital_trade_sbe_v1_0.tag = {}
 
 -- Size: Tag
@@ -939,12 +1007,14 @@ okx_okxdigital_trade_sbe_v1_0.tag.dissect = function(buffer, offset, packet, par
   local value = okx_okxdigital_trade_sbe_v1_0.tag.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.tag, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.tag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Td Mode
+
 okx_okxdigital_trade_sbe_v1_0.td_mode = {}
 
 -- Size: Td Mode
@@ -970,12 +1040,14 @@ okx_okxdigital_trade_sbe_v1_0.td_mode.dissect = function(buffer, offset, packet,
   local value = okx_okxdigital_trade_sbe_v1_0.td_mode.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.td_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.td_mode, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.td_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template id of the message
+
 okx_okxdigital_trade_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
@@ -1011,12 +1083,14 @@ okx_okxdigital_trade_sbe_v1_0.template_id.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_trade_sbe_v1_0.template_id.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ts
+-- ***********************************************************************
+-- Ts: Amendment time in epoch microseconds.
+
 okx_okxdigital_trade_sbe_v1_0.ts = {}
 
 -- Size: Ts
@@ -1037,12 +1111,14 @@ okx_okxdigital_trade_sbe_v1_0.ts.dissect = function(buffer, offset, packet, pare
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ts Optional
+-- ***********************************************************************
+-- Ts Optional: ts
+
 okx_okxdigital_trade_sbe_v1_0.ts_optional = {}
 
 -- Size: Ts Optional
@@ -1063,19 +1139,21 @@ okx_okxdigital_trade_sbe_v1_0.ts_optional.dissect = function(buffer, offset, pac
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Ts Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 okx_okxdigital_trade_sbe_v1_0.version = {}
 
 -- Size: Version
@@ -1100,7 +1178,7 @@ okx_okxdigital_trade_sbe_v1_0.version.dissect = function(buffer, offset, packet,
   local value = okx_okxdigital_trade_sbe_v1_0.version.parse(range)
   local display = okx_okxdigital_trade_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.version, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1110,7 +1188,9 @@ end
 -- Dissect Okx OkxDigital Trade Sbe 1.0
 -----------------------------------------------------------------------
 
--- Cancel Orders Response Message Data Group
+-- ***********************************************************************
+-- Cancel Orders Response Message Data Group: data
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group = {}
 
 -- Size: Cancel Orders Response Message Data Group
@@ -1133,8 +1213,8 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields =
 
   -- Implicit Cancel Orders Response Message Data Group Index
   if cancel_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group_index, cancel_orders_response_message_data_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group_index, cancel_orders_response_message_data_group_index)
+    tree.set_generated(iteration)
   end
 
   -- S Code: int32
@@ -1162,12 +1242,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1176,7 +1256,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 okx_okxdigital_trade_sbe_v1_0.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -1206,12 +1288,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1220,7 +1302,9 @@ okx_okxdigital_trade_sbe_v1_0.group_size_encoding.dissect = function(buffer, off
   end
 end
 
--- Cancel Orders Response Message Data Groups
+-- ***********************************************************************
+-- Cancel Orders Response Message Data Groups: data Block
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups = {}
 
 -- Calculate size of: Cancel Orders Response Message Data Groups
@@ -1263,12 +1347,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1277,7 +1361,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.dissect
   end
 end
 
+-- ***********************************************************************
 -- Cancel Orders Response Message
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message = {}
 
 -- Calculate size of: Cancel Orders Response Message
@@ -1318,12 +1404,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1332,7 +1418,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.dissect = function(
   end
 end
 
--- Cancel Orders Message Orders Group
+-- ***********************************************************************
+-- Cancel Orders Message Orders Group: orders
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group = {}
 
 -- Size: Cancel Orders Message Orders Group
@@ -1352,8 +1440,8 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields = functi
 
   -- Implicit Cancel Orders Message Orders Group Index
   if cancel_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group_index, cancel_orders_message_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group_index, cancel_orders_message_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Inst Id Code: int64
@@ -1372,12 +1460,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1386,7 +1474,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.dissect = funct
   end
 end
 
--- Cancel Orders Message Orders Groups
+-- ***********************************************************************
+-- Cancel Orders Message Orders Groups: orders Block
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups = {}
 
 -- Calculate size of: Cancel Orders Message Orders Groups
@@ -1429,12 +1519,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1443,7 +1533,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Cancel Orders Message
+
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message = {}
 
 -- Calculate size of: Cancel Orders Message
@@ -1479,12 +1571,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1493,7 +1585,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order Response Message
+
 okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message = {}
 
 -- Size: Cancel Order Response Message
@@ -1543,12 +1637,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_order_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1557,7 +1651,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order Message
+
 okx_okxdigital_trade_sbe_v1_0.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -1595,12 +1691,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_order_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1609,7 +1705,9 @@ okx_okxdigital_trade_sbe_v1_0.cancel_order_message.dissect = function(buffer, of
   end
 end
 
--- Amend Orders Response Message Data Group
+-- ***********************************************************************
+-- Amend Orders Response Message Data Group: data
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group = {}
 
 -- Size: Amend Orders Response Message Data Group
@@ -1634,8 +1732,8 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields = 
 
   -- Implicit Amend Orders Response Message Data Group Index
   if amend_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group_index, amend_orders_response_message_data_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group_index, amend_orders_response_message_data_group_index)
+    tree.set_generated(iteration)
   end
 
   -- S Code: int32
@@ -1669,12 +1767,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1683,7 +1781,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.dissect =
   end
 end
 
--- Amend Orders Response Message Data Groups
+-- ***********************************************************************
+-- Amend Orders Response Message Data Groups: data Block
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups = {}
 
 -- Calculate size of: Amend Orders Response Message Data Groups
@@ -1726,12 +1826,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1740,7 +1840,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Amend Orders Response Message
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message = {}
 
 -- Calculate size of: Amend Orders Response Message
@@ -1781,12 +1883,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1795,7 +1897,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.dissect = function(b
   end
 end
 
--- Amend Orders Message Orders Group
+-- ***********************************************************************
+-- Amend Orders Message Orders Group: orders
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group = {}
 
 -- Size: Amend Orders Message Orders Group
@@ -1821,8 +1925,8 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields = functio
 
   -- Implicit Amend Orders Message Orders Group Index
   if amend_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group_index, amend_orders_message_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group_index, amend_orders_message_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Inst Id Code: int64
@@ -1859,12 +1963,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1873,7 +1977,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.dissect = functi
   end
 end
 
--- Amend Orders Message Orders Groups
+-- ***********************************************************************
+-- Amend Orders Message Orders Groups: orders Block
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups = {}
 
 -- Calculate size of: Amend Orders Message Orders Groups
@@ -1916,12 +2022,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1930,7 +2036,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Amend Orders Message
+
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message = {}
 
 -- Calculate size of: Amend Orders Message
@@ -1971,12 +2079,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1985,7 +2093,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Amend Order Response Message
+
 okx_okxdigital_trade_sbe_v1_0.amend_order_response_message = {}
 
 -- Size: Amend Order Response Message
@@ -2043,12 +2153,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_order_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2057,7 +2167,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_order_response_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Amend Order Message
+
 okx_okxdigital_trade_sbe_v1_0.amend_order_message = {}
 
 -- Size: Amend Order Message
@@ -2123,12 +2235,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.amend_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_order_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.amend_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.amend_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2137,7 +2249,9 @@ okx_okxdigital_trade_sbe_v1_0.amend_order_message.dissect = function(buffer, off
   end
 end
 
--- Place Orders Response Message Data Group
+-- ***********************************************************************
+-- Place Orders Response Message Data Group: data
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group = {}
 
 -- Size: Place Orders Response Message Data Group
@@ -2163,8 +2277,8 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields = 
 
   -- Implicit Place Orders Response Message Data Group Index
   if place_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group_index, place_orders_response_message_data_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group_index, place_orders_response_message_data_group_index)
+    tree.set_generated(iteration)
   end
 
   -- S Code: int32
@@ -2201,12 +2315,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2215,7 +2329,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.dissect =
   end
 end
 
--- Place Orders Response Message Data Groups
+-- ***********************************************************************
+-- Place Orders Response Message Data Groups: data Block
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups = {}
 
 -- Calculate size of: Place Orders Response Message Data Groups
@@ -2258,12 +2374,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2272,7 +2388,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Place Orders Response Message
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message = {}
 
 -- Calculate size of: Place Orders Response Message
@@ -2313,12 +2431,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2327,7 +2445,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.dissect = function(b
   end
 end
 
--- Place Orders Message Orders Group
+-- ***********************************************************************
+-- Place Orders Message Orders Group: orders
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group = {}
 
 -- Size: Place Orders Message Orders Group
@@ -2355,8 +2475,8 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields = functio
 
   -- Implicit Place Orders Message Orders Group Index
   if place_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group_index, place_orders_message_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group_index, place_orders_message_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Inst Id Code: int64
@@ -2399,12 +2519,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, place_orders_message_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields(buffer, offset, packet, parent, place_orders_message_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2413,7 +2533,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.dissect = functi
   end
 end
 
--- Place Orders Message Orders Groups
+-- ***********************************************************************
+-- Place Orders Message Orders Groups: orders Block
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups = {}
 
 -- Calculate size of: Place Orders Message Orders Groups
@@ -2456,12 +2578,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_groups, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2470,7 +2592,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Place Orders Message
+
 okx_okxdigital_trade_sbe_v1_0.place_orders_message = {}
 
 -- Calculate size of: Place Orders Message
@@ -2511,12 +2635,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_orders_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_orders_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_orders_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2525,7 +2649,9 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Place Order Response Message
+
 okx_okxdigital_trade_sbe_v1_0.place_order_response_message = {}
 
 -- Size: Place Order Response Message
@@ -2587,12 +2713,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_order_response_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2601,7 +2727,9 @@ okx_okxdigital_trade_sbe_v1_0.place_order_response_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Place Order Message
+
 okx_okxdigital_trade_sbe_v1_0.place_order_message = {}
 
 -- Size: Place Order Message
@@ -2675,12 +2803,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.place_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.place_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_order_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.place_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.place_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2689,7 +2817,9 @@ okx_okxdigital_trade_sbe_v1_0.place_order_message.dissect = function(buffer, off
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 okx_okxdigital_trade_sbe_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -2718,7 +2848,10 @@ okx_okxdigital_trade_sbe_v1_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
+-- message root
+
 okx_okxdigital_trade_sbe_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -2756,12 +2889,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.message_header, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2770,7 +2903,9 @@ okx_okxdigital_trade_sbe_v1_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Okx Sbe message
+
 okx_okxdigital_trade_sbe_v1_0.sbe_message = {}
 
 -- Calculate size of: Sbe Message
@@ -2812,12 +2947,12 @@ end
 okx_okxdigital_trade_sbe_v1_0.sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_trade_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
     local index = okx_okxdigital_trade_sbe_v1_0.sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_trade_sbe_v1_0.sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2826,7 +2961,9 @@ okx_okxdigital_trade_sbe_v1_0.sbe_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Okx WebSocket binary frame payload: one Sbe message
+
 okx_okxdigital_trade_sbe_v1_0.frame = {}
 
 -- Verify required size of WebSocket packet
@@ -2859,7 +2996,7 @@ function omi_okx_okxdigital_trade_sbe_v1_0.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_okx_okxdigital_trade_sbe_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_okx_okxdigital_trade_sbe_v1_0, buffer(), omi_okx_okxdigital_trade_sbe_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0, buffer(), omi_okx_okxdigital_trade_sbe_v1_0.description, "("..buffer:len().." Bytes)")
   return okx_okxdigital_trade_sbe_v1_0.frame.dissect(buffer, packet, protocol)
 end
 

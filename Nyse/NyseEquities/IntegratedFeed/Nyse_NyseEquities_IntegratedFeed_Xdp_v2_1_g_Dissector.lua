@@ -227,6 +227,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -284,7 +298,9 @@ end
 -- Nyse NyseEquities IntegratedFeed Xdp 2.1.g Fields
 -----------------------------------------------------------------------
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Indicates whether the auction will run
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_status = {}
 
 -- Size: Auction Status
@@ -312,12 +328,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_status.dissect = function(bu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_status.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_status, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Time
+-- ***********************************************************************
+-- Auction Time: Projected Auction Time (hhmm)
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_time = {}
 
 -- Size: Auction Time
@@ -341,12 +359,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_time.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_time.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_time, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of auction
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_type = {}
 
 -- Size: Auction Type
@@ -393,12 +413,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_type.dissect = function(buff
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -419,12 +441,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.begin_seq_num.dissect = function(buf
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.begin_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel over which the packet was sent.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.channel_id = {}
 
 -- Size: Channel Id
@@ -445,12 +469,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.channel_id.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.channel_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Close
+-- ***********************************************************************
+-- Close: The exchange Closing price of this stock for the day. Use the Price Scale in the symbol
+-- index msg.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.close = {}
 
 -- Size: Close
@@ -471,12 +498,17 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.close.dissect = function(buffer, off
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.close.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.close, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.close, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Clearing Price
+-- ***********************************************************************
+-- Closing Only Clearing Price: For Pillar-powered markets, the price at which all eligible
+-- auction-only interest would trade, subject to auction collars For NYSE, the price closest to the
+-- reference price where the imbalance of closing-only interest is 0. If a closing-only clearing
+-- price is not reached, it is defaulted to 0.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price = {}
 
 -- Size: Closing Only Clearing Price
@@ -497,12 +529,18 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.dissect 
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.closing_only_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.closing_only_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Continuous Book Clearing Price
+-- ***********************************************************************
+-- Continuous Book Clearing Price: For Pillar-powered markets, the price at which all interest on
+-- the book can trade, including auction and imbalance offset interest, and disregarding auction
+-- collars. For NYSE, the indicative matching price, i.e. the price closest to the reference price
+-- where the imbalance is 0. If a continuous book clearing price is not reached, it is defaulted to
+-- 0.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price = {}
 
 -- Size: Continuous Book Clearing Price
@@ -523,12 +561,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.disse
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.continuous_book_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.continuous_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Unique identifier for this Cross Trade. Used in Cross Correction message to identify
+-- the Cross Trade to correct.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_id = {}
 
 -- Size: Cross Id
@@ -549,12 +590,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_id.dissect = function(buffer, 
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Reason for the crossing auction.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_type = {}
 
 -- Size: Cross Type
@@ -598,12 +641,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_type.dissect = function(buffer
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Refresh Pkt
+-- ***********************************************************************
+-- Current Refresh Pkt: The current refresh packet in the update
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt = {}
 
 -- Size: Current Refresh Pkt
@@ -624,12 +669,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.dissect = functi
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.current_refresh_pkt, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.current_refresh_pkt, range, value, display)
 
   return offset + length, value
 end
 
--- Db Exec Id
+-- ***********************************************************************
+-- Db Exec Id: For Pillar-powered markets, unused, defaulted to 0. For NYSE Tape A symbols, DB
+-- ExecID is assigned by the matching engine to all orders that participated in this trade event.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.db_exec_id = {}
 
 -- Size: Db Exec Id
@@ -650,12 +698,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.db_exec_id.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.db_exec_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.db_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.db_exec_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.db_exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -690,12 +741,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.delivery_flag.dissect = function(buf
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.delivery_flag.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The end sequence number of the range of messages to be retransmitted.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -716,12 +769,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.end_seq_num.dissect = function(buffe
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.end_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: For listed equity markets, the market where this symbol is listed
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.exchange_code = {}
 
 -- Size: Exchange Code
@@ -780,12 +835,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.exchange_code.dissect = function(buf
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: The market participant’s firm ID. Blank-filled if a firm ID was not specified.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.firm_id = {}
 
 -- Size: Firm Id
@@ -813,12 +870,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.firm_id.dissect = function(buffer, o
     display = "Firm Id: No Value"
   end
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.firm_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Freeze Status
+-- ***********************************************************************
+-- Freeze Status: Freeze status code
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.freeze_status = {}
 
 -- Size: Freeze Status
@@ -844,12 +903,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.freeze_status.dissect = function(buf
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.freeze_status.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.freeze_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.freeze_status, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.freeze_status, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: Halt condition indicator
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.halt_condition = {}
 
 -- Size: Halt Condition
@@ -917,12 +978,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.halt_condition.dissect = function(bu
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The exchange high price of this stock for the day. Use the Price Scale in the symbol
+-- index msg.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.high_price = {}
 
 -- Size: High Price
@@ -943,12 +1007,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.high_price.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.high_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.high_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Id
+-- ***********************************************************************
+-- Id: ID of the originating Matching Engine partition to which this message applies.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.id = {}
 
 -- Size: Id
@@ -969,12 +1035,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.id.dissect = function(buffer, offset
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.id, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: The side of the TotalImbalanceQty
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -1015,12 +1083,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_side.dissect = function(bu
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Match Price
+-- ***********************************************************************
+-- Indicative Match Price: For Pillar-powered markets, the price that has the highest executable
+-- volume of auction-eligible shares, subject to auction collars. It includes the non-displayed
+-- quantity of Reserve Orders.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.indicative_match_price = {}
 
 -- Size: Indicative Match Price
@@ -1041,12 +1113,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.indicative_match_price.dissect = fun
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.indicative_match_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.indicative_match_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.indicative_match_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.indicative_match_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
+-- state of the order book as of this sequence number.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -1067,12 +1142,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_seq_num.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Symbol Seq Num
+-- ***********************************************************************
+-- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
+-- symbol state of this symbol as of this symbol sequence number.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num = {}
 
 -- Size: Last Symbol Seq Num
@@ -1093,12 +1171,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.dissect = functi
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.last_symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.last_symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round lot size in shares.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.lot_size = {}
 
 -- Size: Lot Size
@@ -1119,12 +1199,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.lot_size.dissect = function(buffer, 
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.lot_size.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The exchange Low price of this stock for the day. Use the Price Scale in the symbol
+-- index msg.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.low_price = {}
 
 -- Size: Low Price
@@ -1145,12 +1228,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.low_price.dissect = function(buffer,
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.low_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.low_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Collar
+-- ***********************************************************************
+-- Lower Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
+-- LowerCollar, special auction rules apply. See Rule 7.35P for details.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.lower_collar = {}
 
 -- Size: Lower Collar
@@ -1171,12 +1257,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.lower_collar.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.lower_collar.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.lower_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.lower_collar, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.lower_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: ID of the Originating Market
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_id = {}
 
 -- Size: Market Id
@@ -1208,12 +1296,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_id.dissect = function(buffer,
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: For Pillar-powered markets, the total market order imbalance quantity at
+-- the Indicative Match Price.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -1234,12 +1325,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.dissect = funct
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The current Market State, which this msg updates if the Security Status field
+-- contains a Market State Code.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_state = {}
 
 -- Size: Market State
@@ -1286,12 +1380,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_state.dissect = function(buff
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_state, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in this packet
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_count = {}
 
 -- Size: Message Count
@@ -1312,12 +1408,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_count.dissect = function(buf
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_count.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_count, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_size = {}
 
 -- Size: Message Size
@@ -1338,12 +1436,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_size.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_size.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_type = {}
 
 -- Size: Message Type
@@ -1392,12 +1492,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_type.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_type.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
+-- for some Tick Pilot stocks, can be 500, or $0.05.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.mpv = {}
 
 -- Size: Mpv
@@ -1418,12 +1521,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.mpv.dissect = function(buffer, offse
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.mpv.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1444,12 +1549,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.nanoseconds.dissect = function(buffe
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.nanoseconds.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Id
+-- ***********************************************************************
+-- New Order Id: The new Order ID of the replacement order
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_order_id = {}
 
 -- Size: New Order Id
@@ -1470,12 +1577,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_order_id.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_order_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.new_order_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.new_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- New Price Parity Splits
+-- ***********************************************************************
+-- New Price Parity Splits: Resulting number of splits at the new price. Defaulted to 0. Future use
+-- by NYSE only.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits = {}
 
 -- Size: New Price Parity Splits
@@ -1496,12 +1606,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.dissect = fu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.new_price_parity_splits, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.new_price_parity_splits, range, value, display)
 
   return offset + length, value
 end
 
--- Next Source Seq Num
+-- ***********************************************************************
+-- Next Source Seq Num: The sequence number in the next message for this symbol
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.next_source_seq_num = {}
 
 -- Size: Next Source Seq Num
@@ -1522,12 +1634,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.dissect = functi
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.next_source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.next_source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Num Extensions
+-- ***********************************************************************
+-- Num Extensions: Number of times the halt period has been extended
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_extensions = {}
 
 -- Size: Num Extensions
@@ -1548,12 +1662,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_extensions.dissect = function(bu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_extensions.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_extensions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.num_extensions, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.num_extensions, range, value, display)
 
   return offset + length, value
 end
 
--- Num Parity Splits
+-- ***********************************************************************
+-- Num Parity Splits: Resulting number of splits at this price level Defaulted to 0. Future use by
+-- NYSE only.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_parity_splits = {}
 
 -- Size: Num Parity Splits
@@ -1574,12 +1691,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_parity_splits.dissect = function
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_parity_splits.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.num_parity_splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.num_parity_splits, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.num_parity_splits, range, value, display)
 
   return offset + length, value
 end
 
--- Open
+-- ***********************************************************************
+-- Open: The exchange Opening price of this stock for the day. Use the Price Scale in the symbol
+-- index msg.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.open = {}
 
 -- Size: Open
@@ -1600,12 +1720,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.open.dissect = function(buffer, offs
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.open.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.open, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.open, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The unique ID assigned by the matching engine to this order . Can be used to match this
+-- message to the gateway Order Report.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_id = {}
 
 -- Size: Order Id
@@ -1626,12 +1749,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_id.dissect = function(buffer, 
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.order_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_size = {}
 
 -- Size: Packet Size
@@ -1652,12 +1777,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_size.dissect = function(buffe
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_size.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.packet_size, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: For Pillar-powered markets, the number of shares paired off at the Indicative Match
+-- Price. For NYSE, the number of shares paired off at the Reference Price, truncated to the nearest
+-- round lot quantity.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.paired_qty = {}
 
 -- Size: Paired Qty
@@ -1678,12 +1807,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.paired_qty.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.paired_qty.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Position Change
+-- ***********************************************************************
+-- Position Change: Currently defaulted to 0.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.position_change = {}
 
 -- Size: Position Change
@@ -1709,12 +1840,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.position_change.dissect = function(b
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.position_change.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.position_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.position_change, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.position_change, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: The previous day’s closing price for this security.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -1735,12 +1868,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price.dissect = function(
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Volume
+-- ***********************************************************************
+-- Prev Close Volume: The previous day’s closing volume for the security.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_volume = {}
 
 -- Size: Prev Close Volume
@@ -1761,12 +1896,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_volume.dissect = function
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_volume.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_volume, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Price Parity Splits
+-- ***********************************************************************
+-- Prev Price Parity Splits: Resulting number of splits at the previous price Defaulted to 0. Future
+-- use by NYSE only.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits = {}
 
 -- Size: Prev Price Parity Splits
@@ -1787,12 +1925,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.dissect = f
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_price_parity_splits, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_price_parity_splits, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The order price. Use with the Price Scale from the symbol-mapping index.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price = {}
 
 -- Size: Price
@@ -1813,12 +1953,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price.dissect = function(buffer, off
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 1
+-- ***********************************************************************
+-- Price 1: Default value is 0
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_1 = {}
 
 -- Size: Price 1
@@ -1839,12 +1981,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_1.dissect = function(buffer, o
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_1.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_1, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_1, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Default value is 0
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_2 = {}
 
 -- Size: Price 2
@@ -1865,12 +2009,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_2.dissect = function(buffer, o
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_2.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_2, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: All Penny, Penny/Nickel, Nickel/Dime
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_resolution = {}
 
 -- Size: Price Resolution
@@ -1897,12 +2043,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_resolution.dissect = function(
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_resolution.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -1917,8 +2065,8 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.current = nil
 -- Generated: Price Scale Code
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.generated = function(value, range, packet, parent)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.display(value)
-  local price_scale_code = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_scale_code, range, value, display)
-  price_scale_code:set_generated()
+  local price_scale_code = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
 end
 
 -- Display: Price Scale Code
@@ -1933,12 +2081,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.dissect = function(
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Printable Flag
+-- ***********************************************************************
+-- Printable Flag: Printable flag values
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.printable_flag = {}
 
 -- Size: Printable Flag
@@ -1964,12 +2114,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.printable_flag.dissect = function(bu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.printable_flag.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.printable_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.printable_flag, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.printable_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.product_id = {}
 
 -- Size: Product Id
@@ -1990,12 +2142,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.product_id.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.product_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: For Pillar-powered markets, the Reference Price is used to calculate the
+-- Indicative Match Price. For NYSE Tape A symbols, the Reference Price is the Last Sale if the last
+-- sale is at or between the current best quote.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.reference_price = {}
 
 -- Size: Reference Price
@@ -2016,12 +2172,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.reference_price.dissect = function(b
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reference_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reference_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Request Seq Num
+-- ***********************************************************************
+-- Request Seq Num: The sequence number of the request message sent by the client.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_seq_num = {}
 
 -- Size: Request Seq Num
@@ -2042,12 +2200,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_seq_num.dissect = function(b
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.request_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.request_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This field is reserved for future use
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2068,12 +2228,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_1.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use. Disregard any content.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2094,12 +2256,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_2.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Future use. Any field content should be ignored.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2120,12 +2284,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_4.dissect = function(buffer
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmit Method
+-- ***********************************************************************
+-- Retransmit Method: The delivery method for the requested symbol index mapping information.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmit_method = {}
 
 -- Size: Retransmit Method
@@ -2150,12 +2316,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmit_method.dissect = function
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmit_method.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmit_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retransmit_method, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retransmit_method, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Round Lots Accepted
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.round_lot = {}
 
 -- Size: Round Lot
@@ -2193,12 +2361,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.round_lot.dissect = function(buffer,
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.round_lot, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Rpi Indicator
+-- ***********************************************************************
+-- Rpi Indicator: The side(s) where Retail Price Improvement orders (RPI orders) exist.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.rpi_indicator = {}
 
 -- Size: Rpi Indicator
@@ -2242,12 +2412,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.rpi_indicator.dissect = function(buf
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.rpi_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.rpi_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.rpi_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
+-- 1, 1970 00:00:00 UTC.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.seconds = {}
 
 -- Size: Seconds
@@ -2268,12 +2441,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.seconds.dissect = function(buffer, o
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: The new status that this security is transitioning to.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status = {}
 
 -- Size: Security Status
@@ -2353,12 +2528,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status.dissect = function(b
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security used by Arca, National and American
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_type = {}
 
 -- Size: Security Type
@@ -2450,12 +2627,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_type.dissect = function(buf
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The message sequence number of the first message in this packet
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2476,12 +2655,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number.dissect = function(b
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session State
+-- ***********************************************************************
+-- Session State: Unused. Defaulted to 0x00.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.session_state = {}
 
 -- Size: Session State
@@ -2517,12 +2698,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.session_state.dissect = function(buf
     display = "Session State: No Value"
   end
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.session_state, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.session_state, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the order. Valid values: ‘B’ – Buy ‘S’ – Sell
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.side = {}
 
 -- Size: Side
@@ -2560,12 +2743,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.side.dissect = function(buffer, offs
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client requesting this retransmission . This field is up to 9
+-- characters, null terminated.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_id = {}
 
 -- Size: Source Id
@@ -2599,12 +2785,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_id.dissect = function(buffer,
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time = {}
 
 -- Size: Source Time
@@ -2621,8 +2810,8 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time.generated = function(val
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time
   if nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp_format == 3 then field = omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -2637,12 +2826,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time.dissect = function(buffe
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset from the SourceTime
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -2663,12 +2854,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_ns.dissect = function(bu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_ns.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filing Price
+-- ***********************************************************************
+-- Ssr Filing Price: For Pillar-powered markets, not supported and defaulted to 0. For NYSE, the
+-- price at which Sell Short interest in the opening auction will be filed if a Sell Short
+-- Restriction is in effect for the security.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
@@ -2689,12 +2884,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.dissect = function(
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_filing_price, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_filing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr State
+-- ***********************************************************************
+-- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
+-- SSR Code. Valid
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_state = {}
 
 -- Size: Ssr State
@@ -2732,12 +2930,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_state.dissect = function(buffer,
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_state, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_state, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Exchange Id
+-- ***********************************************************************
+-- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
+-- security is listed on this exchange. Otherwise it is defaulted to 0x20.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_exchange_id = {}
 
 -- Size: Ssr Triggering Exchange Id
@@ -2826,12 +3027,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_exchange_id.dissect =
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_triggering_exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_triggering_exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Volume
+-- ***********************************************************************
+-- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
+-- listed on this exchange
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume = {}
 
 -- Size: Ssr Triggering Volume
@@ -2852,12 +3056,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.dissect = func
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_triggering_volume, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.ssr_triggering_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: The reason why the request was rejected.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.status = {}
 
 -- Size: Status
@@ -2919,12 +3125,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.status.dissect = function(buffer, of
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol = {}
 
 -- Size: Symbol
@@ -2958,12 +3166,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol.dissect = function(buffer, of
 
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The unique ID of this symbol for all products within this market. This ID cannot be
+-- used to cross reference a security between markets.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index = {}
 
 -- Size: Symbol Index
@@ -2984,12 +3195,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: Reserved for future use. Ignore any content. This usage will become standard
+-- across all products in future releases.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -3010,12 +3224,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.dissect = function(bu
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating matching engine server.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.system_id = {}
 
 -- Size: System Id
@@ -3036,12 +3252,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.system_id.dissect = function(buffer,
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.system_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Format : HHMMSSmmm (mmm = milliseconds)
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.time = {}
 
 -- Size: Time
@@ -3072,12 +3290,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.time.dissect = function(buffer, offs
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.time.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.time, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: For Pillar-powered markets, the total imbalance quantity at the Indicative
+-- Match Price. For NYSE, the total imbalance quantity at the Reference Price, truncated to the
+-- round lot.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -3098,12 +3320,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.dissect = functi
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Total Refresh Pkts
+-- ***********************************************************************
+-- Total Refresh Pkts: The total number of refresh packets you should expect in the update
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts = {}
 
 -- Size: Total Refresh Pkts
@@ -3124,12 +3348,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.dissect = functio
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_refresh_pkts, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_refresh_pkts, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: The exchange cumulative volume for the stock throughout the day.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_volume = {}
 
 -- Size: Total Volume
@@ -3150,12 +3376,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_volume.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_volume.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_volume, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: The TradeID of the original Trade or Execution message to be cancelled.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_id = {}
 
 -- Size: Trade Id
@@ -3176,12 +3404,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_id.dissect = function(buffer, 
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_id.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Trade
+-- ***********************************************************************
+-- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
+-- 50 and 100
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.unit_of_trade = {}
 
 -- Size: Unit Of Trade
@@ -3202,12 +3433,15 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.unit_of_trade.dissect = function(buf
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.unit_of_trade.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.unit_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.unit_of_trade, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Collar
+-- ***********************************************************************
+-- Upper Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
+-- LowerCollar, special auction rules apply. See Rule 7.35P for details.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.upper_collar = {}
 
 -- Size: Upper Collar
@@ -3228,12 +3462,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.upper_collar.dissect = function(buff
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.upper_collar.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.upper_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.upper_collar, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.upper_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The order quantity in shares
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.volume = {}
 
 -- Size: Volume
@@ -3254,12 +3490,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.volume.dissect = function(buffer, of
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.volume.parse(range)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Prev Close Price Calculate
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price_calculate = {}
 
 -- Display: Prev Close Price Calculate
@@ -3274,13 +3512,13 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price_calculate.composite
   local mantissa = range:le_uint()
   local value = mantissa / (10 ^ stored_price_scale_code)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price_calculate, range, value, display)
   local mantissa_display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price.display(mantissa)
 
-  field_tree:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price, range, mantissa, mantissa_display)
 
-  local stored_price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(stored_price_scale_code))
-  stored_price_scale_code_entry:set_generated()
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
 
   return offset + length, value
 end
@@ -3298,7 +3536,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price_calculate.dissect =
   return nyse_nyseequities_integratedfeed_xdp_v2_1_g.prev_close_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp = {}
 
 -- Translate: Timestamp
@@ -3323,12 +3563,12 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp.composite = function(buffe
   local source_time_ns = range:le_uint()
   local value = nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.timestamp, range, value, display)
 
   nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -3351,7 +3591,11 @@ end
 -- Dissect Nyse NyseEquities IntegratedFeed Xdp 2.1.g
 -----------------------------------------------------------------------
 
--- Stock Summary Message
+-- ***********************************************************************
+-- Stock Summary Message: On a separate channel from the main feed, the Stock Summary channel, a
+-- Stock Summary message per symbol is sent every 60 seconds. The message is sent regardless of
+-- whether there has been a change to the symbol in the last 60 seconds or not.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.stock_summary_message = {}
 
 -- Size: Stock Summary Message
@@ -3412,12 +3656,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.stock_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.stock_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.stock_summary_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.stock_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.stock_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3426,7 +3670,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.stock_summary_message.dissect = func
   end
 end
 
--- Non Displayed Trade Message
+-- ***********************************************************************
+-- Non Displayed Trade Message: An Non Displayed Trade message is sent as a result of a match
+-- between two non-displayed orders.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.non_displayed_trade_message = {}
 
 -- Size: Non Displayed Trade Message
@@ -3480,12 +3727,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.non_displayed_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.non_displayed_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.non_displayed_trade_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.non_displayed_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.non_displayed_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3494,7 +3741,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.non_displayed_trade_message.dissect 
   end
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: An Order Execution message is sent when an order is partially or fully
+-- executed.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -3556,12 +3806,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.order_execution_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3570,7 +3820,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.order_execution_message.dissect = fu
   end
 end
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: Imbalance messages are sent periodically during auctions to update price and
+-- volume information. If there is no change to the calculated fields, no message will be generated.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -3679,12 +3932,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.imbalance_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3693,7 +3946,14 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.imbalance_message.dissect = function
   end
 end
 
--- Add Order Refresh Message
+-- ***********************************************************************
+-- Add Order Refresh Message: The Add Order Refresh message can be sent in either of two contexts:
+-- 1) If a client sends a Refresh Request to the Request Controller, an Add Order Refresh message is
+-- sent over the Refresh channels as part of the refresh response for every order currently sitting
+-- on the book. 2) If NYSE Operations refreshes a symbol, a Symbol Clear message is published,
+-- followed by a full refresh. The refresh includes an Add Order Refresh message for every order
+-- currently sitting on the book of the symbol.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_refresh_message = {}
 
 -- Size: Add Order Refresh Message
@@ -3762,12 +4022,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.add_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.add_order_refresh_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3776,7 +4036,12 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_refresh_message.dissect = 
   end
 end
 
--- Retail Price Improvement Message
+-- ***********************************************************************
+-- Retail Price Improvement Message: Published when RPI interest (hidden retail price improvement
+-- interest) is added or removed between the best bid and best offer price. When all RPI interest
+-- for this security is removed from the book, An RPI message with RPIIndicator = ' ' (space
+-- character) is published.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.retail_price_improvement_message = {}
 
 -- Size: Retail Price Improvement Message
@@ -3814,12 +4079,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.retail_price_improvement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retail_price_improvement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retail_price_improvement_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retail_price_improvement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retail_price_improvement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3828,7 +4093,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.retail_price_improvement_message.dis
   end
 end
 
--- Cross Correction Message
+-- ***********************************************************************
+-- Cross Correction Message: In the event that an earlier Cross Trade has been reported in error, a
+-- Cross Correction message is sent.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_correction_message = {}
 
 -- Size: Cross Correction Message
@@ -3870,12 +4138,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_correction_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3884,7 +4152,12 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_correction_message.dissect = f
   end
 end
 
--- Cross Trade Message
+-- ***********************************************************************
+-- Cross Trade Message: A Cross Trade message is published on completion of a crossing auction, and
+-- shows the bulk volume that traded in the auction. The Reason Code field indicates the auction
+-- type. Additionally, a non-printable Order Execution or Trade message will be published for each
+-- order that traded.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_trade_message = {}
 
 -- Size: Cross Trade Message
@@ -3934,12 +4207,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.cross_trade_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3948,7 +4221,11 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.cross_trade_message.dissect = functi
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: In the event that an earlier trade has been reported in error, a Trade
+-- Cancel message is sent. This occurs whether the initial report was an Order Execution or a
+-- Non-Displayed Trade message.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -3986,12 +4263,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.trade_cancel_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4000,7 +4277,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.trade_cancel_message.dissect = funct
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: A Delete Order message is published when an order is taken off of the book
+-- for any reason except for full execution, in which case an Order Execution message is sent.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -4042,12 +4322,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.delete_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4056,7 +4336,12 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.delete_order_message.dissect = funct
   end
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: A Replace Order message is published when a cancel/replace order is
+-- received and executed. The sitting order is replaced with a new one containing the same symbol,
+-- side and attribution, a new Order ID, and the price and size specified. The sitting order must be
+-- removed from the book and replaced with the new order.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.replace_order_message = {}
 
 -- Size: Replace Order Message
@@ -4114,12 +4399,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.replace_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4128,7 +4413,11 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.replace_order_message.dissect = func
   end
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: A Modify Order message is sent when the price or volume of an order is
+-- changed due to an event other than a cancel-replace, or full or partial execution. The content of
+-- the price and volume fields represent the new values after modification.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -4186,12 +4475,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.modify_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4200,7 +4489,12 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.modify_order_message.dissect = funct
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: An Add Order message is published when a new visible order has been received
+-- and added to the book. The Order ID is assigned by the matching engine and is good for today
+-- only. It is unique across all markets, except that for NYSE Tape A symbols, it is only unique per
+-- matching engine instance.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_message = {}
 
 -- Size: Add Order Message
@@ -4258,12 +4552,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.add_order_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4272,7 +4566,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.add_order_message.dissect = function
   end
 end
 
--- Full Refresh Header
+-- ***********************************************************************
+-- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.full_refresh_header = {}
 
 -- Size: Full Refresh Header
@@ -4302,12 +4598,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.full_refresh_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.full_refresh_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.full_refresh_header, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.full_refresh_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.full_refresh_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4316,7 +4612,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.full_refresh_header.dissect = functi
   end
 end
 
--- Refresh Header Message
+-- ***********************************************************************
+-- Refresh Header Message: The first message in each packet of refresh messages published over the
+-- Refresh multicast channels is of this type.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_header_message = {}
 
 -- Calculate size of: Refresh Header Message
@@ -4368,12 +4667,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.refresh_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.refresh_header_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4382,7 +4681,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_header_message.dissect = fun
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: This message informs clients of changes in the status of a specific
+-- security, such as Trading Halts, Short Sale Restriction state changes, etc.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status_message = {}
 
 -- Size: Security Status Message
@@ -4475,12 +4777,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.security_status_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4489,7 +4791,13 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.security_status_message.dissect = fu
   end
 end
 
--- Symbol Clear Message
+-- ***********************************************************************
+-- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an XDP Publisher,
+-- the publisher may send a full state refresh for every symbol affected. This kind of unrequested
+-- refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol
+-- Clear message by clearing all state information for the specified symbol in anticipation of
+-- receiving a full state refresh.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_clear_message = {}
 
 -- Size: Symbol Clear Message
@@ -4534,12 +4842,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_clear_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4548,7 +4856,11 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_clear_message.dissect = funct
   end
 end
 
--- Message Unavailable Message
+-- ***********************************************************************
+-- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
+-- to inform clients of unavailability of a range of messages (or part of a range) for which they
+-- may have requested a retransmission.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_unavailable_message = {}
 
 -- Size: Message Unavailable Message
@@ -4586,12 +4898,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_unavailable_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4600,7 +4912,13 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_unavailable_message.dissect 
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
+-- of one or all symbols in a specific channel should send a Retransmission Request message via TCP
+-- to the Request Controller. A Request Response message will be sent over the TCP connection back
+-- to the client, and if the request was valid, the requested message(s) will be published over the
+-- relevant Refresh multicast channel.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -4638,12 +4956,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.refresh_request_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4652,7 +4970,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.refresh_request_message.dissect = fu
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
+-- Symbol Index Mapping messages for one or all symbols in a specified channel.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -4694,12 +5015,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4708,7 +5029,11 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_request_message
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
+-- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
+-- client response is received, the connection will be closed.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -4734,12 +5059,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4748,7 +5073,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.heartbeat_response_message.dissect =
   end
 end
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: This message will be sent immediately via TCP/IP in response to the
+-- client’s request for retransmission, refresh or Symbol Mapping messages.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_response_message = {}
 
 -- Size: Request Response Message
@@ -4798,12 +5126,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.request_response_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4812,7 +5140,13 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.request_response_message.dissect = f
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
+-- retransmission of the missed messages should send a Retransmission Request message via TCP to the
+-- Request Controller. A Request Response message will be sent over the TCP connection back to the
+-- client, and if the request was valid, the requested message(s) will be re-published over the
+-- relevant Retransmission multicast channel.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -4854,12 +5188,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4868,7 +5202,11 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.retransmission_request_message.disse
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: This message is published over the real-time data channels at
+-- system startup or in the context of a refresh sequence after a Matching Engine or XDP Publisher
+-- failover. It provides referential data for a single specified symbol.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -4969,12 +5307,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4983,7 +5321,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.symbol_index_mapping_message.dissect
   end
 end
 
--- Source Time Reference Message
+-- ***********************************************************************
+-- Source Time Reference Message: This message is sent at the start of every second during periods
+-- of active data publication.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_reference_message = {}
 
 -- Size: Source Time Reference Message
@@ -5024,12 +5365,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.source_time_reference_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5038,7 +5379,10 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.source_time_reference_message.dissec
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
+-- of day, or in response to failures.
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -5083,12 +5427,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5097,7 +5441,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.sequence_number_reset_message.dissec
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.payload = {}
 
 -- Dispatch: Payload
@@ -5139,7 +5485,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.payload.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_header = {}
 
 -- Size: Message Header
@@ -5169,12 +5517,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_header, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5183,7 +5531,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message_header.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.message = {}
 
 -- Display: Message
@@ -5197,8 +5547,8 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message.fields = function(buffer, of
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -5222,16 +5572,16 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_integratedfeed_xdp_v2_1_g.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5247,7 +5597,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.message.dissect = function(buffer, o
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.send_time = {}
 
 -- Size: Send Time
@@ -5298,7 +5650,7 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.send_time.dissect = function(buffer,
     -- The preference picks the field declared in its time base
     local field = omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.send_time_utc
     if nyse_nyseequities_integratedfeed_xdp_v2_1_g.timestamp_format == 2 then field = omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -5308,7 +5660,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.send_time.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_header = {}
 
 -- Size: Packet Header
@@ -5350,12 +5704,12 @@ end
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.fields.packet_header, buffer(offset, 0))
     local index = nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5364,7 +5718,9 @@ nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Xdp Udp Packet
+
 nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet = {}
 
 -- Verify required size of Udp packet
@@ -5461,7 +5817,7 @@ function omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.dissector(buffer, packe
   packet.cols.protocol = omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g, buffer(), omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g, buffer(), omi_nyse_nyseequities_integratedfeed_xdp_v2_1_g.description, "("..buffer:len().." Bytes)")
   return nyse_nyseequities_integratedfeed_xdp_v2_1_g.packet.dissect(buffer, packet, protocol)
 end
 

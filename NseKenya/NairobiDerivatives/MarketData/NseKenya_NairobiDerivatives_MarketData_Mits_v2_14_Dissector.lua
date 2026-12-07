@@ -529,6 +529,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -612,14 +626,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.chunks.join = function(packet,
   end
 
   if outcome.overflow then
-    local item = parent:add(field, range)
+    local item = tree.add(parent, field, range)
     item:add_proto_expert_info(overflow)
     return nil
   end
 
   if not outcome.last then
-    local item = parent:add(field, range)
-    item:append_text(" (part " .. outcome.parts .. ", first in frame " .. outcome.first .. ")")
+    local item = tree.add(parent, field, range)
+    tree.append_text(item, " (part " .. outcome.parts .. ", first in frame " .. outcome.first .. ")")
     item:add_proto_expert_info(part)
     return nil
   end
@@ -628,8 +642,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.chunks.join = function(packet,
     return range:tvb()
   end
 
-  local item = parent:add(field, range)
-  item:append_text(" (last of " .. outcome.parts .. " parts, first in frame " .. outcome.first .. ")")
+  local item = tree.add(parent, field, range)
+  tree.append_text(item, " (last of " .. outcome.parts .. " parts, first in frame " .. outcome.first .. ")")
   return outcome.bytes:tvb("Joined " .. outcome.parts .. " Parts")
 end
 
@@ -662,7 +676,9 @@ end
 -- NseKenya NairobiDerivatives MarketData Mits 2.14 Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Not used for request.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.action = {}
 
 -- Size: Action
@@ -690,12 +706,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.action.dissect = function(buff
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.action.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.action, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- All Or Nothing Allowed
+-- ***********************************************************************
+-- All Or Nothing Allowed: Indicates if all or nothing order type can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed = {}
 
 -- Size: All Or Nothing Allowed
@@ -716,12 +734,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.all_or_nothing_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.all_or_nothing_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Announcement Characters
+-- ***********************************************************************
+-- Announcement Characters: Announcement as sent by the exchange.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_characters = {}
 
 -- Size: Announcement Characters
@@ -760,12 +780,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_characters.dissec
     display = "Announcement Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Announcement Length Byte
+-- ***********************************************************************
+-- Announcement Length Byte: Count of characters in Announcement
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte = {}
 
 -- Size: Announcement Length Byte
@@ -786,12 +808,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Announcement Sequence
+-- ***********************************************************************
+-- Announcement Sequence: Sequence number of the exchange announcement record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence = {}
 
 -- Size: Announcement Sequence
@@ -812,12 +836,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Another Set To Come
+-- ***********************************************************************
+-- Another Set To Come: Indicates if there is another set of data to come.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come = {}
 
 -- Size: Another Set To Come
@@ -838,12 +864,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.another_set_to_come, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.another_set_to_come, range, value, display)
 
   return offset + length, value
 end
 
--- At Best Orders Allowed
+-- ***********************************************************************
+-- At Best Orders Allowed: Indicates if at best order type can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed = {}
 
 -- Size: At Best Orders Allowed
@@ -864,12 +892,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.at_best_orders_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.at_best_orders_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- At Close Orders Allowed
+-- ***********************************************************************
+-- At Close Orders Allowed: Indicates if at close orders can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed = {}
 
 -- Size: At Close Orders Allowed
@@ -890,12 +920,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.at_close_orders_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.at_close_orders_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Auction
+-- ***********************************************************************
+-- Auction: Indicates if this contract is in auction.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction = {}
 
 -- Size: Auction
@@ -926,12 +958,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.auction, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.auction, range, value, display)
 
   return offset + length, value
 end
 
--- Balance
+-- ***********************************************************************
+-- Balance: Indicates the current number of shares in issue.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance = {}
 
 -- Size: Balance
@@ -952,12 +986,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.balance, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.balance, range, value, display)
 
   return offset + length, value
 end
 
--- Big Depth
+-- ***********************************************************************
+-- Big Depth: Indicates the maximum depth available to view on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth = {}
 
 -- Size: Big Depth
@@ -978,12 +1014,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.big_depth, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.big_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Formula Decimal Places
+-- ***********************************************************************
+-- Bond Formula Decimal Places: Indicates the number of decimal places the bond pricing calculation
+-- should use for rounding.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.bond_formula_decimal_places = {}
 
 -- Size: Bond Formula Decimal Places
@@ -1004,12 +1043,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.bond_formula_decimal_places.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.bond_formula_decimal_places.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.bond_formula_decimal_places.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.bond_formula_decimal_places, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.bond_formula_decimal_places, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Id
+-- ***********************************************************************
+-- Buy Order Id: Active Order ID.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id = {}
 
 -- Size: Buy Order Id
@@ -1030,12 +1071,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_order_id, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Type
+-- ***********************************************************************
+-- Buy Order Type: Order Type (Table 8.3.3).
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type = {}
 
 -- Size: Buy Order Type
@@ -1075,12 +1118,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_order_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Price
+-- ***********************************************************************
+-- Buy Price: Price of bid.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price = {}
 
 -- Size: Buy Price
@@ -1101,12 +1146,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Quantity
+-- ***********************************************************************
+-- Buy Quantity: Quantity of bid.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity = {}
 
 -- Size: Buy Quantity
@@ -1127,12 +1174,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Phantom
+-- ***********************************************************************
+-- Buy Side Phantom: Indicates if this buy element is a phantom.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom = {}
 
 -- Size: Buy Side Phantom
@@ -1153,12 +1202,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_side_phantom, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_side_phantom, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Who Characters
+-- ***********************************************************************
+-- Buy Who Characters: Member bidding.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_characters = {}
 
 -- Size: Buy Who Characters
@@ -1197,12 +1248,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_characters.dissect = f
     display = "Buy Who Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Who Length Byte
+-- ***********************************************************************
+-- Buy Who Length Byte: Count of characters in Buy Who
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte = {}
 
 -- Size: Buy Who Length Byte
@@ -1223,12 +1276,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Indicates if this is a Call or Put option strike.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put = {}
 
 -- Size: Call Or Put
@@ -1254,12 +1309,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Call Put B 1
+-- ***********************************************************************
+-- Call Put B 1: Call (C) or Put (P) indicator for an option contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1 = {}
 
 -- Size: Call Put B 1
@@ -1280,12 +1337,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_put_b_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_put_b_1, range, value, display)
 
   return offset + length, value
 end
 
--- Call Put C 1
+-- ***********************************************************************
+-- Call Put C 1: For option contracts, indicates if this is a Call or Put option contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1 = {}
 
 -- Size: Call Put C 1
@@ -1306,12 +1365,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_put_c_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.call_put_c_1, range, value, display)
 
   return offset + length, value
 end
 
--- Can Trade Onscreen
+-- ***********************************************************************
+-- Can Trade Onscreen: Indicates if this contract can be traded onscreen.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen = {}
 
 -- Size: Can Trade Onscreen
@@ -1332,12 +1393,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen.dissect = f
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_onscreen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_onscreen, range, value, display)
 
   return offset + length, value
 end
 
--- Can Trade Options Onscreen
+-- ***********************************************************************
+-- Can Trade Options Onscreen: Indicates if options can be traded onscreen on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen = {}
 
 -- Size: Can Trade Options Onscreen
@@ -1358,12 +1421,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_options_onscreen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_options_onscreen, range, value, display)
 
   return offset + length, value
 end
 
--- Can Trade Options Report Only
+-- ***********************************************************************
+-- Can Trade Options Report Only: Indicates if options can be traded report only on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only = {}
 
 -- Size: Can Trade Options Report Only
@@ -1384,12 +1449,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only.
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_options_report_only, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_options_report_only, range, value, display)
 
   return offset + length, value
 end
 
--- Can Trade Report Only
+-- ***********************************************************************
+-- Can Trade Report Only: Indicates if this contract can be traded report only.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only = {}
 
 -- Size: Can Trade Report Only
@@ -1410,12 +1477,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_report_only, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.can_trade_report_only, range, value, display)
 
   return offset + length, value
 end
 
--- Challenge
+-- ***********************************************************************
+-- Challenge: The session challenge message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge = {}
 
 -- Size: Challenge
@@ -1436,12 +1505,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.challenge, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.challenge, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Change
+-- ***********************************************************************
+-- Change: Change In Percentage From Previous day Closing Price.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.change = {}
 
 -- Size: Change
@@ -1462,12 +1533,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.change.dissect = function(buff
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.change.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.change, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.change, range, value, display)
 
   return offset + length, value
 end
 
--- Classification Characters
+-- ***********************************************************************
+-- Classification Characters: This field defines the instrument classification to which the bonds
+-- belongs to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_characters = {}
 
 -- Size: Classification Characters
@@ -1506,12 +1580,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_characters.diss
     display = "Classification Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Classification Length Byte
+-- ***********************************************************************
+-- Classification Length Byte: Count of characters in Classification
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte = {}
 
 -- Size: Classification Length Byte
@@ -1532,12 +1608,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Code Characters
+-- ***********************************************************************
+-- Clearing Member Code Characters: This is the code used for the clearing member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_characters = {}
 
 -- Size: Clearing Member Code Characters
@@ -1576,12 +1654,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_character
     display = "Clearing Member Code Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Code Length Byte
+-- ***********************************************************************
+-- Clearing Member Code Length Byte: Count of characters in Clearing Member Code
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_byte = {}
 
 -- Size: Clearing Member Code Length Byte
@@ -1602,12 +1682,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_by
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Description Characters
+-- ***********************************************************************
+-- Clearing Member Description Characters: This is the Description of the clearing member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_characters = {}
 
 -- Size: Clearing Member Description Characters
@@ -1646,12 +1728,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_ch
     display = "Clearing Member Description Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Description Length Byte
+-- ***********************************************************************
+-- Clearing Member Description Length Byte: Count of characters in Clearing Member Description
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_length_byte = {}
 
 -- Size: Clearing Member Description Length Byte
@@ -1672,12 +1756,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_le
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Member Sequence
+-- ***********************************************************************
+-- Clearing Member Sequence: Clearing member sequence of this members clearing member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence = {}
 
 -- Size: Clearing Member Sequence
@@ -1698,12 +1784,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: Message number of a message sent by the user
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type = {}
 
 -- Size: Client Message Type
@@ -1739,12 +1827,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Last traded price at the end of day when the market closes.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price = {}
 
 -- Size: Closing Price
@@ -1765,12 +1855,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Date Sequence
+-- ***********************************************************************
+-- Contract Date Sequence: Contract Date Sequence Number.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence = {}
 
 -- Size: Contract Date Sequence
@@ -1791,12 +1883,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_date_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_date_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Status
+-- ***********************************************************************
+-- Contract Status: Please see table below for descriptions.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status = {}
 
 -- Size: Contract Status
@@ -1828,12 +1922,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_status, range, value, display)
 
   return offset + length, value
 end
 
--- Country Code Characters
+-- ***********************************************************************
+-- Country Code Characters: Indicates the exchanges country code.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_characters = {}
 
 -- Size: Country Code Characters
@@ -1872,12 +1968,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_characters.dissec
     display = "Country Code Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Country Code Length Byte
+-- ***********************************************************************
+-- Country Code Length Byte: Count of characters in Country Code
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte = {}
 
 -- Size: Country Code Length Byte
@@ -1898,12 +1996,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Rate
+-- ***********************************************************************
+-- Coupon Rate: Coupon rate paid for this bond.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate = {}
 
 -- Size: Coupon Rate
@@ -1924,12 +2024,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Sequence
+-- ***********************************************************************
+-- Coupon Sequence: Indicates the sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence = {}
 
 -- Size: Coupon Sequence
@@ -1950,12 +2052,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Current Value
+-- ***********************************************************************
+-- Current Value: Indicates the current value of the shares in issue based on yesterday's closing
+-- price.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.current_value = {}
 
 -- Size: Current Value
@@ -1976,12 +2081,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.current_value.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.current_value.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.current_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.current_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.current_value, range, value, display)
 
   return offset + length, value
 end
 
--- Data Type
+-- ***********************************************************************
+-- Data Type: File identifier requested.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type = {}
 
 -- Size: Data Type
@@ -2024,12 +2131,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.data_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.data_type, range, value, display)
 
   return offset + length, value
 end
 
--- Date Sequence
+-- ***********************************************************************
+-- Date Sequence: Date Sequence of contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence = {}
 
 -- Size: Date Sequence
@@ -2050,12 +2159,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.date_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.date_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.day = {}
 
 -- Size: Day
@@ -2076,12 +2187,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect = function(buffer,
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.day, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Day Volume
+-- ***********************************************************************
+-- Day Volume: Total trades that have occurred.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume = {}
 
 -- Size: Day Volume
@@ -2102,12 +2215,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.day_volume, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.day_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Days Closing Price
+-- ***********************************************************************
+-- Days Closing Price: Closing Mark-to-market price.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price = {}
 
 -- Size: Days Closing Price
@@ -2128,12 +2243,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price.dissect = f
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_closing_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Days Closing Rate
+-- ***********************************************************************
+-- Days Closing Rate: Closing Mark-to-market rate (this would apply to rate traded products such as
+-- Spot Bonds, Bond Futures).
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_rate = {}
 
 -- Size: Days Closing Rate
@@ -2154,12 +2272,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_rate.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_rate.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_closing_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_closing_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Days Volume D 8
+-- ***********************************************************************
+-- Days Volume D 8: Total volume traded on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8 = {}
 
 -- Size: Days Volume D 8
@@ -2180,12 +2300,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_volume_d_8, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_volume_d_8, range, value, display)
 
   return offset + length, value
 end
 
--- Days Volume I 8
+-- ***********************************************************************
+-- Days Volume I 8: Total volume traded on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8 = {}
 
 -- Size: Days Volume I 8
@@ -2206,12 +2328,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_volume_i_8, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.days_volume_i_8, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Volume
+-- ***********************************************************************
+-- Deal Volume: Last volume traded on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume = {}
 
 -- Size: Deal Volume
@@ -2232,12 +2356,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deal_volume, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deal_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Fee Sequence
+-- ***********************************************************************
+-- Delivery Fee Sequence: Fee Sequence Number which defines the fee structure for deliveries on this
+-- instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.delivery_fee_sequence = {}
 
 -- Size: Delivery Fee Sequence
@@ -2258,12 +2385,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.delivery_fee_sequence.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.delivery_fee_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.delivery_fee_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.delivery_fee_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.delivery_fee_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Deltas
+-- ***********************************************************************
+-- Deltas: Indicates if this is a delta option strike.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas = {}
 
 -- Size: Deltas
@@ -2284,12 +2413,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas.dissect = function(buff
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deltas, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deltas, range, value, display)
 
   return offset + length, value
 end
 
--- Deltas Allowed
+-- ***********************************************************************
+-- Deltas Allowed: Indicates if delta options are traded on this contract or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed = {}
 
 -- Size: Deltas Allowed
@@ -2310,12 +2441,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deltas_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.deltas_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Description P 50 Characters
+-- ***********************************************************************
+-- Description P 50 Characters: Name or Description of this member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_characters = {}
 
 -- Size: Description P 50 Characters
@@ -2354,12 +2487,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_characters.di
     display = "Description P 50 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Description P 50 Length Byte
+-- ***********************************************************************
+-- Description P 50 Length Byte: Count of characters in Description P 50
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte = {}
 
 -- Size: Description P 50 Length Byte
@@ -2380,12 +2515,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte.d
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Description P 62 Characters
+-- ***********************************************************************
+-- Description P 62 Characters: A Description of the instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_characters = {}
 
 -- Size: Description P 62 Characters
@@ -2424,12 +2561,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_characters.di
     display = "Description P 62 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Description P 62 Length Byte
+-- ***********************************************************************
+-- Description P 62 Length Byte: Count of characters in Description P 62
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte = {}
 
 -- Size: Description P 62 Length Byte
@@ -2450,12 +2589,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte.d
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Display Name Characters
+-- ***********************************************************************
+-- Display Name Characters: This field allows the exchange to indicate how an instrument should be
+-- presented.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_characters = {}
 
 -- Size: Display Name Characters
@@ -2494,12 +2636,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_characters.dissec
     display = "Display Name Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Display Name Length Byte
+-- ***********************************************************************
+-- Display Name Length Byte: Count of characters in Display Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte = {}
 
 -- Size: Display Name Length Byte
@@ -2520,12 +2664,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Display Sequence
+-- ***********************************************************************
+-- Display Sequence: Display sequence number of this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence = {}
 
 -- Size: Display Sequence
@@ -2546,12 +2692,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Encrypted Password
+-- ***********************************************************************
+-- Encrypted Password: Length of the encrypted password in the first 4 bytes, then the password
+-- encrypted with the session public key.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.encrypted_password = {}
 
 -- Size: Encrypted Password
@@ -2572,12 +2721,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.encrypted_password.dissect = f
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.encrypted_password.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.encrypted_password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.encrypted_password, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.encrypted_password, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Error Number
+-- ***********************************************************************
+-- Error Number: This is the error number of the associated error message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number = {}
 
 -- Size: Error Number
@@ -2689,12 +2840,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.error_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.error_number, range, value, display)
 
   return offset + length, value
 end
 
--- Failure Notice Identifier
+-- ***********************************************************************
+-- Failure Notice Identifier: Identifier to identify if a market shard has failed or recovered.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier = {}
 
 -- Size: Failure Notice Identifier
@@ -2720,12 +2873,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.failure_notice_identifier, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.failure_notice_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- First Trade Reference Characters
+-- ***********************************************************************
+-- First Trade Reference Characters: Indicates the reference number of the first trade on this
+-- instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_characters = {}
 
 -- Size: First Trade Reference Characters
@@ -2764,12 +2920,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_characte
     display = "First Trade Reference Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference_characters, range, value, display)
 
   return offset + length, value
 end
 
--- First Trade Reference Length Byte
+-- ***********************************************************************
+-- First Trade Reference Length Byte: Count of characters in First Trade Reference
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_byte = {}
 
 -- Size: First Trade Reference Length Byte
@@ -2790,12 +2948,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- From Sequence
+-- ***********************************************************************
+-- From Sequence: From this sequence number.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence = {}
 
 -- Size: From Sequence
@@ -2816,12 +2976,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.from_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.from_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Future Anonymous
+-- ***********************************************************************
+-- Future Anonymous: Indicates if the futures on this contract are anonymously traded.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous = {}
 
 -- Size: Future Anonymous
@@ -2842,12 +3004,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_anonymous, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_anonymous, range, value, display)
 
   return offset + length, value
 end
 
--- Future Fee Sequence
+-- ***********************************************************************
+-- Future Fee Sequence: Fee Sequence Number which defines the fee structure for future deals on this
+-- instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_fee_sequence = {}
 
 -- Size: Future Fee Sequence
@@ -2868,12 +3033,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_fee_sequence.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_fee_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_fee_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_fee_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_fee_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Good Till Cancelled Allowed
+-- ***********************************************************************
+-- Good Till Cancelled Allowed: Indicates whether Good Till Cancelled (GTC) order instructions are
+-- allowed.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.good_till_cancelled_allowed = {}
 
 -- Size: Good Till Cancelled Allowed
@@ -2894,12 +3062,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.good_till_cancelled_allowed.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.good_till_cancelled_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.good_till_cancelled_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.good_till_cancelled_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.good_till_cancelled_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Group Description Characters
+-- ***********************************************************************
+-- Group Description Characters: Indicates the group make up for this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_characters = {}
 
 -- Size: Group Description Characters
@@ -2938,12 +3108,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_characters.d
     display = "Group Description Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Group Description Length Byte
+-- ***********************************************************************
+-- Group Description Length Byte: Count of characters in Group Description
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte = {}
 
 -- Size: Group Description Length Byte
@@ -2964,12 +3136,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte.
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Group Margin
+-- ***********************************************************************
+-- Group Margin: Indicates the group margin applicable for this instrument when part of a group.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin = {}
 
 -- Size: Group Margin
@@ -2990,12 +3164,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_margin, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_margin, range, value, display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: High price for security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.high = {}
 
 -- Size: High
@@ -3016,12 +3192,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.high.dissect = function(buffer
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.high.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.high, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The high for the day on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price = {}
 
 -- Size: High Price
@@ -3042,12 +3220,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.high_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Hold Over Orders Allowed
+-- ***********************************************************************
+-- Hold Over Orders Allowed: Indicates if hold over orders can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed = {}
 
 -- Size: Hold Over Orders Allowed
@@ -3068,12 +3248,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.hold_over_orders_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.hold_over_orders_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Holiday Sequence
+-- ***********************************************************************
+-- Holiday Sequence: Holiday sequence number.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence = {}
 
 -- Size: Holiday Sequence
@@ -3094,12 +3276,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Hours
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours = {}
 
 -- Size: Hours
@@ -3120,12 +3304,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours.dissect = function(buffe
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.hours, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.hours, range, value, display)
 
   return offset + length, value
 end
 
--- Ice Berg Orders Allowed
+-- ***********************************************************************
+-- Ice Berg Orders Allowed: Indicates if ice berg orders can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed = {}
 
 -- Size: Ice Berg Orders Allowed
@@ -3146,12 +3332,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.ice_berg_orders_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.ice_berg_orders_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Id Market
+-- ***********************************************************************
+-- Id Market: Identifier of the market.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market = {}
 
 -- Size: Id Market
@@ -3172,12 +3360,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.id_market, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.id_market, range, value, display)
 
   return offset + length, value
 end
 
--- Identifier Prefix B 4
+-- ***********************************************************************
+-- Identifier Prefix B 4: Identifies the type of the contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4 = {}
 
 -- Size: Identifier Prefix B 4
@@ -3198,12 +3388,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_b_4, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_b_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Identifier Prefix C 1
+-- ***********************************************************************
+-- Identifier Prefix C 1: Indicates the identifier prefix to use on contract definitions.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1 = {}
 
 -- Size: Identifier Prefix C 1
@@ -3224,12 +3416,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_c_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_c_1, range, value, display)
 
   return offset + length, value
 end
 
--- Identifier Prefix I 4
+-- ***********************************************************************
+-- Identifier Prefix I 4: Defines the asset class of the contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4 = {}
 
 -- Size: Identifier Prefix I 4
@@ -3250,12 +3444,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_i_4, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.identifier_prefix_i_4, range, value, display)
 
   return offset + length, value
 end
 
--- Index Data Sequence
+-- ***********************************************************************
+-- Index Data Sequence: Indicates the sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence = {}
 
 -- Size: Index Data Sequence
@@ -3276,12 +3472,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_data_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_data_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Index Instrument Sequence
+-- ***********************************************************************
+-- Index Instrument Sequence: Indicates the sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence = {}
 
 -- Size: Index Instrument Sequence
@@ -3302,12 +3500,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_instrument_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_instrument_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Index Price
+-- ***********************************************************************
+-- Index Price: Indicates the current price of the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price = {}
 
 -- Size: Index Price
@@ -3328,12 +3528,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_price, range, value, display)
 
   return offset + length, value
 end
 
--- Index Sequence Number Characters
+-- ***********************************************************************
+-- Index Sequence Number Characters: Indicates the sequence number of the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_characters = {}
 
 -- Size: Index Sequence Number Characters
@@ -3372,12 +3574,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_characte
     display = "Index Sequence Number Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Index Sequence Number Length Byte
+-- ***********************************************************************
+-- Index Sequence Number Length Byte: Count of characters in Index Sequence Number
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_byte = {}
 
 -- Size: Index Sequence Number Length Byte
@@ -3398,12 +3602,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Indicates the value of the index at the indicated date.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value = {}
 
 -- Size: Index Value
@@ -3424,12 +3630,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Indices Code Characters
+-- ***********************************************************************
+-- Indices Code Characters: Indicates the short code for this index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_characters = {}
 
 -- Size: Indices Code Characters
@@ -3468,12 +3676,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_characters.dissec
     display = "Indices Code Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Indices Code Length Byte
+-- ***********************************************************************
+-- Indices Code Length Byte: Count of characters in Indices Code
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte = {}
 
 -- Size: Indices Code Length Byte
@@ -3494,12 +3704,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Indices Description Characters
+-- ***********************************************************************
+-- Indices Description Characters: Provides a description for the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_characters = {}
 
 -- Size: Indices Description Characters
@@ -3538,12 +3750,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_characters
     display = "Indices Description Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Indices Description Length Byte
+-- ***********************************************************************
+-- Indices Description Length Byte: Count of characters in Indices Description
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byte = {}
 
 -- Size: Indices Description Length Byte
@@ -3564,12 +3778,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byt
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Indices Sequence
+-- ***********************************************************************
+-- Indices Sequence: Indicates the index sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence = {}
 
 -- Size: Indices Sequence
@@ -3590,12 +3806,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Information Or Error Indicator
+-- ***********************************************************************
+-- Information Or Error Indicator: 0 - information message, 1 - error message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator = {}
 
 -- Size: Information Or Error Indicator
@@ -3621,12 +3839,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.information_or_error_indicator, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.information_or_error_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Margin
+-- ***********************************************************************
+-- Initial Margin: Indicates the initial margin requirement for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin = {}
 
 -- Size: Initial Margin
@@ -3647,12 +3867,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.initial_margin, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.initial_margin, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group Sequence
+-- ***********************************************************************
+-- Instrument Group Sequence: Group Sequence Number to which this instrument belongs to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence = {}
 
 -- Size: Instrument Group Sequence
@@ -3673,12 +3895,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_group_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_group_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Name B 5
+-- ***********************************************************************
+-- Instrument Name B 5: The short name of the instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5 = {}
 
 -- Size: Instrument Name B 5
@@ -3699,12 +3923,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_b_5, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_b_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Instrument Name P 5 Characters
+-- ***********************************************************************
+-- Instrument Name P 5 Characters: Defines the instrument which represents this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_characters = {}
 
 -- Size: Instrument Name P 5 Characters
@@ -3743,12 +3969,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_characters
     display = "Instrument Name P 5 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Name P 5 Length Byte
+-- ***********************************************************************
+-- Instrument Name P 5 Length Byte: Count of characters in Instrument Name P 5
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byte = {}
 
 -- Size: Instrument Name P 5 Length Byte
@@ -3769,12 +3997,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byt
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Sequence
+-- ***********************************************************************
+-- Instrument Sequence: Instrument sequence number.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence = {}
 
 -- Size: Instrument Sequence
@@ -3795,12 +4025,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Code Characters
+-- ***********************************************************************
+-- Instrument Type Code Characters: Indicates the instrument type code.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_characters = {}
 
 -- Size: Instrument Type Code Characters
@@ -3839,12 +4071,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_character
     display = "Instrument Type Code Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Code Length Byte
+-- ***********************************************************************
+-- Instrument Type Code Length Byte: Count of characters in Instrument Type Code
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_byte = {}
 
 -- Size: Instrument Type Code Length Byte
@@ -3865,12 +4099,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_by
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Name Characters
+-- ***********************************************************************
+-- Instrument Type Name Characters: A description of the instrument type.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_characters = {}
 
 -- Size: Instrument Type Name Characters
@@ -3909,12 +4145,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_character
     display = "Instrument Type Name Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Name Length Byte
+-- ***********************************************************************
+-- Instrument Type Name Length Byte: Count of characters in Instrument Type Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_byte = {}
 
 -- Size: Instrument Type Name Length Byte
@@ -3935,12 +4173,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_by
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Number C 1
+-- ***********************************************************************
+-- Instrument Type Number C 1: Instrument type number which defines the class of instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1 = {}
 
 -- Size: Instrument Type Number C 1
@@ -3961,12 +4201,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_number_c_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_number_c_1, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Number I 4
+-- ***********************************************************************
+-- Instrument Type Number I 4: A unique number for this instrument type.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4 = {}
 
 -- Size: Instrument Type Number I 4
@@ -3987,12 +4229,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_number_i_4, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_number_i_4, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type Sequence
+-- ***********************************************************************
+-- Instrument Type Sequence: Sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence = {}
 
 -- Size: Instrument Type Sequence
@@ -4013,12 +4257,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Is Delta Option
+-- ***********************************************************************
+-- Is Delta Option: For option contracts, indicates if this is a Delta Neutral Option strategy.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option = {}
 
 -- Size: Is Delta Option
@@ -4039,12 +4285,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_delta_option, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_delta_option, range, value, display)
 
   return offset + length, value
 end
 
--- Is Early Close
+-- ***********************************************************************
+-- Is Early Close: Indicates if this day is when the market will close early.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close = {}
 
 -- Size: Is Early Close
@@ -4065,12 +4313,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_early_close, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_early_close, range, value, display)
 
   return offset + length, value
 end
 
--- Is Futures Close Out
+-- ***********************************************************************
+-- Is Futures Close Out: Indicates if this day is a futures close out day.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out = {}
 
 -- Size: Is Futures Close Out
@@ -4091,12 +4341,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_futures_close_out, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_futures_close_out, range, value, display)
 
   return offset + length, value
 end
 
--- Is Successful
+-- ***********************************************************************
+-- Is Successful: Indicates if the login was successful or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful = {}
 
 -- Size: Is Successful
@@ -4117,12 +4369,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_successful, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.is_successful, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code Characters
+-- ***********************************************************************
+-- Isin Code Characters: ISIN number of the instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_characters = {}
 
 -- Size: Isin Code Characters
@@ -4161,12 +4415,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_characters.dissect =
     display = "Isin Code Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code Length Byte
+-- ***********************************************************************
+-- Isin Code Length Byte: Count of characters in Isin Code
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte = {}
 
 -- Size: Isin Code Length Byte
@@ -4187,12 +4443,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Last Chunk
+-- ***********************************************************************
+-- Last Chunk: Indicates if this 99 message contains the last chunk of compressed data.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk = {}
 
 -- Size: Last Chunk
@@ -4213,12 +4471,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_chunk, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_chunk, range, value, display)
 
   return offset + length, value
 end
 
--- Last Dealt Price
+-- ***********************************************************************
+-- Last Dealt Price: Last traded price for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price = {}
 
 -- Size: Last Dealt Price
@@ -4239,12 +4499,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_dealt_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_dealt_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Order Buy Sell
+-- ***********************************************************************
+-- Last Order Buy Sell: Last action on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell = {}
 
 -- Size: Last Order Buy Sell
@@ -4265,12 +4527,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_buy_sell, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Last Order Price
+-- ***********************************************************************
+-- Last Order Price: Last price bid on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price = {}
 
 -- Size: Last Order Price
@@ -4291,12 +4555,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Order Qty
+-- ***********************************************************************
+-- Last Order Qty: Last quantity bid on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty = {}
 
 -- Size: Last Order Qty
@@ -4317,12 +4583,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_qty, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Piece Of Chunk
+-- ***********************************************************************
+-- Last Piece Of Chunk: Not used for request.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk = {}
 
 -- Size: Last Piece Of Chunk
@@ -4343,12 +4611,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_piece_of_chunk, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_piece_of_chunk, range, value, display)
 
   return offset + length, value
 end
 
--- Last Traded Quantity
+-- ***********************************************************************
+-- Last Traded Quantity: Last traded quantity.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity = {}
 
 -- Size: Last Traded Quantity
@@ -4369,12 +4639,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_traded_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Length Check
+-- ***********************************************************************
+-- Length Check: XOR of bytes 2 and 3
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check = {}
 
 -- Size: Length Check
@@ -4395,12 +4667,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.length_check, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.length_check, range, value, display)
 
   return offset + length, value
 end
 
--- Linked To Floating Rate
+-- ***********************************************************************
+-- Linked To Floating Rate: Indicates if this bond is linked to a floating rate.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate = {}
 
 -- Size: Linked To Floating Rate
@@ -4426,12 +4700,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.linked_to_floating_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.linked_to_floating_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Indicates if a full lot size is applicable to this contract, otherwise 1.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size = {}
 
 -- Size: Lot Size
@@ -4452,12 +4728,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size.dissect = function(bu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: Low price for a security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.low = {}
 
 -- Size: Low
@@ -4478,12 +4756,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.low.dissect = function(buffer,
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.low.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.low, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The low for the day on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price = {}
 
 -- Size: Low Price
@@ -4504,12 +4784,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.low_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalisation
+-- ***********************************************************************
+-- Market Capitalisation: Indicates the total market cap for this index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation = {}
 
 -- Size: Market Capitalisation
@@ -4530,12 +4812,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_capitalisation, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_capitalisation, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization
+-- ***********************************************************************
+-- Market Capitalization: Indicates the market capitalization of the index at the indicated date.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization = {}
 
 -- Size: Market Capitalization
@@ -4556,12 +4840,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_capitalization, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Market Number C 1
+-- ***********************************************************************
+-- Market Number C 1: Market Number on which this instrument trades.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1 = {}
 
 -- Size: Market Number C 1
@@ -4582,12 +4868,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_number_c_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_number_c_1, range, value, display)
 
   return offset + length, value
 end
 
--- Market Number I 4
+-- ***********************************************************************
+-- Market Number I 4: Indicates the market number on which an announcement was generated.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4 = {}
 
 -- Size: Market Number I 4
@@ -4608,12 +4896,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_number_i_4, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_number_i_4, range, value, display)
 
   return offset + length, value
 end
 
--- Market Shard Global Sequence Number
+-- ***********************************************************************
+-- Market Shard Global Sequence Number: Global sequence number for re-request message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_number = {}
 
 -- Size: Market Shard Global Sequence Number
@@ -4634,12 +4924,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_n
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_global_sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_global_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Market Shard Number C 1
+-- ***********************************************************************
+-- Market Shard Number C 1: Indicates the market subset on which this instrument is listed.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1 = {}
 
 -- Size: Market Shard Number C 1
@@ -4660,12 +4952,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_number_c_1, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_number_c_1, range, value, display)
 
   return offset + length, value
 end
 
--- Market Shard Number I 4
+-- ***********************************************************************
+-- Market Shard Number I 4: Indicates the market shard number on which you would like to re-request
+-- data from.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_i_4 = {}
 
 -- Size: Market Shard Number I 4
@@ -4686,12 +4981,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_i_4.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_i_4.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_i_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_number_i_4, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_shard_number_i_4, range, value, display)
 
   return offset + length, value
 end
 
--- Master Member Sequence
+-- ***********************************************************************
+-- Master Member Sequence: Member sequence of the master member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence = {}
 
 -- Size: Master Member Sequence
@@ -4712,12 +5009,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.master_member_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.master_member_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Max Change
+-- ***********************************************************************
+-- Max Change: Percentage of the maximum change from the last traded price allowed.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change = {}
 
 -- Size: Max Change
@@ -4738,12 +5037,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_change, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_change, range, value, display)
 
   return offset + length, value
 end
 
--- Max Days Move
+-- ***********************************************************************
+-- Max Days Move: Value of the maximum change from the opening price allowed.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move = {}
 
 -- Size: Max Days Move
@@ -4764,12 +5065,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_days_move, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_days_move, range, value, display)
 
   return offset + length, value
 end
 
--- Max Gap
+-- ***********************************************************************
+-- Max Gap: Maximum gap between the current value and upper and lower bound as a percentage.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap = {}
 
 -- Size: Max Gap
@@ -4790,12 +5093,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_gap, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.max_gap, range, value, display)
 
   return offset + length, value
 end
 
--- Member Code P 5 Characters
+-- ***********************************************************************
+-- Member Code P 5 Characters: Member code for this member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_characters = {}
 
 -- Size: Member Code P 5 Characters
@@ -4834,12 +5139,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_characters.dis
     display = "Member Code P 5 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Member Code P 5 Length Byte
+-- ***********************************************************************
+-- Member Code P 5 Length Byte: Count of characters in Member Code P 5
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte = {}
 
 -- Size: Member Code P 5 Length Byte
@@ -4860,12 +5167,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Member Code P 6 Characters
+-- ***********************************************************************
+-- Member Code P 6 Characters: Member code of affiliated member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_characters = {}
 
 -- Size: Member Code P 6 Characters
@@ -4904,12 +5213,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_characters.dis
     display = "Member Code P 6 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Member Code P 6 Length Byte
+-- ***********************************************************************
+-- Member Code P 6 Length Byte: Count of characters in Member Code P 6
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte = {}
 
 -- Size: Member Code P 6 Length Byte
@@ -4930,12 +5241,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Member Sequence
+-- ***********************************************************************
+-- Member Sequence: Member sequence of this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence = {}
 
 -- Size: Member Sequence
@@ -4956,12 +5269,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category Type
+-- ***********************************************************************
+-- Message Category Type: Indicates the filter for this news message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type = {}
 
 -- Size: Message Category Type
@@ -4988,12 +5303,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category Value Characters
+-- ***********************************************************************
+-- Message Category Value Characters: Indicates the value which is associated with the category
+-- type.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_characters = {}
 
 -- Size: Message Category Value Characters
@@ -5032,12 +5350,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_charact
     display = "Message Category Value Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category Value Length Byte
+-- ***********************************************************************
+-- Message Category Value Length Byte: Count of characters in Message Category Value
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_byte = {}
 
 -- Size: Message Category Value Length Byte
@@ -5058,12 +5378,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Message length, not including the 4 byte transport header
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length = {}
 
 -- Size: Message Length
@@ -5084,12 +5406,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_length, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message P 250 Characters
+-- ***********************************************************************
+-- Message P 250 Characters: A Description of the error.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_characters = {}
 
 -- Size: Message P 250 Characters
@@ -5128,12 +5452,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_characters.disse
     display = "Message P 250 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Message P 250 Length Byte
+-- ***********************************************************************
+-- Message P 250 Length Byte: Count of characters in Message P 250
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte = {}
 
 -- Size: Message P 250 Length Byte
@@ -5154,12 +5480,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Message P 255 Characters
+-- ***********************************************************************
+-- Message P 255 Characters: Indicates the text for this segment of the news message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_characters = {}
 
 -- Size: Message P 255 Characters
@@ -5198,12 +5526,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_characters.disse
     display = "Message P 255 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Message P 255 Length Byte
+-- ***********************************************************************
+-- Message P 255 Length Byte: Count of characters in Message P 255
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte = {}
 
 -- Size: Message P 255 Length Byte
@@ -5224,12 +5554,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Price
+-- ***********************************************************************
+-- Mid Price: Mid price for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price = {}
 
 -- Size: Mid Price
@@ -5250,12 +5582,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.mid_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum All Or Nothing Quantity
+-- ***********************************************************************
+-- Minimum All Or Nothing Quantity: Indicates the minimum quantity allowed for all or nothing
+-- orders.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_all_or_nothing_quantity = {}
 
 -- Size: Minimum All Or Nothing Quantity
@@ -5276,12 +5611,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_all_or_nothing_quantit
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_all_or_nothing_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_all_or_nothing_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Iceberg Quantity
+-- ***********************************************************************
+-- Minimum Iceberg Quantity: Indicates the minimum quantity for iceberg orders.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity = {}
 
 -- Size: Minimum Iceberg Quantity
@@ -5302,12 +5639,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_iceberg_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_iceberg_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Initiation Fee
+-- ***********************************************************************
+-- Minimum Initiation Fee: Fee applied for the first trade on this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee = {}
 
 -- Size: Minimum Initiation Fee
@@ -5328,12 +5667,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_initiation_fee, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_initiation_fee, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Valid Bid Volume Off Screen
+-- ***********************************************************************
+-- Minimum Valid Bid Volume Off Screen: Indicates the minimum unmatched trade quantity which can be
+-- submitted off screen.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen = {}
 
 -- Size: Minimum Valid Bid Volume Off Screen
@@ -5354,12 +5696,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_s
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Valid Bid Volume Off Screen Options
+-- ***********************************************************************
+-- Minimum Valid Bid Volume Off Screen Options: Indicates the minimum unmatched trade quantity which
+-- can be submitted off screen for options.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options = {}
 
 -- Size: Minimum Valid Bid Volume Off Screen Options
@@ -5380,12 +5725,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_s
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen_options, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen_options, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Valid Bid Volume On Screen
+-- ***********************************************************************
+-- Minimum Valid Bid Volume On Screen: Indicates the minimum order quantity which can be submitted
+-- on screen.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen = {}
 
 -- Size: Minimum Valid Bid Volume On Screen
@@ -5406,12 +5754,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_sc
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Valid Bid Volume On Screen Options
+-- ***********************************************************************
+-- Minimum Valid Bid Volume On Screen Options: Indicates the minimum order quantity which can be
+-- submitted on screen for options.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options = {}
 
 -- Size: Minimum Valid Bid Volume On Screen Options
@@ -5432,12 +5783,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_sc
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen_options, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen_options, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minutes
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes = {}
 
 -- Size: Minutes
@@ -5458,12 +5811,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minutes, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.minutes, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Month
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.month = {}
 
 -- Size: Month
@@ -5484,12 +5839,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.month.dissect = function(buffe
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.month.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.month, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- New Password
+-- ***********************************************************************
+-- New Password: New password if the user requires to change their password.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password = {}
 
 -- Size: New Password
@@ -5510,12 +5867,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.new_password, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.new_password, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- News Number
+-- ***********************************************************************
+-- News Number: Indicates the number associated to this News message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number = {}
 
 -- Size: News Number
@@ -5536,12 +5895,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.news_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.news_number, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal
+-- ***********************************************************************
+-- Nominal: Nominal in which this instrument is issued.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal = {}
 
 -- Size: Nominal
@@ -5562,12 +5923,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.nominal, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.nominal, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Divisor
+-- ***********************************************************************
+-- Nominal Divisor: For bond instruments, indicates what divisor should be applied when representing
+-- a quantity as nominal.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal_divisor = {}
 
 -- Size: Nominal Divisor
@@ -5588,12 +5952,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal_divisor.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal_divisor.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal_divisor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.nominal_divisor, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.nominal_divisor, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Days In A Year
+-- ***********************************************************************
+-- Number Of Days In A Year: Indicates the number of days in a year to be used in pricing.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year = {}
 
 -- Size: Number Of Days In A Year
@@ -5614,12 +5980,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_days_in_a_year, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_days_in_a_year, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Depth
+-- ***********************************************************************
+-- Number Of Depth: Number of depth available on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth = {}
 
 -- Size: Number Of Depth
@@ -5640,12 +6008,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_depth, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Unique Members
+-- ***********************************************************************
+-- Number Of Unique Members: The number of member codes that is affiliated with this member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members = {}
 
 -- Size: Number Of Unique Members
@@ -5666,12 +6036,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_unique_members, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.number_of_unique_members, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot
+-- ***********************************************************************
+-- Odd Lot: Indicates if there is an odd lot depth available on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot = {}
 
 -- Size: Odd Lot
@@ -5692,12 +6064,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.odd_lot, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.odd_lot, range, value, display)
 
   return offset + length, value
 end
 
--- On Screen
+-- ***********************************************************************
+-- On Screen: Indicates if this instrument is tradable or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen = {}
 
 -- Size: On Screen
@@ -5718,12 +6092,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.on_screen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.on_screen, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Market capitalization per security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest = {}
 
 -- Size: Open Interest
@@ -5744,12 +6120,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.open_interest, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: Trade price when the market opens.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price = {}
 
 -- Size: Open Price
@@ -5770,12 +6148,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.open_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Indicates the opening price of the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price = {}
 
 -- Size: Opening Price
@@ -5796,12 +6176,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Anonymous
+-- ***********************************************************************
+-- Option Anonymous: Indicates if the options on this contract are anonymously traded.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous = {}
 
 -- Size: Option Anonymous
@@ -5822,12 +6204,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_anonymous, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_anonymous, range, value, display)
 
   return offset + length, value
 end
 
--- Option Fee Sequence
+-- ***********************************************************************
+-- Option Fee Sequence: Fee Sequence Number which defines the fee structure for option deals on this
+-- instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_fee_sequence = {}
 
 -- Size: Option Fee Sequence
@@ -5848,12 +6233,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_fee_sequence.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_fee_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_fee_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_fee_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_fee_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Option Lot Size
+-- ***********************************************************************
+-- Option Lot Size: Indicates if a full lot size is applicable to option contracts, otherwise 1.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size = {}
 
 -- Size: Option Lot Size
@@ -5874,12 +6261,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_lot_size, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Option Premium Format Decimal Places
+-- ***********************************************************************
+-- Option Premium Format Decimal Places: Indicates the format of the premiums at which option deals
+-- are recorded at.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_premium_format_decimal_places = {}
 
 -- Size: Option Premium Format Decimal Places
@@ -5900,12 +6290,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_premium_format_decimal_
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_premium_format_decimal_places.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_premium_format_decimal_places.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_premium_format_decimal_places, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_premium_format_decimal_places, range, value, display)
 
   return offset + length, value
 end
 
--- Options Allowed
+-- ***********************************************************************
+-- Options Allowed: Indicates if options are traded on this contract or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed = {}
 
 -- Size: Options Allowed
@@ -5926,12 +6318,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Options Exercise Cost
+-- ***********************************************************************
+-- Options Exercise Cost: Indicates either the percentage or amount which an option will be
+-- considered in the money.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_cost = {}
 
 -- Size: Options Exercise Cost
@@ -5952,12 +6347,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_cost.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_cost.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_cost.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_exercise_cost, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_exercise_cost, range, value, display)
 
   return offset + length, value
 end
 
--- Options Exercise Is Percentage
+-- ***********************************************************************
+-- Options Exercise Is Percentage: Indicates of this instrument uses a percentage based option
+-- exercise points system or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_is_percentage = {}
 
 -- Size: Options Exercise Is Percentage
@@ -5978,12 +6376,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_is_percentage
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_is_percentage.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_is_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_exercise_is_percentage, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.options_exercise_is_percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Physical Settlement
+-- ***********************************************************************
+-- Physical Settlement: Indicates if this instrument is physically settled, or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement = {}
 
 -- Size: Physical Settlement
@@ -6004,12 +6404,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.physical_settlement, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.physical_settlement, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Balance
+-- ***********************************************************************
+-- Previous Balance: Indicates the previous days shares in issue.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance = {}
 
 -- Size: Previous Balance
@@ -6030,12 +6432,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_balance, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_balance, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Close Price
+-- ***********************************************************************
+-- Previous Close Price: The previous business days closing price for the security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price = {}
 
 -- Size: Previous Close Price
@@ -6056,12 +6460,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_close_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Closing Price
+-- ***********************************************************************
+-- Previous Closing Price: Previous day closing price.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price = {}
 
 -- Size: Previous Closing Price
@@ -6082,12 +6488,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_closing_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Value
+-- ***********************************************************************
+-- Previous Value: Indicates the previous value of the shares in issue.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value = {}
 
 -- Size: Previous Value
@@ -6108,12 +6516,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_value, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of on the traded order.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price = {}
 
 -- Size: Price
@@ -6134,12 +6544,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price.dissect = function(buffe
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Format Decimal Places
+-- ***********************************************************************
+-- Price Format Decimal Places: Indicates the format of the price at which deals are recorded at.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places = {}
 
 -- Size: Price Format Decimal Places
@@ -6160,12 +6572,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_format_decimal_places, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_format_decimal_places, range, value, display)
 
   return offset + length, value
 end
 
--- Price Interval
+-- ***********************************************************************
+-- Price Interval: Indicates in what intervals prices can be quoted.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval = {}
 
 -- Size: Price Interval
@@ -6186,12 +6600,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_interval, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Price Multiplier
+-- ***********************************************************************
+-- Price Multiplier: Indicates the unit size for bonds when calculating the consideration.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier = {}
 
 -- Size: Price Multiplier
@@ -6212,12 +6628,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_multiplier, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Price Rate
+-- ***********************************************************************
+-- Price Rate: 'P' for Price or 'R' for Rate.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate = {}
 
 -- Size: Price Rate
@@ -6243,12 +6661,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Proprietary Trading Allowed
+-- ***********************************************************************
+-- Proprietary Trading Allowed: Indicates if the instrument allows orders to be placed directly on
+-- the brokers code.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.proprietary_trading_allowed = {}
 
 -- Size: Proprietary Trading Allowed
@@ -6269,12 +6690,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.proprietary_trading_allowed.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.proprietary_trading_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.proprietary_trading_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.proprietary_trading_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.proprietary_trading_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity D 8
+-- ***********************************************************************
+-- Quantity D 8: The quantity on the traded order.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8 = {}
 
 -- Size: Quantity D 8
@@ -6295,12 +6718,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_d_8, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_d_8, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity I 2
+-- ***********************************************************************
+-- Quantity I 2: Number of contracts to unsubscribe from.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2 = {}
 
 -- Size: Quantity I 2
@@ -6321,12 +6746,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_i_2, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_i_2, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity I 8
+-- ***********************************************************************
+-- Quantity I 8: Quantity of instrument at time.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8 = {}
 
 -- Size: Quantity I 8
@@ -6347,12 +6774,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8.dissect = functio
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_i_8, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_i_8, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Size
+-- ***********************************************************************
+-- Quantity Tick Size: Indicates the interval in which quantities are allowed to be submitted.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size = {}
 
 -- Size: Quantity Tick Size
@@ -6373,12 +6802,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size.dissect = f
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_tick_size, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quantity_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Format Decimal Places
+-- ***********************************************************************
+-- Quote Format Decimal Places: Indicates the format of the prices quoted on screen for live
+-- trading.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quote_format_decimal_places = {}
 
 -- Size: Quote Format Decimal Places
@@ -6399,12 +6831,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quote_format_decimal_places.di
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quote_format_decimal_places.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.quote_format_decimal_places.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quote_format_decimal_places, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.quote_format_decimal_places, range, value, display)
 
   return offset + length, value
 end
 
--- Re Request
+-- ***********************************************************************
+-- Re Request: Indicates if this is a re-request for data.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request = {}
 
 -- Size: Re Request
@@ -6425,12 +6859,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.re_request, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.re_request, range, value, display)
 
   return offset + length, value
 end
 
--- Redemption Value
+-- ***********************************************************************
+-- Redemption Value: Indicates the percentage of the bond which is redeemed on this date.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value = {}
 
 -- Size: Redemption Value
@@ -6451,12 +6887,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.redemption_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.redemption_value, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Inflation Rate
+-- ***********************************************************************
+-- Reference Inflation Rate: Used to specify a reference inflation rate.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate = {}
 
 -- Size: Reference Inflation Rate
@@ -6477,12 +6915,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_inflation_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_inflation_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Message Type Characters
+-- ***********************************************************************
+-- Reference Message Type Characters: Indicates the message type of the incoming message this reject
+-- is in response to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_characters = {}
 
 -- Size: Reference Message Type Characters
@@ -6521,12 +6962,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_charact
     display = "Reference Message Type Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Message Type Length Byte
+-- ***********************************************************************
+-- Reference Message Type Length Byte: Count of characters in Reference Message Type
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_byte = {}
 
 -- Size: Reference Message Type Length Byte
@@ -6547,12 +6990,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Sequence Number
+-- ***********************************************************************
+-- Reference Sequence Number: Indicates the sequence number of the failed message to which this
+-- reject is in response to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_sequence_number = {}
 
 -- Size: Reference Sequence Number
@@ -6573,12 +7019,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_sequence_number.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_sequence_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reminder Only
+-- ***********************************************************************
+-- Reminder Only: Indicates if this item is only a reminder.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only = {}
 
 -- Size: Reminder Only
@@ -6599,12 +7047,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reminder_only, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reminder_only, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for internal use.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -6625,12 +7075,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rfq Allowed
+-- ***********************************************************************
+-- Rfq Allowed: Indicates if RFQs can be processed on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed = {}
 
 -- Size: Rfq Allowed
@@ -6651,12 +7103,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.rfq_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.rfq_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Rpve
+-- ***********************************************************************
+-- Rpve: Range Price Volatility Effect for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve = {}
 
 -- Size: Rpve
@@ -6677,12 +7131,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve.dissect = function(buffer
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.rpve, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.rpve, range, value, display)
 
   return offset + length, value
 end
 
--- Second Date Sequence
+-- ***********************************************************************
+-- Second Date Sequence: Secondary dates sequence number for spread instruments.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence = {}
 
 -- Size: Second Date Sequence
@@ -6703,12 +7159,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_date_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_date_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Second Instrument Sequence
+-- ***********************************************************************
+-- Second Instrument Sequence: Secondary instrument sequence number for split / switch instruments.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence = {}
 
 -- Size: Second Instrument Sequence
@@ -6729,12 +7187,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_instrument_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_instrument_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Second Unused 4
+-- ***********************************************************************
+-- Second Unused 4: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4 = {}
 
 -- Size: Second Unused 4
@@ -6755,12 +7215,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_unused_4, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_unused_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Unused 8
+-- ***********************************************************************
+-- Second Unused 8: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8 = {}
 
 -- Size: Second Unused 8
@@ -6781,12 +7243,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_unused_8, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.second_unused_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Secondary Contract Date Sequence
+-- ***********************************************************************
+-- Secondary Contract Date Sequence: Secondary Date Sequence of contract if contract is spread or
+-- split.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_contract_date_sequence = {}
 
 -- Size: Secondary Contract Date Sequence
@@ -6807,12 +7272,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_contract_date_sequen
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_contract_date_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_contract_date_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_contract_date_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_contract_date_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Instrument Name B 5
+-- ***********************************************************************
+-- Secondary Instrument Name B 5: The Short Name of the second instrument traded for split
+-- contracts.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_b_5 = {}
 
 -- Size: Secondary Instrument Name B 5
@@ -6833,12 +7301,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_b_5.
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_b_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_b_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_b_5, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_b_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Secondary Instrument Name P 5 Characters
+-- ***********************************************************************
+-- Secondary Instrument Name P 5 Characters: For strategy type products such as Product spreads,
+-- represents the instrument name of the second leg of the contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_characters = {}
 
 -- Size: Secondary Instrument Name P 5 Characters
@@ -6877,12 +7348,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_
     display = "Secondary Instrument Name P 5 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Instrument Name P 5 Length Byte
+-- ***********************************************************************
+-- Secondary Instrument Name P 5 Length Byte: Count of characters in Secondary Instrument Name P 5
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte = {}
 
 -- Size: Secondary Instrument Name P 5 Length Byte
@@ -6903,12 +7376,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_length_byte, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Seconds
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds = {}
 
 -- Size: Seconds
@@ -6929,12 +7404,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds.dissect = function(buf
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.seconds, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Sector Characters
+-- ***********************************************************************
+-- Sector Characters: Describes a market sector for a security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_characters = {}
 
 -- Size: Sector Characters
@@ -6973,12 +7450,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_characters.dissect = fu
     display = "Sector Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Sector Length Byte
+-- ***********************************************************************
+-- Sector Length Byte: Count of characters in Sector
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte = {}
 
 -- Size: Sector Length Byte
@@ -6999,12 +7478,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte.dissect = f
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type Characters
+-- ***********************************************************************
+-- Security Type Characters: Categorizes securities into their various types.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_characters = {}
 
 -- Size: Security Type Characters
@@ -7043,12 +7524,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_characters.disse
     display = "Security Type Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type Length Byte
+-- ***********************************************************************
+-- Security Type Length Byte: Count of characters in Security Type
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte = {}
 
 -- Size: Security Type Length Byte
@@ -7069,12 +7552,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte.diss
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Segment Number
+-- ***********************************************************************
+-- Segment Number: Indicates the number of this segment.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number = {}
 
 -- Size: Segment Number
@@ -7095,12 +7580,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.segment_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.segment_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Id
+-- ***********************************************************************
+-- Sell Order Id: Active Order ID.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id = {}
 
 -- Size: Sell Order Id
@@ -7121,12 +7608,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_order_id, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Type
+-- ***********************************************************************
+-- Sell Order Type: Order Type (Table 8.3.3).
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type = {}
 
 -- Size: Sell Order Type
@@ -7166,12 +7655,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_order_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Price
+-- ***********************************************************************
+-- Sell Price: Price of ask.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price = {}
 
 -- Size: Sell Price
@@ -7192,12 +7683,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Quantity
+-- ***********************************************************************
+-- Sell Quantity: Quantity of ask.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity = {}
 
 -- Size: Sell Quantity
@@ -7218,12 +7711,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Phantom
+-- ***********************************************************************
+-- Sell Side Phantom: Indicates if this sell element is a phantom.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom = {}
 
 -- Size: Sell Side Phantom
@@ -7244,12 +7739,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_side_phantom, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_side_phantom, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Who Characters
+-- ***********************************************************************
+-- Sell Who Characters: Member asking.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_characters = {}
 
 -- Size: Sell Who Characters
@@ -7288,12 +7785,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_characters.dissect = 
     display = "Sell Who Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Who Length Byte
+-- ***********************************************************************
+-- Sell Who Length Byte: Count of characters in Sell Who
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte = {}
 
 -- Size: Sell Who Length Byte
@@ -7314,12 +7813,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_length_byte, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence Number
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number = {}
 
 -- Size: Sequence Number
@@ -7340,12 +7841,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Server Message Type
+-- ***********************************************************************
+-- Server Message Type: Message number of a message sent by the exchange
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type = {}
 
 -- Size: Server Message Type
@@ -7383,12 +7886,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Days
+-- ***********************************************************************
+-- Settlement Days: Indicates the settlement days applied for the settlement cycle on this
+-- instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_days = {}
 
 -- Size: Settlement Days
@@ -7409,12 +7915,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_days.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_days.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.settlement_days, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.settlement_days, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Margin
+-- ***********************************************************************
+-- Settlement Margin: The settlement margin used for agricultural derivative instruments.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin = {}
 
 -- Size: Settlement Margin
@@ -7435,12 +7943,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.settlement_margin, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.settlement_margin, range, value, display)
 
   return offset + length, value
 end
 
--- Share Holding Percentage Limit
+-- ***********************************************************************
+-- Share Holding Percentage Limit: The allowed share holding percentage any one account can hold.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit = {}
 
 -- Size: Share Holding Percentage Limit
@@ -7461,12 +7971,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.share_holding_percentage_limit, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.share_holding_percentage_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Shares In Issue
+-- ***********************************************************************
+-- Shares In Issue: Indicate the shares in issue.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue = {}
 
 -- Size: Shares In Issue
@@ -7487,12 +7999,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue, range, value, display)
 
   return offset + length, value
 end
 
--- Shares In Issue Sequence
+-- ***********************************************************************
+-- Shares In Issue Sequence: Indicates the sequence number for this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence = {}
 
 -- Size: Shares In Issue Sequence
@@ -7513,12 +8027,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Sor Account Characters
+-- ***********************************************************************
+-- Sor Account Characters: SOR Account Number for the Member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_characters = {}
 
 -- Size: Sor Account Characters
@@ -7557,12 +8073,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_characters.dissect
     display = "Sor Account Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Sor Account Length Byte
+-- ***********************************************************************
+-- Sor Account Length Byte: Count of characters in Sor Account
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte = {}
 
 -- Size: Sor Account Length Byte
@@ -7583,12 +8101,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte.dissec
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Specific Record
+-- ***********************************************************************
+-- Specific Record: Allows the download of a specific record sequence number and onwards.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record = {}
 
 -- Size: Specific Record
@@ -7609,12 +8129,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.specific_record, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.specific_record, range, value, display)
 
   return offset + length, value
 end
 
--- Spot Price
+-- ***********************************************************************
+-- Spot Price: Spot price for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price = {}
 
 -- Size: Spot Price
@@ -7635,12 +8157,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spot_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spot_price, range, value, display)
 
   return offset + length, value
 end
 
--- Spread Margin
+-- ***********************************************************************
+-- Spread Margin: Indicates the spread margin applicable for this expiry in a group.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin = {}
 
 -- Size: Spread Margin
@@ -7661,12 +8185,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin.dissect = functi
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spread_margin, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spread_margin, range, value, display)
 
   return offset + length, value
 end
 
--- Spreads Allowed
+-- ***********************************************************************
+-- Spreads Allowed: Indicates if spreads are traded on this contract or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed = {}
 
 -- Size: Spreads Allowed
@@ -7687,12 +8213,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spreads_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.spreads_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Stack Sequence Number
+-- ***********************************************************************
+-- Stack Sequence Number: Sequence number of this message for a particular contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number = {}
 
 -- Size: Stack Sequence Number
@@ -7713,12 +8241,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.stack_sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.stack_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Start Byte
+-- ***********************************************************************
+-- Start Byte: 255 or FF
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte = {}
 
 -- Size: Start Byte
@@ -7739,12 +8269,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.start_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.start_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Orders Allowed
+-- ***********************************************************************
+-- Stop Orders Allowed: Indicates if stop orders can be used on this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed = {}
 
 -- Size: Stop Orders Allowed
@@ -7765,12 +8297,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.stop_orders_allowed, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.stop_orders_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Strike
+-- ***********************************************************************
+-- Strike: For option contracts, indicates the strike price.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike = {}
 
 -- Size: Strike
@@ -7791,12 +8325,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike.dissect = function(buff
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Interval
+-- ***********************************************************************
+-- Strike Interval: Interval in which new strikes can be loaded.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval = {}
 
 -- Size: Strike Interval
@@ -7817,12 +8353,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_interval, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Interval Off Screen
+-- ***********************************************************************
+-- Strike Interval Off Screen: Interval in which new strikes can be loaded when trading report only.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen = {}
 
 -- Size: Strike Interval Off Screen
@@ -7843,12 +8381,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_interval_off_screen, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_interval_off_screen, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Sequence
+-- ***********************************************************************
+-- Strike Sequence: Strike Sequence of contract if contract is an option.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence = {}
 
 -- Size: Strike Sequence
@@ -7869,12 +8409,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence.dissect = func
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Sequence Number
+-- ***********************************************************************
+-- Strike Sequence Number: The strike sequence number of this record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number = {}
 
 -- Size: Strike Sequence Number
@@ -7895,12 +8437,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Subscribe
+-- ***********************************************************************
+-- Subscribe: Indicates if the user would like to subscribe or unsubscribe from the service.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe = {}
 
 -- Size: Subscribe
@@ -7921,12 +8465,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.subscribe, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.subscribe, range, value, display)
 
   return offset + length, value
 end
 
--- Text P 250 Characters
+-- ***********************************************************************
+-- Text P 250 Characters: The text of the rejection message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_characters = {}
 
 -- Size: Text P 250 Characters
@@ -7965,12 +8511,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_characters.dissect 
     display = "Text P 250 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Text P 250 Length Byte
+-- ***********************************************************************
+-- Text P 250 Length Byte: Count of characters in Text P 250
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte = {}
 
 -- Size: Text P 250 Length Byte
@@ -7991,12 +8539,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte.dissect
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Text P 50 Characters
+-- ***********************************************************************
+-- Text P 50 Characters: Indicates further detail on logon failures and success.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_characters = {}
 
 -- Size: Text P 50 Characters
@@ -8035,12 +8585,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_characters.dissect =
     display = "Text P 50 Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Text P 50 Length Byte
+-- ***********************************************************************
+-- Text P 50 Length Byte: Count of characters in Text P 50
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte = {}
 
 -- Size: Text P 50 Length Byte
@@ -8061,12 +8613,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Third Unused 4
+-- ***********************************************************************
+-- Third Unused 4: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4 = {}
 
 -- Size: Third Unused 4
@@ -8087,12 +8641,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4.dissect = funct
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.third_unused_4, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.third_unused_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- To Sequence
+-- ***********************************************************************
+-- To Sequence: To this sequence number.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence = {}
 
 -- Size: To Sequence
@@ -8113,12 +8669,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.to_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.to_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Segments
+-- ***********************************************************************
+-- Total Number Of Segments: Indicates the number of segments that make up the full news message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments = {}
 
 -- Size: Total Number Of Segments
@@ -8139,12 +8697,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.total_number_of_segments, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.total_number_of_segments, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Specifies the type of trade that took place.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type = {}
 
 -- Size: Trade Type
@@ -8170,12 +8730,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trade_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Anonymous
+-- ***********************************************************************
+-- Trading Anonymous: Indicates if the contract is anonymous or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous = {}
 
 -- Size: Trading Anonymous
@@ -8196,12 +8758,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous.dissect = fu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_anonymous, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_anonymous, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Name Characters
+-- ***********************************************************************
+-- Trading Session Name Characters: Indicates the name of the trading session.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_characters = {}
 
 -- Size: Trading Session Name Characters
@@ -8240,12 +8804,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_character
     display = "Trading Session Name Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Name Length Byte
+-- ***********************************************************************
+-- Trading Session Name Length Byte: Count of characters in Trading Session Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_byte = {}
 
 -- Size: Trading Session Name Length Byte
@@ -8266,12 +8832,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_by
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sequence
+-- ***********************************************************************
+-- Trading Session Sequence: Sequence number of the trading session linked to this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence = {}
 
 -- Size: Trading Session Sequence
@@ -8292,12 +8860,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence.disse
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_sequence, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Uncompressed Length
+-- ***********************************************************************
+-- Uncompressed Length: Length of the decompressed data, ahead of the gzip stream (5.6)
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length = {}
 
 -- Size: Uncompressed Length
@@ -8318,12 +8888,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length.dissect = 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.uncompressed_length, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.uncompressed_length, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Instrument sequence of underlying instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying = {}
 
 -- Size: Underlying
@@ -8344,12 +8916,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.underlying, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Unique Member Number
+-- ***********************************************************************
+-- Unique Member Number: Unique member number of affiliated member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number = {}
 
 -- Size: Unique Member Number
@@ -8370,12 +8944,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number.dissect =
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unique_member_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unique_member_number, range, value, display)
 
   return offset + length, value
 end
 
--- Unused 1
+-- ***********************************************************************
+-- Unused 1: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1 = {}
 
 -- Size: Unused 1
@@ -8396,12 +8972,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.dissect = function(bu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_1, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 12
+-- ***********************************************************************
+-- Unused 12: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12 = {}
 
 -- Size: Unused 12
@@ -8422,12 +9000,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_12, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 17
+-- ***********************************************************************
+-- Unused 17: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17 = {}
 
 -- Size: Unused 17
@@ -8448,12 +9028,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_17, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_17, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 21
+-- ***********************************************************************
+-- Unused 21: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21 = {}
 
 -- Size: Unused 21
@@ -8474,12 +9056,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21.dissect = function(b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_21, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_21, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 4
+-- ***********************************************************************
+-- Unused 4: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4 = {}
 
 -- Size: Unused 4
@@ -8500,12 +9084,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4.dissect = function(bu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_4, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 5
+-- ***********************************************************************
+-- Unused 5: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5 = {}
 
 -- Size: Unused 5
@@ -8526,12 +9112,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5.dissect = function(bu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_5, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Unused 8
+-- ***********************************************************************
+-- Unused 8: Unused
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8 = {}
 
 -- Size: Unused 8
@@ -8552,12 +9140,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8.dissect = function(bu
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_8, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unused_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- User Name Characters
+-- ***********************************************************************
+-- User Name Characters: User name as assigned by the exchange
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_characters = {}
 
 -- Size: User Name Characters
@@ -8591,12 +9181,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_characters.dissect =
 
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_characters.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name_characters, range, value, display)
 
   return offset + length, value
 end
 
--- User Name Length Byte
+-- ***********************************************************************
+-- User Name Length Byte: Count of characters in User Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte = {}
 
 -- Size: User Name Length Byte
@@ -8617,12 +9209,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte.dissect 
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- User Number
+-- ***********************************************************************
+-- User Number: Any user integer, kept by the system and returned unchanged
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number = {}
 
 -- Size: User Number
@@ -8643,12 +9237,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number.dissect = function
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_number, range, value, display)
 
   return offset + length, value
 end
 
--- Validated At Csd
+-- ***********************************************************************
+-- Validated At Csd: Indicates if a balance for trading is validated at the CSD for this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd = {}
 
 -- Size: Validated At Csd
@@ -8669,12 +9265,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd.dissect = fun
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.validated_at_csd, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.validated_at_csd, range, value, display)
 
   return offset + length, value
 end
 
--- Vat
+-- ***********************************************************************
+-- Vat: Indicates if VAT is applicable on this instrument or not.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat = {}
 
 -- Size: Vat
@@ -8695,12 +9293,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat.dissect = function(buffer,
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vat, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vat, range, value, display)
 
   return offset + length, value
 end
 
--- Vetting Agent Contact Characters
+-- ***********************************************************************
+-- Vetting Agent Contact Characters: Contact information for the vetting agent.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_characters = {}
 
 -- Size: Vetting Agent Contact Characters
@@ -8739,12 +9339,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_characte
     display = "Vetting Agent Contact Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Vetting Agent Contact Length Byte
+-- ***********************************************************************
+-- Vetting Agent Contact Length Byte: Count of characters in Vetting Agent Contact
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_byte = {}
 
 -- Size: Vetting Agent Contact Length Byte
@@ -8765,12 +9367,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_b
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Vetting Agent Name Characters
+-- ***********************************************************************
+-- Vetting Agent Name Characters: The name of any vetting agent for this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_characters = {}
 
 -- Size: Vetting Agent Name Characters
@@ -8809,12 +9413,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_characters.
     display = "Vetting Agent Name Characters: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name_characters, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name_characters, range, value, display)
 
   return offset + length, value
 end
 
--- Vetting Agent Name Length Byte
+-- ***********************************************************************
+-- Vetting Agent Name Length Byte: Count of characters in Vetting Agent Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte = {}
 
 -- Size: Vetting Agent Name Length Byte
@@ -8835,12 +9441,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name_length_byte, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name_length_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Future or Option Volatility for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility = {}
 
 -- Size: Volatility
@@ -8861,12 +9469,15 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility.dissect = function(
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.volatility, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility Rounding Places
+-- ***********************************************************************
+-- Volatility Rounding Places: Indicates the number of decimal places volatilities are rounded to
+-- for options.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility_rounding_places = {}
 
 -- Size: Volatility Rounding Places
@@ -8887,12 +9498,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility_rounding_places.dis
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility_rounding_places.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility_rounding_places.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.volatility_rounding_places, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.volatility_rounding_places, range, value, display)
 
   return offset + length, value
 end
 
--- Vsr
+-- ***********************************************************************
+-- Vsr: Volatility Scanning Range for this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr = {}
 
 -- Size: Vsr
@@ -8913,12 +9526,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr.dissect = function(buffer,
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vsr, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vsr, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Total price divided by total volume.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap = {}
 
 -- Size: Vwap
@@ -8939,12 +9554,14 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap.dissect = function(buffer
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vwap, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Year
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.year = {}
 
 -- Size: Year
@@ -8965,7 +9582,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.year.dissect = function(buffer
   local value = nsekenya_nairobiderivatives_marketdata_mits_v2_14.year.parse(range)
   local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.year, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -8975,7 +9592,9 @@ end
 -- Dissect NseKenya NairobiDerivatives MarketData Mits 2.14
 -----------------------------------------------------------------------
 
--- Text P 250
+-- ***********************************************************************
+-- Text P 250: The text of the rejection message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250 = {}
 
 -- Size: Text P 250
@@ -9005,12 +9624,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_250, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9019,7 +9638,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250.dissect = function(
   end
 end
 
--- Reference Message Type
+-- ***********************************************************************
+-- Reference Message Type: Indicates the message type of the incoming message this reject is in
+-- response to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type = {}
 
 -- Size: Reference Message Type
@@ -9049,12 +9671,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.reference_message_type, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9063,7 +9685,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type.dissect
   end
 end
 
--- Business Message Reject Message
+-- ***********************************************************************
+-- Business Message Reject Message: Returned in response to an incoming message to indicate a
+-- failure to process this message for some business validation failure.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_message = {}
 
 -- Size: Business Message Reject Message
@@ -9097,12 +9722,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.business_message_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.business_message_reject_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9111,7 +9736,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_messag
   end
 end
 
--- Notification Of Failure Message
+-- ***********************************************************************
+-- Notification Of Failure Message: Sent on the failure or the recovery of the exchange trading
+-- system.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_message = {}
 
 -- Size: Notification Of Failure Message
@@ -9145,12 +9773,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.notification_of_failure_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.notification_of_failure_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9159,7 +9787,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_messag
   end
 end
 
--- Message P 250
+-- ***********************************************************************
+-- Message P 250: A Description of the error.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250 = {}
 
 -- Size: Message P 250
@@ -9189,12 +9819,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_250, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9203,7 +9833,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250.dissect = functi
   end
 end
 
--- Exchange Announcements Message
+-- ***********************************************************************
+-- Exchange Announcements Message: Error and information messages.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message = {}
 
 -- Size: Exchange Announcements Message
@@ -9245,12 +9877,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.exchange_announcements_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.exchange_announcements_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9259,7 +9891,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message
   end
 end
 
+-- ***********************************************************************
 -- Index Constituents Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data = {}
 
 -- Size: Index Constituents Data
@@ -9293,12 +9927,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_constituents_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_constituents_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9307,7 +9941,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data.dissec
   end
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date = {}
 
 -- Size: Trade Date
@@ -9341,12 +9977,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trade_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trade_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9355,7 +9991,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Index Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data = {}
 
 -- Size: Index Data
@@ -9397,12 +10035,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9411,7 +10049,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Shares In Issue Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data = {}
 
 -- Size: Shares In Issue Data
@@ -9457,12 +10097,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.shares_in_issue_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9471,7 +10111,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data.dissect =
   end
 end
 
--- Classification
+-- ***********************************************************************
+-- Classification: This field defines the instrument classification to which the bonds belongs to.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification = {}
 
 -- Size: Classification
@@ -9501,12 +10143,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.classification, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9515,7 +10157,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification.dissect = funct
   end
 end
 
--- Indices Description
+-- ***********************************************************************
+-- Indices Description: Provides a description for the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description = {}
 
 -- Size: Indices Description
@@ -9545,12 +10189,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_description, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9559,7 +10203,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description.dissect = 
   end
 end
 
--- Indices Code
+-- ***********************************************************************
+-- Indices Code: Indicates the short code for this index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code = {}
 
 -- Size: Indices Code
@@ -9589,12 +10235,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_code, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9603,7 +10249,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Indices Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data = {}
 
 -- Size: Indices Data
@@ -9641,12 +10289,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9655,7 +10303,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Update Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date = {}
 
 -- Size: Update Date
@@ -9689,12 +10339,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9703,7 +10353,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Update Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time = {}
 
 -- Size: Update Time
@@ -9745,12 +10397,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9759,7 +10411,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Indices Price Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data = {}
 
 -- Size: Indices Price Data
@@ -9805,12 +10459,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_price_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_price_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9819,7 +10473,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data.dissect = f
   end
 end
 
--- Pre Open Order Entry Close Time
+-- ***********************************************************************
+-- Pre Open Order Entry Close Time: Pre-open order entry Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time = {}
 
 -- Size: Pre Open Order Entry Close Time
@@ -9861,12 +10517,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9875,7 +10531,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_tim
   end
 end
 
--- Pre Open Order Entry Open Time
+-- ***********************************************************************
+-- Pre Open Order Entry Open Time: Pre-open order entry Open Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time = {}
 
 -- Size: Pre Open Order Entry Open Time
@@ -9917,12 +10575,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_open_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_open_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9931,7 +10589,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time
   end
 end
 
+-- ***********************************************************************
 -- Admin Period Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time = {}
 
 -- Size: Admin Period Close Time
@@ -9973,12 +10633,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.admin_period_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.admin_period_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9987,7 +10647,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.dissec
   end
 end
 
+-- ***********************************************************************
 -- Overnight Admin Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time = {}
 
 -- Size: Overnight Admin Close Time
@@ -10029,12 +10691,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10043,7 +10705,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.dis
   end
 end
 
+-- ***********************************************************************
 -- Overnight Admin Open Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time = {}
 
 -- Size: Overnight Admin Open Time
@@ -10085,12 +10749,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_open_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_open_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10099,7 +10763,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.diss
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction Three Auction Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time = {}
 
 -- Size: Intraday Auction Three Auction Close Time
@@ -10141,12 +10807,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_auction_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_auction_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10155,7 +10821,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction Three Start Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time = {}
 
 -- Size: Intraday Auction Three Start Time
@@ -10197,12 +10865,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_start_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_start_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10211,7 +10879,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_t
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction Two Auction Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time = {}
 
 -- Size: Intraday Auction Two Auction Close Time
@@ -10253,12 +10923,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_auction_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_auction_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10267,7 +10937,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_c
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction Two Start Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time = {}
 
 -- Size: Intraday Auction Two Start Time
@@ -10309,12 +10981,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_start_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_start_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10323,7 +10995,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_tim
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction One Auction Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time = {}
 
 -- Size: Intraday Auction One Auction Close Time
@@ -10365,12 +11039,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_auction_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_auction_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10379,7 +11053,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_c
   end
 end
 
+-- ***********************************************************************
 -- Intraday Auction One Start Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time = {}
 
 -- Size: Intraday Auction One Start Time
@@ -10421,12 +11097,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_start_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_start_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10435,7 +11111,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_tim
   end
 end
 
+-- ***********************************************************************
 -- Contract Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time = {}
 
 -- Size: Contract Close Time
@@ -10477,12 +11155,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10491,7 +11169,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Contract Open Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time = {}
 
 -- Size: Contract Open Time
@@ -10533,12 +11213,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_open_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_open_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10547,7 +11227,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Closing Auction Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time = {}
 
 -- Size: Closing Auction Close Time
@@ -10589,12 +11271,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10603,7 +11285,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.dis
   end
 end
 
+-- ***********************************************************************
 -- Closing Auction Start Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time = {}
 
 -- Size: Closing Auction Start Time
@@ -10645,12 +11329,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_start_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_start_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10659,7 +11343,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.dis
   end
 end
 
+-- ***********************************************************************
 -- Opening Auction Close Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time = {}
 
 -- Size: Opening Auction Close Time
@@ -10701,12 +11387,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_close_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_close_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10715,7 +11401,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.dis
   end
 end
 
+-- ***********************************************************************
 -- Opening Auction Start Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time = {}
 
 -- Size: Opening Auction Start Time
@@ -10757,12 +11445,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_start_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_start_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10771,7 +11459,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.dis
   end
 end
 
--- Trading Session Name
+-- ***********************************************************************
+-- Trading Session Name: Indicates the name of the trading session.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name = {}
 
 -- Size: Trading Session Name
@@ -10801,12 +11491,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_session_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10815,7 +11505,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Trading Sessions
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions = {}
 
 -- Size: Trading Sessions
@@ -10929,12 +11621,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_sessions, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trading_sessions, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10943,7 +11635,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Books Close Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date = {}
 
 -- Size: Books Close Date
@@ -10977,12 +11671,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.books_close_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.books_close_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10991,7 +11685,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Coupon Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date = {}
 
 -- Size: Coupon Date
@@ -11025,12 +11721,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11039,7 +11735,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Coupon Information
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information = {}
 
 -- Size: Coupon Information
@@ -11085,12 +11783,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_information, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11099,7 +11797,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information.dissect = f
   end
 end
 
--- Message P 255
+-- ***********************************************************************
+-- Message P 255: Indicates the text for this segment of the news message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255 = {}
 
 -- Size: Message P 255
@@ -11129,12 +11829,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_p_255, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11143,7 +11843,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255.dissect = functi
   end
 end
 
--- Message Category Value
+-- ***********************************************************************
+-- Message Category Value: Indicates the value which is associated with the category type.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value = {}
 
 -- Size: Message Category Value
@@ -11173,12 +11875,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.message_category_value, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11187,7 +11889,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value.dissect
   end
 end
 
+-- ***********************************************************************
 -- Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.time = {}
 
 -- Size: Time
@@ -11229,12 +11933,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11243,7 +11947,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.date = {}
 
 -- Size: Date
@@ -11277,12 +11983,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11291,7 +11997,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- News Service
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service = {}
 
 -- Size: News Service
@@ -11345,12 +12053,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.news_service, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.news_service, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11359,7 +12067,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service.dissect = functio
   end
 end
 
--- Announcement
+-- ***********************************************************************
+-- Announcement: Announcement as sent by the exchange.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement = {}
 
 -- Size: Announcement
@@ -11389,12 +12099,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11403,7 +12113,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Announcement Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time = {}
 
 -- Size: Announcement Time
@@ -11445,12 +12157,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11459,7 +12171,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Announcement Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date = {}
 
 -- Size: Announcement Date
@@ -11493,12 +12207,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11507,7 +12221,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Exchange Announcements
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements = {}
 
 -- Size: Exchange Announcements
@@ -11549,12 +12265,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.exchange_announcements, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.exchange_announcements, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11563,7 +12279,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements.dissect
   end
 end
 
--- Clearing Member Description
+-- ***********************************************************************
+-- Clearing Member Description: This is the Description of the clearing member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description = {}
 
 -- Size: Clearing Member Description
@@ -11593,12 +12311,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_description, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11607,7 +12325,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description.di
   end
 end
 
--- Clearing Member Code
+-- ***********************************************************************
+-- Clearing Member Code: This is the code used for the clearing member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code = {}
 
 -- Size: Clearing Member Code
@@ -11637,12 +12357,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_code, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11651,7 +12371,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Clearing Member Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data = {}
 
 -- Size: Clearing Member Data
@@ -11685,12 +12407,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearing_member_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11699,7 +12421,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data.dissect =
   end
 end
 
--- Instrument Type Name
+-- ***********************************************************************
+-- Instrument Type Name: A description of the instrument type.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name = {}
 
 -- Size: Instrument Type Name
@@ -11729,12 +12453,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11743,7 +12467,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name.dissect =
   end
 end
 
--- Instrument Type Code
+-- ***********************************************************************
+-- Instrument Type Code: Indicates the instrument type code.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code = {}
 
 -- Size: Instrument Type Code
@@ -11773,12 +12499,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_type_code, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11787,7 +12513,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Instrument Types
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types = {}
 
 -- Size: Instrument Types
@@ -11837,12 +12565,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_types, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_types, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11851,7 +12579,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Holiday Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date = {}
 
 -- Size: Holiday Date
@@ -11885,12 +12615,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11899,7 +12629,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.dissect = functio
   end
 end
 
--- Country Code
+-- ***********************************************************************
+-- Country Code: Indicates the exchanges country code.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code = {}
 
 -- Size: Country Code
@@ -11929,12 +12661,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.country_code, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11943,7 +12675,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Holiday Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data = {}
 
 -- Size: Holiday Data
@@ -11989,12 +12723,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12003,7 +12737,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data.dissect = functio
   end
 end
 
--- Secondary Instrument Name P 5
+-- ***********************************************************************
+-- Secondary Instrument Name P 5: For strategy type products such as Product spreads, represents the
+-- instrument name of the second leg of the contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5 = {}
 
 -- Size: Secondary Instrument Name P 5
@@ -12033,12 +12770,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12047,7 +12784,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5.
   end
 end
 
+-- ***********************************************************************
 -- Secondary Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date = {}
 
 -- Size: Secondary Date
@@ -12081,12 +12820,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12095,7 +12834,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.dissect = funct
   end
 end
 
--- Instrument Name P 5
+-- ***********************************************************************
+-- Instrument Name P 5: Defines the instrument which represents this contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5 = {}
 
 -- Size: Instrument Name P 5
@@ -12125,12 +12866,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instrument_name_p_5, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12139,7 +12880,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Contract
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract = {}
 
 -- Size: Contract
@@ -12193,12 +12936,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12207,7 +12950,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Mtm Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data = {}
 
 -- Size: Mtm Data
@@ -12293,12 +13038,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.mtm_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.mtm_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12307,7 +13052,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data.dissect = function(bu
   end
 end
 
--- Sor Account
+-- ***********************************************************************
+-- Sor Account: SOR Account Number for the Member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account = {}
 
 -- Size: Sor Account
@@ -12337,12 +13084,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sor_account, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12351,7 +13098,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account.dissect = function
   end
 end
 
--- Description P 50
+-- ***********************************************************************
+-- Description P 50: Name or Description of this member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50 = {}
 
 -- Size: Description P 50
@@ -12381,12 +13130,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_50, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12395,7 +13144,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50.dissect = fun
   end
 end
 
--- Member Code P 5
+-- ***********************************************************************
+-- Member Code P 5: Member code for this member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5 = {}
 
 -- Size: Member Code P 5
@@ -12425,12 +13176,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_5, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12439,7 +13190,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Member Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data = {}
 
 -- Size: Member Data
@@ -12501,12 +13254,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12515,7 +13268,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Strike Expiry Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date = {}
 
 -- Size: Strike Expiry Date
@@ -12549,12 +13304,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_expiry_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_expiry_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12563,7 +13318,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Strike Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data = {}
 
 -- Size: Strike Data
@@ -12609,12 +13366,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12623,7 +13380,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Clearance Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date = {}
 
 -- Size: Clearance Date
@@ -12657,12 +13416,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearance_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearance_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12671,7 +13430,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Valuation Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date = {}
 
 -- Size: Valuation Date
@@ -12705,12 +13466,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.valuation_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.valuation_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12719,7 +13480,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Expiry Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date = {}
 
 -- Size: Expiry Date
@@ -12753,12 +13516,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.expiry_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.expiry_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12767,7 +13530,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Contract Dates
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates = {}
 
 -- Size: Contract Dates
@@ -13013,12 +13778,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_dates, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_dates, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13027,7 +13792,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates.dissect = funct
   end
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Categorizes securities into their various types.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type = {}
 
 -- Size: Security Type
@@ -13057,12 +13824,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.security_type, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13071,7 +13838,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type.dissect = functi
   end
 end
 
--- Sector
+-- ***********************************************************************
+-- Sector: Describes a market sector for a security.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector = {}
 
 -- Size: Sector
@@ -13101,12 +13870,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sector, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13115,7 +13884,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector.dissect = function(buff
   end
 end
 
--- Vetting Agent Contact
+-- ***********************************************************************
+-- Vetting Agent Contact: Contact information for the vetting agent.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact = {}
 
 -- Size: Vetting Agent Contact
@@ -13145,12 +13916,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_contact, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13159,7 +13930,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact.dissect 
   end
 end
 
--- Vetting Agent Name
+-- ***********************************************************************
+-- Vetting Agent Name: The name of any vetting agent for this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name = {}
 
 -- Size: Vetting Agent Name
@@ -13189,12 +13962,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.vetting_agent_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13203,7 +13976,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name.dissect = f
   end
 end
 
--- Display Name
+-- ***********************************************************************
+-- Display Name: This field allows the exchange to indicate how an instrument should be presented.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name = {}
 
 -- Size: Display Name
@@ -13233,12 +14008,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13247,7 +14022,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name.dissect = functio
   end
 end
 
--- First Trade Reference
+-- ***********************************************************************
+-- First Trade Reference: Indicates the reference number of the first trade on this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference = {}
 
 -- Size: First Trade Reference
@@ -13277,12 +14054,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.first_trade_reference, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13291,7 +14068,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference.dissect 
   end
 end
 
--- Group Description
+-- ***********************************************************************
+-- Group Description: Indicates the group make up for this instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description = {}
 
 -- Size: Group Description
@@ -13321,12 +14100,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.group_description, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13335,7 +14114,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Issue Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date = {}
 
 -- Size: Issue Date
@@ -13369,12 +14150,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.issue_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.issue_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13383,7 +14164,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date = {}
 
 -- Size: Maturity Date
@@ -13417,12 +14200,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.maturity_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.maturity_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13431,7 +14214,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.dissect = functi
   end
 end
 
--- Description P 62
+-- ***********************************************************************
+-- Description P 62: A Description of the instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62 = {}
 
 -- Size: Description P 62
@@ -13461,12 +14246,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.description_p_62, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13475,7 +14260,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62.dissect = fun
   end
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN number of the instrument.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code = {}
 
 -- Size: Isin Code
@@ -13505,12 +14292,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.isin_code, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13519,7 +14306,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Instruments Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data = {}
 
 -- Size: Instruments Data
@@ -13749,12 +14538,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instruments_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.instruments_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13763,7 +14552,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Market Display Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data = {}
 
 -- Size: Market Display Data
@@ -13817,12 +14608,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_display_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.market_display_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13831,7 +14622,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data.dissect = 
   end
 end
 
--- Record
+-- ***********************************************************************
+-- Record: Branch
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.record = {}
 
 -- Dispatch: Record
@@ -13866,7 +14659,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.record.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Download Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date = {}
 
 -- Size: Download Date
@@ -13900,12 +14695,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13914,7 +14709,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.dissect = functi
   end
 end
 
--- Data Update Message
+-- ***********************************************************************
+-- Data Update Message: Updates or inserts received intra-session, which always contains only one
+-- record.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message = {}
 
 -- Size: Data Update Message
@@ -13984,12 +14782,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.data_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.data_update_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13998,7 +14796,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.dissect = 
   end
 end
 
--- Sell Who Unique Member
+-- ***********************************************************************
+-- Sell Who Unique Member: Anonymous contract: length byte 0, then the unique member number
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member = {}
 
 -- Size: Sell Who Unique Member
@@ -14036,12 +14836,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_unique_member, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_unique_member, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14050,7 +14850,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member.dissect
   end
 end
 
--- Sell Who Member
+-- ***********************************************************************
+-- Sell Who Member: Member asking
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member = {}
 
 -- Size: Sell Who Member
@@ -14080,12 +14882,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_member, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.sell_who_member, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14094,7 +14896,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member.dissect = func
   end
 end
 
--- Sell Who
+-- ***********************************************************************
+-- Sell Who: Branch
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who = {}
 
 -- Dissect: Sell Who
@@ -14111,7 +14915,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who.dissect = function(bu
   return offset
 end
 
--- Buy Who Unique Member
+-- ***********************************************************************
+-- Buy Who Unique Member: Anonymous contract: length byte 0, then the unique member number
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member = {}
 
 -- Size: Buy Who Unique Member
@@ -14149,12 +14955,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_unique_member, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_unique_member, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14163,7 +14969,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member.dissect 
   end
 end
 
--- Buy Who Member
+-- ***********************************************************************
+-- Buy Who Member: Member bidding
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member = {}
 
 -- Size: Buy Who Member
@@ -14193,12 +15001,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_member, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.buy_who_member, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14207,7 +15015,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member.dissect = funct
   end
 end
 
--- Buy Who
+-- ***********************************************************************
+-- Buy Who: Branch
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who = {}
 
 -- Dissect: Buy Who
@@ -14224,7 +15034,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who.dissect = function(buf
   return offset
 end
 
--- Depth Data
+-- ***********************************************************************
+-- Depth Data: Display Update Message - Message Type 59\99 Depth Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data = {}
 
 -- Size of Depth Data: not written, it needs Trading Anonymous passed down from Display Record
@@ -14240,8 +15052,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.fields = function(b
 
   -- Implicit Depth Data Index
   if depth_data_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.depth_data_index, depth_data_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.depth_data_index, depth_data_index)
+    tree.set_generated(iteration)
   end
 
   -- Buy Side Phantom: B
@@ -14287,12 +15099,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.dissect = function(buffer, offset, packet, parent, depth_data_index, trading_anonymous)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.depth_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.depth_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.fields(buffer, offset, packet, parent, depth_data_index, trading_anonymous)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14301,7 +15113,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Last Dealt Time
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time = {}
 
 -- Size: Last Dealt Time
@@ -14343,12 +15157,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_dealt_time, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_dealt_time, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14357,7 +15171,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Display
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display = {}
 
 -- Size: Display
@@ -14503,12 +15319,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14517,7 +15333,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display.dissect = function(buf
   end
 end
 
--- Display Record
+-- ***********************************************************************
+-- Display Record: A Display and its Number of depth Depth Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record = {}
 
 -- Calculate size of: Display Record
@@ -14564,12 +15382,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_record, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_record, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14578,7 +15396,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.dissect = funct
   end
 end
 
--- Display Records
+-- ***********************************************************************
+-- Display Records: Decompressed Display entries
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records = {}
 
 -- Size: Display Records
@@ -14620,12 +15440,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_records, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_records, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14634,7 +15454,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.dissect = func
   end
 end
 
--- Display data
+-- ***********************************************************************
+-- Display data: Compressed Display and Depth Data
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data = {}
 
 -- Calculate size of: Display data
@@ -14686,12 +15508,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14700,7 +15522,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data.dissect = functio
   end
 end
 
--- Price Update Message
+-- ***********************************************************************
+-- Price Update Message: A 99 message is received in reply to a 99 message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message = {}
 
 -- Calculate size of: Price Update Message
@@ -14754,12 +15578,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.price_update_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14768,7 +15592,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- History Suffix
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix = {}
 
 -- Size: History Suffix
@@ -14802,12 +15628,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.history_suffix, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.history_suffix, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14816,7 +15642,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.dissect = funct
   end
 end
 
--- Daily Trend Data
+-- ***********************************************************************
+-- Daily Trend Data: The decompressed layout of 8.6
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data = {}
 
 -- Size: Daily Trend Data
@@ -14861,12 +15689,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.daily_trend_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.daily_trend_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14875,7 +15703,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.dissect = fun
   end
 end
 
--- Daily Trend Reply Message
+-- ***********************************************************************
+-- Daily Trend Reply Message: On screen trade activity recorded on a particular contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message = {}
 
 -- Calculate size of: Daily Trend Reply Message
@@ -14927,12 +15757,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.daily_trend_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.daily_trend_reply_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14941,7 +15771,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message.diss
   end
 end
 
--- Index Sequence Number
+-- ***********************************************************************
+-- Index Sequence Number: Indicates the sequence number of the index.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number = {}
 
 -- Size: Index Sequence Number
@@ -14971,12 +15803,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.index_sequence_number, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14985,7 +15817,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number.dissect 
   end
 end
 
--- Indices Message
+-- ***********************************************************************
+-- Indices Message: Each Index will be sent in this format.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message = {}
 
 -- Size: Indices Message
@@ -15031,12 +15865,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.indices_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15045,7 +15879,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message.dissect = func
   end
 end
 
--- Display Update Message
+-- ***********************************************************************
+-- Display Update Message: Returned whenever on screen activity is recorded on a particular
+-- contract.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message = {}
 
 -- Calculate size of: Display Update Message
@@ -15097,12 +15934,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.display_update_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15111,7 +15948,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Secondary Expiry Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date = {}
 
 -- Size: Secondary Expiry Date
@@ -15145,12 +15984,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_expiry_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_expiry_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15159,7 +15998,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Order Contract
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract = {}
 
 -- Size: Order Contract
@@ -15213,12 +16054,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.order_contract, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.order_contract, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15227,7 +16068,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract.dissect = funct
   end
 end
 
--- Completed Trade Message
+-- ***********************************************************************
+-- Completed Trade Message: Sent when an order has been matched or trading has occurred between two
+-- parties.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message = {}
 
 -- Size: Completed Trade Message
@@ -15309,12 +16153,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.completed_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.completed_trade_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15323,7 +16167,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message.dissec
   end
 end
 
--- Records
+-- ***********************************************************************
+-- Records: Decompressed records, a multiple of the size of the Data Type's structure
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.records = {}
 
 -- Size: Records
@@ -15368,15 +16214,15 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.dissect = function(buffer, offset, packet, parent, data_type)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.records, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.records, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.fields(buffer, offset, packet, parent, data_type)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15385,7 +16231,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.dissect = function(buf
   end
 end
 
--- Download Data
+-- ***********************************************************************
+-- Download Data: Compressed data returned
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data = {}
 
 -- Size of Download Data: not written, it needs Data Type passed down from Download Data Response Message
@@ -15427,12 +16275,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data.dissect = function(buffer, offset, packet, parent, data_type)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_data, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data.fields(buffer, offset, packet, parent, data_type)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15441,7 +16289,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data.dissect = functi
   end
 end
 
--- Download Data Response Message
+-- ***********************************************************************
+-- Download Data Response Message: Request Data Header and the compressed data returned.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message = {}
 
 -- Calculate size of: Download Data Response Message
@@ -15526,12 +16376,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_data_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_data_response_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15540,7 +16390,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message
   end
 end
 
--- Session Key Challenge Message
+-- ***********************************************************************
+-- Session Key Challenge Message: Returned to a user when a successful TCP socket connection is
+-- established to the system.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message = {}
 
 -- Size: Session Key Challenge Message
@@ -15566,12 +16419,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.session_key_challenge_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.session_key_challenge_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15580,7 +16433,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message.
   end
 end
 
--- Heart Beat Message
+-- ***********************************************************************
+-- Heart Beat Message: A heartbeat message sent to the logged in member as simply a blank header.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beat_message = {}
 
 -- Display: Heart Beat Message
@@ -15597,7 +16452,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beat_message.dissect = f
   return offset
 end
 
--- Member Code P 6
+-- ***********************************************************************
+-- Member Code P 6: Member code of affiliated member.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6 = {}
 
 -- Size: Member Code P 6
@@ -15627,12 +16484,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.member_code_p_6, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15641,7 +16498,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6.dissect = func
   end
 end
 
--- Pair Member Codes With Unique Number
+-- ***********************************************************************
+-- Pair Member Codes With Unique Number: The structure for the Member Unique Numbers send with the
+-- login reply message
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_number = {}
 
 -- Size: Pair Member Codes With Unique Number
@@ -15660,8 +16520,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_
 
   -- Implicit Pair Member Codes With Unique Number Index
   if pair_member_codes_with_unique_number_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pair_member_codes_with_unique_number_index, pair_member_codes_with_unique_number_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pair_member_codes_with_unique_number_index, pair_member_codes_with_unique_number_index)
+    tree.set_generated(iteration)
   end
 
   -- Member Code P 6: Struct of 2 fields
@@ -15677,12 +16537,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_number.dissect = function(buffer, offset, packet, parent, pair_member_codes_with_unique_number_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pair_member_codes_with_unique_number, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pair_member_codes_with_unique_number, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_number.fields(buffer, offset, packet, parent, pair_member_codes_with_unique_number_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_number.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15691,7 +16551,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_
   end
 end
 
--- Text P 50
+-- ***********************************************************************
+-- Text P 50: Indicates further detail on logon failures and success.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50 = {}
 
 -- Size: Text P 50
@@ -15721,12 +16583,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.text_p_50, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15735,7 +16597,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Previous Business Day
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day = {}
 
 -- Size: Previous Business Day
@@ -15769,12 +16633,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_business_day, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_business_day, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15783,7 +16647,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Today Date
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date = {}
 
 -- Size: Today Date
@@ -15817,12 +16683,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.today_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.today_date, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15831,7 +16697,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.dissect = function(
   end
 end
 
--- Successful Log In Response Message
+-- ***********************************************************************
+-- Successful Log In Response Message: Returned to users when the user successfully authenticates to
+-- the system.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_message = {}
 
 -- Calculate size of: Successful Log In Response Message
@@ -15914,12 +16783,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.successful_log_in_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.successful_log_in_response_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15928,7 +16797,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_mes
   end
 end
 
--- Server Message Payload
+-- ***********************************************************************
+-- Server Message Payload: Branch
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_payload = {}
 
 -- Dispatch: Server Message Payload
@@ -15959,7 +16830,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_payload.dissect
   return offset
 end
 
--- User Name
+-- ***********************************************************************
+-- User Name: User name as assigned by the exchange
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name = {}
 
 -- Size: User Name
@@ -15989,12 +16862,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.user_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16003,7 +16876,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name.dissect = function(b
   end
 end
 
--- Server Message Header
+-- ***********************************************************************
+-- Server Message Header: Table 2: Message Header
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header = {}
 
 -- Size: Server Message Header
@@ -16045,12 +16920,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message_header, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16059,7 +16934,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header.dissect 
   end
 end
 
--- Transport Header
+-- ***********************************************************************
+-- Transport Header: Table 1: Transport Header
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header = {}
 
 -- Size: Transport Header
@@ -16093,12 +16970,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.transport_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.transport_header, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16107,7 +16984,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header.dissect = fun
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Mits message packet sent by the exchange
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message = {}
 
 -- Display: Server Message
@@ -16143,16 +17022,16 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16189,7 +17068,9 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Mits Tcp block of one or more messages sent by the exchange
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -16227,7 +17108,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet.dissect = functi
   return index
 end
 
+-- ***********************************************************************
 -- Contract Name
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name = {}
 
 -- Size: Contract Name
@@ -16281,12 +17164,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_name, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_name, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16295,7 +17178,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name.dissect = functi
   end
 end
 
--- Option Statistics Request Message
+-- ***********************************************************************
+-- Option Statistics Request Message: Request a Display Update with information for all option
+-- contracts traded since the beginning of the trading session.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_message = {}
 
 -- Size: Option Statistics Request Message
@@ -16321,12 +17207,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_statistics_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_statistics_request_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16335,7 +17221,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_mess
   end
 end
 
+-- ***********************************************************************
 -- Contracts Requested For Display
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_display = {}
 
 -- Size: Contracts Requested For Display
@@ -16353,8 +17241,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_displa
 
   -- Implicit Contracts Requested For Display Index
   if contracts_requested_for_display_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_requested_for_display_index, contracts_requested_for_display_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_requested_for_display_index, contracts_requested_for_display_index)
+    tree.set_generated(iteration)
   end
 
   -- Contract: Struct of 8 fields
@@ -16367,12 +17255,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_display.dissect = function(buffer, offset, packet, parent, contracts_requested_for_display_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_requested_for_display, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_requested_for_display, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_display.fields(buffer, offset, packet, parent, contracts_requested_for_display_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_display.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16381,7 +17269,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_displa
   end
 end
 
--- Future Contract Subscription Message
+-- ***********************************************************************
+-- Future Contract Subscription Message: Subscribe to Display Updates on up to 40 contracts.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_message = {}
 
 -- Size: Future Contract Subscription Message
@@ -16413,12 +17303,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_contract_subscription_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.future_contract_subscription_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16427,7 +17317,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_m
   end
 end
 
--- Subscribing To Indices Service Message
+-- ***********************************************************************
+-- Subscribing To Indices Service Message: Subscribe or unsubscribe from the indices service.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service_message = {}
 
 -- Size: Subscribing To Indices Service Message
@@ -16453,12 +17345,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.subscribing_to_indices_service_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.subscribing_to_indices_service_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16467,7 +17359,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service
   end
 end
 
--- Heart Beats Message
+-- ***********************************************************************
+-- Heart Beats Message: This message contains only a header with message type 84.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beats_message = {}
 
 -- Display: Heart Beats Message
@@ -16484,7 +17378,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beats_message.dissect = 
   return offset
 end
 
--- Option Contract Subscription Message
+-- ***********************************************************************
+-- Option Contract Subscription Message: Subscribe to Display Updates on the contracts listed.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_message = {}
 
 -- Size: Option Contract Subscription Message
@@ -16510,12 +17406,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_contract_subscription_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.option_contract_subscription_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16524,7 +17420,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_m
   end
 end
 
--- Request Daily Trend Message
+-- ***********************************************************************
+-- Request Daily Trend Message: Request the on screen trade history for a contract for the current
+-- trading session.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message = {}
 
 -- Size: Request Daily Trend Message
@@ -16550,12 +17449,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.request_daily_trend_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.request_daily_trend_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16564,7 +17463,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message.di
   end
 end
 
+-- ***********************************************************************
 -- Contracts To Unsubscribe
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe = {}
 
 -- Size: Contracts To Unsubscribe
@@ -16582,8 +17483,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.field
 
   -- Implicit Contracts To Unsubscribe Index
   if contracts_to_unsubscribe_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_to_unsubscribe_index, contracts_to_unsubscribe_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_to_unsubscribe_index, contracts_to_unsubscribe_index)
+    tree.set_generated(iteration)
   end
 
   -- Contract: Struct of 8 fields
@@ -16596,12 +17497,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.dissect = function(buffer, offset, packet, parent, contracts_to_unsubscribe_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_to_unsubscribe, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contracts_to_unsubscribe, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.fields(buffer, offset, packet, parent, contracts_to_unsubscribe_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16610,7 +17511,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.disse
   end
 end
 
--- Unsubscribe Contract Message
+-- ***********************************************************************
+-- Unsubscribe Contract Message: Unsubscribe from Display Updates on up to 40 contracts.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message = {}
 
 -- Size: Unsubscribe Contract Message
@@ -16642,12 +17545,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unsubscribe_contract_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.unsubscribe_contract_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16656,7 +17559,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message.d
   end
 end
 
--- Request Data Retrieval Message
+-- ***********************************************************************
+-- Request Data Retrieval Message: Allows users to request data from the system.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message = {}
 
 -- Size: Request Data Retrieval Message
@@ -16710,12 +17615,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.request_data_retrieval_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.request_data_retrieval_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16724,7 +17629,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message
   end
 end
 
--- Log Out Message
+-- ***********************************************************************
+-- Log Out Message: This message does not contain any details.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_out_message = {}
 
 -- Display: Log Out Message
@@ -16741,7 +17648,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_out_message.dissect = func
   return offset
 end
 
--- Re Request Message
+-- ***********************************************************************
+-- Re Request Message: Re-Request of 59 messages.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message = {}
 
 -- Size: Re Request Message
@@ -16775,12 +17684,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.re_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.re_request_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16789,7 +17698,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message.dissect = f
   end
 end
 
--- Log In Message
+-- ***********************************************************************
+-- Log In Message: Log in message.
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message = {}
 
 -- Size: Log In Message
@@ -16819,12 +17730,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.log_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.log_in_message, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16833,7 +17744,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message.dissect = funct
   end
 end
 
--- Client Message Payload
+-- ***********************************************************************
+-- Client Message Payload: Branch
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_payload = {}
 
 -- Dispatch: Client Message Payload
@@ -16862,7 +17775,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_payload.dissect
   return offset
 end
 
--- Client Message Header
+-- ***********************************************************************
+-- Client Message Header: Table 2: Message Header
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header = {}
 
 -- Size: Client Message Header
@@ -16904,12 +17819,12 @@ end
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message_header, buffer(offset, 0))
     local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16918,7 +17833,9 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header.dissect 
   end
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Mits message packet sent by the user
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message = {}
 
 -- Display: Client Message
@@ -16954,16 +17871,16 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17000,7 +17917,9 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Mits Tcp block of one or more messages sent by the user
+
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -17142,12 +18061,12 @@ function omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.dissector(buffer,
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
     return nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
   return nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet.dissect(buffer, packet, protocol)
 end
 

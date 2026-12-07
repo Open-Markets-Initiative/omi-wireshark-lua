@@ -207,6 +207,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -240,7 +254,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.conversation.current = nil
 -- Nyse TexasEquities DepthFeedRefresh Pillar 1.7 Fields
 -----------------------------------------------------------------------
 
--- Auction Interest Clearing Price
+-- ***********************************************************************
+-- Auction Interest Clearing Price: The price at which auction only interest would trade.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price = {}
 
 -- Size: Auction Interest Clearing Price
@@ -261,12 +277,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price.
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Indicates whether the auction will run
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_status = {}
 
 -- Size: Auction Status
@@ -294,12 +312,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_status.dissect = functio
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_status.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_status, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Time
+-- ***********************************************************************
+-- Auction Time: Projected Auction Time (hhmm)
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_time = {}
 
 -- Size: Auction Time
@@ -323,12 +343,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_time.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_time.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_time, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type indicator
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_type = {}
 
 -- Size: Auction Type
@@ -378,12 +400,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_type.dissect = function(
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel over which the packet was sent.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.channel_id = {}
 
 -- Size: Channel Id
@@ -404,12 +428,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.channel_id.dissect = function(bu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.channel_id.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Continuous Book Clearing Price
+-- ***********************************************************************
+-- Continuous Book Clearing Price: The price closest to the reference price where the imbalance is
+-- 0.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price = {}
 
 -- Size: Continuous Book Clearing Price
@@ -430,12 +457,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price.d
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Refresh Pkt
+-- ***********************************************************************
+-- Current Refresh Pkt: The current refresh packet in the update.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.current_refresh_pkt = {}
 
 -- Size: Current Refresh Pkt
@@ -456,12 +485,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.current_refresh_pkt.dissect = fu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.current_refresh_pkt.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.current_refresh_pkt, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.current_refresh_pkt, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -496,12 +528,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.delivery_flag.dissect = function
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.delivery_flag.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: For listed equity markets, the market where this symbol is listed.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.exchange_code = {}
 
 -- Size: Exchange Code
@@ -560,12 +594,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.exchange_code.dissect = function
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Freeze Status
+-- ***********************************************************************
+-- Freeze Status: Indicates an Imbalance Freeze for the auction.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.freeze_status = {}
 
 -- Size: Freeze Status
@@ -591,12 +627,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.freeze_status.dissect = function
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.freeze_status.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.freeze_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.freeze_status, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.freeze_status, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: The halt or other condition associated with the security status change.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.halt_condition = {}
 
 -- Size: Halt Condition
@@ -679,12 +717,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.halt_condition.dissect = functio
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: The side of the TotalImbalanceQty
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -725,12 +765,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_side.dissect = functio
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Match Price
+-- ***********************************************************************
+-- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
+-- applicable auction, subject to Auction Collars.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price = {}
 
 -- Size: Indicative Match Price
@@ -751,12 +794,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price.dissect =
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
+-- state of the order book as of this sequence number.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -777,12 +823,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_seq_num.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_seq_num.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Symbol Seq Num
+-- ***********************************************************************
+-- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
+-- symbol state of this symbol as of this symbol sequence number.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_symbol_seq_num = {}
 
 -- Size: Last Symbol Seq Num
@@ -803,12 +852,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_symbol_seq_num.dissect = fu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_symbol_seq_num.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.last_symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.last_symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round lot size in shares.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.lot_size = {}
 
 -- Size: Lot Size
@@ -829,12 +880,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.lot_size.dissect = function(buff
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lot_size.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lot_size, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Collar
+-- ***********************************************************************
+-- Lower Collar: Lower boundary for the Indicative Match Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar = {}
 
 -- Size: Lower Collar
@@ -855,12 +908,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: The ID of the Originating Market.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_id = {}
 
 -- Size: Market Id
@@ -892,12 +947,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_id.dissect = function(buf
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_id.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: The total market order imbalance quantity at the Reference Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -918,12 +975,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_imbalance_qty.dissect = f
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_imbalance_qty.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: The current Market State, which this msg updates if the Security Status field
+-- contains a Market State Code.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_state = {}
 
 -- Size: Market State
@@ -970,12 +1030,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_state.dissect = function(
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_state, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_size = {}
 
 -- Size: Message Size
@@ -996,12 +1058,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_size.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_size.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_type = {}
 
 -- Size: Message Type
@@ -1031,12 +1095,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_type.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_type.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
+-- for some Tick Pilot stocks, can be 500, or $0.05.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.mpv = {}
 
 -- Size: Mpv
@@ -1057,12 +1124,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.mpv.dissect = function(buffer, o
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.mpv.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1083,12 +1152,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.nanoseconds.dissect = function(b
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.nanoseconds.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Num Extensions
+-- ***********************************************************************
+-- Num Extensions: The number of times a halt period has been extended
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.num_extensions = {}
 
 -- Size: Num Extensions
@@ -1109,12 +1180,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.num_extensions.dissect = functio
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.num_extensions.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.num_extensions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.num_extensions, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.num_extensions, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_msgs = {}
 
 -- Size: Number Msgs
@@ -1135,12 +1208,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_msgs.dissect = function(b
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_msgs.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders
+-- ***********************************************************************
+-- Number Of Orders: Number of orders at a price point for the specified exchange
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -1161,12 +1236,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_of_orders.dissect = funct
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_of_orders.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: Number of shares paired at the Reference Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.paired_qty = {}
 
 -- Size: Paired Qty
@@ -1187,12 +1264,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.paired_qty.dissect = function(bu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.paired_qty.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Participants
+-- ***********************************************************************
+-- Participants: Indicates the number of times the following fields will be repeated for a given
+-- price/side grouping: Market ID, Number of Orders, Volume
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.participants = {}
 
 -- Size: Participants
@@ -1213,12 +1293,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.participants.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.participants.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.participants.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participants, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participants, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.pkt_size = {}
 
 -- Size: Pkt Size
@@ -1239,12 +1321,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.pkt_size.dissect = function(buff
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.pkt_size.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: The previous day's closing price for this security.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -1265,12 +1349,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_price.dissect = funct
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Volume
+-- ***********************************************************************
+-- Prev Close Volume: The previous day's closing volume for the security.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_volume = {}
 
 -- Size: Prev Close Volume
@@ -1291,12 +1377,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_volume.dissect = func
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_volume.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.prev_close_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.prev_close_volume, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.prev_close_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The order price. Use with the Price Scale from the symbol-mapping index.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price = {}
 
 -- Size: Price
@@ -1317,12 +1405,16 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price.dissect = function(buffer,
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 1
+-- ***********************************************************************
+-- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
+-- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
+-- the Indication Low Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_1 = {}
 
 -- Size: Price 1
@@ -1343,12 +1435,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_1.dissect = function(buffe
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_1.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_1, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_1, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
+-- Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_2 = {}
 
 -- Size: Price 2
@@ -1369,12 +1464,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_2.dissect = function(buffe
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_2.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_2, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_resolution = {}
 
 -- Size: Price Resolution
@@ -1401,12 +1498,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_resolution.dissect = funct
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_resolution.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -1433,12 +1532,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_scale_code.dissect = funct
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_scale_code.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.product_id = {}
 
 -- Size: Product Id
@@ -1459,12 +1560,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.product_id.dissect = function(bu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.product_id.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: The price at which imbalances are calculated.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price = {}
 
 -- Size: Reference Price
@@ -1485,12 +1588,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price.dissect = functi
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1511,12 +1616,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_1.dissect = function(bu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use. Disregard any content.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1537,12 +1644,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_2.dissect = function(bu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Round Lots Accepted: Y - Yes, N - No.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.round_lot = {}
 
 -- Size: Round Lot
@@ -1580,12 +1689,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.round_lot.dissect = function(buf
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.round_lot, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.seconds = {}
 
 -- Size: Seconds
@@ -1606,12 +1717,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.seconds.dissect = function(buffe
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: The new status that this security is transitioning to.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status = {}
 
 -- Size: Security Status
@@ -1685,12 +1798,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status.dissect = functi
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security used by Pillar-powered markets.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_type = {}
 
 -- Size: Security Type
@@ -1770,12 +1885,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_type.dissect = function
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.seq_num = {}
 
 -- Size: Seq Num
@@ -1796,12 +1913,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.seq_num.dissect = function(buffe
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.seq_num.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Session State
+-- ***********************************************************************
+-- Session State: Unused. Defaulted to 0x00.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.session_state = {}
 
 -- Size: Session State
@@ -1837,12 +1956,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.session_state.dissect = function
     display = "Session State: No Value"
   end
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.session_state, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.session_state, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the book (Buy/Sell).
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.side = {}
 
 -- Size: Side
@@ -1880,12 +2001,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.side.dissect = function(buffer, 
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in secs since 1/1/1970
+-- 00:00:00 UTC
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time = {}
 
 -- Size: Source Time
@@ -1902,8 +2026,8 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time.generated = function
   -- The preference picks the field declared in its time base
   local field = omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time
   if nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp_format == 3 then field = omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -1918,12 +2042,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time.dissect = function(b
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset from the Source Time
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -1944,12 +2070,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns.dissect = functio
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filing Price
+-- ***********************************************************************
+-- Ssr Filing Price: For NYSE non-Significant imbalances, if a Sell Short Restriction is in effect,
+-- the price at which Sell Short interest will be filed.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
@@ -1970,12 +2099,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price.dissect = funct
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr State
+-- ***********************************************************************
+-- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
+-- SSR Code.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_state = {}
 
 -- Size: Ssr State
@@ -2013,12 +2145,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_state.dissect = function(buf
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_state, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_state, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Exchange Id
+-- ***********************************************************************
+-- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
+-- security is listed on this exchange. Otherwise it is defaulted to 0x20.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_exchange_id = {}
 
 -- Size: Ssr Triggering Exchange Id
@@ -2119,12 +2254,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_exchange_id.disse
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_exchange_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_triggering_exchange_id, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_triggering_exchange_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Triggering Volume
+-- ***********************************************************************
+-- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
+-- and this security is listed on this exchange.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_volume = {}
 
 -- Size: Ssr Triggering Volume
@@ -2145,12 +2283,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_volume.dissect = 
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_volume.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_triggering_volume, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_triggering_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol = {}
 
 -- Size: Symbol
@@ -2184,12 +2324,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol.dissect = function(buffer
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The ID of the symbol in the Symbol Index msg
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index = {}
 
 -- Size: Symbol Index
@@ -2207,7 +2349,7 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index.lookup = function(b
 
   if not show.records then
     nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message.current = nil
-    parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
+    tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
 
     return offset + length, value
   end
@@ -2226,16 +2368,16 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index.lookup = function(b
     display = "Symbol Index: " .. tostring(record.symbol) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
 
   if record ~= nil then
     if record.symbol ~= nil then
-      local entry_symbol = field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol, record.symbol)
-      entry_symbol:set_generated()
+      local entry_symbol = tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
     end
     if record.price_scale_code ~= nil then
-      local entry_price_scale_code = field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_scale_code, record.price_scale_code)
-      entry_price_scale_code:set_generated()
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
     end
   end
 
@@ -2254,12 +2396,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -2280,12 +2424,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_seq_num.dissect = functio
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_seq_num.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating matching engine server.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.system_id = {}
 
 -- Size: System Id
@@ -2306,12 +2452,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.system_id.dissect = function(buf
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.system_id.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
+-- security is listed on this exchange, then this field is the SSR Trigger Time.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.time = {}
 
 -- Size: Time
@@ -2342,12 +2491,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.time.dissect = function(buffer, 
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.time.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.time, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: The total imbalance quantity at the Reference Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -2368,12 +2519,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_imbalance_qty.dissect = fu
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_imbalance_qty.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Total Refresh Pkts
+-- ***********************************************************************
+-- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_refresh_pkts = {}
 
 -- Size: Total Refresh Pkts
@@ -2394,12 +2547,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_refresh_pkts.dissect = fun
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_refresh_pkts.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.total_refresh_pkts, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.total_refresh_pkts, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Trade
+-- ***********************************************************************
+-- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
+-- 50 and 100.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.unit_of_trade = {}
 
 -- Size: Unit Of Trade
@@ -2420,12 +2576,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.unit_of_trade.dissect = function
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.unit_of_trade.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.unit_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unit_of_trade, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Unpaired Qty
+-- ***********************************************************************
+-- Unpaired Qty: The number of unpaired shares priced at or better than the Reference Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_qty = {}
 
 -- Size: Unpaired Qty
@@ -2446,12 +2604,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_qty.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_qty.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unpaired_qty, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unpaired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Unpaired Side
+-- ***********************************************************************
+-- Unpaired Side: The side of the Unpaired Qty
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_side = {}
 
 -- Size: Unpaired Side
@@ -2492,12 +2652,15 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_side.dissect = function
 
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.unpaired_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unpaired_side, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.unpaired_side, range, value, display)
 
   return offset + length, value
 end
 
--- Update Count
+-- ***********************************************************************
+-- Update Count: Indicates the number of times the following group fields will be repeated in the
+-- message: Price, Side, Participants
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.update_count = {}
 
 -- Size: Update Count
@@ -2518,12 +2681,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.update_count.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.update_count.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.update_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.update_count, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.update_count, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Collar
+-- ***********************************************************************
+-- Upper Collar: Upper boundary for the Indicative Match Price.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar = {}
 
 -- Size: Upper Collar
@@ -2544,12 +2709,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar.dissect = function(
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Total interest quantity in shares at a price point for the specified exchange
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.volume = {}
 
 -- Size: Volume
@@ -2570,12 +2737,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.volume.dissect = function(buffer
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.volume.parse(range)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Interest Clearing Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price_calculate = {}
 
 -- Display: Auction Interest Clearing Price Calculate
@@ -2590,13 +2759,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price_
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.auction_interest_clearing_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2613,7 +2782,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price_
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Continuous Book Clearing Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price_calculate = {}
 
 -- Display: Continuous Book Clearing Price Calculate
@@ -2628,13 +2799,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price_c
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.continuous_book_clearing_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2651,7 +2822,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price_c
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Indicative Match Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price_calculate = {}
 
 -- Display: Indicative Match Price Calculate
@@ -2666,13 +2839,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price_calculate
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.indicative_match_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2689,7 +2862,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price_calculate
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Lower Collar Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar_calculate = {}
 
 -- Display: Lower Collar Calculate
@@ -2704,13 +2879,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar_calculate.composite
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.lower_collar, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2727,7 +2902,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar_calculate.dissect =
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.lower_collar.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_calculate = {}
 
 -- Display: Price Calculate
@@ -2742,13 +2919,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_calculate.composite = func
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2765,7 +2942,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_calculate.dissect = functi
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Reference Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price_calculate = {}
 
 -- Display: Reference Price Calculate
@@ -2780,13 +2959,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price_calculate.compos
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.reference_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2803,7 +2982,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price_calculate.dissec
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.reference_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp = {}
 
 -- Translate: Timestamp
@@ -2828,12 +3009,12 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp.composite = function(b
   local source_time_ns = range:le_uint()
   local value = nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.timestamp, range, value, display)
 
   nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -2851,7 +3032,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp.dissect = function(buf
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- SSR Filing Price Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price_calculate = {}
 
 -- Display: SSR Filing Price Calculate
@@ -2866,13 +3049,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price_calculate.compo
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.ssr_filing_price, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2889,7 +3072,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price_calculate.disse
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.ssr_filing_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Upper Collar Calculate
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar_calculate = {}
 
 -- Display: Upper Collar Calculate
@@ -2904,13 +3089,13 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar_calculate.composite
   local mantissa = range:le_int()
   local value = mantissa / (10 ^ record.price_scale_code)
   local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar_calculate.display(value)
-  local field_tree = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar_calculate, range, value, display)
   local mantissa_display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.upper_collar.display(mantissa)
 
-  field_tree:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.upper_collar, range, mantissa, mantissa_display)
 
-  local price_scale_code_entry = field_tree:add("Price Scale Code: " .. tostring(record.price_scale_code))
-  price_scale_code_entry:set_generated()
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
 
   return offset + length, value
 end
@@ -2932,7 +3117,10 @@ end
 -- Dissect Nyse TexasEquities DepthFeedRefresh Pillar 1.7
 -----------------------------------------------------------------------
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: Imbalance messages are published once a second during auctions to update price
+-- and volume information.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -3061,12 +3249,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.imbalance_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3075,7 +3263,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.imbalance_message.dissect = func
   end
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: Exchange-specific information at a price point, repeating Participants times
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant = {}
 
 -- Size: Participant
@@ -3095,8 +3285,8 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant.fields = function(bu
 
   -- Implicit Participant Index
   if participant_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participant_index, participant_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participant_index, participant_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Id: Binary
@@ -3115,12 +3305,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant.dissect = function(buffer, offset, packet, parent, participant_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participant, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.participant, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant.fields(buffer, offset, packet, parent, participant_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3129,7 +3319,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.participant.dissect = function(b
   end
 end
 
--- Price Point
+-- ***********************************************************************
+-- Price Point: Price point group repeating UpdateCount times
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point = {}
 
 -- Calculate size of: Price Point
@@ -3165,8 +3357,8 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point.fields = function(bu
 
   -- Implicit Price Point Index
   if price_point_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_point_index, price_point_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_point_index, price_point_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: Binary
@@ -3198,12 +3390,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point.dissect = function(buffer, offset, packet, parent, price_point_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_point, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.price_point, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point.fields(buffer, offset, packet, parent, price_point_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3212,7 +3404,11 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.price_point.dissect = function(b
   end
 end
 
--- Delta Message
+-- ***********************************************************************
+-- Delta Message: The Delta Message is published each time there is a change to the aggregate
+-- limit-order book quantity across the ten best bid and ten best offer price points on the buy
+-- and/or sell side for NYSE Group.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.delta_message = {}
 
 -- Calculate size of: Delta Message
@@ -3293,12 +3489,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.delta_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.delta_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.delta_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.delta_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.delta_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3307,7 +3503,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.delta_message.dissect = function
   end
 end
 
--- Full Refresh Header
+-- ***********************************************************************
+-- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.full_refresh_header = {}
 
 -- Size: Full Refresh Header
@@ -3337,12 +3535,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.full_refresh_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.full_refresh_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.full_refresh_header, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.full_refresh_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.full_refresh_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3351,7 +3549,10 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.full_refresh_header.dissect = fu
   end
 end
 
--- Refresh Header Message
+-- ***********************************************************************
+-- Refresh Header Message: The first message in each packet of refresh messages published over the
+-- Refresh multicast channels is of this type.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.refresh_header_message = {}
 
 -- Calculate size of: Refresh Header Message
@@ -3403,12 +3604,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.refresh_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.refresh_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.refresh_header_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.refresh_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.refresh_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3417,7 +3618,10 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.refresh_header_message.dissect =
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: This message informs clients of changes in the status of a specific
+-- security, such as Trading Halts, Short Sale Restriction state changes, etc.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status_message = {}
 
 -- Size: Security Status Message
@@ -3514,12 +3718,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.security_status_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3528,7 +3732,11 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status_message.dissect 
   end
 end
 
--- Symbol Index Mapping Message
+-- ***********************************************************************
+-- Symbol Index Mapping Message: This message is published over the real-time data channels at
+-- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
+-- Publisher failover. It provides referential data for a single specified symbol.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message = {}
 
 -- Size: Symbol Index Mapping Message
@@ -3633,12 +3841,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.symbol_index_mapping_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3647,7 +3855,10 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.symbol_index_mapping_message.dis
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
+-- of day, or in response to failures.
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -3692,12 +3903,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3706,7 +3917,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.sequence_number_reset_message.di
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.payload = {}
 
 -- Dispatch: Payload
@@ -3729,7 +3942,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.payload.dissect = function(buffe
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Pillar message header
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_header = {}
 
 -- Size: Message Header
@@ -3759,12 +3974,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_header, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3773,7 +3988,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message_header.dissect = functio
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Pillar message
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.message = {}
 
 -- Read runtime size of: Message
@@ -3797,14 +4014,14 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message.fields = function(buffer
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_sequence_number, UInt64.new(nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message_sequence_number, UInt64.new(nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3826,11 +4043,11 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.message, buffer(offset, 0))
     local current = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3841,7 +4058,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.message.dissect = function(buffe
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3858,7 +4077,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.heartbeat.dissect = function(buf
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.messages = {}
 
 -- Dispatch: Messages
@@ -3884,7 +4105,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.messages.dissect = function(buff
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.send_time = {}
 
 -- Size: Send Time
@@ -3935,7 +4158,7 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.send_time.dissect = function(buf
     -- The preference picks the field declared in its time base
     local field = omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.send_time_utc
     if nyse_texasequities_depthfeedrefresh_pillar_v1_7.timestamp_format == 2 then field = omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -3945,7 +4168,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.send_time.dissect = function(buf
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Pillar common client udp packet header
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_header = {}
 
 -- Size: Packet Header
@@ -3990,12 +4215,12 @@ end
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.fields.packet_header, buffer(offset, 0))
     local index = nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4004,7 +4229,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet_header.dissect = function
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pillar common client udp packet
+
 nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet = {}
 
 -- Verify required size of Udp packet
@@ -4060,7 +4287,7 @@ function omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.dissector(buffer, p
   packet.cols.protocol = omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7, buffer(), omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7, buffer(), omi_nyse_texasequities_depthfeedrefresh_pillar_v1_7.description, "("..buffer:len().." Bytes)")
   return nyse_texasequities_depthfeedrefresh_pillar_v1_7.packet.dissect(buffer, packet, protocol)
 end
 

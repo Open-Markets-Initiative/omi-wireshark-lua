@@ -182,6 +182,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -209,7 +223,9 @@ end
 -- Miax OnyxFutures TopOfMarket Mach 1.1.a Fields
 -----------------------------------------------------------------------
 
--- Complex Trade Id
+-- ***********************************************************************
+-- Complex Trade Id: For Trade Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.complex_trade_id = {}
 
 -- Size: Complex Trade Id
@@ -230,12 +246,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.complex_trade_id.dissect = function(buf
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.complex_trade_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.complex_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.complex_trade_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.complex_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Date
+-- ***********************************************************************
+-- Contract Date: The Contract Date will be assigned to each Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date = {}
 
 -- Size: Contract Date
@@ -256,12 +274,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date.dissect = function(buffer
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.contract_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.contract_date, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.correction_number = {}
 
 -- Size: Correction Number
@@ -282,12 +302,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.correction_number.dissect = function(bu
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.correction_number.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The currency in which all Futures Instruments of the Futures Product will trade
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.currency = {}
 
 -- Size: Currency
@@ -312,12 +334,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.currency.dissect = function(buffer, off
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.currency.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.currency, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.exchange = {}
 
 -- Size: Exchange
@@ -340,12 +364,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.exchange.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.exchange, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.exchange, range, value, display)
 
   return offset + length, value
 end
 
--- First Delivery Date
+-- ***********************************************************************
+-- First Delivery Date: First Delivery Date will be the first business day of the month of the
+-- Maturity Date of the Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.first_delivery_date = {}
 
 -- Size: First Delivery Date
@@ -366,12 +393,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.first_delivery_date.dissect = function(
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.first_delivery_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.first_delivery_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_delivery_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_delivery_date, range, value, display)
 
   return offset + length, value
 end
 
--- First Notice Date
+-- ***********************************************************************
+-- First Notice Date: Last business date of the month preceding the month of the Maturity Date of
+-- the Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.first_notice_date = {}
 
 -- Size: First Notice Date
@@ -392,12 +422,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.first_notice_date.dissect = function(bu
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.first_notice_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.first_notice_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_notice_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_notice_date, range, value, display)
 
   return offset + length, value
 end
 
--- First Trade Date
+-- ***********************************************************************
+-- First Trade Date: First Trade Date will be the Trading Date that the Simple Instrument is
+-- initially made available for Trading on MIAX Futures Onyx
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.first_trade_date = {}
 
 -- Size: First Trade Date
@@ -418,12 +451,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.first_trade_date.dissect = function(buf
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.first_trade_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.first_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_trade_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.first_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- High Limit Price
+-- ***********************************************************************
+-- High Limit Price: The Upper Band of the Daily Trading Limit of a Futures Product
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -450,12 +485,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.high_limit_price.dissect = function(buf
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.high_limit_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.high_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Unique numeric ID assigned by MIAX Futures Onyx for a Simple instrument and is
+-- permanent for the life of a Simple instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id = {}
 
 -- Size: Instrument Id
@@ -476,12 +514,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id.dissect = function(buffer
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Formerly Known As Strategy Id
+-- ***********************************************************************
+-- Instrument Id Formerly Known As Strategy Id: Unique ID assigned by MIAX Futures Onyx for a
+-- Complex instrument and is permanent for the life of an instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_formerly_known_as_strategy_id = {}
 
 -- Size: Instrument Id Formerly Known As Strategy Id
@@ -502,12 +543,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_formerly_known_as_strateg
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_formerly_known_as_strategy_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_formerly_known_as_strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id_formerly_known_as_strategy_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id_formerly_known_as_strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Source
+-- ***********************************************************************
+-- Instrument Id Source: Indicates whether the Instrument ID has been assigned by the exchange or
+-- from an external industry source
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_source = {}
 
 -- Size: Instrument Id Source
@@ -532,12 +576,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_source.dissect = function
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_source.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id_source, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_type = {}
 
 -- Size: Instrument Type
@@ -563,12 +609,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_type.dissect = function(buff
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Last Delivery Date
+-- ***********************************************************************
+-- Last Delivery Date: Last Delivery Date will be the seventh business day following the Last
+-- Trading Date of the Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.last_delivery_date = {}
 
 -- Size: Last Delivery Date
@@ -589,12 +638,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.last_delivery_date.dissect = function(b
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.last_delivery_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.last_delivery_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_delivery_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_delivery_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Notice Date
+-- ***********************************************************************
+-- Last Notice Date: Last Notice Date will be the business day preceding the Last Delivery Date of
+-- the Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.last_notice_date = {}
 
 -- Size: Last Notice Date
@@ -615,12 +667,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.last_notice_date.dissect = function(buf
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.last_notice_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.last_notice_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_notice_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_notice_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Date
+-- ***********************************************************************
+-- Last Trade Date: Last Trade Date will be the Maturity Date of the Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.last_trade_date = {}
 
 -- Size: Last Trade Date
@@ -641,12 +695,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.last_trade_date.dissect = function(buff
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.last_trade_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.last_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_trade_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio And Side
+-- ***********************************************************************
+-- Leg Ratio And Side: Leg ratio for the specified instrument Positive indicates Buy Negative
+-- indicates Sell
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.leg_ratio_and_side = {}
 
 -- Size: Leg Ratio And Side
@@ -667,12 +724,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.leg_ratio_and_side.dissect = function(b
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.leg_ratio_and_side.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.leg_ratio_and_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.leg_ratio_and_side, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.leg_ratio_and_side, range, value, display)
 
   return offset + length, value
 end
 
--- Low Limit Price
+-- ***********************************************************************
+-- Low Limit Price: The Lower Band of the Daily Trading Limit of a Futures Product
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -699,12 +758,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.low_limit_price.dissect = function(buff
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.low_limit_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.low_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: 1 - Pre-Opening 2 - Extended 1 Trading Session 3 - Regular Trading Session 4 -
+-- Extended 2 Trading Session
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.market_state = {}
 
 -- Size: Market State
@@ -732,12 +794,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.market_state.dissect = function(buffer,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.market_state.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.market_state, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Match Algorithm
+-- ***********************************************************************
+-- Match Algorithm: The allocation model used by the MIAX Futures Onyx Trading Platform for the
+-- Product
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.match_algorithm = {}
 
 -- Size: Match Algorithm
@@ -762,12 +827,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.match_algorithm.dissect = function(buff
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.match_algorithm.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.match_algorithm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.match_algorithm, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.match_algorithm, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Maturity Date is the expiration date of a Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.maturity_date = {}
 
 -- Size: Maturity Date
@@ -788,12 +855,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.maturity_date.dissect = function(buffer
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.maturity_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Size
+-- ***********************************************************************
+-- Maximum Size: Maximum Order Size
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.maximum_size = {}
 
 -- Size: Maximum Size
@@ -814,12 +883,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.maximum_size.dissect = function(buffer,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.maximum_size.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.maximum_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.maximum_size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.maximum_size, range, value, display)
 
   return offset + length, value
 end
 
--- Mbb Price
+-- ***********************************************************************
+-- Mbb Price: Will be provided for updates as a result of any changes to the prices or sizes of the
+-- MBBO for a Simple Instrument or a Complex Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_price = {}
 
 -- Size: Mbb Price
@@ -856,12 +928,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_price.dissect = function(buffer, of
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbb_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbb_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mbb Size
+-- ***********************************************************************
+-- Mbb Size: Aggregate size in contracts at the displayed of f er price
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_size = {}
 
 -- Size: Mbb Size
@@ -882,12 +956,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_size.dissect = function(buffer, off
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_size.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mbb_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbb_size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbb_size, range, value, display)
 
   return offset + length, value
 end
 
--- Mbo Price
+-- ***********************************************************************
+-- Mbo Price: Will be provided for updates as a result of any changes to the prices or sizes of the
+-- MBBO for a Simple Instrument or a Complex Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_price = {}
 
 -- Size: Mbo Price
@@ -924,12 +1001,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_price.dissect = function(buffer, of
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbo_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mbo Size
+-- ***********************************************************************
+-- Mbo Size: Aggregate size in contracts at the displayed of f er price
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_size = {}
 
 -- Size: Mbo Size
@@ -950,12 +1029,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_size.dissect = function(buffer, off
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_size.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mbo_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbo_size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mbo_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.message_type = {}
 
 -- Size: Message Type
@@ -986,12 +1067,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.message_type.dissect = function(buffer,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.message_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Size
+-- ***********************************************************************
+-- Minimum Size: Minimum Order Size
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.minimum_size = {}
 
 -- Size: Minimum Size
@@ -1012,12 +1095,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.minimum_size.dissect = function(buffer,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.minimum_size.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.minimum_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.minimum_size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.minimum_size, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of strategy legs
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1038,12 +1123,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.number_of_legs.dissect = function(buffe
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.number_of_legs.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Quantity
+-- ***********************************************************************
+-- Open Interest Quantity: The amount of aggregate open contracts in a Simple Instrument
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.open_interest_quantity = {}
 
 -- Size: Open Interest Quantity
@@ -1064,12 +1151,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.open_interest_quantity.dissect = functi
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.open_interest_quantity.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.open_interest_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.open_interest_quantity, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.open_interest_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Expiration Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.option_expiration_type = {}
 
 -- Size: Option Expiration Type
@@ -1096,12 +1185,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.option_expiration_type.dissect = functi
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.option_expiration_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.option_expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_expiration_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_expiration_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Strike Currency
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_currency = {}
 
 -- Size: Option Strike Currency
@@ -1127,12 +1218,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_currency.dissect = functi
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_currency.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_strike_currency, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_strike_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Option Strike Price
+-- ***********************************************************************
+-- Option Strike Price: NULL when Instrument Type not equal to
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_price = {}
 
 -- Size: Option Strike Price
@@ -1169,12 +1262,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_price.dissect = function(
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.option_strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_strike_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.option_type = {}
 
 -- Size: Option Type
@@ -1201,12 +1296,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.option_type.dissect = function(buffer, 
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.option_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.packet_length = {}
 
 -- Size: Packet Length
@@ -1227,12 +1324,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.packet_length.dissect = function(buffer
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.packet_length.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.packet_type = {}
 
 -- Size: Packet Type
@@ -1260,12 +1359,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.packet_type.dissect = function(buffer, 
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.packet_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Execution price
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.price = {}
 
 -- Size: Price
@@ -1292,12 +1393,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.price.dissect = function(buffer, offset
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Product Group Code
+-- ***********************************************************************
+-- Product Group Code: Product Group Code: e.g.: MWE for Hard Red Spring Wheat Standard Deliverable
+-- (5000 Bushels)
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.product_group_code = {}
 
 -- Size: Product Group Code
@@ -1315,12 +1419,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.product_group_code.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.product_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.product_group_code, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.product_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -1341,12 +1447,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_16.dissect = function(buffer, 
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_16.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Previously was Maturity Month-Year field; replaced by the Maturity Date field below.
+-- Currently reserved for future use
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1367,12 +1476,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_4.dissect = function(buffer, o
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_4.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 6
+-- ***********************************************************************
+-- Reserved 6: Reserved for future use
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_6 = {}
 
 -- Size: Reserved 6
@@ -1393,12 +1504,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_6.dissect = function(buffer, o
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_6.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.reserved_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_6, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.reserved_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this data packet
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1419,12 +1532,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.sequence_number.dissect = function(buff
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.sequence_number.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Current trading session identifier
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.session_id = {}
 
 -- Size: Session Id
@@ -1445,12 +1560,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.session_id.dissect = function(buffer, o
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.session_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.session_number = {}
 
 -- Size: Session Number
@@ -1471,12 +1588,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.session_number.dissect = function(buffe
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.session_number.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Currency
+-- ***********************************************************************
+-- Settlement Currency: The Currency in which the Product settles
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_currency = {}
 
 -- Size: Settlement Currency
@@ -1501,12 +1620,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_currency.dissect = function(
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_currency.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_currency, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price
+-- ***********************************************************************
+-- Settlement Price: The previous day
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price = {}
 
 -- Size: Settlement Price
@@ -1533,12 +1654,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price.dissect = function(buf
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price Type Calc Method
+-- ***********************************************************************
+-- Settlement Price Type Calc Method: Actual or Theoretical Settlement Price Indicator
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price_type_calc_method = {}
 
 -- Size: Settlement Price Type Calc Method
@@ -1564,12 +1687,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price_type_calc_method.disse
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price_type_calc_method.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.settlement_price_type_calc_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_price_type_calc_method, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.settlement_price_type_calc_method, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of shares executed
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.size = {}
 
 -- Size: Size
@@ -1590,12 +1715,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.size.dissect = function(buffer, offset,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.size.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Spread Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.spread_type = {}
 
 -- Size: Spread Type
@@ -1622,12 +1749,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.spread_type.dissect = function(buffer, 
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.spread_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.spread_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.spread_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.spread_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Status
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.system_status = {}
 
 -- Size: System Status
@@ -1655,12 +1784,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.system_status.dissect = function(buffer
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.system_status.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Tick
+-- ***********************************************************************
+-- Tick: Order Entry Price Tick of the Product
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.tick = {}
 
 -- Size: Tick
@@ -1687,12 +1818,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.tick.dissect = function(buffer, offset,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.tick.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.tick, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.tick, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Matching Engine time
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.timestamp = {}
 
 -- Size: Timestamp
@@ -1713,12 +1846,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.timestamp.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- To M Version
+-- ***********************************************************************
+-- To M Version: E.g
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.to_m_version = {}
 
 -- Size: To M Version
@@ -1736,12 +1871,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.to_m_version.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.to_m_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.to_m_version, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.to_m_version, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: The aggregate amount of volume that has traded from the prior Trading Day
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.total_volume = {}
 
 -- Size: Total Volume
@@ -1762,12 +1899,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.total_volume.dissect = function(buffer,
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.total_volume.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.total_volume, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Business Trade Date
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trade_date = {}
 
 -- Size: Trade Date
@@ -1788,12 +1927,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trade_date.dissect = function(buffer, o
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique ID assigned by the Matching Engine
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trade_id = {}
 
 -- Size: Trade Id
@@ -1814,12 +1955,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trade_id.dissect = function(buffer, off
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trade_type = {}
 
 -- Size: Trade Type
@@ -1849,12 +1992,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trade_type.dissect = function(buffer, o
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Collar Variation
+-- ***********************************************************************
+-- Trading Collar Variation: The Dollar Value or Percentage Value used in the calculation of the
+-- Trading Collar
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation = {}
 
 -- Size: Trading Collar Variation
@@ -1881,12 +2027,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation.dissect = func
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation.translate(raw)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_collar_variation, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_collar_variation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Collar Variation Type
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation_type = {}
 
 -- Size: Trading Collar Variation Type
@@ -1912,12 +2060,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation_type.dissect =
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_collar_variation_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_collar_variation_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_collar_variation_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: 1 - Pre-Open 2 - Opening Freeze 3 - Trading 4 - Halt 5 - Operational Halt 6 -
+-- Closed
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trading_status = {}
 
 -- Size: Trading Status
@@ -1947,12 +2098,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trading_status.dissect = function(buffe
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_status.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset
+-- ***********************************************************************
+-- Underlying Asset: Underlying Asset Code
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset = {}
 
 -- Size: Underlying Asset
@@ -1970,12 +2123,14 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_asset, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_asset, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type
+-- ***********************************************************************
+-- Underlying Asset Type: Underlying Asset Type of this instrument:
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset_type = {}
 
 -- Size: Underlying Asset Type
@@ -2002,12 +2157,16 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset_type.dissect = functio
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset_type.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_asset_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_asset_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_asset_type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Future Instrument Id
+-- ***********************************************************************
+-- Underlying Future Instrument Id: The Instrument ID of the Futures Instrument that is the
+-- Underlying Asset of the Options on Futures Instrument Value of 0 when Instrument Type not equal
+-- to 'O'
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_future_instrument_id = {}
 
 -- Size: Underlying Future Instrument Id
@@ -2028,12 +2187,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_future_instrument_id.dissect
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_future_instrument_id.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.underlying_future_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_future_instrument_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.underlying_future_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Measure
+-- ***********************************************************************
+-- Unit Of Measure: Individual unit of the Deliverable of the Underlying Asset associated with the
+-- Futures Contract
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure = {}
 
 -- Size: Unit Of Measure
@@ -2057,12 +2219,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.unit_of_measure, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.unit_of_measure, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Measure Quantity
+-- ***********************************************************************
+-- Unit Of Measure Quantity: The quantity of the Underlying Asset that is required for the
+-- Deliverable associated with the Futures Contract
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure_quantity = {}
 
 -- Size: Unit Of Measure Quantity
@@ -2083,12 +2248,15 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure_quantity.dissect = func
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure_quantity.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.unit_of_measure_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.unit_of_measure_quantity, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.unit_of_measure_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Valuation Date
+-- ***********************************************************************
+-- Valuation Date: The date that the Final Settlement Price will be calculated for purposes of
+-- Simple Instrument expiration
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.valuation_date = {}
 
 -- Size: Valuation Date
@@ -2109,7 +2277,7 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.valuation_date.dissect = function(buffe
   local value = miax_onyxfutures_topofmarket_mach_v1_1_a.valuation_date.parse(range)
   local display = miax_onyxfutures_topofmarket_mach_v1_1_a.valuation_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.valuation_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.valuation_date, range, value, display)
 
   return offset + length, value
 end
@@ -2119,7 +2287,9 @@ end
 -- Dissect Miax OnyxFutures TopOfMarket Mach 1.1.a
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session packet, closing the session it names
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -2136,7 +2306,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.end_of_session.dissect = function(buffe
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach start of session packet, opening the session it names
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.start_of_session = {}
 
 -- Display: Start Of Session
@@ -2153,7 +2325,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.start_of_session.dissect = function(buf
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet, sent when no message has been for a second
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2170,7 +2344,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.heartbeat.dissect = function(buffer, of
   return offset
 end
 
+-- ***********************************************************************
 -- Trade Cancel Message
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -2224,12 +2400,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.trade_cancel_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2238,7 +2414,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.trade_cancel_message.dissect = function
   end
 end
 
--- Last Sale Message
+-- ***********************************************************************
+-- Last Sale Message: Last Sale (Trade) Message
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.last_sale_message = {}
 
 -- Size: Last Sale Message
@@ -2300,12 +2478,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.last_sale_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2314,7 +2492,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.last_sale_message.dissect = function(bu
   end
 end
 
--- Best Bid And Offer Message
+-- ***********************************************************************
+-- Best Bid And Offer Message: Top of Market (Best Bid and Offer) Message
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.best_bid_and_offer_message = {}
 
 -- Size: Best Bid And Offer Message
@@ -2360,12 +2540,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.best_bid_and_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.best_bid_and_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.best_bid_and_offer_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.best_bid_and_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.best_bid_and_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2374,7 +2554,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.best_bid_and_offer_message.dissect = fu
   end
 end
 
--- Instrument Trading Status Notification Message
+-- ***********************************************************************
+-- Instrument Trading Status Notification Message: Instrument Trading Status Notification
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_trading_status_notification_message = {}
 
 -- Size: Instrument Trading Status Notification Message
@@ -2412,12 +2594,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_trading_status_notification_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2426,7 +2608,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_trading_status_notification_
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: System State
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.system_state_message = {}
 
 -- Size: System State Message
@@ -2464,12 +2648,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.system_state_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2478,7 +2662,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.system_state_message.dissect = function
   end
 end
 
--- Instrument Leg
+-- ***********************************************************************
+-- Instrument Leg: Complex Strategy Number of Legs
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg = {}
 
 -- Size: Instrument Leg
@@ -2500,8 +2686,8 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg.fields = function(buffer
 
   -- Implicit Instrument Leg Index
   if instrument_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_leg_index, instrument_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_leg_index, instrument_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: BinaryU
@@ -2534,12 +2720,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg.dissect = function(buffer, offset, packet, parent, instrument_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.instrument_leg, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg.fields(buffer, offset, packet, parent, instrument_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2548,7 +2734,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.instrument_leg.dissect = function(buffe
   end
 end
 
--- Complex Instrument Definition Message
+-- ***********************************************************************
+-- Complex Instrument Definition Message: Complex Instrument Definition
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.complex_instrument_definition_message = {}
 
 -- Calculate size of: Complex Instrument Definition Message
@@ -2692,12 +2880,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.complex_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.complex_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.complex_instrument_definition_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.complex_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.complex_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2706,7 +2894,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.complex_instrument_definition_message.d
   end
 end
 
--- Simple Instrument Definition Message
+-- ***********************************************************************
+-- Simple Instrument Definition Message: Simple Instrument Definition
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.simple_instrument_definition_message = {}
 
 -- Size: Simple Instrument Definition Message
@@ -2888,12 +3078,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.simple_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.simple_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.simple_instrument_definition_message, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.simple_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.simple_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2902,7 +3092,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.simple_instrument_definition_message.di
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.data = {}
 
 -- Dispatch: Data
@@ -2926,7 +3118,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.data.dissect = function(buffer, offset,
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.application_message = {}
 
 -- Read runtime size of: Application Message
@@ -2964,11 +3158,11 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.application_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.application_message, buffer(offset, 0))
     local current = miax_onyxfutures_topofmarket_mach_v1_1_a.application_message.fields(buffer, offset, packet, parent, size_of_application_message)
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2979,7 +3173,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.application_message.dissect = function(
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.payload = {}
 
 -- Dispatch: Payload
@@ -3000,7 +3196,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -3038,12 +3236,12 @@ end
 miax_onyxfutures_topofmarket_mach_v1_1_a.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_onyxfutures_topofmarket_mach_v1_1_a.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3052,7 +3250,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mach_packet_header.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.mach_message = {}
 
 -- Display: Mach Message
@@ -3085,16 +3285,16 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mach_message.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_onyxfutures_topofmarket_mach_v1_1_a.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_onyxfutures_topofmarket_mach_v1_1_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_onyxfutures_topofmarket_mach_v1_1_a.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3110,7 +3310,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.mach_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Packet
+
 miax_onyxfutures_topofmarket_mach_v1_1_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -3173,7 +3375,7 @@ function omi_miax_onyxfutures_topofmarket_mach_v1_1_a.dissector(buffer, packet, 
   packet.cols.protocol = omi_miax_onyxfutures_topofmarket_mach_v1_1_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_onyxfutures_topofmarket_mach_v1_1_a, buffer(), omi_miax_onyxfutures_topofmarket_mach_v1_1_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_onyxfutures_topofmarket_mach_v1_1_a, buffer(), omi_miax_onyxfutures_topofmarket_mach_v1_1_a.description, "("..buffer:len().." Bytes)")
   return miax_onyxfutures_topofmarket_mach_v1_1_a.packet.dissect(buffer, packet, protocol)
 end
 

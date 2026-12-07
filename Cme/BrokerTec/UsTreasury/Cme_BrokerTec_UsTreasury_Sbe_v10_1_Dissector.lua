@@ -140,6 +140,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -156,7 +170,9 @@ end
 -- Cme BrokerTec UsTreasury Sbe 10.1 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Block Length
+
 cme_brokertec_ustreasury_sbe_v10_1.block_length = {}
 
 -- Size: Block Length
@@ -177,12 +193,14 @@ cme_brokertec_ustreasury_sbe_v10_1.block_length.dissect = function(buffer, offse
   local value = cme_brokertec_ustreasury_sbe_v10_1.block_length.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.block_length, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoding Type
+
 cme_brokertec_ustreasury_sbe_v10_1.encoding_type = {}
 
 -- Size: Encoding Type
@@ -207,12 +225,14 @@ cme_brokertec_ustreasury_sbe_v10_1.encoding_type.dissect = function(buffer, offs
   local value = cme_brokertec_ustreasury_sbe_v10_1.encoding_type.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exponent
+
 cme_brokertec_ustreasury_sbe_v10_1.exponent = {}
 
 -- Size: Exponent
@@ -238,12 +258,14 @@ cme_brokertec_ustreasury_sbe_v10_1.exponent.dissect = function(buffer, offset, p
   local value = cme_brokertec_ustreasury_sbe_v10_1.exponent.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.exponent, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mantissa
+
 cme_brokertec_ustreasury_sbe_v10_1.mantissa = {}
 
 -- Size: Mantissa
@@ -269,12 +291,14 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa.dissect = function(buffer, offset, p
   local value = cme_brokertec_ustreasury_sbe_v10_1.mantissa.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Mantissa 32
+-- ***********************************************************************
+-- Mantissa 32: mantissa
+
 cme_brokertec_ustreasury_sbe_v10_1.mantissa_32 = {}
 
 -- Size: Mantissa 32
@@ -300,12 +324,14 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.dissect = function(buffer, offset
   local value = cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa_32, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa_32, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Instrument Maturity Date
+
 cme_brokertec_ustreasury_sbe_v10_1.maturity_date = {}
 
 -- Size: Maturity Date
@@ -331,12 +357,14 @@ cme_brokertec_ustreasury_sbe_v10_1.maturity_date.dissect = function(buffer, offs
   local value = cme_brokertec_ustreasury_sbe_v10_1.maturity_date.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Quantity or volume represented by the Market Data Entry
+
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -362,12 +390,14 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.dissect = function(buffer, offs
   local value = cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Indicates the type of Market Data entry
+
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -432,12 +462,14 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_type.dissect = function(buffer, offs
 
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Price Level
+-- ***********************************************************************
+-- Md Price Level: Price level in the book
+
 cme_brokertec_ustreasury_sbe_v10_1.md_price_level = {}
 
 -- Size: Md Price Level
@@ -463,12 +495,14 @@ cme_brokertec_ustreasury_sbe_v10_1.md_price_level.dissect = function(buffer, off
   local value = cme_brokertec_ustreasury_sbe_v10_1.md_price_level.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_price_level, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Md Update Action
+-- ***********************************************************************
+-- Md Update Action: Indicates the type of Market Data update action
+
 cme_brokertec_ustreasury_sbe_v10_1.md_update_action = {}
 
 -- Size: Md Update Action
@@ -495,12 +529,14 @@ cme_brokertec_ustreasury_sbe_v10_1.md_update_action.dissect = function(buffer, o
   local value = cme_brokertec_ustreasury_sbe_v10_1.md_update_action.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_update_action, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Packet Sequence Number
+
 cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -521,12 +557,14 @@ cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.dissect = function(bu
   local value = cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Size
+
 cme_brokertec_ustreasury_sbe_v10_1.message_size = {}
 
 -- Size: Message Size
@@ -547,12 +585,14 @@ cme_brokertec_ustreasury_sbe_v10_1.message_size.dissect = function(buffer, offse
   local value = cme_brokertec_ustreasury_sbe_v10_1.message_size.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_size, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 cme_brokertec_ustreasury_sbe_v10_1.num_in_group = {}
 
 -- Size: Num In Group
@@ -573,12 +613,14 @@ cme_brokertec_ustreasury_sbe_v10_1.num_in_group.dissect = function(buffer, offse
   local value = cme_brokertec_ustreasury_sbe_v10_1.num_in_group.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Packet Sequence Number
+
 cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -599,12 +641,14 @@ cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.dissect = function(buf
   local value = cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Price type condition. 9=Yield
+
 cme_brokertec_ustreasury_sbe_v10_1.price_type = {}
 
 -- Size: Price Type
@@ -630,12 +674,14 @@ cme_brokertec_ustreasury_sbe_v10_1.price_type.dissect = function(buffer, offset,
   local value = cme_brokertec_ustreasury_sbe_v10_1.price_type.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.price_type, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Id
+
 cme_brokertec_ustreasury_sbe_v10_1.schema_id = {}
 
 -- Size: Schema Id
@@ -660,12 +706,14 @@ cme_brokertec_ustreasury_sbe_v10_1.schema_id.dissect = function(buffer, offset, 
   local value = cme_brokertec_ustreasury_sbe_v10_1.schema_id.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.schema_id, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Alt Id
+-- ***********************************************************************
+-- Security Alt Id: CUSIP
+
 cme_brokertec_ustreasury_sbe_v10_1.security_alt_id = {}
 
 -- Size: Security Alt Id
@@ -699,12 +747,14 @@ cme_brokertec_ustreasury_sbe_v10_1.security_alt_id.dissect = function(buffer, of
 
   local display = cme_brokertec_ustreasury_sbe_v10_1.security_alt_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.security_alt_id, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.security_alt_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Alt Id Source
+-- ***********************************************************************
+-- Security Alt Id Source: Identifies class or source of the SecurityAltID (455) value
+
 cme_brokertec_ustreasury_sbe_v10_1.security_alt_id_source = {}
 
 -- Size: Security Alt Id Source
@@ -735,12 +785,14 @@ cme_brokertec_ustreasury_sbe_v10_1.security_alt_id_source.dissect = function(buf
 
   local display = cme_brokertec_ustreasury_sbe_v10_1.security_alt_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.security_alt_id_source, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.security_alt_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Packet Sending Time
+
 cme_brokertec_ustreasury_sbe_v10_1.sending_time = {}
 
 -- Size: Sending Time
@@ -761,12 +813,14 @@ cme_brokertec_ustreasury_sbe_v10_1.sending_time.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Contract symbol, name
+
 cme_brokertec_ustreasury_sbe_v10_1.symbol = {}
 
 -- Size: Symbol
@@ -800,12 +854,14 @@ cme_brokertec_ustreasury_sbe_v10_1.symbol.dissect = function(buffer, offset, pac
 
   local display = cme_brokertec_ustreasury_sbe_v10_1.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.symbol, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tcp Sending Time
+-- ***********************************************************************
+-- Tcp Sending Time: Packet Sending Time
+
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time = {}
 
 -- Size: Tcp Sending Time
@@ -826,12 +882,14 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.dissect = function(buffer, o
   local value = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 cme_brokertec_ustreasury_sbe_v10_1.template_id = {}
 
 -- Size: Template Id
@@ -857,12 +915,14 @@ cme_brokertec_ustreasury_sbe_v10_1.template_id.dissect = function(buffer, offset
   local value = cme_brokertec_ustreasury_sbe_v10_1.template_id.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.template_id, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: List of conditions describing a trade. H= Hit, T=Take
+
 cme_brokertec_ustreasury_sbe_v10_1.trade_condition = {}
 
 -- Size: Trade Condition
@@ -893,12 +953,14 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_condition.dissect = function(buffer, of
 
   local display = cme_brokertec_ustreasury_sbe_v10_1.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 cme_brokertec_ustreasury_sbe_v10_1.trade_date = {}
 
 -- Size: Trade Date
@@ -924,12 +986,15 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_date.dissect = function(buffer, offset,
   local value = cme_brokertec_ustreasury_sbe_v10_1.trade_date.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume
+-- ***********************************************************************
+-- Trade Volume: Total traded volume since the beginning of the session. If this tag is not present,
+-- then there is no volume
+
 cme_brokertec_ustreasury_sbe_v10_1.trade_volume = {}
 
 -- Size: Trade Volume
@@ -955,12 +1020,14 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_volume.dissect = function(buffer, offse
   local value = cme_brokertec_ustreasury_sbe_v10_1.trade_volume.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Event processing time (UTC), sent in number of nanoseconds since Unix epoch
+
 cme_brokertec_ustreasury_sbe_v10_1.transact_time = {}
 
 -- Size: Transact Time
@@ -981,12 +1048,14 @@ cme_brokertec_ustreasury_sbe_v10_1.transact_time.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Version
+
 cme_brokertec_ustreasury_sbe_v10_1.version = {}
 
 -- Size: Version
@@ -1011,7 +1080,7 @@ cme_brokertec_ustreasury_sbe_v10_1.version.dissect = function(buffer, offset, pa
   local value = cme_brokertec_ustreasury_sbe_v10_1.version.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.version, range, value, display)
+  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1021,7 +1090,9 @@ end
 -- Dissect Cme BrokerTec UsTreasury Sbe 10.1
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Admin Heartbeat
+
 cme_brokertec_ustreasury_sbe_v10_1.admin_heartbeat = {}
 
 -- Display: Admin Heartbeat
@@ -1038,7 +1109,9 @@ cme_brokertec_ustreasury_sbe_v10_1.admin_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Coupon Rate
+-- ***********************************************************************
+-- Coupon Rate: Number of data blocks
+
 cme_brokertec_ustreasury_sbe_v10_1.coupon_rate = {}
 
 -- Size: Coupon Rate
@@ -1078,12 +1151,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.coupon_rate.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.coupon_rate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.coupon_rate, buffer(offset, 0))
     local index, value = cme_brokertec_ustreasury_sbe_v10_1.coupon_rate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.coupon_rate.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1092,7 +1165,9 @@ cme_brokertec_ustreasury_sbe_v10_1.coupon_rate.dissect = function(buffer, offset
   end
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Number of data blocks
+
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -1132,12 +1207,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_px.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_px, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_px, buffer(offset, 0))
     local index, value = cme_brokertec_ustreasury_sbe_v10_1.md_entry_px.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.md_entry_px.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1146,7 +1221,9 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_px.dissect = function(buffer, offset
   end
 end
 
--- Incremental Refresh Btec Group
+-- ***********************************************************************
+-- Incremental Refresh Btec Group: Number of data blocks
+
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group = {}
 
 -- Size: Incremental Refresh Btec Group
@@ -1176,8 +1253,8 @@ cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.fields = funct
 
   -- Implicit Incremental Refresh Btec Group Index
   if incremental_refresh_btec_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_group_index, incremental_refresh_btec_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_group_index, incremental_refresh_btec_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Update Action: UpdateAction
@@ -1226,12 +1303,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_btec_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_group, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.fields(buffer, offset, packet, parent, incremental_refresh_btec_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1240,7 +1317,9 @@ cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.dissect = func
   end
 end
 
--- Group Size
+-- ***********************************************************************
+-- Group Size: Repeating group dimensions
+
 cme_brokertec_ustreasury_sbe_v10_1.group_size = {}
 
 -- Size: Group Size
@@ -1270,12 +1349,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.group_size, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1284,7 +1363,9 @@ cme_brokertec_ustreasury_sbe_v10_1.group_size.dissect = function(buffer, offset,
   end
 end
 
--- Incremental Refresh Btec Groups
+-- ***********************************************************************
+-- Incremental Refresh Btec Groups: NoMDEntries Block
+
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups = {}
 
 -- Calculate size of: Incremental Refresh Btec Groups
@@ -1327,12 +1408,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_groups, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1341,7 +1422,9 @@ cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Md Incremental Refresh Btec
+
 cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec = {}
 
 -- Calculate size of: Md Incremental Refresh Btec
@@ -1382,12 +1465,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_incremental_refresh_btec, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_incremental_refresh_btec, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1396,7 +1479,9 @@ cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cme_brokertec_ustreasury_sbe_v10_1.payload = {}
 
 -- Dispatch: Payload
@@ -1415,7 +1500,9 @@ cme_brokertec_ustreasury_sbe_v10_1.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Simple Binary Header
+-- ***********************************************************************
+-- Simple Binary Header: Template ID and length of message root
+
 cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header = {}
 
 -- Size: Simple Binary Header
@@ -1453,12 +1540,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.simple_binary_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.simple_binary_header, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1467,7 +1554,9 @@ cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header.dissect = function(buffe
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Message Size followed by the Simple Binary Header
+
 cme_brokertec_ustreasury_sbe_v10_1.message_header = {}
 
 -- Size: Message Header
@@ -1497,12 +1586,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_header, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1511,7 +1600,9 @@ cme_brokertec_ustreasury_sbe_v10_1.message_header.dissect = function(buffer, off
   end
 end
 
--- Tcp Message
+-- ***********************************************************************
+-- Tcp Message: Cme Market Data Message
+
 cme_brokertec_ustreasury_sbe_v10_1.tcp_message = {}
 
 -- Calculate size of: Tcp Message
@@ -1553,12 +1644,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.tcp_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_message, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.tcp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.tcp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1567,7 +1658,9 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_message.dissect = function(buffer, offset
   end
 end
 
--- Technical Header
+-- ***********************************************************************
+-- Technical Header: Cme Technical Header
+
 cme_brokertec_ustreasury_sbe_v10_1.technical_header = {}
 
 -- Size: Technical Header
@@ -1601,12 +1694,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.technical_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.technical_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.technical_header, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.technical_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.technical_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1615,7 +1708,9 @@ cme_brokertec_ustreasury_sbe_v10_1.technical_header.dissect = function(buffer, o
   end
 end
 
--- Tcp Frame
+-- ***********************************************************************
+-- Tcp Frame: One technical header framed Cme Sbe message
+
 cme_brokertec_ustreasury_sbe_v10_1.tcp_frame = {}
 
 -- Display: Tcp Frame
@@ -1645,16 +1740,16 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_frame.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_brokertec_ustreasury_sbe_v10_1.tcp_frame.fields, bounded, offset, packet, parent, size_of_tcp_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_brokertec_ustreasury_sbe_v10_1.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_brokertec_ustreasury_sbe_v10_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
     end
-    parent:set_len(size_of_tcp_frame)
+    tree.set_len(parent, size_of_tcp_frame)
     local display = cme_brokertec_ustreasury_sbe_v10_1.tcp_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1691,7 +1786,9 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: Cme Sbe Tcp Packet
+
 cme_brokertec_ustreasury_sbe_v10_1.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1735,7 +1832,9 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_packet.dissect = function(buffer, packet,
   return index
 end
 
--- Mdp3 Message
+-- ***********************************************************************
+-- Mdp3 Message: Cme Market Data Message
+
 cme_brokertec_ustreasury_sbe_v10_1.mdp3_message = {}
 
 -- Display: Mdp3 Message
@@ -1768,16 +1867,16 @@ cme_brokertec_ustreasury_sbe_v10_1.mdp3_message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mdp3_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mdp3_message, buffer(offset, 0))
     local decoded, failure = pcall(cme_brokertec_ustreasury_sbe_v10_1.mdp3_message.fields, bounded, offset, packet, parent, size_of_mdp3_message)
     if not decoded then
       undecoded(failure, parent, omi_cme_brokertec_ustreasury_sbe_v10_1.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_brokertec_ustreasury_sbe_v10_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
     end
-    parent:set_len(size_of_mdp3_message)
+    tree.set_len(parent, size_of_mdp3_message)
     local display = cme_brokertec_ustreasury_sbe_v10_1.mdp3_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1793,7 +1892,9 @@ cme_brokertec_ustreasury_sbe_v10_1.mdp3_message.dissect = function(buffer, offse
   end
 end
 
--- Binary Packet Header
+-- ***********************************************************************
+-- Binary Packet Header: Cme Mdp Packet Header
+
 cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header = {}
 
 -- Size: Binary Packet Header
@@ -1823,12 +1924,12 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.binary_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.binary_packet_header, buffer(offset, 0))
     local index = cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1837,7 +1938,9 @@ cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header.dissect = function(buffe
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Cme Mdp Packet
+
 cme_brokertec_ustreasury_sbe_v10_1.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -1904,13 +2007,13 @@ function omi_cme_brokertec_ustreasury_sbe_v10_1.dissector(buffer, packet, parent
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1, buffer(), omi_cme_brokertec_ustreasury_sbe_v10_1.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1, buffer(), omi_cme_brokertec_ustreasury_sbe_v10_1.description, "("..buffer:len().." Bytes)")
     return cme_brokertec_ustreasury_sbe_v10_1.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1, buffer(), omi_cme_brokertec_ustreasury_sbe_v10_1.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1, buffer(), omi_cme_brokertec_ustreasury_sbe_v10_1.description, "("..buffer:len().." Bytes)")
     return cme_brokertec_ustreasury_sbe_v10_1.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

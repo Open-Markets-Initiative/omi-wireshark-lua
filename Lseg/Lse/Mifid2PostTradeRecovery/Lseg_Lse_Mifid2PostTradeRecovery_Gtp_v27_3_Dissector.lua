@@ -252,6 +252,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -347,7 +361,9 @@ end
 -- Lseg Lse Mifid2PostTradeRecovery Gtp 27.3 Fields
 -----------------------------------------------------------------------
 
--- Agency Cross Indicator
+-- ***********************************************************************
+-- Agency Cross Indicator: Indicates whether the trade was an agency cross.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.agency_cross_indicator = {}
 
 -- Size: Agency Cross Indicator
@@ -387,12 +403,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.agency_cross_indicator.dissect = func
     display = "Agency Cross Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.agency_cross_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.agency_cross_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Algorithmic Indicator
+-- ***********************************************************************
+-- Algorithmic Indicator: Indicates whether the trade was algorithmic.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.algorithmic_indicator = {}
 
 -- Size: Algorithmic Indicator
@@ -435,12 +453,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.algorithmic_indicator.dissect = funct
     display = "Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: The value in this field is only relevant when Trade Type is 1.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.auction_type = {}
 
 -- Size: Auction Type
@@ -495,12 +515,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.auction_type.dissect = function(buffe
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Price
+-- ***********************************************************************
+-- Best Closing Ask Price: The best offer price at the time the instrument moves into closing
+-- auction session.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_price = {}
 
 -- Size: Best Closing Ask Price
@@ -524,12 +547,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_price.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_ask_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Size
+-- ***********************************************************************
+-- Best Closing Ask Size: The best offer size at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_size = {}
 
 -- Size: Best Closing Ask Size
@@ -556,12 +582,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_size.dissect = funct
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_size.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_ask_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Price
+-- ***********************************************************************
+-- Best Closing Bid Price: The best bid price at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_price = {}
 
 -- Size: Best Closing Bid Price
@@ -585,12 +614,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_price.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_bid_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Size
+-- ***********************************************************************
+-- Best Closing Bid Size: The best bid size at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_size = {}
 
 -- Size: Best Closing Bid Size
@@ -617,12 +649,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_size.dissect = funct
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_size.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.best_closing_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_bid_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.best_closing_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Type
+-- ***********************************************************************
+-- Clearing Type: Indicates the settlement mode of the security.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.clearing_type = {}
 
 -- Size: Clearing Type
@@ -648,12 +682,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.clearing_type.dissect = function(buff
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.clearing_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.clearing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.clearing_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.clearing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Indicator
+-- ***********************************************************************
+-- Closing Price Indicator: Please refer to Description in Statistics Update message for valid
+-- values. This will be blank if no Closing Price is contained within the snapshot.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.closing_price_indicator = {}
 
 -- Size: Closing Price Indicator
@@ -711,12 +748,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.closing_price_indicator.dissect = fun
     display = "Closing Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.closing_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.closing_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
+-- This will be zero if Status is not 'A'.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.count = {}
 
 -- Size: Count
@@ -737,12 +777,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.count.dissect = function(buffer, offs
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.count.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.count, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Country Of Register
+-- ***********************************************************************
+-- Country Of Register: Country of Register.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.country_of_register = {}
 
 -- Size: Country Of Register
@@ -770,12 +812,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.country_of_register.dissect = functio
     display = "Country Of Register: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.country_of_register, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.country_of_register, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency code as per ISO 4217.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.currency = {}
 
 -- Size: Currency
@@ -803,12 +847,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.currency.dissect = function(buffer, o
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Deferral Enrichment Type
+-- ***********************************************************************
+-- Deferral Enrichment Type: Type of deferral or enrichment applied.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.deferral_enrichment_type = {}
 
 -- Size: Deferral Enrichment Type
@@ -848,12 +894,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.deferral_enrichment_type.dissect = fu
     display = "Deferral Enrichment Type: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.deferral_enrichment_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.deferral_enrichment_type, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.description = {}
 
 -- Size: Description
@@ -881,12 +929,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.description.dissect = function(buffer
     display = "Description: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.description, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Duplicative Indicator
+-- ***********************************************************************
+-- Duplicative Indicator: Indicates whether the trade report is duplicative.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.duplicative_indicator = {}
 
 -- Size: Duplicative Indicator
@@ -926,12 +976,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.duplicative_indicator.dissect = funct
     display = "Duplicative Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.duplicative_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -955,12 +1007,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_circuit_breaker_tolerances.di
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Reference Price
+-- ***********************************************************************
+-- Dynamic Reference Price: Reference Price as reported by the source venue.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_reference_price = {}
 
 -- Size: Dynamic Reference Price
@@ -984,12 +1038,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_reference_price.dissect = fun
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_reference_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.dynamic_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.dynamic_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.dynamic_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Start or end of day event code.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.event_code = {}
 
 -- Size: Event Code
@@ -1032,12 +1088,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.event_code.dissect = function(buffer,
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Marker Code
+-- ***********************************************************************
+-- Ex Marker Code: The value of an Ex-Marker pertaining to a tradable instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.ex_marker_code = {}
 
 -- Size: Ex Marker Code
@@ -1065,12 +1123,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.ex_marker_code.dissect = function(buf
     display = "Ex Marker Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.ex_marker_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.ex_marker_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Market Size
+-- ***********************************************************************
+-- Exchange Market Size: The Exchange Market Size (EMS) is set to show the minimum size a market
+-- maker must quote in an individual security for all executable and non executable quotes.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.exchange_market_size = {}
 
 -- Size: Exchange Market Size
@@ -1091,12 +1152,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.exchange_market_size.dissect = functi
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.exchange_market_size.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.exchange_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.exchange_market_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.exchange_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1128,12 +1191,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.expiration_date.dissect = function(bu
     display = "Expiration Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fifth Reserved 8
+-- ***********************************************************************
+-- Fifth Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifth_reserved_8 = {}
 
 -- Size: Fifth Reserved 8
@@ -1154,12 +1219,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifth_reserved_8.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade High
+-- ***********************************************************************
+-- Fifty Two Week Trade High: 52-week high price of all trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_high = {}
 
 -- Size: Fifty Two Week Trade High
@@ -1183,12 +1250,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_high.dissect = f
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_high.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifty_two_week_trade_high, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifty_two_week_trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade Low
+-- ***********************************************************************
+-- Fifty Two Week Trade Low: 52-week low price of all trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_low = {}
 
 -- Size: Fifty Two Week Trade Low
@@ -1212,12 +1281,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_low.dissect = fu
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_low.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fifty_two_week_trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifty_two_week_trade_low, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fifty_two_week_trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- First Reserved 1
+-- ***********************************************************************
+-- First Reserved 1: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.first_reserved_1 = {}
 
 -- Size: First Reserved 1
@@ -1238,12 +1309,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.first_reserved_1.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.first_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.first_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.first_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.first_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -1264,12 +1337,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.fourth_reserved_8.dissect = function(
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.group_id = {}
 
 -- Size: Group Id
@@ -1297,12 +1372,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.group_id.dissect = function(buffer, o
     display = "Group Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.group_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Paired Size
+-- ***********************************************************************
+-- Iau Paired Size: Quantity to be matched at the last reported indicative price.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_paired_size = {}
 
 -- Size: Iau Paired Size
@@ -1329,12 +1406,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_paired_size.dissect = function(bu
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_paired_size.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_paired_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.iau_paired_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.iau_paired_size, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Price
+-- ***********************************************************************
+-- Iau Price: Contains the last reported Indicative Auction Crossing Price.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_price = {}
 
 -- Size: Iau Price
@@ -1358,12 +1437,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_price.dissect = function(buffer, 
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.iau_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.iau_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.iau_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Direction of the imbalance.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -1412,12 +1493,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_direction.dissect = functio
     display = "Imbalance Direction: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Quantity that was eligible to be matched at the indicative price but was not
+-- matched at the last indicative price.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -1444,12 +1528,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_quantity.dissect = function
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_quantity.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument = {}
 
 -- Size: Instrument
@@ -1470,12 +1556,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Identification Code
+-- ***********************************************************************
+-- Instrument Identification Code: Instrument identification number (ISIN code).
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code = {}
 
 -- Size: Instrument Identification Code
@@ -1503,12 +1591,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code.dissec
     display = "Instrument Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_identification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Identification Code Type
+-- ***********************************************************************
+-- Instrument Identification Code Type: Only relevant for non-equity instruments. Empty for equity
+-- and equity-like instruments.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type = {}
 
 -- Size: Instrument Identification Code Type
@@ -1540,12 +1631,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type.d
     display = "Instrument Identification Code Type: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_identification_code_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_identification_code_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.isin = {}
 
 -- Size: Isin
@@ -1573,12 +1666,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.isin.dissect = function(buffer, offse
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session
+-- ***********************************************************************
+-- Last Price In Preceding Session: Last execution price in a session prior to the current trading
+-- day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session = {}
 
 -- Size: Last Price In Preceding Session
@@ -1602,12 +1698,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session.disse
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_price_in_preceding_session, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_price_in_preceding_session, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session Date
+-- ***********************************************************************
+-- Last Price In Preceding Session Date: Last execution date in a session prior to current trading
+-- day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session_date = {}
 
 -- Size: Last Price In Preceding Session Date
@@ -1639,12 +1738,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_price_in_preceding_session_date.
     display = "Last Price In Preceding Session Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_price_in_preceding_session_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_price_in_preceding_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
+-- have taken place the value '0' will be populated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -1668,12 +1770,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_price.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Quantity
+-- ***********************************************************************
+-- Last Trade Quantity: Executed quantity of the trade which set the 'Last Trade Price'. If no
+-- relevant trades have taken place the value '0' will be populated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_quantity = {}
 
 -- Size: Last Trade Quantity
@@ -1700,12 +1805,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_quantity.dissect = functio
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_quantity.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Transaction time of the trade which set the 'Last Trade Price'. If no relevant
+-- trades have taken place the value '0' will be populated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -1726,12 +1834,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_time.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.length = {}
 
 -- Size: Length
@@ -1752,12 +1862,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.length.dissect = function(buffer, off
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.length.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing End Date
+-- ***********************************************************************
+-- Listing End Date: Listing end date of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.listing_end_date = {}
 
 -- Size: Listing End Date
@@ -1789,12 +1901,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.listing_end_date.dissect = function(b
     display = "Listing End Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.listing_end_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.listing_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Start Date
+-- ***********************************************************************
+-- Listing Start Date: Listing start date of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.listing_start_date = {}
 
 -- Size: Listing Start Date
@@ -1826,12 +1940,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.listing_start_date.dissect = function
     display = "Listing Start Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.listing_start_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.listing_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_status = {}
 
 -- Size: Login Status
@@ -1889,12 +2005,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_status.dissect = function(buffe
     display = "Login Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Market Closing Price Flag
+-- ***********************************************************************
+-- Market Closing Price Flag: Market closing price flag.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag = {}
 
 -- Size: Market Closing Price Flag
@@ -1926,12 +2044,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag.dissect = f
     display = "Market Closing Price Flag: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_closing_price_flag, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_closing_price_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_data_group = {}
 
 -- Size: Market Data Group
@@ -1952,12 +2072,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_data_group.dissect = function(
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_data_group.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Mechanism
+-- ***********************************************************************
+-- Market Mechanism: Market mechanism the trade was executed under.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -2000,12 +2122,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_mechanism.dissect = function(b
     display = "Market Mechanism: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_count = {}
 
 -- Size: Message Count
@@ -2026,12 +2150,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_count.dissect = function(buff
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_count.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_length = {}
 
 -- Size: Message Length
@@ -2052,12 +2178,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_length.dissect = function(buf
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_length.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_type = {}
 
 -- Size: Message Type
@@ -2109,12 +2237,16 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_type.dissect = function(buffe
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Price
+-- ***********************************************************************
+-- Mifid Price: MiFID compliant Price field populated using either Price or Percentage.
+-- {DECIMAL-18/13} in case the price is expressed as monetary value. {DECIMAL-11/10} in case the
+-- price is expressed as percentage.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_price = {}
 
 -- Size: Mifid Price
@@ -2141,25 +2273,28 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_price.dissect = function(buffer
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, "Mifid Price: No Value")
+    tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, "Mifid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, "Mifid Price: Not Applicable")
+    local item = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, "Mifid Price: Not Applicable")
     item:add_proto_expert_info(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.not_a_number, "Mifid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Quantity
+-- ***********************************************************************
+-- Mifid Quantity: Number of units of the financial instrument. {DECIMAL-18/17} Will be set to
+-- default value (20 spaces) if the traded security is a bond.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_quantity = {}
 
 -- Size: Mifid Quantity
@@ -2186,25 +2321,27 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_quantity.dissect = function(buf
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, "Mifid Quantity: No Value")
+    tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, "Mifid Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, "Mifid Quantity: Not Applicable")
+    local item = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, "Mifid Quantity: Not Applicable")
     item:add_proto_expert_info(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.not_a_number, "Mifid Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Trade Type
+-- ***********************************************************************
+-- Mifid Trade Type: Type of the trade.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_trade_type = {}
 
 -- Size: Mifid Trade Type
@@ -2236,12 +2373,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_trade_type.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_trade_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_trade_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Lot Minimum Execution Size
+-- ***********************************************************************
+-- Minimum Lot Minimum Execution Size: Indicates the minimum quantity/nominal value tradable on the
+-- market for a security.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_lot_minimum_execution_size = {}
 
 -- Size: Minimum Lot Minimum Execution Size
@@ -2268,12 +2408,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_lot_minimum_execution_size.di
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_lot_minimum_execution_size.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_lot_minimum_execution_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.minimum_lot_minimum_execution_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.minimum_lot_minimum_execution_size, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Peak Size Multiplier
+-- ***********************************************************************
+-- Minimum Peak Size Multiplier: Used to specify the minimum size of an iceberg peak for an
+-- instrument in conjunction with EMS.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_peak_size_multiplier = {}
 
 -- Size: Minimum Peak Size Multiplier
@@ -2300,12 +2443,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_peak_size_multiplier.dissect 
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_peak_size_multiplier.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.minimum_peak_size_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.minimum_peak_size_multiplier, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.minimum_peak_size_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Modification Indicator
+-- ***********************************************************************
+-- Modification Indicator: Indicates whether the report cancels or amends a previous report.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.modification_indicator = {}
 
 -- Size: Modification Indicator
@@ -2351,12 +2496,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.modification_indicator.dissect = func
     display = "Modification Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.modification_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiation Indicator
+-- ***********************************************************************
+-- Negotiation Indicator: Indicates whether the trade was negotiated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.negotiation_indicator = {}
 
 -- Size: Negotiation Indicator
@@ -2396,12 +2543,16 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.negotiation_indicator.dissect = funct
     display = "Negotiation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.negotiation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.new_end_time = {}
 
 -- Size: New End Time
@@ -2433,12 +2584,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.new_end_time.dissect = function(buffe
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Notional value relevant to the security. {DECIMAL-18/5} Only relevant for
+-- non-equity instruments.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.notional_amount = {}
 
 -- Size: Notional Amount
@@ -2465,25 +2619,28 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.notional_amount.dissect = function(bu
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, "Notional Amount: No Value")
+    tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, "Notional Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
+    local item = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Currency
+-- ***********************************************************************
+-- Notional Currency: Major Currency in which the notional amount is denominated. Only relevant for
+-- non-equity instruments.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.notional_currency = {}
 
 -- Size: Notional Currency
@@ -2511,12 +2668,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.notional_currency.dissect = function(
     display = "Notional Currency: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Count of all trades for the day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -2537,12 +2696,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades On Book Only
+-- ***********************************************************************
+-- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades_on_book_only = {}
 
 -- Size: Number Of Trades On Book Only
@@ -2563,12 +2724,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades_on_book_only.dissect
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades_on_book_only.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.number_of_trades_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.number_of_trades_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.number_of_trades_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Off Book Automated Indicator
+-- ***********************************************************************
+-- Off Book Automated Indicator: Indicates whether the off book trade was automated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.off_book_automated_indicator = {}
 
 -- Size: Off Book Automated Indicator
@@ -2608,12 +2771,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.off_book_automated_indicator.dissect 
     display = "Off Book Automated Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Official Closing Price
+-- ***********************************************************************
+-- Official Closing Price: Official Closing Price for the instrument. If the Closing Price is
+-- cleared manually by the venue '-1' will be stamped.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_closing_price = {}
 
 -- Size: Official Closing Price
@@ -2637,12 +2803,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_closing_price.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_closing_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.official_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.official_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Official Opening Price
+-- ***********************************************************************
+-- Official Opening Price: Official Opening Price for the instrument. If the Opening Price is
+-- cleared manually by the venue '-1' will be stamped.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_opening_price = {}
 
 -- Size: Official Opening Price
@@ -2666,12 +2835,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_opening_price.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_opening_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.official_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.official_opening_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.official_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Indicator
+-- ***********************************************************************
+-- Opening Price Indicator: Please refer to Description in Statistics Update message for valid
+-- values. This will be blank if no Opening Price is contained within the snapshot.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.opening_price_indicator = {}
 
 -- Size: Opening Price Indicator
@@ -2729,12 +2901,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.opening_price_indicator.dissect = fun
     display = "Opening Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.opening_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.opening_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book the status applies to.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.order_book_type = {}
 
 -- Size: Order Book Type
@@ -2762,12 +2936,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.order_book_type.dissect = function(bu
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.order_book_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: Trading System's partition in which the instrument is traded.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.partition_id = {}
 
 -- Size: Partition Id
@@ -2803,12 +2979,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.partition_id.dissect = function(buffe
     display = "Partition Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.partition_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Post Trade Deferral Reason
+-- ***********************************************************************
+-- Post Trade Deferral Reason: Reason publication of the trade was deferred.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.post_trade_deferral_reason = {}
 
 -- Size: Post Trade Deferral Reason
@@ -2848,12 +3026,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.post_trade_deferral_reason.dissect = 
     display = "Post Trade Deferral Reason: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.post_trade_deferral_reason, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.post_trade_deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Days Closing Price
+-- ***********************************************************************
+-- Previous Days Closing Price: Closing price reported for the previous trading day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.previous_days_closing_price = {}
 
 -- Size: Previous Days Closing Price
@@ -2877,12 +3057,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.previous_days_closing_price.dissect =
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.previous_days_closing_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.previous_days_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.previous_days_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.previous_days_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Formation Indicator
+-- ***********************************************************************
+-- Price Formation Indicator: Indicates how the price was formed.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_formation_indicator = {}
 
 -- Size: Price Formation Indicator
@@ -2922,12 +3104,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_formation_indicator.dissect = f
     display = "Price Formation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_formation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_formation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price Major Currency
+-- ***********************************************************************
+-- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
+-- expressed as monetary value). Currency Code as per ISO 4217.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_major_currency = {}
 
 -- Size: Price Major Currency
@@ -2955,12 +3140,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_major_currency.dissect = functi
     display = "Price Major Currency: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_major_currency, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_major_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Price Notation
+-- ***********************************************************************
+-- Price Notation: Indicates if the price is expressed in monetary value or in percentage. Only
+-- relevant for non-equity instruments.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation = {}
 
 -- Size: Price Notation
@@ -2995,12 +3183,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation.dissect = function(buf
     display = "Price Notation: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_notation, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Algo Trade
+-- ***********************************************************************
+-- Pt Algo Trade: Algorithmic trade flag.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade = {}
 
 -- Size: Pt Algo Trade
@@ -3032,12 +3222,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade.dissect = function(buff
     display = "Pt Algo Trade: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_algo_trade, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_algo_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Amendment Flag
+-- ***********************************************************************
+-- Pt Amendment Flag: Trade amendment flag.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag = {}
 
 -- Size: Pt Amendment Flag
@@ -3069,12 +3261,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag.dissect = function(
     display = "Pt Amendment Flag: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_amendment_flag, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_amendment_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Cancellation Flag
+-- ***********************************************************************
+-- Pt Cancellation Flag: Trade cancellation flag.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag = {}
 
 -- Size: Pt Cancellation Flag
@@ -3106,12 +3300,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag.dissect = functi
     display = "Pt Cancellation Flag: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_cancellation_flag, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_cancellation_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Ref Price Waiver Flag
+-- ***********************************************************************
+-- Pt Ref Price Waiver Flag: Not Applicable to LSE.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag = {}
 
 -- Size: Pt Ref Price Waiver Flag
@@ -3143,12 +3339,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag.dissect = fu
     display = "Pt Ref Price Waiver Flag: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_ref_price_waiver_flag, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.pt_ref_price_waiver_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Date And Time
+-- ***********************************************************************
+-- Publication Date And Time: Date and time when the transaction was published.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.publication_date_and_time = {}
 
 -- Size: Publication Date And Time
@@ -3176,12 +3374,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.publication_date_and_time.dissect = f
     display = "Publication Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.publication_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.publication_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Status
+-- ***********************************************************************
+-- Recovery Status: Status of the recovery request.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_status = {}
 
 -- Size: Recovery Status
@@ -3239,12 +3439,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_status.dissect = function(bu
     display = "Recovery Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_status, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Type
+-- ***********************************************************************
+-- Recovery Type: The type of messages to be replayed.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_type = {}
 
 -- Size: Recovery Type
@@ -3275,12 +3477,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_type.dissect = function(buff
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Indicator
+-- ***********************************************************************
+-- Reference Price Indicator: Indicates whether the trade was a reference price trade.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reference_price_indicator = {}
 
 -- Size: Reference Price Indicator
@@ -3326,12 +3530,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reference_price_indicator.dissect = f
     display = "Reference Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reference_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reference_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
+-- Recovery Complete. The system will not validate uniqueness of the set value.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_id = {}
 
 -- Size: Request Id
@@ -3352,12 +3559,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_id.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_id.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Level
+-- ***********************************************************************
+-- Request Level: Defines the level of the request.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_level = {}
 
 -- Size: Request Level
@@ -3384,12 +3593,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_level.dissect = function(buff
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_level.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_level, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_level, range, value, display)
 
   return offset + length, value
 end
 
--- Request Order Book Type
+-- ***********************************************************************
+-- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
+-- related to the specified order book type is provided. If not specified, data for all available
+-- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
+-- to '0' = All.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_order_book_type = {}
 
 -- Size: Request Order Book Type
@@ -3418,12 +3632,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_order_book_type.dissect = fun
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_order_book_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.request_order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.request_order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -3444,12 +3660,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_1.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -3470,12 +3688,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_12.dissect = function(buffer
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -3496,12 +3716,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_2.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_2.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -3522,12 +3744,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_20.dissect = function(buffer
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_20.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -3548,12 +3772,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_3.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_3.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -3574,12 +3800,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_4.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -3600,12 +3828,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_8.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -3626,12 +3856,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_1.dissect = function(
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -3652,12 +3884,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_8.dissect = function(
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: Not Applicable to LSE.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_exchange = {}
 
 -- Size: Security Exchange
@@ -3685,12 +3919,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_exchange.dissect = function(
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Security Maximum Spread
+-- ***********************************************************************
+-- Security Maximum Spread: This field informs Participants of the maximum spread allowable for an
+-- instrument when submitting quote messages, calculated as a percentage of mid-price.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_maximum_spread = {}
 
 -- Size: Security Maximum Spread
@@ -3714,12 +3951,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_maximum_spread.dissect = fun
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_maximum_spread.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_maximum_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_maximum_spread, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_maximum_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of security.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_type = {}
 
 -- Size: Security Type
@@ -3759,12 +3998,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_type.dissect = function(buff
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_type.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sedol
+-- ***********************************************************************
+-- Sedol: SEDOL code of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.sedol = {}
 
 -- Size: Sedol
@@ -3792,12 +4033,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.sedol.dissect = function(buffer, offs
     display = "Sedol: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sedol, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sedol, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.segment = {}
 
 -- Size: Segment
@@ -3825,12 +4068,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.segment.dissect = function(buffer, of
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
+-- an equal or higher sequence number will be sent.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.sequence_number = {}
 
 -- Size: Sequence Number
@@ -3851,12 +4097,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.sequence_number.dissect = function(bu
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.sequence_number.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason the trading session changed.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -3887,12 +4135,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.session_change_reason.dissect = funct
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.session_change_reason.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Seventh Reserved 8
+-- ***********************************************************************
+-- Seventh Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.seventh_reserved_8 = {}
 
 -- Size: Seventh Reserved 8
@@ -3913,12 +4163,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.seventh_reserved_8.dissect = function
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.seventh_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.seventh_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.seventh_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.seventh_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sixth Reserved 8
+-- ***********************************************************************
+-- Sixth Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.sixth_reserved_8 = {}
 
 -- Size: Sixth Reserved 8
@@ -3939,12 +4191,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.sixth_reserved_8.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.sixth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.sixth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sixth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.sixth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.source_venue = {}
 
 -- Size: Source Venue
@@ -3969,12 +4223,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.source_venue.dissect = function(buffe
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.source_venue.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Special Dividend Indicator
+-- ***********************************************************************
+-- Special Dividend Indicator: Indicates whether the trade was a special dividend trade.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.special_dividend_indicator = {}
 
 -- Size: Special Dividend Indicator
@@ -4014,12 +4270,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.special_dividend_indicator.dissect = 
     display = "Special Dividend Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -4043,12 +4301,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_circuit_breaker_tolerances.dis
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Static Reference Price
+-- ***********************************************************************
+-- Static Reference Price: Reference Price as reported by the source venue.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_reference_price = {}
 
 -- Size: Static Reference Price
@@ -4072,12 +4332,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_reference_price.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_reference_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.static_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.static_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.static_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price (exercise price for warrants).
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.strike_price = {}
 
 -- Size: Strike Price
@@ -4101,12 +4363,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.strike_price.dissect = function(buffe
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.strike_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.strike_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol of the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.symbol = {}
 
 -- Size: Symbol
@@ -4134,12 +4398,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.symbol.dissect = function(buffer, off
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.symbol, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -4160,12 +4426,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_1.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -4186,12 +4454,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_8.dissect = function(b
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.tick_id = {}
 
 -- Size: Tick Id
@@ -4219,12 +4489,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.tick_id.dissect = function(buffer, of
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.timestamp = {}
 
 -- Size: Timestamp
@@ -4245,12 +4517,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.timestamp.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade High
+-- ***********************************************************************
+-- Trade High: Current trading day high price of all trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high = {}
 
 -- Size: Trade High
@@ -4274,12 +4548,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high.dissect = function(buffer,
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_high, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Trade High On Book Only
+-- ***********************************************************************
+-- Trade High On Book Only: Current trading day high price excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high_on_book_only = {}
 
 -- Size: Trade High On Book Only
@@ -4303,12 +4579,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high_on_book_only.dissect = fun
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_high_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_high_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_high_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low
+-- ***********************************************************************
+-- Trade Low: Current trading day low price of all trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low = {}
 
 -- Size: Trade Low
@@ -4332,12 +4610,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low.dissect = function(buffer, 
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_low, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low On Book Only
+-- ***********************************************************************
+-- Trade Low On Book Only: Current trading day low price excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low_on_book_only = {}
 
 -- Size: Trade Low On Book Only
@@ -4361,12 +4641,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low_on_book_only.dissect = func
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_low_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_low_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_low_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: Qualifier of the trade.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -4412,12 +4694,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trade_qualifier.dissect = function(bu
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date And Time
+-- ***********************************************************************
+-- Trading Date And Time: Date and time when the transaction was executed/agreed upon. If a trade is
+-- cancelled or amended, this field will contain the Trading Date and Time of the original trade.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_date_and_time = {}
 
 -- Size: Trading Date And Time
@@ -4445,12 +4730,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_date_and_time.dissect = funct
     display = "Trading Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Mode
+-- ***********************************************************************
+-- Trading Mode: Trading mode the trade was executed under.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_mode = {}
 
 -- Size: Trading Mode
@@ -4505,12 +4792,15 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_mode.dissect = function(buffe
     display = "Trading Mode: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_mode, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
+-- at the end of individual order book snapshots during a trading session.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_status = {}
 
 -- Size: Trading Status
@@ -4613,12 +4903,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_status.dissect = function(buf
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System
+-- ***********************************************************************
+-- Trading System: Not Applicable to LSE
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_system = {}
 
 -- Size: Trading System
@@ -4646,12 +4938,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.trading_system.dissect = function(buf
     display = "Trading System: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_system, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.trading_system, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Category
+-- ***********************************************************************
+-- Transaction Category: Category of the transaction.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.transaction_category = {}
 
 -- Size: Transaction Category
@@ -4694,12 +4988,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.transaction_category.dissect = functi
     display = "Transaction Category: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Identification Code
+-- ***********************************************************************
+-- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.transaction_identification_code = {}
 
 -- Size: Transaction Identification Code
@@ -4727,12 +5023,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.transaction_identification_code.disse
     display = "Transaction Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.transaction_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.transaction_identification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of all trades for the day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover = {}
 
 -- Size: Turnover
@@ -4756,12 +5054,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover.dissect = function(buffer, o
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.turnover, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover On Book Only
+-- ***********************************************************************
+-- Turnover On Book Only: Turnover for the day excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover_on_book_only = {}
 
 -- Size: Turnover On Book Only
@@ -4785,12 +5085,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover_on_book_only.dissect = funct
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.turnover_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.turnover_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.username = {}
 
 -- Size: Username
@@ -4818,12 +5120,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.username.dissect = function(buffer, o
     display = "Username: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.username, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: Instrument identifier used by the source venue.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -4851,12 +5155,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_instrument_id.dissect = functio
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Identification of the venue where the transaction was executed.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -4900,12 +5206,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution.dissect = function
     display = "Venue Of Execution: No Value"
   end
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Cumulative volume of all trades for the trading day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume = {}
 
 -- Size: Volume
@@ -4932,12 +5240,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume.dissect = function(buffer, off
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.volume, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume On Book Only
+-- ***********************************************************************
+-- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume_on_book_only = {}
 
 -- Size: Volume On Book Only
@@ -4964,12 +5274,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume_on_book_only.dissect = functio
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.volume_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.volume_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.volume_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price for the day for all trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap = {}
 
 -- Size: Vwap
@@ -4993,12 +5305,14 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap.dissect = function(buffer, offse
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.vwap, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap On Book Only
+-- ***********************************************************************
+-- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap_on_book_only = {}
 
 -- Size: Vwap On Book Only
@@ -5022,7 +5336,7 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap_on_book_only.dissect = function(
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.vwap_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.vwap_on_book_only, range, value, display)
 
   return offset + length, value
 end
@@ -5032,7 +5346,9 @@ end
 -- Dissect Lseg Lse Mifid2PostTradeRecovery Gtp 27.3
 -----------------------------------------------------------------------
 
--- Statistics Snapshot Message
+-- ***********************************************************************
+-- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.statistics_snapshot_message = {}
 
 -- Size: Statistics Snapshot Message
@@ -5226,12 +5542,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.statistics_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.statistics_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.statistics_snapshot_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.statistics_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.statistics_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5240,7 +5556,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.statistics_snapshot_message.dissect =
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Defines the order-book types that are allowed for the instrument
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -5277,22 +5595,22 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unused_1, range, value)
 
   -- Firm Quote Book: 1 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.firm_quote_book, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.firm_quote_book, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.off_book, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.off_book, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.electronic_order_book, range, value)
 
   -- Private Rfq: 1 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.private_rfq, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.private_rfq, range, value)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unused_3, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -5301,7 +5619,7 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.dissect = function
   local range = buffer(offset, size)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.parse(range)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.bits(range, value, packet, element)
@@ -5310,7 +5628,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.allowed_book_types.dissect = function
   return offset + size, value
 end
 
--- Instrument Directory Extended Message
+-- ***********************************************************************
+-- Instrument Directory Extended Message: Used to disseminate reference data information of equity
+-- instruments.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_directory_extended_message = {}
 
 -- Size: Instrument Directory Extended Message
@@ -5568,12 +5889,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_directory_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_directory_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_directory_extended_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_directory_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_directory_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5582,7 +5903,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_directory_extended_message
   end
 end
 
--- Mifid Ii Trade Message
+-- ***********************************************************************
+-- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
+-- markets.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_ii_trade_message = {}
 
 -- Size: Mifid Ii Trade Message
@@ -5788,12 +6112,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_ii_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_ii_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_ii_trade_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_ii_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_ii_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5802,7 +6126,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.mifid_ii_trade_message.dissect = func
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
+-- sent in the recovery channel, used to indicate the current trading status of an instrument.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -5852,12 +6179,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5866,7 +6193,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_status_message.dissect = f
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.system_event_message = {}
 
 -- Size: System Event Message
@@ -5900,12 +6229,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.system_event_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5914,7 +6243,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.system_event_message.dissect = functi
   end
 end
 
--- Replay And Recovery Complete Message
+-- ***********************************************************************
+-- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
+-- servicing a message replay or a recovery request.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message = {}
 
 -- Size: Replay And Recovery Complete Message
@@ -5944,12 +6276,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.replay_and_recovery_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5958,7 +6290,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.
   end
 end
 
--- Recovery Response Message
+-- ***********************************************************************
+-- Recovery Response Message: Used by the server to respond to a snapshot request on the Snapshot
+-- channel.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message = {}
 
 -- Size: Recovery Response Message
@@ -5996,12 +6331,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_response_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6010,7 +6345,10 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.dissect = f
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request to the replay or
+-- recovery channel.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message = {}
 
 -- Size: Login Response Message
@@ -6036,12 +6374,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_response_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6050,7 +6388,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.dissect = func
   end
 end
 
--- Recovery Request Message
+-- ***********************************************************************
+-- Recovery Request Message: Used by the client to request data on the recovery channel.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message = {}
 
 -- Size: Recovery Request Message
@@ -6104,12 +6444,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_request_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6118,7 +6458,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.dissect = fu
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to log in to the replay or recovery channel.
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message = {}
 
 -- Size: Login Request Message
@@ -6144,12 +6486,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_request_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6158,7 +6500,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.payload = {}
 
 -- Dissect: Payload
@@ -6207,7 +6551,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Tcp Message Header
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_header = {}
 
 -- Size: Message Header
@@ -6237,12 +6583,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_header, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6251,7 +6597,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message_header.dissect = function(buf
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Gtp Tcp Message
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.message = {}
 
 -- Display: Message
@@ -6265,8 +6613,8 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -6290,16 +6638,16 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_mifid2posttraderecovery_gtp_v27_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6315,7 +6663,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.message.dissect = function(buffer, of
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Gtp Tcp Unit Header
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.unit_header = {}
 
 -- Size: Unit Header
@@ -6353,12 +6703,12 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unit_header, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6367,7 +6717,9 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.unit_header.dissect = function(buffer
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -6432,16 +6784,16 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.tcp_unit.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_mifid2posttraderecovery_gtp_v27_3.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = lseg_lse_mifid2posttraderecovery_gtp_v27_3.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6478,7 +6830,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Tcp Packet
+
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6537,7 +6891,7 @@ function omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.dissector(buffer, packet
   packet.cols.protocol = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3, buffer(), omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3, buffer(), omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.description, "("..buffer:len().." Bytes)")
   return lseg_lse_mifid2posttraderecovery_gtp_v27_3.packet.dissect(buffer, packet, protocol)
 end
 

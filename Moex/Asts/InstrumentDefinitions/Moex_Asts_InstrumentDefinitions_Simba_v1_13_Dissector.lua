@@ -125,6 +125,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -144,7 +158,9 @@ end
 -- Moex Asts InstrumentDefinitions Simba 1.13 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Base Swap Px
+
 moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px = {}
 
 -- Size: Base Swap Px
@@ -181,12 +197,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.dissect = function(buff
   local value = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.base_swap_px, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.base_swap_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 moex_asts_instrumentdefinitions_simba_v1_13.block_length = {}
 
 -- Size: Block Length
@@ -207,12 +225,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.block_length.dissect = function(buff
   local value = moex_asts_instrumentdefinitions_simba_v1_13.block_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Board
+
 moex_asts_instrumentdefinitions_simba_v1_13.board = {}
 
 -- Size: Board
@@ -240,12 +260,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.board.dissect = function(buffer, off
     display = "Board: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.board, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.board, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 moex_asts_instrumentdefinitions_simba_v1_13.currency = {}
 
 -- Size: Currency
@@ -273,12 +295,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.currency.dissect = function(buffer, 
     display = "Currency: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.currency, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Day
+
 moex_asts_instrumentdefinitions_simba_v1_13.day = {}
 
 -- Size: Day
@@ -304,12 +328,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.day.dissect = function(buffer, offse
   local value = moex_asts_instrumentdefinitions_simba_v1_13.day.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.day, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoded Security Desc Data
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_data = {}
 
 -- Display: Encoded Security Desc Data
@@ -323,12 +349,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_data.dissect =
   local value = range:string(ENC_UTF_8)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc_data, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Encoded Security Desc Length
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length = {}
 
 -- Size: Encoded Security Desc Length
@@ -349,12 +377,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.dissect
   local value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc_length, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoded Short Security Desc Data
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_data = {}
 
 -- Display: Encoded Short Security Desc Data
@@ -368,12 +398,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_data.dis
   local value = range:string(ENC_UTF_8)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc_data, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Encoded Short Security Desc Length
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length = {}
 
 -- Size: Encoded Short Security Desc Length
@@ -394,12 +426,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.d
   local value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc_length, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Face Value
+
 moex_asts_instrumentdefinitions_simba_v1_13.face_value = {}
 
 -- Size: Face Value
@@ -436,12 +470,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.face_value.dissect = function(buffer
   local value = moex_asts_instrumentdefinitions_simba_v1_13.face_value.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.face_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.face_value, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.face_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Px
+
 moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px = {}
 
 -- Size: High Limit Px
@@ -478,12 +514,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.dissect = function(buf
   local value = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.high_limit_px, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.high_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Divider
+
 moex_asts_instrumentdefinitions_simba_v1_13.lot_divider = {}
 
 -- Size: Lot Divider
@@ -504,12 +542,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.dissect = function(buffe
   local value = moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.lot_divider, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.lot_divider, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Px
+
 moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px = {}
 
 -- Size: Low Limit Px
@@ -546,12 +586,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.dissect = function(buff
   local value = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.low_limit_px, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.low_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 moex_asts_instrumentdefinitions_simba_v1_13.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -582,12 +624,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.market_segment_id.dissect = function
 
   local display = moex_asts_instrumentdefinitions_simba_v1_13.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Increment
+
 moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment = {}
 
 -- Size: Min Price Increment
@@ -624,12 +668,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.dissect = functi
   local value = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.min_price_increment, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.min_price_increment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Month
+
 moex_asts_instrumentdefinitions_simba_v1_13.month = {}
 
 -- Size: Month
@@ -655,12 +701,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.month.dissect = function(buffer, off
   local value = moex_asts_instrumentdefinitions_simba_v1_13.month.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.month, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.month, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -681,12 +729,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.dissect = function(buffe
   local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Size
+
 moex_asts_instrumentdefinitions_simba_v1_13.msg_size = {}
 
 -- Size: Msg Size
@@ -707,12 +757,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_size.dissect = function(buffer, 
   local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_size.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_size, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Precision
+
 moex_asts_instrumentdefinitions_simba_v1_13.price_precision = {}
 
 -- Size: Price Precision
@@ -733,12 +785,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.price_precision.dissect = function(b
   local value = moex_asts_instrumentdefinitions_simba_v1_13.price_precision.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.price_precision.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.price_precision, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.price_precision, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Round Lot
+
 moex_asts_instrumentdefinitions_simba_v1_13.round_lot = {}
 
 -- Size: Round Lot
@@ -759,12 +813,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.round_lot.dissect = function(buffer,
   local value = moex_asts_instrumentdefinitions_simba_v1_13.round_lot.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.round_lot, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message schema identifier
+
 moex_asts_instrumentdefinitions_simba_v1_13.schema_id = {}
 
 -- Size: Schema Id
@@ -789,12 +845,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.schema_id.dissect = function(buffer,
   local value = moex_asts_instrumentdefinitions_simba_v1_13.schema_id.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sec Status
+
 moex_asts_instrumentdefinitions_simba_v1_13.sec_status = {}
 
 -- Size: Sec Status
@@ -825,12 +883,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.sec_status.dissect = function(buffer
 
   local display = moex_asts_instrumentdefinitions_simba_v1_13.sec_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.sec_status, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.sec_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Desc Data
+
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_data = {}
 
 -- Display: Security Desc Data
@@ -844,12 +904,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc_data.dissect = functio
   local value = range:string(ENC_UTF_8)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc_data, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Security Desc Length
+
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length = {}
 
 -- Size: Security Desc Length
@@ -870,12 +932,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.dissect = funct
   local value = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc_length, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 moex_asts_instrumentdefinitions_simba_v1_13.security_type = {}
 
 -- Size: Security Type
@@ -903,12 +967,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_type.dissect = function(buf
     display = "Security Type: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_type, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 moex_asts_instrumentdefinitions_simba_v1_13.sending_time = {}
 
 -- Size: Sending Time
@@ -929,19 +995,21 @@ moex_asts_instrumentdefinitions_simba_v1_13.sending_time.dissect = function(buff
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Currency
+
 moex_asts_instrumentdefinitions_simba_v1_13.settl_currency = {}
 
 -- Size: Settl Currency
@@ -969,12 +1037,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_currency.dissect = function(bu
     display = "Settl Currency: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_currency, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Type
+
 moex_asts_instrumentdefinitions_simba_v1_13.settl_type = {}
 
 -- Size: Settl Type
@@ -1002,12 +1072,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_type.dissect = function(buffer
     display = "Settl Type: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_type, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 moex_asts_instrumentdefinitions_simba_v1_13.symbol = {}
 
 -- Size: Symbol
@@ -1035,12 +1107,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.symbol.dissect = function(buffer, of
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.symbol, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message template identifier
+
 moex_asts_instrumentdefinitions_simba_v1_13.template_id = {}
 
 -- Size: Template Id
@@ -1079,12 +1153,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.template_id.dissect = function(buffe
   local value = moex_asts_instrumentdefinitions_simba_v1_13.template_id.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Reports
+
 moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports = {}
 
 -- Size: Tot Num Reports
@@ -1105,12 +1181,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.dissect = function(b
   local value = moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.tot_num_reports, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.tot_num_reports, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 moex_asts_instrumentdefinitions_simba_v1_13.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -1187,12 +1265,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.trading_session_id.dissect = functio
 
   local display = moex_asts_instrumentdefinitions_simba_v1_13.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Sub Id
+
 moex_asts_instrumentdefinitions_simba_v1_13.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -1269,12 +1349,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.trading_session_sub_id.dissect = fun
 
   local display = moex_asts_instrumentdefinitions_simba_v1_13.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message schema version
+
 moex_asts_instrumentdefinitions_simba_v1_13.version = {}
 
 -- Size: Version
@@ -1299,12 +1381,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.version.dissect = function(buffer, o
   local value = moex_asts_instrumentdefinitions_simba_v1_13.version.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.version, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Year
+
 moex_asts_instrumentdefinitions_simba_v1_13.year = {}
 
 -- Size: Year
@@ -1330,7 +1414,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.year.dissect = function(buffer, offs
   local value = moex_asts_instrumentdefinitions_simba_v1_13.year.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.year, range, value, display)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -1340,7 +1424,9 @@ end
 -- Dissect Moex Asts InstrumentDefinitions Simba 1.13
 -----------------------------------------------------------------------
 
--- Encoded Short Security Desc
+-- ***********************************************************************
+-- Encoded Short Security Desc: EncodedShortSecurityDesc data struct
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc = {}
 
 -- Calculate size of: Encoded Short Security Desc
@@ -1397,12 +1483,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc, buffer(offset, 0))
     local index, value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1411,7 +1497,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc.dissect 
   end
 end
 
--- Security Desc
+-- ***********************************************************************
+-- Security Desc: SecurityDesc data struct
+
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc = {}
 
 -- Calculate size of: Security Desc
@@ -1468,12 +1556,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc, buffer(offset, 0))
     local index, value = moex_asts_instrumentdefinitions_simba_v1_13.security_desc.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.security_desc.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1482,7 +1570,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc.dissect = function(buf
   end
 end
 
--- Encoded Security Desc
+-- ***********************************************************************
+-- Encoded Security Desc: EncodedSecurityDesc data struct
+
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc = {}
 
 -- Calculate size of: Encoded Security Desc
@@ -1539,12 +1629,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc, buffer(offset, 0))
     local index, value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1643,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc.dissect = func
   end
 end
 
--- Settl Date 2
+-- ***********************************************************************
+-- Settl Date 2: SecurityDefinitionMessage
+
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2 = {}
 
 -- Size: Settl Date 2
@@ -1587,12 +1679,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_date_2, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_date_2, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1601,7 +1693,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2.dissect = function(buff
   end
 end
 
--- Settl Date 1
+-- ***********************************************************************
+-- Settl Date 1: SecurityDefinitionMessage
+
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1 = {}
 
 -- Size: Settl Date 1
@@ -1635,12 +1729,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_date_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_date_1, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1649,7 +1743,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Security Definition Message
+
 moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message = {}
 
 -- Calculate size of: Security Definition Message
@@ -1795,12 +1891,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_definition_message, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1809,7 +1905,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 moex_asts_instrumentdefinitions_simba_v1_13.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1826,7 +1924,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.heartbeat_message.dissect = function
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 moex_asts_instrumentdefinitions_simba_v1_13.payload = {}
 
 -- Dispatch: Payload
@@ -1845,7 +1945,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.payload.dissect = function(buffer, o
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Root block length, message template id, message schema id and schema version
+
 moex_asts_instrumentdefinitions_simba_v1_13.sbe_header = {}
 
 -- Size: Sbe Header
@@ -1883,12 +1985,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.sbe_header, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1897,7 +1999,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.sbe_header.dissect = function(buffer
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Moex Asts Simba Market Data Message
+
 moex_asts_instrumentdefinitions_simba_v1_13.message = {}
 
 -- Calculate size of: Message
@@ -1939,12 +2043,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.message, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1953,7 +2057,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.message.dissect = function(buffer, o
   end
 end
 
--- Msg Flags
+-- ***********************************************************************
+-- Msg Flags: MsgFlagsSet bit set
+
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags = {}
 
 -- Size: Msg Flags
@@ -1990,19 +2096,19 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.bits = function(range, value, packet, parent)
 
   -- Last Fragment: 1 Bit Enum with 2 values
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.last_fragment, range, value)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.last_fragment, range, value)
 
   -- Start Of Snapshot: 1 Bit
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.start_of_snapshot, range, value)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.start_of_snapshot, range, value)
 
   -- End Of Snapshot: 1 Bit
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.end_of_snapshot, range, value)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.end_of_snapshot, range, value)
 
   -- Incremental Packet: 1 Bit Enum with 2 values
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.incremental_packet, range, value)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.incremental_packet, range, value)
 
   -- Reserved 5 To 16: 12 Bit
-  parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.reserved_5_to_16, range, value)
+  tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.reserved_5_to_16, range, value)
 end
 
 -- Dissect: Msg Flags
@@ -2011,7 +2117,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_flags, range, display)
 
   if show.structs then
     moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.bits(range, value, packet, element)
@@ -2020,7 +2126,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: MarketDataDummyMessage
+
 moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -2058,12 +2166,12 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2072,7 +2180,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header.dissect = 
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Moex Asts Simba Snapshot Packet
+
 moex_asts_instrumentdefinitions_simba_v1_13.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -2121,7 +2231,7 @@ function omi_moex_asts_instrumentdefinitions_simba_v1_13.dissector(buffer, packe
   packet.cols.protocol = omi_moex_asts_instrumentdefinitions_simba_v1_13.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13, buffer(), omi_moex_asts_instrumentdefinitions_simba_v1_13.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_asts_instrumentdefinitions_simba_v1_13, buffer(), omi_moex_asts_instrumentdefinitions_simba_v1_13.description, "("..buffer:len().." Bytes)")
   return moex_asts_instrumentdefinitions_simba_v1_13.udp_packet.dissect(buffer, packet, protocol)
 end
 

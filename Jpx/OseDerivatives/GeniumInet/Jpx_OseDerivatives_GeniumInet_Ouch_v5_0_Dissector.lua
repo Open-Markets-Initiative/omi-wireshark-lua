@@ -174,6 +174,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -266,7 +280,10 @@ end
 -- Jpx OseDerivatives GeniumInet Ouch 5.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -286,25 +303,27 @@ jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -322,12 +341,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session.dissect = function(buff
   local value = trim_left_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: System-defined reason code for the cancellation.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -363,12 +384,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Account
+-- ***********************************************************************
+-- Client Account: Pass-through client/account field
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_account = {}
 
 -- Size: Client Account
@@ -396,12 +419,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_account.dissect = function(buffer
     display = "Client Account: No Value"
   end
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_account, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -430,12 +455,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type.dissect = function(bu
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Identifier for combination trading executions. Zero for trades not related to
+-- combination trading.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -456,12 +484,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.combo_group_id.dissect = function(buffer
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.combo_group_id.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Info
+-- ***********************************************************************
+-- Customer Info: Pass-through customer information
+
 jpx_osederivatives_geniuminet_ouch_v5_0.customer_info = {}
 
 -- Size: Customer Info
@@ -489,12 +519,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.dissect = function(buffer,
     display = "Customer Info: No Value"
   end
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.customer_info, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.customer_info, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Source
+-- ***********************************************************************
+-- Deal Source: Deal source code equivalent to the OMNet deal_source indicating how the execution
+-- occurred.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.deal_source = {}
 
 -- Size: Deal Source
@@ -521,12 +554,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.deal_source.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.deal_source.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.deal_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.deal_source, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.deal_source, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 jpx_osederivatives_geniuminet_ouch_v5_0.debug_text = {}
 
 -- Display: Debug Text
@@ -540,12 +575,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.debug_text.dissect = function(buffer, of
   local value = range:string()
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Exchange Info
+-- ***********************************************************************
+-- Exchange Info: The Exchange info field is formatted and validated
+
 jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info = {}
 
 -- Size: Exchange Info
@@ -573,12 +610,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.dissect = function(buffer,
     display = "Exchange Info: No Value"
   end
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.exchange_info, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.exchange_info, range, value, display)
 
   return offset + length, value
 end
 
--- Existing Order Token
+-- ***********************************************************************
+-- Existing Order Token: References the order to be replaced. Must be the original order token or
+-- the most recent successful replacement order token.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.existing_order_token = {}
 
 -- Size: Existing Order Token
@@ -596,12 +636,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.existing_order_token.dissect = function(
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.existing_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.existing_order_token, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.existing_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Backend-generated match identifier. May not be unique; quantities with the same MatchID
+-- should be aggregated.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.match_id = {}
 
 -- Size: Match Id
@@ -622,12 +665,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.match_id.dissect = function(buffer, offs
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.match_id.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Position update indicator
+
 jpx_osederivatives_geniuminet_ouch_v5_0.open_close = {}
 
 -- Size: Open Close
@@ -656,12 +701,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.open_close.dissect = function(buffer, of
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.open_close.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.open_close, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Order book identifier. The Order Book ID can be obtained via ITCH.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id = {}
 
 -- Size: Order Book Id
@@ -682,12 +729,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Identifier assigned to the order by the system.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_id = {}
 
 -- Size: Order Id
@@ -708,12 +757,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_id.dissect = function(buffer, offs
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.order_id.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order State
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_state = {}
 
 -- Size: Order State
@@ -739,12 +790,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_state.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.order_state.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_state, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: Client-generated unique order identifier.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_token = {}
 
 -- Size: Order Token
@@ -772,12 +825,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_token.dissect = function(buffer, o
     display = "Order Token: No Value"
   end
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_token, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 jpx_osederivatives_geniuminet_ouch_v5_0.packet_length = {}
 
 -- Size: Packet Length
@@ -798,12 +853,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.packet_length.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.packet_length.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 jpx_osederivatives_geniuminet_ouch_v5_0.password = {}
 
 -- Size: Password
@@ -821,12 +878,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.password.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.password, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Order Token
+-- ***********************************************************************
+-- Previous Order Token: Order token of the order that was replaced.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.previous_order_token = {}
 
 -- Size: Previous Order Token
@@ -844,12 +903,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.previous_order_token.dissect = function(
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.previous_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.previous_order_token, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.previous_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Signed integer price.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.price = {}
 
 -- Size: Price
@@ -870,12 +931,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.price.dissect = function(buffer, offset,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.price.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Order quantity.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.quantity = {}
 
 -- Size: Quantity
@@ -896,12 +959,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.quantity.dissect = function(buffer, offs
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Backend error code. See System Error Messages Reference for more information.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.reject_code = {}
 
 -- Size: Reject Code
@@ -1098,12 +1163,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.reject_code.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.reject_code.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_code, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1129,12 +1196,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code.dissect = function(bu
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Replacement Order Token
+-- ***********************************************************************
+-- Replacement Order Token: Client-generated replacement order identifier.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token = {}
 
 -- Size: Replacement Order Token
@@ -1162,12 +1231,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.dissect = functi
     display = "Replacement Order Token: No Value"
   end
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.replacement_order_token, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.replacement_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1187,25 +1259,28 @@ jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1223,12 +1298,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.requested_session.dissect = function(buf
   local value = trim_left_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Scope
+-- ***********************************************************************
+-- Scope: Cancellation scope
+
 jpx_osederivatives_geniuminet_ouch_v5_0.scope = {}
 
 -- Size: Scope
@@ -1253,12 +1330,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.scope.dissect = function(buffer, offset,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.scope.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.scope, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1288,12 +1367,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type.dissect = functio
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1323,12 +1404,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type.dissect = function(bu
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Order side
+
 jpx_osederivatives_geniuminet_ouch_v5_0.side = {}
 
 -- Size: Side
@@ -1354,12 +1437,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.side.dissect = function(buffer, offset, 
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.side.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.side, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of the mass cancel indicating the number of cancelled orders.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.status = {}
 
 -- Size: Status
@@ -1380,12 +1465,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.status.dissect = function(buffer, offset
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.status.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.status, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1412,12 +1499,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp Nanoseconds
+-- ***********************************************************************
+-- Timestamp Nanoseconds: UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_nanoseconds = {}
 
 -- Size: Timestamp Nanoseconds
@@ -1438,12 +1527,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_nanoseconds.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Signed integer trade price. Number of decimals is defined by the Order Book
+-- Directory message in ITCH.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.trade_price = {}
 
 -- Size: Trade Price
@@ -1464,12 +1556,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Quantity executed in this trade.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1490,12 +1584,15 @@ jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Id
+-- ***********************************************************************
+-- Underlying Id: Underlying instrument identifier. Required when canceling orders for the
+-- underlying instrument.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.underlying_id = {}
 
 -- Size: Underlying Id
@@ -1516,12 +1613,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.underlying_id.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.underlying_id.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.underlying_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.underlying_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1551,12 +1650,14 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type.dissect = funct
   local value = jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type.parse(range)
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 jpx_osederivatives_geniuminet_ouch_v5_0.username = {}
 
 -- Size: Username
@@ -1574,7 +1675,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.username.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.username, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1584,7 +1685,10 @@ end
 -- Dissect Jpx OseDerivatives GeniumInet Ouch 5.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 jpx_osederivatives_geniuminet_ouch_v5_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1601,7 +1705,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.end_of_session.dissect = function(buffer
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1618,7 +1725,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_heartbeat.dissect = function(buff
   return offset
 end
 
--- Order Executed
+-- ***********************************************************************
+-- Order Executed: System notification indicating that an order (or order leg) has been executed.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_executed = {}
 
 -- Size: Order Executed
@@ -1672,12 +1781,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.order_executed.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_executed, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_executed, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.order_executed.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_executed.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1686,7 +1795,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_executed.dissect = function(buffer
   end
 end
 
--- Order Canceled
+-- ***********************************************************************
+-- Order Canceled: System notification indicating that an order has been canceled.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled = {}
 
 -- Size: Order Canceled
@@ -1732,12 +1843,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_canceled, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_canceled, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1746,7 +1857,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled.dissect = function(buffer
   end
 end
 
--- Order Replaced
+-- ***********************************************************************
+-- Order Replaced: System notification indicating that an order has been successfully replaced.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced = {}
 
 -- Size: Order Replaced
@@ -1824,12 +1937,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_replaced, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_replaced, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1838,7 +1951,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced.dissect = function(buffer
   end
 end
 
--- Order Rejected
+-- ***********************************************************************
+-- Order Rejected: System notification indicating that an order has been rejected.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected = {}
 
 -- Size: Order Rejected
@@ -1872,12 +1987,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_rejected, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_rejected, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1886,7 +2001,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected.dissect = function(buffer
   end
 end
 
--- Mass Cancel Accepted
+-- ***********************************************************************
+-- Mass Cancel Accepted: System notification indicating acceptance of a mass cancel request.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted = {}
 
 -- Size: Mass Cancel Accepted
@@ -1920,12 +2037,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.mass_cancel_accepted, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.mass_cancel_accepted, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1934,7 +2051,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted.dissect = function(
   end
 end
 
--- Order Accepted
+-- ***********************************************************************
+-- Order Accepted: Acknowledges the receipt and acceptance of a valid Enter Order Message
+
 jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted = {}
 
 -- Size: Order Accepted
@@ -2008,12 +2127,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_accepted, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_accepted, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2022,7 +2141,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted.dissect = function(buffer
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2045,7 +2167,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message.dissect = function(buf
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2084,8 +2210,8 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.fields = function(
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2097,8 +2223,8 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.fields = function(
         jpx_osederivatives_geniuminet_ouch_v5_0.stream_occurrence = jpx_osederivatives_geniuminet_ouch_v5_0.stream_occurrence + 1
         local value = memo[jpx_osederivatives_geniuminet_ouch_v5_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2120,11 +2246,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2135,7 +2261,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.dissect = function
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2161,12 +2290,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2175,7 +2304,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet.dissect = function
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2212,12 +2344,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2226,7 +2358,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.dissect = function
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2265,12 +2400,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.debug_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2279,7 +2414,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet.dissect = function(buffer, 
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2302,7 +2439,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_payload.dissect = function(buffer
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2332,12 +2471,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_packet_header, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2346,7 +2485,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header.dissect = function(
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2379,16 +2520,16 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_soup_bin_tcp_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jpx_osederivatives_geniuminet_ouch_v5_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2566,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2477,7 +2620,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet.dissect = function(buffer,
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 jpx_osederivatives_geniuminet_ouch_v5_0.logout_request = {}
 
 -- Display: Logout Request
@@ -2494,7 +2640,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.logout_request.dissect = function(buffer
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2511,7 +2660,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_heartbeat.dissect = function(buff
   return offset
 end
 
--- Mass Cancel
+-- ***********************************************************************
+-- Mass Cancel: Client-generated request to cancel multiple orders.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel = {}
 
 -- Size: Mass Cancel
@@ -2549,12 +2700,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.mass_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.mass_cancel, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2563,7 +2714,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel.dissect = function(buffer, o
   end
 end
 
--- Cancel By Order Id
+-- ***********************************************************************
+-- Cancel By Order Id: Client-generated request to cancel an order by system-assigned order ID.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id = {}
 
 -- Size: Cancel By Order Id
@@ -2597,12 +2750,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_by_order_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_by_order_id, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2611,7 +2764,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id.dissect = function(bu
   end
 end
 
--- Cancel Order
+-- ***********************************************************************
+-- Cancel Order: Client-generated cancel order request.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order = {}
 
 -- Size: Cancel Order
@@ -2637,12 +2792,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.cancel_order, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2651,7 +2806,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order.dissect = function(buffer, 
   end
 end
 
--- Replace Order
+-- ***********************************************************************
+-- Replace Order: Client-generated replace order request.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.replace_order = {}
 
 -- Size: Replace Order
@@ -2705,12 +2862,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.replace_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.replace_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.replace_order, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.replace_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.replace_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2719,7 +2876,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replace_order.dissect = function(buffer,
   end
 end
 
--- Enter Mm Order
+-- ***********************************************************************
+-- Enter Mm Order: Client-generated enter market maker order request.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order = {}
 
 -- Size: Enter Mm Order
@@ -2769,12 +2928,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.enter_mm_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.enter_mm_order, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2783,7 +2942,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order.dissect = function(buffer
   end
 end
 
--- Enter Order
+-- ***********************************************************************
+-- Enter Order: Client-generated enter order request.
+
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_order = {}
 
 -- Size: Enter Order
@@ -2845,12 +3006,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_order.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.enter_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.enter_order, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.enter_order.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.enter_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2859,7 +3020,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.enter_order.dissect = function(buffer, o
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -2882,7 +3046,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message.dissect = function(b
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2920,11 +3087,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2935,7 +3102,10 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet.dissect = functi
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2973,12 +3143,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.login_request_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2987,7 +3157,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.dissect = function(
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3009,7 +3181,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_payload.dissect = function(buffer
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3039,12 +3213,12 @@ end
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_packet_header, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3053,7 +3227,9 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header.dissect = function(
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3086,16 +3262,16 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_soup_bin_tcp_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jpx_osederivatives_geniuminet_ouch_v5_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jpx_osederivatives_geniuminet_ouch_v5_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = jpx_osederivatives_geniuminet_ouch_v5_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3132,7 +3308,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3280,12 +3458,12 @@ function omi_jpx_osederivatives_geniuminet_ouch_v5_0.dissector(buffer, packet, p
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0, buffer(), omi_jpx_osederivatives_geniuminet_ouch_v5_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0, buffer(), omi_jpx_osederivatives_geniuminet_ouch_v5_0.description, "("..buffer:len().." Bytes)")
     return jpx_osederivatives_geniuminet_ouch_v5_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0, buffer(), omi_jpx_osederivatives_geniuminet_ouch_v5_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jpx_osederivatives_geniuminet_ouch_v5_0, buffer(), omi_jpx_osederivatives_geniuminet_ouch_v5_0.description, "("..buffer:len().." Bytes)")
   return jpx_osederivatives_geniuminet_ouch_v5_0.server_packet.dissect(buffer, packet, protocol)
 end
 

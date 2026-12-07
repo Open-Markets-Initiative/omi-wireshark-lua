@@ -130,6 +130,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -212,7 +226,9 @@ end
 -- Nasdaq NsmEquities Nois Itch 2.2 Fields
 -----------------------------------------------------------------------
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Denotes the type of Nasdaq cross for which the NOII message is being generated
+
 nasdaq_nsmequities_nois_itch_v2_2.cross_type = {}
 
 -- Size: Cross Type
@@ -239,12 +255,14 @@ nasdaq_nsmequities_nois_itch_v2_2.cross_type.dissect = function(buffer, offset, 
   local value = nasdaq_nsmequities_nois_itch_v2_2.cross_type.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Reference Price
+-- ***********************************************************************
+-- Current Reference Price: Indicates price at which the NOII shares are being calculated
+
 nasdaq_nsmequities_nois_itch_v2_2.current_reference_price = {}
 
 -- Size: Current Reference Price
@@ -270,13 +288,13 @@ nasdaq_nsmequities_nois_itch_v2_2.current_reference_price.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, "Current Reference Price: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, "Current Reference Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -284,12 +302,14 @@ nasdaq_nsmequities_nois_itch_v2_2.current_reference_price.dissect = function(buf
 
   local display = nasdaq_nsmequities_nois_itch_v2_2.current_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.current_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Codes below
+
 nasdaq_nsmequities_nois_itch_v2_2.event_code = {}
 
 -- Size: Event Code
@@ -319,12 +339,14 @@ nasdaq_nsmequities_nois_itch_v2_2.event_code.dissect = function(buffer, offset, 
   local value = nasdaq_nsmequities_nois_itch_v2_2.event_code.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Indicates the market side of the imbalance
+
 nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -352,12 +374,14 @@ nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction.dissect = function(buffer,
   local value = nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Shares
+-- ***********************************************************************
+-- Imbalance Shares: Number of shares not paired at the Current Reference Price.
+
 nasdaq_nsmequities_nois_itch_v2_2.imbalance_shares = {}
 
 -- Size: Imbalance Shares
@@ -377,25 +401,28 @@ nasdaq_nsmequities_nois_itch_v2_2.imbalance_shares.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, "Imbalance Shares: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, "Imbalance Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_nois_itch_v2_2.imbalance_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.imbalance_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification
+-- ***********************************************************************
+-- Issue Classification: Identifies the security class for the issues as assigned by Nasdaq. See
+-- Appendix for allowable values
+
 nasdaq_nsmequities_nois_itch_v2_2.issue_classification = {}
 
 -- Size: Issue Classification
@@ -435,12 +462,15 @@ nasdaq_nsmequities_nois_itch_v2_2.issue_classification.dissect = function(buffer
   local value = nasdaq_nsmequities_nois_itch_v2_2.issue_classification.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.issue_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.issue_classification, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.issue_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Sub Type
+-- ***********************************************************************
+-- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq. See
+-- Appendix for allowable values.
+
 nasdaq_nsmequities_nois_itch_v2_2.issue_sub_type = {}
 
 -- Size: Issue Sub Type
@@ -519,12 +549,14 @@ nasdaq_nsmequities_nois_itch_v2_2.issue_sub_type.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_nois_itch_v2_2.issue_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.issue_sub_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.issue_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market or listing market tier for the issue
+
 nasdaq_nsmequities_nois_itch_v2_2.market_category = {}
 
 -- Size: Market Category
@@ -556,12 +588,14 @@ nasdaq_nsmequities_nois_itch_v2_2.market_category.dissect = function(buffer, off
   local value = nasdaq_nsmequities_nois_itch_v2_2.market_category.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.market_category, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_nois_itch_v2_2.message_count = {}
 
 -- Size: Message Count
@@ -582,12 +616,14 @@ nasdaq_nsmequities_nois_itch_v2_2.message_count.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_nois_itch_v2_2.message_count.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_nois_itch_v2_2.message_length = {}
 
 -- Size: Message Length
@@ -608,12 +644,14 @@ nasdaq_nsmequities_nois_itch_v2_2.message_length.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_nois_itch_v2_2.message_length.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_nois_itch_v2_2.message_type = {}
 
 -- Size: Message Type
@@ -641,12 +679,14 @@ nasdaq_nsmequities_nois_itch_v2_2.message_type.dissect = function(buffer, offset
   local value = nasdaq_nsmequities_nois_itch_v2_2.message_type.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Near Price
+-- ***********************************************************************
+-- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders
+
 nasdaq_nsmequities_nois_itch_v2_2.near_price = {}
 
 -- Size: Near Price
@@ -672,13 +712,13 @@ nasdaq_nsmequities_nois_itch_v2_2.near_price.dissect = function(buffer, offset, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, "Near Price: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, "Near Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, "Near Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, "Near Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -686,12 +726,14 @@ nasdaq_nsmequities_nois_itch_v2_2.near_price.dissect = function(buffer, offset, 
 
   local display = nasdaq_nsmequities_nois_itch_v2_2.near_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.near_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Trading Action reason
+
 nasdaq_nsmequities_nois_itch_v2_2.reason = {}
 
 -- Size: Reason
@@ -712,12 +754,14 @@ nasdaq_nsmequities_nois_itch_v2_2.reason.dissect = function(buffer, offset, pack
   local value = nasdaq_nsmequities_nois_itch_v2_2.reason.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Rfu
+-- ***********************************************************************
+-- Rfu: Reserved for future use
+
 nasdaq_nsmequities_nois_itch_v2_2.rfu = {}
 
 -- Size: Rfu
@@ -738,12 +782,14 @@ nasdaq_nsmequities_nois_itch_v2_2.rfu.dissect = function(buffer, offset, packet,
   local value = nasdaq_nsmequities_nois_itch_v2_2.rfu.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.rfu.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.rfu, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.rfu, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
+
 nasdaq_nsmequities_nois_itch_v2_2.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -763,25 +809,27 @@ nasdaq_nsmequities_nois_itch_v2_2.round_lot_size.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, "Round Lot Size: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, "Round Lot Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_nois_itch_v2_2.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lots Only
+-- ***********************************************************************
+-- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
+
 nasdaq_nsmequities_nois_itch_v2_2.round_lots_only = {}
 
 -- Size: Round Lots Only
@@ -807,12 +855,14 @@ nasdaq_nsmequities_nois_itch_v2_2.round_lots_only.dissect = function(buffer, off
   local value = nasdaq_nsmequities_nois_itch_v2_2.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.round_lots_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lots_only, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.round_lots_only, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nsmequities_nois_itch_v2_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -833,12 +883,14 @@ nasdaq_nsmequities_nois_itch_v2_2.sequence_number.dissect = function(buffer, off
   local value = nasdaq_nsmequities_nois_itch_v2_2.sequence_number.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nsmequities_nois_itch_v2_2.session = {}
 
 -- Size: Session
@@ -872,12 +924,14 @@ nasdaq_nsmequities_nois_itch_v2_2.session.dissect = function(buffer, offset, pac
 
   local display = nasdaq_nsmequities_nois_itch_v2_2.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Denotes the security symbol for the issue in the NASDAQ execution system.
+
 nasdaq_nsmequities_nois_itch_v2_2.symbol = {}
 
 -- Size: Symbol
@@ -895,12 +949,14 @@ nasdaq_nsmequities_nois_itch_v2_2.symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_nois_itch_v2_2.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Number of nanoseconds past midnight
+
 nasdaq_nsmequities_nois_itch_v2_2.timestamp = {}
 
 -- Size: Timestamp
@@ -952,12 +1008,14 @@ nasdaq_nsmequities_nois_itch_v2_2.timestamp.dissect = function(buffer, offset, p
   local value = nasdaq_nsmequities_nois_itch_v2_2.timestamp.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Indicates the current trading state for the stock.
+
 nasdaq_nsmequities_nois_itch_v2_2.trading_state = {}
 
 -- Size: Trading State
@@ -985,7 +1043,7 @@ nasdaq_nsmequities_nois_itch_v2_2.trading_state.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_nois_itch_v2_2.trading_state.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
@@ -995,7 +1053,10 @@ end
 -- Dissect Nasdaq NsmEquities Nois Itch 2.2
 -----------------------------------------------------------------------
 
--- Nois Message
+-- ***********************************************************************
+-- Nois Message: Nasdaq Net Order Imbalance Snapshot (NOIS) provides a snapshot of the Nasdaq net
+-- order imbalance data at selected time intervals.
+
 nasdaq_nsmequities_nois_itch_v2_2.nois_message = {}
 
 -- Size: Nois Message
@@ -1041,12 +1102,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.nois_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.nois_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.nois_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.nois_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.nois_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1055,7 +1116,10 @@ nasdaq_nsmequities_nois_itch_v2_2.nois_message.dissect = function(buffer, offset
   end
 end
 
--- Stock Trading Action
+-- ***********************************************************************
+-- Stock Trading Action: Nasdaq uses this administrative message to indicate the current trading
+-- status of a security to the trading community.
+
 nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action = {}
 
 -- Size: Stock Trading Action
@@ -1089,12 +1153,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.stock_trading_action, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.stock_trading_action, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1103,7 +1167,10 @@ nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action.dissect = function(buffer
   end
 end
 
--- Stock Directory
+-- ***********************************************************************
+-- Stock Directory: At the start of each trading day, Nasdaq disseminates stock directory messages
+-- for all active symbols in the Nasdaq execution system.
+
 nasdaq_nsmequities_nois_itch_v2_2.stock_directory = {}
 
 -- Size: Stock Directory
@@ -1153,12 +1220,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.stock_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.stock_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.stock_directory, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.stock_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.stock_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1167,7 +1234,10 @@ nasdaq_nsmequities_nois_itch_v2_2.stock_directory.dissect = function(buffer, off
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_nsmequities_nois_itch_v2_2.system_event_message = {}
 
 -- Size: System Event Message
@@ -1193,12 +1263,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1207,7 +1277,9 @@ nasdaq_nsmequities_nois_itch_v2_2.system_event_message.dissect = function(buffer
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_nois_itch_v2_2.payload = {}
 
 -- Dispatch: Payload
@@ -1228,7 +1300,9 @@ nasdaq_nsmequities_nois_itch_v2_2.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp Message Header
+
 nasdaq_nsmequities_nois_itch_v2_2.message_header = {}
 
 -- Size: Message Header
@@ -1258,12 +1332,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1272,7 +1346,9 @@ nasdaq_nsmequities_nois_itch_v2_2.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Mold Udp message data
+
 nasdaq_nsmequities_nois_itch_v2_2.message_data = {}
 
 -- Calculate size of: Message Data
@@ -1313,12 +1389,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.message_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_data, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.message_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.message_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1327,7 +1403,9 @@ nasdaq_nsmequities_nois_itch_v2_2.message_data.dissect = function(buffer, offset
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp end of session
+
 nasdaq_nsmequities_nois_itch_v2_2.end_of_session = {}
 
 -- Display: End Of Session
@@ -1344,7 +1422,9 @@ nasdaq_nsmequities_nois_itch_v2_2.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 nasdaq_nsmequities_nois_itch_v2_2.message_body = {}
 
 -- Dispatch: Message Body
@@ -1363,7 +1443,9 @@ nasdaq_nsmequities_nois_itch_v2_2.message_body.dissect = function(buffer, offset
   return nasdaq_nsmequities_nois_itch_v2_2.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp Message
+
 nasdaq_nsmequities_nois_itch_v2_2.message = {}
 
 -- Read runtime size of: Message
@@ -1387,14 +1469,14 @@ nasdaq_nsmequities_nois_itch_v2_2.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_nois_itch_v2_2.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_nois_itch_v2_2.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_nois_itch_v2_2.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -1413,11 +1495,11 @@ nasdaq_nsmequities_nois_itch_v2_2.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_nois_itch_v2_2.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_nois_itch_v2_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1428,7 +1510,9 @@ nasdaq_nsmequities_nois_itch_v2_2.message.dissect = function(buffer, offset, pac
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp heartbeat
+
 nasdaq_nsmequities_nois_itch_v2_2.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1445,7 +1529,9 @@ nasdaq_nsmequities_nois_itch_v2_2.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_nois_itch_v2_2.messages = {}
 
 -- Dispatch: Messages
@@ -1484,7 +1570,9 @@ nasdaq_nsmequities_nois_itch_v2_2.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp Packet Header
+
 nasdaq_nsmequities_nois_itch_v2_2.packet_header = {}
 
 -- Size: Packet Header
@@ -1521,12 +1609,12 @@ end
 nasdaq_nsmequities_nois_itch_v2_2.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_nois_itch_v2_2.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_nois_itch_v2_2.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1535,7 +1623,9 @@ nasdaq_nsmequities_nois_itch_v2_2.packet_header.dissect = function(buffer, offse
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Udp Packet
+
 nasdaq_nsmequities_nois_itch_v2_2.packet = {}
 
 -- Verify required size of Udp packet
@@ -1574,7 +1664,7 @@ function omi_nasdaq_nsmequities_nois_itch_v2_2.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nasdaq_nsmequities_nois_itch_v2_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2, buffer(), omi_nasdaq_nsmequities_nois_itch_v2_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_nois_itch_v2_2, buffer(), omi_nasdaq_nsmequities_nois_itch_v2_2.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_nois_itch_v2_2.packet.dissect(buffer, packet, protocol)
 end
 

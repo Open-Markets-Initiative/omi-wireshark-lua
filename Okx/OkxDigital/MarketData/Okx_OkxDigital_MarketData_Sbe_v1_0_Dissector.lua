@@ -140,10 +140,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Okx OkxDigital MarketData Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ask Ord Count
+
 okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count = {}
 
 -- Size: Ask Ord Count
@@ -164,12 +180,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.dissect = function(buffer, offs
   local value = okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_ord_count, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_ord_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Px Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa = {}
 
 -- Size: Ask Px Mantissa
@@ -190,12 +208,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.dissect = function(buffer, of
   local value = okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Sz Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa = {}
 
 -- Size: Ask Sz Mantissa
@@ -216,12 +236,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.dissect = function(buffer, of
   local value = okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Ord Count
+
 okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count = {}
 
 -- Size: Bid Ord Count
@@ -242,12 +264,14 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.dissect = function(buffer, offs
   local value = okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_ord_count, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_ord_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Px Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa = {}
 
 -- Size: Bid Px Mantissa
@@ -268,12 +292,14 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.dissect = function(buffer, of
   local value = okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Sz Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa = {}
 
 -- Size: Bid Sz Mantissa
@@ -294,12 +320,14 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.dissect = function(buffer, of
   local value = okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 okx_okxdigital_marketdata_sbe_v1_0.block_length = {}
 
 -- Size: Block Length
@@ -320,12 +348,14 @@ okx_okxdigital_marketdata_sbe_v1_0.block_length.dissect = function(buffer, offse
   local value = okx_okxdigital_marketdata_sbe_v1_0.block_length.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Count
+
 okx_okxdigital_marketdata_sbe_v1_0.count = {}
 
 -- Size: Count
@@ -346,12 +376,14 @@ okx_okxdigital_marketdata_sbe_v1_0.count.dissect = function(buffer, offset, pack
   local value = okx_okxdigital_marketdata_sbe_v1_0.count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.count, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Inst Id Code
+
 okx_okxdigital_marketdata_sbe_v1_0.inst_id_code = {}
 
 -- Size: Inst Id Code
@@ -372,12 +404,14 @@ okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.dissect = function(buffer, offse
   local value = okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.inst_id_code, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.inst_id_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 okx_okxdigital_marketdata_sbe_v1_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -398,12 +432,14 @@ okx_okxdigital_marketdata_sbe_v1_0.num_in_group.dissect = function(buffer, offse
   local value = okx_okxdigital_marketdata_sbe_v1_0.num_in_group.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Count
+-- ***********************************************************************
+-- Ord Count: Number of orders at the price level
+
 okx_okxdigital_marketdata_sbe_v1_0.ord_count = {}
 
 -- Size: Ord Count
@@ -424,12 +460,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect = function(buffer, offset, 
   local value = okx_okxdigital_marketdata_sbe_v1_0.ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ord_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ord_count, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ord_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Out Time
+
 okx_okxdigital_marketdata_sbe_v1_0.out_time = {}
 
 -- Size: Out Time
@@ -450,12 +488,14 @@ okx_okxdigital_marketdata_sbe_v1_0.out_time.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Prev Seq Id
+
 okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id = {}
 
 -- Size: Prev Seq Id
@@ -476,12 +516,14 @@ okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.prev_seq_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.prev_seq_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Exponent
+
 okx_okxdigital_marketdata_sbe_v1_0.px_exponent = {}
 
 -- Size: Px Exponent
@@ -502,12 +544,14 @@ okx_okxdigital_marketdata_sbe_v1_0.px_exponent.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.px_exponent.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Px Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.px_mantissa = {}
 
 -- Size: Px Mantissa
@@ -528,12 +572,14 @@ okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema the message belongs to
+
 okx_okxdigital_marketdata_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
@@ -558,12 +604,14 @@ okx_okxdigital_marketdata_sbe_v1_0.schema_id.dissect = function(buffer, offset, 
   local value = okx_okxdigital_marketdata_sbe_v1_0.schema_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Seq Id
+
 okx_okxdigital_marketdata_sbe_v1_0.seq_id = {}
 
 -- Size: Seq Id
@@ -584,12 +632,14 @@ okx_okxdigital_marketdata_sbe_v1_0.seq_id.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_marketdata_sbe_v1_0.seq_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.seq_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.seq_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.seq_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 okx_okxdigital_marketdata_sbe_v1_0.side = {}
 
 -- Size: Side
@@ -615,12 +665,14 @@ okx_okxdigital_marketdata_sbe_v1_0.side.dissect = function(buffer, offset, packe
   local value = okx_okxdigital_marketdata_sbe_v1_0.side.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.side, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Source
+
 okx_okxdigital_marketdata_sbe_v1_0.source = {}
 
 -- Size: Source
@@ -646,12 +698,14 @@ okx_okxdigital_marketdata_sbe_v1_0.source.dissect = function(buffer, offset, pac
   local value = okx_okxdigital_marketdata_sbe_v1_0.source.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.source, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Exponent
+
 okx_okxdigital_marketdata_sbe_v1_0.sz_exponent = {}
 
 -- Size: Sz Exponent
@@ -672,12 +726,14 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_exponent, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sz Mantissa
+
 okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa = {}
 
 -- Size: Sz Mantissa
@@ -698,12 +754,14 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_mantissa, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template id of the message
+
 okx_okxdigital_marketdata_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
@@ -734,12 +792,14 @@ okx_okxdigital_marketdata_sbe_v1_0.template_id.dissect = function(buffer, offset
   local value = okx_okxdigital_marketdata_sbe_v1_0.template_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 okx_okxdigital_marketdata_sbe_v1_0.trade_id = {}
 
 -- Size: Trade Id
@@ -760,12 +820,14 @@ okx_okxdigital_marketdata_sbe_v1_0.trade_id.dissect = function(buffer, offset, p
   local value = okx_okxdigital_marketdata_sbe_v1_0.trade_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trade_id, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ts Us
+
 okx_okxdigital_marketdata_sbe_v1_0.ts_us = {}
 
 -- Size: Ts Us
@@ -786,12 +848,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ts_us.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 okx_okxdigital_marketdata_sbe_v1_0.version = {}
 
 -- Size: Version
@@ -816,7 +880,7 @@ okx_okxdigital_marketdata_sbe_v1_0.version.dissect = function(buffer, offset, pa
   local value = okx_okxdigital_marketdata_sbe_v1_0.version.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.version, range, value, display)
+  tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -826,7 +890,9 @@ end
 -- Dissect Okx OkxDigital MarketData Sbe 1.0
 -----------------------------------------------------------------------
 
--- Snapshot Depth Response Event Message Bids Group
+-- ***********************************************************************
+-- Snapshot Depth Response Event Message Bids Group: bids
+
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group = {}
 
 -- Size: Snapshot Depth Response Event Message Bids Group
@@ -846,8 +912,8 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
 
   -- Implicit Snapshot Depth Response Event Message Bids Group Index
   if snapshot_depth_response_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group_index, snapshot_depth_response_event_message_bids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group_index, snapshot_depth_response_event_message_bids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -866,12 +932,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.dissect = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -880,7 +946,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   end
 end
 
+-- ***********************************************************************
 -- Group Size 16 Encoding
+
 okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding = {}
 
 -- Size: Group Size 16 Encoding
@@ -910,12 +978,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.group_size_16_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.group_size_16_encoding, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -924,7 +992,9 @@ okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect = function(buf
   end
 end
 
--- Snapshot Depth Response Event Message Bids Groups
+-- ***********************************************************************
+-- Snapshot Depth Response Event Message Bids Groups: bids Block
+
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups = {}
 
 -- Calculate size of: Snapshot Depth Response Event Message Bids Groups
@@ -967,12 +1037,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -981,7 +1051,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   end
 end
 
--- Snapshot Depth Response Event Message Asks Group
+-- ***********************************************************************
+-- Snapshot Depth Response Event Message Asks Group: asks
+
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group = {}
 
 -- Size: Snapshot Depth Response Event Message Asks Group
@@ -1001,8 +1073,8 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
 
   -- Implicit Snapshot Depth Response Event Message Asks Group Index
   if snapshot_depth_response_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group_index, snapshot_depth_response_event_message_asks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group_index, snapshot_depth_response_event_message_asks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -1021,12 +1093,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.dissect = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1035,7 +1107,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   end
 end
 
--- Snapshot Depth Response Event Message Asks Groups
+-- ***********************************************************************
+-- Snapshot Depth Response Event Message Asks Groups: asks Block
+
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups = {}
 
 -- Calculate size of: Snapshot Depth Response Event Message Asks Groups
@@ -1078,12 +1152,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1092,7 +1166,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   end
 end
 
+-- ***********************************************************************
 -- Snapshot Depth Response Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message = {}
 
 -- Calculate size of: Snapshot Depth Response Event Message
@@ -1153,12 +1229,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1167,7 +1243,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Trades Channel Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message = {}
 
 -- Size: Trades Channel Event Message
@@ -1237,12 +1315,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trades_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trades_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1251,7 +1329,9 @@ okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Books L 2 Tbt Elp Exponent Update Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_message = {}
 
 -- Size: Books L 2 Tbt Elp Exponent Update Event Message
@@ -1301,12 +1381,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_exponent_update_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_exponent_update_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1315,7 +1395,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_messa
   end
 end
 
--- Books L 2 Tbt Elp Channel Event Message Bids Group
+-- ***********************************************************************
+-- Books L 2 Tbt Elp Channel Event Message Bids Group: bids
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group = {}
 
 -- Size: Books L 2 Tbt Elp Channel Event Message Bids Group
@@ -1335,8 +1417,8 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_
 
   -- Implicit Books L 2 Tbt Elp Channel Event Message Bids Group Index
   if books_l_2_tbt_elp_channel_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group_index, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group_index, books_l_2_tbt_elp_channel_event_message_bids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -1355,12 +1437,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1369,7 +1451,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_
   end
 end
 
--- Books L 2 Tbt Elp Channel Event Message Bids Groups
+-- ***********************************************************************
+-- Books L 2 Tbt Elp Channel Event Message Bids Groups: bids Block
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups = {}
 
 -- Calculate size of: Books L 2 Tbt Elp Channel Event Message Bids Groups
@@ -1412,12 +1496,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1426,7 +1510,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_
   end
 end
 
--- Books L 2 Tbt Elp Channel Event Message Asks Group
+-- ***********************************************************************
+-- Books L 2 Tbt Elp Channel Event Message Asks Group: asks
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group = {}
 
 -- Size: Books L 2 Tbt Elp Channel Event Message Asks Group
@@ -1446,8 +1532,8 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_
 
   -- Implicit Books L 2 Tbt Elp Channel Event Message Asks Group Index
   if books_l_2_tbt_elp_channel_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group_index, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group_index, books_l_2_tbt_elp_channel_event_message_asks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -1466,12 +1552,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1480,7 +1566,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_
   end
 end
 
--- Books L 2 Tbt Elp Channel Event Message Asks Groups
+-- ***********************************************************************
+-- Books L 2 Tbt Elp Channel Event Message Asks Groups: asks Block
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups = {}
 
 -- Calculate size of: Books L 2 Tbt Elp Channel Event Message Asks Groups
@@ -1523,12 +1611,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1537,7 +1625,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_
   end
 end
 
+-- ***********************************************************************
 -- Books L 2 Tbt Elp Channel Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message = {}
 
 -- Calculate size of: Books L 2 Tbt Elp Channel Event Message
@@ -1608,12 +1698,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1622,7 +1712,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Books L 2 Tbt Exponent Update Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message = {}
 
 -- Size: Books L 2 Tbt Exponent Update Event Message
@@ -1672,12 +1764,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_exponent_update_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_exponent_update_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1686,7 +1778,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.d
   end
 end
 
--- Books L 2 Tbt Channel Event Message Bids Group
+-- ***********************************************************************
+-- Books L 2 Tbt Channel Event Message Bids Group: bids
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group = {}
 
 -- Size: Books L 2 Tbt Channel Event Message Bids Group
@@ -1706,8 +1800,8 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_grou
 
   -- Implicit Books L 2 Tbt Channel Event Message Bids Group Index
   if books_l_2_tbt_channel_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group_index, books_l_2_tbt_channel_event_message_bids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group_index, books_l_2_tbt_channel_event_message_bids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -1726,12 +1820,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1740,7 +1834,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_grou
   end
 end
 
--- Books L 2 Tbt Channel Event Message Bids Groups
+-- ***********************************************************************
+-- Books L 2 Tbt Channel Event Message Bids Groups: bids Block
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups = {}
 
 -- Calculate size of: Books L 2 Tbt Channel Event Message Bids Groups
@@ -1783,12 +1879,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1797,7 +1893,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_grou
   end
 end
 
--- Books L 2 Tbt Channel Event Message Asks Group
+-- ***********************************************************************
+-- Books L 2 Tbt Channel Event Message Asks Group: asks
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group = {}
 
 -- Size: Books L 2 Tbt Channel Event Message Asks Group
@@ -1817,8 +1915,8 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_grou
 
   -- Implicit Books L 2 Tbt Channel Event Message Asks Group Index
   if books_l_2_tbt_channel_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group_index, books_l_2_tbt_channel_event_message_asks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group_index, books_l_2_tbt_channel_event_message_asks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Px Mantissa: int64
@@ -1837,12 +1935,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1851,7 +1949,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_grou
   end
 end
 
--- Books L 2 Tbt Channel Event Message Asks Groups
+-- ***********************************************************************
+-- Books L 2 Tbt Channel Event Message Asks Groups: asks Block
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups = {}
 
 -- Calculate size of: Books L 2 Tbt Channel Event Message Asks Groups
@@ -1894,12 +1994,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_groups, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1908,7 +2008,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_grou
   end
 end
 
+-- ***********************************************************************
 -- Books L 2 Tbt Channel Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message = {}
 
 -- Calculate size of: Books L 2 Tbt Channel Event Message
@@ -1979,12 +2081,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1993,7 +2095,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Bbo Tbt Channel Event Message
+
 okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message = {}
 
 -- Size: Bbo Tbt Channel Event Message
@@ -2063,12 +2167,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bbo_tbt_channel_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bbo_tbt_channel_event_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2077,7 +2181,9 @@ okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 okx_okxdigital_marketdata_sbe_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -2101,7 +2207,10 @@ okx_okxdigital_marketdata_sbe_v1_0.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
+-- message root
+
 okx_okxdigital_marketdata_sbe_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -2139,12 +2248,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.message_header, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2153,7 +2262,9 @@ okx_okxdigital_marketdata_sbe_v1_0.message_header.dissect = function(buffer, off
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Okx Sbe message
+
 okx_okxdigital_marketdata_sbe_v1_0.sbe_message = {}
 
 -- Calculate size of: Sbe Message
@@ -2195,12 +2306,12 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
     local index = okx_okxdigital_marketdata_sbe_v1_0.sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = okx_okxdigital_marketdata_sbe_v1_0.sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2209,7 +2320,9 @@ okx_okxdigital_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, offset
   end
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Okx WebSocket binary frame payload: one Sbe message
+
 okx_okxdigital_marketdata_sbe_v1_0.frame = {}
 
 -- Verify required size of WebSocket packet
@@ -2242,7 +2355,7 @@ function omi_okx_okxdigital_marketdata_sbe_v1_0.dissector(buffer, packet, parent
   packet.cols.protocol = omi_okx_okxdigital_marketdata_sbe_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0, buffer(), omi_okx_okxdigital_marketdata_sbe_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0, buffer(), omi_okx_okxdigital_marketdata_sbe_v1_0.description, "("..buffer:len().." Bytes)")
   return okx_okxdigital_marketdata_sbe_v1_0.frame.dissect(buffer, packet, protocol)
 end
 

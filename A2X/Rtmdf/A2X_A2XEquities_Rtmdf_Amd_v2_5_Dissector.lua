@@ -145,6 +145,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -161,7 +175,9 @@ end
 -- A2X A2XEquities Rtmdf Amd 2.5 Fields
 -----------------------------------------------------------------------
 
--- Closing Buy Qty
+-- ***********************************************************************
+-- Closing Buy Qty: Total order quantity on the buy side during the closing market
+
 a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty = {}
 
 -- Size: Closing Buy Qty
@@ -187,12 +203,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty.dissect = function(buffer, offset
   local value = a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.closing_buy_qty, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.closing_buy_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Sell Qty
+-- ***********************************************************************
+-- Closing Sell Qty: Total order quantity on the sell side during the closing market
+
 a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
@@ -218,12 +236,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty.dissect = function(buffer, offse
   local value = a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.closing_sell_qty, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.closing_sell_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency for the security
+
 a2x_a2xequities_rtmdf_amd_v2_5.currency = {}
 
 -- Size: Currency
@@ -257,12 +277,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.currency.dissect = function(buffer, offset, packe
 
   local display = a2x_a2xequities_rtmdf_amd_v2_5.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.currency, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The execution price
+
 a2x_a2xequities_rtmdf_amd_v2_5.execution_price = {}
 
 -- Size: Execution Price
@@ -289,12 +311,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.execution_price.dissect = function(buffer, offset
   local value = a2x_a2xequities_rtmdf_amd_v2_5.execution_price.translate(raw)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.execution_price, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative auction price
+
 a2x_a2xequities_rtmdf_amd_v2_5.indicative_price = {}
 
 -- Size: Indicative Price
@@ -321,12 +345,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.indicative_price.dissect = function(buffer, offse
   local value = a2x_a2xequities_rtmdf_amd_v2_5.indicative_price.translate(raw)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN for the security
+
 a2x_a2xequities_rtmdf_amd_v2_5.isin = {}
 
 -- Size: Isin
@@ -360,12 +386,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.isin.dissect = function(buffer, offset, packet, p
 
   local display = a2x_a2xequities_rtmdf_amd_v2_5.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.isin, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Match Vol
+-- ***********************************************************************
+-- Match Vol: Indicative matched volume
+
 a2x_a2xequities_rtmdf_amd_v2_5.match_vol = {}
 
 -- Size: Match Vol
@@ -386,12 +414,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.match_vol.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_rtmdf_amd_v2_5.match_vol.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.match_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.match_vol, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.match_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages in this packet
+
 a2x_a2xequities_rtmdf_amd_v2_5.message_count = {}
 
 -- Size: Message Count
@@ -412,12 +442,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.message_count.dissect = function(buffer, offset, 
   local value = a2x_a2xequities_rtmdf_amd_v2_5.message_count.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_count, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: MIC for the security's market of listing
+
 a2x_a2xequities_rtmdf_amd_v2_5.mic = {}
 
 -- Size: Mic
@@ -451,12 +483,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.mic.dissect = function(buffer, offset, packet, pa
 
   local display = a2x_a2xequities_rtmdf_amd_v2_5.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mic, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 a2x_a2xequities_rtmdf_amd_v2_5.msg_length = {}
 
 -- Size: Msg Length
@@ -477,12 +511,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.msg_length.dissect = function(buffer, offset, pac
   local value = a2x_a2xequities_rtmdf_amd_v2_5.msg_length.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.msg_length, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 a2x_a2xequities_rtmdf_amd_v2_5.msg_type = {}
 
 -- Size: Msg Type
@@ -517,12 +553,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.msg_type.dissect = function(buffer, offset, packe
   local value = a2x_a2xequities_rtmdf_amd_v2_5.msg_type.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.msg_type, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Short name
+
 a2x_a2xequities_rtmdf_amd_v2_5.name = {}
 
 -- Size: Name
@@ -556,12 +594,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.name.dissect = function(buffer, offset, packet, p
 
   local display = a2x_a2xequities_rtmdf_amd_v2_5.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.name, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Order reference number
+
 a2x_a2xequities_rtmdf_amd_v2_5.order_ref = {}
 
 -- Size: Order Ref
@@ -587,12 +627,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_ref.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_rtmdf_amd_v2_5.order_ref.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_ref, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the order
+
 a2x_a2xequities_rtmdf_amd_v2_5.price = {}
 
 -- Size: Price
@@ -619,12 +661,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.price.dissect = function(buffer, offset, packet, 
   local value = a2x_a2xequities_rtmdf_amd_v2_5.price.translate(raw)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.price, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares being added to the book
+
 a2x_a2xequities_rtmdf_amd_v2_5.quantity = {}
 
 -- Size: Quantity
@@ -645,12 +689,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.quantity.dissect = function(buffer, offset, packe
   local value = a2x_a2xequities_rtmdf_amd_v2_5.quantity.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.quantity, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Quantity
+-- ***********************************************************************
+-- Remaining Quantity: Number of shares remaining in the book
+
 a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity = {}
 
 -- Size: Remaining Quantity
@@ -671,12 +717,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity.dissect = function(buffer, off
   local value = a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.remaining_quantity, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Numeric identifier of the relevant security
+
 a2x_a2xequities_rtmdf_amd_v2_5.security_id = {}
 
 -- Size: Security Id
@@ -697,12 +745,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_id.dissect = function(buffer, offset, pa
   local value = a2x_a2xequities_rtmdf_amd_v2_5.security_id.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_id, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 a2x_a2xequities_rtmdf_amd_v2_5.seq_no = {}
 
 -- Size: Seq No
@@ -723,12 +773,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.seq_no.dissect = function(buffer, offset, packet,
   local value = a2x_a2xequities_rtmdf_amd_v2_5.seq_no.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.seq_no, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 a2x_a2xequities_rtmdf_amd_v2_5.side = {}
 
 -- Size: Side
@@ -754,12 +806,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.side.dissect = function(buffer, offset, packet, p
   local value = a2x_a2xequities_rtmdf_amd_v2_5.side.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.side, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold
+-- ***********************************************************************
+-- Threshold: The price threshold at which this tick data applies
+
 a2x_a2xequities_rtmdf_amd_v2_5.threshold = {}
 
 -- Size: Threshold
@@ -786,12 +840,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.threshold.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_rtmdf_amd_v2_5.threshold.translate(raw)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.threshold, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: The tick size (price increment)
+
 a2x_a2xequities_rtmdf_amd_v2_5.tick_size = {}
 
 -- Size: Tick Size
@@ -818,12 +874,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_size.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_rtmdf_amd_v2_5.tick_size.translate(raw)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_size, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Table Id
+-- ***********************************************************************
+-- Tick Table Id: Numeric identifier for this tick table or static tick
+
 a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id = {}
 
 -- Size: Tick Table Id
@@ -844,12 +902,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id.dissect = function(buffer, offset, 
   local value = a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_table_id, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of this market data event
+
 a2x_a2xequities_rtmdf_amd_v2_5.timestamp = {}
 
 -- Size: Timestamp
@@ -870,12 +930,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.timestamp.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Ref
+-- ***********************************************************************
+-- Trade Ref: Trade reference number
+
 a2x_a2xequities_rtmdf_amd_v2_5.trade_ref = {}
 
 -- Size: Trade Ref
@@ -896,12 +958,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_ref.dissect = function(buffer, offset, pack
   local value = a2x_a2xequities_rtmdf_amd_v2_5.trade_ref.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.trade_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_ref, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Code identifying type of trade
+
 a2x_a2xequities_rtmdf_amd_v2_5.trade_type = {}
 
 -- Size: Trade Type
@@ -931,12 +995,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_type.dissect = function(buffer, offset, pac
   local value = a2x_a2xequities_rtmdf_amd_v2_5.trade_type.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_type, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Number of shares traded
+
 a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -957,12 +1023,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity.dissect = function(buffer, offset
   local value = a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the security
+
 a2x_a2xequities_rtmdf_amd_v2_5.trading_status = {}
 
 -- Size: Trading Status
@@ -991,12 +1059,14 @@ a2x_a2xequities_rtmdf_amd_v2_5.trading_status.dissect = function(buffer, offset,
   local value = a2x_a2xequities_rtmdf_amd_v2_5.trading_status.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trading_status, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Umtf
+-- ***********************************************************************
+-- Umtf: Uniform MTF code for the security
+
 a2x_a2xequities_rtmdf_amd_v2_5.umtf = {}
 
 -- Size: Umtf
@@ -1030,7 +1100,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.umtf.dissect = function(buffer, offset, packet, p
 
   local display = a2x_a2xequities_rtmdf_amd_v2_5.umtf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.umtf, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.umtf, range, value, display)
 
   return offset + length, value
 end
@@ -1040,7 +1110,10 @@ end
 -- Dissect A2X A2XEquities Rtmdf Amd 2.5
 -----------------------------------------------------------------------
 
--- Aod Update Message
+-- ***********************************************************************
+-- Aod Update Message: During the AoD this message is used to publish the indicative price and
+-- indicative matched volume.
+
 a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message = {}
 
 -- Size: Aod Update Message
@@ -1078,12 +1151,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.aod_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.aod_update_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1092,7 +1165,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message.dissect = function(buffer, off
   end
 end
 
--- Mac Update Message
+-- ***********************************************************************
+-- Mac Update Message: During the MaC this message is used to publish the indicative price from the
+-- buy and sell order totals.
+
 a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message = {}
 
 -- Size: Mac Update Message
@@ -1134,12 +1210,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_update_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1148,7 +1224,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Market Flags
+
 a2x_a2xequities_rtmdf_amd_v2_5.market_flags = {}
 
 -- Size: Market Flags
@@ -1181,16 +1259,16 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.market_flags.bits = function(range, value, packet, parent)
 
   -- Trading: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trading, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trading, range, value)
 
   -- Mac Open: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_open, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_open, range, value)
 
   -- Mac Run: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_run, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_run, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_5, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_5, range, value)
 end
 
 -- Dissect: Market Flags
@@ -1199,7 +1277,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.market_flags.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = a2x_a2xequities_rtmdf_amd_v2_5.market_flags.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.market_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.market_flags, range, display)
+  local element = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.market_flags, range, display)
 
   if show.structs then
     a2x_a2xequities_rtmdf_amd_v2_5.market_flags.bits(range, value, packet, element)
@@ -1208,7 +1286,11 @@ a2x_a2xequities_rtmdf_amd_v2_5.market_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: The Security Status message is published when the trading status of a
+-- security changes or when there is a change to the status of the market on A2X to which the
+-- security belongs.
+
 a2x_a2xequities_rtmdf_amd_v2_5.security_status_message = {}
 
 -- Size: Security Status Message
@@ -1246,12 +1328,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_status_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1260,7 +1342,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_status_message.dissect = function(buffer
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Security flags
+
 a2x_a2xequities_rtmdf_amd_v2_5.flags = {}
 
 -- Size: Flags
@@ -1297,22 +1381,22 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.flags.bits = function(range, value, packet, parent)
 
   -- Mac Enabled: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_enabled, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.mac_enabled, range, value)
 
   -- Test Stock: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.test_stock, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.test_stock, range, value)
 
   -- Illiquid: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.illiquid, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.illiquid, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_1, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_1, range, value)
 
   -- Aod Enabled: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.aod_enabled, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.aod_enabled, range, value)
 
   -- Unused 11: 11 Bit
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_11, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_11, range, value)
 end
 
 -- Dissect: Flags
@@ -1321,7 +1405,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.flags.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, size)
   local value = a2x_a2xequities_rtmdf_amd_v2_5.flags.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.flags, range, display)
+  local element = tree.add_le(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.flags, range, display)
 
   if show.structs then
     a2x_a2xequities_rtmdf_amd_v2_5.flags.bits(range, value, packet, element)
@@ -1330,7 +1414,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.flags.dissect = function(buffer, offset, packet, 
   return offset + size, value
 end
 
--- Security Definition Message
+-- ***********************************************************************
+-- Security Definition Message: A series of Security Definition messages are published pre-market to
+-- identify the securities traded on A2X (those relevant to the particular feed).
+
 a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message = {}
 
 -- Size: Security Definition Message
@@ -1380,12 +1467,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.security_definition_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1394,7 +1481,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message.dissect = function(bu
   end
 end
 
--- Tick Table Data Message
+-- ***********************************************************************
+-- Tick Table Data Message: A series of Tick Table Data messages are published pre-market to specify
+-- the dynamic tick tables and static ticks that apply to the securities traded on A2X.
+
 a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message = {}
 
 -- Size: Tick Table Data Message
@@ -1432,12 +1522,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_table_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.tick_table_data_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1446,7 +1536,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message.dissect = function(buffer
   end
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If a trade has been declared erroneous by A2X then a Trade Bust message is
+-- published.
+
 a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -1488,12 +1581,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_bust_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1502,7 +1595,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message.dissect = function(buffer, off
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
+
 a2x_a2xequities_rtmdf_amd_v2_5.trade_message = {}
 
 -- Size: Trade Message
@@ -1552,12 +1647,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.trade_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1566,7 +1661,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- Md Flags
+-- ***********************************************************************
+-- Md Flags: Market data flags
+
 a2x_a2xequities_rtmdf_amd_v2_5.md_flags = {}
 
 -- Size: Md Flags
@@ -1591,10 +1688,10 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.md_flags.bits = function(range, value, packet, parent)
 
   -- Unrestricted Liquidity: 1 Bit Enum with 2 values
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unrestricted_liquidity, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unrestricted_liquidity, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_7, range, value)
+  tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.unused_7, range, value)
 end
 
 -- Dissect: Md Flags
@@ -1603,7 +1700,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.md_flags.dissect = function(buffer, offset, packe
   local range = buffer(offset, size)
   local value = a2x_a2xequities_rtmdf_amd_v2_5.md_flags.parse(range)
   local display = a2x_a2xequities_rtmdf_amd_v2_5.md_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.md_flags, range, display)
+  local element = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.md_flags, range, display)
 
   if show.structs then
     a2x_a2xequities_rtmdf_amd_v2_5.md_flags.bits(range, value, packet, element)
@@ -1612,7 +1709,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.md_flags.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: The Order Modify message is published when a visible order is modified by
+-- the client (change of price and/or quantity).
+
 a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -1658,12 +1758,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_modify_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1672,7 +1772,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message.dissect = function(buffer, o
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
+-- the book.
+
 a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -1710,12 +1813,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_cancel_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1724,7 +1827,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message.dissect = function(buffer, o
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: The Order Add message is published when order quantity is posted to the order
+-- book for a particular security.
+
 a2x_a2xequities_rtmdf_amd_v2_5.order_add_message = {}
 
 -- Size: Order Add Message
@@ -1774,12 +1880,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.order_add_message, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1788,7 +1894,10 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_add_message.dissect = function(buffer, offs
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
+-- msgType of 1.
+
 a2x_a2xequities_rtmdf_amd_v2_5.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1805,7 +1914,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.heartbeat_message.dissect = function(buffer, offs
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 a2x_a2xequities_rtmdf_amd_v2_5.payload = {}
 
 -- Dispatch: Payload
@@ -1833,7 +1944,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: A2X message header
+
 a2x_a2xequities_rtmdf_amd_v2_5.message_header = {}
 
 -- Size: Message Header
@@ -1867,12 +1980,12 @@ end
 a2x_a2xequities_rtmdf_amd_v2_5.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_header, buffer(offset, 0))
     local index = a2x_a2xequities_rtmdf_amd_v2_5.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1881,7 +1994,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.message_header.dissect = function(buffer, offset,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: A2X Amd Message
+
 a2x_a2xequities_rtmdf_amd_v2_5.message = {}
 
 -- Display: Message
@@ -1895,8 +2010,8 @@ a2x_a2xequities_rtmdf_amd_v2_5.message.fields = function(buffer, offset, packet,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -1920,16 +2035,16 @@ a2x_a2xequities_rtmdf_amd_v2_5.message.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_rtmdf_amd_v2_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_a2x_a2xequities_rtmdf_amd_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_a2x_a2xequities_rtmdf_amd_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = a2x_a2xequities_rtmdf_amd_v2_5.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1945,7 +2060,9 @@ a2x_a2xequities_rtmdf_amd_v2_5.message.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A2X Udp Packet
+
 a2x_a2xequities_rtmdf_amd_v2_5.packet = {}
 
 -- Verify required size of Udp packet
@@ -1988,7 +2105,7 @@ function omi_a2x_a2xequities_rtmdf_amd_v2_5.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_a2x_a2xequities_rtmdf_amd_v2_5.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_a2x_a2xequities_rtmdf_amd_v2_5, buffer(), omi_a2x_a2xequities_rtmdf_amd_v2_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_a2x_a2xequities_rtmdf_amd_v2_5, buffer(), omi_a2x_a2xequities_rtmdf_amd_v2_5.description, "("..buffer:len().." Bytes)")
   return a2x_a2xequities_rtmdf_amd_v2_5.packet.dissect(buffer, packet, protocol)
 end
 

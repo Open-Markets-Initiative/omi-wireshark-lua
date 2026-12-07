@@ -153,6 +153,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -180,7 +194,10 @@ end
 -- Txse TxseEquities Bale Rake 1.1 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Best ask price. Zero when cumulative displayed ask liquidity does not reach a round
+-- lot.
+
 txse_txseequities_bale_rake_v1_1.ask_price = {}
 
 -- Size: Ask Price
@@ -207,12 +224,17 @@ txse_txseequities_bale_rake_v1_1.ask_price.dissect = function(buffer, offset, pa
   local value = txse_txseequities_bale_rake_v1_1.ask_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.ask_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Qty
+-- ***********************************************************************
+-- Ask Qty: Total cumulative displayed quantity at the BBO ask price and all more aggressive ask
+-- prices. Zero when cumulative displayed ask liquidity does not reach a round lot. Capped at the
+-- maximum value of a 32-bit signed integer; when the cumulative displayed quantity reaches this
+-- cap, the field indicates at least that many shares rather than an exact count.
+
 txse_txseequities_bale_rake_v1_1.ask_qty = {}
 
 -- Size: Ask Qty
@@ -233,12 +255,14 @@ txse_txseequities_bale_rake_v1_1.ask_qty.dissect = function(buffer, offset, pack
   local value = txse_txseequities_bale_rake_v1_1.ask_qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.ask_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.ask_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.ask_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Price
+-- ***********************************************************************
+-- Auction Price: Auction clearing price.
+
 txse_txseequities_bale_rake_v1_1.auction_price = {}
 
 -- Size: Auction Price
@@ -265,12 +289,15 @@ txse_txseequities_bale_rake_v1_1.auction_price.dissect = function(buffer, offset
   local value = txse_txseequities_bale_rake_v1_1.auction_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.auction_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.auction_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Start
+-- ***********************************************************************
+-- Auction Start: Scheduled cross time for this auction, expressed as nanoseconds since the Unix
+-- epoch (UTC).
+
 txse_txseequities_bale_rake_v1_1.auction_start = {}
 
 -- Size: Auction Start
@@ -291,12 +318,14 @@ txse_txseequities_bale_rake_v1_1.auction_start.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Enum AuctionType. Type of auction event.
+
 txse_txseequities_bale_rake_v1_1.auction_type = {}
 
 -- Size: Auction Type
@@ -324,12 +353,15 @@ txse_txseequities_bale_rake_v1_1.auction_type.dissect = function(buffer, offset,
   local value = txse_txseequities_bale_rake_v1_1.auction_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Best bid price. Zero when cumulative displayed bid liquidity does not reach a round
+-- lot.
+
 txse_txseequities_bale_rake_v1_1.bid_price = {}
 
 -- Size: Bid Price
@@ -356,12 +388,17 @@ txse_txseequities_bale_rake_v1_1.bid_price.dissect = function(buffer, offset, pa
   local value = txse_txseequities_bale_rake_v1_1.bid_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.bid_price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Qty
+-- ***********************************************************************
+-- Bid Qty: Total cumulative displayed quantity at the BBO bid price and all more aggressive bid
+-- prices. Zero when cumulative displayed bid liquidity does not reach a round lot. Capped at the
+-- maximum value of a 32-bit signed integer; when the cumulative displayed quantity reaches this
+-- cap, the field indicates at least that many shares rather than an exact count.
+
 txse_txseequities_bale_rake_v1_1.bid_qty = {}
 
 -- Size: Bid Qty
@@ -382,12 +419,15 @@ txse_txseequities_bale_rake_v1_1.bid_qty.dissect = function(buffer, offset, pack
   local value = txse_txseequities_bale_rake_v1_1.bid_qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.bid_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.bid_qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.bid_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Shares At Lower
+-- ***********************************************************************
+-- Buy Shares At Lower: Total shares of Auction-Only buy interest eligible to execute if the auction
+-- cleared at the lower Participation Band boundary.
+
 txse_txseequities_bale_rake_v1_1.buy_shares_at_lower = {}
 
 -- Size: Buy Shares At Lower
@@ -408,12 +448,15 @@ txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.dissect = function(buffer, 
   local value = txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_lower, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_lower, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Shares At Upper
+-- ***********************************************************************
+-- Buy Shares At Upper: Total shares of Auction-Only buy interest eligible to execute if the auction
+-- cleared at the upper Participation Band boundary.
+
 txse_txseequities_bale_rake_v1_1.buy_shares_at_upper = {}
 
 -- Size: Buy Shares At Upper
@@ -434,12 +477,14 @@ txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.dissect = function(buffer, 
   local value = txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_upper, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_upper, range, value, display)
 
   return offset + length, value
 end
 
--- Excess Auction Side
+-- ***********************************************************************
+-- Excess Auction Side: Enum ExcessAuctionSide. Side with surplus Auction-Only volume.
+
 txse_txseequities_bale_rake_v1_1.excess_auction_side = {}
 
 -- Size: Excess Auction Side
@@ -466,12 +511,15 @@ txse_txseequities_bale_rake_v1_1.excess_auction_side.dissect = function(buffer, 
   local value = txse_txseequities_bale_rake_v1_1.excess_auction_side.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.excess_auction_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.excess_auction_side, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.excess_auction_side, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Execution identifier of the cross. Unique across symbols for the trading day; not
+-- guaranteed unique across trading days.
+
 txse_txseequities_bale_rake_v1_1.exec_id = {}
 
 -- Size: Exec Id
@@ -492,12 +540,16 @@ txse_txseequities_bale_rake_v1_1.exec_id.dissect = function(buffer, offset, pack
   local value = txse_txseequities_bale_rake_v1_1.exec_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.exec_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Extension Cycle Count
+-- ***********************************************************************
+-- Extension Cycle Count: Extension cycle number. 0 on the first Band Window cycle. Incremented by 1
+-- on each extension triggered by a projected clearing price outside the Participation Band. Always
+-- 0 for OPENING and CLOSING auctions, which do not support Band Window extensions.
+
 txse_txseequities_bale_rake_v1_1.extension_cycle_count = {}
 
 -- Size: Extension Cycle Count
@@ -518,12 +570,15 @@ txse_txseequities_bale_rake_v1_1.extension_cycle_count.dissect = function(buffer
   local value = txse_txseequities_bale_rake_v1_1.extension_cycle_count.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.extension_cycle_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.extension_cycle_count, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.extension_cycle_count, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Market participant identifier of the listing exchange. Set to TXSE when TXSE is
+-- the listing market for this symbol; NOT_AVAILABLE (0x00) otherwise.
+
 txse_txseequities_bale_rake_v1_1.listing_market = {}
 
 -- Size: Listing Market
@@ -544,12 +599,14 @@ txse_txseequities_bale_rake_v1_1.listing_market.dissect = function(buffer, offse
   local value = txse_txseequities_bale_rake_v1_1.listing_market.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.listing_market, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: The number of shares constituting one round lot.
+
 txse_txseequities_bale_rake_v1_1.lot_size = {}
 
 -- Size: Lot Size
@@ -570,12 +627,16 @@ txse_txseequities_bale_rake_v1_1.lot_size.dissect = function(buffer, offset, pac
   local value = txse_txseequities_bale_rake_v1_1.lot_size.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.lot_size, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Participation Band
+-- ***********************************************************************
+-- Lower Participation Band: Price of the lower boundary of the Participation Band. Auction-Only
+-- sell orders entered during the Band Window and priced below this value have their price adjusted
+-- to this price.
+
 txse_txseequities_bale_rake_v1_1.lower_participation_band = {}
 
 -- Size: Lower Participation Band
@@ -602,12 +663,14 @@ txse_txseequities_bale_rake_v1_1.lower_participation_band.dissect = function(buf
   local value = txse_txseequities_bale_rake_v1_1.lower_participation_band.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.lower_participation_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.lower_participation_band, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.lower_participation_band, range, value, display)
 
   return offset + length, value
 end
 
--- Market Hours State
+-- ***********************************************************************
+-- Market Hours State: Enum MarketHoursState. Current phase of the market trading day.
+
 txse_txseequities_bale_rake_v1_1.market_hours_state = {}
 
 -- Size: Market Hours State
@@ -636,12 +699,14 @@ txse_txseequities_bale_rake_v1_1.market_hours_state.dissect = function(buffer, o
   local value = txse_txseequities_bale_rake_v1_1.market_hours_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.market_hours_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.market_hours_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.market_hours_state, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Shares
+-- ***********************************************************************
+-- Matched Shares: Projected matched volume among Auction-Only orders.
+
 txse_txseequities_bale_rake_v1_1.matched_shares = {}
 
 -- Size: Matched Shares
@@ -662,12 +727,14 @@ txse_txseequities_bale_rake_v1_1.matched_shares.dissect = function(buffer, offse
   local value = txse_txseequities_bale_rake_v1_1.matched_shares.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.matched_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.matched_shares, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.matched_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: The matching engine to which this symbol is assigned for the trading session.
+
 txse_txseequities_bale_rake_v1_1.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -688,12 +755,14 @@ txse_txseequities_bale_rake_v1_1.matching_engine_id.dissect = function(buffer, o
   local value = txse_txseequities_bale_rake_v1_1.matching_engine_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in the payload.
+
 txse_txseequities_bale_rake_v1_1.message_count = {}
 
 -- Size: Message Count
@@ -714,12 +783,15 @@ txse_txseequities_bale_rake_v1_1.message_count.dissect = function(buffer, offset
   local value = txse_txseequities_bale_rake_v1_1.message_count.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_count, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message, exclusive of the length field itself. Note: inclusive of
+-- the streamId byte.
+
 txse_txseequities_bale_rake_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -740,12 +812,15 @@ txse_txseequities_bale_rake_v1_1.message_length.dissect = function(buffer, offse
   local value = txse_txseequities_bale_rake_v1_1.message_length.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Higher-level protocol message type code identifying the payload that follows.
+-- Interpretation is protocol-specific.
+
 txse_txseequities_bale_rake_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -777,12 +852,14 @@ txse_txseequities_bale_rake_v1_1.message_type.dissect = function(buffer, offset,
   local value = txse_txseequities_bale_rake_v1_1.message_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.
+
 txse_txseequities_bale_rake_v1_1.packet_type = {}
 
 -- Size: Packet Type
@@ -812,12 +889,14 @@ txse_txseequities_bale_rake_v1_1.packet_type.dissect = function(buffer, offset, 
   local value = txse_txseequities_bale_rake_v1_1.packet_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.packet_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Execution price
+
 txse_txseequities_bale_rake_v1_1.price = {}
 
 -- Size: Price
@@ -844,12 +923,14 @@ txse_txseequities_bale_rake_v1_1.price.dissect = function(buffer, offset, packet
   local value = txse_txseequities_bale_rake_v1_1.price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Qty
+-- ***********************************************************************
+-- Qty: Execution quantity
+
 txse_txseequities_bale_rake_v1_1.qty = {}
 
 -- Size: Qty
@@ -870,12 +951,14 @@ txse_txseequities_bale_rake_v1_1.qty.dissect = function(buffer, offset, packet, 
   local value = txse_txseequities_bale_rake_v1_1.qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.qty, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.qty, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use. Set to 0 by the Exchange; receivers must ignore.
+
 txse_txseequities_bale_rake_v1_1.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -896,12 +979,15 @@ txse_txseequities_bale_rake_v1_1.reserved_8.dissect = function(buffer, offset, p
   local value = txse_txseequities_bale_rake_v1_1.reserved_8.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.reserved_8, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.reserved_8, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Shares At Lower
+-- ***********************************************************************
+-- Sell Shares At Lower: Total shares of Auction-Only sell interest eligible to execute if the
+-- auction cleared at the lower Participation Band boundary.
+
 txse_txseequities_bale_rake_v1_1.sell_shares_at_lower = {}
 
 -- Size: Sell Shares At Lower
@@ -922,12 +1008,15 @@ txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.dissect = function(buffer,
   local value = txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_lower, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_lower, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Shares At Upper
+-- ***********************************************************************
+-- Sell Shares At Upper: Total shares of Auction-Only sell interest eligible to execute if the
+-- auction cleared at the upper Participation Band boundary.
+
 txse_txseequities_bale_rake_v1_1.sell_shares_at_upper = {}
 
 -- Size: Sell Shares At Upper
@@ -948,12 +1037,15 @@ txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.dissect = function(buffer,
   local value = txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_upper, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_upper, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: The message sequence number of the first message in the payload. Members should
+-- increment their message sequence based on the number of messages in the payload.
+
 txse_txseequities_bale_rake_v1_1.sequence = {}
 
 -- Size: Sequence
@@ -974,12 +1066,15 @@ txse_txseequities_bale_rake_v1_1.sequence.dissect = function(buffer, offset, pac
   local value = txse_txseequities_bale_rake_v1_1.sequence.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sequence, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The currently active trading session. Changes daily and matches the trading session
+-- fields on other protocols.
+
 txse_txseequities_bale_rake_v1_1.session = {}
 
 -- Size: Session
@@ -1000,12 +1095,15 @@ txse_txseequities_bale_rake_v1_1.session.dissect = function(buffer, offset, pack
   local value = txse_txseequities_bale_rake_v1_1.session.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.session, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Session Trading State
+-- ***********************************************************************
+-- Session Trading State: Market-wide trading state indicating the default state for all symbols
+-- (individual symbols may have additional restrictions).
+
 txse_txseequities_bale_rake_v1_1.session_trading_state = {}
 
 -- Size: Session Trading State
@@ -1032,12 +1130,15 @@ txse_txseequities_bale_rake_v1_1.session_trading_state.dissect = function(buffer
   local value = txse_txseequities_bale_rake_v1_1.session_trading_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.session_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.session_trading_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.session_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction State
+-- ***********************************************************************
+-- Short Sale Restriction State: Enum ShortSaleRestrictionState. Short sale restriction state under
+-- SEC Rule 201.
+
 txse_txseequities_bale_rake_v1_1.short_sale_restriction_state = {}
 
 -- Size: Short Sale Restriction State
@@ -1066,12 +1167,14 @@ txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.dissect = function
   local value = txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.short_sale_restriction_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.short_sale_restriction_state, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: The internal Exchange StreamID that created this message.
+
 txse_txseequities_bale_rake_v1_1.stream_id = {}
 
 -- Size: Stream Id
@@ -1092,12 +1195,14 @@ txse_txseequities_bale_rake_v1_1.stream_id.dissect = function(buffer, offset, pa
   local value = txse_txseequities_bale_rake_v1_1.stream_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.stream_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Suffix
+-- ***********************************************************************
+-- Suffix: Security identifier suffix represented in CMS format.
+
 txse_txseequities_bale_rake_v1_1.suffix = {}
 
 -- Size: Suffix
@@ -1115,12 +1220,14 @@ txse_txseequities_bale_rake_v1_1.suffix.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_bale_rake_v1_1.suffix.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.suffix, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.suffix, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security identifier root represented in CMS format.
+
 txse_txseequities_bale_rake_v1_1.symbol = {}
 
 -- Size: Symbol
@@ -1138,12 +1245,14 @@ txse_txseequities_bale_rake_v1_1.symbol.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_bale_rake_v1_1.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol identifier
+
 txse_txseequities_bale_rake_v1_1.symbol_id = {}
 
 -- Size: Symbol Id
@@ -1164,12 +1273,15 @@ txse_txseequities_bale_rake_v1_1.symbol_id.dissect = function(buffer, offset, pa
   local value = txse_txseequities_bale_rake_v1_1.symbol_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status Operational Halt Reason
+-- ***********************************************************************
+-- Symbol Status Operational Halt Reason: Enum SymbolStatusOperationalHaltReason. Operational and
+-- technical reasons for trading halts initiated by the Exchange.
+
 txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason = {}
 
 -- Size: Symbol Status Operational Halt Reason
@@ -1194,12 +1306,15 @@ txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.dissect =
   local value = txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_operational_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_operational_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status Regulatory Halt Reason
+-- ***********************************************************************
+-- Symbol Status Regulatory Halt Reason: Enum SymbolStatusRegulatoryHaltReason. Regulatory reasons
+-- for trading halts and pauses.
+
 txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason = {}
 
 -- Size: Symbol Status Regulatory Halt Reason
@@ -1263,12 +1378,14 @@ txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.dissect = 
   local value = txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_regulatory_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_regulatory_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Trading State
+-- ***********************************************************************
+-- Symbol Trading State: Symbol-specific trading state indicating current availability.
+
 txse_txseequities_bale_rake_v1_1.symbol_trading_state = {}
 
 -- Size: Symbol Trading State
@@ -1295,12 +1412,15 @@ txse_txseequities_bale_rake_v1_1.symbol_trading_state.dissect = function(buffer,
   local value = txse_txseequities_bale_rake_v1_1.symbol_trading_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_trading_state, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Through Exemption Reason
+-- ***********************************************************************
+-- Trade Through Exemption Reason: Whether this trade is exempt from Reg NMS Rule 611 trade-through
+-- protection (CTA/UTP sale condition category/level 2).
+
 txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason = {}
 
 -- Size: Trade Through Exemption Reason
@@ -1326,12 +1446,15 @@ txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.dissect = functi
   local value = txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trade_through_exemption_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trade_through_exemption_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Status Operational Halt Reason
+-- ***********************************************************************
+-- Trading Session Status Operational Halt Reason: Enum TradingSessionStatusOperationalHaltReason.
+-- Operational and technical reasons for trading halts initiated by the Exchange.
+
 txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason = {}
 
 -- Size: Trading Session Status Operational Halt Reason
@@ -1356,12 +1479,15 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.
   local value = txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_operational_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_operational_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Status Regulatory Halt Reason
+-- ***********************************************************************
+-- Trading Session Status Regulatory Halt Reason: Enum TradingSessionStatusRegulatoryHaltReason.
+-- Regulatory reasons for trading halts and pauses.
+
 txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason = {}
 
 -- Size: Trading Session Status Regulatory Halt Reason
@@ -1425,12 +1551,14 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.d
   local value = txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_regulatory_halt_reason, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_regulatory_halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Transaction time
+
 txse_txseequities_bale_rake_v1_1.transact_time = {}
 
 -- Size: Transact Time
@@ -1451,12 +1579,16 @@ txse_txseequities_bale_rake_v1_1.transact_time.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Upper Participation Band
+-- ***********************************************************************
+-- Upper Participation Band: Price of the upper boundary of the Participation Band. Auction-Only buy
+-- orders entered during the Band Window and priced above this value have their price adjusted to
+-- this price.
+
 txse_txseequities_bale_rake_v1_1.upper_participation_band = {}
 
 -- Size: Upper Participation Band
@@ -1483,7 +1615,7 @@ txse_txseequities_bale_rake_v1_1.upper_participation_band.dissect = function(buf
   local value = txse_txseequities_bale_rake_v1_1.upper_participation_band.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.upper_participation_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.upper_participation_band, range, value, display)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.upper_participation_band, range, value, display)
 
   return offset + length, value
 end
@@ -1493,7 +1625,13 @@ end
 -- Dissect Txse TxseEquities Bale Rake 1.1
 -----------------------------------------------------------------------
 
--- Auction Print Message
+-- ***********************************************************************
+-- Auction Print Message: Summary of an auction cross. Emitted before any per-order auction
+-- execution messages for the same cross. Universal lifecycle terminator — emitted for every
+-- auction. Encoding: (a) matchedShares > 0 with a valid auctionPrice indicates a normal cross; (b)
+-- matchedShares = 0 with a valid auctionPrice indicates a zero-share completion (e.g.,
+-- halt-into-close default or demand failure).
+
 txse_txseequities_bale_rake_v1_1.auction_print_message = {}
 
 -- Size: Auction Print Message
@@ -1539,12 +1677,12 @@ end
 txse_txseequities_bale_rake_v1_1.auction_print_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_print_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.auction_print_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.auction_print_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.auction_print_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1691,16 @@ txse_txseequities_bale_rake_v1_1.auction_print_message.dissect = function(buffer
   end
 end
 
--- Auction Band Window Message
+-- ***********************************************************************
+-- Auction Band Window Message: Published every 5 seconds during the Band Window to report
+-- Auction-Only volume positioned at each Participation Band boundary. The Participation Band is a
+-- volatility-based price range; its derivation methodology is described in the Participation Bands
+-- specification. Auction-Only orders entered during the Band Window that are priced outside the
+-- band have their price adjusted to the nearest boundary. The Continuous Book is excluded. Volume
+-- counting at boundaries: a limit order is counted at each boundary price at which it would be
+-- eligible to execute; a market order is counted at both boundaries. Example: a limit buy at $10.05
+-- counts at the lower boundary if lower = $10.05, but not at the upper boundary if upper = $10.10.
+
 txse_txseequities_bale_rake_v1_1.auction_band_window_message = {}
 
 -- Size: Auction Band Window Message
@@ -1623,12 +1770,12 @@ end
 txse_txseequities_bale_rake_v1_1.auction_band_window_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_band_window_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.auction_band_window_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.auction_band_window_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.auction_band_window_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1637,7 +1784,13 @@ txse_txseequities_bale_rake_v1_1.auction_band_window_message.dissect = function(
   end
 end
 
--- Auction Preamble Message
+-- ***********************************************************************
+-- Auction Preamble Message: Published every 5 seconds during the Accumulation Period to indicate
+-- projected auction size. Reports the matched volume and excess side that would result if the
+-- auction crossed at that moment, considering only Auction-Only orders; the Continuous Book is
+-- excluded. Emitted for OPENING and CLOSING auction types only. Not emitted for HALT or IPO
+-- auctions, which proceed directly to the Band Window phase at onset (see AuctionBandWindow).
+
 txse_txseequities_bale_rake_v1_1.auction_preamble_message = {}
 
 -- Size: Auction Preamble Message
@@ -1687,12 +1840,12 @@ end
 txse_txseequities_bale_rake_v1_1.auction_preamble_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_preamble_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.auction_preamble_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.auction_preamble_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.auction_preamble_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1701,7 +1854,17 @@ txse_txseequities_bale_rake_v1_1.auction_preamble_message.dissect = function(buf
   end
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Current best bid and offer for a symbol. The BBO is the most aggressive
+-- price at which cumulative displayed liquidity reaches a round lot. Quantity is the total
+-- displayed shares at the BBO price combined with any displayed shares at more aggressive prices on
+-- that side. Price and quantity are zero when cumulative displayed liquidity does not reach a round
+-- lot. A TopOfBook is published whenever a depth change occurs at or inside the current BBO on the
+-- affected side. A TopOfBook may be published with values identical to the previous one if the net
+-- result for the BBO happens to be unchanged after a relevant quantity change. When an execution
+-- causes both Trade and TopOfBook messages, all Trade messages from that execution event are
+-- delivered before the TopOfBook that reflects the resulting depth change.
+
 txse_txseequities_bale_rake_v1_1.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -1747,12 +1910,12 @@ end
 txse_txseequities_bale_rake_v1_1.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.top_of_book_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1761,7 +1924,11 @@ txse_txseequities_bale_rake_v1_1.top_of_book_message.dissect = function(buffer, 
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: An execution report for a single fill event in the order book. Quantity is the
+-- number of shares in this execution. An aggressive order that sweeps multiple resting orders
+-- produces one Trade per resting order filled.
+
 txse_txseequities_bale_rake_v1_1.trade_message = {}
 
 -- Size: Trade Message
@@ -1803,12 +1970,12 @@ end
 txse_txseequities_bale_rake_v1_1.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trade_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1817,7 +1984,9 @@ txse_txseequities_bale_rake_v1_1.trade_message.dissect = function(buffer, offset
   end
 end
 
--- Symbol Status Presence Bits
+-- ***********************************************************************
+-- Symbol Status Presence Bits: Presence bit flags for optional fields in the enclosing message.
+
 txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits = {}
 
 -- Size: Symbol Status Presence Bits
@@ -1846,13 +2015,13 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Symbol Status Operational Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.has_symbol_status_operational_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.has_symbol_status_operational_halt_reason, range, value)
 
   -- Has Symbol Status Regulatory Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.has_symbol_status_regulatory_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.has_symbol_status_regulatory_halt_reason, range, value)
 
   -- Reserved 6: 6 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.reserved_6, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.reserved_6, range, value)
 end
 
 -- Dissect: Symbol Status Presence Bits
@@ -1861,7 +2030,7 @@ txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.dissect = function(
   local range = buffer(offset, size)
   local value = txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.bits(range, value, packet, element)
@@ -1870,7 +2039,13 @@ txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Symbol-specific trading status representing the current state and
+-- restrictions for an individual security. A SymbolStatus is sent for every symbol, including those
+-- that open in the TRADING state. Clients must treat a symbol as operationally HALTED while
+-- awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading
+-- state or short-sale restriction changes.
+
 txse_txseequities_bale_rake_v1_1.symbol_status_message = {}
 
 -- Calculate size of: Symbol Status Message
@@ -1953,12 +2128,12 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1967,7 +2142,9 @@ txse_txseequities_bale_rake_v1_1.symbol_status_message.dissect = function(buffer
   end
 end
 
--- Define Symbol Bit Fields
+-- ***********************************************************************
+-- Define Symbol Bit Fields: Bitfield used in messages that reference defineSymbolBitFields.
+
 txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields = {}
 
 -- Size: Define Symbol Bit Fields
@@ -1992,10 +2169,10 @@ end
 txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.bits = function(range, value, packet, parent)
 
   -- Is Test: 1 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.is_test, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.is_test, range, value)
 
   -- Reserved 7: 7 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.reserved_7, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.reserved_7, range, value)
 end
 
 -- Dissect: Define Symbol Bit Fields
@@ -2004,7 +2181,7 @@ txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.dissect = function(buf
   local range = buffer(offset, size)
   local value = txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.define_symbol_bit_fields, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.define_symbol_bit_fields, range, display)
 
   if show.structs then
     txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.bits(range, value, packet, element)
@@ -2013,7 +2190,12 @@ txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- Define Symbol Message
+-- ***********************************************************************
+-- Define Symbol Message: Symbol definition containing instrument details and trading parameters for
+-- a security. A DefineSymbol will be followed by a SymbolStatus message establishing the initial
+-- trading state for the symbol. Clients must treat a symbol as operationally HALTED while awaiting
+-- the accompanying SymbolStatus.
+
 txse_txseequities_bale_rake_v1_1.define_symbol_message = {}
 
 -- Size: Define Symbol Message
@@ -2067,12 +2249,12 @@ end
 txse_txseequities_bale_rake_v1_1.define_symbol_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.define_symbol_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.define_symbol_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.define_symbol_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.define_symbol_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2081,7 +2263,10 @@ txse_txseequities_bale_rake_v1_1.define_symbol_message.dissect = function(buffer
   end
 end
 
--- Trading Session Status Presence Bits
+-- ***********************************************************************
+-- Trading Session Status Presence Bits: Presence bit flags for optional fields in the enclosing
+-- message.
+
 txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits = {}
 
 -- Size: Trading Session Status Presence Bits
@@ -2110,13 +2295,13 @@ end
 txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.bits = function(range, value, packet, parent)
 
   -- Has Trading Session Status Operational Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.has_trading_session_status_operational_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.has_trading_session_status_operational_halt_reason, range, value)
 
   -- Has Trading Session Status Regulatory Halt Reason: 1 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.has_trading_session_status_regulatory_halt_reason, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.has_trading_session_status_regulatory_halt_reason, range, value)
 
   -- Reserved 6: 6 Bit
-  parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.reserved_6, range, value)
+  tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.reserved_6, range, value)
 end
 
 -- Dissect: Trading Session Status Presence Bits
@@ -2125,7 +2310,7 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.dissect = 
   local range = buffer(offset, size)
   local value = txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.display(range, value, packet, parent)
-  local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_presence_bits, range, display)
+  local element = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_presence_bits, range, display)
 
   if show.structs then
     txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.bits(range, value, packet, element)
@@ -2134,7 +2319,10 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.dissect = 
   return offset + size, value
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: Market-wide status representing the overall state of the trading
+-- session.
+
 txse_txseequities_bale_rake_v1_1.trading_session_status_message = {}
 
 -- Calculate size of: Trading Session Status Message
@@ -2212,12 +2400,12 @@ end
 txse_txseequities_bale_rake_v1_1.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_message, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2226,7 +2414,9 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 txse_txseequities_bale_rake_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -2251,7 +2441,10 @@ txse_txseequities_bale_rake_v1_1.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- Udp Sequenced Message
+-- ***********************************************************************
+-- Udp Sequenced Message: Each individual message has a length, a stream id, a message type, and an
+-- application payload.
+
 txse_txseequities_bale_rake_v1_1.udp_sequenced_message = {}
 
 -- Display: Udp Sequenced Message
@@ -2265,8 +2458,8 @@ txse_txseequities_bale_rake_v1_1.udp_sequenced_message.fields = function(buffer,
 
   -- Implicit Udp Sequenced Message Index
   if udp_sequenced_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message_index, udp_sequenced_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message_index, udp_sequenced_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Length: Short
@@ -2293,16 +2486,16 @@ txse_txseequities_bale_rake_v1_1.udp_sequenced_message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_bale_rake_v1_1.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_bale_rake_v1_1.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
-    parent:set_len(size_of_udp_sequenced_message)
+    tree.set_len(parent, size_of_udp_sequenced_message)
     local display = txse_txseequities_bale_rake_v1_1.udp_sequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2318,7 +2511,9 @@ txse_txseequities_bale_rake_v1_1.udp_sequenced_message.dissect = function(buffer
   end
 end
 
--- Udp Header
+-- ***********************************************************************
+-- Udp Header: Rake Udp packet header
+
 txse_txseequities_bale_rake_v1_1.udp_header = {}
 
 -- Size: Udp Header
@@ -2356,12 +2551,12 @@ end
 txse_txseequities_bale_rake_v1_1.udp_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.udp_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1.fields.udp_header, buffer(offset, 0))
     local index = txse_txseequities_bale_rake_v1_1.udp_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_bale_rake_v1_1.udp_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2370,7 +2565,9 @@ txse_txseequities_bale_rake_v1_1.udp_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Rake Udp Packet: UdpHeader followed by MessageCount UdpSequencedMessage(s)
+
 txse_txseequities_bale_rake_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -2419,7 +2616,7 @@ function omi_txse_txseequities_bale_rake_v1_1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_txse_txseequities_bale_rake_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_txse_txseequities_bale_rake_v1_1, buffer(), omi_txse_txseequities_bale_rake_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_txse_txseequities_bale_rake_v1_1, buffer(), omi_txse_txseequities_bale_rake_v1_1.description, "("..buffer:len().." Bytes)")
   return txse_txseequities_bale_rake_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

@@ -211,6 +211,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -238,7 +252,9 @@ end
 -- Miax PearlOptions ClearingTradeDrop Ctd 1.2.c Fields
 -----------------------------------------------------------------------
 
--- Account Id
+-- ***********************************************************************
+-- Account Id: Account ID that is supplied in the order
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.account_id = {}
 
 -- Size: Account Id
@@ -256,12 +272,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.account_id.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.account_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.account_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.account_id, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.application_protocol = {}
 
 -- Size: Application Protocol
@@ -279,12 +297,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.application_protocol.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Liquidity Index
+-- ***********************************************************************
+-- Bulk Liquidity Index: For Trades due to Binary orders: Index assigned by Pearl to each liquidity
+-- unit in bulk liquidity message (Index = liquidity unit position in the bulk liquidity message).
+-- For Trades due to FIX Orders: zero.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index = {}
 
 -- Size: Bulk Liquidity Index
@@ -305,12 +327,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.dissect = fu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.bulk_liquidity_index, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.bulk_liquidity_index, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put = {}
 
 -- Size: Call Or Put
@@ -336,12 +360,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Class Fee Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type = {}
 
 -- Size: Class Fee Type
@@ -366,12 +392,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.dissect = function
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.class_fee_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.class_fee_type, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Mpid
+-- ***********************************************************************
+-- Clearing Mpid: Clearing MPID of the member
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_mpid = {}
 
 -- Size: Clearing Mpid
@@ -389,12 +417,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_mpid.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.clearing_mpid, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.clearing_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Number
+-- ***********************************************************************
+-- Clearing Number: OCC Clearing number
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number = {}
 
 -- Size: Clearing Number
@@ -415,12 +445,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.clearing_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Id
+-- ***********************************************************************
+-- Client Message Id: For Trades due to Binary Orders: Firm assigned Client Message ID of the bulk
+-- liquidity message. For Trades due to FIX Orders: zero.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id = {}
 
 -- Size: Client Message Id
@@ -441,12 +474,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_message_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: For Trades due to Binary Orders: Firm assigned Client Order ID. For Trades due
+-- to FIX Orders: zero.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id = {}
 
 -- Size: Client Order Id
@@ -467,12 +503,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta
+-- ***********************************************************************
+-- Cmta: CMTA in case of a give-up trade
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta = {}
 
 -- Size: Cmta
@@ -493,12 +531,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.dissect = function(buffer, o
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.cmta, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.computer_id = {}
 
 -- Size: Computer Id
@@ -516,12 +556,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.computer_id.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Configured Counting Time Period
+-- ***********************************************************************
+-- Configured Counting Time Period: Configured time period in milliseconds which is used to consider
+-- events for this Metric ID
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period = {}
 
 -- Size: Configured Counting Time Period
@@ -542,12 +585,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.d
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_counting_time_period, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_counting_time_period, range, value, display)
 
   return offset + length, value
 end
 
--- Configured Max Quantity
+-- ***********************************************************************
+-- Configured Max Quantity: Configured max threshold of counted items for the Configured Counting
+-- Time interval for this Metric ID. Defines rate for the counting time period.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity = {}
 
 -- Size: Configured Max Quantity
@@ -568,12 +614,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.dissect =
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_max_quantity, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_max_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Clearing Number
+-- ***********************************************************************
+-- Contra Clearing Number: OCC Clearing number
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number = {}
 
 -- Size: Contra Clearing Number
@@ -594,12 +642,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.dissect = 
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_clearing_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cmta
+-- ***********************************************************************
+-- Contra Cmta: CMTA in case of a give-up trade
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta = {}
 
 -- Size: Contra Cmta
@@ -620,12 +670,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_cmta, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Member Type
+-- ***********************************************************************
+-- Contra Member Type: Member Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type = {}
 
 -- Size: Contra Member Type
@@ -652,12 +704,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_member_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_member_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Origin
+-- ***********************************************************************
+-- Contra Origin: Origin
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin = {}
 
 -- Size: Contra Origin
@@ -687,12 +741,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.dissect = function(
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_origin, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_origin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Time In Force
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force = {}
 
 -- Size: Contra Time In Force
@@ -720,12 +776,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.dissect = fu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_time_in_force, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number. Used to identify version of the trade being corrected
+-- or canceled. Increments by 1 for each subsequent correction. While this is 0 for new trades, new
+-- trades resulting from corrections may have a non-zero number.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number = {}
 
 -- Size: Correction Number
@@ -746,12 +806,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Type
+-- ***********************************************************************
+-- Correction Type: Gives more information to the user when this is a correction.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type = {}
 
 -- Size: Correction Type
@@ -780,12 +842,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ctd Version
+-- ***********************************************************************
+-- Ctd Version: Eg: CTD1.0. The CTD Version field value for this release will be CTD1.0. Firms are
+-- advised to send CTD1.0 in the SesM Login Request.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.ctd_version = {}
 
 -- Size: Ctd Version
@@ -803,12 +868,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.ctd_version.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.ctd_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.ctd_version, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.ctd_version, range, value, display)
 
   return offset + length, value
 end
 
--- Current Quantity
+-- ***********************************************************************
+-- Current Quantity: Current counted quantity at the time of the event for this Metric ID.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity = {}
 
 -- Size: Current Quantity
@@ -829,12 +896,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.dissect = functi
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.current_quantity, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.current_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -855,12 +924,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.dissect = fun
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Id
+-- ***********************************************************************
+-- Event Id: Unique ID assigned by Pearl for this event. Can be used to order events. Event Type S
+-- Event ID will equal zero
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id = {}
 
 -- Size: Event Id
@@ -881,12 +953,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.dissect = function(buffe
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type = {}
 
 -- Size: Event Type
@@ -919,12 +993,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Mpid
+-- ***********************************************************************
+-- Executing Mpid: For Trades due to FIX Orders: MPID of the EEM/OFP (SenderSubID field in FIX
+-- order; Note that this will be different than Clearing MPID for MM FIX orders). For Trades due to
+-- Binary Orders: Delivering MPID.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.executing_mpid = {}
 
 -- Size: Executing Mpid
@@ -942,12 +1020,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.executing_mpid.dissect = function
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.executing_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.executing_mpid, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.executing_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Exchange
+-- ***********************************************************************
+-- Execution Exchange: Market where a customer order was traded after routing from Pearl
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange = {}
 
 -- Size: Execution Exchange
@@ -1020,12 +1100,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_exchange, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Pearl assigned unique Execution ID. Each side of the Clearing trade will have a
+-- unique Execution ID.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id = {}
 
 -- Size: Execution Id
@@ -1046,12 +1129,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.dissect = function(b
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1075,12 +1160,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fix Order Id
+-- ***********************************************************************
+-- Fix Order Id: For Trades due to FIX Orders: Firm assigned Order ID sent via the ClOrdID FIX
+-- field. For Trades due to Binary Orders: Spaces.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id = {}
 
 -- Size: Fix Order Id
@@ -1108,12 +1196,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id.dissect = function(b
     display = "Fix Order Id: No Value"
   end
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.fix_order_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.fix_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Trading Condition
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition = {}
 
 -- Size: Free Trading Condition
@@ -1147,12 +1237,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.dissect = 
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.free_trading_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.free_trading_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: Reason
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -1179,12 +1271,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.dissect = function
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -1205,12 +1299,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.dissect =
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Pertains to this side.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1241,12 +1337,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.dissect = fun
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Type
+-- ***********************************************************************
+-- Liquidity Type: Pertains to this side.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type = {}
 
 -- Size: Liquidity Type
@@ -1280,12 +1378,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.dissect = function
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status = {}
 
 -- Size: Login Status
@@ -1328,12 +1428,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.dissect = function(b
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Reason
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1367,12 +1469,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.dissect = function(
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_text = {}
 
 -- Display: Logout Text
@@ -1386,12 +1491,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_text.dissect = function(bu
   local value = range:string()
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Market State
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state = {}
 
 -- Size: Market State
@@ -1425,12 +1532,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.dissect = function(b
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.market_state, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Max Peak Quantity
+-- ***********************************************************************
+-- Max Peak Quantity: Max peak for Current Quantity during pulse interval
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity = {}
 
 -- Size: Max Peak Quantity
@@ -1451,12 +1560,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.max_peak_quantity, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.max_peak_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Member Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type = {}
 
 -- Size: Member Type
@@ -1483,12 +1594,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.member_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.member_type, range, value, display)
 
   return offset + length, value
 end
 
--- Metric Id
+-- ***********************************************************************
+-- Metric Id: Metric ID for the group
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_id = {}
 
 -- Size: Metric Id
@@ -1506,12 +1619,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.metric_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.metric_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Metric Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type = {}
 
 -- Size: Metric Type
@@ -1538,12 +1653,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.metric_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.metric_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Contra side: MPID of the member
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid = {}
 
 -- Size: Mpid
@@ -1561,12 +1678,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.mpid, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Group Id
+-- ***********************************************************************
+-- Mpid Group Id: Firm Assigned Group ID
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid_group_id = {}
 
 -- Size: Mpid Group Id
@@ -1584,12 +1703,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid_group_id.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.mpid_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.mpid_group_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.mpid_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Multi Account
+-- ***********************************************************************
+-- Multi Account: Sub or multi account ID specified in order
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.multi_account = {}
 
 -- Size: Multi Account
@@ -1607,12 +1728,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.multi_account.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.multi_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.multi_account, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.multi_account, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Time
+-- ***********************************************************************
+-- Notification Time: Time at which this was generated by Pearl system.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time = {}
 
 -- Size: Notification Time
@@ -1664,12 +1787,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.notification_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.notification_time, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: Open/Close Indicator
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -1695,12 +1820,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.dissect = fu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Date
+-- ***********************************************************************
+-- Order Date: For Trades due to FIX Orders: Format: YYYYMMDD. For Binary orders: zero.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date = {}
 
 -- Size: Order Date
@@ -1729,12 +1856,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.order_date, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.order_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Origin
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin = {}
 
 -- Size: Origin
@@ -1764,12 +1893,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.dissect = function(buffer,
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.origin, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.origin, range, value, display)
 
   return offset + length, value
 end
 
--- Pearl Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Pearl Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by Pearl
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator = {}
 
 -- Size: Pearl Bbo Posting Increment Indicator
@@ -1796,12 +1928,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indic
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.pearl_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.pearl_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Level
+-- ***********************************************************************
+-- Percentage Level: Current Percentage for the Counted Quantity in relationship to Configured Max
+-- Quantity. Valid values from 0 to 255%. Actual percentages greater than 255 will be reported as
+-- the max (255)
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level = {}
 
 -- Size: Percentage Level
@@ -1822,12 +1958,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.dissect = functi
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.percentage_level, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.percentage_level, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price. This is the corrected trade price if that price changed in a trade
+-- correction.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price = {}
 
 -- Size: Price
@@ -1854,12 +1993,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.dissect = function(buffer, 
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.translate(raw)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Processing Time
+-- ***********************************************************************
+-- Processing Time: Time at which Pearl system (Matching Engine) processed this trade.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time = {}
 
 -- Size: Processing Time
@@ -1911,12 +2052,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.processing_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.processing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Pearl Product ID mapped to a given option. It is assigned per trading session and is
+-- valid for that session.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id = {}
 
 -- Size: Product Id
@@ -1937,12 +2081,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Protection Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type = {}
 
 -- Size: Protection Type
@@ -1970,12 +2116,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.protection_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.protection_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Correction Number
+-- ***********************************************************************
+-- Reference Correction Number: Correction Number of the parent trade in case of a correction or a
+-- new trade generated due to correction. 0 otherwise.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number = {}
 
 -- Size: Reference Correction Number
@@ -1996,12 +2145,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.disse
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Id
+-- ***********************************************************************
+-- Reference Trade Id: Trade ID of the parent trade in case of a correction or a new trade generated
+-- due to correction. 0 otherwise.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id = {}
 
 -- Size: Reference Trade Id
@@ -2022,12 +2174,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Time
+-- ***********************************************************************
+-- Reference Trade Time: Time of the parent trade (version of this trade that was active prior to
+-- this correction) in case of a correction or a new trade generated due to correction. 0 otherwise.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time = {}
 
 -- Size: Reference Trade Time
@@ -2079,12 +2234,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.dissect = fu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2105,12 +2264,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.dissect
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session = {}
 
 -- Size: Requested Session
@@ -2131,12 +2293,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_session, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 15
+-- ***********************************************************************
+-- Reserved 15: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15 = {}
 
 -- Size: Reserved 15
@@ -2157,12 +2321,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_15, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_15, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -2183,12 +2349,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -2209,12 +2377,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future use.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -2235,12 +2405,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.dissect = function(bu
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2261,12 +2433,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Route Id
+-- ***********************************************************************
+-- Route Id: ID used to route to this session.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.route_id = {}
 
 -- Size: Route Id
@@ -2284,12 +2458,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.route_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.route_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.route_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.route_id, range, value, display)
 
   return offset + length, value
 end
 
--- Routed Order Quantity
+-- ***********************************************************************
+-- Routed Order Quantity: This contains 0 (zero) for trades at Pearl. For trades resulting from
+-- Orders routed to other exchanges, this contains total routed quantity that will be useful in
+-- calculating away-exchange block size billing rate.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity = {}
 
 -- Size: Routed Order Quantity
@@ -2310,12 +2488,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.dissect = f
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.routed_order_quantity, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.routed_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 20
+-- ***********************************************************************
+-- Second Reserved 20: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20 = {}
 
 -- Size: Second Reserved 20
@@ -2336,12 +2516,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -2362,12 +2544,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2385,12 +2569,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.security_symbol.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2411,12 +2597,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2443,12 +2631,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.dissect = 
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -2469,12 +2659,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -2510,12 +2702,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.dissect = functi
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: 1.1 (right padded with spaces)
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_version = {}
 
 -- Size: Sesm Version
@@ -2533,12 +2727,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_version.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The session ID of the session that is now logged into
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id = {}
 
 -- Size: Session Id
@@ -2559,12 +2755,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the trade on which this receiver was involved in.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side = {}
 
 -- Size: Side
@@ -2590,12 +2788,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.dissect = function(buffer, o
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.side, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of contract traded in this clearing trade. This is the corrected trade size if that
+-- size changed in a trade correction.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size = {}
 
 -- Size: Size
@@ -2616,12 +2817,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.dissect = function(buffer, o
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2642,12 +2845,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.dissect = f
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price = {}
 
 -- Size: Strike Price
@@ -2674,12 +2879,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.dissect = function(b
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.translate(raw)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Supplementary Id
+-- ***********************************************************************
+-- Supplementary Id: Supplementary ID supplied in the Text field of the FIX order and Additional
+-- Text field of MEO orders
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.supplementary_id = {}
 
 -- Size: Supplementary Id
@@ -2697,12 +2905,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.supplementary_id.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.supplementary_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.supplementary_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.supplementary_id, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status = {}
 
 -- Size: System Status
@@ -2729,12 +2939,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.dissect = function(
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_text = {}
 
 -- Display: Test Text
@@ -2748,12 +2960,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_text.dissect = function(buff
   local value = range:string()
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Third Reserved 20
+-- ***********************************************************************
+-- Third Reserved 20: Reserved for future use
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20 = {}
 
 -- Size: Third Reserved 20
@@ -2774,12 +2988,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.dissect = funct
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.third_reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.third_reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force = {}
 
 -- Size: Time In Force
@@ -2807,12 +3023,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.dissect = function(
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Action
+-- ***********************************************************************
+-- Trade Action: Note that New trades and Trade Cancel messages can also be generated due to a
+-- Clearing changing correction. See Correction Type field for details.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action = {}
 
 -- Size: Trade Action
@@ -2839,12 +3058,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.dissect = function(b
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_action, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_action, range, value, display)
 
   return offset + length, value
 end
 
--- Trade As Of Date
+-- ***********************************************************************
+-- Trade As Of Date: As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date = {}
 
 -- Size: Trade As Of Date
@@ -2873,12 +3094,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.dissect = functi
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_as_of_date, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_as_of_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: See Appendix A for list of possible values. This is the corrected trade
+-- condition if that condition changed in a trade correction.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition = {}
 
 -- Size: Trade Condition
@@ -3026,12 +3250,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Pearl assigned unique Trade ID for the day. For corrections and cancels, this is the
+-- trade ID of the original trade. When used in conjunction with Correction Number, Side and Trade
+-- Action, this is a unique identifier for each clearing trade.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id = {}
 
 -- Size: Trade Id
@@ -3052,12 +3280,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.dissect = function(buffe
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Automatic Trades: Time at which the Matching Engine created this trade. Will be same
+-- as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels,
+-- corrections: Trade Time of the original trade.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time = {}
 
 -- Size: Trade Time
@@ -3109,12 +3341,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type = {}
 
 -- Size: Trade Type
@@ -3140,12 +3374,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.dissect = function(buf
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Pearl assigned ID for the current trading session. A change in Session ID
+-- will mean that restarting at message sequence number 1.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -3166,12 +3403,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.dissect = func
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Id
+-- ***********************************************************************
+-- Transaction Id: All clearing trades generated from a single Engine transaction will have the same
+-- transaction ID
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id = {}
 
 -- Size: Transaction Id
@@ -3192,12 +3432,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.dissect = function
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.transaction_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3215,12 +3457,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Type
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type = {}
 
 -- Size: Underlying Type
@@ -3247,12 +3491,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.dissect = functio
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.underlying_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.underlying_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Message type of the application message the unsequenced data packet
+-- carries
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3277,12 +3524,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.dissect 
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username issued by MIAX during initial setup
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.username = {}
 
 -- Size: Username
@@ -3300,7 +3549,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.username.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.username, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -3310,7 +3559,10 @@ end
 -- Dissect Miax PearlOptions ClearingTradeDrop Ctd 1.2.c
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -3349,12 +3601,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.test_packet, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3363,7 +3615,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.test_packet.dissect = function(bu
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3380,7 +3635,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_heartbeat.dissect = functi
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3397,7 +3655,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.server_heartbeat.dissect = functi
   return offset
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The server will send an End of Session packet to denote that the current session
+-- is finished
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_of_session = {}
 
 -- Display: End Of Session
@@ -3414,7 +3675,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_of_session.dissect = function
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -3458,12 +3722,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3472,7 +3736,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_packet.dissect = function
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -3516,12 +3783,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_request, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3530,7 +3797,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_request.dissect = function
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -3560,12 +3830,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.retransmission_request, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3574,7 +3844,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.retransmission_request.dissect = 
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.synchronization_complete = {}
 
 -- Display: Synchronization Complete
@@ -3591,7 +3864,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.synchronization_complete.dissect 
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_response = {}
 
 -- Size: Login Response
@@ -3625,12 +3901,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_response, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3639,7 +3915,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_response.dissect = function
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_request = {}
 
 -- Size: Login Request
@@ -3685,12 +3964,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_request, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3699,7 +3978,14 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_request.dissect = function(
   end
 end
 
--- Risk Notification Message
+-- ***********************************************************************
+-- Risk Notification Message: Firms configured to use Risk Protection Monitoring will receive User
+-- Notification communicating the status of Risk checks. Field Event Type is used to determine the
+-- reason for the notification. The following message will be used to disseminate all Pearl Risk
+-- Protection Monitor (RPM) related notifications. Sequenced and UnSequenced Pkt based on Event
+-- Type: solicited event types (T, R, W, D, A, P, U) are Sequenced messages at the SesM protocol
+-- level and recoverable; unsolicited (S) are Unsequenced and not recoverable.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.risk_notification_message = {}
 
 -- Size: Risk Notification Message
@@ -3781,12 +4067,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.risk_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.risk_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.risk_notification_message, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.risk_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.risk_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3795,7 +4081,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.risk_notification_message.dissect
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3813,7 +4101,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message.dissect = fun
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-level protocol
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3851,11 +4142,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_data_packet.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3866,7 +4157,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_data_packet.dissect =
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This is the message format that will be used to disseminate all Pearl trade
+-- related content for entitled parties. Pearl sends trades, trade corrections and trade cancels
+-- using this message. This is a sequenced message.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_message = {}
 
 -- Size: Trade Message
@@ -4160,12 +4455,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_message, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4174,7 +4469,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_message.dissect = function(
   end
 end
 
--- System State
+-- ***********************************************************************
+-- System State: This message format is used to notify firms of the state changes of the system.
+-- Firms can use notifications as triggers in their system to ensure electronic synchronization of
+-- systems.
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_state = {}
 
 -- Size: System State
@@ -4212,12 +4511,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_state.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.system_state, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.system_state, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_state.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_state.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4226,7 +4525,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_state.dissect = function(b
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -4246,7 +4547,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message.dissect = funct
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -4287,11 +4591,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_data_packet.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4302,7 +4606,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_data_packet.dissect = f
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -4331,7 +4637,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_payload.dissect = function(b
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -4361,12 +4669,12 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4375,7 +4683,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -4408,16 +4718,16 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_tcp_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4454,7 +4764,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: SesM Packet
+
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.packet = {}
 
 -- Verify required size of Tcp packet
@@ -4513,7 +4825,7 @@ function omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.dissector(buffer, pa
   packet.cols.protocol = omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c, buffer(), omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c, buffer(), omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.description, "("..buffer:len().." Bytes)")
   return miax_pearloptions_clearingtradedrop_ctd_v1_2_c.packet.dissect(buffer, packet, protocol)
 end
 

@@ -370,6 +370,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -389,7 +403,9 @@ end
 -- Nyse AmexOptions BinaryGateway PillarStream 3.28 Fields
 -----------------------------------------------------------------------
 
--- Access
+-- ***********************************************************************
+-- Access: Available access on the stream
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.access = {}
 
 -- Size: Access
@@ -410,12 +426,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.access.dissect = function(buff
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.access.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.access.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.access, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.access, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Status
+-- ***********************************************************************
+-- Ack Status: Status of the session configuration acknowledgement
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_status = {}
 
 -- Size: Ack Status
@@ -442,12 +460,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_status.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_status.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Type
+-- ***********************************************************************
+-- Ack Type: Acknowledgement event type
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_type = {}
 
 -- Size: Ack Type
@@ -484,12 +504,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_type.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_type, range, value, display)
 
   return offset + length, value
 end
 
--- Allocation Pct
+-- ***********************************************************************
+-- Allocation Pct: Percentage allocation the covered order is willing to surrender
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.allocation_pct = {}
 
 -- Size: Allocation Pct
@@ -510,12 +532,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.allocation_pct.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.allocation_pct.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.allocation_pct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.allocation_pct, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.allocation_pct, range, value, display)
 
   return offset + length, value
 end
 
--- Appointment Status
+-- ***********************************************************************
+-- Appointment Status: Indicates whether the market maker is appointed for the underlying symbol
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.appointment_status = {}
 
 -- Size: Appointment Status
@@ -541,12 +565,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.appointment_status.dissect = f
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.appointment_status.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.appointment_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.appointment_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.appointment_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: CUBE auction identifier for GTX responses; zero if not used
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id = {}
 
 -- Size: Auction Id
@@ -567,12 +593,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Blocked By Breach Indicator
+-- ***********************************************************************
+-- Blocked By Breach Indicator: Indicates breach-based blocking status.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_breach_indicator = {}
 
 -- Size: Blocked By Breach Indicator
@@ -600,12 +628,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_breach_indicator.di
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_breach_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_breach_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_breach_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Blocked By Kill Switch Indicator
+-- ***********************************************************************
+-- Blocked By Kill Switch Indicator: Indicates kill-switch blocking status.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_kill_switch_indicator = {}
 
 -- Size: Blocked By Kill Switch Indicator
@@ -631,12 +661,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_kill_switch_indicat
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_kill_switch_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.blocked_by_kill_switch_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_kill_switch_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_kill_switch_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bold Designation
+-- ***********************************************************************
+-- Bold Designation: Session-level default BOLD designation
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bold_designation = {}
 
 -- Size: Bold Designation
@@ -666,12 +698,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bold_designation.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bold_designation.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bold_designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bold_designation, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bold_designation, range, value, display)
 
   return offset + length, value
 end
 
--- Breach Action Request
+-- ***********************************************************************
+-- Breach Action Request: Action to take when a risk limit breach occurs
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_request = {}
 
 -- Size: Breach Action Request
@@ -699,12 +733,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_request.dissect 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_request.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_request.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_request, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_request, range, value, display)
 
   return offset + length, value
 end
 
--- Breach Action Response
+-- ***********************************************************************
+-- Breach Action Response: Breach handling action applied.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_response = {}
 
 -- Size: Breach Action Response
@@ -732,12 +768,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_response.dissect
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_response.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.breach_action_response.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_response, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_response, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Action
+-- ***********************************************************************
+-- Bulk Action: Specifies cancel, block and cancel, or unblock action
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_action = {}
 
 -- Size: Bulk Action
@@ -767,12 +805,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_action.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_action.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_action, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_action, range, value, display)
 
   return offset + length, value
 end
 
--- Bust Correct Indicator
+-- ***********************************************************************
+-- Bust Correct Indicator: BustCorrectIndicator enum
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bust_correct_indicator = {}
 
 -- Size: Bust Correct Indicator
@@ -798,12 +838,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bust_correct_indicator.dissect
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bust_correct_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bust_correct_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bust_correct_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bust_correct_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel On Disconnect
+-- ***********************************************************************
+-- Cancel On Disconnect: Cancel on disconnect behavior for the session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
@@ -829,12 +871,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_on_disconnect.dissect =
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_on_disconnect.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_on_disconnect, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_on_disconnect, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Scope
+-- ***********************************************************************
+-- Cancel Scope: Specifies whether orders, quotes, or both are affected
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_scope = {}
 
 -- Size: Cancel Scope
@@ -861,12 +905,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_scope.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_scope.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.cancel_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_scope, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Transaction channel identifier of the underlying
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.channel_id = {}
 
 -- Size: Channel Id
@@ -887,12 +933,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.channel_id.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.channel_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: Client order identifier unique per Username and MPID
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -913,12 +961,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.cl_ord_id.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.cl_ord_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account
+-- ***********************************************************************
+-- Clearing Account: OCC clearing account number if non-default is required
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account = {}
 
 -- Size: Clearing Account
@@ -952,12 +1002,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account.dissect = fun
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account Covered
+-- ***********************************************************************
+-- Clearing Account Covered: Clearing account of the covered side if non-default
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_covered = {}
 
 -- Size: Clearing Account Covered
@@ -991,12 +1043,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_covered.disse
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_covered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account_covered, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account_covered, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account Exposed
+-- ***********************************************************************
+-- Clearing Account Exposed: Clearing account of the exposed side if non-default
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_exposed = {}
 
 -- Size: Clearing Account Exposed
@@ -1030,12 +1084,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_exposed.disse
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_account_exposed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account_exposed, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_account_exposed, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Firm
+-- ***********************************************************************
+-- Clearing Firm: Clearing number of CMTA
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm = {}
 
 -- Size: Clearing Firm
@@ -1069,12 +1125,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm.dissect = functi
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Firm Covered
+-- ***********************************************************************
+-- Clearing Firm Covered: Clearing firm of the covered side of the cross
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_covered = {}
 
 -- Size: Clearing Firm Covered
@@ -1108,12 +1166,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_covered.dissect 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_covered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm_covered, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm_covered, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Firm Exposed
+-- ***********************************************************************
+-- Clearing Firm Exposed: Clearing firm of the exposed side of the cross
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_exposed = {}
 
 -- Size: Clearing Firm Exposed
@@ -1147,12 +1207,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_exposed.dissect 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_firm_exposed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm_exposed, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_firm_exposed, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Number
+-- ***********************************************************************
+-- Clearing Number: Risk entity clearing number associated with the MPID
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_number = {}
 
 -- Size: Clearing Number
@@ -1186,12 +1248,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_number.dissect = func
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_number, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Indicator
+-- ***********************************************************************
+-- Closing Only Indicator: Indicates whether the series is closing-only
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.closing_only_indicator = {}
 
 -- Size: Closing Only Indicator
@@ -1217,12 +1281,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.closing_only_indicator.dissect
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.closing_only_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.closing_only_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.closing_only_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.closing_only_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Clearing Account
+-- ***********************************************************************
+-- Contra Clearing Account: Contra party clearing account
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_account = {}
 
 -- Size: Contra Clearing Account
@@ -1256,12 +1322,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_account.dissec
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_clearing_account, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Clearing Firm
+-- ***********************************************************************
+-- Contra Clearing Firm: Contra party clearing firm number
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_firm = {}
 
 -- Size: Contra Clearing Firm
@@ -1295,12 +1363,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_firm.dissect =
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_clearing_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_clearing_firm, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Covered Or Uncovered
+-- ***********************************************************************
+-- Contra Covered Or Uncovered: Identifies exposed or covered side for contra
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_covered_or_uncovered = {}
 
 -- Size: Contra Covered Or Uncovered
@@ -1327,12 +1397,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_covered_or_uncovered.di
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_covered_or_uncovered.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_covered_or_uncovered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_covered_or_uncovered, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_covered_or_uncovered, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cross Type
+-- ***********************************************************************
+-- Contra Cross Type: Cross type of the contra side
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_cross_type = {}
 
 -- Size: Contra Cross Type
@@ -1361,12 +1433,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_cross_type.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_cross_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_cross_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Customer Or Firm
+-- ***********************************************************************
+-- Contra Customer Or Firm: Contra side capacity
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_customer_or_firm = {}
 
 -- Size: Contra Customer Or Firm
@@ -1397,12 +1471,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_customer_or_firm.dissec
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_customer_or_firm.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_customer_or_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_customer_or_firm, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_customer_or_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Market Maker
+-- ***********************************************************************
+-- Contra Market Maker: Contra party Market Maker identifier
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_market_maker = {}
 
 -- Size: Contra Market Maker
@@ -1436,12 +1512,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_market_maker.dissect = 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_market_maker, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Mpid
+-- ***********************************************************************
+-- Contra Mpid: Contra party MPID
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_mpid = {}
 
 -- Size: Contra Mpid
@@ -1475,12 +1553,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_mpid.dissect = function
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_mpid, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Open Close
+-- ***********************************************************************
+-- Contra Open Close: Contra side open/close indicator
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_open_close = {}
 
 -- Size: Contra Open Close
@@ -1507,12 +1587,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_open_close.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_open_close.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contra_open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_open_close, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contra_open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Number of underlying shares per option contract
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -1533,12 +1615,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.contract_multiplier.dissect = 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.contract_multiplier.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Count Calculation
+-- ***********************************************************************
+-- Count Calculation: Current calculated count value.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.count_calculation = {}
 
 -- Size: Count Calculation
@@ -1559,12 +1643,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.count_calculation.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.count_calculation.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.count_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.count_calculation, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.count_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Count Limit
+-- ***********************************************************************
+-- Count Limit: Count-based limit for applicable risk control types
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.count_limit = {}
 
 -- Size: Count Limit
@@ -1585,12 +1671,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.count_limit.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.count_limit.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.count_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.count_limit, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.count_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Covered Or Uncovered
+-- ***********************************************************************
+-- Covered Or Uncovered: Identifies exposed or covered side of this order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.covered_or_uncovered = {}
 
 -- Size: Covered Or Uncovered
@@ -1617,12 +1705,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.covered_or_uncovered.dissect =
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.covered_or_uncovered.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.covered_or_uncovered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered_or_uncovered, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered_or_uncovered, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Client-assigned identifier for the cross order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.cross_id = {}
 
 -- Size: Cross Id
@@ -1643,12 +1733,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.cross_id.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.cross_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Total executed quantity for the order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1669,12 +1761,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.cum_qty.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.cum_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Id
+-- ***********************************************************************
+-- Deal Id: Exchange-assigned transaction identifier for both sides of a trade
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.deal_id = {}
 
 -- Size: Deal Id
@@ -1695,12 +1789,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.deal_id.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.deal_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.deal_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deal_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deal_id, range, value, display)
 
   return offset + length, value
 end
 
--- Deliver To Comp Id
+-- ***********************************************************************
+-- Deliver To Comp Id: Market maker MPID for directed or PFOF orders, or override default routing
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.deliver_to_comp_id = {}
 
 -- Size: Deliver To Comp Id
@@ -1734,12 +1830,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.deliver_to_comp_id.dissect = f
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.deliver_to_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deliver_to_comp_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deliver_to_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq
+-- ***********************************************************************
+-- End Seq: End sequence (ignored for write request)
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.end_seq = {}
 
 -- Size: End Seq
@@ -1760,12 +1858,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.end_seq.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.end_seq.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.end_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.end_seq, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.end_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: User-defined takedown group applied to all quotes in the message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.group_id = {}
 
 -- Size: Group Id
@@ -1786,12 +1886,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.group_id.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.group_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.group_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ioc Attribution
+-- ***********************************************************************
+-- Ioc Attribution: Controls inclusion or exclusion of IOC and GTX orders in activity-based
+-- calculations and cancellations
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ioc_attribution = {}
 
 -- Size: Ioc Attribution
@@ -1818,12 +1921,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.ioc_attribution.dissect = func
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.ioc_attribution.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.ioc_attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ioc_attribution, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ioc_attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of the current fill or partial fill
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.last_px = {}
 
 -- Size: Last Px
@@ -1850,12 +1955,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.last_px.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.last_px.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_px, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Quantity executed in this execution event
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.last_qty = {}
 
 -- Size: Last Qty
@@ -1876,12 +1983,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.last_qty.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.last_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Remaining quantity open on the order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1902,12 +2011,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leaves_qty.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.leaves_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Open Close
+-- ***********************************************************************
+-- Leg Open Close: Per-leg open or close indicators for complex orders only
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_open_close = {}
 
 -- Size: Leg Open Close
@@ -1933,12 +2044,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_open_close.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_open_close.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_open_close, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: Quantity ratio for the leg used to derive leg order quantity
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1959,12 +2072,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_ratio_qty.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_ratio_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Side of the leg
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_side = {}
 
 -- Size: Leg Side
@@ -1990,12 +2105,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_side.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_side.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol Id
+-- ***********************************************************************
+-- Leg Symbol Id: Identifier of the leg security
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_symbol_id = {}
 
 -- Size: Leg Symbol Id
@@ -2016,12 +2133,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_symbol_id.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_symbol_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_symbol_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Legal Width Multiplier
+-- ***********************************************************************
+-- Legal Width Multiplier: Multiplier applied to standard legal width auctions and quoting
+-- obligations
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.legal_width_multiplier = {}
 
 -- Size: Legal Width Multiplier
@@ -2042,12 +2162,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.legal_width_multiplier.dissect
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.legal_width_multiplier.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.legal_width_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.legal_width_multiplier, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.legal_width_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Liquidity indicator for the execution
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -2081,12 +2203,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.liquidity_indicator.dissect = 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Listed Mic
+-- ***********************************************************************
+-- Listed Mic: Market Identifier Code of the primary market
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.listed_mic = {}
 
 -- Size: Listed Mic
@@ -2120,12 +2244,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.listed_mic.dissect = function(
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.listed_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.listed_mic, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.listed_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Reqd U 81
+-- ***********************************************************************
+-- Locate Reqd U 81: Locate requirement indicator
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.locate_reqd_u_81 = {}
 
 -- Size: Locate Reqd U 81
@@ -2150,12 +2276,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.locate_reqd_u_81.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.locate_reqd_u_81.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.locate_reqd_u_81.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_u_81, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_u_81, range, value, display)
 
   return offset + length, value
 end
 
--- Luldmpv
+-- ***********************************************************************
+-- Luldmpv: Numeric value of the Minimum Price Variation for LULD bands for securities belonging to
+-- the MPVClass.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.luldmpv = {}
 
 -- Size: Luldmpv
@@ -2182,12 +2311,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.luldmpv.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.luldmpv.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.luldmpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.luldmpv, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.luldmpv, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker
+-- ***********************************************************************
+-- Market Maker: Market maker identifier required for market maker capacity
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.market_maker = {}
 
 -- Size: Market Maker
@@ -2221,12 +2352,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.market_maker.dissect = functio
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.market_maker, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Maturity date of the option in YYYYMMDD format
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.maturity_date = {}
 
 -- Size: Maturity Date
@@ -2259,12 +2392,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.maturity_date.dissect = functi
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Max Floor
+-- ***********************************************************************
+-- Max Floor: Maximum floor quantity; must be zero for complex orders
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.max_floor = {}
 
 -- Size: Max Floor
@@ -2285,12 +2420,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.max_floor.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_floor.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_floor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_floor, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_floor, range, value, display)
 
   return offset + length, value
 end
 
--- Max Order Price
+-- ***********************************************************************
+-- Max Order Price: Maximum allowable order entry price
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_price = {}
 
 -- Size: Max Order Price
@@ -2317,12 +2454,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_price.dissect = func
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_price.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_order_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Max Order Quantity
+-- ***********************************************************************
+-- Max Order Quantity: Maximum allowable order quantity for the session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_quantity = {}
 
 -- Size: Max Order Quantity
@@ -2343,12 +2482,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_quantity.dissect = f
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_quantity.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.max_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_order_quantity, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.max_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Market Identifier Code of the connected market
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mic = {}
 
 -- Size: Mic
@@ -2370,12 +2511,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mic.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mic, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum execution quantity; must be zero for complex orders
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.min_qty = {}
 
 -- Size: Min Qty
@@ -2396,12 +2539,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.min_qty.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.min_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.min_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Sent Time
+-- ***********************************************************************
+-- Mm Sent Time: Customer-provided sending time in nanoseconds since epoch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_sent_time = {}
 
 -- Size: Mm Sent Time
@@ -2422,12 +2567,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_sent_time.dissect = functio
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Mm Type
+-- ***********************************************************************
+-- Mm Type: Market maker role/type for the appointed symbol
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_type = {}
 
 -- Size: Mm Type
@@ -2457,12 +2604,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_type.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mm_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mm_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mm_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mode
+-- ***********************************************************************
+-- Mode: Mode requested
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mode = {}
 
 -- Size: Mode
@@ -2483,12 +2632,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mode.dissect = function(buffer
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.mode.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mode, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mode, range, value, display)
 
   return offset + length, value
 end
 
--- Mp Sub Id
+-- ***********************************************************************
+-- Mp Sub Id: Customer-defined trading desk or entity identifier
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mp_sub_id = {}
 
 -- Size: Mp Sub Id
@@ -2522,12 +2673,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mp_sub_id.dissect = function(b
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mp_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mp_sub_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mp_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Firm identifier; must match original order on cancel/replace
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid = {}
 
 -- Size: Mpid
@@ -2561,12 +2714,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid.dissect = function(buffer
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Status
+-- ***********************************************************************
+-- Mpid Status: Status of the MPID
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_status = {}
 
 -- Size: Mpid Status
@@ -2593,12 +2748,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_status.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_status.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid_status, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Class Id
+-- ***********************************************************************
+-- Mpv Class Id: Identification number of the MPV class
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_id = {}
 
 -- Size: Mpv Class Id
@@ -2619,12 +2776,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_id.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_class_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_class_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Class Name
+-- ***********************************************************************
+-- Mpv Class Name: Name of the minimum price variant class
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_name = {}
 
 -- Size: Mpv Class Name
@@ -2658,12 +2817,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_name.dissect = funct
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_class_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_class_name, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_class_name, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Level Name
+-- ***********************************************************************
+-- Mpv Level Name: Name of the minimum price variant level
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_name = {}
 
 -- Size: Mpv Level Name
@@ -2681,12 +2842,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_name.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_level_name, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_level_name, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Total message length, including this header
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_length = {}
 
 -- Size: Msg Length
@@ -2707,12 +2870,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_length.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_length.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_length, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Pillar stream message type
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_type = {}
 
 -- Size: Msg Type
@@ -2761,12 +2926,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_type.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Multileg Reporting Type
+-- ***********************************************************************
+-- Multileg Reporting Type: Indicates single-leg, multi-leg, or individual leg execution
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.multileg_reporting_type = {}
 
 -- Size: Multileg Reporting Type
@@ -2793,12 +2960,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.multileg_reporting_type.dissec
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.multileg_reporting_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.multileg_reporting_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.multileg_reporting_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.multileg_reporting_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq
+-- ***********************************************************************
+-- Next Seq: Next sequence number
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.next_seq = {}
 
 -- Size: Next Seq
@@ -2819,12 +2988,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.next_seq.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.next_seq.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.next_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.next_seq, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.next_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Nyse Symbol
+-- ***********************************************************************
+-- Nyse Symbol: Pillar market data symbology
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.nyse_symbol = {}
 
 -- Size: Nyse Symbol
@@ -2842,12 +3013,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.nyse_symbol.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.nyse_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.nyse_symbol, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.nyse_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Occ Symbol Root
+-- ***********************************************************************
+-- Occ Symbol Root: OCC root symbol for the option series
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.occ_symbol_root = {}
 
 -- Size: Occ Symbol Root
@@ -2865,12 +3038,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.occ_symbol_root.dissect = func
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.occ_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.occ_symbol_root, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.occ_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close U 81
+-- ***********************************************************************
+-- Open Close U 81: Sender’s open/close position
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.open_close_u_81 = {}
 
 -- Size: Open Close U 81
@@ -2897,12 +3072,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.open_close_u_81.dissect = func
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.open_close_u_81.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.open_close_u_81.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_u_81, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_u_81, range, value, display)
 
   return offset + length, value
 end
 
--- Optional Data
+-- ***********************************************************************
+-- Optional Data: Customer-defined clearing optional data with restricted ASCII characters
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data = {}
 
 -- Size: Optional Data
@@ -2936,12 +3113,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data.dissect = functi
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data, range, value, display)
 
   return offset + length, value
 end
 
--- Optional Data Covered
+-- ***********************************************************************
+-- Optional Data Covered: Customer-defined clearing optional data for the covered side
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_covered = {}
 
 -- Size: Optional Data Covered
@@ -2975,12 +3154,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_covered.dissect 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_covered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_covered, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_covered, range, value, display)
 
   return offset + length, value
 end
 
--- Optional Data Exposed
+-- ***********************************************************************
+-- Optional Data Exposed: Customer-defined clearing optional data for the exposed side
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_exposed = {}
 
 -- Size: Optional Data Exposed
@@ -3014,12 +3195,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_exposed.dissect 
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_data_exposed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_exposed, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_exposed, range, value, display)
 
   return offset + length, value
 end
 
--- Order Entry Limit Price
+-- ***********************************************************************
+-- Order Entry Limit Price: Order entry limit price range for this MPV level
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_entry_limit_price = {}
 
 -- Size: Order Entry Limit Price
@@ -3046,12 +3229,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_entry_limit_price.dissec
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_entry_limit_price.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_entry_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_entry_limit_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_entry_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Exchange-assigned identifier of the most recent order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_id = {}
 
 -- Size: Order Id
@@ -3072,12 +3257,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_id.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Update Ack Subscription
+-- ***********************************************************************
+-- Order Priority Update Ack Subscription: Subscription for unsolicited order priority update and
+-- repricing acknowledgements
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_ack_subscription = {}
 
 -- Size: Order Priority Update Ack Subscription
@@ -3104,12 +3292,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_ack_subs
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_ack_subscription.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_ack_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_priority_update_ack_subscription, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_priority_update_ack_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Total order quantity
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_qty = {}
 
 -- Size: Order Qty
@@ -3130,12 +3320,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_qty.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_qty.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: Original client order ID for cancel/replace; zero for new orders
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -3156,12 +3348,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Type
+-- ***********************************************************************
+-- Participant Type: Participant classification
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.participant_type = {}
 
 -- Size: Participant Type
@@ -3186,12 +3380,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.participant_type.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.participant_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.participant_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.participant_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.participant_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: User password in plain text
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.password = {}
 
 -- Size: Password
@@ -3225,12 +3421,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.password.dissect = function(bu
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.password, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Limit
+-- ***********************************************************************
+-- Percentage Limit: Percentage-based limit for applicable risk control types
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.percentage_limit = {}
 
 -- Size: Percentage Limit
@@ -3251,12 +3449,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.percentage_limit.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.percentage_limit.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.percentage_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.percentage_limit, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.percentage_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Liquidity Indicator
+-- ***********************************************************************
+-- Pre Liquidity Indicator: Pre-liquidity status indicator
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.pre_liquidity_indicator = {}
 
 -- Size: Pre Liquidity Indicator
@@ -3292,12 +3492,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.pre_liquidity_indicator.dissec
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.pre_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.pre_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.pre_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price; net limit price for complex orders
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.price = {}
 
 -- Size: Price
@@ -3324,12 +3526,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.price.dissect = function(buffe
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.price.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale
+-- ***********************************************************************
+-- Price Scale: Decimal scale applied to USD-based limits
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.price_scale = {}
 
 -- Size: Price Scale
@@ -3355,12 +3559,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.price_scale.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.price_scale.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.price_scale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price_scale, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price_scale, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Indicates whether the option is a put or a call
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.put_or_call = {}
 
 -- Size: Put Or Call
@@ -3386,12 +3592,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.put_or_call.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.put_or_call.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quote quantity
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quantity = {}
 
 -- Size: Quantity
@@ -3412,12 +3620,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quantity.dissect = function(bu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.quantity.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quantity, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quoting Mpv
+-- ***********************************************************************
+-- Quoting Mpv: Quoting minimum price variation for this MPV level
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quoting_mpv = {}
 
 -- Size: Quoting Mpv
@@ -3444,12 +3654,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quoting_mpv.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.quoting_mpv.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.quoting_mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quoting_mpv, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quoting_mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Matching engine reason code qualifying the event
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reason_code = {}
 
 -- Size: Reason Code
@@ -3831,12 +4043,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reason_code.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reason_code.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reason_code, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Cl Ord Id
+-- ***********************************************************************
+-- Ref Cl Ord Id: Client-assigned identifier referencing the incoming modify, cancel, or bulk cancel
+-- request
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_cl_ord_id = {}
 
 -- Size: Ref Cl Ord Id
@@ -3857,12 +4072,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_cl_ord_id.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_cl_ord_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ref_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ref_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reinstatement Required By Other
+-- ***********************************************************************
+-- Reinstatement Required By Other: Indicates whether other Risk User approval is required.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_other = {}
 
 -- Size: Reinstatement Required By Other
@@ -3888,12 +4105,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_othe
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_other.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_other.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reinstatement_required_by_other, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reinstatement_required_by_other, range, value, display)
 
   return offset + length, value
 end
 
--- Reinstatement Required By Self
+-- ***********************************************************************
+-- Reinstatement Required By Self: Indicates whether self reinstatement approval is required.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_self = {}
 
 -- Size: Reinstatement Required By Self
@@ -3919,12 +4138,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_self
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_self.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reinstatement_required_by_self.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reinstatement_required_by_self, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reinstatement_required_by_self, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Type
+-- ***********************************************************************
+-- Reject Type: Identifies the type of request message that was rejected.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reject_type = {}
 
 -- Size: Reject Type
@@ -3957,12 +4178,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reject_type.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reject_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reject_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reject_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reject_type, range, value, display)
 
   return offset + length, value
 end
 
--- Repeating Groups
+-- ***********************************************************************
+-- Repeating Groups: Number of repeating quote acknowledgement groups included
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.repeating_groups = {}
 
 -- Size: Repeating Groups
@@ -3983,12 +4206,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.repeating_groups.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.repeating_groups.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.repeating_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.repeating_groups, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.repeating_groups, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4009,12 +4234,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_1.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -4035,12 +4262,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_16.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_16.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 190
+-- ***********************************************************************
+-- Reserved 190: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_190 = {}
 
 -- Size: Reserved 190
@@ -4061,12 +4290,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_190.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_190.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_190.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_190, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_190, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 199
+-- ***********************************************************************
+-- Reserved 199: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_199 = {}
 
 -- Size: Reserved 199
@@ -4087,12 +4318,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_199.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_199.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_199.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_199, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_199, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4113,12 +4346,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_2.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -4139,12 +4374,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_20.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_20.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 200
+-- ***********************************************************************
+-- Reserved 200: Reserved for future use.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_200 = {}
 
 -- Size: Reserved 200
@@ -4165,12 +4402,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_200.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_200.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_200.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_200, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_200, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4191,12 +4430,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_4.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 49
+-- ***********************************************************************
+-- Reserved 49: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_49 = {}
 
 -- Size: Reserved 49
@@ -4217,12 +4458,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_49.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_49.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_49.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_49, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_49, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 50
+-- ***********************************************************************
+-- Reserved 50: Reserved for future use
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_50 = {}
 
 -- Size: Reserved 50
@@ -4243,12 +4486,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_50.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_50.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.reserved_50.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_50, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_50, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Risk Ack Type
+-- ***********************************************************************
+-- Risk Ack Type: RiskAckType enum
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_ack_type = {}
 
 -- Size: Risk Ack Type
@@ -4269,12 +4514,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_ack_type.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_ack_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_ack_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_ack_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Action Type
+-- ***********************************************************************
+-- Risk Action Type: Specifies the risk action to perform
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_type = {}
 
 -- Size: Risk Action Type
@@ -4307,12 +4554,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_type.dissect = fun
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_action_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Control Activation
+-- ***********************************************************************
+-- Risk Control Activation: Indicates whether the risk control is enabled or disabled
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_activation = {}
 
 -- Size: Risk Control Activation
@@ -4338,12 +4587,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_activation.dissec
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_activation.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_activation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_activation, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_activation, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Control Type
+-- ***********************************************************************
+-- Risk Control Type: Specifies the type of risk control being configured
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_type = {}
 
 -- Size: Risk Control Type
@@ -4386,12 +4637,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_type.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Minimum Value
+-- ***********************************************************************
+-- Risk Minimum Value: Minimum value threshold for applying the risk control
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_minimum_value = {}
 
 -- Size: Risk Minimum Value
@@ -4412,12 +4665,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_minimum_value.dissect = f
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_minimum_value.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_minimum_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_minimum_value, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_minimum_value, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Range Id
+-- ***********************************************************************
+-- Risk Range Id: Quantity or price range identifier for the risk limit
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_range_id = {}
 
 -- Size: Risk Range Id
@@ -4438,12 +4693,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_range_id.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_range_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_range_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_range_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_range_id, range, value, display)
 
   return offset + length, value
 end
 
--- Risk User Crd
+-- ***********************************************************************
+-- Risk User Crd: CRD of the firm that owns the risk control
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_crd = {}
 
 -- Size: Risk User Crd
@@ -4464,12 +4721,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_crd.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_crd.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_crd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_crd, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_crd, range, value, display)
 
   return offset + length, value
 end
 
--- Risk User Type
+-- ***********************************************************************
+-- Risk User Type: Type of firm that owns the risk control
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_type = {}
 
 -- Size: Risk User Type
@@ -4496,12 +4755,15 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_type.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_user_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_type, range, value, display)
 
   return offset + length, value
 end
 
--- Rpimpv
+-- ***********************************************************************
+-- Rpimpv: Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders
+-- for securities belonging to the MPVClass.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.rpimpv = {}
 
 -- Size: Rpimpv
@@ -4528,12 +4790,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.rpimpv.dissect = function(buff
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.rpimpv.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.rpimpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.rpimpv, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.rpimpv, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Prevention
+-- ***********************************************************************
+-- Self Trade Prevention: Session-level default self-trade prevention setting
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
@@ -4561,12 +4825,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_prevention.dissect 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_prevention.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_prevention, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_prevention, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Type U 81
+-- ***********************************************************************
+-- Self Trade Type U 81: Self-trade prevention setting applied to all quotes in the message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_type_u_81 = {}
 
 -- Size: Self Trade Type U 81
@@ -4595,12 +4861,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_type_u_81.dissect =
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_type_u_81.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.self_trade_type_u_81.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_u_81, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_u_81, range, value, display)
 
   return offset + length, value
 end
 
--- Seq
+-- ***********************************************************************
+-- Seq: Sequence number, starting from 1
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq = {}
 
 -- Size: Seq
@@ -4621,12 +4889,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.seq.dissect = function(buffer,
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Length
+-- ***********************************************************************
+-- Seq Msg Length: Length of sequenced data message including this field
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_length = {}
 
 -- Size: Seq Msg Length
@@ -4647,12 +4917,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_length.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_length.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_length, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Type
+-- ***********************************************************************
+-- Seq Msg Type: Code identifying this message type
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_type = {}
 
 -- Size: Seq Msg Type
@@ -4767,12 +5039,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_type.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Series Index
+-- ***********************************************************************
+-- Series Index: Options series index used for order entry
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.series_index = {}
 
 -- Size: Series Index
@@ -4793,12 +5067,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.series_index.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_index.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_index, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_index, range, value, display)
 
   return offset + length, value
 end
 
--- Series Type
+-- ***********************************************************************
+-- Series Type: Indicates whether the series is standard or another type
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.series_type = {}
 
 -- Size: Series Type
@@ -4824,12 +5100,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.series_type.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sess
+-- ***********************************************************************
+-- Sess: 32 bit session id (env_id[31:24], sess_num[23:0])
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sess = {}
 
 -- Size: Sess
@@ -4850,12 +5128,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sess.dissect = function(buffer
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.sess.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.sess.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sess, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sess, range, value, display)
 
   return offset + length, value
 end
 
--- Side U 81
+-- ***********************************************************************
+-- Side U 81: Optional side change; zero indicates no change
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.side_u_81 = {}
 
 -- Size: Side U 81
@@ -4882,12 +5162,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.side_u_81.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.side_u_81.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.side_u_81.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_u_81, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_u_81, range, value, display)
 
   return offset + length, value
 end
 
--- Start Seq
+-- ***********************************************************************
+-- Start Seq: Start sequence number
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.start_seq = {}
 
 -- Size: Start Seq
@@ -4908,12 +5190,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.start_seq.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.start_seq.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.start_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.start_seq, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.start_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Pillar Status Code
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.status = {}
 
 -- Size: Status
@@ -4953,12 +5237,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.status.dissect = function(buff
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.status.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Px
+-- ***********************************************************************
+-- Stop Px: Trigger price for stop and stop limit orders; must be zero for complex orders
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.stop_px = {}
 
 -- Size: Stop Px
@@ -4985,12 +5271,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.stop_px.dissect = function(buf
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.stop_px.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.stop_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stop_px, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price of the option series
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.strike_price = {}
 
 -- Size: Strike Price
@@ -5017,12 +5305,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.strike_price.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.strike_price.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Id
+-- ***********************************************************************
+-- Sub Id: Customer-defined sub-identifier applied to all repeating group entries for STP
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_id = {}
 
 -- Size: Sub Id
@@ -5056,12 +5346,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_id.dissect = function(buff
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Msg Length
+-- ***********************************************************************
+-- Sub Msg Length: Length of sub message including this field
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_length = {}
 
 -- Size: Sub Msg Length
@@ -5082,12 +5374,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_length.dissect = funct
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_length.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_length, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Msg Type
+-- ***********************************************************************
+-- Sub Msg Type: Code identifying sub message type
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_type = {}
 
 -- Size: Sub Msg Type
@@ -5108,12 +5402,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_type.dissect = functio
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Eligibility
+-- ***********************************************************************
+-- Symbol Eligibility: Session-level permission controlling eligible symbol types
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_eligibility = {}
 
 -- Size: Symbol Eligibility
@@ -5139,12 +5435,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_eligibility.dissect = f
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_eligibility.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_eligibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.symbol_eligibility, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.symbol_eligibility, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Identifier of the security; both sides of a cross must match
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_id = {}
 
 -- Size: Symbol Id
@@ -5165,12 +5463,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_id.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_id.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Target Cancel Mpid
+-- ***********************************************************************
+-- Target Cancel Mpid: Optional MPID to scope cancellations to a specific firm
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_mpid = {}
 
 -- Size: Target Cancel Mpid
@@ -5204,12 +5504,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_mpid.dissect = f
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.target_cancel_mpid, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.target_cancel_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Target Cancel Username
+-- ***********************************************************************
+-- Target Cancel Username: Optional username to scope cancellations to a specific session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_username = {}
 
 -- Size: Target Cancel Username
@@ -5227,12 +5529,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_username.dissect
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.target_cancel_username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.target_cancel_username, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.target_cancel_username, range, value, display)
 
   return offset + length, value
 end
 
--- Test Symbol Indicator
+-- ***********************************************************************
+-- Test Symbol Indicator: Indicates whether the symbol is a production or test symbol
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.test_symbol_indicator = {}
 
 -- Size: Test Symbol Indicator
@@ -5258,12 +5562,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.test_symbol_indicator.dissect 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.test_symbol_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.test_symbol_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.test_symbol_indicator, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.test_symbol_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold Breach Level
+-- ***********************************************************************
+-- Threshold Breach Level: Threshold level that was breached.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.threshold_breach_level = {}
 
 -- Size: Threshold Breach Level
@@ -5289,12 +5595,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.threshold_breach_level.dissect
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.threshold_breach_level.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.threshold_breach_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.threshold_breach_level, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.threshold_breach_level, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Preference
+-- ***********************************************************************
+-- Throttle Preference: Queue or reject orders when throttled
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_preference = {}
 
 -- Size: Throttle Preference
@@ -5320,12 +5628,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_preference.dissect = 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_preference.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_preference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_preference, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_preference, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Threshold
+-- ***********************************************************************
+-- Throttle Threshold: Maximum number of inbound messages allowed in the throttle window
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_threshold = {}
 
 -- Size: Throttle Threshold
@@ -5346,12 +5656,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_threshold.dissect = f
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_threshold.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_threshold, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Window
+-- ***********************************************************************
+-- Throttle Window: Time window in milliseconds over which throttling is enforced
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_window = {}
 
 -- Size: Throttle Window
@@ -5372,12 +5684,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_window.dissect = func
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_window.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.throttle_window.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_window, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_window, range, value, display)
 
   return offset + length, value
 end
 
--- Time Limit
+-- ***********************************************************************
+-- Time Limit: Rolling time window in microseconds for activity-based risk controls
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.time_limit = {}
 
 -- Size: Time Limit
@@ -5398,12 +5712,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.time_limit.dissect = function(
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.time_limit.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.time_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_limit, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Message timestamp
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.timestamp = {}
 
 -- Size: Timestamp
@@ -5424,12 +5740,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.timestamp.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Mpv
+-- ***********************************************************************
+-- Trading Mpv: Trading minimum price variation for this MPV level
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.trading_mpv = {}
 
 -- Size: Trading Mpv
@@ -5456,12 +5774,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.trading_mpv.dissect = function
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.trading_mpv.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.trading_mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_mpv, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time Timestamp 8
+-- ***********************************************************************
+-- Transact Time Timestamp 8: Exchange application time
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_timestamp_8 = {}
 
 -- Size: Transact Time Timestamp 8
@@ -5482,12 +5802,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_timestamp_8.diss
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Transact Time U 648
+-- ***********************************************************************
+-- Transact Time U 648: Exchange application time
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_u_648 = {}
 
 -- Size: Transact Time U 648
@@ -5508,12 +5830,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_u_648.dissect = 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_u_648.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.transact_time_u_648.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.transact_time_u_648, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.transact_time_u_648, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Type
+-- ***********************************************************************
+-- Underlying Type: Type of the underlying security
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_type = {}
 
 -- Size: Underlying Type
@@ -5556,12 +5880,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_type.dissect = func
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.underlying_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.underlying_type, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 1
+-- ***********************************************************************
+-- Usd Calculation 1: USD calculation – Open ALL orders.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_1 = {}
 
 -- Size: Usd Calculation 1
@@ -5582,12 +5908,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_1.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_1.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_1, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_1, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 2
+-- ***********************************************************************
+-- Usd Calculation 2: USD calculation – Open auction orders.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_2 = {}
 
 -- Size: Usd Calculation 2
@@ -5608,12 +5936,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_2.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_2.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_2, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_2, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 3
+-- ***********************************************************************
+-- Usd Calculation 3: USD calculation – Executed ALL orders.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_3 = {}
 
 -- Size: Usd Calculation 3
@@ -5634,12 +5964,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_3.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_3.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_3, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_3, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 4
+-- ***********************************************************************
+-- Usd Calculation 4: USD calculation – Executed auction orders.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_4 = {}
 
 -- Size: Usd Calculation 4
@@ -5660,12 +5992,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_4.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_4.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_calculation_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_4, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_4, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Limit
+-- ***********************************************************************
+-- Usd Limit: Dollar-based limit value for applicable risk control types
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_limit = {}
 
 -- Size: Usd Limit
@@ -5686,12 +6020,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_limit.dissect = function(b
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_limit.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.usd_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_limit, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_limit, range, value, display)
 
   return offset + length, value
 end
 
--- User Data
+-- ***********************************************************************
+-- User Data: Customer-defined free text with restricted ASCII characters
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.user_data = {}
 
 -- Size: User Data
@@ -5725,12 +6061,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.user_data.dissect = function(b
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_data, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_data, range, value, display)
 
   return offset + length, value
 end
 
--- User Session Status
+-- ***********************************************************************
+-- User Session Status: Status of the gateway session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_status = {}
 
 -- Size: User Session Status
@@ -5757,12 +6095,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_status.dissect = 
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_status.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_session_status, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_session_status, range, value, display)
 
   return offset + length, value
 end
 
--- User Session Type
+-- ***********************************************************************
+-- User Session Type: Permission type assigned to the gateway session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_type = {}
 
 -- Size: User Session Type
@@ -5790,12 +6130,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_type.dissect = fu
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_type.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.user_session_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_session_type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.user_session_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Gateway session identifier (SenderCompID)
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.username = {}
 
 -- Size: Username
@@ -5813,12 +6155,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.username.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.username, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Stream identifier value (stream_type[31:24], user_id[23:8], sub_id[7:0])
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.value = {}
 
 -- Size: Value
@@ -5839,12 +6183,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.value.dissect = function(buffe
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.value.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.value, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Protocol version, should be 1.1
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.version = {}
 
 -- Size: Version
@@ -5878,12 +6224,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.version.dissect = function(buf
 
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.version, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Working Away From Display
+-- ***********************************************************************
+-- Working Away From Display: Indicates whether working price differs from display price
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.working_away_from_display = {}
 
 -- Size: Working Away From Display
@@ -5909,12 +6257,14 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.working_away_from_display.diss
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.working_away_from_display.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.working_away_from_display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.working_away_from_display, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.working_away_from_display, range, value, display)
 
   return offset + length, value
 end
 
--- Working Price
+-- ***********************************************************************
+-- Working Price: Current working price, which may differ from display price
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.working_price = {}
 
 -- Size: Working Price
@@ -5941,7 +6291,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.working_price.dissect = functi
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.working_price.translate(raw)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.working_price, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.working_price, range, value, display)
 
   return offset + length, value
 end
@@ -5951,7 +6301,9 @@ end
 -- Dissect Nyse AmexOptions BinaryGateway PillarStream 3.28
 -----------------------------------------------------------------------
 
--- Leg Group
+-- ***********************************************************************
+-- Leg Group: Complex Series Request Acknowledgement repeating groups
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group = {}
 
 -- Size: Leg Group
@@ -5971,8 +6323,8 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group.fields = function(bu
 
   -- Implicit Leg Group Index
   if leg_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group_index, leg_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group_index, leg_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Id: u32
@@ -5991,12 +6343,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group.dissect = function(buffer, offset, packet, parent, leg_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group.fields(buffer, offset, packet, parent, leg_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6005,7 +6357,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.leg_group.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Complex Series Request Acknowledgement Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_request_acknowledgement_message = {}
 
 -- Read runtime size of: Complex Series Request Acknowledgement Message
@@ -6060,11 +6414,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_request_acknowl
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.complex_series_request_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.complex_series_request_acknowledgement_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_request_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_complex_series_request_acknowledgement_message)
-    parent:set_len(size_of_complex_series_request_acknowledgement_message)
+    tree.set_len(parent, size_of_complex_series_request_acknowledgement_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_request_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6075,7 +6429,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_request_acknowl
   end
 end
 
+-- ***********************************************************************
 -- Risk Control Alert Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_alert_message = {}
 
 -- Read runtime size of: Risk Control Alert Message
@@ -6196,11 +6552,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_alert_message.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_alert_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_alert_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_alert_message.fields(buffer, offset, packet, parent, size_of_risk_control_alert_message)
-    parent:set_len(size_of_risk_control_alert_message)
+    tree.set_len(parent, size_of_risk_control_alert_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_alert_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6211,7 +6567,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_alert_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Risk Control Acknowledgement Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_acknowledgement_message = {}
 
 -- Read runtime size of: Risk Control Acknowledgement Message
@@ -6347,11 +6705,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_acknowledgement_m
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_acknowledgement_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_risk_control_acknowledgement_message)
-    parent:set_len(size_of_risk_control_acknowledgement_message)
+    tree.set_len(parent, size_of_risk_control_acknowledgement_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6362,7 +6720,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_control_acknowledgement_m
   end
 end
 
+-- ***********************************************************************
 -- Application Layer Reject Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.application_layer_reject_message = {}
 
 -- Read runtime size of: Application Layer Reject Message
@@ -6422,11 +6782,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.application_layer_reject_messa
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.application_layer_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.application_layer_reject_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.application_layer_reject_message.fields(buffer, offset, packet, parent, size_of_application_layer_reject_message)
-    parent:set_len(size_of_application_layer_reject_message)
+    tree.set_len(parent, size_of_application_layer_reject_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.application_layer_reject_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6437,7 +6797,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.application_layer_reject_messa
   end
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Pillar Stream Protocol Stream Identifier
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_id = {}
 
 -- Size: Stream Id
@@ -6467,12 +6829,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stream_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stream_id, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6481,7 +6843,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_id.dissect = function(b
   end
 end
 
--- Ref Seq Msg Id
+-- ***********************************************************************
+-- Ref Seq Msg Id: Pillar reference sequenced message identifier
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_seq_msg_id = {}
 
 -- Size: Ref Seq Msg Id
@@ -6511,12 +6875,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_seq_msg_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ref_seq_msg_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ref_seq_msg_id, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_seq_msg_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_seq_msg_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6525,7 +6889,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.ref_seq_msg_id.dissect = funct
   end
 end
 
--- Trade Bust Correct Message
+-- ***********************************************************************
+-- Trade Bust Correct Message: Trade Bust/Correct Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.trade_bust_correct_message = {}
 
 -- Read runtime size of: Trade Bust Correct Message
@@ -6593,11 +6959,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.trade_bust_correct_message.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trade_bust_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trade_bust_correct_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.trade_bust_correct_message.fields(buffer, offset, packet, parent, size_of_trade_bust_correct_message)
-    parent:set_len(size_of_trade_bust_correct_message)
+    tree.set_len(parent, size_of_trade_bust_correct_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.trade_bust_correct_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6608,7 +6974,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.trade_bust_correct_message.dis
   end
 end
 
--- Sub Msg Header
+-- ***********************************************************************
+-- Sub Msg Header: Pillar Stream Sub Message Item Header
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_header = {}
 
 -- Size: Sub Msg Header
@@ -6638,12 +7006,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_header, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6652,7 +7020,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sub_msg_header.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Optional Order Add On
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_order_add_on = {}
 
 -- Size: Optional Order Add On
@@ -6702,12 +7072,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_order_add_on.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_order_add_on, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_order_add_on, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_order_add_on.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_order_add_on.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6716,7 +7086,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.optional_order_add_on.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Execution Report Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.execution_report_message = {}
 
 -- Read runtime size of: Execution Report Message
@@ -6861,11 +7233,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.execution_report_message.disse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.execution_report_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.execution_report_message.fields(buffer, offset, packet, parent, size_of_execution_report_message)
-    parent:set_len(size_of_execution_report_message)
+    tree.set_len(parent, size_of_execution_report_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.execution_report_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6876,7 +7248,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.execution_report_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Order Priority Update Acknowledgment Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_acknowledgment_message = {}
 
 -- Read runtime size of: Order Priority Update Acknowledgment Message
@@ -6941,11 +7315,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_acknowle
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_priority_update_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_priority_update_acknowledgment_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_order_priority_update_acknowledgment_message)
-    parent:set_len(size_of_order_priority_update_acknowledgment_message)
+    tree.set_len(parent, size_of_order_priority_update_acknowledgment_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6956,7 +7330,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_priority_update_acknowle
   end
 end
 
--- Bitfield Flow Indicator
+-- ***********************************************************************
+-- Bitfield Flow Indicator: Indicates whether the inbound message was throttled
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator = {}
 
 -- Size: Bitfield Flow Indicator
@@ -6981,10 +7357,10 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.bits = function(range, value, packet, parent)
 
   -- Throttled: 1 Bit Enum with 2 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttled, range, value)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttled, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_7, range, value)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_7, range, value)
 end
 
 -- Dissect: Bitfield Flow Indicator
@@ -6993,7 +7369,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.dissec
   local range = buffer(offset, size)
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_flow_indicator, range, display)
+  local element = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_flow_indicator, range, display)
 
   if show.structs then
     nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.bits(range, value, packet, element)
@@ -7002,7 +7378,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_flow_indicator.dissec
   return offset + size, value
 end
 
--- Order Single Complex Modify Cancel Request Acknowledgment And Urout Message
+-- ***********************************************************************
+-- Order Single Complex Modify Cancel Request Acknowledgment And Urout Message: Order Single/Complex
+-- Modify/Cancel Request Acknowledgment and UROUT Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_single_complex_modify_cancel_request_acknowledgment_and_urout_message = {}
 
 -- Read runtime size of: Order Single Complex Modify Cancel Request Acknowledgment And Urout Message
@@ -7097,11 +7476,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_single_complex_modify_ca
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_single_complex_modify_cancel_request_acknowledgment_and_urout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_single_complex_modify_cancel_request_acknowledgment_and_urout_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_single_complex_modify_cancel_request_acknowledgment_and_urout_message.fields(buffer, offset, packet, parent, size_of_order_single_complex_modify_cancel_request_acknowledgment_and_urout_message)
-    parent:set_len(size_of_order_single_complex_modify_cancel_request_acknowledgment_and_urout_message)
+    tree.set_len(parent, size_of_order_single_complex_modify_cancel_request_acknowledgment_and_urout_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_single_complex_modify_cancel_request_acknowledgment_and_urout_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7112,7 +7491,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_single_complex_modify_ca
   end
 end
 
--- Quote Ack With Id Group
+-- ***********************************************************************
+-- Quote Ack With Id Group: Quote acknowledgment structure including OrderID for Bulk Quote
+-- acknowledgments
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group = {}
 
 -- Size: Quote Ack With Id Group
@@ -7137,8 +7519,8 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group.fields
 
   -- Implicit Quote Ack With Id Group Index
   if quote_ack_with_id_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group_index, quote_ack_with_id_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group_index, quote_ack_with_id_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Series Index: u32
@@ -7172,12 +7554,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group.dissect = function(buffer, offset, packet, parent, quote_ack_with_id_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group.fields(buffer, offset, packet, parent, quote_ack_with_id_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7186,7 +7568,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_with_id_group.dissec
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote Acknowledgment Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_message = {}
 
 -- Read runtime size of: Bulk Quote Acknowledgment Message
@@ -7250,11 +7634,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_mess
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_quote_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_quote_acknowledgment_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_bulk_quote_acknowledgment_message)
-    parent:set_len(size_of_bulk_quote_acknowledgment_message)
+    tree.set_len(parent, size_of_bulk_quote_acknowledgment_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7265,7 +7649,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_mess
   end
 end
 
--- Quote Ack Group
+-- ***********************************************************************
+-- Quote Ack Group: Quote acknowledgment structure for Bulk Quote acknowledgments
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group = {}
 
 -- Size: Quote Ack Group
@@ -7289,8 +7675,8 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group.fields = funct
 
   -- Implicit Quote Ack Group Index
   if quote_ack_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group_index, quote_ack_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group_index, quote_ack_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Series Index: u32
@@ -7321,12 +7707,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group.dissect = function(buffer, offset, packet, parent, quote_ack_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group.fields(buffer, offset, packet, parent, quote_ack_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7335,7 +7721,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_ack_group.dissect = func
   end
 end
 
--- Bulk Quote Acknowledgment Type 294 Message
+-- ***********************************************************************
+-- Bulk Quote Acknowledgment Type 294 Message: Bulk Quote Acknowledgment Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type_294_message = {}
 
 -- Read runtime size of: Bulk Quote Acknowledgment Type 294 Message
@@ -7399,11 +7787,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_quote_acknowledgment_type_294_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_quote_acknowledgment_type_294_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type_294_message.fields(buffer, offset, packet, parent, size_of_bulk_quote_acknowledgment_type_294_message)
-    parent:set_len(size_of_bulk_quote_acknowledgment_type_294_message)
+    tree.set_len(parent, size_of_bulk_quote_acknowledgment_type_294_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type_294_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7414,7 +7802,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type
   end
 end
 
--- Bitfield Order Instructions
+-- ***********************************************************************
+-- Bitfield Order Instructions: Order instructions, attributes, and modifiers for single-leg and
+-- complex options.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions = {}
 
 -- Size: Bitfield Order Instructions
@@ -7475,67 +7866,67 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.bits = function(range, value, packet, parent)
 
   -- Unused 34: 34 Bit
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_34, range:range(0, 5), value:range(0, 5):le_uint64())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_34, range:range(0, 5), value:range(0, 5):le_uint64())
 
   -- Security Type: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.security_type, range:range(4, 1), value:range(4, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.security_type, range:range(4, 1), value:range(4, 1):le_uint())
 
   -- Customer Or Firm: 5 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.customer_or_firm, range:range(4, 2), value:range(4, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.customer_or_firm, range:range(4, 2), value:range(4, 2):le_uint())
 
   -- Open Close 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_2, range:range(5, 1), value:range(5, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_2, range:range(5, 1), value:range(5, 1):le_uint())
 
   -- Sub Id Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id_indicator, range:range(5, 2), value:range(5, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id_indicator, range:range(5, 2), value:range(5, 2):le_uint())
 
   -- Special Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.special_ord_type, range:range(6, 1), value:range(6, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.special_ord_type, range:range(6, 1), value:range(6, 1):le_uint())
 
   -- Locate Reqd 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_2, range:range(7, 1), value:range(7, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_2, range:range(7, 1), value:range(7, 1):le_uint())
 
   -- Retail Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.retail_indicator, range:range(7, 1), value:range(7, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.retail_indicator, range:range(7, 1), value:range(7, 1):le_uint())
 
   -- Attributed Quote: 5 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.attributed_quote, range:range(7, 2), value:range(7, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.attributed_quote, range:range(7, 2), value:range(7, 2):le_uint())
 
   -- Order Capacity: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_capacity, range:range(8, 2), value:range(8, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_capacity, range:range(8, 2), value:range(8, 2):le_uint())
 
   -- Interest Type: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.interest_type, range:range(9, 1), value:range(9, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.interest_type, range:range(9, 1), value:range(9, 1):le_uint())
 
   -- Trading Session Id: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_session_id, range:range(9, 2), value:range(9, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_session_id, range:range(9, 2), value:range(9, 2):le_uint())
 
   -- Time In Force: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_in_force, range:range(10, 1), value:range(10, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_in_force, range:range(10, 1), value:range(10, 1):le_uint())
 
   -- Proactive If Locked: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.proactive_if_locked, range:range(11, 1), value:range(11, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.proactive_if_locked, range:range(11, 1), value:range(11, 1):le_uint())
 
   -- Self Trade Type 5: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_5, range:range(11, 2), value:range(11, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_5, range:range(11, 2), value:range(11, 2):le_uint())
 
   -- Cancel Instead Of Reprice: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_instead_of_reprice, range:range(12, 1), value:range(12, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_instead_of_reprice, range:range(12, 1), value:range(12, 1):le_uint())
 
   -- Routing Inst: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.routing_inst, range:range(12, 2), value:range(12, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.routing_inst, range:range(12, 2), value:range(12, 2):le_uint())
 
   -- Extended Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.extended_exec_inst, range:range(13, 2), value:range(13, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.extended_exec_inst, range:range(13, 2), value:range(13, 2):le_uint())
 
   -- Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exec_inst, range:range(14, 1), value:range(14, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exec_inst, range:range(14, 1), value:range(14, 1):le_uint())
 
   -- Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ord_type, range:range(14, 2), value:range(14, 2):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ord_type, range:range(14, 2), value:range(14, 2):le_uint())
 
   -- Side 5: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_5, range:range(15, 1), value:range(15, 1):le_uint())
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_5, range:range(15, 1), value:range(15, 1):le_uint())
 end
 
 -- Dissect: Bitfield Order Instructions
@@ -7544,7 +7935,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.di
   local range = buffer(offset, size)
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions, range, display)
+  local element = tree.add_le(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions, range, display)
 
   if show.structs then
     nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.bits(range, value, packet, element)
@@ -7553,7 +7944,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.di
   return offset + size, value
 end
 
--- Order And Cancel Replace Acknowledgement Message
+-- ***********************************************************************
+-- Order And Cancel Replace Acknowledgement Message: Order and Cancel/Replace Acknowledgement
+-- Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_acknowledgement_message = {}
 
 -- Read runtime size of: Order And Cancel Replace Acknowledgement Message
@@ -7663,11 +8057,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_ackno
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_and_cancel_replace_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_and_cancel_replace_acknowledgement_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_order_and_cancel_replace_acknowledgement_message)
-    parent:set_len(size_of_order_and_cancel_replace_acknowledgement_message)
+    tree.set_len(parent, size_of_order_and_cancel_replace_acknowledgement_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7678,7 +8072,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_ackno
   end
 end
 
--- Session Configuration Acknowledgement Message
+-- ***********************************************************************
+-- Session Configuration Acknowledgement Message: Provides the current configured session settings
+-- and acknowledgement status for a session configuration request
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_acknowledgement_message = {}
 
 -- Read runtime size of: Session Configuration Acknowledgement Message
@@ -7762,11 +8159,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_acknowle
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_session_configuration_acknowledgement_message)
-    parent:set_len(size_of_session_configuration_acknowledgement_message)
+    tree.set_len(parent, size_of_session_configuration_acknowledgement_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7777,7 +8174,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_acknowle
   end
 end
 
--- Options Market Maker Symbol Appointment Reference Data Message
+-- ***********************************************************************
+-- Options Market Maker Symbol Appointment Reference Data Message: Publishes appointment information
+-- for market makers for each appointed underlying symbol
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.options_market_maker_symbol_appointment_reference_data_message = {}
 
 -- Read runtime size of: Options Market Maker Symbol Appointment Reference Data Message
@@ -7837,11 +8237,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.options_market_maker_symbol_ap
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.options_market_maker_symbol_appointment_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.options_market_maker_symbol_appointment_reference_data_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.options_market_maker_symbol_appointment_reference_data_message.fields(buffer, offset, packet, parent, size_of_options_market_maker_symbol_appointment_reference_data_message)
-    parent:set_len(size_of_options_market_maker_symbol_appointment_reference_data_message)
+    tree.set_len(parent, size_of_options_market_maker_symbol_appointment_reference_data_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.options_market_maker_symbol_appointment_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7852,7 +8252,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.options_market_maker_symbol_ap
   end
 end
 
--- Mpid Configuration Message
+-- ***********************************************************************
+-- Mpid Configuration Message: Publishes the current configuration and status of each MPID
+-- configured on a gateway session
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_configuration_message = {}
 
 -- Read runtime size of: Mpid Configuration Message
@@ -7903,11 +8306,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_configuration_message.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid_configuration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpid_configuration_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_configuration_message.fields(buffer, offset, packet, parent, size_of_mpid_configuration_message)
-    parent:set_len(size_of_mpid_configuration_message)
+    tree.set_len(parent, size_of_mpid_configuration_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_configuration_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7918,7 +8321,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpid_configuration_message.dis
   end
 end
 
--- Mpv Level Definition
+-- ***********************************************************************
+-- Mpv Level Definition: Defines a single minimum price variant level within an MPV class
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition = {}
 
 -- Size: Mpv Level Definition
@@ -7960,12 +8365,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition.dissect = function(buffer, offset, packet, parent)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_level_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mpv_level_definition, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7974,7 +8379,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition.dissect =
   end
 end
 
--- Minimum Price Variant Level Reference Data Message
+-- ***********************************************************************
+-- Minimum Price Variant Level Reference Data Message: Defines one or more minimum price variant
+-- levels within a single MPV class
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_reference_data_message = {}
 
 -- Read runtime size of: Minimum Price Variant Level Reference Data Message
@@ -8025,11 +8433,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_re
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.minimum_price_variant_level_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.minimum_price_variant_level_reference_data_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_reference_data_message.fields(buffer, offset, packet, parent, size_of_minimum_price_variant_level_reference_data_message)
-    parent:set_len(size_of_minimum_price_variant_level_reference_data_message)
+    tree.set_len(parent, size_of_minimum_price_variant_level_reference_data_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8040,7 +8448,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_re
   end
 end
 
--- Minimum Price Variant Class Reference Data Message
+-- ***********************************************************************
+-- Minimum Price Variant Class Reference Data Message: Defines a minimum price variant class and its
+-- identifying attributes
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_class_reference_data_message = {}
 
 -- Read runtime size of: Minimum Price Variant Class Reference Data Message
@@ -8087,11 +8498,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_class_re
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.minimum_price_variant_class_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.minimum_price_variant_class_reference_data_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_class_reference_data_message.fields(buffer, offset, packet, parent, size_of_minimum_price_variant_class_reference_data_message)
-    parent:set_len(size_of_minimum_price_variant_class_reference_data_message)
+    tree.set_len(parent, size_of_minimum_price_variant_class_reference_data_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_class_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8102,7 +8513,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_class_re
   end
 end
 
--- Series Reference Data Message
+-- ***********************************************************************
+-- Series Reference Data Message: Publishes reference data for each options series, including series
+-- index and symbology required for order entry
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.series_reference_data_message = {}
 
 -- Read runtime size of: Series Reference Data Message
@@ -8164,11 +8578,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.series_reference_data_message.
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_reference_data_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_reference_data_message.fields(buffer, offset, packet, parent, size_of_series_reference_data_message)
-    parent:set_len(size_of_series_reference_data_message)
+    tree.set_len(parent, size_of_series_reference_data_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.series_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8179,7 +8593,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.series_reference_data_message.
   end
 end
 
--- Underlying Symbol Reference Data Message
+-- ***********************************************************************
+-- Underlying Symbol Reference Data Message: Publishes reference data for each underlying symbol
+-- configured for trading
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_symbol_reference_data_message = {}
 
 -- Read runtime size of: Underlying Symbol Reference Data Message
@@ -8241,11 +8658,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_symbol_reference_da
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.underlying_symbol_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.underlying_symbol_reference_data_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_symbol_reference_data_message.fields(buffer, offset, packet, parent, size_of_underlying_symbol_reference_data_message)
-    parent:set_len(size_of_underlying_symbol_reference_data_message)
+    tree.set_len(parent, size_of_underlying_symbol_reference_data_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_symbol_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8256,7 +8673,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.underlying_symbol_reference_da
   end
 end
 
--- Server Sequenced Message
+-- ***********************************************************************
+-- Server Sequenced Message: Branch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.server_sequenced_message = {}
 
 -- Dissect: Server Sequenced Message
@@ -8337,7 +8756,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.server_sequenced_message.disse
   return offset
 end
 
--- Seq Msg Header
+-- ***********************************************************************
+-- Seq Msg Header: Pillar Stream Sequenced Message Header
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_header = {}
 
 -- Size: Seq Msg Header
@@ -8367,12 +8788,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_header, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8381,7 +8802,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_header.dissect = funct
   end
 end
 
--- Seq Msg Id
+-- ***********************************************************************
+-- Seq Msg Id: Pillar Stream Sequenced Message Identifier
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_id = {}
 
 -- Size: Seq Msg Id
@@ -8411,12 +8834,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_id, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8425,7 +8848,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.seq_msg_id.dissect = function(
   end
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Pillar Stream Message Header
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header = {}
 
 -- Size: Msg Header
@@ -8455,12 +8880,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.msg_header, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8469,7 +8894,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header.dissect = function(
   end
 end
 
--- Server Seq Msg
+-- ***********************************************************************
+-- Server Seq Msg: Used to transmit a stream message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.server_seq_msg = {}
 
 -- Read runtime size of: Server Seq Msg
@@ -8526,11 +8953,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.server_seq_msg.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.server_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.server_seq_msg, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.server_seq_msg.fields(buffer, offset, packet, parent, size_of_server_seq_msg)
-    parent:set_len(size_of_server_seq_msg)
+    tree.set_len(parent, size_of_server_seq_msg)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.server_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8541,7 +8968,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.server_seq_msg.dissect = funct
   end
 end
 
--- Close Response
+-- ***********************************************************************
+-- Close Response: Response to Close Message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.close_response = {}
 
 -- Read runtime size of: Close Response
@@ -8582,11 +9011,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.close_response.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.close_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.close_response, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.close_response.fields(buffer, offset, packet, parent, size_of_close_response)
-    parent:set_len(size_of_close_response)
+    tree.set_len(parent, size_of_close_response)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.close_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8597,7 +9026,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.close_response.dissect = funct
   end
 end
 
--- Open Response
+-- ***********************************************************************
+-- Open Response: Response to Open
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.open_response = {}
 
 -- Read runtime size of: Open Response
@@ -8641,11 +9072,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.open_response.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_response, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.open_response.fields(buffer, offset, packet, parent, size_of_open_response)
-    parent:set_len(size_of_open_response)
+    tree.set_len(parent, size_of_open_response)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.open_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8656,7 +9087,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.open_response.dissect = functi
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Heartbeat must be sent once a second
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.heartbeat = {}
 
 -- Read runtime size of: Heartbeat
@@ -8691,11 +9124,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.heartbeat.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.heartbeat, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.heartbeat.fields(buffer, offset, packet, parent, size_of_heartbeat)
-    parent:set_len(size_of_heartbeat)
+    tree.set_len(parent, size_of_heartbeat)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.heartbeat.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8706,7 +9139,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.heartbeat.dissect = function(b
   end
 end
 
--- Stream Avail
+-- ***********************************************************************
+-- Stream Avail: The message contains stream ID and sequence of next message on stream
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_avail = {}
 
 -- Read runtime size of: Stream Avail
@@ -8750,11 +9185,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_avail.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stream_avail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stream_avail, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_avail.fields(buffer, offset, packet, parent, size_of_stream_avail)
-    parent:set_len(size_of_stream_avail)
+    tree.set_len(parent, size_of_stream_avail)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_avail.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8765,7 +9200,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.stream_avail.dissect = functio
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: Pillar Stream Login Response Message Branch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.login_response = {}
 
 -- Read runtime size of: Login Response
@@ -8806,11 +9243,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.login_response.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.login_response, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.login_response.fields(buffer, offset, packet, parent, size_of_login_response)
-    parent:set_len(size_of_login_response)
+    tree.set_len(parent, size_of_login_response)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.login_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8821,7 +9258,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.login_response.dissect = funct
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Branch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.server_message = {}
 
 -- Dissect: Server Message
@@ -8855,7 +9294,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.server_message.dissect = funct
   return offset
 end
 
--- Server Pillar Message
+-- ***********************************************************************
+-- Server Pillar Message: Pillar Stream message sent by Pillar
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.server_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -8873,7 +9314,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.server_pillar_message.dissect 
   return index
 end
 
--- Complex Series Leg Group
+-- ***********************************************************************
+-- Complex Series Leg Group: Repeating group defining each leg of the complex series
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group = {}
 
 -- Size: Complex Series Leg Group
@@ -8907,12 +9350,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group.dissect = function(buffer, offset, packet, parent)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.complex_series_leg_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.complex_series_leg_group, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8921,7 +9364,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group.disse
   end
 end
 
--- New Complex Series Request Message
+-- ***********************************************************************
+-- New Complex Series Request Message: Request to create a new complex options series with up to
+-- twelve legs
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_message = {}
 
 -- Read runtime size of: New Complex Series Request Message
@@ -8975,11 +9421,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_mes
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_complex_series_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_complex_series_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_message.fields(buffer, offset, packet, parent, size_of_new_complex_series_request_message)
-    parent:set_len(size_of_new_complex_series_request_message)
+    tree.set_len(parent, size_of_new_complex_series_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8990,7 +9436,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_mes
   end
 end
 
--- Risk Action Request Message
+-- ***********************************************************************
+-- Risk Action Request Message: Request to query risk entities, invoke kill switch actions, or
+-- approve reinstatement for Pillar risk controls
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_request_message = {}
 
 -- Read runtime size of: Risk Action Request Message
@@ -9069,11 +9518,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_request_message.di
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_action_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_action_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_request_message.fields(buffer, offset, packet, parent, size_of_risk_action_request_message)
-    parent:set_len(size_of_risk_action_request_message)
+    tree.set_len(parent, size_of_risk_action_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9084,7 +9533,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_action_request_message.di
   end
 end
 
--- Risk Limit Update Request Message
+-- ***********************************************************************
+-- Risk Limit Update Request Message: Request to create, update, activate, or deactivate Pillar risk
+-- control limits for entitled risk entities
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_limit_update_request_message = {}
 
 -- Read runtime size of: Risk Limit Update Request Message
@@ -9187,11 +9639,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_limit_update_request_mess
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_limit_update_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_limit_update_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_limit_update_request_message.fields(buffer, offset, packet, parent, size_of_risk_limit_update_request_message)
-    parent:set_len(size_of_risk_limit_update_request_message)
+    tree.set_len(parent, size_of_risk_limit_update_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_limit_update_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9202,7 +9654,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.risk_limit_update_request_mess
   end
 end
 
--- Bulk Cancel Request Type 224 Message
+-- ***********************************************************************
+-- Bulk Cancel Request Type 224 Message: Request to cancel orders in bulk based on symbol, side, and
+-- user or firm criteria
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_224_message = {}
 
 -- Read runtime size of: Bulk Cancel Request Type 224 Message
@@ -9265,11 +9720,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_224_m
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_cancel_request_type_224_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_cancel_request_type_224_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_224_message.fields(buffer, offset, packet, parent, size_of_bulk_cancel_request_type_224_message)
-    parent:set_len(size_of_bulk_cancel_request_type_224_message)
+    tree.set_len(parent, size_of_bulk_cancel_request_type_224_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_224_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9280,7 +9735,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_224_m
   end
 end
 
--- Bulk Cancel Request Type 223 Message
+-- ***********************************************************************
+-- Bulk Cancel Request Type 223 Message: Request to cancel orders and/or market maker quotes in bulk
+-- based on specified criteria
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_223_message = {}
 
 -- Read runtime size of: Bulk Cancel Request Type 223 Message
@@ -9345,11 +9803,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_223_m
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_cancel_request_type_223_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_cancel_request_type_223_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_223_message.fields(buffer, offset, packet, parent, size_of_bulk_cancel_request_type_223_message)
-    parent:set_len(size_of_bulk_cancel_request_type_223_message)
+    tree.set_len(parent, size_of_bulk_cancel_request_type_223_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_223_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9360,7 +9818,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_cancel_request_type_223_m
   end
 end
 
+-- ***********************************************************************
 -- Covered
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.covered = {}
 
 -- Size: Covered
@@ -9438,12 +9898,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.covered.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.covered.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.covered.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9452,7 +9912,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.covered.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Exposed
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed = {}
 
 -- Size: Exposed
@@ -9530,12 +9992,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exposed, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exposed, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9544,7 +10006,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed.dissect = function(buf
   end
 end
 
--- New Order Cross Message
+-- ***********************************************************************
+-- New Order Cross Message: Used to submit cross orders for single-leg or complex options
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_cross_message = {}
 
 -- Read runtime size of: New Order Cross Message
@@ -9613,11 +10077,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_cross_message.dissec
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_order_cross_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_order_cross_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_cross_message.fields(buffer, offset, packet, parent, size_of_new_order_cross_message)
-    parent:set_len(size_of_new_order_cross_message)
+    tree.set_len(parent, size_of_new_order_cross_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_cross_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9628,7 +10092,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_cross_message.dissec
   end
 end
 
--- Bitfield Quote Inst
+-- ***********************************************************************
+-- Bitfield Quote Inst: Quote instructions, attributes, and modifiers for market maker quotes
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst = {}
 
 -- Size: Bitfield Quote Inst
@@ -9653,13 +10119,13 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.bits = function(range, value, packet, parent)
 
   -- Side 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_2, range, value)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_2, range, value)
 
   -- Mm Quote Type: 3 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mm_quote_type, range, value)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.mm_quote_type, range, value)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_3, range, value)
+  tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_3, range, value)
 end
 
 -- Dissect: Bitfield Quote Inst
@@ -9668,7 +10134,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.dissect = 
   local range = buffer(offset, size)
   local value = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.parse(range)
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.display(range, value, packet, parent)
-  local element = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_quote_inst, range, display)
+  local element = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_quote_inst, range, display)
 
   if show.structs then
     nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.bits(range, value, packet, element)
@@ -9677,7 +10143,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_quote_inst.dissect = 
   return offset + size, value
 end
 
--- Quote Request Group
+-- ***********************************************************************
+-- Quote Request Group: Repeating group containing one to twenty single-sided market maker quotes
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group = {}
 
 -- Size: Quote Request Group
@@ -9715,12 +10183,12 @@ end
 nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.dissect = function(buffer, offset, packet, parent)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_request_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_request_group, buffer(offset, 0))
     local index = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9729,7 +10197,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.dissect = 
   end
 end
 
--- New Bulk Quote Type 259 Message
+-- ***********************************************************************
+-- New Bulk Quote Type 259 Message: Allows a market maker to submit up to 20 single-sided quotes for
+-- the same underlying in a single message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_message = {}
 
 -- Read runtime size of: New Bulk Quote Type 259 Message
@@ -9798,11 +10269,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_messag
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_bulk_quote_type_259_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_bulk_quote_type_259_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_message.fields(buffer, offset, packet, parent, size_of_new_bulk_quote_type_259_message)
-    parent:set_len(size_of_new_bulk_quote_type_259_message)
+    tree.set_len(parent, size_of_new_bulk_quote_type_259_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9813,7 +10284,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_messag
   end
 end
 
--- New Bulk Quote Type 243 Message
+-- ***********************************************************************
+-- New Bulk Quote Type 243 Message: Allows a market maker to submit up to 20 single-sided quotes for
+-- the same underlying in a single message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_message = {}
 
 -- Read runtime size of: New Bulk Quote Type 243 Message
@@ -9882,11 +10356,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_messag
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_bulk_quote_type_243_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_bulk_quote_type_243_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_message.fields(buffer, offset, packet, parent, size_of_new_bulk_quote_type_243_message)
-    parent:set_len(size_of_new_bulk_quote_type_243_message)
+    tree.set_len(parent, size_of_new_bulk_quote_type_243_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9897,7 +10371,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_messag
   end
 end
 
--- Order Modify Request Message
+-- ***********************************************************************
+-- Order Modify Request Message: Request to reduce order quantity while preserving order ranking and
+-- original OrderID
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_modify_request_message = {}
 
 -- Read runtime size of: Order Modify Request Message
@@ -9950,11 +10427,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_modify_request_message.d
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_modify_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_modify_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_modify_request_message.fields(buffer, offset, packet, parent, size_of_order_modify_request_message)
-    parent:set_len(size_of_order_modify_request_message)
+    tree.set_len(parent, size_of_order_modify_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_modify_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9965,7 +10442,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_modify_request_message.d
   end
 end
 
--- Order Cancel Request Message
+-- ***********************************************************************
+-- Order Cancel Request Message: Request to cancel a single targeted single-leg or complex order
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_cancel_request_message = {}
 
 -- Read runtime size of: Order Cancel Request Message
@@ -10009,11 +10488,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_cancel_request_message.d
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_cancel_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_cancel_request_message.fields(buffer, offset, packet, parent, size_of_order_cancel_request_message)
-    parent:set_len(size_of_order_cancel_request_message)
+    tree.set_len(parent, size_of_order_cancel_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.order_cancel_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10024,7 +10503,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_cancel_request_message.d
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: Used to submit new single-leg or complex option orders and cancel/replace
+-- requests
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message = {}
 
 -- Read runtime size of: New Order Message
@@ -10107,11 +10589,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.new_order_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message.fields(buffer, offset, packet, parent, size_of_new_order_message)
-    parent:set_len(size_of_new_order_message)
+    tree.set_len(parent, size_of_new_order_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10122,7 +10604,10 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message.dissect = fu
   end
 end
 
--- Sequenced Filler Message
+-- ***********************************************************************
+-- Sequenced Filler Message: This message type is used to increase the next expected sequence number
+-- of a TG stream by 1 on a given gateway session.
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.sequenced_filler_message = {}
 
 -- Display: Sequenced Filler Message
@@ -10139,7 +10624,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.sequenced_filler_message.disse
   return offset
 end
 
--- Session Configuration Request Message
+-- ***********************************************************************
+-- Session Configuration Request Message: Request to update gateway session configuration settings
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_request_message = {}
 
 -- Read runtime size of: Session Configuration Request Message
@@ -10196,11 +10683,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_request_
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.session_configuration_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.session_configuration_request_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_request_message.fields(buffer, offset, packet, parent, size_of_session_configuration_request_message)
-    parent:set_len(size_of_session_configuration_request_message)
+    tree.set_len(parent, size_of_session_configuration_request_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10211,7 +10698,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.session_configuration_request_
   end
 end
 
--- Client Sequenced Message
+-- ***********************************************************************
+-- Client Sequenced Message: Branch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.client_sequenced_message = {}
 
 -- Dissect: Client Sequenced Message
@@ -10272,7 +10761,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.client_sequenced_message.disse
   return offset
 end
 
--- Client Seq Msg
+-- ***********************************************************************
+-- Client Seq Msg: Used to transmit a stream message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.client_seq_msg = {}
 
 -- Read runtime size of: Client Seq Msg
@@ -10329,11 +10820,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.client_seq_msg.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.client_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.client_seq_msg, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.client_seq_msg.fields(buffer, offset, packet, parent, size_of_client_seq_msg)
-    parent:set_len(size_of_client_seq_msg)
+    tree.set_len(parent, size_of_client_seq_msg)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.client_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10344,7 +10835,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.client_seq_msg.dissect = funct
   end
 end
 
--- Close
+-- ***********************************************************************
+-- Close: Request close stream
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.close = {}
 
 -- Read runtime size of: Close
@@ -10382,11 +10875,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.close.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.close, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.close, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.close.fields(buffer, offset, packet, parent, size_of_close)
-    parent:set_len(size_of_close)
+    tree.set_len(parent, size_of_close)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.close.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10397,7 +10890,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.close.dissect = function(buffe
   end
 end
 
--- Open
+-- ***********************************************************************
+-- Open: Request open a stream for reading or writing
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.open = {}
 
 -- Read runtime size of: Open
@@ -10447,11 +10942,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.open.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.open.fields(buffer, offset, packet, parent, size_of_open)
-    parent:set_len(size_of_open)
+    tree.set_len(parent, size_of_open)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.open.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10462,7 +10957,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.open.dissect = function(buffer
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: Client must send Login before any other message
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.login_message = {}
 
 -- Read runtime size of: Login Message
@@ -10509,11 +11006,11 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.login_message.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.login_message, buffer(offset, 0))
     local current = nyse_amexoptions_binarygateway_pillarstream_v3_28.login_message.fields(buffer, offset, packet, parent, size_of_login_message)
-    parent:set_len(size_of_login_message)
+    tree.set_len(parent, size_of_login_message)
     local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.login_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10524,7 +11021,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.login_message.dissect = functi
   end
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Branch
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.client_message = {}
 
 -- Dissect: Client Message
@@ -10554,7 +11053,9 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.client_message.dissect = funct
   return offset
 end
 
--- Client Pillar Message
+-- ***********************************************************************
+-- Client Pillar Message: Pillar Stream message sent by the member firm
+
 nyse_amexoptions_binarygateway_pillarstream_v3_28.client_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -10700,9 +11201,9 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
         return length
       end
 
-      local protocol = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
       nyse_amexoptions_binarygateway_pillarstream_v3_28.client_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -10737,9 +11238,9 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
       return length
     end
 
-    local protocol = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
     nyse_amexoptions_binarygateway_pillarstream_v3_28.server_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

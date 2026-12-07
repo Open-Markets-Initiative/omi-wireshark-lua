@@ -260,6 +260,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -287,7 +301,9 @@ end
 -- Miax SapphireOptions ExpressOrders Meo 1.1 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Action
+
 miax_sapphireoptions_expressorders_meo_v1_1.action = {}
 
 -- Size: Action
@@ -315,12 +331,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.action.dissect = function(buffer, of
   local value = miax_sapphireoptions_expressorders_meo_v1_1.action.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.action, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Active On Sapphire
+-- ***********************************************************************
+-- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
+
 miax_sapphireoptions_expressorders_meo_v1_1.active_on_sapphire = {}
 
 -- Size: Active On Sapphire
@@ -346,12 +364,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.active_on_sapphire.dissect = functio
   local value = miax_sapphireoptions_expressorders_meo_v1_1.active_on_sapphire.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.active_on_sapphire.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.active_on_sapphire, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.active_on_sapphire, range, value, display)
 
   return offset + length, value
 end
 
--- Allowable Engagement Percentage
+-- ***********************************************************************
+-- Allowable Engagement Percentage: Percentage of order size at which the Member wants Sapphire to
+-- trigger ARM protection for this underlying. Minimum value is 1 (1%). Maximum is 65,535 (65,535%)
+
 miax_sapphireoptions_expressorders_meo_v1_1.allowable_engagement_percentage = {}
 
 -- Size: Allowable Engagement Percentage
@@ -372,12 +393,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.allowable_engagement_percentage.diss
   local value = miax_sapphireoptions_expressorders_meo_v1_1.allowable_engagement_percentage.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.allowable_engagement_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.allowable_engagement_percentage, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.allowable_engagement_percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
+
 miax_sapphireoptions_expressorders_meo_v1_1.application_protocol = {}
 
 -- Size: Application Protocol
@@ -395,12 +418,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.application_protocol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Arm 2 Counting Period
+-- ***********************************************************************
+-- Arm 2 Counting Period: Counting Period in milliseconds in which the number of unique ARM triggers
+-- cannot exceed the configured ARM Threshold Count specified for ARM2 protection
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_counting_period = {}
 
 -- Size: Arm 2 Counting Period
@@ -421,12 +447,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_counting_period.dissect = func
   local value = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_counting_period.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_counting_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_counting_period, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_counting_period, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Arm 2 Settings Update Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_settings_update_status = {}
 
 -- Size: Arm 2 Settings Update Status
@@ -475,12 +503,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_settings_update_status.dissect
   local value = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_settings_update_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_settings_update_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_settings_update_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_settings_update_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Arm Settings Update Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_status = {}
 
 -- Size: Arm Settings Update Status
@@ -529,12 +559,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_status.dissect =
   local value = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_status, range, value, display)
 
   return offset + length, value
 end
 
--- Arm Threshold Count
+-- ***********************************************************************
+-- Arm Threshold Count: Number of unique ARM triggers for the Counting Period that will trigger ARM2
+-- Firm Level protection
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_threshold_count = {}
 
 -- Size: Arm Threshold Count
@@ -555,12 +588,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_threshold_count.dissect = functi
   local value = miax_sapphireoptions_expressorders_meo_v1_1.arm_threshold_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_threshold_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_threshold_count, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_threshold_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Assignment Settings Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.assignment_settings_status = {}
 
 -- Size: Assignment Settings Status
@@ -606,12 +641,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.assignment_settings_status.dissect =
   local value = miax_sapphireoptions_expressorders_meo_v1_1.assignment_settings_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.assignment_settings_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.assignment_settings_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.assignment_settings_status, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Order Index
+-- ***********************************************************************
+-- Bulk Order Index: Bulk Liquidity Index assigned by Sapphire to each Order in bulk Liquidity
+-- (order position in the bulk liquidity). Set to zero for Complex binary order
+
 miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_index = {}
 
 -- Size: Bulk Order Index
@@ -632,12 +670,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_index.dissect = function(
   local value = miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_index.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.bulk_order_index, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.bulk_order_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bulk Order Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_status = {}
 
 -- Size: Bulk Order Status
@@ -668,12 +708,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_status.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.bulk_order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.bulk_order_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.bulk_order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_sapphireoptions_expressorders_meo_v1_1.call_or_put = {}
 
 -- Size: Call Or Put
@@ -699,12 +741,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.call_or_put.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.call_or_put.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -740,12 +784,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.cancel_reason.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.cancel_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Id
+-- ***********************************************************************
+-- Client Message Id: Unique message ID assigned by the firm
+
 miax_sapphireoptions_expressorders_meo_v1_1.client_message_id = {}
 
 -- Size: Client Message Id
@@ -766,12 +812,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.client_message_id.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.client_message_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.client_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.client_message_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.client_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Client order ID in Simple Binary Order. Set to zero for Complex Binary order
+
 miax_sapphireoptions_expressorders_meo_v1_1.client_order_id = {}
 
 -- Size: Client Order Id
@@ -792,12 +840,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.client_order_id.dissect = function(b
   local value = miax_sapphireoptions_expressorders_meo_v1_1.client_order_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Send Time
+-- ***********************************************************************
+-- Client Send Time: Firm's send time for the Liquidities. Nanoseconds since Epoch
+
 miax_sapphireoptions_expressorders_meo_v1_1.client_send_time = {}
 
 -- Size: Client Send Time
@@ -818,12 +868,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.client_send_time.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
+
 miax_sapphireoptions_expressorders_meo_v1_1.closing_time = {}
 
 -- Size: Closing Time
@@ -841,12 +893,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.closing_time.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_sapphireoptions_expressorders_meo_v1_1.computer_id = {}
 
 -- Size: Computer Id
@@ -864,12 +918,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.computer_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counting Period
+-- ***********************************************************************
+-- Counting Period: Duration (in number of milliseconds) in which Engagement percentage is
+-- calculated in order to determine if the MPID should be put on ARM protection for this underlying.
+-- Allowable Range: 100 to 15,000 milliseconds
+
 miax_sapphireoptions_expressorders_meo_v1_1.counting_period = {}
 
 -- Size: Counting Period
@@ -890,12 +948,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.counting_period.dissect = function(b
   local value = miax_sapphireoptions_expressorders_meo_v1_1.counting_period.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.counting_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.counting_period, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.counting_period, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_sapphireoptions_expressorders_meo_v1_1.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -916,12 +976,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.end_sequence_number.dissect = functi
   local value = miax_sapphireoptions_expressorders_meo_v1_1.end_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Engine Sequence Number
+-- ***********************************************************************
+-- Engine Sequence Number: Sapphire Engine sequence number of this cancel
+
 miax_sapphireoptions_expressorders_meo_v1_1.engine_sequence_number = {}
 
 -- Size: Engine Sequence Number
@@ -942,12 +1004,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.engine_sequence_number.dissect = fun
   local value = miax_sapphireoptions_expressorders_meo_v1_1.engine_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.engine_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.engine_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.engine_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Engine Transaction Time
+-- ***********************************************************************
+-- Engine Transaction Time: Unique timestamp, assigned by the Sapphire Matching Engine, for orders
+-- processed successfully and zero if rejected
+
 miax_sapphireoptions_expressorders_meo_v1_1.engine_transaction_time = {}
 
 -- Size: Engine Transaction Time
@@ -999,12 +1064,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.engine_transaction_time.dissect = fu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.engine_transaction_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.engine_transaction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.engine_transaction_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.engine_transaction_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.event_reason = {}
 
 -- Size: Event Reason
@@ -1030,12 +1097,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.event_reason.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.event_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Sapphire execution ID
+
 miax_sapphireoptions_expressorders_meo_v1_1.execution_id = {}
 
 -- Size: Execution Id
@@ -1056,12 +1125,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.execution_id.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.execution_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time
+-- ***********************************************************************
+-- Expected Event Time: Expected time of start of the event. When underlying trading status is H,
+-- this will be 0 (zero). When underlying trading status is R or O, this will be the time at which
+-- the opening/reopening process will start for this Underlying Symbol
+
 miax_sapphireoptions_expressorders_meo_v1_1.expected_event_time = {}
 
 -- Size: Expected Event Time
@@ -1113,12 +1186,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.expected_event_time.dissect = functi
   local value = miax_sapphireoptions_expressorders_meo_v1_1.expected_event_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.expected_event_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.expected_event_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.expected_event_time, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_sapphireoptions_expressorders_meo_v1_1.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1140,12 +1215,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.expiration_date.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -1172,12 +1249,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.goodbye_reason.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.goodbye_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
+
 miax_sapphireoptions_expressorders_meo_v1_1.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -1198,12 +1277,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.highest_sequence_number.dissect = fu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.highest_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Invalid Order Count
+-- ***********************************************************************
+-- Invalid Order Count: Number of orders that were rejected (orders with status other than space)
+
 miax_sapphireoptions_expressorders_meo_v1_1.invalid_order_count = {}
 
 -- Size: Invalid Order Count
@@ -1224,12 +1305,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.invalid_order_count.dissect = functi
   local value = miax_sapphireoptions_expressorders_meo_v1_1.invalid_order_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.invalid_order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.invalid_order_count, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.invalid_order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Price of this execution
+
 miax_sapphireoptions_expressorders_meo_v1_1.last_price = {}
 
 -- Size: Last Price
@@ -1256,12 +1339,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.last_price.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.last_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.last_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Size
+-- ***********************************************************************
+-- Last Size: Number of contracts executed (not cumulative)
+
 miax_sapphireoptions_expressorders_meo_v1_1.last_size = {}
 
 -- Size: Last Size
@@ -1282,12 +1367,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.last_size.dissect = function(buffer,
   local value = miax_sapphireoptions_expressorders_meo_v1_1.last_size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.last_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.last_size, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.last_size, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
+-- shares for this leg is: LegRatioQty * OrderQty
+
 miax_sapphireoptions_expressorders_meo_v1_1.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1308,12 +1396,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.leg_ratio_qty.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.leg_ratio_qty.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_sapphireoptions_expressorders_meo_v1_1.leg_side = {}
 
 -- Size: Leg Side
@@ -1339,12 +1429,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.leg_side.dissect = function(buffer, 
   local value = miax_sapphireoptions_expressorders_meo_v1_1.leg_side.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Order Traded as specified in this billing field
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1378,12 +1470,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_indicator.dissect = functi
   local value = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidity Type
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_type = {}
 
 -- Size: Liquidity Type
@@ -1408,12 +1502,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_type.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_type, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Unit
+-- ***********************************************************************
+-- Liquidity Unit: Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or
+-- Standard Order Replace in each unit. Number of units should match the count specified in the
+-- count field
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit = {}
 
 -- Size: Liquidity Unit
@@ -1434,12 +1532,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_unit, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_unit, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Liquidity Unit Count
+-- ***********************************************************************
+-- Liquidity Unit Count: Number of Orders, Cancels, Replaces in this bulk message
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit_count = {}
 
 -- Size: Liquidity Unit Count
@@ -1460,12 +1560,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit_count.dissect = funct
   local value = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_unit_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_unit_count, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_unit_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.login_status = {}
 
 -- Size: Login Status
@@ -1508,12 +1610,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.login_status.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.login_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1547,12 +1651,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.logout_reason.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.logout_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
+
 miax_sapphireoptions_expressorders_meo_v1_1.logout_text = {}
 
 -- Display: Logout Text
@@ -1566,12 +1673,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.logout_text.dissect = function(buffe
   local value = range:string()
   local display = miax_sapphireoptions_expressorders_meo_v1_1.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Long Term Option
+
 miax_sapphireoptions_expressorders_meo_v1_1.long_term_option = {}
 
 -- Size: Long Term Option
@@ -1597,12 +1706,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.long_term_option.dissect = function(
   local value = miax_sapphireoptions_expressorders_meo_v1_1.long_term_option.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Cancel Scope
+
 miax_sapphireoptions_expressorders_meo_v1_1.mass_cancel_scope = {}
 
 -- Size: Mass Cancel Scope
@@ -1628,12 +1739,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.mass_cancel_scope.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.mass_cancel_scope.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.mass_cancel_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.mass_cancel_scope, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.mass_cancel_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Meo Version
+-- ***********************************************************************
+-- Meo Version: Eg: MEOX.X (where X.X is MEO version)
+
 miax_sapphireoptions_expressorders_meo_v1_1.meo_version = {}
 
 -- Size: Meo Version
@@ -1651,12 +1764,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.meo_version.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.meo_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.meo_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.meo_version, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Sapphire assigned ID of the Member
+
 miax_sapphireoptions_expressorders_meo_v1_1.mpid = {}
 
 -- Size: Mpid
@@ -1674,12 +1789,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.mpid.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.mpid, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Net Price
+-- ***********************************************************************
+-- Net Price: The net limit price for the strategy. If Side is B, a positive number represents net
+-- debit and a negative number net credit; if Side is A, a positive number represents net credit and
+-- a negative number a net debit. Price of zero is net neutral transaction for either side
+
 miax_sapphireoptions_expressorders_meo_v1_1.net_price = {}
 
 -- Size: Net Price
@@ -1706,12 +1825,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.net_price.dissect = function(buffer,
   local value = miax_sapphireoptions_expressorders_meo_v1_1.net_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.net_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.net_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.net_price, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Time
+-- ***********************************************************************
+-- Notification Time: Time at which this was generated by Sapphire system
+
 miax_sapphireoptions_expressorders_meo_v1_1.notification_time = {}
 
 -- Size: Notification Time
@@ -1763,12 +1884,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.notification_time.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.notification_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.notification_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.notification_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.notification_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notification Type
+
 miax_sapphireoptions_expressorders_meo_v1_1.notification_type = {}
 
 -- Size: Notification Type
@@ -1795,12 +1918,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.notification_type.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.notification_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.notification_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.notification_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.notification_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Valid values: 2 to 12 (for Options only), 2 to 13 (for
+-- Stock-tied)
+
 miax_sapphireoptions_expressorders_meo_v1_1.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1821,12 +1947,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.number_of_legs.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.number_of_legs.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Open Size
+-- ***********************************************************************
+-- Open Size: Indicates the remaining size open after processing the new order, cancel/replace or
+-- cancel. Zero for rejected orders
+
 miax_sapphireoptions_expressorders_meo_v1_1.open_size = {}
 
 -- Size: Open Size
@@ -1847,12 +1976,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.open_size.dissect = function(buffer,
   local value = miax_sapphireoptions_expressorders_meo_v1_1.open_size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.open_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.open_size, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.open_size, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
+
 miax_sapphireoptions_expressorders_meo_v1_1.opening_time = {}
 
 -- Size: Opening Time
@@ -1870,12 +2001,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.opening_time.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_sapphireoptions_expressorders_meo_v1_1.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1920,12 +2054,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.opening_underlying_market_code.disse
   local value = miax_sapphireoptions_expressorders_meo_v1_1.opening_underlying_market_code.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Acceptance Increment Indicator
+-- ***********************************************************************
+-- Order Acceptance Increment Indicator: This is the Minimum Price Variation for Order acceptance as
+-- per Sapphire rules
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_acceptance_increment_indicator = {}
 
 -- Size: Order Acceptance Increment Indicator
@@ -1952,12 +2089,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_acceptance_increment_indicator
   local value = miax_sapphireoptions_expressorders_meo_v1_1.order_acceptance_increment_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.order_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ack Time
+-- ***********************************************************************
+-- Order Ack Time: Time at which Sapphire engine generated this response
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_ack_time = {}
 
 -- Size: Order Ack Time
@@ -2009,12 +2148,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_ack_time.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.order_ack_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.order_ack_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_ack_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_ack_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of orders that were submitted in the Bulk liquidity block
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_count = {}
 
 -- Size: Order Count
@@ -2035,12 +2176,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_count.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.order_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_count, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Sapphire assigned ID for complex binary order if accepted; Zero if complex binary order
+-- was rejected
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -2061,12 +2205,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_id.dissect = function(buffer, 
   local value = miax_sapphireoptions_expressorders_meo_v1_1.order_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_status = {}
 
 -- Size: Order Status
@@ -2175,12 +2321,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_status.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.order_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Product Add Update Time
+-- ***********************************************************************
+-- Product Add Update Time: Time at which this product is added/updated on Sapphire system today
+
 miax_sapphireoptions_expressorders_meo_v1_1.product_add_update_time = {}
 
 -- Size: Product Add Update Time
@@ -2232,12 +2380,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.product_add_update_time.dissect = fu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.product_add_update_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.product_add_update_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.product_add_update_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.product_add_update_time, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
+-- is valid for that session
+
 miax_sapphireoptions_expressorders_meo_v1_1.product_id = {}
 
 -- Size: Product Id
@@ -2258,12 +2409,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.product_id.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.product_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Relief Multiplier
+-- ***********************************************************************
+-- Relief Multiplier: Relief is the multiplier times the regular acceptable Exchange Opening width
+-- (Opening BBO width)
+
 miax_sapphireoptions_expressorders_meo_v1_1.relief_multiplier = {}
 
 -- Size: Relief Multiplier
@@ -2290,12 +2444,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.relief_multiplier.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.relief_multiplier.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.relief_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.relief_multiplier, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.relief_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
+
 miax_sapphireoptions_expressorders_meo_v1_1.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2316,12 +2474,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.requested_sequence_number.dissect = 
   local value = miax_sapphireoptions_expressorders_meo_v1_1.requested_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
+
 miax_sapphireoptions_expressorders_meo_v1_1.requested_session = {}
 
 -- Size: Requested Session
@@ -2342,12 +2503,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.requested_session.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.requested_session.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.requested_session, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2368,12 +2531,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_1.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_1.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -2394,12 +2559,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_10.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_10.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -2420,12 +2587,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_12.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_12.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 15
+-- ***********************************************************************
+-- Reserved 15: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_15 = {}
 
 -- Size: Reserved 15
@@ -2446,12 +2615,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_15.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_15.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_15.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_15, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_15, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -2472,12 +2643,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_16.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_16.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2498,12 +2671,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_4.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_4.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: For future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -2524,12 +2699,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_7.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_7.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_sapphireoptions_expressorders_meo_v1_1.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2550,12 +2727,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.reserved_8.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Restricted Option
+
 miax_sapphireoptions_expressorders_meo_v1_1.restricted_option = {}
 
 -- Size: Restricted Option
@@ -2581,12 +2760,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.restricted_option.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.restricted_option.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Sapphire Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by Sapphire
+
 miax_sapphireoptions_expressorders_meo_v1_1.sapphire_bbo_posting_increment_indicator = {}
 
 -- Size: Sapphire Bbo Posting Increment Indicator
@@ -2613,12 +2795,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.sapphire_bbo_posting_increment_indic
   local value = miax_sapphireoptions_expressorders_meo_v1_1.sapphire_bbo_posting_increment_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sapphire_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Sapphire Option Product ID if Security ID Scope is P. Sapphire Complex Strategy ID
+-- if Security ID Scope is S. If set to zero, will apply reset for both sides of every option or
+-- every strategy for the MPID
+
 miax_sapphireoptions_expressorders_meo_v1_1.security_id = {}
 
 -- Size: Security Id
@@ -2639,12 +2825,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.security_id.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.security_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Scope
+-- ***********************************************************************
+-- Security Id Scope: Defines type of security specified in Security ID field
+
 miax_sapphireoptions_expressorders_meo_v1_1.security_id_scope = {}
 
 -- Size: Security Id Scope
@@ -2672,12 +2860,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.security_id_scope.dissect = function
   local value = miax_sapphireoptions_expressorders_meo_v1_1.security_id_scope.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.security_id_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_id_scope, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_id_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_sapphireoptions_expressorders_meo_v1_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2695,12 +2885,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.security_symbol.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_sapphireoptions_expressorders_meo_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2721,12 +2913,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.sequence_number.dissect = function(b
   local value = miax_sapphireoptions_expressorders_meo_v1_1.sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
+
 miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2764,12 +2958,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message_type.dissect = fun
   local value = miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -2790,12 +2986,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_length.dissect = functio
   local value = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_length.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -2831,12 +3029,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_type.dissect = function(
   local value = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: 1.1 (right padded with spaces)
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_version = {}
 
 -- Size: Sesm Version
@@ -2854,12 +3054,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_version.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Sapphire assigned ID for the current trading session
+
 miax_sapphireoptions_expressorders_meo_v1_1.session_id = {}
 
 -- Size: Session Id
@@ -2880,12 +3082,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.session_id.dissect = function(buffer
   local value = miax_sapphireoptions_expressorders_meo_v1_1.session_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of complex binary order
+
 miax_sapphireoptions_expressorders_meo_v1_1.side = {}
 
 -- Size: Side
@@ -2912,12 +3116,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.side.dissect = function(buffer, offs
   local value = miax_sapphireoptions_expressorders_meo_v1_1.side.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of times to execute the specified strategy
+
 miax_sapphireoptions_expressorders_meo_v1_1.size = {}
 
 -- Size: Size
@@ -2938,12 +3144,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.size.dissect = function(buffer, offs
   local value = miax_sapphireoptions_expressorders_meo_v1_1.size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.size, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Source
+
 miax_sapphireoptions_expressorders_meo_v1_1.source = {}
 
 -- Size: Source
@@ -2969,12 +3177,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.source.dissect = function(buffer, of
   local value = miax_sapphireoptions_expressorders_meo_v1_1.source.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.source, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_sapphireoptions_expressorders_meo_v1_1.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2995,12 +3205,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.start_sequence_number.dissect = func
   local value = miax_sapphireoptions_expressorders_meo_v1_1.start_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.status = {}
 
 -- Size: Status
@@ -3094,12 +3306,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.status.dissect = function(buffer, of
   local value = miax_sapphireoptions_expressorders_meo_v1_1.status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Sell Short Indicator
+-- ***********************************************************************
+-- Stock Sell Short Indicator: Sell Short indicator if this complex binary order sells the stock leg
+-- of the strategy
+
 miax_sapphireoptions_expressorders_meo_v1_1.stock_sell_short_indicator = {}
 
 -- Size: Stock Sell Short Indicator
@@ -3133,12 +3348,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.stock_sell_short_indicator.dissect =
   local value = miax_sapphireoptions_expressorders_meo_v1_1.stock_sell_short_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.stock_sell_short_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.stock_sell_short_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.stock_sell_short_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day. ID
+-- is not unique between Series Product ID
+
 miax_sapphireoptions_expressorders_meo_v1_1.strategy_id = {}
 
 -- Size: Strategy Id
@@ -3159,12 +3377,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.strategy_id.dissect = function(buffe
   local value = miax_sapphireoptions_expressorders_meo_v1_1.strategy_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option
+
 miax_sapphireoptions_expressorders_meo_v1_1.strike_price = {}
 
 -- Size: Strike Price
@@ -3191,12 +3411,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.strike_price.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.strike_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_sapphireoptions_expressorders_meo_v1_1.system_status = {}
 
 -- Size: System Status
@@ -3228,12 +3450,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.system_status.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.system_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_sapphireoptions_expressorders_meo_v1_1.test_text = {}
 
 -- Display: Test Text
@@ -3247,12 +3471,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.test_text.dissect = function(buffer,
   local value = range:string()
   local display = miax_sapphireoptions_expressorders_meo_v1_1.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Time in Force for complex binary order
+
 miax_sapphireoptions_expressorders_meo_v1_1.time_in_force = {}
 
 -- Size: Time In Force
@@ -3277,12 +3503,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.time_in_force.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.time_in_force.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Sapphire Trade ID
+
 miax_sapphireoptions_expressorders_meo_v1_1.trade_id = {}
 
 -- Size: Trade Id
@@ -3303,12 +3531,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.trade_id.dissect = function(buffer, 
   local value = miax_sapphireoptions_expressorders_meo_v1_1.trade_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.trade_status = {}
 
 -- Size: Trade Status
@@ -3333,12 +3563,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.trade_status.dissect = function(buff
   local value = miax_sapphireoptions_expressorders_meo_v1_1.trade_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.trade_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trade_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trade_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 miax_sapphireoptions_expressorders_meo_v1_1.trading_status = {}
 
 -- Size: Trading Status
@@ -3365,12 +3597,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.trading_status.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.trading_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trigger Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.trigger_reason = {}
 
 -- Size: Trigger Reason
@@ -3401,12 +3635,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.trigger_reason.dissect = function(bu
   local value = miax_sapphireoptions_expressorders_meo_v1_1.trigger_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.trigger_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trigger_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.trigger_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Triggering Bulk Order Index
+-- ***********************************************************************
+-- Triggering Bulk Order Index: Bulk Order Index assigned by Sapphire to each Order in Bulk
+-- Liquidity (order position in the Bulk liquidity) that triggered Single Side Liquidity Protection
+
 miax_sapphireoptions_expressorders_meo_v1_1.triggering_bulk_order_index = {}
 
 -- Size: Triggering Bulk Order Index
@@ -3427,12 +3664,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.triggering_bulk_order_index.dissect 
   local value = miax_sapphireoptions_expressorders_meo_v1_1.triggering_bulk_order_index.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.triggering_bulk_order_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.triggering_bulk_order_index, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.triggering_bulk_order_index, range, value, display)
 
   return offset + length, value
 end
 
--- Triggering Client Message Id
+-- ***********************************************************************
+-- Triggering Client Message Id: Client Message ID supplied by the firm in the Bulk order message
+-- that triggered the Single Side Liquidity Protection
+
 miax_sapphireoptions_expressorders_meo_v1_1.triggering_client_message_id = {}
 
 -- Size: Triggering Client Message Id
@@ -3453,12 +3693,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.triggering_client_message_id.dissect
   local value = miax_sapphireoptions_expressorders_meo_v1_1.triggering_client_message_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.triggering_client_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.triggering_client_message_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.triggering_client_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option
+
 miax_sapphireoptions_expressorders_meo_v1_1.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3476,12 +3718,15 @@ miax_sapphireoptions_expressorders_meo_v1_1.underlying_symbol.dissect = function
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Message type of the application message the unsequenced data packet
+-- carries
+
 miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3522,12 +3767,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message_type.dissect = f
   local value = miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Update Reason
+
 miax_sapphireoptions_expressorders_meo_v1_1.update_reason = {}
 
 -- Size: Update Reason
@@ -3554,12 +3801,14 @@ miax_sapphireoptions_expressorders_meo_v1_1.update_reason.dissect = function(buf
   local value = miax_sapphireoptions_expressorders_meo_v1_1.update_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username issued by MIAX during initial setup
+
 miax_sapphireoptions_expressorders_meo_v1_1.username = {}
 
 -- Size: Username
@@ -3577,7 +3826,7 @@ miax_sapphireoptions_expressorders_meo_v1_1.username.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_expressorders_meo_v1_1.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.username, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -3587,7 +3836,10 @@ end
 -- Dissect Miax SapphireOptions ExpressOrders Meo 1.1
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
+
 miax_sapphireoptions_expressorders_meo_v1_1.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -3626,12 +3878,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.test_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3640,7 +3892,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.test_packet.dissect = function(buffe
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_sapphireoptions_expressorders_meo_v1_1.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3657,7 +3912,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.client_heartbeat.dissect = function(
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_sapphireoptions_expressorders_meo_v1_1.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3674,7 +3932,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.server_heartbeat.dissect = function(
   return offset
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The server will send an End of Session packet to denote that the current session
+-- is finished
+
 miax_sapphireoptions_expressorders_meo_v1_1.end_of_session = {}
 
 -- Display: End Of Session
@@ -3691,7 +3952,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.end_of_session.dissect = function(bu
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_sapphireoptions_expressorders_meo_v1_1.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -3735,12 +3999,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3749,7 +4013,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.goodbye_packet.dissect = function(bu
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_sapphireoptions_expressorders_meo_v1_1.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -3793,12 +4060,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.logout_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3807,7 +4074,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.logout_request.dissect = function(bu
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
+
 miax_sapphireoptions_expressorders_meo_v1_1.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -3837,12 +4107,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.retransmission_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3851,7 +4121,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.retransmission_request.dissect = fun
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
+
 miax_sapphireoptions_expressorders_meo_v1_1.synchronization_complete = {}
 
 -- Display: Synchronization Complete
@@ -3868,7 +4141,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.synchronization_complete.dissect = f
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_sapphireoptions_expressorders_meo_v1_1.login_response = {}
 
 -- Size: Login Response
@@ -3902,12 +4178,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3916,7 +4192,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.login_response.dissect = function(bu
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
+
 miax_sapphireoptions_expressorders_meo_v1_1.login_request = {}
 
 -- Size: Login Request
@@ -3962,12 +4241,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.login_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3976,7 +4255,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.login_request.dissect = function(buf
   end
 end
 
--- Cancel Notification
+-- ***********************************************************************
+-- Cancel Notification: This is the message format that will be used to notify firms about Simple or
+-- Complex order cancels. By default this is not a sequenced message; firms can request it to be
+-- configured as a sequenced message
+
 miax_sapphireoptions_expressorders_meo_v1_1.cancel_notification = {}
 
 -- Size: Cancel Notification
@@ -4050,12 +4333,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.cancel_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.cancel_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.cancel_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.cancel_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.cancel_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4064,7 +4347,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.cancel_notification.dissect = functi
   end
 end
 
--- Liquidity Protection Trigger Notification
+-- ***********************************************************************
+-- Liquidity Protection Trigger Notification: This message format will be used to notify firms when
+-- order protection is triggered for an MPID
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_trigger_notification = {}
 
 -- Size: Liquidity Protection Trigger Notification
@@ -4102,12 +4388,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_trigger_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_trigger_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_trigger_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_trigger_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_trigger_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4116,7 +4402,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_trigger_notific
   end
 end
 
--- Single Side Liquidity Protection Reset Response
+-- ***********************************************************************
+-- Single Side Liquidity Protection Reset Response: Response to Single Side Liquidity Protection
+-- Reset Request
+
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_response = {}
 
 -- Size: Single Side Liquidity Protection Reset Response
@@ -4158,12 +4447,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_reset_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_reset_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4172,7 +4461,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_res
   end
 end
 
--- Single Side Liquidity Protection Reset Request
+-- ***********************************************************************
+-- Single Side Liquidity Protection Reset Request: Request to reset Single Side Liquidity Protection
+-- for the specific Option or Complex Strategy
+
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_request = {}
 
 -- Size: Single Side Liquidity Protection Reset Request
@@ -4222,12 +4514,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_reset_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_reset_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_reset_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4236,7 +4528,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_res
   end
 end
 
--- Liquidity Protection Reset Response
+-- ***********************************************************************
+-- Liquidity Protection Reset Response: This message format is used to inform the firms of the
+-- status of their Order Protection Reset Request
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_response = {}
 
 -- Size: Liquidity Protection Reset Response
@@ -4270,12 +4565,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_reset_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_reset_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4284,7 +4579,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_response.
   end
 end
 
--- Liquidity Protection Reset Request
+-- ***********************************************************************
+-- Liquidity Protection Reset Request: Following an order protection being engaged for a given MPID
+-- and underlying, firms must use this message format to reset their Order Protection in order to
+-- start sending orders for any option or a complex strategy of the specified underlying
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_request = {}
 
 -- Size: Liquidity Protection Reset Request
@@ -4318,12 +4617,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_reset_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_protection_reset_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4332,7 +4631,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_protection_reset_request.d
   end
 end
 
--- Liquidity Mass Cancel Response
+-- ***********************************************************************
+-- Liquidity Mass Cancel Response: This message format will be used to inform the firm about the
+-- status of their previous Mass Cancel request
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_response = {}
 
 -- Size: Liquidity Mass Cancel Response
@@ -4366,12 +4668,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_mass_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_mass_cancel_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4380,7 +4682,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_response.disse
   end
 end
 
--- Liquidity Mass Cancel Request
+-- ***********************************************************************
+-- Liquidity Mass Cancel Request: Firms can use this message format to request the cancelation of
+-- all Simple orders for an MPID for all series for an underlying
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_request = {}
 
 -- Size: Liquidity Mass Cancel Request
@@ -4430,12 +4735,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_mass_cancel_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_mass_cancel_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4444,7 +4749,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_mass_cancel_request.dissec
   end
 end
 
--- Complex Binary Order Request
+-- ***********************************************************************
+-- Complex Binary Order Request: This is the format for a Complex Binary Order message that can be
+-- sent to match with a resting Complex orders on the complex book
+
 miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_request = {}
 
 -- Size: Complex Binary Order Request
@@ -4510,12 +4818,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_binary_order_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_binary_order_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4524,7 +4832,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_request.dissect
   end
 end
 
--- Order Response
+-- ***********************************************************************
+-- Order Response: 1 to N single-side order responses
+
 miax_sapphireoptions_expressorders_meo_v1_1.order_response = {}
 
 -- Size: Order Response
@@ -4545,8 +4855,8 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_response.fields = function(buf
 
   -- Implicit Order Response Index
   if order_response_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_response_index, order_response_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_response_index, order_response_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Status: Alphanumeric
@@ -4568,12 +4878,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.order_response.dissect = function(buffer, offset, packet, parent, order_response_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.order_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.order_response.fields(buffer, offset, packet, parent, order_response_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4582,7 +4892,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.order_response.dissect = function(bu
   end
 end
 
--- Simple Bulk Liquidity Message Response
+-- ***********************************************************************
+-- Simple Bulk Liquidity Message Response: This message format will be used to inform the firm of
+-- the status of Orders sent in the Bulk Liquidity Message request
+
 miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message_response = {}
 
 -- Calculate size of: Simple Bulk Liquidity Message Response
@@ -4642,12 +4955,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.simple_bulk_liquidity_message_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.simple_bulk_liquidity_message_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4656,7 +4969,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message_respon
   end
 end
 
--- Liquidity Units
+-- ***********************************************************************
+-- Liquidity Units: 1 to 25 single-side Order, cancel or replace
+
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units = {}
 
 -- Size: Liquidity Units
@@ -4674,8 +4989,8 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units.fields = function(bu
 
   -- Implicit Liquidity Units Index
   if liquidity_units_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_units_index, liquidity_units_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_units_index, liquidity_units_index)
+    tree.set_generated(iteration)
   end
 
   -- Liquidity Unit: BinaryU
@@ -4688,12 +5003,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units.dissect = function(buffer, offset, packet, parent, liquidity_units_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_units, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.liquidity_units, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units.fields(buffer, offset, packet, parent, liquidity_units_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4702,7 +5017,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.liquidity_units.dissect = function(b
   end
 end
 
--- Simple Bulk Liquidity Message
+-- ***********************************************************************
+-- Simple Bulk Liquidity Message: Firms can use this message format to send up to 25 orders, cancels
+-- or cancel replaces. The orders are processed in the sequence according to their position in the
+-- message
+
 miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message = {}
 
 -- Calculate size of: Simple Bulk Liquidity Message
@@ -4761,12 +5080,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.simple_bulk_liquidity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.simple_bulk_liquidity_message, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4775,7 +5094,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.simple_bulk_liquidity_message.dissec
   end
 end
 
--- Series Assignment Response
+-- ***********************************************************************
+-- Series Assignment Response: Sapphire uses this format to respond to the firm assignment request
+
 miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_response = {}
 
 -- Size: Series Assignment Response
@@ -4809,12 +5130,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_assignment_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_assignment_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4823,7 +5144,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_response.dissect =
   end
 end
 
--- Series Assignment Request
+-- ***********************************************************************
+-- Series Assignment Request: Market Making firms can use this message format to communicate to
+-- Sapphire which of their MM MPIDs is assigned or unassigned in a product
+
 miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_request = {}
 
 -- Size: Series Assignment Request
@@ -4861,12 +5185,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_assignment_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_assignment_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4875,7 +5199,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.series_assignment_request.dissect = 
   end
 end
 
--- Arm 2 Underlying Level Protection Settings Update Response
+-- ***********************************************************************
+-- Arm 2 Underlying Level Protection Settings Update Response: Sapphire uses this format to respond
+-- to the firm with a status of their ARM2 Underlying level protection Settings Update Request
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_response = {}
 
 -- Size: Arm 2 Underlying Level Protection Settings Update Response
@@ -4913,12 +5240,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_update_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_update_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4927,7 +5254,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_se
   end
 end
 
--- Arm 2 Underlying Level Protection Settings Update Request
+-- ***********************************************************************
+-- Arm 2 Underlying Level Protection Settings Update Request: Firms can use this message format to
+-- set up their ARM2 Underlying Level protection settings for each session. Changes to these
+-- settings can be made throughout the day
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_request = {}
 
 -- Size: Arm 2 Underlying Level Protection Settings Update Request
@@ -4973,12 +5304,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_update_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_update_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_update_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4987,7 +5318,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_se
   end
 end
 
--- Arm Settings Update Response
+-- ***********************************************************************
+-- Arm Settings Update Response: Sapphire uses this format to respond to the firm with a status of
+-- their ARM protection settings request
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_response = {}
 
 -- Size: Arm Settings Update Response
@@ -5025,12 +5359,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5039,7 +5373,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_response.dissect
   end
 end
 
--- Arm Settings Update Request
+-- ***********************************************************************
+-- Arm Settings Update Request: Firms can use this message format to set up their ARM protection
+-- settings for each session. Changes to these settings can be made throughout the day
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_request = {}
 
 -- Size: Arm Settings Update Request
@@ -5085,12 +5422,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_settings_update_request, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5099,7 +5436,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_settings_update_request.dissect 
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -5133,7 +5472,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_message.dissect = functi
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-level protocol
+
 miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -5171,11 +5513,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_data_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5186,7 +5528,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.unsequenced_data_packet.dissect = fu
   end
 end
 
--- Stock Leg Execution Notification
+-- ***********************************************************************
+-- Stock Leg Execution Notification: This message format will be used to notify the firm of a stock
+-- leg execution from a stock-tied complex binary order
+
 miax_sapphireoptions_expressorders_meo_v1_1.stock_leg_execution_notification = {}
 
 -- Size: Stock Leg Execution Notification
@@ -5264,12 +5609,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.stock_leg_execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.stock_leg_execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.stock_leg_execution_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.stock_leg_execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.stock_leg_execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5278,7 +5623,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.stock_leg_execution_notification.dis
   end
 end
 
--- Legs
+-- ***********************************************************************
+-- Legs: 2 to 13 legs
+
 miax_sapphireoptions_expressorders_meo_v1_1.legs = {}
 
 -- Size: Legs
@@ -5299,8 +5646,8 @@ miax_sapphireoptions_expressorders_meo_v1_1.legs.fields = function(buffer, offse
 
   -- Implicit Legs Index
   if legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.legs_index, legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.legs_index, legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -5326,12 +5673,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.legs.dissect = function(buffer, offset, packet, parent, legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.legs, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.legs.fields(buffer, offset, packet, parent, legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5340,7 +5687,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.legs.dissect = function(buffer, offs
   end
 end
 
--- Complex Strategy Definition Notification
+-- ***********************************************************************
+-- Complex Strategy Definition Notification: This is the message format that will be used to
+-- disseminate stock option strategies traded on Sapphire for the current session
+
 miax_sapphireoptions_expressorders_meo_v1_1.complex_strategy_definition_notification = {}
 
 -- Calculate size of: Complex Strategy Definition Notification
@@ -5423,12 +5773,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.complex_strategy_definition_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_strategy_definition_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_strategy_definition_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.complex_strategy_definition_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.complex_strategy_definition_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5437,7 +5787,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.complex_strategy_definition_notifica
   end
 end
 
--- Execution Notification
+-- ***********************************************************************
+-- Execution Notification: This message format will be used to notify the firms of executions of
+-- their orders
+
 miax_sapphireoptions_expressorders_meo_v1_1.execution_notification = {}
 
 -- Size: Execution Notification
@@ -5523,12 +5876,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.execution_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5537,7 +5890,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.execution_notification.dissect = fun
   end
 end
 
--- Arm 2 Firm Level Protection Notification
+-- ***********************************************************************
+-- Arm 2 Firm Level Protection Notification: This message format will be used to notify firms about
+-- ARM2 Firm Level protection events
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_firm_level_protection_notification = {}
 
 -- Size: Arm 2 Firm Level Protection Notification
@@ -5583,12 +5939,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_firm_level_protection_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_firm_level_protection_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_firm_level_protection_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_firm_level_protection_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_firm_level_protection_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5597,7 +5953,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_firm_level_protection_notifica
   end
 end
 
--- Arm 2 Underlying Level Protection Notification
+-- ***********************************************************************
+-- Arm 2 Underlying Level Protection Notification: This message format will be used to notify firms
+-- about ARM2 Underlying Level protection events
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_notification = {}
 
 -- Size: Arm 2 Underlying Level Protection Notification
@@ -5651,12 +6010,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5665,7 +6024,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_no
   end
 end
 
--- Single Side Liquidity Protection Trigger Notification
+-- ***********************************************************************
+-- Single Side Liquidity Protection Trigger Notification: This message format will be used to notify
+-- firms when a Single Side Liquidity Protection is triggered for an Option or Strategy
+
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_trigger_notification = {}
 
 -- Size: Single Side Liquidity Protection Trigger Notification
@@ -5723,12 +6085,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_trigger_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_trigger_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.single_side_liquidity_protection_trigger_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_trigger_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_trigger_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5737,7 +6099,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.single_side_liquidity_protection_tri
   end
 end
 
--- Arm 2 Underlying Level Protection Settings Notification
+-- ***********************************************************************
+-- Arm 2 Underlying Level Protection Settings Notification: This message format will be used to
+-- notify firms of their ARM2 Underlying Level protection settings
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_notification = {}
 
 -- Size: Arm 2 Underlying Level Protection Settings Notification
@@ -5791,12 +6156,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_2_underlying_level_protection_settings_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_settings_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5805,7 +6170,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_2_underlying_level_protection_se
   end
 end
 
--- Arm Protection Settings Notification
+-- ***********************************************************************
+-- Arm Protection Settings Notification: This message format will be used to notify firms of their
+-- ARM settings
+
 miax_sapphireoptions_expressorders_meo_v1_1.arm_protection_settings_notification = {}
 
 -- Size: Arm Protection Settings Notification
@@ -5855,12 +6223,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.arm_protection_settings_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_protection_settings_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.arm_protection_settings_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.arm_protection_settings_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.arm_protection_settings_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5869,7 +6237,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.arm_protection_settings_notification
   end
 end
 
--- Opening Width Relief Notification
+-- ***********************************************************************
+-- Opening Width Relief Notification: This message format will be used to notify the firms if and
+-- when Sapphire grants relief from valid opening width parameters for Opening as specified by
+-- regulatory circulars of Sapphire
+
 miax_sapphireoptions_expressorders_meo_v1_1.opening_width_relief_notification = {}
 
 -- Size: Opening Width Relief Notification
@@ -5903,12 +6275,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.opening_width_relief_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_width_relief_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.opening_width_relief_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.opening_width_relief_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.opening_width_relief_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5917,7 +6289,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.opening_width_relief_notification.di
   end
 end
 
--- Underlying Trading Status Notification
+-- ***********************************************************************
+-- Underlying Trading Status Notification: This message format will be used to notify the firms of
+-- changes to the trading status of all the options of an underlying
+
 miax_sapphireoptions_expressorders_meo_v1_1.underlying_trading_status_notification = {}
 
 -- Size: Underlying Trading Status Notification
@@ -5959,12 +6334,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.underlying_trading_status_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.underlying_trading_status_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.underlying_trading_status_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.underlying_trading_status_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.underlying_trading_status_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5973,7 +6348,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.underlying_trading_status_notificati
   end
 end
 
--- System State Notification
+-- ***********************************************************************
+-- System State Notification: This message format is used to notify the firms of the state changes
+-- of the system. This is an exchange-wide notification and not a symbol or member-based
+-- notification
+
 miax_sapphireoptions_expressorders_meo_v1_1.system_state_notification = {}
 
 -- Size: System State Notification
@@ -6011,12 +6390,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.system_state_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.system_state_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.system_state_notification, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.system_state_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.system_state_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6025,7 +6404,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.system_state_notification.dissect = 
   end
 end
 
--- Complex Binary Order Response
+-- ***********************************************************************
+-- Complex Binary Order Response: This message indicates if the complex binary order is accepted or
+-- rejected. Note that this message does not report executions
+
 miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_response = {}
 
 -- Size: Complex Binary Order Response
@@ -6071,12 +6453,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_binary_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.complex_binary_order_response, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6085,7 +6467,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.complex_binary_order_response.dissec
   end
 end
 
--- Series Update
+-- ***********************************************************************
+-- Series Update: This is the message format that will be used to disseminate all Option series
+-- traded on Sapphire for the current session on the cloud associated for this connection
+
 miax_sapphireoptions_expressorders_meo_v1_1.series_update = {}
 
 -- Size: Series Update
@@ -6175,12 +6560,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.series_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.series_update, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.series_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.series_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6189,7 +6574,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.series_update.dissect = function(buf
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -6220,7 +6607,10 @@ miax_sapphireoptions_expressorders_meo_v1_1.sequenced_message.dissect = function
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
+
 miax_sapphireoptions_expressorders_meo_v1_1.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -6261,11 +6651,11 @@ miax_sapphireoptions_expressorders_meo_v1_1.sequenced_data_packet.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_expressorders_meo_v1_1.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6276,7 +6666,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.sequenced_data_packet.dissect = func
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -6305,7 +6697,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_payload.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -6335,12 +6729,12 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6349,7 +6743,9 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_packet_header.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_sapphireoptions_expressorders_meo_v1_1.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -6382,16 +6778,16 @@ miax_sapphireoptions_expressorders_meo_v1_1.sesm_tcp_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_expressorders_meo_v1_1.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_expressorders_meo_v1_1.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_expressorders_meo_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_sapphireoptions_expressorders_meo_v1_1.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6428,7 +6824,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: SesM Packet
+
 miax_sapphireoptions_expressorders_meo_v1_1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6487,7 +6885,7 @@ function omi_miax_sapphireoptions_expressorders_meo_v1_1.dissector(buffer, packe
   packet.cols.protocol = omi_miax_sapphireoptions_expressorders_meo_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1, buffer(), omi_miax_sapphireoptions_expressorders_meo_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_1, buffer(), omi_miax_sapphireoptions_expressorders_meo_v1_1.description, "("..buffer:len().." Bytes)")
   return miax_sapphireoptions_expressorders_meo_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

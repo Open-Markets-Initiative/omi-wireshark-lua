@@ -145,6 +145,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -182,7 +196,9 @@ end
 -- Gpw BondSpot Bonds Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- Accrued Interest
+-- ***********************************************************************
+-- Accrued Interest: Accrued interest for the day defined by field date
+
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest = {}
 
 -- Size: Accrued Interest
@@ -203,12 +219,14 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest.dissect = function(buffer, offset, 
   local value = gpw_bondspot_bonds_xdp_v6_8.accrued_interest.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.accrued_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Accrued Interest Scale Code
+-- ***********************************************************************
+-- Accrued Interest Scale Code: Applicable to all accrued interests
+
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code = {}
 
 -- Size: Accrued Interest Scale Code
@@ -229,12 +247,14 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code.dissect = function(buffe
   local value = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Algorithm Indicator
+-- ***********************************************************************
+-- Algorithm Indicator: Field includes information about the methodology of calculating YTM
+
 gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator = {}
 
 -- Size: Algorithm Indicator
@@ -260,12 +280,14 @@ gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator.dissect = function(buffer, offse
   local value = gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.algorithm_indicator, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.algorithm_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Code of the currency in which the interest is determined
+
 gpw_bondspot_bonds_xdp_v6_8.currency = {}
 
 -- Size: Currency
@@ -283,12 +305,14 @@ gpw_bondspot_bonds_xdp_v6_8.currency.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = gpw_bondspot_bonds_xdp_v6_8.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.currency, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Stock Exchange date (YYYYMMDD)
+
 gpw_bondspot_bonds_xdp_v6_8.date = {}
 
 -- Size: Date
@@ -312,12 +336,15 @@ gpw_bondspot_bonds_xdp_v6_8.date.dissect = function(buffer, offset, packet, pare
   local value = gpw_bondspot_bonds_xdp_v6_8.date.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.date, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.date, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
+-- is ZliB compressed
+
 gpw_bondspot_bonds_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -346,12 +373,15 @@ gpw_bondspot_bonds_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_bonds_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Interest
+-- ***********************************************************************
+-- Interest: Interest for the settlement day defined by field "SettlementDate". Provided with 0 if
+-- settlement date is not significant
+
 gpw_bondspot_bonds_xdp_v6_8.interest = {}
 
 -- Size: Interest
@@ -372,12 +402,14 @@ gpw_bondspot_bonds_xdp_v6_8.interest.dissect = function(buffer, offset, packet, 
   local value = gpw_bondspot_bonds_xdp_v6_8.interest.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Scale Code
+-- ***********************************************************************
+-- Interest Scale Code: Applicable to the interest for the settlement day
+
 gpw_bondspot_bonds_xdp_v6_8.interest_scale_code = {}
 
 -- Size: Interest Scale Code
@@ -398,12 +430,14 @@ gpw_bondspot_bonds_xdp_v6_8.interest_scale_code.dissect = function(buffer, offse
   local value = gpw_bondspot_bonds_xdp_v6_8.interest_scale_code.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.interest_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Maturity date (YYYYMMDD)
+
 gpw_bondspot_bonds_xdp_v6_8.maturity_date = {}
 
 -- Size: Maturity Date
@@ -427,12 +461,14 @@ gpw_bondspot_bonds_xdp_v6_8.maturity_date.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_bonds_xdp_v6_8.maturity_date.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Indicator
+
 gpw_bondspot_bonds_xdp_v6_8.maturity_indicator = {}
 
 -- Size: Maturity Indicator
@@ -458,12 +494,14 @@ gpw_bondspot_bonds_xdp_v6_8.maturity_indicator.dissect = function(buffer, offset
   local value = gpw_bondspot_bonds_xdp_v6_8.maturity_indicator.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.maturity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.maturity_indicator, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.maturity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Message Indicator
+-- ***********************************************************************
+-- Message Indicator: Indicates the value of the fields 'Price' and 'YTM'
+
 gpw_bondspot_bonds_xdp_v6_8.message_indicator = {}
 
 -- Size: Message Indicator
@@ -491,12 +529,14 @@ gpw_bondspot_bonds_xdp_v6_8.message_indicator.dissect = function(buffer, offset,
   local value = gpw_bondspot_bonds_xdp_v6_8.message_indicator.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.message_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_indicator, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Level
+
 gpw_bondspot_bonds_xdp_v6_8.message_level = {}
 
 -- Size: Message Level
@@ -526,12 +566,14 @@ gpw_bondspot_bonds_xdp_v6_8.message_level.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_bonds_xdp_v6_8.message_level.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.message_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_level, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_level, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of the message body, excluding the 2 byte MsgSize field
+
 gpw_bondspot_bonds_xdp_v6_8.message_size = {}
 
 -- Size: Message Size
@@ -552,12 +594,14 @@ gpw_bondspot_bonds_xdp_v6_8.message_size.dissect = function(buffer, offset, pack
   local value = gpw_bondspot_bonds_xdp_v6_8.message_size.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_size, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 gpw_bondspot_bonds_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -584,12 +628,14 @@ gpw_bondspot_bonds_xdp_v6_8.message_type.dissect = function(buffer, offset, pack
   local value = gpw_bondspot_bonds_xdp_v6_8.message_type.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Days
+-- ***********************************************************************
+-- Number Days: Number of days for which accrued interest is provided
+
 gpw_bondspot_bonds_xdp_v6_8.number_days = {}
 
 -- Size: Number Days
@@ -610,12 +656,14 @@ gpw_bondspot_bonds_xdp_v6_8.number_days.dissect = function(buffer, offset, packe
   local value = gpw_bondspot_bonds_xdp_v6_8.number_days.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.number_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.number_days, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.number_days, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msg Entries
+-- ***********************************************************************
+-- Number Msg Entries: The number of messages that are contained within the packet
+
 gpw_bondspot_bonds_xdp_v6_8.number_msg_entries = {}
 
 -- Size: Number Msg Entries
@@ -636,12 +684,14 @@ gpw_bondspot_bonds_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset
   local value = gpw_bondspot_bonds_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.number_msg_entries, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.number_msg_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet including the 16 byte packet header
+
 gpw_bondspot_bonds_xdp_v6_8.packet_length = {}
 
 -- Size: Packet Length
@@ -662,12 +712,17 @@ gpw_bondspot_bonds_xdp_v6_8.packet_length.dissect = function(buffer, offset, pac
   local value = gpw_bondspot_bonds_xdp_v6_8.packet_length.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_length, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
+-- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
+-- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
+-- the last market data packet or packet sequence number reset packet
+
 gpw_bondspot_bonds_xdp_v6_8.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -688,12 +743,15 @@ gpw_bondspot_bonds_xdp_v6_8.packet_sequence_number.dissect = function(buffer, of
   local value = gpw_bondspot_bonds_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
+-- value, 501 for Market Data messages, for every feed the document specifies
+
 gpw_bondspot_bonds_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
@@ -718,12 +776,14 @@ gpw_bondspot_bonds_xdp_v6_8.packet_type.dissect = function(buffer, offset, packe
   local value = gpw_bondspot_bonds_xdp_v6_8.packet_type.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_type, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Indicates the value of the price depending on the indicator in field MessageIndicator
+
 gpw_bondspot_bonds_xdp_v6_8.price = {}
 
 -- Size: Price
@@ -744,12 +804,14 @@ gpw_bondspot_bonds_xdp_v6_8.price.dissect = function(buffer, offset, packet, par
   local value = gpw_bondspot_bonds_xdp_v6_8.price.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.price, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Applicable to the price
+
 gpw_bondspot_bonds_xdp_v6_8.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -770,12 +832,14 @@ gpw_bondspot_bonds_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, 
   local value = gpw_bondspot_bonds_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: For future use
+
 gpw_bondspot_bonds_xdp_v6_8.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -796,12 +860,14 @@ gpw_bondspot_bonds_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet
   local value = gpw_bondspot_bonds_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_bondspot_bonds_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: For future use
+
 gpw_bondspot_bonds_xdp_v6_8.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -822,12 +888,17 @@ gpw_bondspot_bonds_xdp_v6_8.reserved_3.dissect = function(buffer, offset, packet
   local value = gpw_bondspot_bonds_xdp_v6_8.reserved_3.parse(range):tohex(false, " ")
   local display = gpw_bondspot_bonds_xdp_v6_8.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
+-- trait represents, so the field carries no epoch and a reader resolves the absolute time against
+-- the Sunday preceding the capture
+
 gpw_bondspot_bonds_xdp_v6_8.send_time = {}
 
 -- Size: Send Time
@@ -848,12 +919,16 @@ gpw_bondspot_bonds_xdp_v6_8.send_time.dissect = function(buffer, offset, packet,
   local value = gpw_bondspot_bonds_xdp_v6_8.send_time.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.send_time, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Service Id
+-- ***********************************************************************
+-- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
+-- values are described in the XDP CDE Configuration document, a companion this specification does
+-- not reproduce, so no value set is declared here
+
 gpw_bondspot_bonds_xdp_v6_8.service_id = {}
 
 -- Size: Service Id
@@ -874,12 +949,14 @@ gpw_bondspot_bonds_xdp_v6_8.service_id.dissect = function(buffer, offset, packet
   local value = gpw_bondspot_bonds_xdp_v6_8.service_id.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.service_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.service_id, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: Settlement date (YYYYMMDD)
+
 gpw_bondspot_bonds_xdp_v6_8.settlement_date = {}
 
 -- Size: Settlement Date
@@ -901,12 +978,15 @@ gpw_bondspot_bonds_xdp_v6_8.settlement_date.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = gpw_bondspot_bonds_xdp_v6_8.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: This field specifies the sequence number assigned by the source system to this
+-- message
+
 gpw_bondspot_bonds_xdp_v6_8.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -927,12 +1007,14 @@ gpw_bondspot_bonds_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, pa
   local value = gpw_bondspot_bonds_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the message generation time
+
 gpw_bondspot_bonds_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
@@ -977,12 +1059,14 @@ gpw_bondspot_bonds_xdp_v6_8.source_time.dissect = function(buffer, offset, packe
   local value = gpw_bondspot_bonds_xdp_v6_8.source_time.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_time, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
+
 gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -1003,12 +1087,14 @@ gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, of
   local value = gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: UTP-MD proprietary identification of the instrument
+
 gpw_bondspot_bonds_xdp_v6_8.symbol_index = {}
 
 -- Size: Symbol Index
@@ -1029,12 +1115,14 @@ gpw_bondspot_bonds_xdp_v6_8.symbol_index.dissect = function(buffer, offset, pack
   local value = gpw_bondspot_bonds_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: The ID of the originating Exchange/System of the message
+
 gpw_bondspot_bonds_xdp_v6_8.system_id = {}
 
 -- Size: System Id
@@ -1061,12 +1149,15 @@ gpw_bondspot_bonds_xdp_v6_8.system_id.dissect = function(buffer, offset, packet,
   local value = gpw_bondspot_bonds_xdp_v6_8.system_id.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.system_id, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Number
+-- ***********************************************************************
+-- Trade Id Number: If the field "Message indicator" = 'T', it is the unique trade number for the
+-- given instrument during the given trading session
+
 gpw_bondspot_bonds_xdp_v6_8.trade_id_number = {}
 
 -- Size: Trade Id Number
@@ -1087,12 +1178,15 @@ gpw_bondspot_bonds_xdp_v6_8.trade_id_number.dissect = function(buffer, offset, p
   local value = gpw_bondspot_bonds_xdp_v6_8.trade_id_number.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.trade_id_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.trade_id_number, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.trade_id_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ytm
+-- ***********************************************************************
+-- Ytm: Indicates the values of the Yield To Maturity depending on the indicator in field
+-- MessageIndicator
+
 gpw_bondspot_bonds_xdp_v6_8.ytm = {}
 
 -- Size: Ytm
@@ -1113,12 +1207,14 @@ gpw_bondspot_bonds_xdp_v6_8.ytm.dissect = function(buffer, offset, packet, paren
   local value = gpw_bondspot_bonds_xdp_v6_8.ytm.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.ytm, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Ytm Scale Code
+-- ***********************************************************************
+-- Ytm Scale Code: Applicable to the YTM
+
 gpw_bondspot_bonds_xdp_v6_8.ytm_scale_code = {}
 
 -- Size: Ytm Scale Code
@@ -1139,7 +1235,7 @@ gpw_bondspot_bonds_xdp_v6_8.ytm_scale_code.dissect = function(buffer, offset, pa
   local value = gpw_bondspot_bonds_xdp_v6_8.ytm_scale_code.parse(range)
   local display = gpw_bondspot_bonds_xdp_v6_8.ytm_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.ytm_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.ytm_scale_code, range, value, display)
 
   return offset + length, value
 end
@@ -1149,7 +1245,10 @@ end
 -- Dissect Gpw BondSpot Bonds Xdp 6.8
 -----------------------------------------------------------------------
 
--- Yield To Maturity Message
+-- ***********************************************************************
+-- Yield To Maturity Message: This message informs about the values of particular types of yield to
+-- maturity (YTM)
+
 gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message = {}
 
 -- Size: Yield To Maturity Message
@@ -1235,12 +1334,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.yield_to_maturity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.yield_to_maturity_message, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1249,7 +1348,10 @@ gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message.dissect = function(buffer,
   end
 end
 
--- Interest For Settlement Day Message
+-- ***********************************************************************
+-- Interest For Settlement Day Message: This message informs about the interest for settlement day
+-- for bonds and mortgage-backed bonds
+
 gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message = {}
 
 -- Size: Interest For Settlement Day Message
@@ -1319,12 +1421,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest_for_settlement_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.interest_for_settlement_day_message, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1333,7 +1435,9 @@ gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message.dissect = functi
   end
 end
 
--- Accrued Interest Group
+-- ***********************************************************************
+-- Accrued Interest Group: Group repeated 31 times, the combination Date / Accrued Interest
+
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group = {}
 
 -- Size: Accrued Interest Group
@@ -1352,8 +1456,8 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.fields = function(buffer, off
 
   -- Implicit Accrued Interest Group Index
   if accrued_interest_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_group_index, accrued_interest_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_group_index, accrued_interest_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Date: Binary Int.
@@ -1369,12 +1473,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.dissect = function(buffer, offset, packet, parent, accrued_interest_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_group, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.fields(buffer, offset, packet, parent, accrued_interest_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1383,7 +1487,10 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.dissect = function(buffer, of
   end
 end
 
--- Accrued Interest Message
+-- ***********************************************************************
+-- Accrued Interest Message: This message informs about the accrued interest for bonds and mortgage-
+-- backed bonds
+
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message = {}
 
 -- Size: Accrued Interest Message
@@ -1447,12 +1554,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.accrued_interest_message, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1461,7 +1568,9 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message.dissect = function(buffer, 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_bondspot_bonds_xdp_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -1481,7 +1590,9 @@ gpw_bondspot_bonds_xdp_v6_8.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 gpw_bondspot_bonds_xdp_v6_8.message_header = {}
 
 -- Size: Message Header
@@ -1511,12 +1622,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_header, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1525,7 +1636,9 @@ gpw_bondspot_bonds_xdp_v6_8.message_header.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_bondspot_bonds_xdp_v6_8.message = {}
 
 -- Display: Message
@@ -1539,8 +1652,8 @@ gpw_bondspot_bonds_xdp_v6_8.message.fields = function(buffer, offset, packet, pa
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1564,16 +1677,16 @@ gpw_bondspot_bonds_xdp_v6_8.message.dissect = function(buffer, offset, packet, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(gpw_bondspot_bonds_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_gpw_bondspot_bonds_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_gpw_bondspot_bonds_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = gpw_bondspot_bonds_xdp_v6_8.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1589,7 +1702,9 @@ gpw_bondspot_bonds_xdp_v6_8.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 gpw_bondspot_bonds_xdp_v6_8.message_buffer = {}
 
 -- Size: Message Buffer
@@ -1654,12 +1769,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.message_buffer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1668,7 +1783,10 @@ gpw_bondspot_bonds_xdp_v6_8.message_buffer.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: All messages are preceded by a common packet header format, which section 1.1
+-- states for every Market Information message
+
 gpw_bondspot_bonds_xdp_v6_8.packet_header = {}
 
 -- Size: Packet Header
@@ -1718,12 +1836,12 @@ end
 gpw_bondspot_bonds_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8.fields.packet_header, buffer(offset, 0))
     local index = gpw_bondspot_bonds_xdp_v6_8.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_bondspot_bonds_xdp_v6_8.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1732,7 +1850,9 @@ gpw_bondspot_bonds_xdp_v6_8.packet_header.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Xdp Udp Packet
+
 gpw_bondspot_bonds_xdp_v6_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -1786,7 +1906,7 @@ function omi_gpw_bondspot_bonds_xdp_v6_8.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_gpw_bondspot_bonds_xdp_v6_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_bondspot_bonds_xdp_v6_8, buffer(), omi_gpw_bondspot_bonds_xdp_v6_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_bondspot_bonds_xdp_v6_8, buffer(), omi_gpw_bondspot_bonds_xdp_v6_8.description, "("..buffer:len().." Bytes)")
   return gpw_bondspot_bonds_xdp_v6_8.packet.dissect(buffer, packet, protocol)
 end
 

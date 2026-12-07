@@ -148,6 +148,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -164,7 +178,10 @@ end
 -- Cboe TitaniumConsolidated Indices Cgif 1.4.16 Fields
 -----------------------------------------------------------------------
 
--- Agent Classification
+-- ***********************************************************************
+-- Agent Classification: Originating source of the index. blank = Not Specified, CO = Cboe, CC =
+-- Cboe Custom, MS = Morningstar, TP = Third-party, MC = Morningstar Customer.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.agent_classification = {}
 
 -- Size: Agent Classification
@@ -204,12 +221,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.agent_classification.dissect = fu
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.agent_classification.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.agent_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.agent_classification, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.agent_classification, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Byte Length
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.byte_length = {}
 
 -- Size: Byte Length
@@ -230,12 +249,16 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.byte_length.dissect = function(bu
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.byte_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.byte_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.byte_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.byte_length, range, value, display)
 
   return offset + length, value
 end
 
--- Channel
+-- ***********************************************************************
+-- Channel: Channel name. MAIN = Cboe Global Indices Feed Main, CGI = Strategy/Benchmark/Custom
+-- Indices, MSCI = MSCI, INAV = Intraday Net Asset Values, FTSE = FTSE Russell, MSTAR = Morningstar,
+-- CCCY = Crypto Currency.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel = {}
 
 -- Display: Channel
@@ -249,12 +272,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel.dissect = function(buffer
   local value = range:string()
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channel, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channel, range, value, display)
 
   return offset + size, value
 end
 
--- Channel Length
+-- ***********************************************************************
+-- Channel Length: Length in bytes of the Channel that follows.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel_length = {}
 
 -- Size: Channel Length
@@ -275,12 +300,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel_length.dissect = function
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.channel_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channel_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channel_length, range, value, display)
 
   return offset + length, value
 end
 
--- Current Record Number
+-- ***********************************************************************
+-- Current Record Number: Clients should begin capturing data beginning at 1.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.current_record_number = {}
 
 -- Size: Current Record Number
@@ -301,12 +328,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.current_record_number.dissect = f
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.current_record_number.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.current_record_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.current_record_number, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.current_record_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Date Chars
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.date_chars = {}
 
 -- Size: Date Chars
@@ -327,12 +356,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.date_chars.dissect = function(buf
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.date_chars.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.date_chars.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.date_chars, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.date_chars, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of the index. Variable length.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.description = {}
 
 -- Display: Description
@@ -346,12 +377,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.description.dissect = function(bu
   local value = range:string()
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.description.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.description, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.description, range, value, display)
 
   return offset + size, value
 end
 
--- Description Length
+-- ***********************************************************************
+-- Description Length: Length in bytes of the Description that follows.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.description_length = {}
 
 -- Size: Description Length
@@ -372,12 +405,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.description_length.dissect = func
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.description_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.description_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.description_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.description_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Effective Business Date Chars
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date_chars = {}
 
 -- Size: Effective Business Date Chars
@@ -399,12 +434,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date_chars.dis
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date_chars.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.effective_business_date_chars, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.effective_business_date_chars, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exponent
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.exponent = {}
 
 -- Size: Exponent
@@ -425,12 +462,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.exponent.dissect = function(buffe
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.exponent.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.exponent, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.exponent, range, value, display)
 
   return offset + length, value
 end
 
--- First Msg Seq Num
+-- ***********************************************************************
+-- First Msg Seq Num: The sequence number on the first message in this packet.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.first_msg_seq_num = {}
 
 -- Size: First Msg Seq Num
@@ -451,12 +490,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.first_msg_seq_num.dissect = funct
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.first_msg_seq_num.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.first_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.first_msg_seq_num, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.first_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Index Status
+-- ***********************************************************************
+-- Index Status: Status of the index value. N = Normal, I = Indicative.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_status = {}
 
 -- Size: Index Status
@@ -482,12 +523,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_status.dissect = function(b
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_status.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_status, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the packet including this length field and the version. 2 byte length.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.length = {}
 
 -- Size: Length
@@ -508,12 +551,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.length.dissect = function(buffer,
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mantissa
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.mantissa = {}
 
 -- Size: Mantissa
@@ -534,12 +579,15 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.mantissa.dissect = function(buffe
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.mantissa.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.mantissa, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Market Data Entry Type. 0 = Bid, 1 = Ask, 3 = Index Value, 5 = Close Value, 6 =
+-- Settlement / EDSP Price.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -568,12 +616,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_type.dissect = function(
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: The length of this message including the 2 bytes for this length field.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_length = {}
 
 -- Size: Message Length
@@ -594,12 +644,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_length.dissect = function
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: FIX-compliant market data message type. May be shared across templates.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_type = {}
 
 -- Size: Message Type
@@ -626,12 +678,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_type.dissect = function(b
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: Consecutively increasing sequence number on each message.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -652,12 +706,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.msg_seq_num.dissect = function(bu
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.msg_seq_num.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Channels
+-- ***********************************************************************
+-- No Channels: Number of Channels in this message.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_channels = {}
 
 -- Size: No Channels
@@ -678,12 +734,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_channels.dissect = function(bu
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_channels.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_channels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.no_channels, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.no_channels, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of MDEntries in this message. Will not exceed 255.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -704,12 +762,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_md_entries.dissect = function(
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_md_entries.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Messages
+-- ***********************************************************************
+-- Number Of Messages: The number of messages in this packet.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.number_of_messages = {}
 
 -- Size: Number Of Messages
@@ -730,12 +790,15 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.number_of_messages.dissect = func
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.number_of_messages.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.number_of_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.number_of_messages, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.number_of_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: The time the packet was sent. Millisecond timestamp from midnight January 1, 1970
+-- UTC.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.sending_time = {}
 
 -- Size: Sending Time
@@ -756,12 +819,15 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.sending_time.dissect = function(b
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of index. 1 = Active (loaded and a business day), 2 = Inactive (loaded and not a
+-- business day), 3 = Deleted (no longer distributed; removed from the feed after 30 days).
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.status = {}
 
 -- Size: Status
@@ -788,12 +854,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.status.dissect = function(buffer,
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.status.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Summary Type
+-- ***********************************************************************
+-- Summary Type: Type of summary message.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.summary_type = {}
 
 -- Size: Summary Type
@@ -819,12 +887,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.summary_type.dissect = function(b
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.summary_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.summary_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.summary_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.summary_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Chars
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_chars = {}
 
 -- Display: Symbol Chars
@@ -838,12 +908,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_chars.dissect = function(b
   local value = range:string()
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_chars.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol_chars, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol_chars, range, value, display)
 
   return offset + size, value
 end
 
--- Symbol Length
+-- ***********************************************************************
+-- Symbol Length: Byte Length
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_length = {}
 
 -- Size: Symbol Length
@@ -864,12 +936,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_length.dissect = function(
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol_length, range, value, display)
 
   return offset + length, value
 end
 
--- Template ID
+-- ***********************************************************************
+-- Template ID: Template identifier used for decoding the message structure.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.template_id = {}
 
 -- Size: Template ID
@@ -909,12 +983,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.template_id.dissect = function(bu
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.template_id.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.template_id, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Records
+-- ***********************************************************************
+-- Total Number Of Records: Total number of updates within loop.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.total_number_of_records = {}
 
 -- Size: Total Number Of Records
@@ -935,12 +1011,15 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.total_number_of_records.dissect =
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.total_number_of_records.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.total_number_of_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.total_number_of_records, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.total_number_of_records, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Time that data was calculated or produced from client. Applies only to this
+-- message within the packet.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.transact_time = {}
 
 -- Size: Transact Time
@@ -961,12 +1040,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.transact_time.dissect = function(
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version associated with the contents and format of this header. Currently 1.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.version = {}
 
 -- Size: Version
@@ -987,7 +1068,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.version.dissect = function(buffer
   local value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.version.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.version, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -997,7 +1078,10 @@ end
 -- Dissect Cboe TitaniumConsolidated Indices Cgif 1.4.16
 -----------------------------------------------------------------------
 
--- Channels
+-- ***********************************************************************
+-- Channels: One entry in a repeating Channels group. Repeats NoChannels times within the containing
+-- message.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels = {}
 
 -- Calculate size of: Channels
@@ -1023,8 +1107,8 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels.fields = function(buffer
 
   -- Implicit Channels Index
   if channels_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channels_index, channels_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channels_index, channels_index)
+    tree.set_generated(iteration)
   end
 
   -- Channel Length: length
@@ -1040,12 +1124,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels.dissect = function(buffer, offset, packet, parent, channels_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channels, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.channels, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels.fields(buffer, offset, packet, parent, channels_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1054,7 +1138,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.channels.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Date
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.date = {}
 
 -- Size: Date
@@ -1084,12 +1170,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.date, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.date, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1098,7 +1184,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.date.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Symbol
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol = {}
 
 -- Calculate size of: Symbol
@@ -1135,12 +1223,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.symbol, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1149,7 +1237,11 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.symbol.dissect = function(buffer,
   end
 end
 
--- Index Definition Message
+-- ***********************************************************************
+-- Index Definition Message: Index Definition message published for every index within each cycle.
+-- Contains index information including current status, channel name, current trading date, data
+-- source, and description. Published on the Cboe Global Indices Definition Feed (CGIDF).
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_definition_message = {}
 
 -- Calculate size of: Index Definition Message
@@ -1231,12 +1323,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_definition_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1245,7 +1337,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_definition_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Md Entry Px
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -1282,12 +1376,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_px.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entry_px, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entry_px, buffer(offset, 0))
     local index, value = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_px.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_px.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1296,7 +1390,10 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entry_px.dissect = function(bu
   end
 end
 
--- Md Entries
+-- ***********************************************************************
+-- Md Entries: One entry in a repeating MDEntries group. Repeats NoMDEntries times within the
+-- containing message.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries = {}
 
 -- Size: Md Entries
@@ -1315,8 +1412,8 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries.fields = function(buff
 
   -- Implicit Md Entries Index
   if md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entries_index, md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entries_index, md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: single byte string
@@ -1332,12 +1429,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries.dissect = function(buffer, offset, packet, parent, md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.md_entries, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries.fields(buffer, offset, packet, parent, md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1346,7 +1443,11 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.md_entries.dissect = function(buf
   end
 end
 
--- Index Value With Status Message
+-- ***********************************************************************
+-- Index Value With Status Message: Index Value With Status message contains the values associated
+-- with a calculated index along with a status describing whether the value is indicative or not.
+-- Valid entry types include close and settlement markers.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_with_status_message = {}
 
 -- Calculate size of: Index Value With Status Message
@@ -1396,12 +1497,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_with_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_value_with_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_value_with_status_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_with_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_with_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1410,7 +1511,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_with_status_message.d
   end
 end
 
+-- ***********************************************************************
 -- Effective Business Date
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date = {}
 
 -- Size: Effective Business Date
@@ -1440,12 +1543,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.effective_business_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.effective_business_date, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1454,7 +1557,10 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.effective_business_date.dissect =
   end
 end
 
--- Index Summary Message
+-- ***********************************************************************
+-- Index Summary Message: Index Summary message containing values associated with start or end of
+-- day. Includes an effective business date for reference.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_summary_message = {}
 
 -- Calculate size of: Index Summary Message
@@ -1514,12 +1620,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_summary_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1528,7 +1634,10 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_summary_message.dissect = f
   end
 end
 
--- Contributor Value Message
+-- ***********************************************************************
+-- Contributor Value Message: Contributor Value message containing values associated with a given
+-- symbol or index, transmitted when received by Cboe.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.contributor_value_message = {}
 
 -- Calculate size of: Contributor Value Message
@@ -1578,12 +1687,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.contributor_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.contributor_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.contributor_value_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.contributor_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.contributor_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1592,7 +1701,10 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.contributor_value_message.dissect
   end
 end
 
--- Index Value Message
+-- ***********************************************************************
+-- Index Value Message: Index Value message containing values associated with a calculated index.
+-- May include Index Value, Bid, and Ask MDEntries.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_message = {}
 
 -- Calculate size of: Index Value Message
@@ -1637,12 +1749,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.index_value_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1651,7 +1763,10 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.index_value_message.dissect = fun
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Heartbeat / line integrity message transmitted every 5 seconds. Contains only
+-- the standard message header (MessageType "0").
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1668,7 +1783,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.heartbeat_message.dissect = funct
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.payload = {}
 
 -- Dissect: Payload
@@ -1701,7 +1818,12 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.payload.dissect = function(buffer
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Cgif Message Header common to all messages. Per spec section "Message Header":
+-- Length + Template ID + MessageType + MsgSeqNum, 8 bytes total. Template ID drives payload
+-- dispatch; MessageType is per-spec FIX-compliant market data type (may be shared across
+-- templates); MsgSeqNum is the per-channel monotonic sequence number.
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_header = {}
 
 -- Size: Message Header
@@ -1739,12 +1861,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1753,7 +1875,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message_header.dissect = function
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Cgif Message containing message header and payload
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.message = {}
 
 -- Display: Message
@@ -1767,14 +1891,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message.fields = function(buffer,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 4 fields
@@ -1798,16 +1922,16 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cboe_titaniumconsolidated_indices_cgif_v1_4_16.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1823,7 +1947,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.message.dissect = function(buffer
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Cgif packet header appearing once at the beginning of each packet
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_header = {}
 
 -- Size: Packet Header
@@ -1868,12 +1994,12 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.fields.packet_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1882,7 +2008,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet_header.dissect = function(
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Cgif Udp Packet
+
 cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet = {}
 
 -- Verify required size of Udp packet
@@ -1928,7 +2056,7 @@ function omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.dissector(buffer, pa
   packet.cols.protocol = omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16, buffer(), omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16, buffer(), omi_cboe_titaniumconsolidated_indices_cgif_v1_4_16.description, "("..buffer:len().." Bytes)")
   return cboe_titaniumconsolidated_indices_cgif_v1_4_16.packet.dissect(buffer, packet, protocol)
 end
 

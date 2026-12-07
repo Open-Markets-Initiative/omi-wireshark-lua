@@ -285,6 +285,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -380,7 +394,9 @@ end
 -- Lseg Turquoise Recovery Gtp 24.4 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Agency Cross Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.agency_cross_indicator = {}
 
 -- Size: Agency Cross Indicator
@@ -420,12 +436,14 @@ lseg_turquoise_recovery_gtp_v24_4.agency_cross_indicator.dissect = function(buff
     display = "Agency Cross Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.agency_cross_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.agency_cross_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Algorithmic Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.algorithmic_indicator = {}
 
 -- Size: Algorithmic Indicator
@@ -468,12 +486,14 @@ lseg_turquoise_recovery_gtp_v24_4.algorithmic_indicator.dissect = function(buffe
     display = "Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.auction_type = {}
 
 -- Size: Auction Type
@@ -513,12 +533,14 @@ lseg_turquoise_recovery_gtp_v24_4.auction_type.dissect = function(buffer, offset
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Price
+-- ***********************************************************************
+-- Best Closing Ask Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price = {}
 
 -- Size: Best Closing Ask Price
@@ -542,12 +564,14 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_ask_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Size
+-- ***********************************************************************
+-- Best Closing Ask Size: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size = {}
 
 -- Size: Best Closing Ask Size
@@ -574,12 +598,14 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size.dissect = function(buffe
   local value = lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_ask_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Price
+-- ***********************************************************************
+-- Best Closing Bid Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price = {}
 
 -- Size: Best Closing Bid Price
@@ -603,12 +629,14 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_bid_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Size
+-- ***********************************************************************
+-- Best Closing Bid Size: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size = {}
 
 -- Size: Best Closing Bid Size
@@ -635,12 +663,14 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size.dissect = function(buffe
   local value = lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_bid_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.best_closing_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Limit Price
+-- ***********************************************************************
+-- Bid Limit Price: Price of the best buy limit order
+
 lseg_turquoise_recovery_gtp_v24_4.bid_limit_price = {}
 
 -- Size: Bid Limit Price
@@ -664,12 +694,14 @@ lseg_turquoise_recovery_gtp_v24_4.bid_limit_price.dissect = function(buffer, off
   local value = lseg_turquoise_recovery_gtp_v24_4.bid_limit_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.bid_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_limit_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Limit Size
+-- ***********************************************************************
+-- Bid Limit Size: Aggregated size of all orders at the best buy limit price.
+
 lseg_turquoise_recovery_gtp_v24_4.bid_limit_size = {}
 
 -- Size: Bid Limit Size
@@ -696,12 +728,15 @@ lseg_turquoise_recovery_gtp_v24_4.bid_limit_size.dissect = function(buffer, offs
   local value = lseg_turquoise_recovery_gtp_v24_4.bid_limit_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.bid_limit_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_limit_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_limit_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Market Size
+-- ***********************************************************************
+-- Bid Market Size: Aggregated size of all bid market orders. Value will be 0 if there are no market
+-- orders.
+
 lseg_turquoise_recovery_gtp_v24_4.bid_market_size = {}
 
 -- Size: Bid Market Size
@@ -728,12 +763,14 @@ lseg_turquoise_recovery_gtp_v24_4.bid_market_size.dissect = function(buffer, off
   local value = lseg_turquoise_recovery_gtp_v24_4.bid_market_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.bid_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_market_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Type
+-- ***********************************************************************
+-- Clearing Type: Indicates the settlement mode of the security.
+
 lseg_turquoise_recovery_gtp_v24_4.clearing_type = {}
 
 -- Size: Clearing Type
@@ -759,12 +796,14 @@ lseg_turquoise_recovery_gtp_v24_4.clearing_type.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.clearing_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.clearing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.clearing_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.clearing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Indicator
+-- ***********************************************************************
+-- Closing Price Indicator: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.closing_price_indicator = {}
 
 -- Size: Closing Price Indicator
@@ -800,12 +839,15 @@ lseg_turquoise_recovery_gtp_v24_4.closing_price_indicator.dissect = function(buf
     display = "Closing Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.closing_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.closing_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
+-- This will be zero if Status is not 'A'.
+
 lseg_turquoise_recovery_gtp_v24_4.count = {}
 
 -- Size: Count
@@ -826,12 +868,14 @@ lseg_turquoise_recovery_gtp_v24_4.count.dissect = function(buffer, offset, packe
   local value = lseg_turquoise_recovery_gtp_v24_4.count.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.count, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Country Of Register
+-- ***********************************************************************
+-- Country Of Register: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.country_of_register = {}
 
 -- Size: Country Of Register
@@ -859,12 +903,14 @@ lseg_turquoise_recovery_gtp_v24_4.country_of_register.dissect = function(buffer,
     display = "Country Of Register: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.country_of_register, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.country_of_register, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: The unique ID of the BTF Order.
+
 lseg_turquoise_recovery_gtp_v24_4.cross_id = {}
 
 -- Size: Cross Id
@@ -892,12 +938,14 @@ lseg_turquoise_recovery_gtp_v24_4.cross_id.dissect = function(buffer, offset, pa
     display = "Cross Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.cross_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The type of the BTF Order:
+
 lseg_turquoise_recovery_gtp_v24_4.cross_type = {}
 
 -- Size: Cross Type
@@ -923,12 +971,14 @@ lseg_turquoise_recovery_gtp_v24_4.cross_type.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.cross_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.cross_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency code as per ISO 4217.
+
 lseg_turquoise_recovery_gtp_v24_4.currency = {}
 
 -- Size: Currency
@@ -956,12 +1006,14 @@ lseg_turquoise_recovery_gtp_v24_4.currency.dissect = function(buffer, offset, pa
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Deferral Enrichment Type
+-- ***********************************************************************
+-- Deferral Enrichment Type: Deferral/ Enrichment Type
+
 lseg_turquoise_recovery_gtp_v24_4.deferral_enrichment_type = {}
 
 -- Size: Deferral Enrichment Type
@@ -997,12 +1049,14 @@ lseg_turquoise_recovery_gtp_v24_4.deferral_enrichment_type.dissect = function(bu
     display = "Deferral Enrichment Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.deferral_enrichment_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.deferral_enrichment_type, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of the instrument.
+
 lseg_turquoise_recovery_gtp_v24_4.description = {}
 
 -- Size: Description
@@ -1030,12 +1084,14 @@ lseg_turquoise_recovery_gtp_v24_4.description.dissect = function(buffer, offset,
     display = "Description: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.description, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.description, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Duplicative Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.duplicative_indicator = {}
 
 -- Size: Duplicative Indicator
@@ -1075,12 +1131,14 @@ lseg_turquoise_recovery_gtp_v24_4.duplicative_indicator.dissect = function(buffe
     display = "Duplicative Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.duplicative_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -1104,12 +1162,14 @@ lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.dissect = f
   local value = lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Reference Price
+-- ***********************************************************************
+-- Dynamic Reference Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price = {}
 
 -- Size: Dynamic Reference Price
@@ -1133,12 +1193,14 @@ lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price.dissect = function(buf
   local value = lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.dynamic_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.dynamic_reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 lseg_turquoise_recovery_gtp_v24_4.event_code = {}
 
 -- Size: Event Code
@@ -1181,12 +1243,14 @@ lseg_turquoise_recovery_gtp_v24_4.event_code.dissect = function(buffer, offset, 
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Marker Code
+-- ***********************************************************************
+-- Ex Marker Code: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.ex_marker_code = {}
 
 -- Size: Ex Marker Code
@@ -1214,12 +1278,14 @@ lseg_turquoise_recovery_gtp_v24_4.ex_marker_code.dissect = function(buffer, offs
     display = "Ex Marker Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.ex_marker_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.ex_marker_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Market Size
+-- ***********************************************************************
+-- Exchange Market Size: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.exchange_market_size = {}
 
 -- Size: Exchange Market Size
@@ -1240,12 +1306,14 @@ lseg_turquoise_recovery_gtp_v24_4.exchange_market_size.dissect = function(buffer
   local value = lseg_turquoise_recovery_gtp_v24_4.exchange_market_size.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.exchange_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.exchange_market_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.exchange_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Size
+-- ***********************************************************************
+-- Executed Size: Total executed quantity.
+
 lseg_turquoise_recovery_gtp_v24_4.executed_size = {}
 
 -- Size: Executed Size
@@ -1272,12 +1340,14 @@ lseg_turquoise_recovery_gtp_v24_4.executed_size.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.executed_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.executed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.executed_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.executed_size, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1309,12 +1379,14 @@ lseg_turquoise_recovery_gtp_v24_4.expiration_date.dissect = function(buffer, off
     display = "Expiration Date: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fifth Reserved 8
+-- ***********************************************************************
+-- Fifth Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8 = {}
 
 -- Size: Fifth Reserved 8
@@ -1335,12 +1407,14 @@ lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade High
+-- ***********************************************************************
+-- Fifty Two Week Trade High: 52-week high price of all trades.
+
 lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high = {}
 
 -- Size: Fifty Two Week Trade High
@@ -1364,12 +1438,14 @@ lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high.dissect = function(b
   local value = lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifty_two_week_trade_high, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifty_two_week_trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade Low
+-- ***********************************************************************
+-- Fifty Two Week Trade Low: 52-week low price of all trades.
+
 lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low = {}
 
 -- Size: Fifty Two Week Trade Low
@@ -1393,12 +1469,14 @@ lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low.dissect = function(bu
   local value = lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifty_two_week_trade_low, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.fifty_two_week_trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- First Reserved 1
+-- ***********************************************************************
+-- First Reserved 1: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.first_reserved_1 = {}
 
 -- Size: First Reserved 1
@@ -1419,12 +1497,14 @@ lseg_turquoise_recovery_gtp_v24_4.first_reserved_1.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.first_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.first_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.first_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.first_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 1
+-- ***********************************************************************
+-- Fourth Reserved 1: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1 = {}
 
 -- Size: Fourth Reserved 1
@@ -1445,12 +1525,14 @@ lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.fourth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.fourth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -1471,12 +1553,14 @@ lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
+
 lseg_turquoise_recovery_gtp_v24_4.group_id = {}
 
 -- Size: Group Id
@@ -1504,12 +1588,15 @@ lseg_turquoise_recovery_gtp_v24_4.group_id.dissect = function(buffer, offset, pa
     display = "Group Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.group_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Hidden Execution Indicator
+-- ***********************************************************************
+-- Hidden Execution Indicator: For Turquoise Lit Order Book, 1[2] will be sent for execution of
+-- visible[hidden] quantities. For Turquoise Plato Order Book, it will always be set to 2 (Hidden).
+
 lseg_turquoise_recovery_gtp_v24_4.hidden_execution_indicator = {}
 
 -- Size: Hidden Execution Indicator
@@ -1536,12 +1623,14 @@ lseg_turquoise_recovery_gtp_v24_4.hidden_execution_indicator.dissect = function(
   local value = lseg_turquoise_recovery_gtp_v24_4.hidden_execution_indicator.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.hidden_execution_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.hidden_execution_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.hidden_execution_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Paired Size
+-- ***********************************************************************
+-- Iau Paired Size: Quantity to be matched at the last reported indicative price.
+
 lseg_turquoise_recovery_gtp_v24_4.iau_paired_size = {}
 
 -- Size: Iau Paired Size
@@ -1568,12 +1657,14 @@ lseg_turquoise_recovery_gtp_v24_4.iau_paired_size.dissect = function(buffer, off
   local value = lseg_turquoise_recovery_gtp_v24_4.iau_paired_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.iau_paired_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.iau_paired_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.iau_paired_size, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Price
+-- ***********************************************************************
+-- Iau Price: Contains the last reported Indicative Auction Crossing Price.
+
 lseg_turquoise_recovery_gtp_v24_4.iau_price = {}
 
 -- Size: Iau Price
@@ -1597,12 +1688,14 @@ lseg_turquoise_recovery_gtp_v24_4.iau_price.dissect = function(buffer, offset, p
   local value = lseg_turquoise_recovery_gtp_v24_4.iau_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.iau_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.iau_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.iau_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -1638,12 +1731,14 @@ lseg_turquoise_recovery_gtp_v24_4.imbalance_direction.dissect = function(buffer,
     display = "Imbalance Direction: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -1670,12 +1765,14 @@ lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity.dissect = function(buffer, 
   local value = lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
+
 lseg_turquoise_recovery_gtp_v24_4.instrument = {}
 
 -- Size: Instrument
@@ -1696,12 +1793,14 @@ lseg_turquoise_recovery_gtp_v24_4.instrument.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.instrument.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Identification Code
+-- ***********************************************************************
+-- Instrument Identification Code: Instrument identification number (ISIN code).
+
 lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code = {}
 
 -- Size: Instrument Identification Code
@@ -1729,12 +1828,14 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code.dissect = funct
     display = "Instrument Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_identification_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Identification Code Type
+
 lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code_type = {}
 
 -- Size: Instrument Identification Code Type
@@ -1762,12 +1863,14 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code_type.dissect = 
     display = "Instrument Identification Code Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_identification_code_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_identification_code_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code of the instrument.
+
 lseg_turquoise_recovery_gtp_v24_4.isin = {}
 
 -- Size: Isin
@@ -1795,12 +1898,15 @@ lseg_turquoise_recovery_gtp_v24_4.isin.dissect = function(buffer, offset, packet
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session
+-- ***********************************************************************
+-- Last Price In Preceding Session: Last execution price in a session prior to the current trading
+-- day.
+
 lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session = {}
 
 -- Size: Last Price In Preceding Session
@@ -1824,12 +1930,15 @@ lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session.dissect = func
   local value = lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_price_in_preceding_session, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_price_in_preceding_session, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session Date
+-- ***********************************************************************
+-- Last Price In Preceding Session Date: Last execution date in a session prior to the current
+-- trading day.
+
 lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session_date = {}
 
 -- Size: Last Price In Preceding Session Date
@@ -1861,12 +1970,15 @@ lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session_date.dissect =
     display = "Last Price In Preceding Session Date: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_price_in_preceding_session_date, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_price_in_preceding_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
+-- have taken place the value '0' will be populated.
+
 lseg_turquoise_recovery_gtp_v24_4.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -1890,12 +2002,15 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_price.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.last_trade_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Quantity
+-- ***********************************************************************
+-- Last Trade Quantity: Executed quantity of the trade which set the Last Trade Price. If no
+-- relevant trades have taken place the value '0' will be populated.
+
 lseg_turquoise_recovery_gtp_v24_4.last_trade_quantity = {}
 
 -- Size: Last Trade Quantity
@@ -1922,12 +2037,15 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_quantity.dissect = function(buffer,
   local value = lseg_turquoise_recovery_gtp_v24_4.last_trade_quantity.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_trade_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.last_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Transaction time of the trade which set the Last Trade Price. If no relevant
+-- trades have taken place the value '0' will be populated.
+
 lseg_turquoise_recovery_gtp_v24_4.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -1948,12 +2066,14 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_time.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_turquoise_recovery_gtp_v24_4.length = {}
 
 -- Size: Length
@@ -1974,12 +2094,14 @@ lseg_turquoise_recovery_gtp_v24_4.length.dissect = function(buffer, offset, pack
   local value = lseg_turquoise_recovery_gtp_v24_4.length.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing End Date
+-- ***********************************************************************
+-- Listing End Date: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.listing_end_date = {}
 
 -- Size: Listing End Date
@@ -2011,12 +2133,14 @@ lseg_turquoise_recovery_gtp_v24_4.listing_end_date.dissect = function(buffer, of
     display = "Listing End Date: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.listing_end_date, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.listing_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Start Date
+-- ***********************************************************************
+-- Listing Start Date: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.listing_start_date = {}
 
 -- Size: Listing Start Date
@@ -2048,12 +2172,14 @@ lseg_turquoise_recovery_gtp_v24_4.listing_start_date.dissect = function(buffer, 
     display = "Listing Start Date: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.listing_start_date, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.listing_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request.
+
 lseg_turquoise_recovery_gtp_v24_4.login_status = {}
 
 -- Size: Login Status
@@ -2111,12 +2237,14 @@ lseg_turquoise_recovery_gtp_v24_4.login_status.dissect = function(buffer, offset
     display = "Login Status: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Closing Price Flag
+
 lseg_turquoise_recovery_gtp_v24_4.market_closing_price_flag = {}
 
 -- Size: Market Closing Price Flag
@@ -2144,12 +2272,14 @@ lseg_turquoise_recovery_gtp_v24_4.market_closing_price_flag.dissect = function(b
     display = "Market Closing Price Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_closing_price_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_closing_price_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_turquoise_recovery_gtp_v24_4.market_data_group = {}
 
 -- Size: Market Data Group
@@ -2170,12 +2300,14 @@ lseg_turquoise_recovery_gtp_v24_4.market_data_group.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.market_data_group.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Mechanism
+
 lseg_turquoise_recovery_gtp_v24_4.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -2221,12 +2353,14 @@ lseg_turquoise_recovery_gtp_v24_4.market_mechanism.dissect = function(buffer, of
     display = "Market Mechanism: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_turquoise_recovery_gtp_v24_4.message_count = {}
 
 -- Size: Message Count
@@ -2247,12 +2381,14 @@ lseg_turquoise_recovery_gtp_v24_4.message_count.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.message_count.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_turquoise_recovery_gtp_v24_4.message_length = {}
 
 -- Size: Message Length
@@ -2273,12 +2409,14 @@ lseg_turquoise_recovery_gtp_v24_4.message_length.dissect = function(buffer, offs
   local value = lseg_turquoise_recovery_gtp_v24_4.message_length.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_turquoise_recovery_gtp_v24_4.message_type = {}
 
 -- Size: Message Type
@@ -2348,12 +2486,14 @@ lseg_turquoise_recovery_gtp_v24_4.message_type.dissect = function(buffer, offset
   local value = lseg_turquoise_recovery_gtp_v24_4.message_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mi Fid Price
+-- ***********************************************************************
+-- Mi Fid Price: MiFID compliant Price field populated using executed price.
+
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_price = {}
 
 -- Size: Mi Fid Price
@@ -2380,25 +2520,27 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_price.dissect = function(buffer, offset
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: No Value")
+    tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, "Mi Fid Price: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_recovery_gtp_v24_4.experts.not_a_number, "Mi Fid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_recovery_gtp_v24_4.mi_fid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mi Fid Quantity
+-- ***********************************************************************
+-- Mi Fid Quantity: Number of units of the financial instrument. {DECIMAL-18/17}
+
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_quantity = {}
 
 -- Size: Mi Fid Quantity
@@ -2425,25 +2567,28 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_quantity.dissect = function(buffer, off
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: No Value")
+    tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_recovery_gtp_v24_4.experts.not_a_number, "Mi Fid Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_recovery_gtp_v24_4.mi_fid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Lot Minimum Execution Size
+-- ***********************************************************************
+-- Minimum Lot Minimum Execution Size: Indicates the minimum quantity or nominal value tradable on
+-- the market for a security.
+
 lseg_turquoise_recovery_gtp_v24_4.minimum_lot_minimum_execution_size = {}
 
 -- Size: Minimum Lot Minimum Execution Size
@@ -2470,12 +2615,14 @@ lseg_turquoise_recovery_gtp_v24_4.minimum_lot_minimum_execution_size.dissect = f
   local value = lseg_turquoise_recovery_gtp_v24_4.minimum_lot_minimum_execution_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.minimum_lot_minimum_execution_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.minimum_lot_minimum_execution_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.minimum_lot_minimum_execution_size, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Peak Size Multiplier
+-- ***********************************************************************
+-- Minimum Peak Size Multiplier: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier = {}
 
 -- Size: Minimum Peak Size Multiplier
@@ -2502,12 +2649,14 @@ lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier.dissect = functio
   local value = lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.minimum_peak_size_multiplier, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.minimum_peak_size_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Modification Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.modification_indicator = {}
 
 -- Size: Modification Indicator
@@ -2553,12 +2702,14 @@ lseg_turquoise_recovery_gtp_v24_4.modification_indicator.dissect = function(buff
     display = "Modification Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.modification_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Negotiation Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.negotiation_indicator = {}
 
 -- Size: Negotiation Indicator
@@ -2601,12 +2752,16 @@ lseg_turquoise_recovery_gtp_v24_4.negotiation_indicator.dissect = function(buffe
     display = "Negotiation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.negotiation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_turquoise_recovery_gtp_v24_4.new_end_time = {}
 
 -- Size: New End Time
@@ -2638,12 +2793,14 @@ lseg_turquoise_recovery_gtp_v24_4.new_end_time.dissect = function(buffer, offset
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Notional value relevant to the security.
+
 lseg_turquoise_recovery_gtp_v24_4.notional_amount = {}
 
 -- Size: Notional Amount
@@ -2670,25 +2827,27 @@ lseg_turquoise_recovery_gtp_v24_4.notional_amount.dissect = function(buffer, off
   -- Holds no value when its first byte is a space
   if range:range(0, 1):uint() == 32 then
     value = 0
-    parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: No Value")
+    tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
+    local item = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_lseg_turquoise_recovery_gtp_v24_4.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = lseg_turquoise_recovery_gtp_v24_4.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Currency
+-- ***********************************************************************
+-- Notional Currency: Major currency in which the notional amount is denominated.
+
 lseg_turquoise_recovery_gtp_v24_4.notional_currency = {}
 
 -- Size: Notional Currency
@@ -2716,12 +2875,14 @@ lseg_turquoise_recovery_gtp_v24_4.notional_currency.dissect = function(buffer, o
     display = "Notional Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Nt Pre Trade Waiver Flag
+-- ***********************************************************************
+-- Nt Pre Trade Waiver Flag: NT Pre-Trade Waiver Flag
+
 lseg_turquoise_recovery_gtp_v24_4.nt_pre_trade_waiver_flag = {}
 
 -- Size: Nt Pre Trade Waiver Flag
@@ -2749,12 +2910,14 @@ lseg_turquoise_recovery_gtp_v24_4.nt_pre_trade_waiver_flag.dissect = function(bu
     display = "Nt Pre Trade Waiver Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.nt_pre_trade_waiver_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.nt_pre_trade_waiver_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Count of all trades for the day.
+
 lseg_turquoise_recovery_gtp_v24_4.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -2775,12 +2938,14 @@ lseg_turquoise_recovery_gtp_v24_4.number_of_trades.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.number_of_trades.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades On Book Only
+-- ***********************************************************************
+-- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only = {}
 
 -- Size: Number Of Trades On Book Only
@@ -2801,12 +2966,14 @@ lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only.dissect = functi
   local value = lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.number_of_trades_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.number_of_trades_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Off Book Automated Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.off_book_automated_indicator = {}
 
 -- Size: Off Book Automated Indicator
@@ -2846,12 +3013,14 @@ lseg_turquoise_recovery_gtp_v24_4.off_book_automated_indicator.dissect = functio
     display = "Off Book Automated Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Limit Price
+-- ***********************************************************************
+-- Offer Limit Price: Price of the best sell limit order
+
 lseg_turquoise_recovery_gtp_v24_4.offer_limit_price = {}
 
 -- Size: Offer Limit Price
@@ -2875,12 +3044,14 @@ lseg_turquoise_recovery_gtp_v24_4.offer_limit_price.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.offer_limit_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.offer_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_limit_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Limit Size
+-- ***********************************************************************
+-- Offer Limit Size: Aggregated size of all orders at the best sell limit price.
+
 lseg_turquoise_recovery_gtp_v24_4.offer_limit_size = {}
 
 -- Size: Offer Limit Size
@@ -2907,12 +3078,15 @@ lseg_turquoise_recovery_gtp_v24_4.offer_limit_size.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.offer_limit_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.offer_limit_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_limit_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_limit_size, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Market Size
+-- ***********************************************************************
+-- Offer Market Size: Aggregated size of all offer market orders. Value will be 0 if there are no
+-- market orders.
+
 lseg_turquoise_recovery_gtp_v24_4.offer_market_size = {}
 
 -- Size: Offer Market Size
@@ -2939,12 +3113,14 @@ lseg_turquoise_recovery_gtp_v24_4.offer_market_size.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.offer_market_size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.offer_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_market_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Official Closing Price
+-- ***********************************************************************
+-- Official Closing Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.official_closing_price = {}
 
 -- Size: Official Closing Price
@@ -2968,12 +3144,14 @@ lseg_turquoise_recovery_gtp_v24_4.official_closing_price.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.official_closing_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.official_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.official_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.official_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Official Opening Price
+-- ***********************************************************************
+-- Official Opening Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.official_opening_price = {}
 
 -- Size: Official Opening Price
@@ -2997,12 +3175,14 @@ lseg_turquoise_recovery_gtp_v24_4.official_opening_price.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.official_opening_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.official_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.official_opening_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.official_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Indicator
+-- ***********************************************************************
+-- Opening Price Indicator: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.opening_price_indicator = {}
 
 -- Size: Opening Price Indicator
@@ -3038,12 +3218,14 @@ lseg_turquoise_recovery_gtp_v24_4.opening_price_indicator.dissect = function(buf
     display = "Opening Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.opening_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.opening_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book the status applies to.
+
 lseg_turquoise_recovery_gtp_v24_4.order_book_type = {}
 
 -- Size: Order Book Type
@@ -3068,12 +3250,14 @@ lseg_turquoise_recovery_gtp_v24_4.order_book_type.dissect = function(buffer, off
   local value = lseg_turquoise_recovery_gtp_v24_4.order_book_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 lseg_turquoise_recovery_gtp_v24_4.order_id = {}
 
 -- Size: Order Id
@@ -3094,12 +3278,14 @@ lseg_turquoise_recovery_gtp_v24_4.order_id.dissect = function(buffer, offset, pa
   local value = lseg_turquoise_recovery_gtp_v24_4.order_id.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of the order.
+
 lseg_turquoise_recovery_gtp_v24_4.order_type = {}
 
 -- Size: Order Type
@@ -3120,12 +3306,14 @@ lseg_turquoise_recovery_gtp_v24_4.order_type.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.order_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.participant = {}
 
 -- Size: Participant
@@ -3153,12 +3341,14 @@ lseg_turquoise_recovery_gtp_v24_4.participant.dissect = function(buffer, offset,
     display = "Participant: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.participant, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.participant, range, value, display)
 
   return offset + length, value
 end
 
--- Post Trade Deferral Reason
+-- ***********************************************************************
+-- Post Trade Deferral Reason: Post-Trade Deferral Reason
+
 lseg_turquoise_recovery_gtp_v24_4.post_trade_deferral_reason = {}
 
 -- Size: Post Trade Deferral Reason
@@ -3198,12 +3388,15 @@ lseg_turquoise_recovery_gtp_v24_4.post_trade_deferral_reason.dissect = function(
     display = "Post Trade Deferral Reason: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.post_trade_deferral_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.post_trade_deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Days Closing Price
+-- ***********************************************************************
+-- Previous Days Closing Price: Primary market's closing price reported for the previous trading
+-- day.
+
 lseg_turquoise_recovery_gtp_v24_4.previous_days_closing_price = {}
 
 -- Size: Previous Days Closing Price
@@ -3227,12 +3420,14 @@ lseg_turquoise_recovery_gtp_v24_4.previous_days_closing_price.dissect = function
   local value = lseg_turquoise_recovery_gtp_v24_4.previous_days_closing_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.previous_days_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.previous_days_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.previous_days_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order
+
 lseg_turquoise_recovery_gtp_v24_4.price = {}
 
 -- Size: Price
@@ -3256,12 +3451,14 @@ lseg_turquoise_recovery_gtp_v24_4.price.dissect = function(buffer, offset, packe
   local value = lseg_turquoise_recovery_gtp_v24_4.price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Formation Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.price_formation_indicator = {}
 
 -- Size: Price Formation Indicator
@@ -3301,12 +3498,15 @@ lseg_turquoise_recovery_gtp_v24_4.price_formation_indicator.dissect = function(b
     display = "Price Formation Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_formation_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_formation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price Major Currency
+-- ***********************************************************************
+-- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
+-- expressed as monetary value).
+
 lseg_turquoise_recovery_gtp_v24_4.price_major_currency = {}
 
 -- Size: Price Major Currency
@@ -3334,12 +3534,14 @@ lseg_turquoise_recovery_gtp_v24_4.price_major_currency.dissect = function(buffer
     display = "Price Major Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_major_currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_major_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Notation
+
 lseg_turquoise_recovery_gtp_v24_4.price_notation = {}
 
 -- Size: Price Notation
@@ -3367,12 +3569,14 @@ lseg_turquoise_recovery_gtp_v24_4.price_notation.dissect = function(buffer, offs
     display = "Price Notation: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_notation, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Algo Trade
+
 lseg_turquoise_recovery_gtp_v24_4.pt_algo_trade = {}
 
 -- Size: Pt Algo Trade
@@ -3400,12 +3604,14 @@ lseg_turquoise_recovery_gtp_v24_4.pt_algo_trade.dissect = function(buffer, offse
     display = "Pt Algo Trade: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_algo_trade, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_algo_trade, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Amendment Flag
+
 lseg_turquoise_recovery_gtp_v24_4.pt_amendment_flag = {}
 
 -- Size: Pt Amendment Flag
@@ -3433,12 +3639,14 @@ lseg_turquoise_recovery_gtp_v24_4.pt_amendment_flag.dissect = function(buffer, o
     display = "Pt Amendment Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_amendment_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_amendment_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Cancellation Flag
+
 lseg_turquoise_recovery_gtp_v24_4.pt_cancellation_flag = {}
 
 -- Size: Pt Cancellation Flag
@@ -3466,12 +3674,14 @@ lseg_turquoise_recovery_gtp_v24_4.pt_cancellation_flag.dissect = function(buffer
     display = "Pt Cancellation Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_cancellation_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_cancellation_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pt Ref Price Waiver Flag
+
 lseg_turquoise_recovery_gtp_v24_4.pt_ref_price_waiver_flag = {}
 
 -- Size: Pt Ref Price Waiver Flag
@@ -3499,12 +3709,14 @@ lseg_turquoise_recovery_gtp_v24_4.pt_ref_price_waiver_flag.dissect = function(bu
     display = "Pt Ref Price Waiver Flag: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_ref_price_waiver_flag, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.pt_ref_price_waiver_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Date And Time
+-- ***********************************************************************
+-- Publication Date And Time: Date and time when the transaction was published.
+
 lseg_turquoise_recovery_gtp_v24_4.publication_date_and_time = {}
 
 -- Size: Publication Date And Time
@@ -3532,12 +3744,14 @@ lseg_turquoise_recovery_gtp_v24_4.publication_date_and_time.dissect = function(b
     display = "Publication Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.publication_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.publication_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Status
+-- ***********************************************************************
+-- Recovery Status: Status of the recovery request.
+
 lseg_turquoise_recovery_gtp_v24_4.recovery_status = {}
 
 -- Size: Recovery Status
@@ -3595,12 +3809,14 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_status.dissect = function(buffer, off
     display = "Recovery Status: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_status, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Type
+-- ***********************************************************************
+-- Recovery Type: The type of messages to be replayed.
+
 lseg_turquoise_recovery_gtp_v24_4.recovery_type = {}
 
 -- Size: Recovery Type
@@ -3631,12 +3847,14 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_type.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.recovery_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.recovery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.reference_price_indicator = {}
 
 -- Size: Reference Price Indicator
@@ -3682,12 +3900,15 @@ lseg_turquoise_recovery_gtp_v24_4.reference_price_indicator.dissect = function(b
     display = "Reference Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reference_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reference_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
+-- Recovery Complete. The system will not validate uniqueness of the set value.
+
 lseg_turquoise_recovery_gtp_v24_4.request_id = {}
 
 -- Size: Request Id
@@ -3708,12 +3929,14 @@ lseg_turquoise_recovery_gtp_v24_4.request_id.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.request_id.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Level
+-- ***********************************************************************
+-- Request Level: Defines the level of the request.
+
 lseg_turquoise_recovery_gtp_v24_4.request_level = {}
 
 -- Size: Request Level
@@ -3740,12 +3963,17 @@ lseg_turquoise_recovery_gtp_v24_4.request_level.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.request_level.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.request_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_level, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_level, range, value, display)
 
   return offset + length, value
 end
 
--- Request Order Book Type
+-- ***********************************************************************
+-- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
+-- related to the specified order book type is provided. If not specified, data for all available
+-- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
+-- to '0' = All.
+
 lseg_turquoise_recovery_gtp_v24_4.request_order_book_type = {}
 
 -- Size: Request Order Book Type
@@ -3771,12 +3999,14 @@ lseg_turquoise_recovery_gtp_v24_4.request_order_book_type.dissect = function(buf
   local value = lseg_turquoise_recovery_gtp_v24_4.request_order_book_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.request_order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.request_order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -3797,12 +4027,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_1.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -3823,12 +4055,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_12.dissect = function(buffer, offset,
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -3849,12 +4083,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_2.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_2.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -3875,12 +4111,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_20.dissect = function(buffer, offset,
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_20.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -3901,12 +4139,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_3.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_3.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -3927,12 +4167,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_4.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -3953,12 +4195,14 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_8.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rfq Id
+-- ***********************************************************************
+-- Rfq Id: Not Applicable to Turquoise.
+
 lseg_turquoise_recovery_gtp_v24_4.rfq_id = {}
 
 -- Size: Rfq Id
@@ -3986,12 +4230,14 @@ lseg_turquoise_recovery_gtp_v24_4.rfq_id.dissect = function(buffer, offset, pack
     display = "Rfq Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.rfq_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.rfq_id, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -4012,12 +4258,14 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_1.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -4038,12 +4286,14 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_4.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.second_reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -4064,12 +4314,14 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_8.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: Market Identifier Code.
+
 lseg_turquoise_recovery_gtp_v24_4.security_exchange = {}
 
 -- Size: Security Exchange
@@ -4097,12 +4349,14 @@ lseg_turquoise_recovery_gtp_v24_4.security_exchange.dissect = function(buffer, o
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Security Maximum Spread
+-- ***********************************************************************
+-- Security Maximum Spread: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread = {}
 
 -- Size: Security Maximum Spread
@@ -4126,12 +4380,14 @@ lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread.dissect = function(buf
   local value = lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_maximum_spread, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_maximum_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of security.
+
 lseg_turquoise_recovery_gtp_v24_4.security_type = {}
 
 -- Size: Security Type
@@ -4152,12 +4408,14 @@ lseg_turquoise_recovery_gtp_v24_4.security_type.dissect = function(buffer, offse
   local value = lseg_turquoise_recovery_gtp_v24_4.security_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sedol
+-- ***********************************************************************
+-- Sedol: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.sedol = {}
 
 -- Size: Sedol
@@ -4185,12 +4443,14 @@ lseg_turquoise_recovery_gtp_v24_4.sedol.dissect = function(buffer, offset, packe
     display = "Sedol: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.sedol, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.sedol, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment or instrument group ID as identified by the trading market.
+
 lseg_turquoise_recovery_gtp_v24_4.segment = {}
 
 -- Size: Segment
@@ -4218,12 +4478,15 @@ lseg_turquoise_recovery_gtp_v24_4.segment.dissect = function(buffer, offset, pac
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
+-- an equal or higher sequence number will be sent.
+
 lseg_turquoise_recovery_gtp_v24_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -4244,12 +4507,14 @@ lseg_turquoise_recovery_gtp_v24_4.sequence_number.dissect = function(buffer, off
   local value = lseg_turquoise_recovery_gtp_v24_4.sequence_number.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason the trading session changed.
+
 lseg_turquoise_recovery_gtp_v24_4.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -4280,12 +4545,14 @@ lseg_turquoise_recovery_gtp_v24_4.session_change_reason.dissect = function(buffe
   local value = lseg_turquoise_recovery_gtp_v24_4.session_change_reason.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Seventh Reserved 8
+-- ***********************************************************************
+-- Seventh Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8 = {}
 
 -- Size: Seventh Reserved 8
@@ -4306,12 +4573,14 @@ lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8.dissect = function(buffer, 
   local value = lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.seventh_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.seventh_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 lseg_turquoise_recovery_gtp_v24_4.side = {}
 
 -- Size: Side
@@ -4347,12 +4616,14 @@ lseg_turquoise_recovery_gtp_v24_4.side.dissect = function(buffer, offset, packet
     display = "Side: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Sixth Reserved 8
+-- ***********************************************************************
+-- Sixth Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8 = {}
 
 -- Size: Sixth Reserved 8
@@ -4373,12 +4644,14 @@ lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.sixth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.sixth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Displayed Size of the order.
+
 lseg_turquoise_recovery_gtp_v24_4.size = {}
 
 -- Size: Size
@@ -4405,12 +4678,14 @@ lseg_turquoise_recovery_gtp_v24_4.size.dissect = function(buffer, offset, packet
   local value = lseg_turquoise_recovery_gtp_v24_4.size.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
+
 lseg_turquoise_recovery_gtp_v24_4.source_venue = {}
 
 -- Size: Source Venue
@@ -4440,12 +4715,14 @@ lseg_turquoise_recovery_gtp_v24_4.source_venue.dissect = function(buffer, offset
   local value = lseg_turquoise_recovery_gtp_v24_4.source_venue.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Special Dividend Indicator
+
 lseg_turquoise_recovery_gtp_v24_4.special_dividend_indicator = {}
 
 -- Size: Special Dividend Indicator
@@ -4485,12 +4762,14 @@ lseg_turquoise_recovery_gtp_v24_4.special_dividend_indicator.dissect = function(
     display = "Special Dividend Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -4514,12 +4793,14 @@ lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances.dissect = fu
   local value = lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Static Reference Price
+-- ***********************************************************************
+-- Static Reference Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.static_reference_price = {}
 
 -- Size: Static Reference Price
@@ -4543,12 +4824,14 @@ lseg_turquoise_recovery_gtp_v24_4.static_reference_price.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.static_reference_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.static_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.static_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.static_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Not Applicable to Turquoise
+
 lseg_turquoise_recovery_gtp_v24_4.strike_price = {}
 
 -- Size: Strike Price
@@ -4572,12 +4855,14 @@ lseg_turquoise_recovery_gtp_v24_4.strike_price.dissect = function(buffer, offset
   local value = lseg_turquoise_recovery_gtp_v24_4.strike_price.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.strike_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: MTF Common Symbol of the instrument.
+
 lseg_turquoise_recovery_gtp_v24_4.symbol = {}
 
 -- Size: Symbol
@@ -4605,12 +4890,14 @@ lseg_turquoise_recovery_gtp_v24_4.symbol.dissect = function(buffer, offset, pack
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: Reserved for future use.
+
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -4631,12 +4918,14 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_1.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.third_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 4
+-- ***********************************************************************
+-- Third Reserved 4: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_4 = {}
 
 -- Size: Third Reserved 4
@@ -4657,12 +4946,14 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_4.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.third_reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.third_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use
+
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -4683,12 +4974,14 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_8.dissect = function(buffer, of
   local value = lseg_turquoise_recovery_gtp_v24_4.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_recovery_gtp_v24_4.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_turquoise_recovery_gtp_v24_4.tick_id = {}
 
 -- Size: Tick Id
@@ -4716,12 +5009,14 @@ lseg_turquoise_recovery_gtp_v24_4.tick_id.dissect = function(buffer, offset, pac
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_turquoise_recovery_gtp_v24_4.timestamp = {}
 
 -- Size: Timestamp
@@ -4742,12 +5037,14 @@ lseg_turquoise_recovery_gtp_v24_4.timestamp.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade High
+-- ***********************************************************************
+-- Trade High: Current trading day high price of all trades.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_high = {}
 
 -- Size: Trade High
@@ -4771,12 +5068,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_high.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_high.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_high, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Trade High On Book Only
+-- ***********************************************************************
+-- Trade High On Book Only: Current trading day high price excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only = {}
 
 -- Size: Trade High On Book Only
@@ -4800,12 +5099,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only.dissect = function(buf
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_high_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_high_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_id = {}
 
 -- Size: Trade Id
@@ -4826,12 +5127,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_id.dissect = function(buffer, offset, pa
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_id.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low
+-- ***********************************************************************
+-- Trade Low: Current trading day low price of all trades.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_low = {}
 
 -- Size: Trade Low
@@ -4855,12 +5158,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_low.dissect = function(buffer, offset, p
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_low.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_low, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low On Book Only
+-- ***********************************************************************
+-- Trade Low On Book Only: Current trading day low price excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only = {}
 
 -- Size: Trade Low On Book Only
@@ -4884,12 +5189,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only.dissect = function(buff
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_low_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_low_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: Qualifier of the trade.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -4932,12 +5239,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_qualifier.dissect = function(buffer, off
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Type of the trade.
+
 lseg_turquoise_recovery_gtp_v24_4.trade_type = {}
 
 -- Size: Trade Type
@@ -4964,12 +5273,14 @@ lseg_turquoise_recovery_gtp_v24_4.trade_type.dissect = function(buffer, offset, 
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_type.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date And Time
+-- ***********************************************************************
+-- Trading Date And Time: Date and time when the transaction was executed/agreed upon.
+
 lseg_turquoise_recovery_gtp_v24_4.trading_date_and_time = {}
 
 -- Size: Trading Date And Time
@@ -4997,12 +5308,14 @@ lseg_turquoise_recovery_gtp_v24_4.trading_date_and_time.dissect = function(buffe
     display = "Trading Date And Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_date_and_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Mode
+
 lseg_turquoise_recovery_gtp_v24_4.trading_mode = {}
 
 -- Size: Trading Mode
@@ -5051,12 +5364,15 @@ lseg_turquoise_recovery_gtp_v24_4.trading_mode.dissect = function(buffer, offset
     display = "Trading Mode: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_mode, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
+-- at the end of individual order book snapshots during a trading session.
+
 lseg_turquoise_recovery_gtp_v24_4.trading_status = {}
 
 -- Size: Trading Status
@@ -5120,12 +5436,14 @@ lseg_turquoise_recovery_gtp_v24_4.trading_status.dissect = function(buffer, offs
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Category
+
 lseg_turquoise_recovery_gtp_v24_4.transaction_category = {}
 
 -- Size: Transaction Category
@@ -5168,12 +5486,14 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_category.dissect = function(buffer
     display = "Transaction Category: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Identification Code
+-- ***********************************************************************
+-- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
+
 lseg_turquoise_recovery_gtp_v24_4.transaction_identification_code = {}
 
 -- Size: Transaction Identification Code
@@ -5201,12 +5521,14 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_identification_code.dissect = func
     display = "Transaction Identification Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.transaction_identification_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.transaction_identification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: Transaction execution timestamp as reported by the upstream system
+
 lseg_turquoise_recovery_gtp_v24_4.transaction_time = {}
 
 -- Size: Transaction Time
@@ -5227,12 +5549,14 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of all trades for the day.
+
 lseg_turquoise_recovery_gtp_v24_4.turnover = {}
 
 -- Size: Turnover
@@ -5256,12 +5580,14 @@ lseg_turquoise_recovery_gtp_v24_4.turnover.dissect = function(buffer, offset, pa
   local value = lseg_turquoise_recovery_gtp_v24_4.turnover.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.turnover, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover On Book Only
+-- ***********************************************************************
+-- Turnover On Book Only: Turnover for the day excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only = {}
 
 -- Size: Turnover On Book Only
@@ -5285,12 +5611,14 @@ lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only.dissect = function(buffe
   local value = lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.turnover_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.turnover_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 lseg_turquoise_recovery_gtp_v24_4.username = {}
 
 -- Size: Username
@@ -5318,12 +5646,14 @@ lseg_turquoise_recovery_gtp_v24_4.username.dissect = function(buffer, offset, pa
     display = "Username: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.username, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: Instrument identifier used by the source venue.
+
 lseg_turquoise_recovery_gtp_v24_4.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -5351,12 +5681,14 @@ lseg_turquoise_recovery_gtp_v24_4.venue_instrument_id.dissect = function(buffer,
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Identification of the venue where the transaction was executed.
+
 lseg_turquoise_recovery_gtp_v24_4.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -5384,12 +5716,14 @@ lseg_turquoise_recovery_gtp_v24_4.venue_of_execution.dissect = function(buffer, 
     display = "Venue Of Execution: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Cumulative volume of all trades for the trading day.
+
 lseg_turquoise_recovery_gtp_v24_4.volume = {}
 
 -- Size: Volume
@@ -5416,12 +5750,14 @@ lseg_turquoise_recovery_gtp_v24_4.volume.dissect = function(buffer, offset, pack
   local value = lseg_turquoise_recovery_gtp_v24_4.volume.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.volume, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume On Book Only
+-- ***********************************************************************
+-- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only = {}
 
 -- Size: Volume On Book Only
@@ -5448,12 +5784,14 @@ lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only.dissect = function(buffer,
   local value = lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.volume_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.volume_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price for the day for all trades.
+
 lseg_turquoise_recovery_gtp_v24_4.vwap = {}
 
 -- Size: Vwap
@@ -5477,12 +5815,14 @@ lseg_turquoise_recovery_gtp_v24_4.vwap.dissect = function(buffer, offset, packet
   local value = lseg_turquoise_recovery_gtp_v24_4.vwap.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.vwap, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap On Book Only
+-- ***********************************************************************
+-- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
+
 lseg_turquoise_recovery_gtp_v24_4.vwap_on_book_only = {}
 
 -- Size: Vwap On Book Only
@@ -5506,7 +5846,7 @@ lseg_turquoise_recovery_gtp_v24_4.vwap_on_book_only.dissect = function(buffer, o
   local value = lseg_turquoise_recovery_gtp_v24_4.vwap_on_book_only.translate(raw)
   local display = lseg_turquoise_recovery_gtp_v24_4.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.vwap_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.vwap_on_book_only, range, value, display)
 
   return offset + length, value
 end
@@ -5516,7 +5856,9 @@ end
 -- Dissect Lseg Turquoise Recovery Gtp 24.4
 -----------------------------------------------------------------------
 
--- Statistics Snapshot Message
+-- ***********************************************************************
+-- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery
+
 lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message = {}
 
 -- Size: Statistics Snapshot Message
@@ -5710,12 +6052,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.statistics_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.statistics_snapshot_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5724,7 +6066,9 @@ lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message.dissect = function
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Allowed Book Types Flags
+
 lseg_turquoise_recovery_gtp_v24_4.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -5749,13 +6093,13 @@ end
 lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_3, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.electronic_order_book, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_4, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_4, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -5764,7 +6108,7 @@ lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.bits(range, value, packet, element)
@@ -5773,7 +6117,10 @@ lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Instrument Directory Equities Message
+-- ***********************************************************************
+-- Instrument Directory Equities Message: Reference data for equity instruments, published on the
+-- recovery channel in place of the real time Instrument Directory message
+
 lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message = {}
 
 -- Size: Instrument Directory Equities Message
@@ -6035,12 +6382,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_directory_equities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_directory_equities_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6049,7 +6396,9 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message.dissect 
   end
 end
 
--- Mi Fid Ii Trade Cross Message
+-- ***********************************************************************
+-- Mi Fid Ii Trade Cross Message: Sent to indicate a MiFID compliant cross trade
+
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message = {}
 
 -- Size: Mi Fid Ii Trade Cross Message
@@ -6259,12 +6608,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_ii_trade_cross_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mi_fid_ii_trade_cross_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6273,7 +6622,10 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message.dissect = functi
   end
 end
 
--- Mifid Ii Trade Message
+-- ***********************************************************************
+-- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
+-- markets
+
 lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message = {}
 
 -- Size: Mifid Ii Trade Message
@@ -6483,12 +6835,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.mifid_ii_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.mifid_ii_trade_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6497,7 +6849,9 @@ lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 lseg_turquoise_recovery_gtp_v24_4.trade_flags = {}
 
 -- Size: Trade Flags
@@ -6522,10 +6876,10 @@ end
 lseg_turquoise_recovery_gtp_v24_4.trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Cancellation: 1 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_cancellation, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_cancellation, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_7, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_7, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -6534,7 +6888,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_flags.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = lseg_turquoise_recovery_gtp_v24_4.trade_flags.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_flags, range, display)
 
   if show.structs then
     lseg_turquoise_recovery_gtp_v24_4.trade_flags.bits(range, value, packet, element)
@@ -6543,7 +6897,9 @@ lseg_turquoise_recovery_gtp_v24_4.trade_flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- Trade Cross Message
+-- ***********************************************************************
+-- Trade Cross Message: Sent to indicate a cross trade execution
+
 lseg_turquoise_recovery_gtp_v24_4.trade_cross_message = {}
 
 -- Size: Trade Cross Message
@@ -6613,12 +6969,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.trade_cross_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_cross_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_cross_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.trade_cross_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.trade_cross_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6627,7 +6983,9 @@ lseg_turquoise_recovery_gtp_v24_4.trade_cross_message.dissect = function(buffer,
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent to indicate trades executed on supported markets
+
 lseg_turquoise_recovery_gtp_v24_4.trade_message = {}
 
 -- Size: Trade Message
@@ -6705,12 +7063,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.trade_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6719,7 +7077,10 @@ lseg_turquoise_recovery_gtp_v24_4.trade_message.dissect = function(buffer, offse
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument
+
 lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -6757,12 +7118,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.order_book_clear_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6771,7 +7132,9 @@ lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Top Of Book Flags
+
 lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags = {}
 
 -- Size: Top Of Book Flags
@@ -6804,16 +7167,16 @@ end
 lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.bits = function(range, value, packet, parent)
 
   -- Bid Depth: 1 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_depth, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.bid_depth, range, value)
 
   -- Offer Depth: 1 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_depth, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.offer_depth, range, value)
 
   -- Retail Lp: 1 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.retail_lp, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.retail_lp, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_5, range, value)
+  tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.unused_5, range, value)
 end
 
 -- Dissect: Top Of Book Flags
@@ -6822,7 +7185,7 @@ lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.parse(range)
   local display = lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.top_of_book_flags, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.top_of_book_flags, range, display)
 
   if show.structs then
     lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.bits(range, value, packet, element)
@@ -6831,7 +7194,10 @@ lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Used to update the level 1 service following any change to the consolidated
+-- Best Bid and Offer
+
 lseg_turquoise_recovery_gtp_v24_4.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -6913,12 +7279,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.top_of_book_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6927,7 +7293,10 @@ lseg_turquoise_recovery_gtp_v24_4.top_of_book_message.dissect = function(buffer,
   end
 end
 
--- Add Order Incremental Message
+-- ***********************************************************************
+-- Add Order Incremental Message: Sent to instruct recipients to add a new displayable order to the
+-- retrospective order book
+
 lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message = {}
 
 -- Size: Add Order Incremental Message
@@ -6997,12 +7366,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.add_order_incremental_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.add_order_incremental_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7011,7 +7380,9 @@ lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message.dissect = functi
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
+
 lseg_turquoise_recovery_gtp_v24_4.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -7061,12 +7432,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7075,7 +7446,9 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_status_message.dissect = function(b
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_turquoise_recovery_gtp_v24_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -7109,12 +7482,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.system_event_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7123,7 +7496,10 @@ lseg_turquoise_recovery_gtp_v24_4.system_event_message.dissect = function(buffer
   end
 end
 
--- Replay And Recovery Complete Message
+-- ***********************************************************************
+-- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
+-- servicing a message replay or a recovery request.
+
 lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message = {}
 
 -- Size: Replay And Recovery Complete Message
@@ -7153,12 +7529,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.replay_and_recovery_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7167,7 +7543,10 @@ lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message.dissect =
   end
 end
 
--- Recovery Response Message
+-- ***********************************************************************
+-- Recovery Response Message: Used by the server to respond to a snapshot request on the recovery
+-- channel.
+
 lseg_turquoise_recovery_gtp_v24_4.recovery_response_message = {}
 
 -- Size: Recovery Response Message
@@ -7205,12 +7584,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.recovery_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_response_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.recovery_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.recovery_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7219,7 +7598,10 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_response_message.dissect = function(b
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request to the replay or
+-- recovery channel.
+
 lseg_turquoise_recovery_gtp_v24_4.login_response_message = {}
 
 -- Size: Login Response Message
@@ -7245,12 +7627,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_response_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7259,7 +7641,9 @@ lseg_turquoise_recovery_gtp_v24_4.login_response_message.dissect = function(buff
   end
 end
 
--- Recovery Request Message
+-- ***********************************************************************
+-- Recovery Request Message: Used by the client to request data on the recovery channel.
+
 lseg_turquoise_recovery_gtp_v24_4.recovery_request_message = {}
 
 -- Size: Recovery Request Message
@@ -7313,12 +7697,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.recovery_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.recovery_request_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.recovery_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.recovery_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7327,7 +7711,9 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_request_message.dissect = function(bu
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to log in to the replay or recovery channel.
+
 lseg_turquoise_recovery_gtp_v24_4.login_request_message = {}
 
 -- Size: Login Request Message
@@ -7353,12 +7739,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.login_request_message, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7367,7 +7753,9 @@ lseg_turquoise_recovery_gtp_v24_4.login_request_message.dissect = function(buffe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_turquoise_recovery_gtp_v24_4.payload = {}
 
 -- Dissect: Payload
@@ -7440,7 +7828,9 @@ lseg_turquoise_recovery_gtp_v24_4.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Tcp Message Header
+
 lseg_turquoise_recovery_gtp_v24_4.message_header = {}
 
 -- Size: Message Header
@@ -7470,12 +7860,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_header, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7484,7 +7874,9 @@ lseg_turquoise_recovery_gtp_v24_4.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Gtp Tcp Message
+
 lseg_turquoise_recovery_gtp_v24_4.message = {}
 
 -- Display: Message
@@ -7498,8 +7890,8 @@ lseg_turquoise_recovery_gtp_v24_4.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -7523,16 +7915,16 @@ lseg_turquoise_recovery_gtp_v24_4.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_recovery_gtp_v24_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_turquoise_recovery_gtp_v24_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_turquoise_recovery_gtp_v24_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_turquoise_recovery_gtp_v24_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7548,7 +7940,9 @@ lseg_turquoise_recovery_gtp_v24_4.message.dissect = function(buffer, offset, pac
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Gtp Tcp Unit Header
+
 lseg_turquoise_recovery_gtp_v24_4.unit_header = {}
 
 -- Size: Unit Header
@@ -7586,12 +7980,12 @@ end
 lseg_turquoise_recovery_gtp_v24_4.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.unit_header, buffer(offset, 0))
     local index = lseg_turquoise_recovery_gtp_v24_4.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_recovery_gtp_v24_4.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7600,7 +7994,9 @@ lseg_turquoise_recovery_gtp_v24_4.unit_header.dissect = function(buffer, offset,
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 lseg_turquoise_recovery_gtp_v24_4.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -7665,16 +8061,16 @@ lseg_turquoise_recovery_gtp_v24_4.tcp_unit.dissect = function(buffer, offset, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_recovery_gtp_v24_4.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_lseg_turquoise_recovery_gtp_v24_4.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_turquoise_recovery_gtp_v24_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = lseg_turquoise_recovery_gtp_v24_4.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7711,7 +8107,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Tcp Packet
+
 lseg_turquoise_recovery_gtp_v24_4.packet = {}
 
 -- Verify required size of Tcp packet
@@ -7770,7 +8168,7 @@ function omi_lseg_turquoise_recovery_gtp_v24_4.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_lseg_turquoise_recovery_gtp_v24_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_turquoise_recovery_gtp_v24_4, buffer(), omi_lseg_turquoise_recovery_gtp_v24_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_turquoise_recovery_gtp_v24_4, buffer(), omi_lseg_turquoise_recovery_gtp_v24_4.description, "("..buffer:len().." Bytes)")
   return lseg_turquoise_recovery_gtp_v24_4.packet.dissect(buffer, packet, protocol)
 end
 

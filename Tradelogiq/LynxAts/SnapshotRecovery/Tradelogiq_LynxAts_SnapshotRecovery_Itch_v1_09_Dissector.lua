@@ -168,6 +168,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -260,7 +274,10 @@ end
 -- Tradelogiq LynxAts SnapshotRecovery Itch 1.09 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number of the next Sequenced Message to be sent. Left
+-- padded with spaces
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -280,25 +297,27 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_sequence_number.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: Session ID of the session that is now logged into. Left padded with spaces
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session = {}
 
 -- Size: Accepted Session
@@ -316,12 +335,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session.dissect = functi
   local value = trim_left_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Indicates a board lot size
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -342,12 +363,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size.dissect = function
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of order
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -373,12 +396,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator.dissect = func
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying the packet the client sends
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -406,12 +431,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type.dissect = func
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Indicates currency for the symbol
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.currency = {}
 
 -- Size: Currency
@@ -434,12 +461,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.currency.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.currency, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of Security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description = {}
 
 -- Size: Description
@@ -457,12 +486,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.description, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Indicator
+-- ***********************************************************************
+-- Dividend Indicator: Dividend frequency of the security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator = {}
 
 -- Size: Dividend Indicator
@@ -490,12 +521,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator.dissect = func
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.dividend_indicator, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Start-Of-Messages opens the spin and End-Of-Messages closes it
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code = {}
 
 -- Size: Event Code
@@ -527,12 +560,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code.dissect = function(buf
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.event_code, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Broker Id
+-- ***********************************************************************
+-- Exec Broker Id: Firm number or '1' for anonymous orders
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id = {}
 
 -- Size: Exec Broker Id
@@ -553,12 +588,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id.dissect = function
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.exec_broker_id, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.exec_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Date of expiry in the format YYYYMMDD
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.expiry_date = {}
 
 -- Size: Expiry Date
@@ -580,12 +617,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.expiry_date.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Frequency
+-- ***********************************************************************
+-- Frequency: Dividend frequency of the security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency = {}
 
 -- Size: Frequency
@@ -613,12 +652,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency.dissect = function(buff
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.frequency, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.frequency, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Internal instrument identifier for Omega ATS and Lynx ATS
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id = {}
 
 -- Size: Instrument Id
@@ -639,12 +680,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id.dissect = function(
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Indicates the listing market of security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market = {}
 
 -- Size: Market
@@ -674,12 +717,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market.dissect = function(buffer,
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.market, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type = {}
 
 -- Size: Message Type
@@ -708,12 +753,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type.dissect = function(b
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.message_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: Unique reference number assigned to the new order.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -734,12 +781,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number.dissect = 
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Number of bytes after this field until the next packet
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length = {}
 
 -- Size: Packet Length
@@ -760,12 +809,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length.dissect = function(
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.packet_length, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password, case-insensitive and padded on the right with spaces
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.password = {}
 
 -- Size: Password
@@ -783,12 +834,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.password.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.password, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price = {}
 
 -- Size: Price
@@ -815,12 +868,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price.dissect = function(buffer, 
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price.translate(raw)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason the security is halted. Note: Field may be blank
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reason = {}
 
 -- Size: Reason
@@ -843,12 +898,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reason.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reason, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Why the login was rejected
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -874,12 +931,15 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code.dissect = func
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number the client wants to receive upon
+-- connection or 0 to start receiving the most recently generated message
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -899,25 +959,28 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_sequence_number.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies session to log onto. All blanks to log onto the currently active
+-- session
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_session = {}
 
 -- Size: Requested Session
@@ -935,12 +998,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_session.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_session, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -961,12 +1026,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2.dissect = function(buf
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -987,12 +1054,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3.dissect = function(buf
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: Reserved for future use
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -1013,12 +1082,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9.dissect = function(buf
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Instrument class of the security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type = {}
 
 -- Size: Security Type
@@ -1047,12 +1118,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type.dissect = function(
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.security_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying the packet the server sends
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1080,12 +1153,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type.dissect = func
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Total number of shares associated with the order being added to the book
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares = {}
 
 -- Size: Shares
@@ -1106,12 +1181,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares.dissect = function(buffer,
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.shares, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Shortable
+-- ***********************************************************************
+-- Shortable: Indicates the short status of a security
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable = {}
 
 -- Size: Shortable
@@ -1138,12 +1215,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable.dissect = function(buff
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.shortable, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.shortable, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol on Omega ATS and Lynx ATS
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock = {}
 
 -- Size: Stock
@@ -1161,12 +1240,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since midnight.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp = {}
 
 -- Size: Timestamp
@@ -1211,12 +1292,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp.dissect = function(buff
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.timestamp, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: The current trading state for the issue
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state = {}
 
 -- Size: Trading State
@@ -1242,12 +1325,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state.dissect = function(
   local value = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state.parse(range)
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.trading_state, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Data defined by a higher protocol
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1261,12 +1346,14 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_message.dissect = fun
   local value = range:bytes():tohex(false, " ")
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username, case-insensitive and padded on the right with spaces
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.username = {}
 
 -- Size: Username
@@ -1284,7 +1371,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.username.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.username, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1294,7 +1381,10 @@ end
 -- Dissect Tradelogiq LynxAts SnapshotRecovery Itch 1.09
 -----------------------------------------------------------------------
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Only open orders are sent in the spin; the spin will not contain any message
+-- for an order which is no longer in the book.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1352,12 +1442,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.add_order_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1366,7 +1456,11 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message.dissect = funct
   end
 end
 
--- Stock Trading Action Message
+-- ***********************************************************************
+-- Stock Trading Action Message: If sequence 1 is used for the Sequenced Number field the
+-- reallocation server will return the symbol spin with the stock trading status messages before
+-- returning all open orders seen on the book.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message = {}
 
 -- Size: Stock Trading Action Message
@@ -1404,12 +1498,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock_trading_action_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1418,7 +1512,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message.diss
   end
 end
 
--- Extended Stock Directory Message
+-- ***********************************************************************
+-- Extended Stock Directory Message: The symbol spin carries the Extended Stock Directory of bonds,
+-- debentures, rights, notes and warrants alongside the Stock Directory.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message = {}
 
 -- Size: Extended Stock Directory Message
@@ -1500,12 +1597,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.extended_stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.extended_stock_directory_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1514,7 +1611,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message.
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: A Requested Sequence Number of 1 returns the symbol spin, the Instrument
+-- Directory messages distributed early in the Tradelogiq start of day.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -1576,12 +1676,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.stock_directory_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1590,7 +1690,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message.dissect =
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The spin consists of a Start-Of-Messages event, Add Order messages and an
+-- End-Of-Messages event, after which the Reallocation Server disconnects.
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message = {}
 
 -- Size: System Event Message
@@ -1628,12 +1731,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.system_event_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1642,7 +1745,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.payload = {}
 
 -- Dispatch: Payload
@@ -1664,7 +1769,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.payload.dissect = function(buffer
   return offset
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The higher-level protocol message carried by a Sequenced Data Packet
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -1702,12 +1809,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1716,7 +1823,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message.dissect = funct
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets carry a higher-level protocol message; zero
+-- message bytes indicate no more messages available
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet = {}
 
 -- Calculate size of: Sequenced Data Packet
@@ -1759,8 +1869,8 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.fields = fu
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -1772,8 +1882,8 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.fields = fu
         tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stream_occurrence = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stream_occurrence + 1
         local value = memo[tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -1798,12 +1908,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1812,7 +1922,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.dissect = f
   end
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The server should send a Server Heartbeat Packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1829,7 +1942,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_heartbeat.dissect = functi
   return offset
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The server sends this packet in response to an invalid Login Request
+-- Packet from the client and closes the socket connection
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -1855,12 +1971,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_rejected_packet, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1869,7 +1985,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet.dissect = f
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The server sends a Login Accepted Packet in response to receiving a valid
+-- Login Request from the client
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -1906,12 +2025,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_accepted_packet, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1920,7 +2039,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.dissect = f
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -1941,7 +2062,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_payload.dissect = function
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Tradelogiq SoupTcp Server Packet Header
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -1971,12 +2094,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_packet_header, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1985,7 +2108,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header.dissect = fu
   end
 end
 
--- Server Soup Tcp Packet
+-- ***********************************************************************
+-- Server Soup Tcp Packet: Soup Tcp Packet sent by the server
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet = {}
 
 -- Display: Server Soup Tcp Packet
@@ -2018,16 +2143,16 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_soup_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.server_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_tcp_packet)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2064,7 +2189,9 @@ local server_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Tradelogiq SoupTcp Packet sent by the server
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2116,7 +2243,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet.dissect = function(
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout Request Packet to request the connection be
+-- terminated
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.logout_request = {}
 
 -- Display: Logout Request
@@ -2133,7 +2263,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.logout_request.dissect = function
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The client should send a Client Heartbeat Packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2150,7 +2283,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_heartbeat.dissect = functi
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet = {}
 
 -- Calculate size of: Unsequenced Data Packet
@@ -2189,12 +2325,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.unsequenced_data_packet, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2203,7 +2339,10 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet.dissect =
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The client must send a Login Request Packet immediately upon establishing a
+-- new TCP/IP socket connection
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2241,12 +2380,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.login_request_packet, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2255,7 +2394,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.dissect = fu
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2276,7 +2417,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_payload.dissect = function
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Tradelogiq SoupTcp Client Packet Header
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -2306,12 +2449,12 @@ end
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_packet_header, buffer(offset, 0))
     local index = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2320,7 +2463,9 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header.dissect = fu
   end
 end
 
--- Client Soup Tcp Packet
+-- ***********************************************************************
+-- Client Soup Tcp Packet: Soup Tcp Packet sent by the client
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet = {}
 
 -- Display: Client Soup Tcp Packet
@@ -2353,16 +2498,16 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_soup_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.fields.client_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_tcp_packet)
     local display = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2399,7 +2544,9 @@ local client_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Tradelogiq SoupTcp Packet sent by the client
+
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2547,12 +2694,12 @@ function omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dissector(buffer, pa
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09, buffer(), omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09, buffer(), omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description, "("..buffer:len().." Bytes)")
     return tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09, buffer(), omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09, buffer(), omi_tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description, "("..buffer:len().." Bytes)")
   return tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet.dissect(buffer, packet, protocol)
 end
 

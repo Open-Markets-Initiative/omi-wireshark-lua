@@ -163,10 +163,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Lseg FxMatching MarketData Sbe 1.12 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Side
+-- ***********************************************************************
+-- Aggressor Side: Buyside or Sellside
+
 lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -193,12 +209,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side.dissect = function(buffer, o
   local value = lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 lseg_fxmatching_marketdata_sbe_v1_12.block_length = {}
 
 -- Size: Block Length
@@ -219,12 +237,15 @@ lseg_fxmatching_marketdata_sbe_v1_12.block_length.dissect = function(buffer, off
   local value = lseg_fxmatching_marketdata_sbe_v1_12.block_length.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.block_length, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Book Depth Price Threshold
+-- ***********************************************************************
+-- Book Depth Price Threshold: The Book Depth Price Threshold for the instrument is the maximum
+-- price offset from TOB for which price updates are sent
+
 lseg_fxmatching_marketdata_sbe_v1_12.book_depth_price_threshold = {}
 
 -- Size: Book Depth Price Threshold
@@ -261,12 +282,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.book_depth_price_threshold.dissect = functi
   local value = lseg_fxmatching_marketdata_sbe_v1_12.book_depth_price_threshold.translate(raw)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.book_depth_price_threshold.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.book_depth_price_threshold, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.book_depth_price_threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Cls
+-- ***********************************************************************
+-- Cls: Indicates if the instrument is eligible for CLS
+
 lseg_fxmatching_marketdata_sbe_v1_12.cls = {}
 
 -- Size: Cls
@@ -287,12 +310,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.cls.dissect = function(buffer, offset, pack
   local value = lseg_fxmatching_marketdata_sbe_v1_12.cls.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.cls.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.cls, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.cls, range, value, display)
 
   return offset + length, value
 end
 
--- Currency 1
+-- ***********************************************************************
+-- Currency 1: Identifies currency used for price
+
 lseg_fxmatching_marketdata_sbe_v1_12.currency_1 = {}
 
 -- Size: Currency 1
@@ -326,12 +351,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.currency_1.dissect = function(buffer, offse
 
   local display = lseg_fxmatching_marketdata_sbe_v1_12.currency_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_1, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_1, range, value, display)
 
   return offset + length, value
 end
 
--- Currency 2
+-- ***********************************************************************
+-- Currency 2: Identifies currency used for price
+
 lseg_fxmatching_marketdata_sbe_v1_12.currency_2 = {}
 
 -- Size: Currency 2
@@ -365,12 +392,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.currency_2.dissect = function(buffer, offse
 
   local display = lseg_fxmatching_marketdata_sbe_v1_12.currency_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_2, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_2, range, value, display)
 
   return offset + length, value
 end
 
--- Day
+-- ***********************************************************************
+-- Day: DD
+
 lseg_fxmatching_marketdata_sbe_v1_12.day = {}
 
 -- Size: Day
@@ -391,12 +420,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.day.dissect = function(buffer, offset, pack
   local value = lseg_fxmatching_marketdata_sbe_v1_12.day.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.day, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Depth Of Book
+-- ***********************************************************************
+-- Depth Of Book: the number of the price levels to be displayed in the Book for the instrument
+
 lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book = {}
 
 -- Size: Depth Of Book
@@ -417,12 +448,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book.dissect = function(buffer, of
   local value = lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.depth_of_book, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.depth_of_book, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Global Seq Num
+
 lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num = {}
 
 -- Size: Global Seq Num
@@ -443,12 +476,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.dissect = function(buffer, o
   local value = lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.global_seq_num, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.global_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Hdr Len
+-- ***********************************************************************
+-- Hdr Len: Length of the binary packet header, 20
+
 lseg_fxmatching_marketdata_sbe_v1_12.hdr_len = {}
 
 -- Size: Hdr Len
@@ -469,12 +504,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.hdr_len.dissect = function(buffer, offset, 
   local value = lseg_fxmatching_marketdata_sbe_v1_12.hdr_len.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.hdr_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_len, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_len, range, value, display)
 
   return offset + length, value
 end
 
--- Hdr Ver
+-- ***********************************************************************
+-- Hdr Ver: Version of the binary packet header, 1
+
 lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver = {}
 
 -- Size: Hdr Ver
@@ -495,12 +532,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver.dissect = function(buffer, offset, 
   local value = lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_ver, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_ver, range, value, display)
 
   return offset + length, value
 end
 
--- Hour
+-- ***********************************************************************
+-- Hour: HH
+
 lseg_fxmatching_marketdata_sbe_v1_12.hour = {}
 
 -- Size: Hour
@@ -521,12 +560,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.hour.dissect = function(buffer, offset, pac
   local value = lseg_fxmatching_marketdata_sbe_v1_12.hour.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.hour.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hour, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hour, range, value, display)
 
   return offset + length, value
 end
 
--- Last Msg Seq Num Processed
+-- ***********************************************************************
+-- Last Msg Seq Num Processed: incremental refresh reference sequence number
+
 lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
@@ -547,12 +588,15 @@ lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed.dissect = functi
   local value = lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_msg_seq_num_processed, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_msg_seq_num_processed, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Time
+-- ***********************************************************************
+-- Last Update Time: Date and Time of the Last Security Definition Add/Modify or Delete for the
+-- instrument
+
 lseg_fxmatching_marketdata_sbe_v1_12.last_update_time = {}
 
 -- Size: Last Update Time
@@ -573,12 +617,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.last_update_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Left Dps
+-- ***********************************************************************
+-- Left Dps: The maximum number of permitted left decimal places
+
 lseg_fxmatching_marketdata_sbe_v1_12.left_dps = {}
 
 -- Size: Left Dps
@@ -599,12 +645,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.left_dps.dissect = function(buffer, offset,
   local value = lseg_fxmatching_marketdata_sbe_v1_12.left_dps.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.left_dps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.left_dps, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.left_dps, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Market Data entry price
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -641,12 +689,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.dissect = function(buffer, offs
   local value = lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.translate(raw)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Market Data entry size
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -667,12 +717,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.dissect = function(buffer, of
   local value = lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Market Data entry type
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -758,12 +810,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.dissect = function(buffer, of
 
   local display = lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Statistic End Date
+-- ***********************************************************************
+-- Md Statistic End Date: End time of range for which statistical data is collected
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date = {}
 
 -- Size: Md Statistic End Date
@@ -784,12 +838,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Md Statistic Start Date
+-- ***********************************************************************
+-- Md Statistic Start Date: Start time of range for which statistical data is collected
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_start_date = {}
 
 -- Size: Md Statistic Start Date
@@ -810,12 +866,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_start_date.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Md Update Action
+-- ***********************************************************************
+-- Md Update Action: Market Data update action
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_update_action = {}
 
 -- Size: Md Update Action
@@ -842,12 +900,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_update_action.dissect = function(buffer,
   local value = lseg_fxmatching_marketdata_sbe_v1_12.md_update_action.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.md_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_update_action, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Millisecond
+-- ***********************************************************************
+-- Millisecond: sss
+
 lseg_fxmatching_marketdata_sbe_v1_12.millisecond = {}
 
 -- Size: Millisecond
@@ -868,12 +928,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.millisecond.dissect = function(buffer, offs
   local value = lseg_fxmatching_marketdata_sbe_v1_12.millisecond.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.millisecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.millisecond, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.millisecond, range, value, display)
 
   return offset + length, value
 end
 
--- Minute
+-- ***********************************************************************
+-- Minute: MM
+
 lseg_fxmatching_marketdata_sbe_v1_12.minute = {}
 
 -- Size: Minute
@@ -894,12 +956,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.minute.dissect = function(buffer, offset, p
   local value = lseg_fxmatching_marketdata_sbe_v1_12.minute.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.minute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.minute, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.minute, range, value, display)
 
   return offset + length, value
 end
 
--- Month
+-- ***********************************************************************
+-- Month: MM
+
 lseg_fxmatching_marketdata_sbe_v1_12.month = {}
 
 -- Size: Month
@@ -920,12 +984,15 @@ lseg_fxmatching_marketdata_sbe_v1_12.month.dissect = function(buffer, offset, pa
   local value = lseg_fxmatching_marketdata_sbe_v1_12.month.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.month, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: Packet sequence number, unique per channel for packets carrying a business message
+-- and reset weekly
+
 lseg_fxmatching_marketdata_sbe_v1_12.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -946,12 +1013,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.msg_seq_num.dissect = function(buffer, offs
   local value = lseg_fxmatching_marketdata_sbe_v1_12.msg_seq_num.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Trades
+-- ***********************************************************************
+-- No Trades: Number of trades
+
 lseg_fxmatching_marketdata_sbe_v1_12.no_trades = {}
 
 -- Size: No Trades
@@ -972,12 +1041,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.no_trades.dissect = function(buffer, offset
   local value = lseg_fxmatching_marketdata_sbe_v1_12.no_trades.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.no_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.no_trades, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.no_trades, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 lseg_fxmatching_marketdata_sbe_v1_12.num_in_group = {}
 
 -- Size: Num In Group
@@ -998,12 +1069,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.num_in_group.dissect = function(buffer, off
   local value = lseg_fxmatching_marketdata_sbe_v1_12.num_in_group.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Numberof Orders
+
 lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders = {}
 
 -- Size: Numberof Orders
@@ -1024,12 +1097,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.dissect = function(buffer, 
   local value = lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.numberof_orders, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.numberof_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Len
+-- ***********************************************************************
+-- Packet Len: Length of the packet
+
 lseg_fxmatching_marketdata_sbe_v1_12.packet_len = {}
 
 -- Size: Packet Len
@@ -1050,12 +1125,15 @@ lseg_fxmatching_marketdata_sbe_v1_12.packet_len.dissect = function(buffer, offse
   local value = lseg_fxmatching_marketdata_sbe_v1_12.packet_len.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.packet_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.packet_len, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.packet_len, range, value, display)
 
   return offset + length, value
 end
 
--- Rate Precision
+-- ***********************************************************************
+-- Rate Precision: Integer value representing the highest decimal precision used to show prevailing
+-- prices in the currency pair specified by Symbol
+
 lseg_fxmatching_marketdata_sbe_v1_12.rate_precision = {}
 
 -- Size: Rate Precision
@@ -1076,12 +1154,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.rate_precision.dissect = function(buffer, o
   local value = lseg_fxmatching_marketdata_sbe_v1_12.rate_precision.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.rate_precision.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.rate_precision, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.rate_precision, range, value, display)
 
   return offset + length, value
 end
 
--- Right Dps
+-- ***********************************************************************
+-- Right Dps: The maximum number of permitted right decimal places
+
 lseg_fxmatching_marketdata_sbe_v1_12.right_dps = {}
 
 -- Size: Right Dps
@@ -1102,12 +1182,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.right_dps.dissect = function(buffer, offset
   local value = lseg_fxmatching_marketdata_sbe_v1_12.right_dps.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.right_dps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.right_dps, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.right_dps, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: ID of the system publishing the message
+
 lseg_fxmatching_marketdata_sbe_v1_12.schema_id = {}
 
 -- Size: Schema Id
@@ -1128,12 +1210,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.schema_id.dissect = function(buffer, offset
   local value = lseg_fxmatching_marketdata_sbe_v1_12.schema_id.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.schema_id, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: SS
+
 lseg_fxmatching_marketdata_sbe_v1_12.second = {}
 
 -- Size: Second
@@ -1154,12 +1238,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.second.dissect = function(buffer, offset, p
   local value = lseg_fxmatching_marketdata_sbe_v1_12.second.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.second, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Instrument ID
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_id = {}
 
 -- Size: Security Id
@@ -1180,12 +1266,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_id.dissect = function(buffer, offs
   local value = lseg_fxmatching_marketdata_sbe_v1_12.security_id.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_id, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id Source
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_id_source = {}
 
 -- Size: Security Id Source
@@ -1206,12 +1294,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_id_source.dissect = function(buffe
   local value = lseg_fxmatching_marketdata_sbe_v1_12.security_id_source.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Indicates type of security
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_type = {}
 
 -- Size: Security Type
@@ -1241,12 +1331,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_type.dissect = function(buffer, of
   local value = lseg_fxmatching_marketdata_sbe_v1_12.security_type.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_type, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Update Action
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_update_action = {}
 
 -- Size: Security Update Action
@@ -1290,12 +1382,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_update_action.dissect = function(b
 
   local display = lseg_fxmatching_marketdata_sbe_v1_12.security_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_update_action, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Packet sending time
+
 lseg_fxmatching_marketdata_sbe_v1_12.sending_time = {}
 
 -- Size: Sending Time
@@ -1316,12 +1410,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.sending_time.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Instrument sequence number
+
 lseg_fxmatching_marketdata_sbe_v1_12.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1342,12 +1438,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.sequence_number.dissect = function(buffer, 
   local value = lseg_fxmatching_marketdata_sbe_v1_12.sequence_number.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument Name or Symbol
+
 lseg_fxmatching_marketdata_sbe_v1_12.symbol = {}
 
 -- Size: Symbol
@@ -1381,12 +1479,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.symbol.dissect = function(buffer, offset, p
 
   local display = lseg_fxmatching_marketdata_sbe_v1_12.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.symbol, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 lseg_fxmatching_marketdata_sbe_v1_12.template_id = {}
 
 -- Size: Template Id
@@ -1407,12 +1507,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.template_id.dissect = function(buffer, offs
   local value = lseg_fxmatching_marketdata_sbe_v1_12.template_id.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.template_id, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
+
 lseg_fxmatching_marketdata_sbe_v1_12.transact_time = {}
 
 -- Size: Transact Time
@@ -1433,12 +1535,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.transact_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 lseg_fxmatching_marketdata_sbe_v1_12.version = {}
 
 -- Size: Version
@@ -1459,12 +1563,14 @@ lseg_fxmatching_marketdata_sbe_v1_12.version.dissect = function(buffer, offset, 
   local value = lseg_fxmatching_marketdata_sbe_v1_12.version.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.version, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Year
+-- ***********************************************************************
+-- Year: YYYY
+
 lseg_fxmatching_marketdata_sbe_v1_12.year = {}
 
 -- Size: Year
@@ -1490,7 +1596,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.year.dissect = function(buffer, offset, pac
   local value = lseg_fxmatching_marketdata_sbe_v1_12.year.parse(range)
   local display = lseg_fxmatching_marketdata_sbe_v1_12.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.year, range, value, display)
+  tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -1500,7 +1606,9 @@ end
 -- Dissect Lseg FxMatching MarketData Sbe 1.12
 -----------------------------------------------------------------------
 
--- M D Statistic No M D Entries Group
+-- ***********************************************************************
+-- M D Statistic No M D Entries Group: Number of entries in Market Data message
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group = {}
 
 -- Size: M D Statistic No M D Entries Group
@@ -1522,8 +1630,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields =
 
   -- Implicit M D Statistic No M D Entries Group Index
   if m_d_statistic_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group_index, m_d_statistic_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group_index, m_d_statistic_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: MDEntryType
@@ -1548,12 +1656,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1562,7 +1670,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.dissect 
   end
 end
 
--- Group Size
+-- ***********************************************************************
+-- Group Size: Repeating group dimensions
+
 lseg_fxmatching_marketdata_sbe_v1_12.group_size = {}
 
 -- Size: Group Size
@@ -1592,12 +1702,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.group_size, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1606,7 +1716,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.group_size.dissect = function(buffer, offse
   end
 end
 
--- M D Statistic No M D Entries Groups
+-- ***********************************************************************
+-- M D Statistic No M D Entries Groups: NoMDEntries Block
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups = {}
 
 -- Calculate size of: M D Statistic No M D Entries Groups
@@ -1649,12 +1761,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_groups, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1663,7 +1775,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.dissect
   end
 end
 
--- Settl Date
+-- ***********************************************************************
+-- Settl Date: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.settl_date = {}
 
 -- Size: Settl Date
@@ -1697,12 +1811,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.settl_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.settl_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.settl_date, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.settl_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.settl_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1711,7 +1825,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.settl_date.dissect = function(buffer, offse
   end
 end
 
--- Md Statistic
+-- ***********************************************************************
+-- Md Statistic: Market Data Statistics
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic = {}
 
 -- Calculate size of: Md Statistic
@@ -1772,12 +1888,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1786,7 +1902,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.dissect = function(buffer, off
   end
 end
 
--- Security Definition Conflation Interval
+-- ***********************************************************************
+-- Security Definition Conflation Interval: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval = {}
 
 -- Size: Security Definition Conflation Interval
@@ -1824,12 +1942,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_definition_conflation_interval, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_definition_conflation_interval, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1838,7 +1956,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval.dis
   end
 end
 
--- Trades Feed Conflation Interval
+-- ***********************************************************************
+-- Trades Feed Conflation Interval: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval = {}
 
 -- Size: Trades Feed Conflation Interval
@@ -1876,12 +1996,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.trades_feed_conflation_interval, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.trades_feed_conflation_interval, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1890,7 +2010,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval.dissect = f
   end
 end
 
--- Inc Refresh Conflation Interval
+-- ***********************************************************************
+-- Inc Refresh Conflation Interval: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval = {}
 
 -- Size: Inc Refresh Conflation Interval
@@ -1928,12 +2050,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.inc_refresh_conflation_interval, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.inc_refresh_conflation_interval, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1942,7 +2064,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval.dissect = f
   end
 end
 
--- Snapshot Conflation Interval
+-- ***********************************************************************
+-- Snapshot Conflation Interval: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval = {}
 
 -- Size: Snapshot Conflation Interval
@@ -1980,12 +2104,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.snapshot_conflation_interval, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.snapshot_conflation_interval, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1994,7 +2118,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval.dissect = func
   end
 end
 
--- Security Definition
+-- ***********************************************************************
+-- Security Definition: Instrument list and definition
+
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition = {}
 
 -- Size: Security Definition
@@ -2092,12 +2218,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_definition, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.security_definition.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.security_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2106,7 +2232,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_definition.dissect = function(buff
   end
 end
 
--- M D Incremental Refresh Trades No M D Entries Group
+-- ***********************************************************************
+-- M D Incremental Refresh Trades No M D Entries Group: Number of entries in Market Data message
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group = {}
 
 -- Size: M D Incremental Refresh Trades No M D Entries Group
@@ -2128,8 +2256,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
 
   -- Implicit M D Incremental Refresh Trades No M D Entries Group Index
   if m_d_incremental_refresh_trades_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group_index, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group_index, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Transact Time: TransactTime
@@ -2154,12 +2282,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2168,7 +2296,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   end
 end
 
--- M D Incremental Refresh Trades No M D Entries Groups
+-- ***********************************************************************
+-- M D Incremental Refresh Trades No M D Entries Groups: NoMDEntries Block
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups = {}
 
 -- Calculate size of: M D Incremental Refresh Trades No M D Entries Groups
@@ -2211,12 +2341,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_groups, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2225,7 +2355,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   end
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Trade
+
 lseg_fxmatching_marketdata_sbe_v1_12.trade_date = {}
 
 -- Size: Trade Date
@@ -2259,12 +2391,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.trade_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.trade_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.trade_date, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.trade_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.trade_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2273,7 +2405,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.trade_date.dissect = function(buffer, offse
   end
 end
 
--- Md Incremental Refresh Trades
+-- ***********************************************************************
+-- Md Incremental Refresh Trades: Trade
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades = {}
 
 -- Calculate size of: Md Incremental Refresh Trades
@@ -2319,12 +2453,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_incremental_refresh_trades, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_incremental_refresh_trades, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2333,7 +2467,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.dissect = fun
   end
 end
 
--- M D Incremental Refresh No M D Entries Group
+-- ***********************************************************************
+-- M D Incremental Refresh No M D Entries Group: Number of entries in Market Data message
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group = {}
 
 -- Size: M D Incremental Refresh No M D Entries Group
@@ -2355,8 +2491,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
 
   -- Implicit M D Incremental Refresh No M D Entries Group Index
   if m_d_incremental_refresh_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group_index, m_d_incremental_refresh_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group_index, m_d_incremental_refresh_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Update Action: MDUpdateAction
@@ -2381,12 +2517,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2395,7 +2531,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   end
 end
 
--- M D Incremental Refresh No M D Entries Groups
+-- ***********************************************************************
+-- M D Incremental Refresh No M D Entries Groups: NoMDEntries Block
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups = {}
 
 -- Calculate size of: M D Incremental Refresh No M D Entries Groups
@@ -2438,12 +2576,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_groups, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2452,7 +2590,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   end
 end
 
--- Md Incremental Refresh
+-- ***********************************************************************
+-- Md Incremental Refresh: MDIncrementalRefreshBook
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh = {}
 
 -- Calculate size of: Md Incremental Refresh
@@ -2503,12 +2643,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_incremental_refresh, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_incremental_refresh, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2517,7 +2657,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.dissect = function(b
   end
 end
 
--- M D Full Refresh No M D Entries Group
+-- ***********************************************************************
+-- M D Full Refresh No M D Entries Group: Number of entries in Market Data message
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group = {}
 
 -- Size: M D Full Refresh No M D Entries Group
@@ -2538,8 +2680,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.field
 
   -- Implicit M D Full Refresh No M D Entries Group Index
   if m_d_full_refresh_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group_index, m_d_full_refresh_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group_index, m_d_full_refresh_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: MDEntryType
@@ -2561,12 +2703,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2575,7 +2717,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.disse
   end
 end
 
--- M D Full Refresh No M D Entries Groups
+-- ***********************************************************************
+-- M D Full Refresh No M D Entries Groups: NoMDEntries Block
+
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups = {}
 
 -- Calculate size of: M D Full Refresh No M D Entries Groups
@@ -2618,12 +2762,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_groups, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2632,7 +2776,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.diss
   end
 end
 
+-- ***********************************************************************
 -- Md Full Refresh
+
 lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh = {}
 
 -- Calculate size of: Md Full Refresh
@@ -2693,12 +2839,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_full_refresh, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_full_refresh, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2707,7 +2853,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.dissect = function(buffer, 
   end
 end
 
--- End Marker
+-- ***********************************************************************
+-- End Marker: End of Conflation marker
+
 lseg_fxmatching_marketdata_sbe_v1_12.end_marker = {}
 
 -- Display: End Marker
@@ -2724,7 +2872,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.end_marker.dissect = function(buffer, offse
   return offset
 end
 
+-- ***********************************************************************
 -- Admin Heartbeat
+
 lseg_fxmatching_marketdata_sbe_v1_12.admin_heartbeat = {}
 
 -- Display: Admin Heartbeat
@@ -2741,7 +2891,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.admin_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_fxmatching_marketdata_sbe_v1_12.payload = {}
 
 -- Dispatch: Payload
@@ -2765,7 +2917,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Simple Binary Encoding Header
+
 lseg_fxmatching_marketdata_sbe_v1_12.sbe_header = {}
 
 -- Size: Sbe Header
@@ -2803,12 +2957,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sbe_header, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2817,7 +2971,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.sbe_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Lseg FX Matching Sbe Message
+
 lseg_fxmatching_marketdata_sbe_v1_12.message = {}
 
 -- Calculate size of: Message
@@ -2859,12 +3015,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.message, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2873,7 +3029,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.message.dissect = function(buffer, offset, 
   end
 end
 
--- Binary Packet Header
+-- ***********************************************************************
+-- Binary Packet Header: Standard technical header included in all packets sent
+
 lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header = {}
 
 -- Size: Binary Packet Header
@@ -2915,12 +3073,12 @@ end
 lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.binary_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.binary_packet_header, buffer(offset, 0))
     local index = lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2929,7 +3087,9 @@ lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Lseg FX Matching Sbe Udp Packet
+
 lseg_fxmatching_marketdata_sbe_v1_12.packet = {}
 
 -- Verify required size of Udp packet
@@ -2978,7 +3138,7 @@ function omi_lseg_fxmatching_marketdata_sbe_v1_12.dissector(buffer, packet, pare
   packet.cols.protocol = omi_lseg_fxmatching_marketdata_sbe_v1_12.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_fxmatching_marketdata_sbe_v1_12, buffer(), omi_lseg_fxmatching_marketdata_sbe_v1_12.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12, buffer(), omi_lseg_fxmatching_marketdata_sbe_v1_12.description, "("..buffer:len().." Bytes)")
   return lseg_fxmatching_marketdata_sbe_v1_12.packet.dissect(buffer, packet, protocol)
 end
 

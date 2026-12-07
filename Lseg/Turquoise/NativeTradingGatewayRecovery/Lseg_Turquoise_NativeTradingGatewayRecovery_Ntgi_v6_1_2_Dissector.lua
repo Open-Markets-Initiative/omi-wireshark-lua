@@ -162,6 +162,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -178,7 +192,9 @@ end
 -- Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2 Fields
 -----------------------------------------------------------------------
 
--- App Id
+-- ***********************************************************************
+-- App Id: Partition ID.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id = {}
 
 -- Size: App Id
@@ -206,12 +222,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id.dissect = functio
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.app_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.app_id, range, value, display)
 
   return offset + length, value
 end
 
--- App Status
+-- ***********************************************************************
+-- App Status: Availability of the recovery service for the partition.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status = {}
 
 -- Size: App Status
@@ -237,12 +255,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status.dissect = fun
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.app_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.app_status, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Reason
+-- ***********************************************************************
+-- Cancel Reject Reason: Code specifying the reason for the reject.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason = {}
 
 -- Size: Cancel Reject Reason
@@ -263,12 +283,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason.dis
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Capacity of the order.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity = {}
 
 -- Size: Capacity
@@ -295,12 +317,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity.dissect = funct
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.capacity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Participant specified identifier of the rejected message if it is available.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id = {}
 
 -- Size: Client Order Id
@@ -339,12 +363,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id.dissect 
     display = "Client Order Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Common Symbol
+-- ***********************************************************************
+-- Common Symbol: MTF Common Symbol of the instrument.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol = {}
 
 -- Size: Common Symbol
@@ -383,12 +409,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol.dissect = 
     display = "Common Symbol: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.common_symbol, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.common_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Comp Id
+-- ***********************************************************************
+-- Comp Id: Participant name.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id = {}
 
 -- Size: Comp Id
@@ -427,12 +455,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id.dissect = functi
     display = "Comp Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.comp_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty
+-- ***********************************************************************
+-- Counterparty: Own Firm ID if internalised, Contra Party Firm ID if not cleared, else the CCP
+-- (ECCP, LCH, X-Clear).
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.counterparty = {}
 
 -- Size: Counterparty
@@ -471,12 +502,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.counterparty.dissect = f
     display = "Counterparty: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.counterparty, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.counterparty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Maximum quantity that may be displayed.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty = {}
 
 -- Size: Display Qty
@@ -497,12 +530,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.display_qty, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: The reason the Execution Report is being sent.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type = {}
 
 -- Size: Exec Type
@@ -536,12 +571,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type.dissect = func
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.exec_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Price
+-- ***********************************************************************
+-- Executed Price: Value of this fill. Required if ExecType is Trade.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price = {}
 
 -- Size: Executed Price
@@ -568,12 +605,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price.dissect =
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price.translate(raw)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.executed_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.executed_price, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Qty
+-- ***********************************************************************
+-- Executed Qty: Quantity that was executed in this fill.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty = {}
 
 -- Size: Executed Qty
@@ -594,12 +633,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty.dissect = f
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.executed_qty, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.executed_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Unique ID of the Execution Report. Unique across all partitions.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id = {}
 
 -- Size: Execution Id
@@ -638,12 +679,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id.dissect = f
     display = "Execution Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Report Ref Id
+-- ***********************************************************************
+-- Execution Report Ref Id: Execution ID of the trade being cancelled or corrected. Populated if
+-- ExecType is Trade Cancel.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_ref_id = {}
 
 -- Size: Execution Report Ref Id
@@ -682,12 +726,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_ref_id.
     display = "Execution Report Ref Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_ref_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Market
+-- ***********************************************************************
+-- Last Market: Market (Segment MIC) where execution took place.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market = {}
 
 -- Size: Last Market
@@ -717,12 +763,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.last_market, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.last_market, range, value, display)
 
   return offset + length, value
 end
 
--- Last Msg Seq Num
+-- ***********************************************************************
+-- Last Msg Seq Num: Last received Sequence Number. The response will include the LastMsgSeqNum
+-- message.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_msg_seq_num = {}
 
 -- Size: Last Msg Seq Num
@@ -743,12 +792,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_msg_seq_num.dissect
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_msg_seq_num.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.last_msg_seq_num, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.last_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Quantity available for further execution.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -769,12 +820,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty.dissect = fun
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Reason for the logout.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason = {}
 
 -- Size: Logout Reason
@@ -813,12 +866,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason.dissect = 
     display = "Logout Reason: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Reject Reason
+-- ***********************************************************************
+-- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
+-- rejected.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
@@ -839,12 +895,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_reject_reaso
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_reject_reason.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.mass_cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.mass_cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Response
+-- ***********************************************************************
+-- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response = {}
 
 -- Size: Mass Cancel Response
@@ -870,12 +928,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response.dis
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.mass_cancel_response, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.mass_cancel_response, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message from the Message Type field onwards
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length = {}
 
 -- Size: Message Length
@@ -896,12 +956,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length.dissect =
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Type of message
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type = {}
 
 -- Size: Message Type
@@ -938,12 +1000,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type.dissect = f
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Version
+-- ***********************************************************************
+-- Message Version: Message Version that will be used in this session. Always set to one (1).
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version = {}
 
 -- Size: Message Version
@@ -964,12 +1028,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version.dissect 
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_version, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_version, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity
+-- ***********************************************************************
+-- Minimum Quantity: Minimum Fill size. Set to zero if there is no minimum fill size.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -990,12 +1056,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity.dissect
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Missed Message Report Response Type
+-- ***********************************************************************
+-- Missed Message Report Response Type: Whether all requested messages have been sent.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_response_type = {}
 
 -- Size: Missed Message Report Response Type
@@ -1022,12 +1090,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_re
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_response_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_response_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_response_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_response_type, range, value, display)
 
   return offset + length, value
 end
 
--- Missed Message Request Ack Response Type
+-- ***********************************************************************
+-- Missed Message Request Ack Response Type: Whether the recovery request is successful.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_response_type = {}
 
 -- Size: Missed Message Request Ack Response Type
@@ -1055,12 +1125,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_a
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_response_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_response_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_response_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_response_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanosecond portion of the Transact Time
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1081,12 +1153,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Password
+-- ***********************************************************************
+-- New Password: New Password.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password = {}
 
 -- Size: New Password
@@ -1125,12 +1199,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password.dissect = f
     display = "New Password: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.new_password, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order assigned by the matching system: 11 character base 62
+-- with an O prefix.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_id = {}
 
 -- Size: Order Id
@@ -1169,12 +1246,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_id.dissect = funct
     display = "Order Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Code
+-- ***********************************************************************
+-- Order Reject Code: Code specifying the reason for the reject. See TQ801.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code = {}
 
 -- Size: Order Reject Code
@@ -1195,12 +1274,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code.dissec
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_reject_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: The status of the order.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status = {}
 
 -- Size: Order Status
@@ -1231,12 +1312,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status.dissect = f
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Owner Type
+-- ***********************************************************************
+-- Owner Type: Denotes whether the order is originated from a retail investor, retail liquidity
+-- provider or not.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.owner_type = {}
 
 -- Size: Owner Type
@@ -1263,12 +1347,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.owner_type.dissect = fun
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.owner_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.owner_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.owner_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.owner_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password = {}
 
 -- Size: Password
@@ -1307,12 +1393,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password.dissect = funct
     display = "Password: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Password Expiry Day Count
+-- ***********************************************************************
+-- Password Expiry Day Count: The number of days before the password will expire.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_count = {}
 
 -- Size: Password Expiry Day Count
@@ -1351,12 +1439,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_coun
     display = "Password Expiry Day Count: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password_expiry_day_count, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password_expiry_day_count, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Price Type
+-- ***********************************************************************
+-- Peg Price Type: Pegged Price Type of the order or trade.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type = {}
 
 -- Size: Peg Price Type
@@ -1385,12 +1475,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type.dissect =
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.peg_price_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.peg_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Public Order Id
+-- ***********************************************************************
+-- Public Order Id: Unique for each replenishment of a particular iceberg order. Base 62 in ASCII.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id = {}
 
 -- Size: Public Order Id
@@ -1429,12 +1521,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id.dissect 
     display = "Public Order Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.public_order_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.public_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Code specifying the reason for the reject.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code = {}
 
 -- Size: Reject Code
@@ -1455,12 +1549,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: Reject Reason.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason = {}
 
 -- Size: Reject Reason
@@ -1499,12 +1595,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason.dissect = 
     display = "Reject Reason: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Message Type
+-- ***********************************************************************
+-- Rejected Message Type: Message type of the rejected message.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type = {}
 
 -- Size: Rejected Message Type
@@ -1525,12 +1623,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type.di
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.rejected_message_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.rejected_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reputational Score
+-- ***********************************************************************
+-- Reputational Score: Reputational Score for a BI Participant at the time of the Turquoise Block
+-- Discovery match.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reputational_score = {}
 
 -- Size: Reputational Score
@@ -1551,12 +1652,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reputational_score.disse
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reputational_score.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reputational_score.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reputational_score, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reputational_score, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1577,12 +1680,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1.dissect = fun
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1603,12 +1708,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 21
+-- ***********************************************************************
+-- Reserved 21: Reserved for future use.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21 = {}
 
 -- Size: Reserved 21
@@ -1629,12 +1736,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_21, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_21, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1655,12 +1764,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4.dissect = fun
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: GTP Order ID.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -1681,12 +1792,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id.disse
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.seconds = {}
 
 -- Size: Seconds
@@ -1707,12 +1820,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.seconds.dissect = functi
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence No
+-- ***********************************************************************
+-- Sequence No: Sequence number of the message.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no = {}
 
 -- Size: Sequence No
@@ -1733,12 +1848,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.sequence_no, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.sequence_no, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side = {}
 
 -- Size: Side
@@ -1764,12 +1881,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side.dissect = function(
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: Indicates the start of the message; always the binary value 2
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message = {}
 
 -- Size: Start Of Message
@@ -1794,12 +1913,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message.dissect
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Target Book
+-- ***********************************************************************
+-- Target Book: Indicates the order book that generated the execution report.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book = {}
 
 -- Size: Target Book
@@ -1827,12 +1948,15 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book.dissect = fu
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.target_book, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.target_book, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Liquidity Indicator
+-- ***********************************************************************
+-- Trade Liquidity Indicator: Whether the order added or removed liquidity. Only considered if Exec
+-- Type is Trade (F) or Trade Cancel (H).
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_liquidity_indicator = {}
 
 -- Size: Trade Liquidity Indicator
@@ -1861,12 +1985,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_liquidity_indicato
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_liquidity_indicator.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.trade_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.trade_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Match Id
+-- ***********************************************************************
+-- Trade Match Id: Contains the trade identifier sent on the GTP market data feed.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id = {}
 
 -- Size: Trade Match Id
@@ -1887,12 +2013,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id.dissect =
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.trade_match_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.trade_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Trade
+-- ***********************************************************************
+-- Type Of Trade: Indicates whether the executed portion of a passive order is visible or hidden.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade = {}
 
 -- Size: Type Of Trade
@@ -1919,12 +2047,14 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade.dissect = 
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.type_of_trade, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.type_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Waiver Flags
+-- ***********************************************************************
+-- Waiver Flags: Pre-trade waiver flag. Populated when Execution Type is F or H.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags = {}
 
 -- Size: Waiver Flags
@@ -1945,13 +2075,16 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags.dissect = f
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags, range, value, display)
-  item:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_rfpt, range, value)
+  local item = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags, range, value, display)
+  tree.add(item, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_rfpt, range, value)
 
   return offset + length, value
 end
 
--- Waiver Flags 2
+-- ***********************************************************************
+-- Waiver Flags 2: The pre-trade waiver flag introduced in MiFID II. Populated when ExecType is F
+-- and H.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags_2 = {}
 
 -- Size: Waiver Flags 2
@@ -1972,9 +2105,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags_2.dissect =
   local value = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags_2.parse(range)
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags_2.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2, range, value, display)
-  item:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2_pretrade_pric, range, value)
-  item:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2_netw, range, value)
+  local item = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2, range, value, display)
+  tree.add(item, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2_pretrade_pric, range, value)
+  tree.add(item, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.waiver_flags_2_netw, range, value)
 
   return offset + length, value
 end
@@ -1984,7 +2117,9 @@ end
 -- Dissect Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2
 -----------------------------------------------------------------------
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Composite
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time = {}
 
 -- Size: Transact Time
@@ -2035,7 +2170,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time.dissect = 
     -- The preference picks the field declared in its time base
     local field = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.transact_time_utc
     if lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.timestamp_format == 2 then field = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.transact_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -2045,7 +2180,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time.dissect = 
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Indicates that an application message could not be processed.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -2099,12 +2236,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.business_reject_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2113,7 +2250,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message.
   end
 end
 
--- Order Mass Cancel Report Message
+-- ***********************************************************************
+-- Order Mass Cancel Report Message: Indicates a mass order cancel request was accepted or rejected.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report_message = {}
 
 -- Size: Order Mass Cancel Report Message
@@ -2175,12 +2314,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_mass_cancel_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_mass_cancel_report_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2189,7 +2328,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report
   end
 end
 
--- Order Cancel Reject Message
+-- ***********************************************************************
+-- Order Cancel Reject Message: Indicates that an Order Cancel Request or Order Cancel/Replace
+-- Request has been rejected.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_message = {}
 
 -- Size: Order Cancel Reject Message
@@ -2243,12 +2385,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_cancel_reject_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2257,7 +2399,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_mess
   end
 end
 
--- Execution Report Message
+-- ***********************************************************************
+-- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
+-- cancel/replaced, trade cancel, BI triggered or pending cancel.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message = {}
 
 -- Size: Execution Report Message
@@ -2419,12 +2564,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2433,7 +2578,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message
   end
 end
 
--- System Status Message
+-- ***********************************************************************
+-- System Status Message: Sent to All Native Recovery Channel Participants on the event of Order
+-- Cache Outage.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message = {}
 
 -- Size: System Status Message
@@ -2463,12 +2611,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.system_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.system_status_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2477,7 +2625,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.di
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Allows the Server to reject a message that does not comply with the Native
+-- Trading Gateway messaging protocol.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message = {}
 
 -- Size: Reject Message
@@ -2515,12 +2666,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2529,7 +2680,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.dissect =
   end
 end
 
--- Missed Message Report Message
+-- ***********************************************************************
+-- Missed Message Report Message: Allows the Server to communicate the result of a Missed Message
+-- Request.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message = {}
 
 -- Size: Missed Message Report Message
@@ -2555,12 +2709,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2569,7 +2723,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_me
   end
 end
 
--- Missed Message Request Ack Message
+-- ***********************************************************************
+-- Missed Message Request Ack Message: Allows the server to acknowledge a Participant's Missed
+-- Message Request.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message = {}
 
 -- Size: Missed Message Request Ack Message
@@ -2595,12 +2752,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2609,7 +2766,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_a
   end
 end
 
--- Missed Message Request Message
+-- ***********************************************************************
+-- Missed Message Request Message: Allows the Participant to subscribe to missed messages through
+-- the Recovery Channel.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message = {}
 
 -- Size: Missed Message Request Message
@@ -2639,12 +2799,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2653,7 +2813,10 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_m
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Allows the Participant and server to exercise the communication line during
+-- periods of inactivity and verify that the interfaces at each end are available.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -2670,7 +2833,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.heartbeat_message.dissec
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Allows the Participant and server to terminate a session.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message = {}
 
 -- Size: Logout Message
@@ -2696,12 +2861,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2710,7 +2875,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.dissect =
   end
 end
 
--- Logon Reply Message
+-- ***********************************************************************
+-- Logon Reply Message: Allows the server to acknowledge a Participant's Logon.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message = {}
 
 -- Size: Logon Reply Message
@@ -2740,12 +2907,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2754,7 +2921,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.diss
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Allows the Participant and server to establish a session.
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message = {}
 
 -- Size: Logon Message
@@ -2792,12 +2961,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2806,7 +2975,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.dissect = 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.payload = {}
 
 -- Dispatch: Payload
@@ -2836,7 +3007,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.payload.dissect = functi
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Native Trading Gateway Message Header
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header = {}
 
 -- Size: Message Header
@@ -2870,12 +3043,12 @@ end
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message_header, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2884,7 +3057,9 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header.dissect =
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Native Trading Gateway Message
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message = {}
 
 -- Display: Message
@@ -2917,16 +3092,16 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2963,7 +3138,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Native Trading Gateway Tcp Message Block
+
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3022,7 +3199,7 @@ function omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.dissector(b
   packet.cols.protocol = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2, buffer(), omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2, buffer(), omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.description, "("..buffer:len().." Bytes)")
   return lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.packet.dissect(buffer, packet, protocol)
 end
 

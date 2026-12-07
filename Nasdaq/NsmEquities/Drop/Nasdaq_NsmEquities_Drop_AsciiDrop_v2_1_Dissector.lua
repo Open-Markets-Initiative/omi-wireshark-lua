@@ -95,6 +95,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -188,7 +202,9 @@ end
 -- Nasdaq NsmEquities Drop AsciiDrop 2.1 Fields
 -----------------------------------------------------------------------
 
--- Buy Sell
+-- ***********************************************************************
+-- Buy Sell: The side of the trade executed.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.buy_sell = {}
 
 -- Size: Buy Sell
@@ -216,12 +232,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.buy_sell.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.buy_sell.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.buy_sell, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: For cancel messages, the cancel reason value.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -253,12 +271,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.cancel_reason.dissect = function(buffer, 
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.cancel_reason.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: The capacity as specified by the order entry firm.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.capacity = {}
 
 -- Size: Capacity
@@ -285,12 +305,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.capacity.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.capacity.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Code
+-- ***********************************************************************
+-- Clearing Code: The clearing path this trade will take.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.clearing_code = {}
 
 -- Size: Clearing Code
@@ -315,12 +337,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.clearing_code.dissect = function(buffer, 
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.clearing_code.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.clearing_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.clearing_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.clearing_code, range, value, display)
 
   return offset + length, value
 end
 
--- Comma
+-- ***********************************************************************
+-- Comma: Field separator
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.comma = {}
 
 -- Size: Comma
@@ -341,12 +365,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.comma.dissect = function(buffer, offset, 
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.comma.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.comma.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.comma, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.comma, range, value, display)
 
   return offset + length, value
 end
 
--- Cr
+-- ***********************************************************************
+-- Cr: Carriage return ending the line
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.cr = {}
 
 -- Size: Cr
@@ -371,12 +397,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.cr.dissect = function(buffer, offset, pac
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.cr.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.cr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cr, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cr, range, value, display)
 
   return offset + length, value
 end
 
--- Firm
+-- ***********************************************************************
+-- Firm: The order entry firm.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.firm = {}
 
 -- Size: Firm
@@ -394,12 +422,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.firm.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.firm, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.firm, range, value, display)
 
   return offset + length, value
 end
 
--- Lf
+-- ***********************************************************************
+-- Lf: Line feed ending the line
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.lf = {}
 
 -- Size: Lf
@@ -424,12 +454,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.lf.dissect = function(buffer, offset, pac
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.lf.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.lf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.lf, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.lf, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Code
+-- ***********************************************************************
+-- Liquidity Code: For execution messages, the liquidity code value.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.liquidity_code = {}
 
 -- Size: Liquidity Code
@@ -497,12 +529,15 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.liquidity_code.dissect = function(buffer,
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.liquidity_code.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.liquidity_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.liquidity_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.liquidity_code, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The match number assigned by Nasdaq to this trade. Each match consists of an
+-- execution between a buy order and a sell order.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.match_number = {}
 
 -- Size: Match Number
@@ -522,25 +557,27 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.match_number.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The event the line reports
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.message_type = {}
 
 -- Size: Message Type
@@ -570,12 +607,15 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.message_type.dissect = function(buffer, o
   local value = nasdaq_nsmequities_drop_asciidrop_v2_1.message_type.parse(range)
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: The free form Token field as specified by the order entry firm when the order was
+-- entered, defined as user(4)+comma(1)+token(10).
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.order_token = {}
 
 -- Size: Order Token
@@ -593,12 +633,15 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.order_token.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.order_token, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: For a new order accepted, the limit price of the order; for an execution, the execution
+-- price; for a cancel, the limit price of the open order.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.price = {}
 
 -- Size: Price
@@ -624,19 +667,21 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.price.dissect = function(buffer, offset, 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reference
+-- ***********************************************************************
+-- Reference: The order unique reference number assigned by Nasdaq to this order.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.reference = {}
 
 -- Size: Reference
@@ -656,25 +701,28 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.reference.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.not_a_number, "Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.reference, range, value, display)
 
   return offset + length, value
 end
 
--- Replaced Token
+-- ***********************************************************************
+-- Replaced Token: The free form Token field as specified by the order entry firm when the order was
+-- entered. Only used on a replaced message.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.replaced_token = {}
 
 -- Size: Replaced Token
@@ -692,12 +740,16 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.replaced_token.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.replaced_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.replaced_token, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.replaced_token, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: For a new order accept, the total number of shares entered; for a cancel, the incremental
+-- number of shares canceled; for an execution, the incremental number of shares executed in this
+-- trade; for a broken execution, the number of shares in the previously transmitted execution.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.shares = {}
 
 -- Size: Shares
@@ -717,25 +769,28 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.shares.dissect = function(buffer, offset,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, "Shares: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, "Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, "Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, "Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: The source of the order. Typically the account of the OUCH port used to enter the order,
+-- but can also have the special value "$PHON " for orders received via the phone desk.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.source = {}
 
 -- Size: Source
@@ -753,12 +808,14 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.source.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.source, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: The stock symbol.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.stock = {}
 
 -- Size: Stock
@@ -776,12 +833,15 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.stock.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: On messages other than executions and breaks the Match field carries the order's
+-- Time in Force (TIF).
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.time_in_force = {}
 
 -- Size: Time In Force
@@ -801,25 +861,28 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.time_in_force.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, "Time In Force: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, "Time In Force: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, "Time In Force: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, "Time In Force: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.not_a_number, "Time In Force is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp
+-- ***********************************************************************
+-- Time Stamp: The time the event occurred, seconds past midnight Eastern with a written decimal
+-- point and three decimals (milliseconds)
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.time_stamp = {}
 
 -- Size: Time Stamp
@@ -837,7 +900,7 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.time_stamp.dissect = function(buffer, off
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_stamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.time_stamp, range, value, display)
 
   return offset + length, value
 end
@@ -847,7 +910,9 @@ end
 -- Dissect Nasdaq NsmEquities Drop AsciiDrop 2.1
 -----------------------------------------------------------------------
 
--- Existing Order Cancelled Aiq Message
+-- ***********************************************************************
+-- Existing Order Cancelled Aiq Message: Existing order cancelled (AIQ).
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_cancelled_aiq_message = {}
 
 -- Size: Existing Order Cancelled Aiq Message
@@ -973,12 +1038,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_cancelled_aiq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_cancelled_aiq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_cancelled_aiq_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_cancelled_aiq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_cancelled_aiq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -987,7 +1052,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_cancelled_aiq_message.diss
   end
 end
 
--- Existing Order Replaced Message
+-- ***********************************************************************
+-- Existing Order Replaced Message: Existing order replaced.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_replaced_message = {}
 
 -- Size: Existing Order Replaced Message
@@ -1113,12 +1180,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_replaced_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1127,7 +1194,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_replaced_message.dissect =
   end
 end
 
--- Previous Execution Broken Message
+-- ***********************************************************************
+-- Previous Execution Broken Message: Previous execution broken.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.previous_execution_broken_message = {}
 
 -- Size: Previous Execution Broken Message
@@ -1253,12 +1322,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.previous_execution_broken_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.previous_execution_broken_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.previous_execution_broken_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.previous_execution_broken_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.previous_execution_broken_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1267,7 +1336,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.previous_execution_broken_message.dissect
   end
 end
 
--- Existing Order Canceled Message
+-- ***********************************************************************
+-- Existing Order Canceled Message: Existing order canceled.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_canceled_message = {}
 
 -- Size: Existing Order Canceled Message
@@ -1393,12 +1464,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_canceled_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1407,7 +1478,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_canceled_message.dissect =
   end
 end
 
--- Existing Order Executed Message
+-- ***********************************************************************
+-- Existing Order Executed Message: Existing order executed.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_executed_message = {}
 
 -- Size: Existing Order Executed Message
@@ -1533,12 +1606,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.existing_order_executed_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1547,7 +1620,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.existing_order_executed_message.dissect =
   end
 end
 
--- New Order Accepted Message
+-- ***********************************************************************
+-- New Order Accepted Message: New order accepted.
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.new_order_accepted_message = {}
 
 -- Size: New Order Accepted Message
@@ -1673,12 +1748,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.new_order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.new_order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.new_order_accepted_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.new_order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.new_order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1687,7 +1762,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.new_order_accepted_message.dissect = func
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Branch
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.message = {}
 
 -- Dispatch: Message
@@ -1710,7 +1787,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.message.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Time Stamp and Type opening every Drop message line
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.message_header = {}
 
 -- Size: Message Header
@@ -1744,12 +1823,12 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_drop_asciidrop_v2_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1758,7 +1837,9 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.message_header.dissect = function(buffer,
   end
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: A fixed length, comma delimited, CR/LF terminated Drop message line
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.frame = {}
 
 -- Display: Frame
@@ -1797,16 +1878,16 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.frame.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_drop_asciidrop_v2_1.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
-    parent:set_len(size_of_frame)
+    tree.set_len(parent, size_of_frame)
     local display = nasdaq_nsmequities_drop_asciidrop_v2_1.frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1845,7 +1926,9 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Line
+-- ***********************************************************************
+-- Line: Drop line session: a run of CR/LF terminated lines
+
 nasdaq_nsmequities_drop_asciidrop_v2_1.line = {}
 
 -- Verify required size of Tcp packet
@@ -1898,7 +1981,7 @@ function omi_nasdaq_nsmequities_drop_asciidrop_v2_1.dissector(buffer, packet, pa
   packet.cols.protocol = omi_nasdaq_nsmequities_drop_asciidrop_v2_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1, buffer(), omi_nasdaq_nsmequities_drop_asciidrop_v2_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_drop_asciidrop_v2_1, buffer(), omi_nasdaq_nsmequities_drop_asciidrop_v2_1.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_drop_asciidrop_v2_1.line.dissect(buffer, packet, protocol)
 end
 

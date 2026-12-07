@@ -507,6 +507,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -534,7 +548,9 @@ end
 -- Bse BseIndia Eti Fbe 1.6.14 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Account
+
 bse_bseindia_eti_fbe_v1_6_14.account = {}
 
 -- Size: Account
@@ -562,12 +578,14 @@ bse_bseindia_eti_fbe_v1_6_14.account.dissect = function(buffer, offset, packet, 
     display = "Account: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.account, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type
+
 bse_bseindia_eti_fbe_v1_6_14.account_type = {}
 
 -- Size: Account Type
@@ -598,12 +616,14 @@ bse_bseindia_eti_fbe_v1_6_14.account_type.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.account_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.account_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Accrued Interest Amt
+
 bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt = {}
 
 -- Size: Accrued Interest Amt
@@ -640,12 +660,14 @@ bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.accrued_interest_amt, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.accrued_interest_amt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Activity Time
+
 bse_bseindia_eti_fbe_v1_6_14.activity_time = {}
 
 -- Size: Activity Time
@@ -666,19 +688,21 @@ bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect = function(buffer, offset, pa
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Activity Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Aggressor Indicator
+
 bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator = {}
 
 -- Size: Aggressor Indicator
@@ -709,12 +733,14 @@ bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.aggressor_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.aggressor_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Algo Id
+
 bse_bseindia_eti_fbe_v1_6_14.algo_id = {}
 
 -- Size: Algo Id
@@ -753,12 +779,14 @@ bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect = function(buffer, offset, packet, 
     display = "Algo Id: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.algo_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.algo_id, range, value, display)
 
   return offset + length, value
 end
 
--- Alignment Padding
+-- ***********************************************************************
+-- Alignment Padding: Alignment
+
 bse_bseindia_eti_fbe_v1_6_14.alignment_padding = {}
 
 -- Size: Alignment Padding
@@ -779,12 +807,14 @@ bse_bseindia_eti_fbe_v1_6_14.alignment_padding.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.alignment_padding.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.alignment_padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.alignment_padding, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.alignment_padding, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- All Or None Flag
+
 bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag = {}
 
 -- Size: All Or None Flag
@@ -822,12 +852,14 @@ bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag.dissect = function(buffer, offset,
 
   local display = bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.all_or_none_flag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.all_or_none_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Beg Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id = {}
 
 -- Size: Appl Beg Msg Id
@@ -853,12 +885,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_beg_msg_id, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_beg_msg_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Beg Seq Num
+
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num = {}
 
 -- Size: Appl Beg Seq Num
@@ -884,12 +918,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_beg_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_beg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl End Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id = {}
 
 -- Size: Appl End Msg Id
@@ -915,12 +951,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_end_msg_id, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_end_msg_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl End Seq Num
+
 bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num = {}
 
 -- Size: Appl End Seq Num
@@ -946,12 +984,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_end_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Id
+
 bse_bseindia_eti_fbe_v1_6_14.appl_id = {}
 
 -- Size: Appl Id
@@ -1000,12 +1040,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Id Status
+
 bse_bseindia_eti_fbe_v1_6_14.appl_id_status = {}
 
 -- Size: Appl Id Status
@@ -1033,12 +1075,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id_status.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_id_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_id_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_id_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_id_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.appl_msg_id = {}
 
 -- Size: Appl Msg Id
@@ -1064,12 +1108,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_msg_id, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_msg_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Resend Flag
+
 bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag = {}
 
 -- Size: Appl Resend Flag
@@ -1100,12 +1146,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_resend_flag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_resend_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq Indicator
+
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator = {}
 
 -- Size: Appl Seq Indicator
@@ -1136,12 +1184,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq Num
+
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_num = {}
 
 -- Size: Appl Seq Num
@@ -1167,12 +1217,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_num.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_seq_num.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq Status
+
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_status = {}
 
 -- Size: Appl Seq Status
@@ -1203,12 +1255,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_status.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_seq_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_seq_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Seq Trade Date
+
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date = {}
 
 -- Size: Appl Seq Trade Date
@@ -1234,12 +1288,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_trade_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_seq_trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.appl_sub_id = {}
 
 -- Size: Appl Sub Id
@@ -1265,12 +1321,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Total Message Count
+
 bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count = {}
 
 -- Size: Appl Total Message Count
@@ -1296,12 +1354,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_total_message_count, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_total_message_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Usage Orders
+
 bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders = {}
 
 -- Size: Appl Usage Orders
@@ -1345,12 +1405,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders.dissect = function(buffer, offset
 
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_usage_orders, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_usage_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appl Usage Quotes
+
 bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes = {}
 
 -- Size: Appl Usage Quotes
@@ -1394,12 +1456,14 @@ bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes.dissect = function(buffer, offset
 
   local display = bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_usage_quotes, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.appl_usage_quotes, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Application System Name
+
 bse_bseindia_eti_fbe_v1_6_14.application_system_name = {}
 
 -- Size: Application System Name
@@ -1438,12 +1502,14 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_name.dissect = function(buffer, 
     display = "Application System Name: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_name, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Application System Vendor
+
 bse_bseindia_eti_fbe_v1_6_14.application_system_vendor = {}
 
 -- Size: Application System Vendor
@@ -1482,12 +1548,14 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_vendor.dissect = function(buffer
     display = "Application System Vendor: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_vendor, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_vendor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Application System Version
+
 bse_bseindia_eti_fbe_v1_6_14.application_system_version = {}
 
 -- Size: Application System Version
@@ -1526,12 +1594,14 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_version.dissect = function(buffe
     display = "Application System Version: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_version, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auto Accept Indicator
+
 bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator = {}
 
 -- Size: Auto Accept Indicator
@@ -1569,12 +1639,14 @@ bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator.dissect = function(buffer, of
 
   local display = bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.auto_accept_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.auto_accept_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Cxl Size
+
 bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size = {}
 
 -- Size: Bid Cxl Size
@@ -1600,12 +1672,14 @@ bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_cxl_size, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_cxl_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Px
+
 bse_bseindia_eti_fbe_v1_6_14.bid_px = {}
 
 -- Size: Bid Px
@@ -1642,12 +1716,14 @@ bse_bseindia_eti_fbe_v1_6_14.bid_px.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eti_fbe_v1_6_14.bid_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.bid_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 bse_bseindia_eti_fbe_v1_6_14.bid_size = {}
 
 -- Size: Bid Size
@@ -1673,12 +1749,14 @@ bse_bseindia_eti_fbe_v1_6_14.bid_size.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.bid_size.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_size, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Body Len
+
 bse_bseindia_eti_fbe_v1_6_14.body_len = {}
 
 -- Size: Body Len
@@ -1704,12 +1782,14 @@ bse_bseindia_eti_fbe_v1_6_14.body_len.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.body_len.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.body_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.body_len, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.body_len, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Business Unit Symbol
+
 bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol = {}
 
 -- Size: Business Unit Symbol
@@ -1737,12 +1817,14 @@ bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect = function(buffer, off
     display = "Business Unit Symbol: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.business_unit_symbol, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.business_unit_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 bse_bseindia_eti_fbe_v1_6_14.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -1768,12 +1850,14 @@ bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Trade Price
+
 bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price = {}
 
 -- Size: Clearing Trade Price
@@ -1810,12 +1894,14 @@ bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.clearing_trade_price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.clearing_trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Trade Qty
+
 bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty = {}
 
 -- Size: Clearing Trade Qty
@@ -1841,12 +1927,14 @@ bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.clearing_trade_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.clearing_trade_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Code
+
 bse_bseindia_eti_fbe_v1_6_14.client_code = {}
 
 -- Size: Client Code
@@ -1885,12 +1973,14 @@ bse_bseindia_eti_fbe_v1_6_14.client_code.dissect = function(buffer, offset, pack
     display = "Client Code: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.client_code, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.client_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cp Code
+
 bse_bseindia_eti_fbe_v1_6_14.cp_code = {}
 
 -- Size: Cp Code
@@ -1929,12 +2019,14 @@ bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect = function(buffer, offset, packet, 
     display = "Cp Code: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cp_code, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.cp_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cum Qty
+
 bse_bseindia_eti_fbe_v1_6_14.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1960,12 +2052,14 @@ bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.cum_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cust Order Handling Inst
+
 bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst = {}
 
 -- Size: Cust Order Handling Inst
@@ -1996,12 +2090,14 @@ bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect = function(buffer,
 
   local display = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cust_order_handling_inst, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.cust_order_handling_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cxl Qty
+
 bse_bseindia_eti_fbe_v1_6_14.cxl_qty = {}
 
 -- Size: Cxl Qty
@@ -2027,12 +2123,14 @@ bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cxl_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.cxl_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Days Left For Passwd Expiry
+
 bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry = {}
 
 -- Size: Days Left For Passwd Expiry
@@ -2058,12 +2156,14 @@ bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.dissect = function(buff
   local value = bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.days_left_for_passwd_expiry, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.days_left_for_passwd_expiry, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Cstm Appl Ver Id
+
 bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id = {}
 
 -- Size: Default Cstm Appl Ver Id
@@ -2102,12 +2202,14 @@ bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect = function(buffer,
     display = "Default Cstm Appl Ver Id: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.default_cstm_appl_ver_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.default_cstm_appl_ver_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delta Qty Flag
+
 bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag = {}
 
 -- Size: Delta Qty Flag
@@ -2138,12 +2240,14 @@ bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag.dissect = function(buffer, offset, p
 
   local display = bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delta_qty_flag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delta_qty_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Duration
+
 bse_bseindia_eti_fbe_v1_6_14.duration = {}
 
 -- Size: Duration
@@ -2177,12 +2281,14 @@ bse_bseindia_eti_fbe_v1_6_14.duration.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.duration.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.duration, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.duration, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Enrichment Rule Id
+
 bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id = {}
 
 -- Size: Enrichment Rule Id
@@ -2208,12 +2314,14 @@ bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.enrichment_rule_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.enrichment_rule_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Id
+
 bse_bseindia_eti_fbe_v1_6_14.exec_id = {}
 
 -- Size: Exec Id
@@ -2234,19 +2342,21 @@ bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect = function(buffer, offset, packet, 
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Exec Id: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Inst
+
 bse_bseindia_eti_fbe_v1_6_14.exec_inst = {}
 
 -- Size: Exec Inst
@@ -2286,12 +2396,14 @@ bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.exec_inst.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_inst, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Restatement Reason
+
 bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -2469,12 +2581,14 @@ bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect = function(buffer, 
   local value = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Type
+
 bse_bseindia_eti_fbe_v1_6_14.exec_type = {}
 
 -- Size: Exec Type
@@ -2542,12 +2656,14 @@ bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect = function(buffer, offset, packet
 
   local display = bse_bseindia_eti_fbe_v1_6_14.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expire Date
+
 bse_bseindia_eti_fbe_v1_6_14.expire_date = {}
 
 -- Size: Expire Date
@@ -2573,12 +2689,14 @@ bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.expire_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.expire_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.expire_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.expire_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Dirty Px
+
 bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px = {}
 
 -- Size: Fill Dirty Px
@@ -2615,12 +2733,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_dirty_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_dirty_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Exec Id
+
 bse_bseindia_eti_fbe_v1_6_14.fill_exec_id = {}
 
 -- Size: Fill Exec Id
@@ -2646,12 +2766,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_exec_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Liquidity Ind
+
 bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind = {}
 
 -- Size: Fill Liquidity Ind
@@ -2691,12 +2813,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_liquidity_ind, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_liquidity_ind, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Match Id
+
 bse_bseindia_eti_fbe_v1_6_14.fill_match_id = {}
 
 -- Size: Fill Match Id
@@ -2722,12 +2846,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_match_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_match_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_match_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Px
+
 bse_bseindia_eti_fbe_v1_6_14.fill_px = {}
 
 -- Size: Fill Px
@@ -2764,12 +2890,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_px.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Qty
+
 bse_bseindia_eti_fbe_v1_6_14.fill_qty = {}
 
 -- Size: Fill Qty
@@ -2795,12 +2923,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_qty.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Yield
+
 bse_bseindia_eti_fbe_v1_6_14.fill_yield = {}
 
 -- Size: Fill Yield
@@ -2837,12 +2967,14 @@ bse_bseindia_eti_fbe_v1_6_14.fill_yield.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.fill_yield.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.fill_yield.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_yield, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fill_yield, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler1
+
 bse_bseindia_eti_fbe_v1_6_14.filler1 = {}
 
 -- Size: Filler1
@@ -2863,12 +2995,14 @@ bse_bseindia_eti_fbe_v1_6_14.filler1.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.filler1.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.filler1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler1, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler1, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler2
+
 bse_bseindia_eti_fbe_v1_6_14.filler2 = {}
 
 -- Size: Filler2
@@ -2889,12 +3023,14 @@ bse_bseindia_eti_fbe_v1_6_14.filler2.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.filler2.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.filler2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler2, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler3
+
 bse_bseindia_eti_fbe_v1_6_14.filler3 = {}
 
 -- Size: Filler3
@@ -2915,12 +3051,14 @@ bse_bseindia_eti_fbe_v1_6_14.filler3.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.filler3.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.filler3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler3, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler3, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler4
+
 bse_bseindia_eti_fbe_v1_6_14.filler4 = {}
 
 -- Size: Filler4
@@ -2941,12 +3079,14 @@ bse_bseindia_eti_fbe_v1_6_14.filler4.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.filler4.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.filler4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler4, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler4, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler4v2
+
 bse_bseindia_eti_fbe_v1_6_14.filler4v2 = {}
 
 -- Size: Filler4v2
@@ -2967,12 +3107,14 @@ bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.filler4v2.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.filler4v2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler4v2, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.filler4v2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fix Engine Name
+
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_name = {}
 
 -- Size: Fix Engine Name
@@ -3011,12 +3153,14 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_name.dissect = function(buffer, offset, 
     display = "Fix Engine Name: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_name, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fix Engine Vendor
+
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor = {}
 
 -- Size: Fix Engine Vendor
@@ -3055,12 +3199,14 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor.dissect = function(buffer, offset
     display = "Fix Engine Vendor: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_vendor, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_vendor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fix Engine Version
+
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_version = {}
 
 -- Size: Fix Engine Version
@@ -3099,12 +3245,14 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_version.dissect = function(buffer, offse
     display = "Fix Engine Version: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_version, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text 3
+
 bse_bseindia_eti_fbe_v1_6_14.free_text_3 = {}
 
 -- Size: Free Text 3
@@ -3132,12 +3280,14 @@ bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect = function(buffer, offset, pack
     display = "Free Text 3: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.free_text_3, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.free_text_3, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gateway Id
+
 bse_bseindia_eti_fbe_v1_6_14.gateway_id = {}
 
 -- Size: Gateway Id
@@ -3163,12 +3313,14 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_id.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.gateway_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.gateway_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gateway Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id = {}
 
 -- Size: Gateway Sub Id
@@ -3194,12 +3346,14 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Grace Logins Left
+
 bse_bseindia_eti_fbe_v1_6_14.grace_logins_left = {}
 
 -- Size: Grace Logins Left
@@ -3225,12 +3379,14 @@ bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.grace_logins_left, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.grace_logins_left, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Trade Amt
+
 bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt = {}
 
 -- Size: Gross Trade Amt
@@ -3267,12 +3423,14 @@ bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gross_trade_amt, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gross_trade_amt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Headline
+
 bse_bseindia_eti_fbe_v1_6_14.headline = {}
 
 -- Size: Headline
@@ -3300,12 +3458,14 @@ bse_bseindia_eti_fbe_v1_6_14.headline.dissect = function(buffer, offset, packet,
     display = "Headline: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.headline, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Heart Bt Int
+
 bse_bseindia_eti_fbe_v1_6_14.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -3331,12 +3491,14 @@ bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Increment Decrement Status
+
 bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status = {}
 
 -- Size: Increment Decrement Status
@@ -3370,12 +3532,14 @@ bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.dissect = function(buffe
   local value = bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.increment_decrement_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.increment_decrement_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initialization Vector
+
 bse_bseindia_eti_fbe_v1_6_14.initialization_vector = {}
 
 -- Size: Initialization Vector
@@ -3403,12 +3567,14 @@ bse_bseindia_eti_fbe_v1_6_14.initialization_vector.dissect = function(buffer, of
     display = "Initialization Vector: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.initialization_vector, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.initialization_vector, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Fragment
+
 bse_bseindia_eti_fbe_v1_6_14.last_fragment = {}
 
 -- Size: Last Fragment
@@ -3439,12 +3605,14 @@ bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.last_fragment.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Login Ip
+
 bse_bseindia_eti_fbe_v1_6_14.last_login_ip = {}
 
 -- Size: Last Login Ip
@@ -3470,12 +3638,14 @@ bse_bseindia_eti_fbe_v1_6_14.last_login_ip.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.last_login_ip.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.last_login_ip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_login_ip, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_login_ip, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Login Time
+
 bse_bseindia_eti_fbe_v1_6_14.last_login_time = {}
 
 -- Size: Last Login Time
@@ -3496,19 +3666,21 @@ bse_bseindia_eti_fbe_v1_6_14.last_login_time.dissect = function(buffer, offset, 
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Last Login Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 bse_bseindia_eti_fbe_v1_6_14.last_px = {}
 
 -- Size: Last Px
@@ -3545,12 +3717,14 @@ bse_bseindia_eti_fbe_v1_6_14.last_px.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.last_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.last_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 bse_bseindia_eti_fbe_v1_6_14.last_qty = {}
 
 -- Size: Last Qty
@@ -3576,12 +3750,14 @@ bse_bseindia_eti_fbe_v1_6_14.last_qty.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.last_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 bse_bseindia_eti_fbe_v1_6_14.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -3607,12 +3783,14 @@ bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Account
+
 bse_bseindia_eti_fbe_v1_6_14.leg_account = {}
 
 -- Size: Leg Account
@@ -3640,12 +3818,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_account.dissect = function(buffer, offset, pack
     display = "Leg Account: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_account, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Exec Id
+
 bse_bseindia_eti_fbe_v1_6_14.leg_exec_id = {}
 
 -- Size: Leg Exec Id
@@ -3671,12 +3851,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_exec_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Px
+
 bse_bseindia_eti_fbe_v1_6_14.leg_last_px = {}
 
 -- Size: Leg Last Px
@@ -3713,12 +3895,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_last_px.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.leg_last_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_last_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_last_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Qty
+
 bse_bseindia_eti_fbe_v1_6_14.leg_last_qty = {}
 
 -- Size: Leg Last Qty
@@ -3744,12 +3928,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_last_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Position Effect
+
 bse_bseindia_eti_fbe_v1_6_14.leg_position_effect = {}
 
 -- Size: Leg Position Effect
@@ -3780,12 +3966,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_position_effect.dissect = function(buffer, offs
 
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_position_effect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_position_effect, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_position_effect, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Security Id
+
 bse_bseindia_eti_fbe_v1_6_14.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -3811,12 +3999,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_security_id.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.leg_security_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Side
+
 bse_bseindia_eti_fbe_v1_6_14.leg_side = {}
 
 -- Size: Leg Side
@@ -3847,12 +4037,14 @@ bse_bseindia_eti_fbe_v1_6_14.leg_side.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.leg_side.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- List Update Action
+
 bse_bseindia_eti_fbe_v1_6_14.list_update_action = {}
 
 -- Size: List Update Action
@@ -3890,12 +4082,14 @@ bse_bseindia_eti_fbe_v1_6_14.list_update_action.dissect = function(buffer, offse
 
   local display = bse_bseindia_eti_fbe_v1_6_14.list_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.list_update_action, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.list_update_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Id
+
 bse_bseindia_eti_fbe_v1_6_14.market_id = {}
 
 -- Size: Market Id
@@ -3926,12 +4120,14 @@ bse_bseindia_eti_fbe_v1_6_14.market_id.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.market_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.market_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 bse_bseindia_eti_fbe_v1_6_14.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -3957,12 +4153,14 @@ bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Action Reason
+
 bse_bseindia_eti_fbe_v1_6_14.mass_action_reason = {}
 
 -- Size: Mass Action Reason
@@ -4047,12 +4245,14 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_action_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_action_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Action Report Id
+
 bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id = {}
 
 -- Size: Mass Action Report Id
@@ -4073,19 +4273,21 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect = function(buffer, of
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Mass Action Report Id: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Date
+
 bse_bseindia_eti_fbe_v1_6_14.match_date = {}
 
 -- Size: Match Date
@@ -4111,12 +4313,14 @@ bse_bseindia_eti_fbe_v1_6_14.match_date.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.match_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.match_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Sub Type
+
 bse_bseindia_eti_fbe_v1_6_14.match_sub_type = {}
 
 -- Size: Match Sub Type
@@ -4147,12 +4351,14 @@ bse_bseindia_eti_fbe_v1_6_14.match_sub_type.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.match_sub_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.match_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_sub_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_sub_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Type
+
 bse_bseindia_eti_fbe_v1_6_14.match_type = {}
 
 -- Size: Match Type
@@ -4186,12 +4392,14 @@ bse_bseindia_eti_fbe_v1_6_14.match_type.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.match_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.match_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Matching Engine Status
+
 bse_bseindia_eti_fbe_v1_6_14.matching_engine_status = {}
 
 -- Size: Matching Engine Status
@@ -4222,12 +4430,14 @@ bse_bseindia_eti_fbe_v1_6_14.matching_engine_status.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.matching_engine_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.matching_engine_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.matching_engine_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.matching_engine_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Matching Engine Trade Date
+
 bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date = {}
 
 -- Size: Matching Engine Trade Date
@@ -4253,12 +4463,14 @@ bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date.dissect = function(buffe
   local value = bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.matching_engine_trade_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.matching_engine_trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Price Percentage
+
 bse_bseindia_eti_fbe_v1_6_14.max_price_percentage = {}
 
 -- Size: Max Price Percentage
@@ -4295,12 +4507,14 @@ bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.max_price_percentage, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.max_price_percentage, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Show
+
 bse_bseindia_eti_fbe_v1_6_14.max_show = {}
 
 -- Size: Max Show
@@ -4326,12 +4540,14 @@ bse_bseindia_eti_fbe_v1_6_14.max_show.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.max_show.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.max_show.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.max_show, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.max_show, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Member Type
+
 bse_bseindia_eti_fbe_v1_6_14.member_type = {}
 
 -- Size: Member Type
@@ -4365,12 +4581,14 @@ bse_bseindia_eti_fbe_v1_6_14.member_type.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.member_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.member_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.member_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.member_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Tag
+
 bse_bseindia_eti_fbe_v1_6_14.message_tag = {}
 
 -- Size: Message Tag
@@ -4396,12 +4614,14 @@ bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.message_tag.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.message_tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.message_tag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.message_tag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 bse_bseindia_eti_fbe_v1_6_14.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -4427,12 +4647,14 @@ bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Multi Leg Reporting Type
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type = {}
 
 -- Size: Multi Leg Reporting Type
@@ -4463,12 +4685,14 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_reporting_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_reporting_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Network Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.network_msg_id = {}
 
 -- Size: Network Msg Id
@@ -4496,12 +4720,14 @@ bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect = function(buffer, offset, p
     display = "Network Msg Id: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.network_msg_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.network_msg_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Password
+
 bse_bseindia_eti_fbe_v1_6_14.new_password = {}
 
 -- Size: New Password
@@ -4540,12 +4766,14 @@ bse_bseindia_eti_fbe_v1_6_14.new_password.dissect = function(buffer, offset, pac
     display = "New Password: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_password, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Fills
+
 bse_bseindia_eti_fbe_v1_6_14.no_fills = {}
 
 -- Size: No Fills
@@ -4571,12 +4799,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_fills.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.no_fills.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_fills.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_fills, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_fills, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Fills Index
+
 bse_bseindia_eti_fbe_v1_6_14.no_fills_index = {}
 
 -- Size: No Fills Index
@@ -4602,12 +4832,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_fills_index.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.no_fills_index.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_fills_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_fills_index, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_fills_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Leg Execs
+
 bse_bseindia_eti_fbe_v1_6_14.no_leg_execs = {}
 
 -- Size: No Leg Execs
@@ -4633,12 +4865,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_leg_execs, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_leg_execs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Legs
+
 bse_bseindia_eti_fbe_v1_6_14.no_legs = {}
 
 -- Size: No Legs
@@ -4664,12 +4898,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_legs.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.no_legs.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_legs, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_legs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Not Affected Orders
+
 bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders = {}
 
 -- Size: No Not Affected Orders
@@ -4695,12 +4931,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_not_affected_orders, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_not_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Not Affected Securities
+
 bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities = {}
 
 -- Size: No Not Affected Securities
@@ -4726,12 +4964,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.dissect = function(buffe
   local value = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_not_affected_securities, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_not_affected_securities, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Of Multi Leg
+
 bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg = {}
 
 -- Size: No Of Multi Leg
@@ -4757,12 +4997,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_multi_leg, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_multi_leg, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Of Multi Leg Execs
+
 bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs = {}
 
 -- Size: No Of Multi Leg Execs
@@ -4788,12 +5030,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_multi_leg_execs, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_multi_leg_execs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Of Partition
+
 bse_bseindia_eti_fbe_v1_6_14.no_of_partition = {}
 
 -- Size: No Of Partition
@@ -4819,12 +5063,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_partition.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.no_of_partition.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_of_partition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_partition, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_of_partition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Quote Entries
+
 bse_bseindia_eti_fbe_v1_6_14.no_quote_entries = {}
 
 -- Size: No Quote Entries
@@ -4850,12 +5096,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_entries, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_entries, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Quote Events
+
 bse_bseindia_eti_fbe_v1_6_14.no_quote_events = {}
 
 -- Size: No Quote Events
@@ -4881,12 +5129,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_events.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.no_quote_events.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_quote_events.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_events, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_events, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Quote Events Index
+
 bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index = {}
 
 -- Size: No Quote Events Index
@@ -4912,12 +5162,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_events_index, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_quote_events_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- No Sessions
+
 bse_bseindia_eti_fbe_v1_6_14.no_sessions = {}
 
 -- Size: No Sessions
@@ -4943,12 +5195,14 @@ bse_bseindia_eti_fbe_v1_6_14.no_sessions.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.no_sessions.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.no_sessions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_sessions, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.no_sessions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Not Aff Orig Cl Ord Id
+
 bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id = {}
 
 -- Size: Not Aff Orig Cl Ord Id
@@ -4974,12 +5228,14 @@ bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_aff_orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_aff_orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Not Affected Order Id
+
 bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id = {}
 
 -- Size: Not Affected Order Id
@@ -5005,12 +5261,14 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_order_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Not Affected Security Id
+
 bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id = {}
 
 -- Size: Not Affected Security Id
@@ -5036,12 +5294,14 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Cxl Size
+
 bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size = {}
 
 -- Size: Offer Cxl Size
@@ -5067,12 +5327,14 @@ bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_cxl_size, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_cxl_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Px
+
 bse_bseindia_eti_fbe_v1_6_14.offer_px = {}
 
 -- Size: Offer Px
@@ -5109,12 +5371,14 @@ bse_bseindia_eti_fbe_v1_6_14.offer_px.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.offer_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.offer_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Size
+
 bse_bseindia_eti_fbe_v1_6_14.offer_size = {}
 
 -- Size: Offer Size
@@ -5140,12 +5404,14 @@ bse_bseindia_eti_fbe_v1_6_14.offer_size.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.offer_size.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_size, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Status
+
 bse_bseindia_eti_fbe_v1_6_14.ord_status = {}
 
 -- Size: Ord Status
@@ -5195,12 +5461,14 @@ bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect = function(buffer, offset, packe
 
   local display = bse_bseindia_eti_fbe_v1_6_14.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ord_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 bse_bseindia_eti_fbe_v1_6_14.ord_type = {}
 
 -- Size: Ord Type
@@ -5243,12 +5511,14 @@ bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.ord_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ord_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Category
+
 bse_bseindia_eti_fbe_v1_6_14.order_category = {}
 
 -- Size: Order Category
@@ -5289,12 +5559,14 @@ bse_bseindia_eti_fbe_v1_6_14.order_category.dissect = function(buffer, offset, p
 
   local display = bse_bseindia_eti_fbe_v1_6_14.order_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_category, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 bse_bseindia_eti_fbe_v1_6_14.order_id = {}
 
 -- Size: Order Id
@@ -5320,12 +5592,14 @@ bse_bseindia_eti_fbe_v1_6_14.order_id.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.order_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 bse_bseindia_eti_fbe_v1_6_14.order_qty = {}
 
 -- Size: Order Qty
@@ -5351,12 +5625,14 @@ bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.order_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Routing Indicator
+
 bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator = {}
 
 -- Size: Order Routing Indicator
@@ -5394,12 +5670,14 @@ bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator.dissect = function(buffer, 
 
   local display = bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_routing_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_routing_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Side
+
 bse_bseindia_eti_fbe_v1_6_14.order_side = {}
 
 -- Size: Order Side
@@ -5436,12 +5714,14 @@ bse_bseindia_eti_fbe_v1_6_14.order_side.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.order_side.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Cl Ord Id
+
 bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -5467,12 +5747,14 @@ bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Time
+
 bse_bseindia_eti_fbe_v1_6_14.orig_time = {}
 
 -- Size: Orig Time
@@ -5493,19 +5775,21 @@ bse_bseindia_eti_fbe_v1_6_14.orig_time.dissect = function(buffer, offset, packet
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Trade Id
+
 bse_bseindia_eti_fbe_v1_6_14.orig_trade_id = {}
 
 -- Size: Orig Trade Id
@@ -5531,12 +5815,14 @@ bse_bseindia_eti_fbe_v1_6_14.orig_trade_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.orig_trade_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.orig_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.orig_trade_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.orig_trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad1
+
 bse_bseindia_eti_fbe_v1_6_14.pad1 = {}
 
 -- Size: Pad1
@@ -5557,12 +5843,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad1.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad1.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad1, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad1, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad2
+
 bse_bseindia_eti_fbe_v1_6_14.pad2 = {}
 
 -- Size: Pad2
@@ -5583,12 +5871,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad2.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad2.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad2, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad2v2
+
 bse_bseindia_eti_fbe_v1_6_14.pad2v2 = {}
 
 -- Size: Pad2v2
@@ -5609,12 +5899,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad2v2.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eti_fbe_v1_6_14.pad2v2.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad2v2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad2v2, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad2v2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad3
+
 bse_bseindia_eti_fbe_v1_6_14.pad3 = {}
 
 -- Size: Pad3
@@ -5635,12 +5927,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad3.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad3.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad3, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad3, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad4
+
 bse_bseindia_eti_fbe_v1_6_14.pad4 = {}
 
 -- Size: Pad4
@@ -5661,12 +5955,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad4.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad4.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad4, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad4, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad5
+
 bse_bseindia_eti_fbe_v1_6_14.pad5 = {}
 
 -- Size: Pad5
@@ -5687,12 +5983,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad5.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad5.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad5, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad5, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad6
+
 bse_bseindia_eti_fbe_v1_6_14.pad6 = {}
 
 -- Size: Pad6
@@ -5713,12 +6011,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad6.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad6.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad6, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad6, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pad7
+
 bse_bseindia_eti_fbe_v1_6_14.pad7 = {}
 
 -- Size: Pad7
@@ -5739,12 +6039,14 @@ bse_bseindia_eti_fbe_v1_6_14.pad7.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.pad7.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.pad7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad7, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.pad7, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Partition Id
+
 bse_bseindia_eti_fbe_v1_6_14.partition_id = {}
 
 -- Size: Partition Id
@@ -5770,12 +6072,14 @@ bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.partition_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.partition_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Detail Id Executing Unit
+
 bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit = {}
 
 -- Size: Party Detail Id Executing Unit
@@ -5801,12 +6105,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit.dissect = function(b
   local value = bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_detail_id_executing_unit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_detail_id_executing_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Beneficiary
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary = {}
 
 -- Size: Party Id Beneficiary
@@ -5834,12 +6140,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect = function(buffer, off
     display = "Party Id Beneficiary: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_beneficiary, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_beneficiary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Entering Firm
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm = {}
 
 -- Size: Party Id Entering Firm
@@ -5870,12 +6178,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_entering_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_entering_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Entering Trader
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader = {}
 
 -- Size: Party Id Entering Trader
@@ -5901,12 +6211,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_entering_trader, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_entering_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Executing Trader
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader = {}
 
 -- Size: Party Id Executing Trader
@@ -5932,12 +6244,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader.dissect = function(buffer
   local value = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_executing_trader, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Executing Unit
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit = {}
 
 -- Size: Party Id Executing Unit
@@ -5963,12 +6277,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit.dissect = function(buffer, 
   local value = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_executing_unit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_executing_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Location Id
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_location_id = {}
 
 -- Size: Party Id Location Id
@@ -5996,12 +6312,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect = function(buffer, off
     display = "Party Id Location Id: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_location_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_location_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Order Origination Firm
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm = {}
 
 -- Size: Party Id Order Origination Firm
@@ -6029,12 +6347,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect = function(
     display = "Party Id Order Origination Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_order_origination_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_order_origination_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Session Id
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_session_id = {}
 
 -- Size: Party Id Session Id
@@ -6060,12 +6380,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_session_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Party Id Take Up Trading Firm
+
 bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm = {}
 
 -- Size: Party Id Take Up Trading Firm
@@ -6093,12 +6415,14 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect = function(bu
     display = "Party Id Take Up Trading Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_take_up_trading_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_take_up_trading_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Password
+
 bse_bseindia_eti_fbe_v1_6_14.password = {}
 
 -- Size: Password
@@ -6137,12 +6461,14 @@ bse_bseindia_eti_fbe_v1_6_14.password.dissect = function(buffer, offset, packet,
     display = "Password: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.password, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Percentage Utilized
+
 bse_bseindia_eti_fbe_v1_6_14.percentage_utilized = {}
 
 -- Size: Percentage Utilized
@@ -6168,12 +6494,14 @@ bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.percentage_utilized, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.percentage_utilized, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Position Effect
+
 bse_bseindia_eti_fbe_v1_6_14.position_effect = {}
 
 -- Size: Position Effect
@@ -6204,12 +6532,14 @@ bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect = function(buffer, offset, 
 
   local display = bse_bseindia_eti_fbe_v1_6_14.position_effect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.position_effect, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.position_effect, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 bse_bseindia_eti_fbe_v1_6_14.price = {}
 
 -- Size: Price
@@ -6246,12 +6576,14 @@ bse_bseindia_eti_fbe_v1_6_14.price.dissect = function(buffer, offset, packet, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.price.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Mk To Limit Px
+
 bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px = {}
 
 -- Size: Price Mk To Limit Px
@@ -6288,12 +6620,14 @@ bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.price_mk_to_limit_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.price_mk_to_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Validity Check Type
+
 bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type = {}
 
 -- Size: Price Validity Check Type
@@ -6321,12 +6655,14 @@ bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect = function(buffer
   local value = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.price_validity_check_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.price_validity_check_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Primary Order Id
+
 bse_bseindia_eti_fbe_v1_6_14.primary_order_id = {}
 
 -- Size: Primary Order Id
@@ -6352,12 +6688,14 @@ bse_bseindia_eti_fbe_v1_6_14.primary_order_id.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.primary_order_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.primary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.primary_order_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.primary_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Complex
+
 bse_bseindia_eti_fbe_v1_6_14.product_complex = {}
 
 -- Size: Product Complex
@@ -6391,12 +6729,14 @@ bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.product_complex.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.product_complex.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.product_complex, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.product_complex, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Entry Reject Reason
+
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason = {}
 
 -- Size: Quote Entry Reject Reason
@@ -6556,12 +6896,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.dissect = function(buffer
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_reject_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Entry Status
+
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_status = {}
 
 -- Size: Quote Entry Status
@@ -6598,12 +6940,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Exec Id
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id = {}
 
 -- Size: Quote Event Exec Id
@@ -6629,12 +6973,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_exec_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Liquidity Ind
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind = {}
 
 -- Size: Quote Event Liquidity Ind
@@ -6665,12 +7011,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind.dissect = function(buffer
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_liquidity_ind, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_liquidity_ind, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Match Id
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id = {}
 
 -- Size: Quote Event Match Id
@@ -6696,12 +7044,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_match_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Px
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_px = {}
 
 -- Size: Quote Event Px
@@ -6738,12 +7088,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_px.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Qty
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_qty = {}
 
 -- Size: Quote Event Qty
@@ -6769,12 +7121,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_qty.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Reason
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_reason = {}
 
 -- Size: Quote Event Reason
@@ -6820,12 +7174,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Side
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_side = {}
 
 -- Size: Quote Event Side
@@ -6856,12 +7212,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_side.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_side.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Event Type
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_type = {}
 
 -- Size: Quote Event Type
@@ -6895,12 +7253,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_type.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_event_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Id
+
 bse_bseindia_eti_fbe_v1_6_14.quote_id = {}
 
 -- Size: Quote Id
@@ -6926,12 +7286,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_id.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.quote_msg_id = {}
 
 -- Size: Quote Msg Id
@@ -6957,12 +7319,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_msg_id.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_msg_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_msg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_msg_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_msg_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Response Id
+
 bse_bseindia_eti_fbe_v1_6_14.quote_response_id = {}
 
 -- Size: Quote Response Id
@@ -6983,19 +7347,21 @@ bse_bseindia_eti_fbe_v1_6_14.quote_response_id.dissect = function(buffer, offset
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Quote Response Id: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Size Type
+
 bse_bseindia_eti_fbe_v1_6_14.quote_size_type = {}
 
 -- Size: Quote Size Type
@@ -7026,12 +7392,14 @@ bse_bseindia_eti_fbe_v1_6_14.quote_size_type.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.quote_size_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.quote_size_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_size_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_size_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Appl Id
+
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_id = {}
 
 -- Size: Ref Appl Id
@@ -7080,12 +7448,14 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Appl Last Msg Id
+
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id = {}
 
 -- Size: Ref Appl Last Msg Id
@@ -7111,12 +7481,14 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.parse(range):tohex(false, " ")
   local display = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_last_msg_id, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_last_msg_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Appl Last Seq Num
+
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num = {}
 
 -- Size: Ref Appl Last Seq Num
@@ -7142,12 +7514,14 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_last_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Appl Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id = {}
 
 -- Size: Ref Appl Sub Id
@@ -7173,12 +7547,14 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.ref_appl_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Regulatory Id
+
 bse_bseindia_eti_fbe_v1_6_14.regulatory_id = {}
 
 -- Size: Regulatory Id
@@ -7204,12 +7580,14 @@ bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.regulatory_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.regulatory_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Regulatory Text
+
 bse_bseindia_eti_fbe_v1_6_14.regulatory_text = {}
 
 -- Size: Regulatory Text
@@ -7237,12 +7615,14 @@ bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect = function(buffer, offset, 
     display = "Regulatory Text: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.regulatory_text, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.regulatory_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Related Product Complex
+
 bse_bseindia_eti_fbe_v1_6_14.related_product_complex = {}
 
 -- Size: Related Product Complex
@@ -7273,12 +7653,14 @@ bse_bseindia_eti_fbe_v1_6_14.related_product_complex.dissect = function(buffer, 
   local value = bse_bseindia_eti_fbe_v1_6_14.related_product_complex.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.related_product_complex.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_product_complex, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_product_complex, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Related Security Id
+
 bse_bseindia_eti_fbe_v1_6_14.related_security_id = {}
 
 -- Size: Related Security Id
@@ -7304,12 +7686,14 @@ bse_bseindia_eti_fbe_v1_6_14.related_security_id.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.related_security_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.related_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Related Symbol
+
 bse_bseindia_eti_fbe_v1_6_14.related_symbol = {}
 
 -- Size: Related Symbol
@@ -7335,12 +7719,14 @@ bse_bseindia_eti_fbe_v1_6_14.related_symbol.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.related_symbol.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.related_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_symbol, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.related_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Out
+
 bse_bseindia_eti_fbe_v1_6_14.request_out = {}
 
 -- Size: Request Out
@@ -7361,19 +7747,21 @@ bse_bseindia_eti_fbe_v1_6_14.request_out.dissect = function(buffer, offset, pack
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Request Out: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Time
+
 bse_bseindia_eti_fbe_v1_6_14.request_time = {}
 
 -- Size: Request Time
@@ -7394,19 +7782,21 @@ bse_bseindia_eti_fbe_v1_6_14.request_time.dissect = function(buffer, offset, pac
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Request Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Requesting Party Clearing Firm
+
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm = {}
 
 -- Size: Requesting Party Clearing Firm
@@ -7434,12 +7824,14 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm.dissect = function(b
     display = "Requesting Party Clearing Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_clearing_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Requesting Party Entering Firm
+
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm = {}
 
 -- Size: Requesting Party Entering Firm
@@ -7467,12 +7859,14 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm.dissect = function(b
     display = "Requesting Party Entering Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_entering_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_entering_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Requesting Party Id Executing System
+
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system = {}
 
 -- Size: Requesting Party Id Executing System
@@ -7500,12 +7894,14 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system.dissect = func
   local value = bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_id_executing_system, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_id_executing_system, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Response In
+
 bse_bseindia_eti_fbe_v1_6_14.response_in = {}
 
 -- Size: Response In
@@ -7526,19 +7922,21 @@ bse_bseindia_eti_fbe_v1_6_14.response_in.dissect = function(buffer, offset, pack
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Response In: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Limit Action
+
 bse_bseindia_eti_fbe_v1_6_14.risk_limit_action = {}
 
 -- Size: Risk Limit Action
@@ -7572,12 +7970,14 @@ bse_bseindia_eti_fbe_v1_6_14.risk_limit_action.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.risk_limit_action.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.risk_limit_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_limit_action, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_limit_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Mode Status
+
 bse_bseindia_eti_fbe_v1_6_14.risk_mode_status = {}
 
 -- Size: Risk Mode Status
@@ -7608,12 +8008,14 @@ bse_bseindia_eti_fbe_v1_6_14.risk_mode_status.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.risk_mode_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.risk_mode_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_mode_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_mode_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rollover Flag
+
 bse_bseindia_eti_fbe_v1_6_14.rollover_flag = {}
 
 -- Size: Rollover Flag
@@ -7639,12 +8041,14 @@ bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.rollover_flag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.rollover_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Clearing Firm
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm = {}
 
 -- Size: Root Party Clearing Firm
@@ -7672,12 +8076,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm.dissect = function(buffer,
     display = "Root Party Clearing Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Clearing Organization
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization = {}
 
 -- Size: Root Party Clearing Organization
@@ -7705,12 +8111,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization.dissect = function
     display = "Root Party Clearing Organization: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_organization, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_organization, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Executing Firm
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm = {}
 
 -- Size: Root Party Executing Firm
@@ -7738,12 +8146,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm.dissect = function(buffer
     display = "Root Party Executing Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Executing Trader
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader = {}
 
 -- Size: Root Party Executing Trader
@@ -7771,12 +8181,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader.dissect = function(buff
     display = "Root Party Executing Trader: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_trader, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Beneficiary
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary = {}
 
 -- Size: Root Party Id Beneficiary
@@ -7804,12 +8216,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary.dissect = function(buffer
     display = "Root Party Id Beneficiary: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_beneficiary, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_beneficiary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Clearing Unit
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit = {}
 
 -- Size: Root Party Id Clearing Unit
@@ -7835,12 +8249,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit.dissect = function(buff
   local value = bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_clearing_unit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_clearing_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Executing Trader
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader = {}
 
 -- Size: Root Party Id Executing Trader
@@ -7866,12 +8282,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader.dissect = function(b
   local value = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_executing_trader, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Executing Unit
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit = {}
 
 -- Size: Root Party Id Executing Unit
@@ -7897,12 +8315,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit.dissect = function(buf
   local value = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_executing_unit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_executing_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Order Origination Firm
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm = {}
 
 -- Size: Root Party Id Order Origination Firm
@@ -7930,12 +8350,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm.dissect = func
     display = "Root Party Id Order Origination Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_order_origination_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_order_origination_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Session Id
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id = {}
 
 -- Size: Root Party Id Session Id
@@ -7961,12 +8383,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_session_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Root Party Id Take Up Trading Firm
+
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm = {}
 
 -- Size: Root Party Id Take Up Trading Firm
@@ -7994,12 +8418,14 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm.dissect = functi
     display = "Root Party Id Take Up Trading Firm: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_take_up_trading_firm, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_take_up_trading_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rrm State
+
 bse_bseindia_eti_fbe_v1_6_14.rrm_state = {}
 
 -- Size: Rrm State
@@ -8033,12 +8459,14 @@ bse_bseindia_eti_fbe_v1_6_14.rrm_state.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.rrm_state.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.rrm_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.rrm_state, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.rrm_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scope Identifier
+
 bse_bseindia_eti_fbe_v1_6_14.scope_identifier = {}
 
 -- Size: Scope Identifier
@@ -8090,12 +8518,14 @@ bse_bseindia_eti_fbe_v1_6_14.scope_identifier.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.scope_identifier.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.scope_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.scope_identifier, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.scope_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secondary Gateway Id
+
 bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id = {}
 
 -- Size: Secondary Gateway Id
@@ -8121,12 +8551,14 @@ bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.secondary_gateway_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.secondary_gateway_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secondary Gateway Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id = {}
 
 -- Size: Secondary Gateway Sub Id
@@ -8152,12 +8584,14 @@ bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.secondary_gateway_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.secondary_gateway_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 bse_bseindia_eti_fbe_v1_6_14.security_id = {}
 
 -- Size: Security Id
@@ -8183,12 +8617,14 @@ bse_bseindia_eti_fbe_v1_6_14.security_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.security_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Key
+
 bse_bseindia_eti_fbe_v1_6_14.security_key = {}
 
 -- Size: Security Key
@@ -8216,12 +8652,14 @@ bse_bseindia_eti_fbe_v1_6_14.security_key.dissect = function(buffer, offset, pac
     display = "Security Key: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.security_key, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.security_key, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Segment Indicator
+
 bse_bseindia_eti_fbe_v1_6_14.segment_indicator = {}
 
 -- Size: Segment Indicator
@@ -8294,12 +8732,14 @@ bse_bseindia_eti_fbe_v1_6_14.segment_indicator.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.segment_indicator.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.segment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.segment_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.segment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sender Location Id
+
 bse_bseindia_eti_fbe_v1_6_14.sender_location_id = {}
 
 -- Size: Sender Location Id
@@ -8325,12 +8765,14 @@ bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.sender_location_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.sender_location_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sender Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.sender_sub_id = {}
 
 -- Size: Sender Sub Id
@@ -8356,12 +8798,14 @@ bse_bseindia_eti_fbe_v1_6_14.sender_sub_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.sender_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.sender_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.sender_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.sender_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 bse_bseindia_eti_fbe_v1_6_14.sending_time = {}
 
 -- Size: Sending Time
@@ -8382,19 +8826,21 @@ bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect = function(buffer, offset, pac
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Instance Id
+
 bse_bseindia_eti_fbe_v1_6_14.session_instance_id = {}
 
 -- Size: Session Instance Id
@@ -8420,12 +8866,14 @@ bse_bseindia_eti_fbe_v1_6_14.session_instance_id.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.session_instance_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.session_instance_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_instance_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_instance_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Mode
+
 bse_bseindia_eti_fbe_v1_6_14.session_mode = {}
 
 -- Size: Session Mode
@@ -8456,12 +8904,14 @@ bse_bseindia_eti_fbe_v1_6_14.session_mode.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.session_mode.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.session_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_mode, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Reject Reason
+
 bse_bseindia_eti_fbe_v1_6_14.session_reject_reason = {}
 
 -- Size: Session Reject Reason
@@ -8555,12 +9005,14 @@ bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_reject_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Status
+
 bse_bseindia_eti_fbe_v1_6_14.session_status = {}
 
 -- Size: Session Status
@@ -8591,12 +9043,14 @@ bse_bseindia_eti_fbe_v1_6_14.session_status.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.session_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Sub Mode
+
 bse_bseindia_eti_fbe_v1_6_14.session_sub_mode = {}
 
 -- Size: Session Sub Mode
@@ -8630,12 +9084,14 @@ bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_sub_mode, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_sub_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Type
+
 bse_bseindia_eti_fbe_v1_6_14.settl_type = {}
 
 -- Size: Settl Type
@@ -8661,12 +9117,14 @@ bse_bseindia_eti_fbe_v1_6_14.settl_type.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.settl_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.settl_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 bse_bseindia_eti_fbe_v1_6_14.side = {}
 
 -- Size: Side
@@ -8703,12 +9161,14 @@ bse_bseindia_eti_fbe_v1_6_14.side.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eti_fbe_v1_6_14.side.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side Last Px
+
 bse_bseindia_eti_fbe_v1_6_14.side_last_px = {}
 
 -- Size: Side Last Px
@@ -8745,12 +9205,14 @@ bse_bseindia_eti_fbe_v1_6_14.side_last_px.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.side_last_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.side_last_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_last_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side Last Qty
+
 bse_bseindia_eti_fbe_v1_6_14.side_last_qty = {}
 
 -- Size: Side Last Qty
@@ -8776,12 +9238,14 @@ bse_bseindia_eti_fbe_v1_6_14.side_last_qty.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.side_last_qty.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.side_last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_last_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side Trade Id
+
 bse_bseindia_eti_fbe_v1_6_14.side_trade_id = {}
 
 -- Size: Side Trade Id
@@ -8807,12 +9271,14 @@ bse_bseindia_eti_fbe_v1_6_14.side_trade_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.side_trade_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.side_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_trade_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.side_trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Simple Security Id
+
 bse_bseindia_eti_fbe_v1_6_14.simple_security_id = {}
 
 -- Size: Simple Security Id
@@ -8838,12 +9304,14 @@ bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.simple_security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.simple_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 bse_bseindia_eti_fbe_v1_6_14.status = {}
 
 -- Size: Status
@@ -8881,12 +9349,14 @@ bse_bseindia_eti_fbe_v1_6_14.status.dissect = function(buffer, offset, packet, p
 
   local display = bse_bseindia_eti_fbe_v1_6_14.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Px
+
 bse_bseindia_eti_fbe_v1_6_14.stop_px = {}
 
 -- Size: Stop Px
@@ -8923,12 +9393,14 @@ bse_bseindia_eti_fbe_v1_6_14.stop_px.dissect = function(buffer, offset, packet, 
   local value = bse_bseindia_eti_fbe_v1_6_14.stop_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.stop_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.stop_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stpc Flag
+
 bse_bseindia_eti_fbe_v1_6_14.stpc_flag = {}
 
 -- Size: Stpc Flag
@@ -8959,12 +9431,14 @@ bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.stpc_flag, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.stpc_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Link Id
+
 bse_bseindia_eti_fbe_v1_6_14.strategy_link_id = {}
 
 -- Size: Strategy Link Id
@@ -8990,12 +9464,14 @@ bse_bseindia_eti_fbe_v1_6_14.strategy_link_id.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.strategy_link_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.strategy_link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.strategy_link_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.strategy_link_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subscription Scope
+
 bse_bseindia_eti_fbe_v1_6_14.subscription_scope = {}
 
 -- Size: Subscription Scope
@@ -9021,12 +9497,14 @@ bse_bseindia_eti_fbe_v1_6_14.subscription_scope.dissect = function(buffer, offse
   local value = bse_bseindia_eti_fbe_v1_6_14.subscription_scope.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.subscription_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscription_scope, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscription_scope, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Target Party Id Desk Id
+
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id = {}
 
 -- Size: Target Party Id Desk Id
@@ -9054,12 +9532,14 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id.dissect = function(buffer, 
     display = "Target Party Id Desk Id: No Value"
   end
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_desk_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_desk_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Target Party Id Executing Trader
+
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader = {}
 
 -- Size: Target Party Id Executing Trader
@@ -9085,12 +9565,14 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.dissect = function
   local value = bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_executing_trader, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_executing_trader, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Target Party Id Session Id
+
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id = {}
 
 -- Size: Target Party Id Session Id
@@ -9116,12 +9598,14 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect = function(buffe
   local value = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_session_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 bse_bseindia_eti_fbe_v1_6_14.template_id = {}
 
 -- Size: Template Id
@@ -9380,12 +9864,14 @@ bse_bseindia_eti_fbe_v1_6_14.template_id.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eti_fbe_v1_6_14.template_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.template_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Throttle Disconnect Limit
+
 bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit = {}
 
 -- Size: Throttle Disconnect Limit
@@ -9411,12 +9897,14 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.dissect = function(buffer
   local value = bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_disconnect_limit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_disconnect_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Throttle No Msgs
+
 bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs = {}
 
 -- Size: Throttle No Msgs
@@ -9442,12 +9930,14 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_no_msgs, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_no_msgs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Throttle Time Interval
+
 bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval = {}
 
 -- Size: Throttle Time Interval
@@ -9473,12 +9963,14 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_time_interval, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_time_interval, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 bse_bseindia_eti_fbe_v1_6_14.time_in_force = {}
 
 -- Size: Time In Force
@@ -9512,12 +10004,14 @@ bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.time_in_force.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Trade Reports
+
 bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports = {}
 
 -- Size: Tot Num Trade Reports
@@ -9543,12 +10037,14 @@ bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.tot_num_trade_reports, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.tot_num_trade_reports, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Collateral
+
 bse_bseindia_eti_fbe_v1_6_14.total_collateral = {}
 
 -- Size: Total Collateral
@@ -9574,12 +10070,14 @@ bse_bseindia_eti_fbe_v1_6_14.total_collateral.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.total_collateral.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.total_collateral.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.total_collateral, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.total_collateral, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Event
+
 bse_bseindia_eti_fbe_v1_6_14.trad_ses_event = {}
 
 -- Size: Trad Ses Event
@@ -9616,12 +10114,14 @@ bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.dissect = function(buffer, offset, p
   local value = bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trad_ses_event, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trad_ses_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Mode
+
 bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode = {}
 
 -- Size: Trad Ses Mode
@@ -9661,12 +10161,14 @@ bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trad_ses_mode, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trad_ses_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 bse_bseindia_eti_fbe_v1_6_14.trade_date = {}
 
 -- Size: Trade Date
@@ -9692,12 +10194,14 @@ bse_bseindia_eti_fbe_v1_6_14.trade_date.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eti_fbe_v1_6_14.trade_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 bse_bseindia_eti_fbe_v1_6_14.trade_id = {}
 
 -- Size: Trade Id
@@ -9723,12 +10227,14 @@ bse_bseindia_eti_fbe_v1_6_14.trade_id.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.trade_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Manager Status
+
 bse_bseindia_eti_fbe_v1_6_14.trade_manager_status = {}
 
 -- Size: Trade Manager Status
@@ -9759,12 +10265,14 @@ bse_bseindia_eti_fbe_v1_6_14.trade_manager_status.dissect = function(buffer, off
   local value = bse_bseindia_eti_fbe_v1_6_14.trade_manager_status.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trade_manager_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_manager_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_manager_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Manager Trade Date
+
 bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date = {}
 
 -- Size: Trade Manager Trade Date
@@ -9790,12 +10298,14 @@ bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date.dissect = function(buffer,
   local value = bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_manager_trade_date, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_manager_trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Report Type
+
 bse_bseindia_eti_fbe_v1_6_14.trade_report_type = {}
 
 -- Size: Trade Report Type
@@ -9821,12 +10331,14 @@ bse_bseindia_eti_fbe_v1_6_14.trade_report_type.dissect = function(buffer, offset
   local value = bse_bseindia_eti_fbe_v1_6_14.trade_report_type.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trade_report_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_report_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_report_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Capacity
+
 bse_bseindia_eti_fbe_v1_6_14.trading_capacity = {}
 
 -- Size: Trading Capacity
@@ -9852,12 +10364,14 @@ bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect = function(buffer, offset,
   local value = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_capacity, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Sub Id
+
 bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -9883,12 +10397,14 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 bse_bseindia_eti_fbe_v1_6_14.transact_time = {}
 
 -- Size: Transact Time
@@ -9909,19 +10425,21 @@ bse_bseindia_eti_fbe_v1_6_14.transact_time.dissect = function(buffer, offset, pa
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transfer Reason
+
 bse_bseindia_eti_fbe_v1_6_14.transfer_reason = {}
 
 -- Size: Transfer Reason
@@ -9952,12 +10470,14 @@ bse_bseindia_eti_fbe_v1_6_14.transfer_reason.dissect = function(buffer, offset, 
   local value = bse_bseindia_eti_fbe_v1_6_14.transfer_reason.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.transfer_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.transfer_reason, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.transfer_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Match Id
+
 bse_bseindia_eti_fbe_v1_6_14.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -9983,12 +10503,14 @@ bse_bseindia_eti_fbe_v1_6_14.trd_match_id.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.trd_match_id.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Reg Ts Entry Time
+
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time = {}
 
 -- Size: Trd Reg Ts Entry Time
@@ -10009,19 +10531,21 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time.dissect = function(buffer, of
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Entry Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Reg Ts Time In
+
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in = {}
 
 -- Size: Trd Reg Ts Time In
@@ -10042,19 +10566,21 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in.dissect = function(buffer, offse
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time In: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Reg Ts Time Out
+
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out = {}
 
 -- Size: Trd Reg Ts Time Out
@@ -10075,19 +10601,21 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out.dissect = function(buffer, offs
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time Out: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Reg Ts Time Priority
+
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority = {}
 
 -- Size: Trd Reg Ts Time Priority
@@ -10108,19 +10636,21 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect = function(buffer,
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time Priority: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Triggered
+
 bse_bseindia_eti_fbe_v1_6_14.triggered = {}
 
 -- Size: Triggered
@@ -10154,12 +10684,14 @@ bse_bseindia_eti_fbe_v1_6_14.triggered.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eti_fbe_v1_6_14.triggered.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.triggered.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.triggered, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.triggered, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Dirty Price
+
 bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price = {}
 
 -- Size: Underlying Dirty Price
@@ -10196,12 +10728,14 @@ bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect = function(buffer, o
   local value = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.underlying_dirty_price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.underlying_dirty_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Px
+
 bse_bseindia_eti_fbe_v1_6_14.underlying_px = {}
 
 -- Size: Underlying Px
@@ -10238,12 +10772,14 @@ bse_bseindia_eti_fbe_v1_6_14.underlying_px.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.underlying_px.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.underlying_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.underlying_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.underlying_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Unutilized Collateral
+
 bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral = {}
 
 -- Size: Unutilized Collateral
@@ -10269,12 +10805,14 @@ bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral.dissect = function(buffer, of
   local value = bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.unutilized_collateral, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.unutilized_collateral, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Username
+
 bse_bseindia_eti_fbe_v1_6_14.username = {}
 
 -- Size: Username
@@ -10300,12 +10838,14 @@ bse_bseindia_eti_fbe_v1_6_14.username.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eti_fbe_v1_6_14.username.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.username, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Utilized Collateral
+
 bse_bseindia_eti_fbe_v1_6_14.utilized_collateral = {}
 
 -- Size: Utilized Collateral
@@ -10331,12 +10871,14 @@ bse_bseindia_eti_fbe_v1_6_14.utilized_collateral.dissect = function(buffer, offs
   local value = bse_bseindia_eti_fbe_v1_6_14.utilized_collateral.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.utilized_collateral.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.utilized_collateral, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.utilized_collateral, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Var Text
+
 bse_bseindia_eti_fbe_v1_6_14.var_text = {}
 
 -- Display: Var Text
@@ -10350,12 +10892,14 @@ bse_bseindia_eti_fbe_v1_6_14.var_text.dissect = function(buffer, offset, packet,
   local value = range:string()
   local display = bse_bseindia_eti_fbe_v1_6_14.var_text.display(value, packet, parent, size)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.var_text, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.var_text, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Var Text Len
+
 bse_bseindia_eti_fbe_v1_6_14.var_text_len = {}
 
 -- Size: Var Text Len
@@ -10381,12 +10925,14 @@ bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eti_fbe_v1_6_14.var_text_len.parse(range)
   local display = bse_bseindia_eti_fbe_v1_6_14.var_text_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.var_text_len, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.var_text_len, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Yield
+
 bse_bseindia_eti_fbe_v1_6_14.yield = {}
 
 -- Size: Yield
@@ -10423,7 +10969,7 @@ bse_bseindia_eti_fbe_v1_6_14.yield.dissect = function(buffer, offset, packet, pa
   local value = bse_bseindia_eti_fbe_v1_6_14.yield.translate(raw)
   local display = bse_bseindia_eti_fbe_v1_6_14.yield.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.yield, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.yield, range, value, display)
 
   return offset + length, value
 end
@@ -10433,7 +10979,9 @@ end
 -- Dissect Bse BseIndia Eti Fbe 1.6.14
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Response Header Comp
+
 bse_bseindia_eti_fbe_v1_6_14.response_header_comp = {}
 
 -- Size: Response Header Comp
@@ -10475,12 +11023,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.response_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.response_header_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10489,7 +11037,9 @@ bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- User Password Change Response
+
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_response = {}
 
 -- Read runtime size of: User Password Change Response
@@ -10531,11 +11081,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_password_change_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_password_change_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.fields(buffer, offset, packet, parent, size_of_user_password_change_response)
-    parent:set_len(size_of_user_password_change_response)
+    tree.set_len(parent, size_of_user_password_change_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10546,7 +11096,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- User Logout Response
+
 bse_bseindia_eti_fbe_v1_6_14.user_logout_response = {}
 
 -- Read runtime size of: User Logout Response
@@ -10588,11 +11140,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_response.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_logout_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_logout_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_logout_response.fields(buffer, offset, packet, parent, size_of_user_logout_response)
-    parent:set_len(size_of_user_logout_response)
+    tree.set_len(parent, size_of_user_logout_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_logout_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10603,7 +11155,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_response.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- User Login Response
+
 bse_bseindia_eti_fbe_v1_6_14.user_login_response = {}
 
 -- Read runtime size of: User Login Response
@@ -10661,11 +11215,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_response.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_login_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_login_response.fields(buffer, offset, packet, parent, size_of_user_login_response)
-    parent:set_len(size_of_user_login_response)
+    tree.set_len(parent, size_of_user_login_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_login_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10676,7 +11230,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_response.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Unsubscribe Response
+
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response = {}
 
 -- Read runtime size of: Unsubscribe Response
@@ -10718,11 +11274,11 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.unsubscribe_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.unsubscribe_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.fields(buffer, offset, packet, parent, size_of_unsubscribe_response)
-    parent:set_len(size_of_unsubscribe_response)
+    tree.set_len(parent, size_of_unsubscribe_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10733,7 +11289,9 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Rbc Header Me Comp
+
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp = {}
 
 -- Size: Rbc Header Me Comp
@@ -10795,12 +11353,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.rbc_header_me_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.rbc_header_me_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10809,7 +11367,9 @@ bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Trading Session Status Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast = {}
 
 -- Read runtime size of: Trading Session Status Broadcast
@@ -10870,11 +11430,11 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_session_status_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trading_session_status_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.fields(buffer, offset, packet, parent, size_of_trading_session_status_broadcast)
-    parent:set_len(size_of_trading_session_status_broadcast)
+    tree.set_len(parent, size_of_trading_session_status_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10885,7 +11445,9 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Rbc Header Comp
+
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp = {}
 
 -- Size: Rbc Header Comp
@@ -10943,12 +11505,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.rbc_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.rbc_header_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10957,7 +11519,9 @@ bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Trade Enhancement Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast = {}
 
 -- Read runtime size of: Trade Enhancement Broadcast
@@ -11051,11 +11615,11 @@ bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_enhancement_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_enhancement_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.fields(buffer, offset, packet, parent, size_of_trade_enhancement_broadcast)
-    parent:set_len(size_of_trade_enhancement_broadcast)
+    tree.set_len(parent, size_of_trade_enhancement_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11066,7 +11630,9 @@ bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Trade Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.trade_broadcast = {}
 
 -- Read runtime size of: Trade Broadcast
@@ -11316,11 +11882,11 @@ bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.trade_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.fields(buffer, offset, packet, parent, size_of_trade_broadcast)
-    parent:set_len(size_of_trade_broadcast)
+    tree.set_len(parent, size_of_trade_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11331,7 +11897,9 @@ bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Notif Header Comp
+
 bse_bseindia_eti_fbe_v1_6_14.notif_header_comp = {}
 
 -- Size: Notif Header Comp
@@ -11357,12 +11925,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.notif_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.notif_header_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11371,7 +11939,9 @@ bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Throttle Update Notification
+
 bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification = {}
 
 -- Read runtime size of: Throttle Update Notification
@@ -11422,11 +11992,11 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_update_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.throttle_update_notification, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.fields(buffer, offset, packet, parent, size_of_throttle_update_notification)
-    parent:set_len(size_of_throttle_update_notification)
+    tree.set_len(parent, size_of_throttle_update_notification)
     local display = bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11437,7 +12007,9 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Tm Trading Session Status Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast = {}
 
 -- Read runtime size of: Tm Trading Session Status Broadcast
@@ -11489,11 +12061,11 @@ bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.tm_trading_session_status_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.tm_trading_session_status_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.fields(buffer, offset, packet, parent, size_of_tm_trading_session_status_broadcast)
-    parent:set_len(size_of_tm_trading_session_status_broadcast)
+    tree.set_len(parent, size_of_tm_trading_session_status_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11504,7 +12076,9 @@ bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Subscribe Response
+
 bse_bseindia_eti_fbe_v1_6_14.subscribe_response = {}
 
 -- Read runtime size of: Subscribe Response
@@ -11556,11 +12130,11 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_response.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscribe_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscribe_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.subscribe_response.fields(buffer, offset, packet, parent, size_of_subscribe_response)
-    parent:set_len(size_of_subscribe_response)
+    tree.set_len(parent, size_of_subscribe_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.subscribe_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11571,7 +12145,9 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_response.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Session Registration Response
+
 bse_bseindia_eti_fbe_v1_6_14.session_registration_response = {}
 
 -- Read runtime size of: Session Registration Response
@@ -11650,11 +12226,11 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_response.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_registration_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_registration_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.session_registration_response.fields(buffer, offset, packet, parent, size_of_session_registration_response)
-    parent:set_len(size_of_session_registration_response)
+    tree.set_len(parent, size_of_session_registration_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.session_registration_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11665,7 +12241,9 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_response.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Session Password Change Response
+
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_response = {}
 
 -- Read runtime size of: Session Password Change Response
@@ -11707,11 +12285,11 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_password_change_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_password_change_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.fields(buffer, offset, packet, parent, size_of_session_password_change_response)
-    parent:set_len(size_of_session_password_change_response)
+    tree.set_len(parent, size_of_session_password_change_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11722,7 +12300,9 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Nrbc Header Comp
+
 bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp = {}
 
 -- Size: Nrbc Header Comp
@@ -11768,12 +12348,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.nrbc_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.nrbc_header_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11782,7 +12362,9 @@ bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Service Availability Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast = {}
 
 -- Read runtime size of: Service Availability Broadcast
@@ -11852,11 +12434,11 @@ bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.service_availability_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.service_availability_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.fields(buffer, offset, packet, parent, size_of_service_availability_broadcast)
-    parent:set_len(size_of_service_availability_broadcast)
+    tree.set_len(parent, size_of_service_availability_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11867,7 +12449,9 @@ bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Risk Notification Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast = {}
 
 -- Read runtime size of: Risk Notification Broadcast
@@ -11961,11 +12545,11 @@ bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_notification_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_notification_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.fields(buffer, offset, packet, parent, size_of_risk_notification_broadcast)
-    parent:set_len(size_of_risk_notification_broadcast)
+    tree.set_len(parent, size_of_risk_notification_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11976,7 +12560,9 @@ bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Risk Collateral Alert Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast = {}
 
 -- Read runtime size of: Risk Collateral Alert Broadcast
@@ -12078,11 +12664,11 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_collateral_alert_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_collateral_alert_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.fields(buffer, offset, packet, parent, size_of_risk_collateral_alert_broadcast)
-    parent:set_len(size_of_risk_collateral_alert_broadcast)
+    tree.set_len(parent, size_of_risk_collateral_alert_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12093,7 +12679,9 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Risk Collateral Alert Admin Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast = {}
 
 -- Read runtime size of: Risk Collateral Alert Admin Broadcast
@@ -12204,11 +12792,11 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_collateral_alert_admin_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.risk_collateral_alert_admin_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.fields(buffer, offset, packet, parent, size_of_risk_collateral_alert_admin_broadcast)
-    parent:set_len(size_of_risk_collateral_alert_admin_broadcast)
+    tree.set_len(parent, size_of_risk_collateral_alert_admin_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12219,7 +12807,9 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Response
+
 bse_bseindia_eti_fbe_v1_6_14.retransmit_response = {}
 
 -- Read runtime size of: Retransmit Response
@@ -12277,11 +12867,11 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_response.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.retransmit_response.fields(buffer, offset, packet, parent, size_of_retransmit_response)
-    parent:set_len(size_of_retransmit_response)
+    tree.set_len(parent, size_of_retransmit_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.retransmit_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12292,7 +12882,9 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_response.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Me Message Response
+
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response = {}
 
 -- Read runtime size of: Retransmit Me Message Response
@@ -12350,11 +12942,11 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_me_message_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_me_message_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.fields(buffer, offset, packet, parent, size_of_retransmit_me_message_response)
-    parent:set_len(size_of_retransmit_me_message_response)
+    tree.set_len(parent, size_of_retransmit_me_message_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12365,7 +12957,9 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Nr Response Header Me Comp
+
 bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp = {}
 
 -- Size: Nr Response Header Me Comp
@@ -12427,12 +13021,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.nr_response_header_me_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.nr_response_header_me_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12441,7 +13035,9 @@ bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Reject
+
 bse_bseindia_eti_fbe_v1_6_14.reject = {}
 
 -- Read runtime size of: Reject
@@ -12516,11 +13112,11 @@ bse_bseindia_eti_fbe_v1_6_14.reject.dissect = function(buffer, offset, packet, p
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.reject, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.reject.fields(buffer, offset, packet, parent, size_of_reject)
-    parent:set_len(size_of_reject)
+    tree.set_len(parent, size_of_reject)
     local display = bse_bseindia_eti_fbe_v1_6_14.reject.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12531,7 +13127,9 @@ bse_bseindia_eti_fbe_v1_6_14.reject.dissect = function(buffer, offset, packet, p
   end
 end
 
+-- ***********************************************************************
 -- Quote Leg Exec Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp = {}
 
 -- Size: Quote Leg Exec Grp Comp
@@ -12555,8 +13153,8 @@ bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.fields = function(buffer, o
 
   -- Implicit Quote Leg Exec Grp Comp Index
   if quote_leg_exec_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_leg_exec_grp_comp_index, quote_leg_exec_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_leg_exec_grp_comp_index, quote_leg_exec_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Security Id: int
@@ -12591,12 +13189,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.dissect = function(buffer, offset, packet, parent, quote_leg_exec_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_leg_exec_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_leg_exec_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.fields(buffer, offset, packet, parent, quote_leg_exec_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12605,7 +13203,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Quote Event Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp = {}
 
 -- Size: Quote Event Grp Comp
@@ -12640,8 +13240,8 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.fields = function(buffer, offs
 
   -- Implicit Quote Event Grp Comp Index
   if quote_event_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_grp_comp_index, quote_event_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_grp_comp_index, quote_event_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id: int
@@ -12709,12 +13309,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.dissect = function(buffer, offset, packet, parent, quote_event_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_event_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.fields(buffer, offset, packet, parent, quote_event_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12723,7 +13323,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Quote Execution Report
+
 bse_bseindia_eti_fbe_v1_6_14.quote_execution_report = {}
 
 -- Read runtime size of: Quote Execution Report
@@ -12790,11 +13392,11 @@ bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_execution_report, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_execution_report, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.fields(buffer, offset, packet, parent, size_of_quote_execution_report)
-    parent:set_len(size_of_quote_execution_report)
+    tree.set_len(parent, size_of_quote_execution_report)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12805,7 +13407,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Quote Exec Report Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast = {}
 
 -- Read runtime size of: Quote Exec Report Broadcast
@@ -12868,11 +13472,11 @@ bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_exec_report_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_exec_report_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.fields(buffer, offset, packet, parent, size_of_quote_exec_report_broadcast)
-    parent:set_len(size_of_quote_exec_report_broadcast)
+    tree.set_len(parent, size_of_quote_exec_report_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12883,7 +13487,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Instrmnt Leg Exec Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp = {}
 
 -- Size: Instrmnt Leg Exec Grp Comp
@@ -12907,8 +13513,8 @@ bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.fields = function(buffer
 
   -- Implicit Instrmnt Leg Exec Grp Comp Index
   if instrmnt_leg_exec_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.instrmnt_leg_exec_grp_comp_index, instrmnt_leg_exec_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.instrmnt_leg_exec_grp_comp_index, instrmnt_leg_exec_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Security Id: int
@@ -12943,12 +13549,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.dissect = function(buffer, offset, packet, parent, instrmnt_leg_exec_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.instrmnt_leg_exec_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.instrmnt_leg_exec_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.fields(buffer, offset, packet, parent, instrmnt_leg_exec_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12957,7 +13563,9 @@ bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Fills Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp = {}
 
 -- Size: Fills Grp Comp
@@ -12982,8 +13590,8 @@ bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.fields = function(buffer, offset, pa
 
   -- Implicit Fills Grp Comp Index
   if fills_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fills_grp_comp_index, fills_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fills_grp_comp_index, fills_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Fill Px: PriceType
@@ -13021,12 +13629,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.dissect = function(buffer, offset, packet, parent, fills_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fills_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.fills_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.fields(buffer, offset, packet, parent, fills_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13035,7 +13643,9 @@ bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Response Header Me Comp
+
 bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp = {}
 
 -- Size: Response Header Me Comp
@@ -13101,12 +13711,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.response_header_me_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.response_header_me_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13115,7 +13725,9 @@ bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Order Exec Response
+
 bse_bseindia_eti_fbe_v1_6_14.order_exec_response = {}
 
 -- Read runtime size of: Order Exec Response
@@ -13247,11 +13859,11 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_response.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.order_exec_response.fields(buffer, offset, packet, parent, size_of_order_exec_response)
-    parent:set_len(size_of_order_exec_response)
+    tree.set_len(parent, size_of_order_exec_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.order_exec_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13262,7 +13874,9 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_response.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Leg Ord Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp = {}
 
 -- Size: Leg Ord Grp Comp
@@ -13282,8 +13896,8 @@ bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.fields = function(buffer, offset, 
 
   -- Implicit Leg Ord Grp Comp Index
   if leg_ord_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_ord_grp_comp_index, leg_ord_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_ord_grp_comp_index, leg_ord_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Account: String
@@ -13306,12 +13920,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.dissect = function(buffer, offset, packet, parent, leg_ord_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_ord_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_ord_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.fields(buffer, offset, packet, parent, leg_ord_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13320,7 +13934,9 @@ bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Order Exec Report Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast = {}
 
 -- Read runtime size of: Order Exec Report Broadcast
@@ -13576,11 +14192,11 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_report_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_report_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.fields(buffer, offset, packet, parent, size_of_order_exec_report_broadcast)
-    parent:set_len(size_of_order_exec_report_broadcast)
+    tree.set_len(parent, size_of_order_exec_report_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13591,7 +14207,9 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Order Exec Notification
+
 bse_bseindia_eti_fbe_v1_6_14.order_exec_notification = {}
 
 -- Read runtime size of: Order Exec Notification
@@ -13752,11 +14370,11 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.order_exec_notification, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.fields(buffer, offset, packet, parent, size_of_order_exec_notification)
-    parent:set_len(size_of_order_exec_notification)
+    tree.set_len(parent, size_of_order_exec_notification)
     local display = bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13767,7 +14385,9 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- News Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.news_broadcast = {}
 
 -- Read runtime size of: News Broadcast
@@ -13842,11 +14462,11 @@ bse_bseindia_eti_fbe_v1_6_14.news_broadcast.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.news_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.news_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.news_broadcast.fields(buffer, offset, packet, parent, size_of_news_broadcast)
-    parent:set_len(size_of_news_broadcast)
+    tree.set_len(parent, size_of_news_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.news_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13857,7 +14477,9 @@ bse_bseindia_eti_fbe_v1_6_14.news_broadcast.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- New Order Response
+
 bse_bseindia_eti_fbe_v1_6_14.new_order_response = {}
 
 -- Read runtime size of: New Order Response
@@ -13972,11 +14594,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_response.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.new_order_response.fields(buffer, offset, packet, parent, size_of_new_order_response)
-    parent:set_len(size_of_new_order_response)
+    tree.set_len(parent, size_of_new_order_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.new_order_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13987,7 +14609,9 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_response.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- New Order Nr Response
+
 bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response = {}
 
 -- Read runtime size of: New Order Nr Response
@@ -14096,11 +14720,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_nr_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_nr_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.fields(buffer, offset, packet, parent, size_of_new_order_nr_response)
-    parent:set_len(size_of_new_order_nr_response)
+    tree.set_len(parent, size_of_new_order_nr_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14111,7 +14735,9 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Order Reject
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject = {}
 
 -- Read runtime size of: Multi Leg Order Reject
@@ -14186,11 +14812,11 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_order_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_order_reject, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.fields(buffer, offset, packet, parent, size_of_multi_leg_order_reject)
-    parent:set_len(size_of_multi_leg_order_reject)
+    tree.set_len(parent, size_of_multi_leg_order_reject)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14201,7 +14827,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Fill Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp = {}
 
 -- Size: Multi Leg Fill Grp Comp
@@ -14224,8 +14852,8 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.fields = function(buffer, o
 
   -- Implicit Multi Leg Fill Grp Comp Index
   if multi_leg_fill_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_fill_grp_comp_index, multi_leg_fill_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_fill_grp_comp_index, multi_leg_fill_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Fill Px: PriceType
@@ -14257,12 +14885,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.dissect = function(buffer, offset, packet, parent, multi_leg_fill_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_fill_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_fill_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.fields(buffer, offset, packet, parent, multi_leg_fill_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14271,7 +14899,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Exec Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp = {}
 
 -- Size: Multi Leg Exec Grp Comp
@@ -14296,8 +14926,8 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.fields = function(buffer, o
 
   -- Implicit Multi Leg Exec Grp Comp Index
   if multi_leg_exec_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_grp_comp_index, multi_leg_exec_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_grp_comp_index, multi_leg_exec_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id: int
@@ -14335,12 +14965,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.dissect = function(buffer, offset, packet, parent, multi_leg_exec_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.fields(buffer, offset, packet, parent, multi_leg_exec_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14349,7 +14979,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Exec Response
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response = {}
 
 -- Read runtime size of: Multi Leg Exec Response
@@ -14431,11 +15063,11 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.fields(buffer, offset, packet, parent, size_of_multi_leg_exec_response)
-    parent:set_len(size_of_multi_leg_exec_response)
+    tree.set_len(parent, size_of_multi_leg_exec_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14446,7 +15078,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp = {}
 
 -- Size: Multi Leg Grp Comp
@@ -14477,8 +15111,8 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.fields = function(buffer, offset
 
   -- Implicit Multi Leg Grp Comp Index
   if multi_leg_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_grp_comp_index, multi_leg_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_grp_comp_index, multi_leg_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: int
@@ -14534,12 +15168,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.dissect = function(buffer, offset, packet, parent, multi_leg_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.fields(buffer, offset, packet, parent, multi_leg_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14548,7 +15182,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Exec Report Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast = {}
 
 -- Read runtime size of: Multi Leg Exec Report Broadcast
@@ -14642,11 +15278,11 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_report_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_exec_report_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.fields(buffer, offset, packet, parent, size_of_multi_leg_exec_report_broadcast)
-    parent:set_len(size_of_multi_leg_exec_report_broadcast)
+    tree.set_len(parent, size_of_multi_leg_exec_report_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14657,7 +15293,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Response
+
 bse_bseindia_eti_fbe_v1_6_14.modify_order_response = {}
 
 -- Read runtime size of: Modify Order Response
@@ -14774,11 +15412,11 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_response.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.modify_order_response.fields(buffer, offset, packet, parent, size_of_modify_order_response)
-    parent:set_len(size_of_modify_order_response)
+    tree.set_len(parent, size_of_modify_order_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.modify_order_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14789,7 +15427,9 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_response.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Nr Response
+
 bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response = {}
 
 -- Read runtime size of: Modify Order Nr Response
@@ -14903,11 +15543,11 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_nr_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_nr_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.fields(buffer, offset, packet, parent, size_of_modify_order_nr_response)
-    parent:set_len(size_of_modify_order_nr_response)
+    tree.set_len(parent, size_of_modify_order_nr_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14918,7 +15558,9 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Quote Entry Ack Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp = {}
 
 -- Size: Quote Entry Ack Grp Comp
@@ -14941,8 +15583,8 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.fields = function(buffer, 
 
   -- Implicit Quote Entry Ack Grp Comp Index
   if quote_entry_ack_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_ack_grp_comp_index, quote_entry_ack_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_ack_grp_comp_index, quote_entry_ack_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: int
@@ -14974,12 +15616,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.dissect = function(buffer, offset, packet, parent, quote_entry_ack_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_ack_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_ack_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.fields(buffer, offset, packet, parent, quote_entry_ack_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14988,7 +15630,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Response
+
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_response = {}
 
 -- Read runtime size of: Mass Quote Response
@@ -15054,11 +15698,11 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_quote_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.fields(buffer, offset, packet, parent, size_of_mass_quote_response)
-    parent:set_len(size_of_mass_quote_response)
+    tree.set_len(parent, size_of_mass_quote_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15069,7 +15713,9 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Logout Response
+
 bse_bseindia_eti_fbe_v1_6_14.logout_response = {}
 
 -- Read runtime size of: Logout Response
@@ -15111,11 +15757,11 @@ bse_bseindia_eti_fbe_v1_6_14.logout_response.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.logout_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.logout_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.logout_response.fields(buffer, offset, packet, parent, size_of_logout_response)
-    parent:set_len(size_of_logout_response)
+    tree.set_len(parent, size_of_logout_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.logout_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15126,7 +15772,9 @@ bse_bseindia_eti_fbe_v1_6_14.logout_response.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Logon Response
+
 bse_bseindia_eti_fbe_v1_6_14.logon_response = {}
 
 -- Read runtime size of: Logon Response
@@ -15211,11 +15859,11 @@ bse_bseindia_eti_fbe_v1_6_14.logon_response.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.logon_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.logon_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.logon_response.fields(buffer, offset, packet, parent, size_of_logon_response)
-    parent:set_len(size_of_logon_response)
+    tree.set_len(parent, size_of_logon_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.logon_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15226,7 +15874,9 @@ bse_bseindia_eti_fbe_v1_6_14.logon_response.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Sessions Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp = {}
 
 -- Size: Sessions Grp Comp
@@ -15247,8 +15897,8 @@ bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.fields = function(buffer, offset,
 
   -- Implicit Sessions Grp Comp Index
   if sessions_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.sessions_grp_comp_index, sessions_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.sessions_grp_comp_index, sessions_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id Session Id: int
@@ -15274,12 +15924,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.dissect = function(buffer, offset, packet, parent, sessions_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.sessions_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.sessions_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.fields(buffer, offset, packet, parent, sessions_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15288,7 +15938,9 @@ bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Inquire Session List Response
+
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response = {}
 
 -- Read runtime size of: Inquire Session List Response
@@ -15345,11 +15997,11 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.inquire_session_list_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.inquire_session_list_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.fields(buffer, offset, packet, parent, size_of_inquire_session_list_response)
-    parent:set_len(size_of_inquire_session_list_response)
+    tree.set_len(parent, size_of_inquire_session_list_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15360,7 +16012,9 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Notification
+
 bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification = {}
 
 -- Read runtime size of: Heartbeat Notification
@@ -15402,11 +16056,11 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.heartbeat_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.heartbeat_notification, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.fields(buffer, offset, packet, parent, size_of_heartbeat_notification)
-    parent:set_len(size_of_heartbeat_notification)
+    tree.set_len(parent, size_of_heartbeat_notification)
     local display = bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15417,7 +16071,9 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Gw Order Acknowledgement
+
 bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement = {}
 
 -- Read runtime size of: Gw Order Acknowledgement
@@ -15475,11 +16131,11 @@ bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gw_order_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gw_order_acknowledgement, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.fields(buffer, offset, packet, parent, size_of_gw_order_acknowledgement)
-    parent:set_len(size_of_gw_order_acknowledgement)
+    tree.set_len(parent, size_of_gw_order_acknowledgement)
     local display = bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15490,7 +16146,9 @@ bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Gateway Response
+
 bse_bseindia_eti_fbe_v1_6_14.gateway_response = {}
 
 -- Read runtime size of: Gateway Response
@@ -15563,11 +16221,11 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_response.dissect = function(buffer, offset,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.gateway_response.fields(buffer, offset, packet, parent, size_of_gateway_response)
-    parent:set_len(size_of_gateway_response)
+    tree.set_len(parent, size_of_gateway_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.gateway_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15578,7 +16236,9 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_response.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Forced Logout Notification
+
 bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification = {}
 
 -- Read runtime size of: Forced Logout Notification
@@ -15647,11 +16307,11 @@ bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.forced_logout_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.forced_logout_notification, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.fields(buffer, offset, packet, parent, size_of_forced_logout_notification)
-    parent:set_len(size_of_forced_logout_notification)
+    tree.set_len(parent, size_of_forced_logout_notification)
     local display = bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15662,7 +16322,9 @@ bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Response
+
 bse_bseindia_eti_fbe_v1_6_14.delete_order_response = {}
 
 -- Read runtime size of: Delete Order Response
@@ -15744,11 +16406,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_response.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_order_response.fields(buffer, offset, packet, parent, size_of_delete_order_response)
-    parent:set_len(size_of_delete_order_response)
+    tree.set_len(parent, size_of_delete_order_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_order_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15759,7 +16421,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_response.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Nr Response
+
 bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response = {}
 
 -- Read runtime size of: Delete Order Nr Response
@@ -15841,11 +16505,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_nr_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_nr_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.fields(buffer, offset, packet, parent, size_of_delete_order_nr_response)
-    parent:set_len(size_of_delete_order_nr_response)
+    tree.set_len(parent, size_of_delete_order_nr_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15856,7 +16520,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast = {}
 
 -- Read runtime size of: Delete Order Broadcast
@@ -15953,11 +16619,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.fields(buffer, offset, packet, parent, size_of_delete_order_broadcast)
-    parent:set_len(size_of_delete_order_broadcast)
+    tree.set_len(parent, size_of_delete_order_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15968,7 +16634,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Not Affected Securities Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp = {}
 
 -- Size: Not Affected Securities Grp Comp
@@ -15986,8 +16654,8 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.fields = function(
 
   -- Implicit Not Affected Securities Grp Comp Index
   if not_affected_securities_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_securities_grp_comp_index, not_affected_securities_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_securities_grp_comp_index, not_affected_securities_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Not Affected Security Id: int
@@ -16000,12 +16668,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.dissect = function(buffer, offset, packet, parent, not_affected_securities_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_securities_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_securities_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.fields(buffer, offset, packet, parent, not_affected_securities_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16014,7 +16682,9 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Delete All Quote Response
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response = {}
 
 -- Read runtime size of: Delete All Quote Response
@@ -16074,11 +16744,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.fields(buffer, offset, packet, parent, size_of_delete_all_quote_response)
-    parent:set_len(size_of_delete_all_quote_response)
+    tree.set_len(parent, size_of_delete_all_quote_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16089,7 +16759,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Delete All Quote Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast = {}
 
 -- Read runtime size of: Delete All Quote Broadcast
@@ -16197,11 +16869,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.fields(buffer, offset, packet, parent, size_of_delete_all_quote_broadcast)
-    parent:set_len(size_of_delete_all_quote_broadcast)
+    tree.set_len(parent, size_of_delete_all_quote_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16212,7 +16884,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Not Affected Orders Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp = {}
 
 -- Size: Not Affected Orders Grp Comp
@@ -16231,8 +16905,8 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.fields = function(buff
 
   -- Implicit Not Affected Orders Grp Comp Index
   if not_affected_orders_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_orders_grp_comp_index, not_affected_orders_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_orders_grp_comp_index, not_affected_orders_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Not Affected Order Id: int
@@ -16248,12 +16922,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.dissect = function(buffer, offset, packet, parent, not_affected_orders_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_orders_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.not_affected_orders_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.fields(buffer, offset, packet, parent, not_affected_orders_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16262,7 +16936,9 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Delete All Order Response
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response = {}
 
 -- Read runtime size of: Delete All Order Response
@@ -16322,11 +16998,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.fields(buffer, offset, packet, parent, size_of_delete_all_order_response)
-    parent:set_len(size_of_delete_all_order_response)
+    tree.set_len(parent, size_of_delete_all_order_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16337,7 +17013,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Delete All Order Quote Event Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast = {}
 
 -- Read runtime size of: Delete All Order Quote Event Broadcast
@@ -16401,11 +17079,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_quote_event_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_quote_event_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.fields(buffer, offset, packet, parent, size_of_delete_all_order_quote_event_broadcast)
-    parent:set_len(size_of_delete_all_order_quote_event_broadcast)
+    tree.set_len(parent, size_of_delete_all_order_quote_event_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16416,7 +17094,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Delete All Order Nr Response
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response = {}
 
 -- Read runtime size of: Delete All Order Nr Response
@@ -16461,11 +17141,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_nr_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_nr_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.fields(buffer, offset, packet, parent, size_of_delete_all_order_nr_response)
-    parent:set_len(size_of_delete_all_order_nr_response)
+    tree.set_len(parent, size_of_delete_all_order_nr_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16476,7 +17156,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Delete All Order Broadcast
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast = {}
 
 -- Read runtime size of: Delete All Order Broadcast
@@ -16584,11 +17266,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_broadcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_broadcast, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.fields(buffer, offset, packet, parent, size_of_delete_all_order_broadcast)
-    parent:set_len(size_of_delete_all_order_broadcast)
+    tree.set_len(parent, size_of_delete_all_order_broadcast)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16599,7 +17281,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Debt Inquiry Response
+
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response = {}
 
 -- Read runtime size of: Debt Inquiry Response
@@ -16665,11 +17349,11 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.debt_inquiry_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.debt_inquiry_response, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.fields(buffer, offset, packet, parent, size_of_debt_inquiry_response)
-    parent:set_len(size_of_debt_inquiry_response)
+    tree.set_len(parent, size_of_debt_inquiry_response)
     local display = bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16680,7 +17364,9 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Broadcast Error Notification
+
 bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification = {}
 
 -- Read runtime size of: Broadcast Error Notification
@@ -16761,11 +17447,11 @@ bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.broadcast_error_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.broadcast_error_notification, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.fields(buffer, offset, packet, parent, size_of_broadcast_error_notification)
-    parent:set_len(size_of_broadcast_error_notification)
+    tree.set_len(parent, size_of_broadcast_error_notification)
     local display = bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16776,7 +17462,9 @@ bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.dissect = function(buf
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Bse Eti message body sent by Bse to the participant
+
 bse_bseindia_eti_fbe_v1_6_14.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -16844,7 +17532,9 @@ bse_bseindia_eti_fbe_v1_6_14.server_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Bse Eti message header
+
 bse_bseindia_eti_fbe_v1_6_14.message_header = {}
 
 -- Size: Message Header
@@ -16874,12 +17564,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.message_header, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16888,7 +17578,9 @@ bse_bseindia_eti_fbe_v1_6_14.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Bse Eti Message sent by Bse to the participant
+
 bse_bseindia_eti_fbe_v1_6_14.server_message = {}
 
 -- Display: Server Message
@@ -16921,16 +17613,16 @@ bse_bseindia_eti_fbe_v1_6_14.server_message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(bse_bseindia_eti_fbe_v1_6_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, omi_bse_bseindia_eti_fbe_v1_6_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bse_bseindia_eti_fbe_v1_6_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = bse_bseindia_eti_fbe_v1_6_14.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16967,7 +17659,9 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Bse Eti Tcp Message Block sent by Bse to the participant
+
 bse_bseindia_eti_fbe_v1_6_14.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -17011,7 +17705,9 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.dissect = function(buffer, packet, pa
   return index
 end
 
+-- ***********************************************************************
 -- Request Header Comp
+
 bse_bseindia_eti_fbe_v1_6_14.request_header_comp = {}
 
 -- Size: Request Header Comp
@@ -17041,12 +17737,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.request_header_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.request_header_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17055,7 +17751,9 @@ bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- User Password Change Request
+
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_request = {}
 
 -- Read runtime size of: User Password Change Request
@@ -17116,11 +17814,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_password_change_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_password_change_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.fields(buffer, offset, packet, parent, size_of_user_password_change_request)
-    parent:set_len(size_of_user_password_change_request)
+    tree.set_len(parent, size_of_user_password_change_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17131,7 +17829,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- User Logout Request
+
 bse_bseindia_eti_fbe_v1_6_14.user_logout_request = {}
 
 -- Read runtime size of: User Logout Request
@@ -17186,11 +17886,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_request.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_logout_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_logout_request.fields(buffer, offset, packet, parent, size_of_user_logout_request)
-    parent:set_len(size_of_user_logout_request)
+    tree.set_len(parent, size_of_user_logout_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_logout_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17201,7 +17901,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_request.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- User Login Request
+
 bse_bseindia_eti_fbe_v1_6_14.user_login_request = {}
 
 -- Read runtime size of: User Login Request
@@ -17259,11 +17961,11 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_request.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.user_login_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.user_login_request.fields(buffer, offset, packet, parent, size_of_user_login_request)
-    parent:set_len(size_of_user_login_request)
+    tree.set_len(parent, size_of_user_login_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.user_login_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17274,7 +17976,9 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_request.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Unsubscribe Request
+
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request = {}
 
 -- Read runtime size of: Unsubscribe Request
@@ -17329,11 +18033,11 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.unsubscribe_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.unsubscribe_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.fields(buffer, offset, packet, parent, size_of_unsubscribe_request)
-    parent:set_len(size_of_unsubscribe_request)
+    tree.set_len(parent, size_of_unsubscribe_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17344,7 +18048,9 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Subscribe Request
+
 bse_bseindia_eti_fbe_v1_6_14.subscribe_request = {}
 
 -- Read runtime size of: Subscribe Request
@@ -17402,11 +18108,11 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_request.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscribe_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.subscribe_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.subscribe_request.fields(buffer, offset, packet, parent, size_of_subscribe_request)
-    parent:set_len(size_of_subscribe_request)
+    tree.set_len(parent, size_of_subscribe_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.subscribe_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17417,7 +18123,9 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_request.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Session Registration Request
+
 bse_bseindia_eti_fbe_v1_6_14.session_registration_request = {}
 
 -- Read runtime size of: Session Registration Request
@@ -17479,11 +18187,11 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_registration_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_registration_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.session_registration_request.fields(buffer, offset, packet, parent, size_of_session_registration_request)
-    parent:set_len(size_of_session_registration_request)
+    tree.set_len(parent, size_of_session_registration_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.session_registration_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17494,7 +18202,9 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Session Password Change Request
+
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_request = {}
 
 -- Read runtime size of: Session Password Change Request
@@ -17555,11 +18265,11 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_password_change_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.session_password_change_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.fields(buffer, offset, packet, parent, size_of_session_password_change_request)
-    parent:set_len(size_of_session_password_change_request)
+    tree.set_len(parent, size_of_session_password_change_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17570,7 +18280,9 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Request
+
 bse_bseindia_eti_fbe_v1_6_14.retransmit_request = {}
 
 -- Read runtime size of: Retransmit Request
@@ -17637,11 +18349,11 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_request.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.retransmit_request.fields(buffer, offset, packet, parent, size_of_retransmit_request)
-    parent:set_len(size_of_retransmit_request)
+    tree.set_len(parent, size_of_retransmit_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.retransmit_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17652,7 +18364,9 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_request.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Me Message Request
+
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request = {}
 
 -- Read runtime size of: Retransmit Me Message Request
@@ -17719,11 +18433,11 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_me_message_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.retransmit_me_message_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.fields(buffer, offset, packet, parent, size_of_retransmit_me_message_request)
-    parent:set_len(size_of_retransmit_me_message_request)
+    tree.set_len(parent, size_of_retransmit_me_message_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17734,7 +18448,9 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Short Request
+
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request = {}
 
 -- Read runtime size of: New Order Single Short Request
@@ -17838,11 +18554,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_single_short_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_single_short_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.fields(buffer, offset, packet, parent, size_of_new_order_single_short_request)
-    parent:set_len(size_of_new_order_single_short_request)
+    tree.set_len(parent, size_of_new_order_single_short_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17853,7 +18569,9 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Request
+
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_request = {}
 
 -- Read runtime size of: New Order Single Request
@@ -18024,11 +18742,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_single_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_single_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.fields(buffer, offset, packet, parent, size_of_new_order_single_request)
-    parent:set_len(size_of_new_order_single_request)
+    tree.set_len(parent, size_of_new_order_single_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18039,7 +18757,9 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- New Order Complex Request
+
 bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request = {}
 
 -- Read runtime size of: New Order Complex Request
@@ -18216,11 +18936,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_complex_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_order_complex_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.fields(buffer, offset, packet, parent, size_of_new_order_complex_request)
-    parent:set_len(size_of_new_order_complex_request)
+    tree.set_len(parent, size_of_new_order_complex_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18231,7 +18951,9 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Ord Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp = {}
 
 -- Size: Multi Leg Ord Grp Comp
@@ -18258,8 +18980,8 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.fields = function(buffer, of
 
   -- Implicit Multi Leg Ord Grp Comp Index
   if multi_leg_ord_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_ord_grp_comp_index, multi_leg_ord_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_ord_grp_comp_index, multi_leg_ord_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: int
@@ -18303,12 +19025,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.dissect = function(buffer, offset, packet, parent, multi_leg_ord_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_ord_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_ord_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.fields(buffer, offset, packet, parent, multi_leg_ord_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18317,7 +19039,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Multi Leg Order Request
+
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request = {}
 
 -- Read runtime size of: Multi Leg Order Request
@@ -18398,11 +19122,11 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_order_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.multi_leg_order_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.fields(buffer, offset, packet, parent, size_of_multi_leg_order_request)
-    parent:set_len(size_of_multi_leg_order_request)
+    tree.set_len(parent, size_of_multi_leg_order_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18413,7 +19137,9 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Single Short Request
+
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request = {}
 
 -- Read runtime size of: Modify Order Single Short Request
@@ -18530,11 +19256,11 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_single_short_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_single_short_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.fields(buffer, offset, packet, parent, size_of_modify_order_single_short_request)
-    parent:set_len(size_of_modify_order_single_short_request)
+    tree.set_len(parent, size_of_modify_order_single_short_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18545,7 +19271,9 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Single Request
+
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request = {}
 
 -- Read runtime size of: Modify Order Single Request
@@ -18735,11 +19463,11 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_single_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_single_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.fields(buffer, offset, packet, parent, size_of_modify_order_single_request)
-    parent:set_len(size_of_modify_order_single_request)
+    tree.set_len(parent, size_of_modify_order_single_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18750,7 +19478,9 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Complex Request
+
 bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request = {}
 
 -- Read runtime size of: Modify Order Complex Request
@@ -18939,11 +19669,11 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_complex_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.modify_order_complex_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.fields(buffer, offset, packet, parent, size_of_modify_order_complex_request)
-    parent:set_len(size_of_modify_order_complex_request)
+    tree.set_len(parent, size_of_modify_order_complex_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18954,7 +19684,9 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Quote Entry Grp Comp
+
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp = {}
 
 -- Size: Quote Entry Grp Comp
@@ -18978,8 +19710,8 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.fields = function(buffer, offs
 
   -- Implicit Quote Entry Grp Comp Index
   if quote_entry_grp_comp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_grp_comp_index, quote_entry_grp_comp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_grp_comp_index, quote_entry_grp_comp_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: int
@@ -19014,12 +19746,12 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.dissect = function(buffer, offset, packet, parent, quote_entry_grp_comp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_grp_comp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.quote_entry_grp_comp, buffer(offset, 0))
     local index = bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.fields(buffer, offset, packet, parent, quote_entry_grp_comp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19028,7 +19760,9 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Request
+
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_request = {}
 
 -- Read runtime size of: Mass Quote Request
@@ -19124,11 +19858,11 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_quote_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.mass_quote_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.fields(buffer, offset, packet, parent, size_of_mass_quote_request)
-    parent:set_len(size_of_mass_quote_request)
+    tree.set_len(parent, size_of_mass_quote_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19139,7 +19873,9 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Logout Request
+
 bse_bseindia_eti_fbe_v1_6_14.logout_request = {}
 
 -- Read runtime size of: Logout Request
@@ -19184,11 +19920,11 @@ bse_bseindia_eti_fbe_v1_6_14.logout_request.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.logout_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.logout_request.fields(buffer, offset, packet, parent, size_of_logout_request)
-    parent:set_len(size_of_logout_request)
+    tree.set_len(parent, size_of_logout_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.logout_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19199,7 +19935,9 @@ bse_bseindia_eti_fbe_v1_6_14.logout_request.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Logon Request
+
 bse_bseindia_eti_fbe_v1_6_14.logon_request = {}
 
 -- Read runtime size of: Logon Request
@@ -19290,11 +20028,11 @@ bse_bseindia_eti_fbe_v1_6_14.logon_request.dissect = function(buffer, offset, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.logon_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.logon_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.logon_request.fields(buffer, offset, packet, parent, size_of_logon_request)
-    parent:set_len(size_of_logon_request)
+    tree.set_len(parent, size_of_logon_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.logon_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19305,7 +20043,9 @@ bse_bseindia_eti_fbe_v1_6_14.logon_request.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Inquire Session List Request
+
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request = {}
 
 -- Read runtime size of: Inquire Session List Request
@@ -19350,11 +20090,11 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.inquire_session_list_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.inquire_session_list_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.fields(buffer, offset, packet, parent, size_of_inquire_session_list_request)
-    parent:set_len(size_of_inquire_session_list_request)
+    tree.set_len(parent, size_of_inquire_session_list_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19365,7 +20105,9 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat
+
 bse_bseindia_eti_fbe_v1_6_14.heartbeat = {}
 
 -- Read runtime size of: Heartbeat
@@ -19407,11 +20149,11 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.heartbeat, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.heartbeat.fields(buffer, offset, packet, parent, size_of_heartbeat)
-    parent:set_len(size_of_heartbeat)
+    tree.set_len(parent, size_of_heartbeat)
     local display = bse_bseindia_eti_fbe_v1_6_14.heartbeat.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19422,7 +20164,9 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Gateway Request
+
 bse_bseindia_eti_fbe_v1_6_14.gateway_request = {}
 
 -- Read runtime size of: Gateway Request
@@ -19483,11 +20227,11 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_request.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.gateway_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.gateway_request.fields(buffer, offset, packet, parent, size_of_gateway_request)
-    parent:set_len(size_of_gateway_request)
+    tree.set_len(parent, size_of_gateway_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.gateway_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19498,7 +20242,9 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_request.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Single Request
+
 bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request = {}
 
 -- Read runtime size of: Delete Order Single Request
@@ -19584,11 +20330,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_single_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_single_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.fields(buffer, offset, packet, parent, size_of_delete_order_single_request)
-    parent:set_len(size_of_delete_order_single_request)
+    tree.set_len(parent, size_of_delete_order_single_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19599,7 +20345,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Complex Request
+
 bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request = {}
 
 -- Read runtime size of: Delete Order Complex Request
@@ -19678,11 +20426,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_complex_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_order_complex_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.fields(buffer, offset, packet, parent, size_of_delete_order_complex_request)
-    parent:set_len(size_of_delete_order_complex_request)
+    tree.set_len(parent, size_of_delete_order_complex_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19693,7 +20441,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Delete All Quote Request
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request = {}
 
 -- Read runtime size of: Delete All Quote Request
@@ -19757,11 +20507,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_quote_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.fields(buffer, offset, packet, parent, size_of_delete_all_quote_request)
-    parent:set_len(size_of_delete_all_quote_request)
+    tree.set_len(parent, size_of_delete_all_quote_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19772,7 +20522,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Delete All Order Request
+
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request = {}
 
 -- Read runtime size of: Delete All Order Request
@@ -19835,11 +20587,11 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.delete_all_order_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.fields(buffer, offset, packet, parent, size_of_delete_all_order_request)
-    parent:set_len(size_of_delete_all_order_request)
+    tree.set_len(parent, size_of_delete_all_order_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19850,7 +20602,9 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Debt Inquiry Request
+
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request = {}
 
 -- Read runtime size of: Debt Inquiry Request
@@ -19914,11 +20668,11 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.debt_inquiry_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.debt_inquiry_request, buffer(offset, 0))
     local current = bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.fields(buffer, offset, packet, parent, size_of_debt_inquiry_request)
-    parent:set_len(size_of_debt_inquiry_request)
+    tree.set_len(parent, size_of_debt_inquiry_request)
     local display = bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19929,7 +20683,9 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.dissect = function(buffer, off
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Bse Eti message body sent by the participant to Bse
+
 bse_bseindia_eti_fbe_v1_6_14.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -19973,7 +20729,9 @@ bse_bseindia_eti_fbe_v1_6_14.client_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Bse Eti Message sent by the participant to Bse
+
 bse_bseindia_eti_fbe_v1_6_14.client_message = {}
 
 -- Display: Client Message
@@ -20006,16 +20764,16 @@ bse_bseindia_eti_fbe_v1_6_14.client_message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(bse_bseindia_eti_fbe_v1_6_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, omi_bse_bseindia_eti_fbe_v1_6_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bse_bseindia_eti_fbe_v1_6_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = bse_bseindia_eti_fbe_v1_6_14.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20052,7 +20810,9 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Bse Eti Tcp Message Block sent by the participant to Bse
+
 bse_bseindia_eti_fbe_v1_6_14.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -20197,12 +20957,12 @@ function omi_bse_bseindia_eti_fbe_v1_6_14.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14, buffer(), omi_bse_bseindia_eti_fbe_v1_6_14.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14, buffer(), omi_bse_bseindia_eti_fbe_v1_6_14.description, "("..buffer:len().." Bytes)")
     return bse_bseindia_eti_fbe_v1_6_14.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bse_bseindia_eti_fbe_v1_6_14, buffer(), omi_bse_bseindia_eti_fbe_v1_6_14.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bse_bseindia_eti_fbe_v1_6_14, buffer(), omi_bse_bseindia_eti_fbe_v1_6_14.description, "("..buffer:len().." Bytes)")
   return bse_bseindia_eti_fbe_v1_6_14.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -197,6 +197,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -289,7 +303,10 @@ end
 -- Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -309,25 +326,27 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_sequence_number.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_session = {}
 
 -- Size: Accepted Session
@@ -345,12 +364,16 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_session.dissect = 
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book
+-- (the document repeats the Odd Lot Size wording for this block lot field). NOTE: A value of 0
+-- indicates that this lot type is undefined for the order book
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -371,12 +394,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.block_lot_size.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.block_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -405,12 +430,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type.dissect 
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_text = {}
 
 -- Display: Debug Text
@@ -424,12 +451,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_text.dissect = functi
   local value = range:string()
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Financial product of the order book
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product = {}
 
 -- Size: Financial Product
@@ -468,12 +497,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product.dissect =
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.financial_product, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.isin = {}
 
 -- Size: Isin
@@ -491,12 +522,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.isin.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.isin, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Ratio
+-- ***********************************************************************
+-- Leg 1 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio = {}
 
 -- Size: Leg 1 Ratio
@@ -517,12 +550,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Side
+-- ***********************************************************************
+-- Leg 1 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side = {}
 
 -- Size: Leg 1 Side
@@ -548,12 +583,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Symbol
+-- ***********************************************************************
+-- Leg 1 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_symbol = {}
 
 -- Size: Leg 1 Symbol
@@ -571,12 +608,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_symbol.dissect = func
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_1_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Ratio
+-- ***********************************************************************
+-- Leg 2 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio = {}
 
 -- Size: Leg 2 Ratio
@@ -597,12 +636,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Side
+-- ***********************************************************************
+-- Leg 2 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side = {}
 
 -- Size: Leg 2 Side
@@ -628,12 +669,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Symbol
+-- ***********************************************************************
+-- Leg 2 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_symbol = {}
 
 -- Size: Leg 2 Symbol
@@ -651,12 +694,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_symbol.dissect = func
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_2_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Ratio
+-- ***********************************************************************
+-- Leg 3 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio = {}
 
 -- Size: Leg 3 Ratio
@@ -677,12 +722,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Side
+-- ***********************************************************************
+-- Leg 3 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side = {}
 
 -- Size: Leg 3 Side
@@ -708,12 +755,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Symbol
+-- ***********************************************************************
+-- Leg 3 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_symbol = {}
 
 -- Size: Leg 3 Symbol
@@ -731,12 +780,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_symbol.dissect = func
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_3_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Ratio
+-- ***********************************************************************
+-- Leg 4 Ratio: Leg ratio
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio = {}
 
 -- Size: Leg 4 Ratio
@@ -757,12 +808,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Side
+-- ***********************************************************************
+-- Leg 4 Side: Leg side. Values: B = As Defined, C = Opposite
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side = {}
 
 -- Size: Leg 4 Side
@@ -788,12 +841,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Symbol
+-- ***********************************************************************
+-- Leg 4 Symbol: Leg Symbol
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_symbol = {}
 
 -- Size: Leg 4 Symbol
@@ -811,12 +866,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_symbol.dissect = func
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.leg_4_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.long_name = {}
 
 -- Size: Long Name
@@ -834,12 +891,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.long_name.dissect = functio
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.long_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or
+-- None Lot
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.lot_type = {}
 
 -- Size: Lot Type
@@ -868,12 +928,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.lot_type.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.lot_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.lot_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Timestamp - Nanoseconds. Nanoseconds portion of the timestamp
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -894,12 +956,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds.dissect = funct
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Value
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value = {}
 
 -- Size: Nominal Value
@@ -920,12 +984,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value.dissect = fun
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Nominal Value
+-- ***********************************************************************
+-- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nominal Value
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -946,12 +1012,16 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nomin
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: This value defines the number of decimals used in price for this
+-- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
+-- is 1/256)
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -972,12 +1042,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_price
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -998,12 +1071,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.odd_lot_size.dissect = func
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.odd_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
+-- be reused for new instruments
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1024,12 +1100,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_id.dissect = fun
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Position
+-- ***********************************************************************
+-- Order Book Position: Rank within order book. See Appendix A, How to Build an Order Book View
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position = {}
 
 -- Size: Order Book Position
@@ -1050,12 +1128,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position.dissect
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_position, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_position, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the new order. NOTE: The number is only unique per Order
+-- book and side
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_id = {}
 
 -- Size: Order Id
@@ -1076,12 +1157,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_id.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length = {}
 
 -- Size: Packet Length
@@ -1102,12 +1185,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length.dissect = fun
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Market participant identifier associated with the entered order
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.participant_id = {}
 
 -- Size: Participant Id
@@ -1125,12 +1210,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.participant_id.dissect = fu
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.participant_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.password = {}
 
 -- Size: Password
@@ -1148,12 +1235,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.password.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order. See Data Types for field processing notes
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price = {}
 
 -- Size: Price
@@ -1179,12 +1268,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price.dissect = function(bu
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from = {}
 
 -- Size: Price From
@@ -1210,12 +1301,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from.dissect = functi
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_from, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry. Zero (0) means infinity
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to = {}
 
 -- Size: Price To
@@ -1241,12 +1334,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_to, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The visible quantity of the order. NOTE: Orders with an undisclosed quantity will have
+-- this field set to 0
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.quantity = {}
 
 -- Size: Quantity
@@ -1267,12 +1363,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.quantity.dissect = function
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.quantity.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1298,12 +1396,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code.dissect 
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1323,25 +1424,28 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_sequence_number.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_session = {}
 
 -- Size: Requested Session
@@ -1359,12 +1463,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_session.dissect =
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represents a round lot for the issue
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1385,12 +1491,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size.dissect = fu
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second = {}
 
 -- Size: Second
@@ -1407,8 +1515,8 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second.generated = function
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.second
   if nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp_format == 3 then field = omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1423,12 +1531,16 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second.dissect = function(b
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Genium INET ITCH SoupBinTCP sequence number when the snapshot was taken. To be
+-- used when logging in to the SoupBinTCP ITCH feed. NOTE: While GLIMPSE is a binary feed, the
+-- SoupBinTCP uses ASCII characters to represent the sequence number
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1446,12 +1558,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequence_number.dissect = f
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1483,12 +1597,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type.diss
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1518,12 +1634,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type.dissect 
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The type of order. Values: B = buy order, S = sell order
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side = {}
 
 -- Size: Side
@@ -1549,12 +1667,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side.dissect = function(buf
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order Book State
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.state_name = {}
 
 -- Size: State Name
@@ -1572,12 +1692,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.state_name.dissect = functi
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.state_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.symbol = {}
 
 -- Size: Symbol
@@ -1595,12 +1717,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.symbol.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the given price range
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size = {}
 
 -- Size: Tick Size
@@ -1621,12 +1745,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size.dissect = functio
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.trading_currency = {}
 
 -- Size: Trading Currency
@@ -1644,12 +1770,15 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.trading_currency.dissect = 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1663,12 +1792,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message.dissect
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1689,12 +1820,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type.di
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.username = {}
 
 -- Size: Username
@@ -1712,12 +1845,14 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.username.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp = {}
 
 -- Translate: Timestamp
@@ -1742,12 +1877,12 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp.composite = funct
   local nanoseconds = range:uint()
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.timestamp, range, value, display)
 
   nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1770,7 +1905,10 @@ end
 -- Dissect Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_session = {}
 
 -- Display: End Of Session
@@ -1787,7 +1925,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_session.dissect = fu
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1804,7 +1945,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_heartbeat.dissect = 
   return offset
 end
 
--- End Of Snapshot Message
+-- ***********************************************************************
+-- End Of Snapshot Message: Returns the current ITCH sequence number to be used when connecting to
+-- the ITCH feed. To maintain a real-time order display, firms should begin to process real-time
+-- Genium INET ITCH messages beginning with the sequence number stated in this snapshot message + 1
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message = {}
 
 -- Size: End Of Snapshot Message
@@ -1830,12 +1975,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.end_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.end_of_snapshot_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1844,7 +1989,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message.dis
   end
 end
 
--- Exchange Order Type
+-- ***********************************************************************
+-- Exchange Order Type: Additional order attributes. Applicable types may be defined by the
+-- marketplace. The field is a bit map, multiple values may be set simultaneously; 0 = Not
+-- applicable
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type = {}
 
 -- Size: Exchange Order Type
@@ -1901,37 +2050,37 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.bits = function(range, value, packet, parent)
 
   -- Force: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.force, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.force, range, value)
 
   -- Short Sell: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.short_sell, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.short_sell, range, value)
 
   -- Market Bid: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.market_bid, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.market_bid, range, value)
 
   -- Price Stabilization: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_stabilization, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.price_stabilization, range, value)
 
   -- Override Crossing: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.override_crossing, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.override_crossing, range, value)
 
   -- Undisclosed: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.undisclosed, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.undisclosed, range, value)
 
   -- Reserved Bits 7 To 10: 4 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reserved_bits_7_to_10, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reserved_bits_7_to_10, range, value)
 
   -- Fill And Kill Immediately: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.fill_and_kill_immediately, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.fill_and_kill_immediately, range, value)
 
   -- Firm Color Disabled: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.firm_color_disabled, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.firm_color_disabled, range, value)
 
   -- Convert To Aggressive: 1 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.convert_to_aggressive, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.convert_to_aggressive, range, value)
 
   -- Reserved Bits 14 To 16: 3 Bit
-  parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reserved_bits_14_to_16, range, value)
+  tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.reserved_bits_14_to_16, range, value)
 end
 
 -- Dissect: Exchange Order Type
@@ -1940,7 +2089,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.dissect
   local range = buffer(offset, size)
   local value = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.exchange_order_type, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.exchange_order_type, range, display)
 
   if show.structs then
     nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.bits(range, value, packet, element)
@@ -1949,7 +2098,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.dissect
   return offset + size, value
 end
 
--- Add Order Mpid Attribution
+-- ***********************************************************************
+-- Add Order Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
+-- the Genium INET Trading system and was added to the displayable book. Generated for attributed
+-- orders and quotations
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution = {}
 
 -- Size: Add Order Mpid Attribution
@@ -2011,12 +2164,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.add_order_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.add_order_mpid_attribution, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2025,7 +2178,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution.
   end
 end
 
--- Add Order No Mpid Attribution
+-- ***********************************************************************
+-- Add Order No Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
+-- the Genium INET Trading system and was added to the displayable book. Generated for unattributed
+-- orders
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attribution = {}
 
 -- Size: Add Order No Mpid Attribution
@@ -2083,12 +2240,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.add_order_no_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.add_order_no_mpid_attribution, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2097,7 +2254,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attributi
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: The Order book state message relays information on state changes
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -2131,12 +2290,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_state_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2145,7 +2304,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message.di
   end
 end
 
--- Tick Size Table Entry
+-- ***********************************************************************
+-- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
+-- Size messages with the same order book ID form a complete Tick Size Table. The number of decimals
+-- in prices are given by the Order Book Directory message for this order book
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry = {}
 
 -- Size: Tick Size Table Entry
@@ -2187,12 +2350,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.tick_size_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.tick_size_table_entry, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2201,7 +2364,12 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry.disse
   end
 end
 
--- Combination Order Book Directory
+-- ***********************************************************************
+-- Combination Order Book Directory: Specialized directory message used when Combination order books
+-- are traded in the marketplace. It represents both standard combinations defined by the exchange
+-- and tailor-made combinations created by members. Intra-day transmissions may occur when new
+-- combination order books are added, typically for tailor-made combinations
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_directory = {}
 
 -- Size: Combination Order Book Directory
@@ -2323,12 +2491,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.combination_order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.combination_order_book_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2337,7 +2505,13 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_dire
   end
 end
 
--- Order Book Directory
+-- ***********************************************************************
+-- Order Book Directory: At the start of each trading day, Order book directory messages are
+-- disseminated for all active securities, including halted securities, in the Genium INET Trading
+-- system. Intra-day transmissions of this message may occur when new order books are added to the
+-- system; updates to existing order books may also be represented by intra-day Order book Directory
+-- messages
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory = {}
 
 -- Size: Order Book Directory
@@ -2411,12 +2585,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.order_book_directory, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2599,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory.dissec
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: This message is sent every second for which at least one message is being
+-- generated. The message contains the number of seconds since the start of 1970-01-01 00:00:00 UTC,
+-- also called Unix Time
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2458,12 +2636,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2472,7 +2650,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message.dissect = f
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2497,7 +2678,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message.dissect =
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2536,8 +2721,8 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.field
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2549,8 +2734,8 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.field
         nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.stream_occurrence = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.stream_occurrence + 1
         local value = memo[nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2572,11 +2757,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.disse
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2587,7 +2772,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.disse
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2613,12 +2801,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2627,7 +2815,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet.disse
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2664,12 +2855,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2678,7 +2869,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet.disse
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2717,12 +2911,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2731,7 +2925,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet.dissect = func
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2754,7 +2950,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_payload.dissect = fu
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2784,12 +2982,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2798,7 +2996,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header.dissec
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2831,16 +3031,16 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_soup_bin_tcp_packet.
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2877,7 +3077,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2931,7 +3133,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet.dissect = fun
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.logout_request = {}
 
 -- Display: Logout Request
@@ -2948,7 +3153,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.logout_request.dissect = fu
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2965,7 +3173,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_heartbeat.dissect = 
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3009,11 +3220,11 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3024,7 +3235,10 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet.dis
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3062,12 +3276,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3076,7 +3290,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet.dissec
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3098,7 +3314,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_payload.dissect = fu
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3128,12 +3346,12 @@ end
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3142,7 +3360,9 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header.dissec
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3175,16 +3395,16 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_soup_bin_tcp_packet.
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3221,7 +3441,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3370,12 +3592,12 @@ function omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.dissector(buff
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.description, "("..buffer:len().." Bytes)")
     return nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4, buffer(), omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.description, "("..buffer:len().." Bytes)")
   return nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet.dissect(buffer, packet, protocol)
 end
 

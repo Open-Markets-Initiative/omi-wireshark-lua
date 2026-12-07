@@ -259,6 +259,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -291,7 +305,9 @@ end
 -- Szse SzseSecurities TcpMarketData SzseBinary 1.17 Fields
 -----------------------------------------------------------------------
 
--- Amounts Status
+-- ***********************************************************************
+-- Amounts Status: Status of the amount
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status = {}
 
 -- Size: Amounts Status
@@ -318,12 +334,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status.dissect = func
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.amounts_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.amounts_status, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Beg Seq Num
+-- ***********************************************************************
+-- Appl Beg Seq Num: The starting sequence number, effective when ResendType=1, indicating the area
+-- of record number
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_beg_seq_num = {}
 
 -- Size: Appl Beg Seq Num
@@ -344,12 +363,16 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_beg_seq_num.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_beg_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_beg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_beg_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_beg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl End Seq Num
+-- ***********************************************************************
+-- Appl End Seq Num: The ending sequence number. When ResendType=1 it indicates the area of record
+-- number. When ApplEndSeqNum=0 the Market Data GateWay sets it to the max value of this channel
+-- data record in memory on receiving the request
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_end_seq_num = {}
 
 -- Size: Appl End Seq Num
@@ -370,12 +393,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_end_seq_num.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_end_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_end_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Last Seq Num
+-- ***********************************************************************
+-- Appl Last Seq Num: Sequence number of the last market data message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num = {}
 
 -- Size: Appl Last Seq Num
@@ -396,12 +421,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num.dissect = f
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_last_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Seq Num
+-- ***********************************************************************
+-- Appl Seq Num: Message sequence number, starting from 1
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num = {}
 
 -- Size: Appl Seq Num
@@ -422,12 +449,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Value Trade
+-- ***********************************************************************
+-- Auction Value Trade: Auction value of matching deal
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade = {}
 
 -- Size: Auction Value Trade
@@ -454,12 +483,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade.dissect =
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.auction_value_trade, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.auction_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Volume Trade
+-- ***********************************************************************
+-- Auction Volume Trade: Auction Volume of matching deal
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade = {}
 
 -- Size: Auction Volume Trade
@@ -486,12 +517,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade.dissect 
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.auction_volume_trade, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.auction_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Appl Seq Num
+-- ***********************************************************************
+-- Bid Appl Seq Num: Index of buy order, starting from 1, 0 stands for no related orders
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num = {}
 
 -- Size: Bid Appl Seq Num
@@ -512,12 +545,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_appl_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Exec Inst Type
+-- ***********************************************************************
+-- Bid Exec Inst Type: Bid transaction method
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type = {}
 
 -- Size: Bid Exec Inst Type
@@ -544,12 +579,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type.dissect = 
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_exec_inst_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_exec_inst_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trans Type
+-- ***********************************************************************
+-- Bid Trans Type: Bid transaction type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type = {}
 
 -- Size: Bid Trans Type
@@ -576,12 +613,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type.dissect = func
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_trans_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.bid_trans_type, range, value, display)
 
   return offset + length, value
 end
 
--- Body Length
+-- ***********************************************************************
+-- Body Length: The length of a message body
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length = {}
 
 -- Size: Body Length
@@ -602,12 +641,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length.dissect = functio
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.body_length, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reason
+-- ***********************************************************************
+-- Business Reject Reason: Reasons of rejection
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason = {}
 
 -- Size: Business Reject Reason
@@ -628,12 +669,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason.dissec
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_reason, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Ref Id
+-- ***********************************************************************
+-- Business Reject Ref Id: Business Layer ID of the rejected message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
@@ -651,12 +694,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_ref_id.dissec
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_ref_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Text
+-- ***********************************************************************
+-- Business Reject Text: Explanation of rejection reasons, may include Chinese characters
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_text = {}
 
 -- Size: Business Reject Text
@@ -674,12 +719,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_text.dissect 
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_text, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Channel No
+-- ***********************************************************************
+-- Channel No: Channel code
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no = {}
 
 -- Size: Channel No
@@ -700,12 +747,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no.dissect = function
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.channel_no, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.channel_no, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: The checksum of a message, the sum of every byte from the start of the message header
+-- through the end of the message body taken modulo 256
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum = {}
 
 -- Size: Checksum
@@ -726,7 +776,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum.dissect = function(b
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.verify_checksums then
@@ -734,21 +784,23 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum.dissect = function(b
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 256)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Complex Event End Time
+-- ***********************************************************************
+-- Complex Event End Time: Ending time of the cooling-off period
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_end_time = {}
 
 -- Size: Complex Event End Time
@@ -777,7 +829,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_end_time.dissec
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Complex Event End Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -792,12 +844,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_end_time.dissec
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Complex Event Start Time
+-- ***********************************************************************
+-- Complex Event Start Time: Starting time of the cooling-off period
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_start_time = {}
 
 -- Size: Complex Event Start Time
@@ -826,7 +880,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_start_time.diss
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Complex Event Start Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -841,12 +895,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_start_time.diss
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Confirm Id
+-- ***********************************************************************
+-- Confirm Id: Confirmed ID of a quote. When ConfirmID is null this is an indication of interest,
+-- otherwise a quote
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.confirm_id = {}
 
 -- Size: Confirm Id
@@ -864,12 +921,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.confirm_id.dissect = function
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.confirm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.confirm_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.confirm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contact Info
+-- ***********************************************************************
+-- Contact Info: Contact information, may include Chinese characters
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contact_info = {}
 
 -- Size: Contact Info
@@ -887,12 +946,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contact_info.dissect = functi
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contact_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.contact_info, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.contact_info, range, value, display)
 
   return offset + length, value
 end
 
--- Contactor
+-- ***********************************************************************
+-- Contactor: Contact person, may include Chinese characters
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contactor = {}
 
 -- Size: Contactor
@@ -910,12 +971,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contactor.dissect = function(
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contactor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.contactor, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.contactor, range, value, display)
 
   return offset + length, value
 end
 
--- Default Appl Ver Id
+-- ***********************************************************************
+-- Default Appl Ver Id: Binary protocol version, in the form n.xy; the communication version of this
+-- specification is 1.02
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.default_appl_ver_id = {}
 
 -- Size: Default Appl Ver Id
@@ -933,12 +997,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.default_appl_ver_id.dissect =
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.default_appl_ver_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.default_appl_ver_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.default_appl_ver_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Of Channel
+-- ***********************************************************************
+-- End Of Channel: Ending remark of channel
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel = {}
 
 -- Size: End Of Channel
@@ -959,12 +1025,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel.dissect = func
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.end_of_channel, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.end_of_channel, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Type of Execution
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type = {}
 
 -- Size: Exec Type
@@ -990,12 +1058,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type.dissect = function(
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.exec_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Days
+-- ***********************************************************************
+-- Expiration Days: Term, in days
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days = {}
 
 -- Size: Expiration Days
@@ -1016,12 +1086,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.expiration_days, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.expiration_days, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Type
+-- ***********************************************************************
+-- Expiration Type: Type of term
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type = {}
 
 -- Size: Expiration Type
@@ -1046,12 +1118,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.expiration_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.expiration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status
+-- ***********************************************************************
+-- Financial Status: Security status. Each byte displays one status, at most 8 concurrently
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.financial_status = {}
 
 -- Size: Financial Status
@@ -1074,12 +1148,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.financial_status.dissect = fu
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.financial_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.financial_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.financial_status, range, value, display)
 
   return offset + length, value
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: Announcement title, may include Chinese characters
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.headline = {}
 
 -- Size: Headline
@@ -1097,12 +1173,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.headline.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.headline.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.headline, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Interval of heartbeats, in seconds, provided to Market Data GateWay by Vendor
+-- Supplied System upon a logon
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -1123,12 +1202,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heart_bt_int.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heart_bt_int.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
--- High Limit Price
+-- ***********************************************************************
+-- High Limit Price: High limit price, 0 means no high limit price
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -1155,12 +1236,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investor Id
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_id = {}
 
 -- Size: Investor Id
@@ -1178,12 +1261,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_id.dissect = functio
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investor Name
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_name = {}
 
 -- Size: Investor Name
@@ -1201,12 +1286,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_name.dissect = funct
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_name, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investor Type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_type = {}
 
 -- Size: Investor Type
@@ -1231,12 +1318,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_type.dissect = funct
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.investor_type, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Order price
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px = {}
 
 -- Size: Last Px
@@ -1263,12 +1352,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px.dissect = function(bu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.last_px, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Order volume
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty = {}
 
 -- Size: Last Qty
@@ -1295,12 +1386,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty.dissect = function(b
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.last_qty, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Price
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -1327,12 +1420,16 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Margin Price
+-- ***********************************************************************
+-- Margin Price: Marginal price. Reveals the marginal price of a bidding transaction won by multiple
+-- entities at a single price or at multiple prices; meaningless for other bidding transaction
+-- methods, fixed fill -999999999.9999
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.margin_price = {}
 
 -- Size: Margin Price
@@ -1359,12 +1456,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.margin_price.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.margin_price.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.margin_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.margin_price, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.margin_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market code
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_id = {}
 
 -- Size: Market Id
@@ -1386,12 +1485,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_id.dissect = function(
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.market_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Market segment ID, reserved
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1409,12 +1510,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_segment_id.dissect = f
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Price, carrying eighteen digits of which six are decimal
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -1441,12 +1544,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px.dissect = functio
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Quantity
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -1473,12 +1578,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size.dissect = funct
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Type of market data entries
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -1538,12 +1645,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_type.dissect = funct
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Price Level
+-- ***********************************************************************
+-- Md Price Level: Level of a bid or offer in the order book
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level = {}
 
 -- Size: Md Price Level
@@ -1564,12 +1673,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level.dissect = func
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_price_level, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Md Stream Id
+-- ***********************************************************************
+-- Md Stream Id: Category of market data
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_id = {}
 
 -- Size: Md Stream Id
@@ -1616,12 +1727,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_id.dissect = functi
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Member Id
+-- ***********************************************************************
+-- Member Id: Transaction member's ID
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.member_id = {}
 
 -- Size: Member Id
@@ -1639,12 +1752,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.member_id.dissect = function(
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.member_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.member_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.member_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Memo
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.memo = {}
 
 -- Size: Memo
@@ -1662,12 +1777,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.memo.dissect = function(buffe
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.memo, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.memo, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum number of transactions, applicable to Click Deal market data
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty = {}
 
 -- Size: Min Qty
@@ -1694,12 +1811,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty.dissect = function(bu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.min_qty, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of a message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type = {}
 
 -- Size: Msg Type
@@ -1754,12 +1873,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type.dissect = function(b
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.msg_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: Unique mark of the announcement. Empty strings indicate announcement summary, which will
+-- be sent repeatedly
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.news_id = {}
 
 -- Size: News Id
@@ -1777,12 +1899,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.news_id.dissect = function(bu
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.news_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- No Complex Event Times
+-- ***********************************************************************
+-- No Complex Event Times: Number of cooling-off periods of VCM. 1 means it is in the cooling-off
+-- period of VCM, followed by the starting and ending time of the period
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_complex_event_times = {}
 
 -- Size: No Complex Event Times
@@ -1803,12 +1928,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_complex_event_times.dissec
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_complex_event_times.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_complex_event_times.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_complex_event_times, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_complex_event_times, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of market data entries
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -1829,12 +1956,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries.dissect = funct
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Stream Id
+-- ***********************************************************************
+-- No Md Stream Id: Number of market data types
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id = {}
 
 -- Size: No Md Stream Id
@@ -1855,12 +1984,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_md_stream_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_md_stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- No Orders
+-- ***********************************************************************
+-- No Orders: Number of orders disclosed at this price level, 0 indicates it is not shown
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders = {}
 
 -- Size: No Orders
@@ -1881,12 +2012,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders.dissect = function(
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_orders, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_orders, range, value, display)
 
   return offset + length, value
 end
 
--- No Sub Trading Phase Codes
+-- ***********************************************************************
+-- No Sub Trading Phase Codes: Number of the trading phase subdivision
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes = {}
 
 -- Size: No Sub Trading Phase Codes
@@ -1907,12 +2040,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes.di
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_sub_trading_phase_codes, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_sub_trading_phase_codes, range, value, display)
 
   return offset + length, value
 end
 
--- No Switch
+-- ***********************************************************************
+-- No Switch: Number of switch
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch = {}
 
 -- Size: No Switch
@@ -1933,12 +2068,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch.dissect = function(
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_switch, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.no_switch, range, value, display)
 
   return offset + length, value
 end
 
--- Num Trades
+-- ***********************************************************************
+-- Num Trades: Number of trades
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades = {}
 
 -- Size: Num Trades
@@ -1959,12 +2096,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades.dissect = function
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.num_trades, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.num_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders
+-- ***********************************************************************
+-- Number Of Orders: Number of total orders on this price level, 0 indicates it is not shown
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -1985,12 +2124,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Appl Seq Num
+-- ***********************************************************************
+-- Offer Appl Seq Num: Index of sell order, starting from 1, 0 stands for no related orders
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num = {}
 
 -- Size: Offer Appl Seq Num
@@ -2011,12 +2152,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num.dissect = 
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.offer_appl_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.offer_appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Type of order
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type = {}
 
 -- Size: Ord Type
@@ -2043,12 +2186,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type.dissect = function(b
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ord_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Quantity of orders
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty = {}
 
 -- Size: Order Qty
@@ -2075,12 +2220,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty.dissect = function(
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_qty, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Time
+-- ***********************************************************************
+-- Orig Time: Originated time of data
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orig_time = {}
 
 -- Size: Orig Time
@@ -2109,7 +2256,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orig_time.dissect = function(
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2124,12 +2271,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orig_time.dissect = function(
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Password
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.password = {}
 
 -- Size: Password
@@ -2147,12 +2296,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.password.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.password, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pos Amt
+-- ***********************************************************************
+-- Pos Amt: Intraday remaining amount, fixed at 0.0000 when the amount is not available
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt = {}
 
 -- Size: Pos Amt
@@ -2179,12 +2330,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt.dissect = function(bu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.pos_amt, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.pos_amt, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Px
+-- ***********************************************************************
+-- Prev Close Px: Previous close price
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px = {}
 
 -- Size: Prev Close Px
@@ -2211,12 +2364,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px.dissect = funct
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.prev_close_px, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.prev_close_px, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price = {}
 
 -- Size: Price
@@ -2243,12 +2398,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price.dissect = function(buff
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.price, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Quote message ID, applicable to click deal market data only
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.quote_id = {}
 
 -- Size: Quote Id
@@ -2266,12 +2423,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.quote_id.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.quote_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data
+-- ***********************************************************************
+-- Raw Data: Binary data, its length given by the leading RawDataLength
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data = {}
 
 -- Display: Raw Data
@@ -2285,12 +2444,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data.dissect = function(b
   local value = range:bytes():tohex(false, " ")
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data.display(value, packet, parent, size)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data, range, range:raw(), display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Raw Data Format
+-- ***********************************************************************
+-- Raw Data Format: Format of binary data, such as TXT, PDF or DOC
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_format = {}
 
 -- Size: Raw Data Format
@@ -2308,12 +2469,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_format.dissect = fun
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_format.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data_format, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data_format, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Data Length
+-- ***********************************************************************
+-- Raw Data Length: Length of binary data
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length = {}
 
 -- Size: Raw Data Length
@@ -2334,12 +2497,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data_length, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.raw_data_length, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Msg Type
+-- ***********************************************************************
+-- Ref Msg Type: Message type of the rejected message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type = {}
 
 -- Size: Ref Msg Type
@@ -2360,12 +2525,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ref_msg_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ref_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Sequence number of the rejected message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -2386,12 +2553,16 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num.dissect = functio
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Text
+-- ***********************************************************************
+-- Reject Text: Only effective when the Market Data GateWay front-end processor returns to the
+-- Vendor Supplied System server. If the request is rejected the failure code is returned in this
+-- field
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.reject_text = {}
 
 -- Size: Reject Text
@@ -2409,12 +2580,15 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.reject_text.dissect = functio
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.reject_text, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Status
+-- ***********************************************************************
+-- Resend Status: Re-transmitting status, only effective when the Market Data GateWay front-end
+-- processor returns to the Vendor Supplied System server
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_status = {}
 
 -- Size: Resend Status
@@ -2442,12 +2616,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_status.dissect = funct
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_status.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.resend_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.resend_status, range, value, display)
 
   return offset + length, value
 end
 
--- Resend Type
+-- ***********************************************************************
+-- Resend Type: Category of Re-transmission
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type = {}
 
 -- Size: Resend Type
@@ -2473,12 +2649,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type.dissect = functio
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.resend_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.resend_type, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: Bid session ID
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -2496,12 +2674,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.secondary_order_id.dissect = 
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Security code
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id = {}
 
 -- Size: Security Id
@@ -2519,12 +2699,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id.dissect = functio
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Source
+-- ***********************************************************************
+-- Security Id Source: Source of security code
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id_source = {}
 
 -- Size: Security Id Source
@@ -2547,12 +2729,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id_source.dissect = 
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Status
+-- ***********************************************************************
+-- Security Switch Status: Status of security switch
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status = {}
 
 -- Size: Security Switch Status
@@ -2573,12 +2757,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status.dissec
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_switch_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_switch_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Switch Type
+-- ***********************************************************************
+-- Security Switch Type: Type of switch
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type = {}
 
 -- Size: Security Switch Type
@@ -2631,12 +2817,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type.dissect 
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_switch_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.security_switch_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Comp Id
+-- ***********************************************************************
+-- Sender Comp Id: ID number of the sender
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sender_comp_id = {}
 
 -- Size: Sender Comp Id
@@ -2654,12 +2842,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sender_comp_id.dissect = func
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sender_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sender_comp_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sender_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Session status at a logout
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status = {}
 
 -- Size: Session Status
@@ -2696,12 +2886,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status.dissect = func
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.session_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Period
+-- ***********************************************************************
+-- Settl Period: Settlement period
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period = {}
 
 -- Size: Settl Period
@@ -2722,12 +2914,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.settl_period, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.settl_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Type
+-- ***********************************************************************
+-- Settl Type: Settlement type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type = {}
 
 -- Size: Settl Type
@@ -2753,12 +2947,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type.dissect = function
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.settl_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of buy or sell
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side = {}
 
 -- Size: Side
@@ -2786,12 +2982,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side.dissect = function(buffe
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.side, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Num
+-- ***********************************************************************
+-- Stock Num: Number of stocks
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num = {}
 
 -- Size: Stock Num
@@ -2812,12 +3010,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num.dissect = function(
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.stock_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.stock_num, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Trading Phase Code
+-- ***********************************************************************
+-- Sub Trading Phase Code: Trading phase code corresponding to the trading type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_code = {}
 
 -- Size: Sub Trading Phase Code
@@ -2835,12 +3035,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_code.dissec
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_code, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
--- Target Comp Id
+-- ***********************************************************************
+-- Target Comp Id: ID number of the receiver
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.target_comp_id = {}
 
 -- Size: Target Comp Id
@@ -2858,12 +3060,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.target_comp_id.dissect = func
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.target_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.target_comp_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.target_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Further explanations of logout reasons
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.text = {}
 
 -- Size: Text
@@ -2881,12 +3085,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.text.dissect = function(buffe
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.text, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Thredhold Amount
+-- ***********************************************************************
+-- Thredhold Amount: Daily initial amount
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount = {}
 
 -- Size: Thredhold Amount
@@ -2913,12 +3119,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount.dissect = fu
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.thredhold_amount, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.thredhold_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Total Value Trade
+-- ***********************************************************************
+-- Total Value Trade: Total value of trades
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade = {}
 
 -- Size: Total Value Trade
@@ -2945,12 +3153,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade.dissect = f
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.total_value_trade, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.total_value_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Trade
+-- ***********************************************************************
+-- Total Volume Trade: Total volume of trades
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade = {}
 
 -- Size: Total Volume Trade
@@ -2977,12 +3187,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade.dissect = 
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade.translate(raw)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.total_volume_trade, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.total_volume_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Ses End Time
+-- ***********************************************************************
+-- Trad Ses End Time: Ending time of a trading session, reserved
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_end_time = {}
 
 -- Size: Trad Ses End Time
@@ -3011,7 +3223,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_end_time.dissect = f
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses End Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -3026,12 +3238,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_end_time.dissect = f
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trad Ses Start Time
+-- ***********************************************************************
+-- Trad Ses Start Time: Starting time of a trading session, reserved
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_start_time = {}
 
 -- Size: Trad Ses Start Time
@@ -3060,7 +3274,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_start_time.dissect =
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Start Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -3075,12 +3289,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_start_time.dissect =
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trad Ses Status
+-- ***********************************************************************
+-- Trad Ses Status: Trading session status, reserved
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -3101,12 +3317,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status.dissect = fun
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Date
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date = {}
 
 -- Size: Trade Date
@@ -3130,12 +3348,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date.dissect = function
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_date, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trader Code
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trader_code = {}
 
 -- Size: Trader Code
@@ -3153,12 +3373,18 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trader_code.dissect = functio
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trader_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trader_code, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trader_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase Code
+-- ***********************************************************************
+-- Trading Phase Code: Trading phase code of the product. The No.0 digit carries the trading phase,
+-- S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed,
+-- C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing,
+-- V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day
+-- suspension
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_phase_code = {}
 
 -- Size: Trading Phase Code
@@ -3176,12 +3402,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_phase_code.dissect = 
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_phase_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_phase_code, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_phase_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -3203,12 +3431,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_id.dissect = 
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sub Id
+-- ***********************************************************************
+-- Trading Session Sub Id: Trading session sub-ID
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -3244,12 +3474,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_sub_id.dissec
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type = {}
 
 -- Size: Trading Type
@@ -3278,12 +3510,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type.dissect = functi
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_type, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trading_type, range, value, display)
 
   return offset + length, value
 end
 
--- Transac Time
+-- ***********************************************************************
+-- Transac Time: Time of order
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transac_time = {}
 
 -- Size: Transac Time
@@ -3312,7 +3546,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transac_time.dissect = functi
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transac Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -3327,12 +3561,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transac_time.dissect = functi
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- User Num
+-- ***********************************************************************
+-- User Num: The number of client users connected to this Vendor Supplied System at the current time
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num = {}
 
 -- Size: User Num
@@ -3353,12 +3589,14 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num.dissect = function(b
   local value = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num.parse(range)
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.user_num, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.user_num, range, value, display)
 
   return offset + length, value
 end
 
--- Version Code
+-- ***********************************************************************
+-- Version Code: Code of version
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.version_code = {}
 
 -- Size: Version Code
@@ -3381,7 +3619,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.version_code.dissect = functi
   local value = trim_right_spaces(range:string(ENC_UTF_8))
   local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.version_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.version_code, range, value, display)
+  tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.version_code, range, value, display)
 
   return offset + length, value
 end
@@ -3391,7 +3629,10 @@ end
 -- Dissect Szse SzseSecurities TcpMarketData SzseBinary 1.17
 -----------------------------------------------------------------------
 
--- Message Tail
+-- ***********************************************************************
+-- Message Tail: Szse Mdgw Message Tail, defining the checksum of a message, transmitted without
+-- encryption
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail = {}
 
 -- Size: Message Tail
@@ -3417,12 +3658,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.message_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.message_tail, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3431,7 +3672,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail.dissect = functi
   end
 end
 
--- Transaction Tick Data Of Bid Quotation Message
+-- ***********************************************************************
+-- Transaction Tick Data Of Bid Quotation Message: Transaction tick carrying market data category
+-- 416, spot bond trading bidding deal.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_quotation_message = {}
 
 -- Size: Transaction Tick Data Of Bid Quotation Message
@@ -3517,12 +3761,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_bid_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_bid_quotation_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3531,7 +3775,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_
   end
 end
 
--- Transaction Tick Data Of Spot Bond Trading Quotation Message
+-- ***********************************************************************
+-- Transaction Tick Data Of Spot Bond Trading Quotation Message: Transaction tick carrying market
+-- data categories 412 spot bond trading negotiated deal, 413 click deal, 414 inquiry deal and 417
+-- large amount matching deal, for spot bond trading other than bid.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot_bond_trading_quotation_message = {}
 
 -- Size: Transaction Tick Data Of Spot Bond Trading Quotation Message
@@ -3605,12 +3853,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot_bond_trading_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_spot_bond_trading_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_spot_bond_trading_quotation_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot_bond_trading_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot_bond_trading_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3619,7 +3867,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot
   end
 end
 
--- Transaction Tick Data Of Bond General Pledged Repo Message
+-- ***********************************************************************
+-- Transaction Tick Data Of Bond General Pledged Repo Message: Transaction tick carrying market data
+-- categories 021 bond general pledged repo matching deal and 411 spot bond trading matching deal.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond_general_pledged_repo_message = {}
 
 -- Size: Transaction Tick Data Of Bond General Pledged Repo Message
@@ -3685,12 +3936,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond_general_pledged_repo_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_bond_general_pledged_repo_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_bond_general_pledged_repo_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond_general_pledged_repo_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond_general_pledged_repo_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3699,7 +3950,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond
   end
 end
 
--- Transaction Tick Data Of Security Lending Message
+-- ***********************************************************************
+-- Transaction Tick Data Of Security Lending Message: Transaction tick carrying market data category
+-- 071, security lending.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_security_lending_message = {}
 
 -- Size: Transaction Tick Data Of Security Lending Message
@@ -3765,12 +4019,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_security_lending_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_security_lending_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_security_lending_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_security_lending_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_security_lending_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3779,7 +4033,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_secu
   end
 end
 
--- Transaction Tick Data Of Negotiable Trade Message
+-- ***********************************************************************
+-- Transaction Tick Data Of Negotiable Trade Message: Transaction tick carrying market data
+-- categories 051 indication of interest of negotiable trade and 052 quote of negotiable trade.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_negotiable_trade_message = {}
 
 -- Size: Transaction Tick Data Of Negotiable Trade Message
@@ -3845,12 +4102,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_negotiable_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_negotiable_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_of_negotiable_trade_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_negotiable_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_negotiable_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3859,7 +4116,12 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_nego
   end
 end
 
--- Transaction Tick Data In Call Auction Message
+-- ***********************************************************************
+-- Transaction Tick Data In Call Auction Message: Transaction tick carrying market data categories
+-- 011 for equities, funds and bonds in the call auction of the spot market, 021 pledge-style repo
+-- and 041 call auction in options. The sequence number of tick order and tick transaction data in
+-- the same channel is consecutive.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call_auction_message = {}
 
 -- Size: Transaction Tick Data In Call Auction Message
@@ -3925,12 +4187,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_in_call_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.transaction_tick_data_in_call_auction_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3939,7 +4201,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call
   end
 end
 
--- Order Tick Data Of Bid Quotation Message
+-- ***********************************************************************
+-- Order Tick Data Of Bid Quotation Message: Order tick carrying market data category 416, spot bond
+-- trading bidding deal, covering the bid order and bid reservation.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotation_message = {}
 
 -- Size: Order Tick Data Of Bid Quotation Message
@@ -4057,12 +4322,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_bid_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_bid_quotation_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4071,7 +4336,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotat
   end
 end
 
--- Order Tick Data Of Spot Bond Trading Quotation Message
+-- ***********************************************************************
+-- Order Tick Data Of Spot Bond Trading Quotation Message: Order tick carrying market data
+-- categories 415 spot bond trading declaration of intent and 417 spot bond trading large amount
+-- matching deal, for spot bond trading other than bid.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_quotation_message = {}
 
 -- Size: Order Tick Data Of Spot Bond Trading Quotation Message
@@ -4169,12 +4438,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_spot_bond_trading_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_spot_bond_trading_quotation_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4183,7 +4452,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_
   end
 end
 
--- Order Tick Data Of Spot Bond Trading Matching Deal Message
+-- ***********************************************************************
+-- Order Tick Data Of Spot Bond Trading Matching Deal Message: Order tick carrying market data
+-- categories 021 bond general pledged repo matching deal and 411 spot bond trading matching deal.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_matching_deal_message = {}
 
 -- Size: Order Tick Data Of Spot Bond Trading Matching Deal Message
@@ -4245,12 +4517,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_matching_deal_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_spot_bond_trading_matching_deal_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_spot_bond_trading_matching_deal_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_matching_deal_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_trading_matching_deal_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4259,7 +4531,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_
   end
 end
 
--- Order Tick Data Of Security Lending Message
+-- ***********************************************************************
+-- Order Tick Data Of Security Lending Message: Order tick carrying market data category 071,
+-- security lending.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_lending_message = {}
 
 -- Size: Order Tick Data Of Security Lending Message
@@ -4325,12 +4600,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_lending_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_security_lending_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_security_lending_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_lending_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_lending_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4339,7 +4614,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_l
   end
 end
 
--- Order Tick Data Of Negotiable Trade Message
+-- ***********************************************************************
+-- Order Tick Data Of Negotiable Trade Message: Order tick carrying market data categories 051
+-- indication of interest of negotiable trade and 052 quote of negotiable trade.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable_trade_message = {}
 
 -- Size: Order Tick Data Of Negotiable Trade Message
@@ -4409,12 +4687,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_negotiable_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_of_negotiable_trade_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4423,7 +4701,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable
   end
 end
 
--- Order Tick Data In Call Auction Message
+-- ***********************************************************************
+-- Order Tick Data In Call Auction Message: Order tick carrying market data categories 011 for
+-- equities, funds and bonds in the call auction of the spot market, 021 pledge-style repo and 041
+-- call auction in options.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_auction_message = {}
 
 -- Size: Order Tick Data In Call Auction Message
@@ -4485,12 +4767,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_in_call_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.order_tick_data_in_call_auction_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4499,7 +4781,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_aucti
   end
 end
 
--- Index Md Entries
+-- ***********************************************************************
+-- Index Md Entries: Market data entries carrying a price only
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries = {}
 
 -- Size: Index Md Entries
@@ -4518,8 +4802,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.fields = fun
 
   -- Implicit Index Md Entries Index
   if index_md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_md_entries_index, index_md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_md_entries_index, index_md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: Char[2]
@@ -4535,12 +4819,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.dissect = function(buffer, offset, packet, parent, index_md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_md_entries, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.fields(buffer, offset, packet, parent, index_md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4549,7 +4833,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.dissect = fu
   end
 end
 
--- Real Time Reference Net Value Of Funds Snapshot Message
+-- ***********************************************************************
+-- Real Time Reference Net Value Of Funds Snapshot Message: Snapshot carrying market data category
+-- 930, real time reference net value of funds. PrevClosePx, NumTrades, TotalVolumeTrade and
+-- TotalValueTrade are fixed to 0 for this message.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value_of_funds_snapshot_message = {}
 
 -- Calculate size of: Real Time Reference Net Value Of Funds Snapshot Message
@@ -4639,12 +4927,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value_of_funds_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_reference_net_value_of_funds_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_reference_net_value_of_funds_snapshot_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value_of_funds_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value_of_funds_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4653,7 +4941,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value
   end
 end
 
--- Statistic Indicator Snapshot Message
+-- ***********************************************************************
+-- Statistic Indicator Snapshot Message: Snapshot carrying market data category 910, statistic
+-- indicators.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_message = {}
 
 -- Size: Statistic Indicator Snapshot Message
@@ -4719,12 +5010,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.statistic_indicator_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.statistic_indicator_snapshot_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4733,7 +5024,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_
   end
 end
 
--- Index Snapshot Message
+-- ***********************************************************************
+-- Index Snapshot Message: Snapshot carrying market data categories 900 index and 920 CNI Indices
+-- snapshot data.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message = {}
 
 -- Calculate size of: Index Snapshot Message
@@ -4823,12 +5117,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.index_snapshot_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4837,7 +5131,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message.dissec
   end
 end
 
--- Complex Event Times
+-- ***********************************************************************
+-- Complex Event Times: The starting and ending time of each cooling-off period of VCM
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times = {}
 
 -- Size: Complex Event Times
@@ -4856,8 +5152,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.fields = 
 
   -- Implicit Complex Event Times Index
   if complex_event_times_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.complex_event_times_index, complex_event_times_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.complex_event_times_index, complex_event_times_index)
+    tree.set_generated(iteration)
   end
 
   -- Complex Event Start Time: LocalTimestamp
@@ -4873,12 +5169,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.dissect = function(buffer, offset, packet, parent, complex_event_times_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.complex_event_times, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.complex_event_times, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.fields(buffer, offset, packet, parent, complex_event_times_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4887,7 +5183,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.dissect =
   end
 end
 
--- Hk Stocks Md Entries
+-- ***********************************************************************
+-- Hk Stocks Md Entries: Market data entries carrying a price, a quantity and a book level
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries = {}
 
 -- Size: Hk Stocks Md Entries
@@ -4908,8 +5206,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.fields =
 
   -- Implicit Hk Stocks Md Entries Index
   if hk_stocks_md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.hk_stocks_md_entries_index, hk_stocks_md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.hk_stocks_md_entries_index, hk_stocks_md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: Char[2]
@@ -4931,12 +5229,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.dissect = function(buffer, offset, packet, parent, hk_stocks_md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.hk_stocks_md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.hk_stocks_md_entries, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.fields(buffer, offset, packet, parent, hk_stocks_md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4945,7 +5243,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.dissect 
   end
 end
 
--- Snapshot Data Of Eligible Hk Stocks Message
+-- ***********************************************************************
+-- Snapshot Data Of Eligible Hk Stocks Message: Snapshot carrying market data category 630, real
+-- time market data of eligible Hong Kong stocks, including the cooling-off periods of the
+-- Volatility Control Mechanism.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_stocks_message = {}
 
 -- Calculate size of: Snapshot Data Of Eligible Hk Stocks Message
@@ -5049,12 +5351,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_stocks_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_eligible_hk_stocks_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_eligible_hk_stocks_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_stocks_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_stocks_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5063,7 +5365,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_
   end
 end
 
--- Trade Md Entries
+-- ***********************************************************************
+-- Trade Md Entries: Market data entries carrying a price and a quantity only
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries = {}
 
 -- Size: Trade Md Entries
@@ -5083,8 +5387,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.fields = fun
 
   -- Implicit Trade Md Entries Index
   if trade_md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_md_entries_index, trade_md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_md_entries_index, trade_md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: Char[2]
@@ -5103,12 +5407,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.dissect = function(buffer, offset, packet, parent, trade_md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.trade_md_entries, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.fields(buffer, offset, packet, parent, trade_md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5117,7 +5421,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.dissect = fu
   end
 end
 
--- Snapshot Data Of After Hour Trading Message
+-- ***********************************************************************
+-- Snapshot Data Of After Hour Trading Message: Snapshot carrying market data category 370, snapshot
+-- of after-hour-trading.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_message = {}
 
 -- Calculate size of: Snapshot Data Of After Hour Trading Message
@@ -5207,12 +5514,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_after_hour_trading_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_after_hour_trading_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5221,7 +5528,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_t
   end
 end
 
--- Snapshot Data Of After Hour Trading Block Trade Message
+-- ***********************************************************************
+-- Snapshot Data Of After Hour Trading Block Trade Message: Snapshot carrying market data categories
+-- 060 after-hour-trading block trade with close price and 061 after-hour-trading block trade with
+-- volume weighted average price.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_block_trade_message = {}
 
 -- Calculate size of: Snapshot Data Of After Hour Trading Block Trade Message
@@ -5311,12 +5622,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_block_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_after_hour_trading_block_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_after_hour_trading_block_trade_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_block_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_trading_block_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5325,7 +5636,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_t
   end
 end
 
--- Sub Trading Phase Codes
+-- ***********************************************************************
+-- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
+-- type
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes = {}
 
 -- Size: Sub Trading Phase Codes
@@ -5344,8 +5658,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.field
 
   -- Implicit Sub Trading Phase Codes Index
   if sub_trading_phase_codes_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_codes_index, sub_trading_phase_codes_index)
+    tree.set_generated(iteration)
   end
 
   -- Sub Trading Phase Code: Char[8]
@@ -5361,12 +5675,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.dissect = function(buffer, offset, packet, parent, sub_trading_phase_codes_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_codes, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.sub_trading_phase_codes, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.fields(buffer, offset, packet, parent, sub_trading_phase_codes_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5375,7 +5689,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.disse
   end
 end
 
--- Orders
+-- ***********************************************************************
+-- Orders: The individual order quantities disclosed at this price level
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders = {}
 
 -- Size: Orders
@@ -5393,8 +5709,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.fields = function(buff
 
   -- Implicit Orders Index
   if orders_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.orders_index, orders_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.orders_index, orders_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Qty: Qty
@@ -5407,12 +5723,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.dissect = function(buffer, offset, packet, parent, orders_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.orders, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.orders, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.fields(buffer, offset, packet, parent, orders_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5421,7 +5737,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.dissect = function(buf
   end
 end
 
--- Md Entries
+-- ***********************************************************************
+-- Md Entries: Market data entries disclosing the order book, with the orders at each price level
+-- nested inside
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries = {}
 
 -- Calculate size of: Md Entries
@@ -5458,8 +5777,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.fields = function(
 
   -- Implicit Md Entries Index
   if md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entries_index, md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entries_index, md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: Char[2]
@@ -5492,12 +5811,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.dissect = function(buffer, offset, packet, parent, md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_entries, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.fields(buffer, offset, packet, parent, md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5506,7 +5825,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.dissect = function
   end
 end
 
--- Snapshot Data Of Spot Bond Trading Message
+-- ***********************************************************************
+-- Snapshot Data Of Spot Bond Trading Message: Snapshot carrying market data categories 020 bond
+-- general pledged repo matching deal, 030 bond distribution and 410 spot bond trading. Market data
+-- entries 0 and 1 are used only to reveal the order of matching transactions.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_trading_message = {}
 
 -- Calculate size of: Snapshot Data Of Spot Bond Trading Message
@@ -5621,12 +5944,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_trading_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_spot_bond_trading_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_spot_bond_trading_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_trading_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_trading_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5635,7 +5958,12 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_tr
   end
 end
 
--- Snapshot Data Of Cash Auction Message
+-- ***********************************************************************
+-- Snapshot Data Of Cash Auction Message: Snapshot of the cash auction, carrying market data
+-- categories 010 for equities, funds and bonds and 040 for option auction. The call auction
+-- discloses the virtual matched price and quantity in the buy 1 and sell 1 levels, with the bid or
+-- offer left quantity at that price in level 2.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction_message = {}
 
 -- Calculate size of: Snapshot Data Of Cash Auction Message
@@ -5726,12 +6054,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_cash_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.snapshot_data_of_cash_auction_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5740,7 +6068,12 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction
   end
 end
 
--- Announcements Message
+-- ***********************************************************************
+-- Announcements Message: Carries an announcement file. An empty NewsID indicates an announcement
+-- summary, an aggregate list of the current announcement files in text format carried in RawData as
+-- repeated BulletNum, ID, NAME, SIZE and TIME lines; under the multicast distribution protocol the
+-- summary carries no content and RawDataLength is fixed to 0.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message = {}
 
 -- Calculate size of: Announcements Message
@@ -5802,12 +6135,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.announcements_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.announcements_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5816,7 +6149,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message.dissect
   end
 end
 
--- Switch
+-- ***********************************************************************
+-- Switch: One entry per security switch, giving its type and status
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch = {}
 
 -- Size: Switch
@@ -5835,8 +6170,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.fields = function(buff
 
   -- Implicit Switch Index
   if switch_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.switch_index, switch_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.switch_index, switch_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Switch Type: uInt16
@@ -5852,12 +6187,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.dissect = function(buffer, offset, packet, parent, switch_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.switch, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.switch, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.fields(buffer, offset, packet, parent, switch_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5866,7 +6201,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.dissect = function(buf
   end
 end
 
--- Real Time Status Of Security Message
+-- ***********************************************************************
+-- Real Time Status Of Security Message: Released every 15 seconds, carrying the security status and
+-- the state of each business switch of one security.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_message = {}
 
 -- Calculate size of: Real Time Status Of Security Message
@@ -5931,12 +6269,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_status_of_security_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_status_of_security_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5945,7 +6283,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_
   end
 end
 
--- Real Time Market Status Message
+-- ***********************************************************************
+-- Real Time Market Status Message: Released every 3 seconds, carrying the trading session state of
+-- a market and, for stock connect, the daily quota balance.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_message = {}
 
 -- Size: Real Time Market Status Message
@@ -6015,12 +6356,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.real_time_market_status_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6029,7 +6370,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_messa
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Rejects an application layer message that satisfies the session layer
+-- rules but does not satisfy the rules of the business layer. It reports on an incorrect
+-- re-transmitted message or client user information reporting message declared by the user.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -6071,12 +6416,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.business_reject_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6085,7 +6430,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message.disse
   end
 end
 
--- Md Stream I Ds
+-- ***********************************************************************
+-- Md Stream I Ds: One entry per market data type carried on the channel
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds = {}
 
 -- Size: Md Stream I Ds
@@ -6105,8 +6452,8 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.fields = funct
 
   -- Implicit Md Stream I Ds Index
   if md_stream_i_ds_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_i_ds_index, md_stream_i_ds_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_i_ds_index, md_stream_i_ds_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Stream Id: Char[3]
@@ -6125,12 +6472,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.dissect = function(buffer, offset, packet, parent, md_stream_i_ds_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_i_ds, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.md_stream_i_ds, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.fields(buffer, offset, packet, parent, md_stream_i_ds_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6139,7 +6486,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.dissect = func
   end
 end
 
--- Statistics Of Snapshot Data Channel Message
+-- ***********************************************************************
+-- Statistics Of Snapshot Data Channel Message: Each snapshot channel sends the statistic message of
+-- the snapshot channel every 15 seconds.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_channel_message = {}
 
 -- Calculate size of: Statistics Of Snapshot Data Channel Message
@@ -6189,12 +6539,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_channel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.statistics_of_snapshot_data_channel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.statistics_of_snapshot_data_channel_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_channel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_channel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6203,7 +6553,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_c
   end
 end
 
--- Client User Information Reporting Message
+-- ***********************************************************************
+-- Client User Information Reporting Message: Vendor Supplied System reports the number of client
+-- users connected to it at the current time to the Market Data GateWay front-end processor at
+-- regular intervals. Only the Vendor Supplied System of a vendor sends this message.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_reporting_message = {}
 
 -- Size: Client User Information Reporting Message
@@ -6237,12 +6591,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_reporting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.client_user_information_reporting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.client_user_information_reporting_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_reporting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_reporting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6251,7 +6605,13 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_repor
   end
 end
 
--- Retransmitting Message
+-- ***********************************************************************
+-- Retransmitting Message: Vendor Supplied System sends a re-transmission message to Market Data
+-- GateWay, which returns the re-transmission data needed followed by a re-transmission message
+-- indicating completion, or the failure reason if it fails. Market Data GateWay handles multiple
+-- requests in the order in which they arrive, so this message type is transmitted by both sides;
+-- ResendStatus and RejectText are only effective on the gateway reply.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message = {}
 
 -- Size: Retransmitting Message
@@ -6301,12 +6661,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.retransmitting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.retransmitting_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6315,7 +6675,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message.dissec
   end
 end
 
--- Channel Heartbeat Message
+-- ***********************************************************************
+-- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
+-- number of the last market data message on the channel.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message = {}
 
 -- Size: Channel Heartbeat Message
@@ -6349,12 +6712,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.channel_heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.channel_heartbeat_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6363,7 +6726,12 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message.dis
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Heartbeat message checks the Tcp connection status between Market Data GateWay
+-- and Vendor Supplied System. When one party is at an idle period of data sending it sends a
+-- Heartbeat regularly to check the healthiness of the connection, so both sides transmit this
+-- message type. BodyLength is 0 and the message carries no body.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -6380,7 +6748,11 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heartbeat_message.dissect = f
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: When the connection request from Vendor Supplied System is not accepted, Market
+-- Data GateWay sends a logout message to refuse the logon request. Vendor Supplied System also
+-- sends a logout message voluntarily to disconnect, so both sides transmit this message type.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message = {}
 
 -- Size: Logout Message
@@ -6410,12 +6782,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.logout_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6424,7 +6796,12 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message.dissect = func
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Logon message is the first message sent out to Market Data GateWay by Vendor
+-- Supplied System. Vendor Supplied System sets up a connection with Market Data GateWay through a
+-- logon message, and Market Data GateWay confirms the logon success through a logon message of its
+-- own, so both sides transmit this message type.
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message = {}
 
 -- Size: Logon Message
@@ -6466,12 +6843,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.logon_message, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6480,7 +6857,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.payload = {}
 
 -- Dispatch: Payload
@@ -6528,7 +6907,10 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.payload.dissect = function(bu
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Szse Mdgw Message Header, defining the type and body length of a message,
+-- transmitted without encryption
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header = {}
 
 -- Size: Message Header
@@ -6558,12 +6940,12 @@ end
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.fields.message_header, buffer(offset, 0))
     local index = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6572,7 +6954,9 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header.dissect = func
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Szse Mdgw Session Message
+
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message = {}
 
 -- Verify required size of Tcp packet
@@ -6618,14 +7002,14 @@ function omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.dissector(buffer
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17, buffer(offset), omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17, buffer(offset), omi_szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.description, "("..(length - offset).." Bytes)")
     local consumed = szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

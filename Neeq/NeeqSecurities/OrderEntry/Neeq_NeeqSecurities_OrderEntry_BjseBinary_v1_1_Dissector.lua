@@ -244,6 +244,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -287,7 +301,9 @@ end
 -- Neeq NeeqSecurities OrderEntry BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- Account Id
+-- ***********************************************************************
+-- Account Id: Securities account
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.account_id = {}
 
 -- Size: Account Id
@@ -305,12 +321,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.account_id.dissect = function(buf
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.account_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.account_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.account_id, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Id
+-- ***********************************************************************
+-- Appl Id: Application identifier
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.appl_id = {}
 
 -- Size: Appl Id
@@ -328,12 +346,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.appl_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.appl_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.appl_id, range, value, display)
 
   return offset + length, value
 end
 
--- Body Length
+-- ***********************************************************************
+-- Body Length: The length of a message body
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length = {}
 
 -- Size: Body Length
@@ -354,12 +374,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.dissect = function(bu
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.body_length, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Branch Id
+-- ***********************************************************************
+-- Branch Id: Branch identification code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.branch_id = {}
 
 -- Size: Branch Id
@@ -377,12 +399,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.branch_id.dissect = function(buff
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.branch_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.branch_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.branch_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reason
+-- ***********************************************************************
+-- Business Reject Reason: Reject reason
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason = {}
 
 -- Size: Business Reject Reason
@@ -534,12 +558,16 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.dissect = 
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Ref Id
+-- ***********************************************************************
+-- Business Reject Ref Id: Business layer ID of the rejected message: ClOrdID for a new order, an
+-- order cancel request or a quote response, QuoteMsgID for a quote, TradeReportID for a trade
+-- capture report
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
@@ -557,12 +585,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_ref_id.dissect = 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Text
+-- ***********************************************************************
+-- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_text = {}
 
 -- Size: Business Reject Text
@@ -580,12 +610,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_text.dissect = fu
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Margin
+-- ***********************************************************************
+-- Cash Margin: Credit flag
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin = {}
 
 -- Size: Cash Margin
@@ -612,12 +644,15 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.dissect = function(bu
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cash_margin, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cash_margin, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: The checksum of a message, the sum of every byte from the start of the message header
+-- through the end of the message body taken modulo 256
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum = {}
 
 -- Size: Checksum
@@ -638,7 +673,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.dissect = function(buffe
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if neeq_neeqsecurities_orderentry_bjsebinary_v1_1.verify_checksums then
@@ -646,21 +681,23 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.dissect = function(buffe
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 256)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: Client order number, a 10 digit string with leading zeros
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -681,12 +718,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.dissect = function(buff
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Firm
+-- ***********************************************************************
+-- Clearing Firm: Clearing firm code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.clearing_firm = {}
 
 -- Size: Clearing Firm
@@ -704,12 +743,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.clearing_firm.dissect = function(
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.clearing_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.clearing_firm, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Confirm Id
+-- ***********************************************************************
+-- Confirm Id: Agreement number, N8(0)
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id = {}
 
 -- Size: Confirm Id
@@ -730,12 +771,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.dissect = function(buf
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.confirm_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.confirm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Account Id
+-- ***********************************************************************
+-- Counterparty Account Id: Counterparty securities account
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_account_id = {}
 
 -- Size: Counterparty Account Id
@@ -753,12 +796,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_account_id.dissect =
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_account_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_account_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_account_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Branch Id
+-- ***********************************************************************
+-- Counterparty Branch Id: Counterparty branch identification code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_branch_id = {}
 
 -- Size: Counterparty Branch Id
@@ -776,12 +821,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_branch_id.dissect = 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_branch_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_branch_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_branch_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Member Id
+-- ***********************************************************************
+-- Counterparty Member Id: Counterparty dealer code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_member_id = {}
 
 -- Size: Counterparty Member Id
@@ -799,12 +846,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_member_id.dissect = 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_member_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_member_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_member_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Pbuid
+-- ***********************************************************************
+-- Counterparty Pbuid: Counterparty trading unit
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_pbuid = {}
 
 -- Size: Counterparty Pbuid
@@ -822,12 +871,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_pbuid.dissect = func
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_pbuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_pbuid, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_pbuid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Counterparty Trader Code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_trader_code = {}
 
 -- Size: Counterparty Trader Code
@@ -845,12 +896,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_trader_code.dissect 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_trader_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_trader_code, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.counterparty_trader_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Cumulative executed quantity
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty = {}
 
 -- Size: Cum Qty
@@ -877,12 +930,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.dissect = function(buffer
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Rej Reason
+-- ***********************************************************************
+-- Cxl Rej Reason: Cancel reject reason code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
@@ -1034,12 +1089,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cxl_rej_reason, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cxl_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Default Appl Ver Id
+-- ***********************************************************************
+-- Default Appl Ver Id: Binary protocol version, the communication version number written as n.xy
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.default_appl_ver_id = {}
 
 -- Size: Default Appl Ver Id
@@ -1057,12 +1114,15 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.default_appl_ver_id.dissect = fun
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.default_appl_ver_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.default_appl_ver_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.default_appl_ver_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Execution number, the Beijing Stock Exchange trade number, assigned by the exchange and
+-- unique within a trading day
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_id = {}
 
 -- Size: Exec Id
@@ -1080,12 +1140,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.exec_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution report type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type = {}
 
 -- Size: Exec Type
@@ -1113,12 +1175,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.dissect = function(buff
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.exec_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Days
+-- ***********************************************************************
+-- Expiration Days: Term in days
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days = {}
 
 -- Size: Expiration Days
@@ -1139,12 +1203,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.dissect = functio
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_days, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_days, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Type
+-- ***********************************************************************
+-- Expiration Type: Term type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type = {}
 
 -- Size: Expiration Type
@@ -1169,12 +1235,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.dissect = functio
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Heartbeat interval in seconds, given by the order management system at logon
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -1195,12 +1263,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Trade price
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px = {}
 
 -- Size: Last Px
@@ -1227,12 +1297,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.dissect = function(buffer
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.last_px, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Trade quantity
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty = {}
 
 -- Size: Last Qty
@@ -1259,12 +1331,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.dissect = function(buffe
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.last_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Remaining order quantity
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1291,12 +1365,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.dissect = function(buf
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market code, reserved
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_id = {}
 
 -- Size: Market Id
@@ -1314,12 +1390,15 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_id.dissect = function(buff
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Market segment code; only the first character is used, giving the platform: 2
+-- = fixed income platform
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1337,12 +1416,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_segment_id.dissect = funct
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1366,12 +1447,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.dissect = function(
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price Levels
+-- ***********************************************************************
+-- Max Price Levels: Maximum number of price levels to trade at; 0 means unlimited
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels = {}
 
 -- Size: Max Price Levels
@@ -1392,12 +1475,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.dissect = functi
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.max_price_levels, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.max_price_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Member Id
+-- ***********************************************************************
+-- Member Id: Own dealer code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.member_id = {}
 
 -- Size: Member Id
@@ -1415,12 +1500,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.member_id.dissect = function(buff
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.member_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.member_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.member_id, range, value, display)
 
   return offset + length, value
 end
 
--- Memo
+-- ***********************************************************************
+-- Memo: Remarks, up to 120 bytes that may include Chinese characters
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.memo = {}
 
 -- Size: Memo
@@ -1438,12 +1525,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.memo.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.memo, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.memo, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum trade quantity
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty = {}
 
 -- Size: Min Qty
@@ -1470,12 +1559,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.dissect = function(buffer
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.min_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of a message
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type = {}
 
 -- Size: Msg Type
@@ -1544,12 +1635,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.dissect = function(buffe
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.msg_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- No Partitions
+-- ***********************************************************************
+-- No Partitions: Number of platform partitions
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions = {}
 
 -- Size: No Partitions
@@ -1570,12 +1663,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.dissect = function(
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.no_partitions, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.no_partitions, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Rej Reason
+-- ***********************************************************************
+-- Ord Rej Reason: Cancel or reject reason code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
@@ -1727,12 +1822,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_rej_reason, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status
+-- ***********************************************************************
+-- Ord Status: Order status
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status = {}
 
 -- Size: Ord Status
@@ -1761,12 +1858,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.dissect = function(buf
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type = {}
 
 -- Size: Ord Type
@@ -1793,12 +1892,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.dissect = function(buffe
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Exchange order number of the original order
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -1816,12 +1917,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_id.dissect = function(buffe
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Order quantity
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty = {}
 
 -- Size: Order Qty
@@ -1848,12 +1951,15 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.dissect = function(buff
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_qty, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Restrictions
+-- ***********************************************************************
+-- Order Restrictions: Order restrictions, up to four codes at once, blank when none: 1 =
+-- programmatic trading, E = algorithmic trading
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_restrictions = {}
 
 -- Size: Order Restrictions
@@ -1871,12 +1977,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_restrictions.dissect = func
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_restrictions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_restrictions, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_restrictions, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: Client order number of the original order, a 10 digit string with leading zeros
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -1897,12 +2005,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Owner Type
+-- ***********************************************************************
+-- Owner Type: Order owner type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type = {}
 
 -- Size: Owner Type
@@ -1933,12 +2043,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.dissect = function(buf
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.owner_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.owner_type, range, value, display)
 
   return offset + length, value
 end
 
--- Partition No
+-- ***********************************************************************
+-- Partition No: Platform partition number
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no = {}
 
 -- Size: Partition No
@@ -1959,12 +2071,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_no, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Password
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.password = {}
 
 -- Size: Password
@@ -1982,12 +2096,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.password.dissect = function(buffe
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.password, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pbuid
+-- ***********************************************************************
+-- Pbuid: Own trading unit
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.pbuid = {}
 
 -- Size: Pbuid
@@ -2005,12 +2121,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.pbuid.dissect = function(buffer, 
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.pbuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.pbuid, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.pbuid, range, value, display)
 
   return offset + length, value
 end
 
--- Platform Id
+-- ***********************************************************************
+-- Platform Id: Platform number
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id = {}
 
 -- Size: Platform Id
@@ -2035,12 +2153,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.dissect = function(bu
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Platform State
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state = {}
 
 -- Size: Platform State
@@ -2068,12 +2188,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_state, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price = {}
 
 -- Size: Price
@@ -2100,12 +2222,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.dissect = function(buffer, 
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Msg Type
+-- ***********************************************************************
+-- Ref Msg Type: Message type of the rejected message
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type = {}
 
 -- Size: Ref Msg Type
@@ -2126,12 +2250,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Seq Num
+-- ***********************************************************************
+-- Ref Seq Num: Message sequence number of the rejected message
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num = {}
 
 -- Size: Ref Seq Num
@@ -2152,12 +2278,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.dissect = function(bu
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Text
+-- ***********************************************************************
+-- Reject Text: Reject reason text, up to 16 bytes that may include Chinese characters
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reject_text = {}
 
 -- Size: Reject Text
@@ -2175,12 +2303,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reject_text.dissect = function(bu
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reject_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.reject_text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.reject_text, range, value, display)
 
   return offset + length, value
 end
 
--- Report Index
+-- ***********************************************************************
+-- Report Index: Report record number, continuing the numbering of the partition's reports
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index = {}
 
 -- Size: Report Index
@@ -2201,12 +2331,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_index, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_index, range, value, display)
 
   return offset + length, value
 end
 
--- Reporting Pbuid
+-- ***********************************************************************
+-- Reporting Pbuid: Reporting trading unit
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reporting_pbuid = {}
 
 -- Size: Reporting Pbuid
@@ -2224,12 +2356,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reporting_pbuid.dissect = functio
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reporting_pbuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.reporting_pbuid, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.reporting_pbuid, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Security code, 6 digits behind 2 leading spaces
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id = {}
 
 -- Size: Security Id
@@ -2247,12 +2381,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id.dissect = function(bu
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.security_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Source
+-- ***********************************************************************
+-- Security Id Source: Security code source, 3 digits behind a leading space
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id_source = {}
 
 -- Size: Security Id Source
@@ -2274,12 +2410,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id_source.dissect = func
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Comp Id
+-- ***********************************************************************
+-- Sender Comp Id: Sender code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.sender_comp_id = {}
 
 -- Size: Sender Comp Id
@@ -2297,12 +2435,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.sender_comp_id.dissect = function
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.sender_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.sender_comp_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.sender_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Session status at logout
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status = {}
 
 -- Size: Session Status
@@ -2339,12 +2479,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.session_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Period
+-- ***********************************************************************
+-- Settl Period: Settlement period
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period = {}
 
 -- Size: Settl Period
@@ -2372,12 +2514,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_period, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Type
+-- ***********************************************************************
+-- Settl Type: Settlement method
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type = {}
 
 -- Size: Settl Type
@@ -2403,12 +2547,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.dissect = function(buf
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Share Property
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.share_property = {}
 
 -- Size: Share Property
@@ -2433,12 +2579,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.share_property.dissect = function
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.share_property.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.share_property, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.share_property, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side = {}
 
 -- Size: Side
@@ -2468,12 +2616,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.dissect = function(buffer, o
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Px
+-- ***********************************************************************
+-- Stop Px: Stop price
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px = {}
 
 -- Size: Stop Px
@@ -2500,12 +2650,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.dissect = function(buffer
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.stop_px, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
--- Submitting Pbuid
+-- ***********************************************************************
+-- Submitting Pbuid: Submitting trading unit
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.submitting_pbuid = {}
 
 -- Size: Submitting Pbuid
@@ -2523,12 +2675,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.submitting_pbuid.dissect = functi
   local value = trim_left_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.submitting_pbuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.submitting_pbuid, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.submitting_pbuid, range, value, display)
 
   return offset + length, value
 end
 
--- Target Comp Id
+-- ***********************************************************************
+-- Target Comp Id: Receiver code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.target_comp_id = {}
 
 -- Size: Target Comp Id
@@ -2546,12 +2700,15 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.target_comp_id.dissect = function
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.target_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.target_comp_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.target_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Further explanation of the logout reason, up to 200 bytes that may include Chinese
+-- characters
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text = {}
 
 -- Size: Text
@@ -2569,12 +2726,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.text, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Time in force type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force = {}
 
 -- Size: Time In Force
@@ -2600,12 +2759,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.dissect = function(
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Ses End Time
+-- ***********************************************************************
+-- Trad Ses End Time: Trading session end time, reserved
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time = {}
 
 -- Size: Trad Ses End Time
@@ -2634,7 +2795,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.dissect = funct
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses End Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2649,12 +2810,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.dissect = funct
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trad Ses Start Time
+-- ***********************************************************************
+-- Trad Ses Start Time: Trading session start time, reserved
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time = {}
 
 -- Size: Trad Ses Start Time
@@ -2683,7 +2846,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.dissect = fun
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Start Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2698,12 +2861,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.dissect = fun
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trad Ses Status
+-- ***********************************************************************
+-- Trad Ses Status: Trading session status, reserved
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -2724,12 +2889,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.dissect = functio
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Handling Instr
+-- ***********************************************************************
+-- Trade Handling Instr: Trade report mode
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr = {}
 
 -- Size: Trade Handling Instr
@@ -2758,12 +2925,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.dissect = fu
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_handling_instr, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_handling_instr, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Exchange trade report number, unique across trading days
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_id = {}
 
 -- Size: Trade Id
@@ -2781,12 +2950,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_id.dissect = function(buffe
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Id
+-- ***********************************************************************
+-- Trade Report Id: Client trade report number
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id = {}
 
 -- Size: Trade Report Id
@@ -2807,12 +2978,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.dissect = functio
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Ref Id
+-- ***********************************************************************
+-- Trade Report Ref Id: Original client trade report number, used when cancelling a trade report
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id = {}
 
 -- Size: Trade Report Ref Id
@@ -2833,12 +3006,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.dissect = fun
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_ref_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Reject Reason
+-- ***********************************************************************
+-- Trade Report Reject Reason: Trade report reject reason code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason = {}
 
 -- Size: Trade Report Reject Reason
@@ -2990,12 +3165,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.dissec
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_reject_reason, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Trans Type
+-- ***********************************************************************
+-- Trade Report Trans Type: Trade report transaction type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type = {}
 
 -- Size: Trade Report Trans Type
@@ -3022,12 +3199,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.dissect =
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_trans_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_trans_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Report Type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type = {}
 
 -- Size: Trade Report Type
@@ -3055,12 +3234,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.dissect = funct
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Code
+-- ***********************************************************************
+-- Trader Code: Own trader code
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trader_code = {}
 
 -- Size: Trader Code
@@ -3078,12 +3259,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trader_code.dissect = function(bu
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trader_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trader_code, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trader_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Trading session ID, reserved
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -3101,12 +3284,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_id.dissect = func
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sub Id
+-- ***********************************************************************
+-- Trading Session Sub Id: Trading session sub ID, a numeric string
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -3137,12 +3322,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_sub_id.dissect = 
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Report time
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time = {}
 
 -- Size: Transact Time
@@ -3171,7 +3358,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.dissect = function(
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -3186,12 +3373,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.dissect = function(
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Trd Ack Status
+-- ***********************************************************************
+-- Trd Ack Status: Trade report acknowledgement status
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status = {}
 
 -- Size: Trd Ack Status
@@ -3217,12 +3406,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_ack_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Rpt Status
+-- ***********************************************************************
+-- Trd Rpt Status: Trade report status
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status = {}
 
 -- Size: Trd Rpt Status
@@ -3251,12 +3442,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.dissect = function
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_rpt_status, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_rpt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Sub Type
+-- ***********************************************************************
+-- Trd Sub Type: Trade report business sub type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type = {}
 
 -- Size: Trd Sub Type
@@ -3284,12 +3477,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.dissect = function(b
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_sub_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Type
+-- ***********************************************************************
+-- Trd Type: Trade report business type
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type = {}
 
 -- Size: Trd Type
@@ -3310,12 +3505,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.dissect = function(buffe
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_type, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_type, range, value, display)
 
   return offset + length, value
 end
 
--- User Info
+-- ***********************************************************************
+-- User Info: User private information, printable Ascii only
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.user_info = {}
 
 -- Size: User Info
@@ -3333,7 +3530,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.user_info.dissect = function(buff
   local value = trim_right_spaces(range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding))
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.user_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.user_info, range, value, display)
+  tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.user_info, range, value, display)
 
   return offset + length, value
 end
@@ -3343,7 +3540,10 @@ end
 -- Dissect Neeq NeeqSecurities OrderEntry BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- Message Tail
+-- ***********************************************************************
+-- Message Tail: Bjse Bjtg Message Tail, defining the checksum of a message, transmitted without
+-- encryption
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail = {}
 
 -- Size: Message Tail
@@ -3369,12 +3569,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.message_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.message_tail, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3383,7 +3583,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail.dissect = function(b
   end
 end
 
--- After Hours Block Trade Trade Capture Report Confirmation Message
+-- ***********************************************************************
+-- After Hours Block Trade Trade Capture Report Confirmation Message: Trade confirmation of a trade
+-- capture report for after hours block trading, ApplID 062. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_confirmation_message = {}
 
 -- Size: After Hours Block Trade Trade Capture Report Confirmation Message
@@ -3525,12 +3728,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_confirmation_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3539,7 +3742,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- Market Making Mutual Trade Confirmation Trade Capture Report Confirmation Message
+-- ***********************************************************************
+-- Market Making Mutual Trade Confirmation Trade Capture Report Confirmation Message: Trade
+-- confirmation of a trade capture report for market making mutual trade confirmation, ApplID 061.
+-- Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message = {}
 
 -- Size: Market Making Mutual Trade Confirmation Trade Capture Report Confirmation Message
@@ -3677,12 +3884,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3691,7 +3898,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- Mutual Trade Confirmation Trade Capture Report Confirmation Message
+-- ***********************************************************************
+-- Mutual Trade Confirmation Trade Capture Report Confirmation Message: Trade confirmation of a
+-- trade capture report for mutual trade confirmation, ApplID 060. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_confirmation_message = {}
 
 -- Size: Mutual Trade Confirmation Trade Capture Report Confirmation Message
@@ -3829,12 +4039,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_confirmation_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3843,7 +4053,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- Refinancing Securities Lending Agreed Trade Capture Report Confirmation Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Agreed Trade Capture Report Confirmation Message: Trade
+-- confirmation of a trade capture report for refinancing securities lending by agreement, ApplID
+-- 051. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message = {}
 
 -- Size: Refinancing Securities Lending Agreed Trade Capture Report Confirmation Message
@@ -3997,12 +4211,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4011,7 +4225,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- Bond Spot Negotiated Trade Capture Report Confirmation Message
+-- ***********************************************************************
+-- Bond Spot Negotiated Trade Capture Report Confirmation Message: Trade confirmation of a trade
+-- capture report for spot bond trading by negotiation, ApplID 031.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_confirmation_message = {}
 
 -- Size: Bond Spot Negotiated Trade Capture Report Confirmation Message
@@ -4181,12 +4398,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_confirmation_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4195,7 +4412,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- After Hours Block Trade Trade Capture Report Ack Message
+-- ***********************************************************************
+-- After Hours Block Trade Trade Capture Report Ack Message: Trading gateway response to a trade
+-- capture report for after hours block trading, ApplID 062. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_ack_message = {}
 
 -- Size: After Hours Block Trade Trade Capture Report Ack Message
@@ -4353,12 +4573,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_ack_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4367,7 +4587,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- Market Making Mutual Trade Confirmation Trade Capture Report Ack Message
+-- ***********************************************************************
+-- Market Making Mutual Trade Confirmation Trade Capture Report Ack Message: Trading gateway
+-- response to a trade capture report for market making mutual trade confirmation, ApplID 061. Not
+-- yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_ack_message = {}
 
 -- Size: Market Making Mutual Trade Confirmation Trade Capture Report Ack Message
@@ -4521,12 +4745,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_ack_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4535,7 +4759,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- Mutual Trade Confirmation Trade Capture Report Ack Message
+-- ***********************************************************************
+-- Mutual Trade Confirmation Trade Capture Report Ack Message: Trading gateway response to a trade
+-- capture report for mutual trade confirmation, ApplID 060. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_ack_message = {}
 
 -- Size: Mutual Trade Confirmation Trade Capture Report Ack Message
@@ -4689,12 +4916,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_ack_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4703,7 +4930,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- Refinancing Securities Lending Agreed Trade Capture Report Ack Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Agreed Trade Capture Report Ack Message: Trading gateway response
+-- to a trade capture report for refinancing securities lending by agreement, ApplID 051. Not yet
+-- enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_ack_message = {}
 
 -- Size: Refinancing Securities Lending Agreed Trade Capture Report Ack Message
@@ -4869,12 +5100,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_ack_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4883,7 +5114,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- Bond Spot Negotiated Trade Capture Report Ack Message
+-- ***********************************************************************
+-- Bond Spot Negotiated Trade Capture Report Ack Message: Trading gateway response to a trade
+-- capture report for spot bond trading by negotiation, ApplID 031.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_ack_message = {}
 
 -- Size: Bond Spot Negotiated Trade Capture Report Ack Message
@@ -5069,12 +5303,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_ack_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5083,7 +5317,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- After Hours Block Trade Trade Capture Report Message
+-- ***********************************************************************
+-- After Hours Block Trade Trade Capture Report Message: Trade capture report for after hours block
+-- trading, ApplID 062, submitted for matching. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_message = {}
 
 -- Size: After Hours Block Trade Trade Capture Report Message
@@ -5209,12 +5446,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.after_hours_block_trade_trade_capture_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_capture_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5223,7 +5460,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- Market Making Mutual Trade Confirmation Trade Capture Report Message
+-- ***********************************************************************
+-- Market Making Mutual Trade Confirmation Trade Capture Report Message: Trade capture report for
+-- market making mutual trade confirmation, ApplID 061, submitted for matching. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_message = {}
 
 -- Size: Market Making Mutual Trade Confirmation Trade Capture Report Message
@@ -5345,12 +5585,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.market_making_mutual_trade_confirmation_trade_capture_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confirmation_trade_capture_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5359,7 +5599,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- Mutual Trade Confirmation Trade Capture Report Message
+-- ***********************************************************************
+-- Mutual Trade Confirmation Trade Capture Report Message: Trade capture report for mutual trade
+-- confirmation, ApplID 060, submitted for matching. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_message = {}
 
 -- Size: Mutual Trade Confirmation Trade Capture Report Message
@@ -5481,12 +5724,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.mutual_trade_confirmation_trade_capture_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_capture_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5495,7 +5738,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- Refinancing Securities Lending Agreed Trade Capture Report Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Agreed Trade Capture Report Message: Trade capture report for
+-- refinancing securities lending by agreement, ApplID 051, submitted for matching. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_message = {}
 
 -- Size: Refinancing Securities Lending Agreed Trade Capture Report Message
@@ -5629,12 +5875,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_agreed_trade_capture_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_agreed_trade_capture_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5643,7 +5889,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- Bond Spot Negotiated Trade Capture Report Message
+-- ***********************************************************************
+-- Bond Spot Negotiated Trade Capture Report Message: Trade capture report for spot bond trading by
+-- negotiation, ApplID 031, submitted for matching.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_message = {}
 
 -- Size: Bond Spot Negotiated Trade Capture Report Message
@@ -5797,12 +6046,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_negotiated_trade_capture_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_capture_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5811,7 +6060,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- Refinancing Securities Lending Non Agreed Trade Execution Report Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Non Agreed Trade Execution Report Message: Execution report for a
+-- trade on an order for refinancing securities lending without agreement, ApplID 050. Not yet
+-- enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_trade_execution_report_message = {}
 
 -- Size: Refinancing Securities Lending Non Agreed Trade Execution Report Message
@@ -5941,12 +6194,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_trade_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_trade_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_trade_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_trade_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_trade_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5955,7 +6208,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- Centralized Auction Trade Execution Report Message
+-- ***********************************************************************
+-- Centralized Auction Trade Execution Report Message: Execution report for a trade on an order for
+-- centralized auction stock trading, ApplID 040. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_execution_report_message = {}
 
 -- Size: Centralized Auction Trade Execution Report Message
@@ -6073,12 +6329,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_trade_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_trade_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6087,7 +6343,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_executi
   end
 end
 
--- Bond Spot Matching Trade Execution Report Message
+-- ***********************************************************************
+-- Bond Spot Matching Trade Execution Report Message: Execution report for a trade on an order for
+-- spot bond trading by matching, ApplID 010.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_execution_report_message = {}
 
 -- Size: Bond Spot Matching Trade Execution Report Message
@@ -6213,12 +6472,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_trade_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_trade_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6227,7 +6486,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_executio
   end
 end
 
--- Refinancing Securities Lending Non Agreed Execution Report Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Non Agreed Execution Report Message: Order response and cancel
+-- execution report for refinancing securities lending without agreement, ApplID 050: confirms or
+-- rejects a new order, a successful cancel, or an order the system cancels itself. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_execution_report_message = {}
 
 -- Size: Refinancing Securities Lending Non Agreed Execution Report Message
@@ -6369,12 +6632,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6383,7 +6646,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- Tender Offer Acceptance Execution Report Message
+-- ***********************************************************************
+-- Tender Offer Acceptance Execution Report Message: Order response and cancel execution report for
+-- tender offer acceptance, ApplID 045: confirms or rejects a new order, a successful cancel, or an
+-- order the system cancels itself. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution_report_message = {}
 
 -- Size: Tender Offer Acceptance Execution Report Message
@@ -6513,12 +6780,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.tender_offer_acceptance_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.tender_offer_acceptance_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6527,7 +6794,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution
   end
 end
 
--- Put Back Execution Report Message
+-- ***********************************************************************
+-- Put Back Execution Report Message: Order response and cancel execution report for put back,
+-- ApplID 044: confirms or rejects a new order, a successful cancel, or an order the system cancels
+-- itself. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message = {}
 
 -- Size: Put Back Execution Report Message
@@ -6657,12 +6928,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.put_back_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.put_back_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6671,7 +6942,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message
   end
 end
 
--- Subscription Execution Report Message
+-- ***********************************************************************
+-- Subscription Execution Report Message: Order response and cancel execution report for
+-- subscription, ApplID 043: confirms or rejects a new order; the business does not allow
+-- cancellation. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_message = {}
 
 -- Size: Subscription Execution Report Message
@@ -6801,12 +7076,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.subscription_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.subscription_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6815,7 +7090,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_mes
   end
 end
 
--- Inquiry Execution Report Message
+-- ***********************************************************************
+-- Inquiry Execution Report Message: Order response and cancel execution report for inquiry, ApplID
+-- 042: confirms or rejects a new order; the business does not allow cancellation. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message = {}
 
 -- Size: Inquiry Execution Report Message
@@ -6945,12 +7223,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.inquiry_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.inquiry_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6959,7 +7237,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message.
   end
 end
 
--- Conversion Execution Report Message
+-- ***********************************************************************
+-- Conversion Execution Report Message: Order response and cancel execution report for conversion,
+-- ApplID 041: confirms or rejects a new order, a successful cancel, or an order the system cancels
+-- itself. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_message = {}
 
 -- Size: Conversion Execution Report Message
@@ -7089,12 +7371,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.conversion_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.conversion_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7103,7 +7385,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_messa
   end
 end
 
--- Centralized Auction Execution Report Message
+-- ***********************************************************************
+-- Centralized Auction Execution Report Message: Order response and cancel execution report for
+-- centralized auction stock trading, ApplID 040: confirms or rejects a new order, a successful
+-- cancel, or an order the system cancels itself. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_report_message = {}
 
 -- Size: Centralized Auction Execution Report Message
@@ -7253,12 +7539,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7267,7 +7553,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_rep
   end
 end
 
--- Bond Spot Matching Execution Report Message
+-- ***********************************************************************
+-- Bond Spot Matching Execution Report Message: Order response and cancel execution report for spot
+-- bond trading by matching, ApplID 010: confirms or rejects a new order, a successful cancel, or an
+-- order the system cancels itself.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_report_message = {}
 
 -- Size: Bond Spot Matching Execution Report Message
@@ -7417,12 +7707,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_execution_report_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7431,7 +7721,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_repo
   end
 end
 
--- Cancel Reject Message
+-- ***********************************************************************
+-- Cancel Reject Message: Sent by the trading gateway when an order cancel request fails.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message = {}
 
 -- Size: Cancel Reject Message
@@ -7529,12 +7821,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cancel_reject_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7543,7 +7835,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message.dissect = f
   end
 end
 
--- Order Cancel Request Message
+-- ***********************************************************************
+-- Order Cancel Request Message: Cancels an order; the exchange does not check the original order
+-- quantity it carries.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -7621,12 +7916,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.order_cancel_request_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7635,7 +7930,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message.diss
   end
 end
 
--- Refinancing Securities Lending Non Agreed New Order Message
+-- ***********************************************************************
+-- Refinancing Securities Lending Non Agreed New Order Message: New order for refinancing securities
+-- lending without agreement, ApplID 050. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_new_order_message = {}
 
 -- Size: Refinancing Securities Lending Non Agreed New Order Message
@@ -7733,12 +8031,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.refinancing_securities_lending_non_agreed_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_non_agreed_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7747,7 +8045,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- Tender Offer Acceptance New Order Message
+-- ***********************************************************************
+-- Tender Offer Acceptance New Order Message: New order for tender offer acceptance, ApplID 045. Not
+-- yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order_message = {}
 
 -- Size: Tender Offer Acceptance New Order Message
@@ -7833,12 +8134,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.tender_offer_acceptance_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.tender_offer_acceptance_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7847,7 +8148,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order
   end
 end
 
--- Put Back New Order Message
+-- ***********************************************************************
+-- Put Back New Order Message: New order for put back, ApplID 044. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message = {}
 
 -- Size: Put Back New Order Message
@@ -7933,12 +8236,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.put_back_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.put_back_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7947,7 +8250,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message.dissec
   end
 end
 
--- Subscription New Order Message
+-- ***********************************************************************
+-- Subscription New Order Message: New order for subscription, ApplID 043. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message = {}
 
 -- Size: Subscription New Order Message
@@ -8033,12 +8338,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.subscription_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.subscription_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8047,7 +8352,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message.di
   end
 end
 
--- Inquiry New Order Message
+-- ***********************************************************************
+-- Inquiry New Order Message: New order for inquiry, ApplID 042. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message = {}
 
 -- Size: Inquiry New Order Message
@@ -8133,12 +8440,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.inquiry_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.inquiry_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8147,7 +8454,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message.dissect
   end
 end
 
--- Conversion New Order Message
+-- ***********************************************************************
+-- Conversion New Order Message: New order for conversion, ApplID 041. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message = {}
 
 -- Size: Conversion New Order Message
@@ -8233,12 +8542,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.conversion_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.conversion_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8247,7 +8556,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message.diss
   end
 end
 
--- Centralized Auction New Order Message
+-- ***********************************************************************
+-- Centralized Auction New Order Message: New order for centralized auction stock trading, ApplID
+-- 040. Not yet enabled.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_message = {}
 
 -- Size: Centralized Auction New Order Message
@@ -8353,12 +8665,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.centralized_auction_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8367,7 +8679,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_mes
   end
 end
 
--- Bond Spot Matching New Order Message
+-- ***********************************************************************
+-- Bond Spot Matching New Order Message: New order for spot bond trading by matching, ApplID 010.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_message = {}
 
 -- Size: Bond Spot Matching New Order Message
@@ -8481,12 +8795,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.bond_spot_matching_new_order_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8495,7 +8809,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_mess
   end
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: Sent by the trading gateway after logon and whenever the trading
+-- session of the connected platform changes; only the fixed income platform currently sends it.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -8545,12 +8862,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trading_session_status_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8559,7 +8876,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message.di
   end
 end
 
--- Partitions
+-- ***********************************************************************
+-- Partitions: One entry per platform partition
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions = {}
 
 -- Size: Partitions
@@ -8577,8 +8896,8 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.fields = function(buff
 
   -- Implicit Partitions Index
   if partitions_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partitions_index, partitions_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partitions_index, partitions_index)
+    tree.set_generated(iteration)
   end
 
   -- Partition No: Int32
@@ -8591,12 +8910,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.dissect = function(buffer, offset, packet, parent, partitions_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partitions, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partitions, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.fields(buffer, offset, packet, parent, partitions_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8605,7 +8924,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.dissect = function(buf
   end
 end
 
--- Platform Info Message
+-- ***********************************************************************
+-- Platform Info Message: Sent by the trading gateway after logon, giving the number of partitions
+-- of the platform and their numbers, which need not be consecutive.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message = {}
 
 -- Calculate size of: Platform Info Message
@@ -8650,12 +8972,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_info_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8664,7 +8986,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message.dissect = f
   end
 end
 
--- Report Finished Message
+-- ***********************************************************************
+-- Report Finished Message: Sent by the trading gateway when every report of the trading day for a
+-- platform partition has been sent; its record number continues the numbering of the partition's
+-- reports.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message = {}
 
 -- Size: Report Finished Message
@@ -8698,12 +9024,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_finished_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8712,7 +9038,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message.dissect =
   end
 end
 
--- Platform State Info Message
+-- ***********************************************************************
+-- Platform State Info Message: Sent by the trading gateway after logon and whenever a platform
+-- changes state, so the order management system can control when it submits orders.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message = {}
 
 -- Size: Platform State Info Message
@@ -8742,12 +9071,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_state_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_state_info_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8756,7 +9085,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message.disse
   end
 end
 
--- Partition Reports
+-- ***********************************************************************
+-- Partition Reports: One entry per platform partition the order management system expects to
+-- receive
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports = {}
 
 -- Size: Partition Reports
@@ -8775,8 +9107,8 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.fields = functi
 
   -- Implicit Partition Reports Index
   if partition_reports_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_reports_index, partition_reports_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_reports_index, partition_reports_index)
+    tree.set_generated(iteration)
   end
 
   -- Partition No: Int32
@@ -8792,12 +9124,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.dissect = function(buffer, offset, packet, parent, partition_reports_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_reports, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_reports, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.fields(buffer, offset, packet, parent, partition_reports_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8806,7 +9138,11 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.dissect = funct
   end
 end
 
--- Report Synchronization Message
+-- ***********************************************************************
+-- Report Synchronization Message: Sent by the order management system after logon to give, for each
+-- platform partition, the record number of the next report it expects; the gateway sends no reports
+-- for a partition the message omits.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message = {}
 
 -- Calculate size of: Report Synchronization Message
@@ -8846,12 +9182,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_synchronization_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_synchronization_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8860,7 +9196,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message.di
   end
 end
 
--- Business Reject Message
+-- ***********************************************************************
+-- Business Reject Message: Sent by the trading gateway when a submission fails a basic validity
+-- check, such as an unknown security code or a submission outside its time window.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message = {}
 
 -- Size: Business Reject Message
@@ -8922,12 +9261,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8936,7 +9275,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message.dissect =
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Sent by either side when idle so that no more than one heartbeat interval
+-- passes between messages; the body is empty.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -8953,7 +9295,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heartbeat_message.dissect = funct
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Sent by the trading gateway to refuse a logon, and by either side to end the
+-- session; the receiver answers with a Logout of its own, so both sides transmit this message type.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message = {}
 
 -- Size: Logout Message
@@ -8983,12 +9328,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.logout_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8997,7 +9342,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message.dissect = function
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: The first message the order management system sends to the trading gateway, which
+-- confirms a successful logon with a Logon of its own, so both sides transmit this message type.
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message = {}
 
 -- Size: Logon Message
@@ -9039,12 +9387,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.logon_message, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9053,7 +9401,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message.dissect = function(
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -9115,7 +9465,10 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.payload.dissect = function(buffer
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Bjse Bjtg Message Header, defining the type and body length of a message,
+-- transmitted without encryption
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -9145,12 +9498,12 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.message_header, buffer(offset, 0))
     local index = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9159,7 +9512,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header.dissect = function
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Bjse Bjtg Session Message
+
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message = {}
 
 -- Verify required size of Tcp packet
@@ -9205,14 +9560,14 @@ function omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.dissector(buffer, pa
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1, buffer(offset), omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1, buffer(offset), omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.description, "("..(length - offset).." Bytes)")
     local consumed = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

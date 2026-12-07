@@ -130,6 +130,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -146,7 +160,9 @@ end
 -- Nyse ArcaEquities IntegratedFeedRequest Pillar 2.5.g Fields
 -----------------------------------------------------------------------
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -167,12 +183,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.dissect = fu
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The ID of the multicast channel on which the gap occurred.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.channel_id = {}
 
 -- Size: Channel Id
@@ -193,12 +211,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.channel_id.dissect = funct
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.channel_id.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -233,12 +254,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.dissect = fu
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The end sequence number of the range of messages to be retransmitted.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -259,12 +282,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.dissect = func
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_size = {}
 
 -- Size: Message Size
@@ -285,12 +310,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_size.dissect = fun
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_size.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_type = {}
 
 -- Size: Message Type
@@ -319,12 +346,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_type.dissect = fun
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_type.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -345,12 +374,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.dissect = func
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.number_msgs = {}
 
 -- Size: Number Msgs
@@ -371,12 +402,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.dissect = func
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.pkt_size = {}
 
 -- Size: Pkt Size
@@ -397,12 +430,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.dissect = functio
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID of the feed for which a retransmission is requested (listed in the
+-- feed's client specification).
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.product_id = {}
 
 -- Size: Product Id
@@ -423,12 +459,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.product_id.dissect = funct
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.product_id.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Seq Num
+-- ***********************************************************************
+-- Request Seq Num: The sequence number of the request message sent by the client. This can be used
+-- by the client to couple this response with the original request message.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num = {}
 
 -- Size: Request Seq Num
@@ -449,12 +488,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.dissect = 
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.request_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.request_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Retransmit Method
+-- ***********************************************************************
+-- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
+-- values: 0 - deliver via UDP.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method = {}
 
 -- Size: Retransmit Method
@@ -479,12 +521,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.dissect 
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.retransmit_method, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.retransmit_method, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seconds = {}
 
 -- Size: Seconds
@@ -505,12 +549,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seconds.dissect = function
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seq_num = {}
 
 -- Size: Seq Num
@@ -531,12 +577,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seq_num.dissect = function
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seq_num.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
+-- NULL.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.source_id = {}
 
 -- Size: Source Id
@@ -570,12 +619,14 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.source_id.dissect = functi
 
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: The reason why the request was rejected.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.status = {}
 
 -- Size: Status
@@ -634,12 +685,15 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.status.dissect = function(
 
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The ID (from the Symbol Index msg) of the symbol for which a refresh is requested.
+-- To request a refresh for all symbols in the specified channel, set this field to 0.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index = {}
 
 -- Size: Symbol Index
@@ -660,7 +714,7 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.dissect = fun
   local value = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.parse(range)
   local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
@@ -670,7 +724,10 @@ end
 -- Dissect Nyse ArcaEquities IntegratedFeedRequest Pillar 2.5.g
 -----------------------------------------------------------------------
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: This message will be sent immediately via TCP/IP in response to the
+-- client's request for retransmission, refresh or Symbol Mapping messages.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_response_message = {}
 
 -- Size: Request Response Message
@@ -720,12 +777,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.request_response_message, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -734,7 +791,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.request_response_message.d
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -752,7 +811,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_payload.dissect = f
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Pillar message header
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_header = {}
 
 -- Size: Message Header
@@ -782,12 +843,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.message_header, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -796,7 +857,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.message_header.dissect = f
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Pillar message sent by the Request Server
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message = {}
 
 -- Display: Server Message
@@ -810,8 +873,8 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message.fields = fu
 
   -- Implicit Server Message Index
   if server_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.server_message_index, server_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.server_message_index, server_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -835,16 +898,16 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message.fields, bounded, offset, packet, parent, size_of_server_message, server_message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -860,7 +923,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_message.dissect = f
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was sent on the request channel
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.send_time = {}
 
 -- Size: Send Time
@@ -911,7 +976,7 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.send_time.dissect = functi
     -- The preference picks the field declared in its time base
     local field = omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.send_time_utc
     if nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.timestamp_format == 2 then field = omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -921,7 +986,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.send_time.dissect = functi
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Pillar common client tcp packet header
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.packet_header = {}
 
 -- Size: Packet Header
@@ -963,12 +1030,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.packet_header, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -977,7 +1044,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.packet_header.dissect = fu
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Pillar common client tcp packet sent by the Request Server
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1008,7 +1077,11 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_packet.dissect = fu
   return index
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
+-- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
+-- Request Controller.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -1046,12 +1119,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.refresh_request_message, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1060,7 +1133,10 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message.di
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
+-- Symbol Index Mapping messages for one or all symbols in a specified channel.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -1102,12 +1178,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1116,7 +1192,11 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_reque
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
+-- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
+-- client response is received, the connection will be closed.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -1142,12 +1222,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1156,7 +1236,11 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
+-- retransmission of the missed messages should send a Retransmission Request message via TCP to the
+-- Request Controller.
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -1198,12 +1282,12 @@ end
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1212,7 +1296,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_mes
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -1233,7 +1319,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_payload.dissect = f
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Pillar message sent by the client
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message = {}
 
 -- Display: Client Message
@@ -1247,8 +1335,8 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message.fields = fu
 
   -- Implicit Client Message Index
   if client_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.client_message_index, client_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.client_message_index, client_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1272,16 +1360,16 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message.fields, bounded, offset, packet, parent, size_of_client_message, client_message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1297,7 +1385,9 @@ nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_message.dissect = f
   end
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Pillar common client tcp packet sent by the client
+
 nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1456,9 +1546,9 @@ function omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.dissector(buf
         return length
       end
 
-      local protocol = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g, buffer(index, size), omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g, buffer(index, size), omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.description, "("..size.." Bytes)")
       nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -1493,9 +1583,9 @@ function omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.dissector(buf
       return length
     end
 
-    local protocol = parent:add(omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g, buffer(index, size), omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g, buffer(index, size), omi_nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.description, "("..size.." Bytes)")
     nyse_arcaequities_integratedfeedrequest_pillar_v2_5_g.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

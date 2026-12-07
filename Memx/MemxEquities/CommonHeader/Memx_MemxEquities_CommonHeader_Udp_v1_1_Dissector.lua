@@ -76,6 +76,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -92,7 +106,9 @@ end
 -- Memx MemxEquities CommonHeader Udp 1.1 Fields
 -----------------------------------------------------------------------
 
--- Header Length
+-- ***********************************************************************
+-- Header Length: Total bytes in this header
+
 memx_memxequities_commonheader_udp_v1_1.header_length = {}
 
 -- Size: Header Length
@@ -113,12 +129,14 @@ memx_memxequities_commonheader_udp_v1_1.header_length.dissect = function(buffer,
   local value = memx_memxequities_commonheader_udp_v1_1.header_length.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.header_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.header_length, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.header_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in this packet
+
 memx_memxequities_commonheader_udp_v1_1.message_count = {}
 
 -- Size: Message Count
@@ -139,12 +157,14 @@ memx_memxequities_commonheader_udp_v1_1.message_count.dissect = function(buffer,
   local value = memx_memxequities_commonheader_udp_v1_1.message_count.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_count, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Number of bytes in the following message
+
 memx_memxequities_commonheader_udp_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -165,12 +185,14 @@ memx_memxequities_commonheader_udp_v1_1.message_length.dissect = function(buffer
   local value = memx_memxequities_commonheader_udp_v1_1.message_length.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Type
+
 memx_memxequities_commonheader_udp_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -197,12 +219,14 @@ memx_memxequities_commonheader_udp_v1_1.message_type.dissect = function(buffer, 
   local value = memx_memxequities_commonheader_udp_v1_1.message_type.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
+
 memx_memxequities_commonheader_udp_v1_1.sbe_message = {}
 
 -- Display: Sbe Message
@@ -216,12 +240,14 @@ memx_memxequities_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, o
   local value = range:bytes():tohex(false, " ")
   local display = memx_memxequities_commonheader_udp_v1_1.sbe_message.display(value, packet, parent, size)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.sbe_message, range, range:raw(), display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.sbe_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Sequence Number
+
 memx_memxequities_commonheader_udp_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -242,12 +268,14 @@ memx_memxequities_commonheader_udp_v1_1.sequence_number.dissect = function(buffe
   local value = memx_memxequities_commonheader_udp_v1_1.sequence_number.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Session identifier
+
 memx_memxequities_commonheader_udp_v1_1.session_id = {}
 
 -- Size: Session Id
@@ -268,7 +296,7 @@ memx_memxequities_commonheader_udp_v1_1.session_id.dissect = function(buffer, of
   local value = memx_memxequities_commonheader_udp_v1_1.session_id.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.session_id, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.session_id, range, value, display)
 
   return offset + length, value
 end
@@ -278,7 +306,9 @@ end
 -- Dissect Memx MemxEquities CommonHeader Udp 1.1
 -----------------------------------------------------------------------
 
--- Message
+-- ***********************************************************************
+-- Message: Message List Element
+
 memx_memxequities_commonheader_udp_v1_1.message = {}
 
 -- Display: Message
@@ -292,8 +322,8 @@ memx_memxequities_commonheader_udp_v1_1.message.fields = function(buffer, offset
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -317,16 +347,16 @@ memx_memxequities_commonheader_udp_v1_1.message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(memx_memxequities_commonheader_udp_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_memx_memxequities_commonheader_udp_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_memx_memxequities_commonheader_udp_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = memx_memxequities_commonheader_udp_v1_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -342,7 +372,9 @@ memx_memxequities_commonheader_udp_v1_1.message.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Sequenced Message
+
 memx_memxequities_commonheader_udp_v1_1.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -390,12 +422,12 @@ end
 memx_memxequities_commonheader_udp_v1_1.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.sequenced_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_udp_v1_1.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_udp_v1_1.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -404,7 +436,9 @@ memx_memxequities_commonheader_udp_v1_1.sequenced_message.dissect = function(buf
   end
 end
 
--- Session Shutdown
+-- ***********************************************************************
+-- Session Shutdown: No further sequenced messages will be sent for this session
+
 memx_memxequities_commonheader_udp_v1_1.session_shutdown = {}
 
 -- Display: Session Shutdown
@@ -421,7 +455,9 @@ memx_memxequities_commonheader_udp_v1_1.session_shutdown.dissect = function(buff
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: The session is active; no data follows the header
+
 memx_memxequities_commonheader_udp_v1_1.heartbeat = {}
 
 -- Display: Heartbeat
@@ -438,7 +474,9 @@ memx_memxequities_commonheader_udp_v1_1.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- Sequenced Messages
+-- ***********************************************************************
+-- Sequenced Messages: Branch
+
 memx_memxequities_commonheader_udp_v1_1.sequenced_messages = {}
 
 -- Dispatch: Sequenced Messages
@@ -458,7 +496,9 @@ memx_memxequities_commonheader_udp_v1_1.sequenced_messages.dissect = function(bu
   return offset
 end
 
+-- ***********************************************************************
 -- Common Header
+
 memx_memxequities_commonheader_udp_v1_1.common_header = {}
 
 -- Size: Common Header
@@ -496,12 +536,12 @@ end
 memx_memxequities_commonheader_udp_v1_1.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1.fields.common_header, buffer(offset, 0))
     local index = memx_memxequities_commonheader_udp_v1_1.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_udp_v1_1.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -510,7 +550,9 @@ memx_memxequities_commonheader_udp_v1_1.common_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Datagram
+
 memx_memxequities_commonheader_udp_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -549,7 +591,7 @@ function omi_memx_memxequities_commonheader_udp_v1_1.dissector(buffer, packet, p
   packet.cols.protocol = omi_memx_memxequities_commonheader_udp_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_memx_memxequities_commonheader_udp_v1_1, buffer(), omi_memx_memxequities_commonheader_udp_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_memx_memxequities_commonheader_udp_v1_1, buffer(), omi_memx_memxequities_commonheader_udp_v1_1.description, "("..buffer:len().." Bytes)")
   return memx_memxequities_commonheader_udp_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

@@ -169,6 +169,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -188,7 +202,9 @@ end
 -- Cboe TitaniumConsolidated MulticastOneEquities CboeOne 1.4.16 Fields
 -----------------------------------------------------------------------
 
--- Adap Block Size
+-- ***********************************************************************
+-- Adap Block Size: Size of each ADAP Block message
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size = {}
 
 -- Size: Adap Block Size
@@ -209,12 +225,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.d
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block_size, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block_size, range, value, display)
 
   return offset + length, value
 end
 
--- Adap Blocks
+-- ***********************************************************************
+-- Adap Blocks: Number of ADAP Block message to follow
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks = {}
 
 -- Size: Adap Blocks
@@ -235,12 +253,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.disse
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_blocks, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_blocks, range, value, display)
 
   return offset + length, value
 end
 
--- Cboe Cumulative Executed Volume
+-- ***********************************************************************
+-- Cboe Cumulative Executed Volume: Cumulative number of shares traded today across all applicable
+-- Cboe books.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume = {}
 
 -- Size: Cboe Cumulative Executed Volume
@@ -261,12 +282,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_e
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.cboe_cumulative_executed_volume, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.cboe_cumulative_executed_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Closing Price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price = {}
 
 -- Size: Closing Price
@@ -293,12 +316,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.closing_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Price
+-- ***********************************************************************
+-- Consolidated Best Ask Price: Cboe Consolidated best ask price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price = {}
 
 -- Size: Consolidated Best Ask Price
@@ -325,12 +350,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_ask_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Ask Quantity
+-- ***********************************************************************
+-- Consolidated Best Ask Quantity: Cboe Consolidated number of sell-side shares available for this
+-- symbol.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity = {}
 
 -- Size: Consolidated Best Ask Quantity
@@ -351,12 +379,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_ask_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Price
+-- ***********************************************************************
+-- Consolidated Best Bid Price: Cboe Consolidated best bid price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price = {}
 
 -- Size: Consolidated Best Bid Price
@@ -383,12 +413,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_bid_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Bid Quantity
+-- ***********************************************************************
+-- Consolidated Best Bid Quantity: Cboe Consolidated number of buy-side shares available for this
+-- symbol.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity = {}
 
 -- Size: Consolidated Best Bid Quantity
@@ -409,12 +442,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_bid_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Best Quote Price
+-- ***********************************************************************
+-- Consolidated Best Quote Price: Cboe Consolidated best price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price = {}
 
 -- Size: Consolidated Best Quote Price
@@ -441,12 +476,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_quote_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_quote_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Quote Quantity
+-- ***********************************************************************
+-- Consolidated Quote Quantity: Cboe Consolidated number of shares available for this symbol.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity = {}
 
 -- Size: Consolidated Quote Quantity
@@ -467,12 +504,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quot
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_quote_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_quote_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Data Source
+-- ***********************************************************************
+-- Data Source: C=CTA U=UTP
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source = {}
 
 -- Size: Data Source
@@ -498,12 +537,16 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.disse
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.data_source, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.data_source, range, value, display)
 
   return offset + length, value
 end
 
--- First Regular Hours Trade Price
+-- ***********************************************************************
+-- First Regular Hours Trade Price: Represents the first eligible regular-hours SIP trade. Uses the
+-- applicable CTA or UTP market-center designation. Coexists with all existing Opening Price
+-- messages. Excludes trades with SIP sale condition C, B, H, I, M, N, Q, R, T, U, V, 7, or 8.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price = {}
 
 -- Size: First Regular Hours Trade Price
@@ -530,12 +573,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hou
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.first_regular_hours_trade_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.first_regular_hours_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest trade price of the day.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price = {}
 
 -- Size: High Price
@@ -562,12 +607,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.dissec
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.high_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last trade price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price = {}
 
 -- Size: Last Price
@@ -594,12 +641,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.dissec
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Quantity
+-- ***********************************************************************
+-- Last Quantity: Last trade quantity.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity = {}
 
 -- Size: Last Quantity
@@ -620,12 +669,16 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_quantity, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Timestamp
+-- ***********************************************************************
+-- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
+-- information for this symbol in the Cboe One server's cache. Encoded as the number of nanoseconds
+-- since midnight (effective 11/02/26, since epoch).
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp = {}
 
 -- Size: Last Update Timestamp
@@ -646,12 +699,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_times
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length = {}
 
 -- Size: Length
@@ -672,12 +728,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.dissect = 
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest trade price of the day.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price = {}
 
 -- Size: Low Price
@@ -704,12 +762,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.dissect
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.low_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center
+-- ***********************************************************************
+-- Market Center: * = All Cboe Markets for this feed Y=BYX Z=BZX A=EDGA X=EDGX
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center = {}
 
 -- Size: Market Center
@@ -740,12 +800,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Execution Id
+-- ***********************************************************************
+-- Market Center Execution Id: Market center specific execution identifier of this Execution.
+-- Execution ID is also referenced in the Trade Break message.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id = {}
 
 -- Size: Market Center Execution Id
@@ -766,12 +829,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_exe
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center_execution_id, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center_execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status
+-- ***********************************************************************
+-- Market Status: N=Normal E=Excluded from Symbol Summary and ADAP updates I=Incomplete
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status = {}
 
 -- Size: Market Status
@@ -798,12 +863,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count = {}
 
 -- Size: Message Count
@@ -824,12 +891,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length = {}
 
 -- Size: Message Length
@@ -850,12 +919,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.di
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type = {}
 
 -- Size: Message Type
@@ -910,12 +981,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.diss
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- National Cumulative Volume
+-- ***********************************************************************
+-- National Cumulative Volume: Cumulative number of shares traded today as reported to the CTA and
+-- UTP SIPs.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume = {}
 
 -- Size: National Cumulative Volume
@@ -942,12 +1016,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulati
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_cumulative_volume, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_cumulative_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: O=Price is the Opening price C=Price is the Closing price F=First Regular
+-- Hours Trade (effective 11/30/26)
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -974,12 +1051,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indica
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Opening Price. 0 if the system has not received an opening price for the security.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price = {}
 
 -- Size: Opening Price
@@ -1006,12 +1085,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.opening_price, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Opening/Closing Price.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long = {}
 
 -- Size: Price Long
@@ -1038,12 +1119,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.dissec
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Price level to add/update for Market Center's ADAP book.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short = {}
 
 -- Size: Price Short
@@ -1070,12 +1153,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.disse
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Quantity of shares at this price level in the Market Center's ADAP book. A value
+-- of zero implies deletion of this ADAP level.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long = {}
 
 -- Size: Quantity Long
@@ -1096,12 +1182,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.dis
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Quantity of shares at this price level in the Market Center's ADAP book. A value
+-- of zero implies deletion of this ADAP level.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short = {}
 
 -- Size: Quantity Short
@@ -1122,12 +1211,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.di
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: 0=No price test in effect 1=Reg SHO price test restriction in effect
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -1153,12 +1244,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.di
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1179,12 +1272,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.dissec
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Price Improvement
+-- ***********************************************************************
+-- Retail Price Improvement: B=Buy Side RPI S=Sell Side RPI A=Buy & Sell RPI N=No RPI
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement = {}
 
 -- Size: Retail Price Improvement
@@ -1212,12 +1307,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_impr
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.retail_price_improvement, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.retail_price_improvement, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence = {}
 
 -- Size: Sequence
@@ -1238,12 +1335,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.dissect 
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Indicator
+-- ***********************************************************************
+-- Session Indicator: R=Regular trading session P=Pre- or post-market session
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator = {}
 
 -- Size: Session Indicator
@@ -1269,12 +1368,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.session_indicator, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.session_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: B=Buy Side S=Sell Side
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side = {}
 
 -- Size: Side
@@ -1300,12 +1401,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.dissect = fu
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: B=Buy Side S=Sell Side
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1331,12 +1434,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.di
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.symbol = {}
 
 -- Size: Symbol
@@ -1354,12 +1459,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.symbol.dissect = 
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of when the Market Status changed for the specified Market Center. Encoded
+-- as the number of nanoseconds since midnight (effective 11/02/26, since epoch).
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp = {}
 
 -- Size: Timestamp
@@ -1380,12 +1488,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.dissect
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: A=Accepting Orders for Queuing H=Halted Q=Quote-Only S=Exchange Specific
+-- Suspension T=Trading
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status = {}
 
 -- Size: Trading Status
@@ -1414,12 +1525,15 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.di
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the trade occurred on the specified Market Center. Encoded as the
+-- number of nanoseconds since midnight (effective 11/02/26, since epoch).
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time = {}
 
 -- Size: Transaction Time
@@ -1440,12 +1554,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit = {}
 
 -- Size: Unit
@@ -1466,7 +1582,7 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.dissect = fu
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -1476,7 +1592,10 @@ end
 -- Dissect Cboe TitaniumConsolidated MulticastOneEquities CboeOne 1.4.16
 -----------------------------------------------------------------------
 
--- Fractional End Of Day Summary Message
+-- ***********************************************************************
+-- Fractional End Of Day Summary Message: The Fractional End of Day Summary message is used to give
+-- a consolidated, high-level overview of a security for the day.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_end_of_day_summary_message = {}
 
 -- Size: Fractional End Of Day Summary Message
@@ -1534,12 +1653,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_end_of_day_summary_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1548,7 +1667,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_end_of
   end
 end
 
--- Opening Closing Price Message
+-- ***********************************************************************
+-- Opening Closing Price Message: The Opening/Closing Price message is used to indicate the Opening
+-- or Closing price of a security on any of the Cboe markets and the primary listing market.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_closing_price_message = {}
 
 -- Size: Opening Closing Price Message
@@ -1590,12 +1712,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.opening_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.opening_closing_price_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1604,7 +1726,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_closing_p
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a security on a Cboe exchange.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1646,12 +1771,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1660,7 +1785,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status_me
   end
 end
 
+-- ***********************************************************************
 -- Fractional Trade Break Flags
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags = {}
 
 -- Size: Fractional Trade Break Flags
@@ -1685,10 +1812,10 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.bits = function(range, value, packet, parent)
 
   -- Sip Volume Status: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.sip_volume_status, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.sip_volume_status, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_7, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_7, range, value)
 end
 
 -- Dissect: Fractional Trade Break Flags
@@ -1697,7 +1824,7 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   local range = buffer(offset, size)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_break_flags, range, display)
+  local element = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_break_flags, range, display)
 
   if show.structs then
     cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.bits(range, value, packet, element)
@@ -1706,7 +1833,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   return offset + size, value
 end
 
--- Fractional Trade Break Message
+-- ***********************************************************************
+-- Fractional Trade Break Message: The Fractional Trade Break message is sent whenever an execution
+-- on a Cboe exchange is broken.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_message = {}
 
 -- Size: Fractional Trade Break Message
@@ -1756,12 +1886,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_break_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1770,7 +1900,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   end
 end
 
+-- ***********************************************************************
 -- Fractional Trade Flags
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags = {}
 
 -- Size: Fractional Trade Flags
@@ -1799,13 +1931,13 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.bits = function(range, value, packet, parent)
 
   -- National Volume Status: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_volume_status, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_volume_status, range, value)
 
   -- Last Sale Eligible: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_sale_eligible, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_sale_eligible, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_6, range, value)
 end
 
 -- Dissect: Fractional Trade Flags
@@ -1814,7 +1946,7 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   local range = buffer(offset, size)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_flags, range, display)
+  local element = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_flags, range, display)
 
   if show.structs then
     cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.bits(range, value, packet, element)
@@ -1823,7 +1955,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   return offset + size, value
 end
 
--- Fractional Trade Message
+-- ***********************************************************************
+-- Fractional Trade Message: Fractional Trade messages are sent when an order is executed in whole
+-- or in part on a Cboe exchange.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_message = {}
 
 -- Size: Fractional Trade Message
@@ -1881,12 +2016,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1895,7 +2030,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
   end
 end
 
--- Rpi Message
+-- ***********************************************************************
+-- Rpi Message: The Retail Price Improvement (RPI) message is a retail liquidity indicator that
+-- includes symbol and side, but not price and size.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.rpi_message = {}
 
 -- Size: Rpi Message
@@ -1933,12 +2071,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.rpi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.rpi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.rpi_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.rpi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.rpi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1947,7 +2085,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.rpi_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Long Update Adap Block
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.long_update_adap_block = {}
 
 -- Size: Long Update Adap Block
@@ -1985,12 +2125,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.long_update_adap_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.long_update_adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.long_update_adap_block, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.long_update_adap_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.long_update_adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1999,7 +2139,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.long_update_adap_
   end
 end
 
+-- ***********************************************************************
 -- Short Update Adap Block
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.short_update_adap_block = {}
 
 -- Size: Short Update Adap Block
@@ -2037,12 +2179,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.short_update_adap_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.short_update_adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.short_update_adap_block, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.short_update_adap_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.short_update_adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2051,7 +2193,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.short_update_adap
   end
 end
 
--- Adap Update
+-- ***********************************************************************
+-- Adap Update: Branch
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_update = {}
 
 -- Dispatch: Adap Update
@@ -2070,7 +2214,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_update.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Adap Block
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block = {}
 
 -- Size of Adap Block: not written, it needs Adap Block Size passed down from Adap Message
@@ -2086,8 +2232,8 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block.fields
 
   -- Implicit Adap Block Index
   if adap_block_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block_index, adap_block_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block_index, adap_block_index)
+    tree.set_generated(iteration)
   end
 
   -- Adap Update: Runtime Type with 2 branches
@@ -2100,15 +2246,15 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block.dissect = function(buffer, offset, packet, parent, adap_block_index, adap_block_size)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block.fields(buffer, offset, packet, parent, adap_block_index, adap_block_size)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2117,7 +2263,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block.dissec
   end
 end
 
+-- ***********************************************************************
 -- Adap Flags
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags = {}
 
 -- Size: Adap Flags
@@ -2150,16 +2298,16 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.bits = function(range, value, packet, parent)
 
   -- Clear Adap: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.clear_adap, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.clear_adap, range, value)
 
   -- Adap Complete: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_complete, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_complete, range, value)
 
   -- Short Long Blocks: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.short_long_blocks, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.short_long_blocks, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_5, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_5, range, value)
 end
 
 -- Dissect: Adap Flags
@@ -2168,7 +2316,7 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.dissec
   local range = buffer(offset, size)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_flags, range, display)
+  local element = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_flags, range, display)
 
   if show.structs then
     cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.bits(range, value, packet, element)
@@ -2177,7 +2325,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.dissec
   return offset + size, value
 end
 
--- Adap Message
+-- ***********************************************************************
+-- Adap Message: Each ADAP message delivers one or more updates for a Symbol's ADAP book. Each ADAP
+-- message contains one or more ADAP Block messages.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_message = {}
 
 -- Calculate size of: Adap Message
@@ -2243,12 +2394,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2257,7 +2408,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_message.diss
   end
 end
 
--- Cboe Market Status Message
+-- ***********************************************************************
+-- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
+-- the status of a market.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_market_status_message = {}
 
 -- Size: Cboe Market Status Message
@@ -2295,12 +2449,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.cboe_market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.cboe_market_status_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2309,7 +2463,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_market_statu
   end
 end
 
--- Best Quote Update Message
+-- ***********************************************************************
+-- Best Quote Update Message: The Best Quote Update message is used to update one side of the Cboe
+-- consolidated quote information for a symbol.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.best_quote_update_message = {}
 
 -- Size: Best Quote Update Message
@@ -2351,12 +2508,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.best_quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.best_quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.best_quote_update_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.best_quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.best_quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2365,7 +2522,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.best_quote_update
   end
 end
 
+-- ***********************************************************************
 -- Fractional Symbol Summary Flags
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags = {}
 
 -- Size: Fractional Symbol Summary Flags
@@ -2390,10 +2549,10 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.bits = function(range, value, packet, parent)
 
   -- National Volume Status: 1 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_volume_status, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.national_volume_status, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_7, range, value)
+  tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unused_7, range, value)
 end
 
 -- Dissect: Fractional Symbol Summary Flags
@@ -2402,7 +2561,7 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol
   local range = buffer(offset, size)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_symbol_summary_flags, range, display)
+  local element = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_symbol_summary_flags, range, display)
 
   if show.structs then
     cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.bits(range, value, packet, element)
@@ -2411,7 +2570,11 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol
   return offset + size, value
 end
 
--- Fractional Symbol Summary Message
+-- ***********************************************************************
+-- Fractional Symbol Summary Message: The Fractional Symbol Summary message delivers the Cboe
+-- consolidated best bid/offer and total executed volume across all applicable Cboe One US
+-- Exchanges.
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_message = {}
 
 -- Size: Fractional Symbol Summary Message
@@ -2469,12 +2632,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_symbol_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_symbol_summary_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2483,7 +2646,10 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol
   end
 end
 
--- Clear Quote Message
+-- ***********************************************************************
+-- Clear Quote Message: The Clear Quote message instructs feed recipients to clear all quotes and
+-- Summary and/or ADAP information for the specified symbol on the specified market(s).
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.clear_quote_message = {}
 
 -- Size: Clear Quote Message
@@ -2517,12 +2683,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.clear_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.clear_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.clear_quote_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.clear_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.clear_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2531,7 +2697,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.clear_quote_messa
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.payload = {}
 
 -- Dissect: Payload
@@ -2584,7 +2752,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.payload.dissect =
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_header = {}
 
 -- Size: Message Header
@@ -2614,12 +2784,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2628,7 +2798,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_header.di
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message = {}
 
 -- Read runtime size of: Message
@@ -2652,14 +2824,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message.fields = 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_sequence_number, UInt64.new(cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2681,11 +2853,11 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message, buffer(offset, 0))
     local current = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2696,7 +2868,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message.dissect =
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2713,7 +2887,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.heartbeat.dissect
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.messages = {}
 
 -- Dispatch: Messages
@@ -2739,7 +2915,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.messages.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_header = {}
 
 -- Size: Packet Header
@@ -2780,12 +2958,12 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.packet_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2794,7 +2972,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet_header.dis
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet = {}
 
 -- Verify required size of Udp packet
@@ -2833,7 +3013,7 @@ function omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.diss
   packet.cols.protocol = omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16, buffer(), omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16, buffer(), omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.description, "("..buffer:len().." Bytes)")
   return cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.packet.dissect(buffer, packet, protocol)
 end
 

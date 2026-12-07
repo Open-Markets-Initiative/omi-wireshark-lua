@@ -96,10 +96,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Iex IexEquities IexTpHeader Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the stream of bytes sequenced messages
+
 iex_iexequities_iextpheader_udp_v1_0.channel_id = {}
 
 -- Size: Channel Id
@@ -120,12 +136,14 @@ iex_iexequities_iextpheader_udp_v1_0.channel_id.dissect = function(buffer, offse
   local value = iex_iexequities_iextpheader_udp_v1_0.channel_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.channel_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- First Message Sequence Number
+-- ***********************************************************************
+-- First Message Sequence Number: Sequence of the first message in the segment
+
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number = {}
 
 -- Size: First Message Sequence Number
@@ -146,12 +164,14 @@ iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.dissect = fun
   local value = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in the payload
+
 iex_iexequities_iextpheader_udp_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -172,12 +192,14 @@ iex_iexequities_iextpheader_udp_v1_0.message_count.dissect = function(buffer, of
   local value = iex_iexequities_iextpheader_udp_v1_0.message_count.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Raw message bytes
+
 iex_iexequities_iextpheader_udp_v1_0.message_data = {}
 
 -- Display: Message Data
@@ -191,12 +213,14 @@ iex_iexequities_iextpheader_udp_v1_0.message_data.dissect = function(buffer, off
   local value = range:bytes():tohex(false, " ")
   local display = iex_iexequities_iextpheader_udp_v1_0.message_data.display(value, packet, parent, size)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_data, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message
+
 iex_iexequities_iextpheader_udp_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -217,12 +241,14 @@ iex_iexequities_iextpheader_udp_v1_0.message_length.dissect = function(buffer, o
   local value = iex_iexequities_iextpheader_udp_v1_0.message_length.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Protocol Id
+-- ***********************************************************************
+-- Message Protocol Id: Unique identifier of the higher layer protocol
+
 iex_iexequities_iextpheader_udp_v1_0.message_protocol_id = {}
 
 -- Size: Message Protocol Id
@@ -243,12 +269,14 @@ iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.dissect = function(buff
   local value = iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_protocol_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_protocol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 iex_iexequities_iextpheader_udp_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -269,12 +297,14 @@ iex_iexequities_iextpheader_udp_v1_0.message_type.dissect = function(buffer, off
   local value = iex_iexequities_iextpheader_udp_v1_0.message_type.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Payload Length
+-- ***********************************************************************
+-- Payload Length: Byte length of the payload
+
 iex_iexequities_iextpheader_udp_v1_0.payload_length = {}
 
 -- Size: Payload Length
@@ -295,12 +325,14 @@ iex_iexequities_iextpheader_udp_v1_0.payload_length.dissect = function(buffer, o
   local value = iex_iexequities_iextpheader_udp_v1_0.payload_length.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.payload_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.payload_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.payload_length, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved byte
+
 iex_iexequities_iextpheader_udp_v1_0.reserved = {}
 
 -- Size: Reserved
@@ -321,12 +353,14 @@ iex_iexequities_iextpheader_udp_v1_0.reserved.dissect = function(buffer, offset,
   local value = iex_iexequities_iextpheader_udp_v1_0.reserved.parse(range):tohex(false, " ")
   local display = iex_iexequities_iextpheader_udp_v1_0.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time of segment
+
 iex_iexequities_iextpheader_udp_v1_0.send_time = {}
 
 -- Size: Send Time
@@ -347,12 +381,14 @@ iex_iexequities_iextpheader_udp_v1_0.send_time.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Identifies the session
+
 iex_iexequities_iextpheader_udp_v1_0.session_id = {}
 
 -- Size: Session Id
@@ -373,12 +409,14 @@ iex_iexequities_iextpheader_udp_v1_0.session_id.dissect = function(buffer, offse
   local value = iex_iexequities_iextpheader_udp_v1_0.session_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.session_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Offset
+-- ***********************************************************************
+-- Stream Offset: Byte offset of the data stream
+
 iex_iexequities_iextpheader_udp_v1_0.stream_offset = {}
 
 -- Size: Stream Offset
@@ -399,12 +437,14 @@ iex_iexequities_iextpheader_udp_v1_0.stream_offset.dissect = function(buffer, of
   local value = iex_iexequities_iextpheader_udp_v1_0.stream_offset.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.stream_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of transport specification
+
 iex_iexequities_iextpheader_udp_v1_0.version = {}
 
 -- Size: Version
@@ -425,7 +465,7 @@ iex_iexequities_iextpheader_udp_v1_0.version.dissect = function(buffer, offset, 
   local value = iex_iexequities_iextpheader_udp_v1_0.version.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -435,7 +475,9 @@ end
 -- Dissect Iex IexEquities IexTpHeader Udp 1.0
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: IexTp message header
+
 iex_iexequities_iextpheader_udp_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -465,12 +507,12 @@ end
 iex_iexequities_iextpheader_udp_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_header, buffer(offset, 0))
     local index = iex_iexequities_iextpheader_udp_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_iextpheader_udp_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -479,7 +521,9 @@ iex_iexequities_iextpheader_udp_v1_0.message_header.dissect = function(buffer, o
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: IexTp message
+
 iex_iexequities_iextpheader_udp_v1_0.message = {}
 
 -- Read runtime size of: Message
@@ -503,8 +547,8 @@ iex_iexequities_iextpheader_udp_v1_0.message.fields = function(buffer, offset, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -529,11 +573,11 @@ iex_iexequities_iextpheader_udp_v1_0.message.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.message, buffer(offset, 0))
     local current = iex_iexequities_iextpheader_udp_v1_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = iex_iexequities_iextpheader_udp_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -544,7 +588,9 @@ iex_iexequities_iextpheader_udp_v1_0.message.dissect = function(buffer, offset, 
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: IexTp heartbeat packet
+
 iex_iexequities_iextpheader_udp_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -561,7 +607,9 @@ iex_iexequities_iextpheader_udp_v1_0.heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 iex_iexequities_iextpheader_udp_v1_0.messages = {}
 
 -- Dispatch: Messages
@@ -590,7 +638,9 @@ iex_iexequities_iextpheader_udp_v1_0.messages.dissect = function(buffer, offset,
   end
 end
 
--- Iextp Header
+-- ***********************************************************************
+-- Iextp Header: IexTp packet header
+
 iex_iexequities_iextpheader_udp_v1_0.iextp_header = {}
 
 -- Size: Iextp Header
@@ -656,12 +706,12 @@ end
 iex_iexequities_iextpheader_udp_v1_0.iextp_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.iextp_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0.fields.iextp_header, buffer(offset, 0))
     local index = iex_iexequities_iextpheader_udp_v1_0.iextp_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_iextpheader_udp_v1_0.iextp_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -670,7 +720,9 @@ iex_iexequities_iextpheader_udp_v1_0.iextp_header.dissect = function(buffer, off
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: IexTp Udp Packet
+
 iex_iexequities_iextpheader_udp_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -709,7 +761,7 @@ function omi_iex_iexequities_iextpheader_udp_v1_0.dissector(buffer, packet, pare
   packet.cols.protocol = omi_iex_iexequities_iextpheader_udp_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexequities_iextpheader_udp_v1_0, buffer(), omi_iex_iexequities_iextpheader_udp_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexequities_iextpheader_udp_v1_0, buffer(), omi_iex_iexequities_iextpheader_udp_v1_0.description, "("..buffer:len().." Bytes)")
   return iex_iexequities_iextpheader_udp_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

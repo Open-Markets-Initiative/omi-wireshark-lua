@@ -227,6 +227,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -319,7 +333,10 @@ end
 -- Jpx OseDerivatives GeniumInet Glimpse 2.2 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -339,25 +356,27 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_sequence_number.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_session = {}
 
 -- Size: Accepted Session
@@ -375,12 +394,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_session.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Available Ask Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Ask Quantity At Equilibrium Price: Total ask order quantity at the EP is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium_price = {}
 
 -- Size: Available Ask Quantity At Equilibrium Price
@@ -401,12 +422,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Available Bid Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Bid Quantity At Equilibrium Price: Total bid order quantity at the EP is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium_price = {}
 
 -- Size: Available Bid Quantity At Equilibrium Price
@@ -427,12 +450,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Fixed at 0
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -453,12 +478,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size.dissect = function(buf
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -487,12 +514,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type.dissect = function
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Combination Order Book Id
+-- ***********************************************************************
+-- Combination Order Book Id: A series ID of Combination trading instrument is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id = {}
 
 -- Size: Combination Order Book Id
@@ -513,12 +542,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id.dissect = f
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.combination_order_book_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.combination_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: In the case of a combination series execution a combo group ID is set, otherwise
+-- 0 is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -539,12 +571,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.combo_group_id.dissect = function(buf
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.combo_group_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.debug_text = {}
 
 -- Display: Debug Text
@@ -558,12 +592,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.debug_text.dissect = function(buffer,
   local value = range:string()
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.debug_text, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: The EP is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -589,12 +625,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect = function(
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: An event code is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.event_code = {}
 
 -- Size: Event Code
@@ -620,12 +658,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.event_code.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.event_code.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.event_code, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: An executed quantity is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -646,12 +686,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity.dissect = function(
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date = {}
 
 -- Size: Expiration Date
@@ -675,12 +717,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.dissect = function(bu
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: A product type is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product = {}
 
 -- Size: Financial Product
@@ -707,12 +751,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product.dissect = function(
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.financial_product, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Order Book Id
+-- ***********************************************************************
+-- Leg Order Book Id: Series ID of the leg is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id = {}
 
 -- Size: Leg Order Book Id
@@ -733,12 +779,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id.dissect = function(
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_order_book_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Ratio of leg is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -759,12 +807,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio.dissect = function(buffer, 
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The buy or sell side of Leg is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side = {}
 
 -- Size: Leg Side
@@ -790,12 +840,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_side, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: A 9-digit code is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.long_name = {}
 
 -- Size: Long Name
@@ -813,12 +865,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.long_name.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.long_name, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Fixed at 2
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type = {}
 
 -- Size: Lot Type
@@ -839,12 +893,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.lot_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: An ExecutionEventNumber is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.match_id = {}
 
 -- Size: Match Id
@@ -865,12 +921,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.match_id.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.match_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.match_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: A timestamp is set in nanoseconds
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -891,12 +949,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.dissect = function(buffer
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Fixed at 0
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value = {}
 
 -- Size: Nominal Value
@@ -917,12 +977,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.dissect = function(buff
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Nominal Value
+-- ***********************************************************************
+-- Number Of Decimals In Nominal Value: Fixed at 0
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -956,12 +1018,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.d
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: The decimal value for a trading instrument is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -982,12 +1046,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price.dissect =
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Strike Price
+-- ***********************************************************************
+-- Number Of Decimals In Strike Price: Number of decimals in strike price is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price = {}
 
 -- Size: Number Of Decimals In Strike Price
@@ -1021,12 +1087,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.di
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_strike_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: 0 is set for Normal Series; number of legs is set for combination series
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1047,12 +1115,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs.dissect = function(buf
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred At Cross
+-- ***********************************************************************
+-- Occurred At Cross: Identification flag for auction
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
@@ -1078,12 +1148,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross.dissect = function(
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.occurred_at_cross, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.occurred_at_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Fixed at 0
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -1104,12 +1176,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Item not used
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes = {}
 
 -- Size: Order Attributes
@@ -1130,12 +1204,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes.dissect = function(b
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_attributes, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_attributes, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: A series ID is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1153,7 +1229,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup = function(buffe
 
   if not show.records then
     jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current = nil
-    parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
+    tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
 
     return offset + length, value
   end
@@ -1169,12 +1245,12 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup = function(buffe
   -- A key with no record clears the last one, so nothing reads another key's values
   jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current = record
 
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
 
   if record ~= nil then
     if record.number_of_decimals_in_price ~= nil then
-      local entry_number_of_decimals_in_price = field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
-      entry_number_of_decimals_in_price:set_generated()
+      local entry_number_of_decimals_in_price = tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
+      tree.set_generated(entry_number_of_decimals_in_price)
     end
   end
 
@@ -1193,12 +1269,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect = function(buff
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Position
+-- ***********************************************************************
+-- Order Book Position: Order priority is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position = {}
 
 -- Size: Order Book Position
@@ -1219,12 +1297,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position.dissect = functio
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_position, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_position, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: An order number is set, unique for each order book and sell/buy side
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_id = {}
 
 -- Size: Order Id
@@ -1245,12 +1325,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length = {}
 
 -- Size: Packet Length
@@ -1271,12 +1353,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length.dissect = function(buff
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.packet_length, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.password = {}
 
 -- Size: Password
@@ -1294,12 +1378,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.password.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.password, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: A new order price is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.price = {}
 
 -- Size: Price
@@ -1325,12 +1411,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect = function(buffer, offs
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: The smallest value within the price range to which the applicable order price applies
+-- is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.price_from = {}
 
 -- Size: Price From
@@ -1356,12 +1445,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect = function(buffer,
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: The largest value within the price range to which the applicable order price applies is
+-- set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.price_to = {}
 
 -- Size: Price To
@@ -1387,12 +1479,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Item not used
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.printable = {}
 
 -- Size: Printable
@@ -1413,12 +1507,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.printable.dissect = function(buffer, 
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.printable.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.printable, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Distinction of Put or Call is set; if the case is futures or combination series, 0
+-- is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1445,12 +1542,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call.dissect = function(buffer
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: A new order quantity is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.quantity = {}
 
 -- Size: Quantity
@@ -1471,12 +1570,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.quantity.dissect = function(buffer, o
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.quantity, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1502,12 +1603,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code.dissect = function
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1527,25 +1631,28 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.requested_sequence_number.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.requested_session = {}
 
 -- Size: Requested Session
@@ -1563,12 +1670,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.requested_session.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_session, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved item
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1589,12 +1698,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12.dissect = function(buffer
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 A
+-- ***********************************************************************
+-- Reserved 4 A: Reserved item, if any value is set ignore it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a = {}
 
 -- Size: Reserved 4 A
@@ -1615,12 +1726,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_4_a, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_4_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 B
+-- ***********************************************************************
+-- Reserved 4 B: Reserved item, if any value is set ignore it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b = {}
 
 -- Size: Reserved 4 B
@@ -1641,12 +1754,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_4_b, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_4_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7 A
+-- ***********************************************************************
+-- Reserved 7 A: Reserved item, fixed to space
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a = {}
 
 -- Size: Reserved 7 A
@@ -1667,12 +1782,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_7_a, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_7_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7 B
+-- ***********************************************************************
+-- Reserved 7 B: Reserved item, fixed to space
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b = {}
 
 -- Size: Reserved 7 B
@@ -1693,12 +1810,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_7_b, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_7_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8 A
+-- ***********************************************************************
+-- Reserved 8 A: Reserved item, if any value is set ignore it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a = {}
 
 -- Size: Reserved 8 A
@@ -1719,12 +1838,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_8_a, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_8_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8 B
+-- ***********************************************************************
+-- Reserved 8 B: Reserved item, if any value is set ignore it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b = {}
 
 -- Size: Reserved 8 B
@@ -1745,12 +1866,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_8_b, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.reserved_8_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Fixed at 1
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1771,12 +1894,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size.dissect = function(buf
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: UNIX time, the time elapsed since January 1 1970 00:00:00 GMT
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.second = {}
 
 -- Size: Second
@@ -1793,8 +1918,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.second.generated = function(value, ra
   -- The preference picks the field declared in its time base
   local field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second
   if jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format == 3 then field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1809,12 +1934,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.second.dissect = function(buffer, off
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: The sequence number of the multicast data to be received just after snapshot data is
+-- received
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.sequence = {}
 
 -- Size: Sequence
@@ -1832,12 +1960,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequence.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequence, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1873,12 +2003,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type.dissect = func
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1908,12 +2040,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type.dissect = function
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Sell or Buy is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.side = {}
 
 -- Size: Side
@@ -1939,12 +2073,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect = function(buffer, offse
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.side.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.side, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Status data is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.state_name = {}
 
 -- Size: State Name
@@ -1962,12 +2098,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.state_name.dissect = function(buffer,
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.state_name, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price is set; if the case is futures, 0 is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price = {}
 
 -- Size: Strike Price
@@ -1993,12 +2131,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.dissect = function(buffe
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: A series name is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.symbol = {}
 
 -- Size: Symbol
@@ -2016,12 +2156,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: A tick size that is between the values in Price From and Price to is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size = {}
 
 -- Size: Tick Size
@@ -2042,12 +2184,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size.dissect = function(buffer, 
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.tick_size, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: An execution price is set
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price = {}
 
 -- Size: Trade Price
@@ -2073,12 +2217,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.dissect = function(buffer
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: A trading currency is set, fixed at JPY
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.trading_currency = {}
 
 -- Size: Trading Currency
@@ -2096,12 +2242,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trading_currency.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Order Book Id
+-- ***********************************************************************
+-- Underlying Order Book Id: The underlying code is set; 0 is set for combination series
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id = {}
 
 -- Size: Underlying Order Book Id
@@ -2122,12 +2270,15 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id.dissect = fu
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.underlying_order_book_id, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.underlying_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2141,12 +2292,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message.dissect = functio
   local value = range:bytes():tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2167,12 +2320,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type.dissect = fu
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type.parse(range)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.username = {}
 
 -- Size: Username
@@ -2190,12 +2345,14 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.username, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Equilibrium Price
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price = {}
 
 -- Display: Scaled Equilibrium Price
@@ -2210,23 +2367,23 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.composite = 
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
     local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.display(mantissa)
 
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.number_of_decimals_in_price)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.display(value)
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2243,7 +2400,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.dissect = fu
   return jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp = {}
 
 -- Translate: Timestamp
@@ -2268,12 +2427,12 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.composite = function(buffer
   local nanoseconds = range:uint()
   local value = jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.translate(nanoseconds, stored_second)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.timestamp, range, value, display)
 
   jpx_osederivatives_geniuminet_glimpse_v2_2.second.generated(stored_second, range, packet, parent)
 
   display = jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.display(nanoseconds)
-  parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2291,7 +2450,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect = function(buffer, 
   return jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Nominal Value
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value = {}
 
 -- Display: Scaled Nominal Value
@@ -2347,18 +2508,20 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.dissect = functi
     display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_nominal_value, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_nominal_value, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nominal_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nominal_value, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_nominal_value_entry = field_tree:add("Number Of Decimals In Nominal Value: " .. tostring(number_of_decimals_in_nominal_value))
-  number_of_decimals_in_nominal_value_entry:set_generated()
+  local number_of_decimals_in_nominal_value_entry = tree.add(field_tree, "Number Of Decimals In Nominal Value: " .. tostring(number_of_decimals_in_nominal_value))
+  tree.set_generated(number_of_decimals_in_nominal_value_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price = {}
 
 -- Display: Scaled Price
@@ -2373,23 +2536,23 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.composite = function(buf
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
     local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price.display(mantissa)
 
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.number_of_decimals_in_price)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.display(value)
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2406,7 +2569,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.dissect = function(buffe
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price From
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from = {}
 
 -- Display: Scaled Price From
@@ -2421,23 +2586,23 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.composite = functio
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
     local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.display(mantissa)
 
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.number_of_decimals_in_price)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.display(value)
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2454,7 +2619,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.dissect = function(
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price To
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to = {}
 
 -- Display: Scaled Price To
@@ -2469,23 +2636,23 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.composite = function(
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
     local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.display(mantissa)
 
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.number_of_decimals_in_price)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.display(value)
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2502,7 +2669,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.dissect = function(bu
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -2523,8 +2692,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.dissect = functio
   local number_of_decimals_in_strike_price = buffer(offset + length + jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.size, jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.size):uint()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(mantissa))
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(mantissa))
 
     return offset + length, 0/0
   end
@@ -2566,18 +2735,20 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.dissect = functio
     display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_strike_price_entry = field_tree:add("Number Of Decimals In Strike Price: " .. tostring(number_of_decimals_in_strike_price))
-  number_of_decimals_in_strike_price_entry:set_generated()
+  local number_of_decimals_in_strike_price_entry = tree.add(field_tree, "Number Of Decimals In Strike Price: " .. tostring(number_of_decimals_in_strike_price))
+  tree.set_generated(number_of_decimals_in_strike_price_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price
@@ -2592,23 +2763,23 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.composite = functi
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
+    local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
     local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.display(mantissa)
 
-    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.number_of_decimals_in_price)
   local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.display(value)
-  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, value, display)
   local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.display(mantissa)
 
-  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2630,7 +2801,10 @@ end
 -- Dissect Jpx OseDerivatives GeniumInet Glimpse 2.2
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.end_of_session = {}
 
 -- Display: End Of Session
@@ -2647,7 +2821,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.end_of_session.dissect = function(buf
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2664,7 +2841,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_heartbeat.dissect = function(b
   return offset
 end
 
--- Snapshot Completion Message
+-- ***********************************************************************
+-- Snapshot Completion Message: Sent after completing the transmission of snapshot data.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message = {}
 
 -- Size: Snapshot Completion Message
@@ -2690,12 +2869,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.snapshot_completion_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.snapshot_completion_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2704,7 +2883,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message.dissect =
   end
 end
 
--- Ep Message
+-- ***********************************************************************
+-- Ep Message: Provides the equilibrium price for the order reception hours.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message = {}
 
 -- Size: Ep Message
@@ -2778,12 +2959,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.ep_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.ep_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2792,7 +2973,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.dissect = function(buffer,
   end
 end
 
--- Deleted Order Message
+-- ***********************************************************************
+-- Deleted Order Message: Provided when an order is deleted and does not exist in the order book.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message = {}
 
 -- Size: Deleted Order Message
@@ -2830,12 +3013,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.deleted_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.deleted_order_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2844,7 +3027,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.dissect = funct
   end
 end
 
--- Execution Notice With Trade Information Message
+-- ***********************************************************************
+-- Execution Notice With Trade Information Message: Provides an execution notice with trade
+-- information.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_information_message = {}
 
 -- Size: Execution Notice With Trade Information Message
@@ -2922,12 +3108,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.execution_notice_with_trade_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.execution_notice_with_trade_information_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2936,7 +3122,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_informati
   end
 end
 
--- Execution Notice Message
+-- ***********************************************************************
+-- Execution Notice Message: Provides an execution notice. The Order ID of the order which is
+-- already in the order book is set.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message = {}
 
 -- Size: Execution Notice Message
@@ -3002,12 +3191,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.execution_notice_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.execution_notice_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3016,7 +3205,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.dissect = fu
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: Provides quote data related to a new order.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message = {}
 
 -- Size: New Order Message
@@ -3074,12 +3265,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.new_order_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3088,7 +3279,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.dissect = function(
   end
 end
 
--- Trading Status Data Message
+-- ***********************************************************************
+-- Trading Status Data Message: Provides the trading status data of a trading instrument.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message = {}
 
 -- Size: Trading Status Data Message
@@ -3122,12 +3315,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trading_status_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trading_status_data_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3136,7 +3329,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.dissect =
   end
 end
 
--- System Event Data Message
+-- ***********************************************************************
+-- System Event Data Message: Provides system event update data.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message = {}
 
 -- Size: System Event Data Message
@@ -3166,12 +3361,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.system_event_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.system_event_data_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3180,7 +3375,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message.dissect = f
   end
 end
 
--- Tick Size Data Message
+-- ***********************************************************************
+-- Tick Size Data Message: Provides the tick size of a trading instrument.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message = {}
 
 -- Size: Tick Size Data Message
@@ -3222,12 +3419,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.tick_size_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.tick_size_data_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3236,7 +3433,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.dissect = func
   end
 end
 
--- Series Information Basic Combination Message
+-- ***********************************************************************
+-- Series Information Basic Combination Message: Provides detailed data about the legs of
+-- combination trading instruments that can be traded on a given trading day.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_message = {}
 
 -- Size: Series Information Basic Combination Message
@@ -3278,12 +3478,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.series_information_basic_combination_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.series_information_basic_combination_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3292,7 +3492,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_
   end
 end
 
--- Series Information Basic Message
+-- ***********************************************************************
+-- Series Information Basic Message: Provides detailed data about the series that can be traded on a
+-- given business day.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message = {}
 
 -- Size: Series Information Basic Message
@@ -3404,12 +3607,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.series_information_basic_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.series_information_basic_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3418,7 +3621,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.diss
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Provides data on the seconds when each message is disseminated.
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message = {}
 
 -- Size: Seconds Message
@@ -3451,12 +3656,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.seconds_message, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3465,7 +3670,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message.dissect = function(bu
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -3494,7 +3702,11 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message.dissect = function(
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3533,8 +3745,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.fields = functi
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -3546,8 +3758,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.fields = functi
         jpx_osederivatives_geniuminet_glimpse_v2_2.stream_occurrence = jpx_osederivatives_geniuminet_glimpse_v2_2.stream_occurrence + 1
         local value = memo[jpx_osederivatives_geniuminet_glimpse_v2_2.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -3569,11 +3781,11 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet, buffer(offset, 0))
     local current = jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3584,7 +3796,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.dissect = funct
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -3610,12 +3825,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_rejected_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3624,7 +3839,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet.dissect = funct
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -3661,12 +3879,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_accepted_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3675,7 +3893,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet.dissect = funct
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -3714,12 +3935,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.debug_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3728,7 +3949,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet.dissect = function(buffe
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -3751,7 +3974,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_payload.dissect = function(buf
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -3781,12 +4006,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_packet_header, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3795,7 +4020,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header.dissect = functi
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -3828,16 +4055,16 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jpx_osederivatives_geniuminet_glimpse_v2_2.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3874,7 +4101,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3928,7 +4157,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet.dissect = function(buff
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.logout_request = {}
 
 -- Display: Logout Request
@@ -3945,7 +4177,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.logout_request.dissect = function(buf
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3962,7 +4197,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_heartbeat.dissect = function(b
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4006,11 +4244,11 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4021,7 +4259,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -4059,12 +4300,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.login_request_packet, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4073,7 +4314,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet.dissect = functi
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -4095,7 +4338,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_payload.dissect = function(buf
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -4125,12 +4370,12 @@ end
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_packet_header, buffer(offset, 0))
     local index = jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4139,7 +4384,9 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header.dissect = functi
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -4172,16 +4419,16 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jpx_osederivatives_geniuminet_glimpse_v2_2.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = jpx_osederivatives_geniuminet_glimpse_v2_2.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4218,7 +4465,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4367,12 +4616,12 @@ function omi_jpx_osederivatives_geniuminet_glimpse_v2_2.dissector(buffer, packet
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2, buffer(), omi_jpx_osederivatives_geniuminet_glimpse_v2_2.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2, buffer(), omi_jpx_osederivatives_geniuminet_glimpse_v2_2.description, "("..buffer:len().." Bytes)")
     return jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2, buffer(), omi_jpx_osederivatives_geniuminet_glimpse_v2_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jpx_osederivatives_geniuminet_glimpse_v2_2, buffer(), omi_jpx_osederivatives_geniuminet_glimpse_v2_2.description, "("..buffer:len().." Bytes)")
   return jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -164,6 +164,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -210,7 +224,9 @@ end
 -- Nyse Options DeepFeed Xdp 1.3.a Fields
 -----------------------------------------------------------------------
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Multicast channel ID of the symbols being provided.
+
 nyse_options_deepfeed_xdp_v1_3_a.channel_id = {}
 
 -- Size: Channel Id
@@ -231,12 +247,14 @@ nyse_options_deepfeed_xdp_v1_3_a.channel_id.dissect = function(buffer, offset, p
   local value = nyse_options_deepfeed_xdp_v1_3_a.channel_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.channel_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Contract quantity
+
 nyse_options_deepfeed_xdp_v1_3_a.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -257,12 +275,15 @@ nyse_options_deepfeed_xdp_v1_3_a.contract_multiplier.dissect = function(buffer, 
   local value = nyse_options_deepfeed_xdp_v1_3_a.contract_multiplier.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
+-- message.
+
 nyse_options_deepfeed_xdp_v1_3_a.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -292,12 +313,14 @@ nyse_options_deepfeed_xdp_v1_3_a.delivery_flag.dissect = function(buffer, offset
   local value = nyse_options_deepfeed_xdp_v1_3_a.delivery_flag.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: Exchanges where it is listed
+
 nyse_options_deepfeed_xdp_v1_3_a.exchange_code = {}
 
 -- Size: Exchange Code
@@ -347,12 +370,14 @@ nyse_options_deepfeed_xdp_v1_3_a.exchange_code.dissect = function(buffer, offset
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- First Level Customer Volume
+-- ***********************************************************************
+-- First Level Customer Volume: Total volume of customer orders at the first level
+
 nyse_options_deepfeed_xdp_v1_3_a.first_level_customer_volume = {}
 
 -- Size: First Level Customer Volume
@@ -373,12 +398,14 @@ nyse_options_deepfeed_xdp_v1_3_a.first_level_customer_volume.dissect = function(
   local value = nyse_options_deepfeed_xdp_v1_3_a.first_level_customer_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.first_level_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- First Level Price
+-- ***********************************************************************
+-- First Level Price: Price of first buy level
+
 nyse_options_deepfeed_xdp_v1_3_a.first_level_price = {}
 
 -- Size: First Level Price
@@ -399,12 +426,14 @@ nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect = function(buffer, of
   local value = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_price, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_price, range, value, display)
 
   return offset + length, value
 end
 
--- First Level Volume
+-- ***********************************************************************
+-- First Level Volume: Total volume at first price level
+
 nyse_options_deepfeed_xdp_v1_3_a.first_level_volume = {}
 
 -- Size: First Level Volume
@@ -425,12 +454,14 @@ nyse_options_deepfeed_xdp_v1_3_a.first_level_volume.dissect = function(buffer, o
   local value = nyse_options_deepfeed_xdp_v1_3_a.first_level_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.first_level_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_volume, range, value, display)
 
   return offset + length, value
 end
 
--- First Volume
+-- ***********************************************************************
+-- First Volume: Total volume at First price level
+
 nyse_options_deepfeed_xdp_v1_3_a.first_volume = {}
 
 -- Size: First Volume
@@ -451,12 +482,14 @@ nyse_options_deepfeed_xdp_v1_3_a.first_volume.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.first_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.first_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: Used by Market Makers. Predefined group of series within a given underlying symbol.
+
 nyse_options_deepfeed_xdp_v1_3_a.group_id = {}
 
 -- Size: Group Id
@@ -477,12 +510,14 @@ nyse_options_deepfeed_xdp_v1_3_a.group_id.dissect = function(buffer, offset, pac
   local value = nyse_options_deepfeed_xdp_v1_3_a.group_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.group_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Condition
+-- ***********************************************************************
+-- Halt Condition: Not applicable
+
 nyse_options_deepfeed_xdp_v1_3_a.halt_condition = {}
 
 -- Size: Halt Condition
@@ -513,12 +548,14 @@ nyse_options_deepfeed_xdp_v1_3_a.halt_condition.dissect = function(buffer, offse
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.halt_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.halt_condition, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.halt_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Identifies originating market
+
 nyse_options_deepfeed_xdp_v1_3_a.market_id = {}
 
 -- Size: Market Id
@@ -551,12 +588,14 @@ nyse_options_deepfeed_xdp_v1_3_a.market_id.dissect = function(buffer, offset, pa
   local value = nyse_options_deepfeed_xdp_v1_3_a.market_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.market_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: YY MM DD
+
 nyse_options_deepfeed_xdp_v1_3_a.maturity_date = {}
 
 -- Size: Maturity Date
@@ -590,12 +629,14 @@ nyse_options_deepfeed_xdp_v1_3_a.maturity_date.dissect = function(buffer, offset
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in this packet
+
 nyse_options_deepfeed_xdp_v1_3_a.message_count = {}
 
 -- Size: Message Count
@@ -616,12 +657,14 @@ nyse_options_deepfeed_xdp_v1_3_a.message_count.dissect = function(buffer, offset
   local value = nyse_options_deepfeed_xdp_v1_3_a.message_count.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_count, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of the message body in bytes including this field.
+
 nyse_options_deepfeed_xdp_v1_3_a.message_size = {}
 
 -- Size: Message Size
@@ -642,12 +685,14 @@ nyse_options_deepfeed_xdp_v1_3_a.message_size.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.message_size.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_options_deepfeed_xdp_v1_3_a.message_type = {}
 
 -- Size: Message Type
@@ -681,12 +726,14 @@ nyse_options_deepfeed_xdp_v1_3_a.message_type.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.message_type.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_options_deepfeed_xdp_v1_3_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -707,12 +754,14 @@ nyse_options_deepfeed_xdp_v1_3_a.nanoseconds.dissect = function(buffer, offset, 
   local value = nyse_options_deepfeed_xdp_v1_3_a.nanoseconds.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Option Symbol Root
+-- ***********************************************************************
+-- Option Symbol Root: OCC root of option symbol
+
 nyse_options_deepfeed_xdp_v1_3_a.option_symbol_root = {}
 
 -- Size: Option Symbol Root
@@ -746,12 +795,14 @@ nyse_options_deepfeed_xdp_v1_3_a.option_symbol_root.dissect = function(buffer, o
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.option_symbol_root.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.option_symbol_root, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.option_symbol_root, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_options_deepfeed_xdp_v1_3_a.packet_size = {}
 
 -- Size: Packet Size
@@ -772,12 +823,14 @@ nyse_options_deepfeed_xdp_v1_3_a.packet_size.dissect = function(buffer, offset, 
   local value = nyse_options_deepfeed_xdp_v1_3_a.packet_size.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.packet_size, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Resolution
+-- ***********************************************************************
+-- Price Resolution: Price Resolution value
+
 nyse_options_deepfeed_xdp_v1_3_a.price_resolution = {}
 
 -- Size: Price Resolution
@@ -804,12 +857,14 @@ nyse_options_deepfeed_xdp_v1_3_a.price_resolution.dissect = function(buffer, off
   local value = nyse_options_deepfeed_xdp_v1_3_a.price_resolution.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.price_resolution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.price_resolution, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.price_resolution, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: Price Scale Code for price conversion of the symbol. See Price Formats.
+
 nyse_options_deepfeed_xdp_v1_3_a.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -830,12 +885,14 @@ nyse_options_deepfeed_xdp_v1_3_a.price_scale_code.dissect = function(buffer, off
   local value = nyse_options_deepfeed_xdp_v1_3_a.price_scale_code.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
+
 nyse_options_deepfeed_xdp_v1_3_a.product_id = {}
 
 -- Size: Product Id
@@ -856,12 +913,14 @@ nyse_options_deepfeed_xdp_v1_3_a.product_id.dissect = function(buffer, offset, p
   local value = nyse_options_deepfeed_xdp_v1_3_a.product_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Put Or Call
+
 nyse_options_deepfeed_xdp_v1_3_a.put_or_call = {}
 
 -- Size: Put Or Call
@@ -887,12 +946,14 @@ nyse_options_deepfeed_xdp_v1_3_a.put_or_call.dissect = function(buffer, offset, 
   local value = nyse_options_deepfeed_xdp_v1_3_a.put_or_call.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: QuoteCondition values
+
 nyse_options_deepfeed_xdp_v1_3_a.quote_condition = {}
 
 -- Size: Quote Condition
@@ -939,12 +1000,14 @@ nyse_options_deepfeed_xdp_v1_3_a.quote_condition.dissect = function(buffer, offs
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Filler
+
 nyse_options_deepfeed_xdp_v1_3_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -965,12 +1028,14 @@ nyse_options_deepfeed_xdp_v1_3_a.reserved_1.dissect = function(buffer, offset, p
   local value = nyse_options_deepfeed_xdp_v1_3_a.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_options_deepfeed_xdp_v1_3_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Filler
+
 nyse_options_deepfeed_xdp_v1_3_a.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -991,12 +1056,14 @@ nyse_options_deepfeed_xdp_v1_3_a.reserved_2.dissect = function(buffer, offset, p
   local value = nyse_options_deepfeed_xdp_v1_3_a.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_options_deepfeed_xdp_v1_3_a.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved A 1
+-- ***********************************************************************
+-- Reserved A 1: Filler
+
 nyse_options_deepfeed_xdp_v1_3_a.reserved_a_1 = {}
 
 -- Size: Reserved A 1
@@ -1017,12 +1084,14 @@ nyse_options_deepfeed_xdp_v1_3_a.reserved_a_1.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.reserved_a_1.parse(range):tohex(false, " ")
   local display = nyse_options_deepfeed_xdp_v1_3_a.reserved_a_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_a_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_a_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved B 1
+-- ***********************************************************************
+-- Reserved B 1: Filler
+
 nyse_options_deepfeed_xdp_v1_3_a.reserved_b_1 = {}
 
 -- Size: Reserved B 1
@@ -1043,12 +1112,14 @@ nyse_options_deepfeed_xdp_v1_3_a.reserved_b_1.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.reserved_b_1.parse(range):tohex(false, " ")
   local display = nyse_options_deepfeed_xdp_v1_3_a.reserved_b_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_b_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.reserved_b_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Level Customer Volume
+-- ***********************************************************************
+-- Second Level Customer Volume: Total volume of customer orders at the second level
+
 nyse_options_deepfeed_xdp_v1_3_a.second_level_customer_volume = {}
 
 -- Size: Second Level Customer Volume
@@ -1069,12 +1140,14 @@ nyse_options_deepfeed_xdp_v1_3_a.second_level_customer_volume.dissect = function
   local value = nyse_options_deepfeed_xdp_v1_3_a.second_level_customer_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.second_level_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Second Level Price
+-- ***********************************************************************
+-- Second Level Price: Price of second buy level
+
 nyse_options_deepfeed_xdp_v1_3_a.second_level_price = {}
 
 -- Size: Second Level Price
@@ -1095,12 +1168,14 @@ nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect = function(buffer, o
   local value = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_price, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_price, range, value, display)
 
   return offset + length, value
 end
 
--- Second Level Volume
+-- ***********************************************************************
+-- Second Level Volume: Total volume at second price level
+
 nyse_options_deepfeed_xdp_v1_3_a.second_level_volume = {}
 
 -- Size: Second Level Volume
@@ -1121,12 +1196,14 @@ nyse_options_deepfeed_xdp_v1_3_a.second_level_volume.dissect = function(buffer, 
   local value = nyse_options_deepfeed_xdp_v1_3_a.second_level_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.second_level_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Second Volume
+-- ***********************************************************************
+-- Second Volume: Total volume at Second price level
+
 nyse_options_deepfeed_xdp_v1_3_a.second_volume = {}
 
 -- Size: Second Volume
@@ -1147,12 +1224,15 @@ nyse_options_deepfeed_xdp_v1_3_a.second_volume.dissect = function(buffer, offset
   local value = nyse_options_deepfeed_xdp_v1_3_a.second_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.second_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
+-- 1, 1970 00:00:00 UTC.
+
 nyse_options_deepfeed_xdp_v1_3_a.seconds = {}
 
 -- Size: Seconds
@@ -1173,12 +1253,14 @@ nyse_options_deepfeed_xdp_v1_3_a.seconds.dissect = function(buffer, offset, pack
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: SecurityStatus value
+
 nyse_options_deepfeed_xdp_v1_3_a.security_status = {}
 
 -- Size: Security Status
@@ -1234,12 +1316,14 @@ nyse_options_deepfeed_xdp_v1_3_a.security_status.dissect = function(buffer, offs
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.security_status, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of Security
+
 nyse_options_deepfeed_xdp_v1_3_a.security_type = {}
 
 -- Size: Security Type
@@ -1319,12 +1403,14 @@ nyse_options_deepfeed_xdp_v1_3_a.security_type.dissect = function(buffer, offset
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The message sequence number of the first message in this packet
+
 nyse_options_deepfeed_xdp_v1_3_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1345,12 +1431,14 @@ nyse_options_deepfeed_xdp_v1_3_a.sequence_number.dissect = function(buffer, offs
   local value = nyse_options_deepfeed_xdp_v1_3_a.sequence_number.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Series Index
+-- ***********************************************************************
+-- Series Index: The unique ID of the symbol in the Series Index message
+
 nyse_options_deepfeed_xdp_v1_3_a.series_index = {}
 
 -- Size: Series Index
@@ -1371,12 +1459,14 @@ nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.series_index.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.series_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index, range, value, display)
 
   return offset + length, value
 end
 
--- Source Ns
+-- ***********************************************************************
+-- Source Ns: The nanosecond offset from the SourceTime.
+
 nyse_options_deepfeed_xdp_v1_3_a.source_ns = {}
 
 -- Size: Source Ns
@@ -1397,12 +1487,15 @@ nyse_options_deepfeed_xdp_v1_3_a.source_ns.dissect = function(buffer, offset, pa
   local value = nyse_options_deepfeed_xdp_v1_3_a.source_ns.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.source_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_ns, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_options_deepfeed_xdp_v1_3_a.source_time = {}
 
 -- Size: Source Time
@@ -1419,8 +1512,8 @@ nyse_options_deepfeed_xdp_v1_3_a.source_time.generated = function(value, range, 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time
   if nyse_options_deepfeed_xdp_v1_3_a.timestamp_format == 3 then field = omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -1435,12 +1528,14 @@ nyse_options_deepfeed_xdp_v1_3_a.source_time.dissect = function(buffer, offset, 
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: The nanosecond offset from the SourceTime.
+
 nyse_options_deepfeed_xdp_v1_3_a.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -1461,12 +1556,14 @@ nyse_options_deepfeed_xdp_v1_3_a.source_time_ns.dissect = function(buffer, offse
   local value = nyse_options_deepfeed_xdp_v1_3_a.source_time_ns.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Identifies Stream on which this symbol will be updated
+
 nyse_options_deepfeed_xdp_v1_3_a.stream_id = {}
 
 -- Size: Stream Id
@@ -1487,12 +1584,14 @@ nyse_options_deepfeed_xdp_v1_3_a.stream_id.dissect = function(buffer, offset, pa
   local value = nyse_options_deepfeed_xdp_v1_3_a.stream_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.stream_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price. ASCII 0-9 with optional decimal point. EG: 51.75, 123
+
 nyse_options_deepfeed_xdp_v1_3_a.strike_price = {}
 
 -- Size: Strike Price
@@ -1526,12 +1625,14 @@ nyse_options_deepfeed_xdp_v1_3_a.strike_price.dissect = function(buffer, offset,
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: Sequence number of messages for the Outright options symbol.
+
 nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -1552,12 +1653,14 @@ nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect = function(buffer, offse
   local value = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: ID of the Originating System
+
 nyse_options_deepfeed_xdp_v1_3_a.system_id = {}
 
 -- Size: System Id
@@ -1578,12 +1681,14 @@ nyse_options_deepfeed_xdp_v1_3_a.system_id.dissect = function(buffer, offset, pa
   local value = nyse_options_deepfeed_xdp_v1_3_a.system_id.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.system_id, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Third Level Customer Volume
+-- ***********************************************************************
+-- Third Level Customer Volume: Total volume of customer orders at the third level
+
 nyse_options_deepfeed_xdp_v1_3_a.third_level_customer_volume = {}
 
 -- Size: Third Level Customer Volume
@@ -1604,12 +1709,14 @@ nyse_options_deepfeed_xdp_v1_3_a.third_level_customer_volume.dissect = function(
   local value = nyse_options_deepfeed_xdp_v1_3_a.third_level_customer_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.third_level_customer_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_customer_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_customer_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Third Level Price
+-- ***********************************************************************
+-- Third Level Price: Price of third buy level
+
 nyse_options_deepfeed_xdp_v1_3_a.third_level_price = {}
 
 -- Size: Third Level Price
@@ -1630,12 +1737,14 @@ nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect = function(buffer, of
   local value = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_price, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_price, range, value, display)
 
   return offset + length, value
 end
 
--- Third Level Volume
+-- ***********************************************************************
+-- Third Level Volume: Total volume at third price level
+
 nyse_options_deepfeed_xdp_v1_3_a.third_level_volume = {}
 
 -- Size: Third Level Volume
@@ -1656,12 +1765,14 @@ nyse_options_deepfeed_xdp_v1_3_a.third_level_volume.dissect = function(buffer, o
   local value = nyse_options_deepfeed_xdp_v1_3_a.third_level_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.third_level_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Third Volume
+-- ***********************************************************************
+-- Third Volume: Total volume at Third price level
+
 nyse_options_deepfeed_xdp_v1_3_a.third_volume = {}
 
 -- Size: Third Volume
@@ -1682,12 +1793,14 @@ nyse_options_deepfeed_xdp_v1_3_a.third_volume.dissect = function(buffer, offset,
   local value = nyse_options_deepfeed_xdp_v1_3_a.third_volume.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.third_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_volume, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Index
+-- ***********************************************************************
+-- Underlying Index: The unique ID of the symbol in the Series Index message
+
 nyse_options_deepfeed_xdp_v1_3_a.underlying_index = {}
 
 -- Size: Underlying Index
@@ -1708,12 +1821,14 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_index.dissect = function(buffer, off
   local value = nyse_options_deepfeed_xdp_v1_3_a.underlying_index.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.underlying_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_index, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_index, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Seq Num
+-- ***********************************************************************
+-- Underlying Seq Num: Sequence number of messages for the underlying symbol.
+
 nyse_options_deepfeed_xdp_v1_3_a.underlying_seq_num = {}
 
 -- Size: Underlying Seq Num
@@ -1734,12 +1849,14 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_seq_num.dissect = function(buffer, o
   local value = nyse_options_deepfeed_xdp_v1_3_a.underlying_seq_num.parse(range)
   local display = nyse_options_deepfeed_xdp_v1_3_a.underlying_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Full symbol in NYSE Symbology.
+
 nyse_options_deepfeed_xdp_v1_3_a.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1773,12 +1890,14 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_symbol.dissect = function(buffer, of
 
   local display = nyse_options_deepfeed_xdp_v1_3_a.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_options_deepfeed_xdp_v1_3_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -1803,12 +1922,12 @@ nyse_options_deepfeed_xdp_v1_3_a.timestamp.composite = function(buffer, offset, 
   local source_time_ns = range:le_uint()
   local value = nyse_options_deepfeed_xdp_v1_3_a.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_options_deepfeed_xdp_v1_3_a.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.timestamp, range, value, display)
 
   nyse_options_deepfeed_xdp_v1_3_a.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_options_deepfeed_xdp_v1_3_a.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -1831,7 +1950,10 @@ end
 -- Dissect Nyse Options DeepFeed Xdp 1.3.a
 -----------------------------------------------------------------------
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
+-- of day, or in response to failures.
+
 nyse_options_deepfeed_xdp_v1_3_a.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -1884,12 +2006,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1898,7 +2020,10 @@ nyse_options_deepfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = functio
   end
 end
 
--- Stream Id Message
+-- ***********************************************************************
+-- Stream Id Message: In all multicast channels, a Stream ID Message is sent immediately after each
+-- packet header to uniquely identify the source or Stream ID of the data in the packet.
+
 nyse_options_deepfeed_xdp_v1_3_a.stream_id_message = {}
 
 -- Size: Stream Id Message
@@ -1932,12 +2057,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.stream_id_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.stream_id_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.stream_id_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.stream_id_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.stream_id_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1946,7 +2071,11 @@ nyse_options_deepfeed_xdp_v1_3_a.stream_id_message.dissect = function(buffer, of
   end
 end
 
--- Series Index Mapping Message
+-- ***********************************************************************
+-- Series Index Mapping Message: On system startup, each multicast channel sends all the symbols on
+-- its channel. Underlying Index Mapping messages are published first, followed by all Series Index
+-- Mapping messages, and for the Complex feed, Complex Symbol Definitions last of all.
+
 nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message = {}
 
 -- Size: Series Index Mapping Message
@@ -2040,12 +2169,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index_mapping_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2054,7 +2183,11 @@ nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.dissect = function
   end
 end
 
--- Underlying Index Mapping Message
+-- ***********************************************************************
+-- Underlying Index Mapping Message: On system startup, each multicast channel sends all the symbols
+-- on its channel. Underlying Index Mapping messages are published first, followed by all Series
+-- Index Mapping messages, and for the Complex feed, Complex Symbol Definitions last of all.
+
 nyse_options_deepfeed_xdp_v1_3_a.underlying_index_mapping_message = {}
 
 -- Size: Underlying Index Mapping Message
@@ -2120,12 +2253,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.underlying_index_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_index_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_index_mapping_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.underlying_index_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.underlying_index_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2134,7 +2267,10 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_index_mapping_message.dissect = func
   end
 end
 
--- Refresh Outright Market Depth Sell Message
+-- ***********************************************************************
+-- Refresh Outright Market Depth Sell Message: The Refresh Market Depth Sell message is sent in the
+-- event no Sell Market Depth messages are published for the symbol for 2 consecutive minutes.
+
 nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message = {}
 
 -- Size: Refresh Outright Market Depth Sell Message
@@ -2235,12 +2371,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.refresh_outright_market_depth_sell_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.refresh_outright_market_depth_sell_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2249,7 +2385,10 @@ nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.diss
   end
 end
 
--- Refresh Outright Market Depth Buy Message
+-- ***********************************************************************
+-- Refresh Outright Market Depth Buy Message: The Refresh Market Depth Buy message is sent in the
+-- event no Buy Market Depth messages are published for the symbol for 2 consecutive minutes.
+
 nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message = {}
 
 -- Size: Refresh Outright Market Depth Buy Message
@@ -2350,12 +2489,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.refresh_outright_market_depth_buy_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.refresh_outright_market_depth_buy_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2364,7 +2503,10 @@ nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.disse
   end
 end
 
--- Outright Series Status Message
+-- ***********************************************************************
+-- Outright Series Status Message: The Series Status message is used to inform the subscribers of
+-- changes in symbol status of an outright symbol.
+
 nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message = {}
 
 -- Size: Outright Series Status Message
@@ -2425,12 +2567,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_series_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_series_status_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2439,7 +2581,10 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message.dissect = functi
   end
 end
 
--- Underlying Status Message
+-- ***********************************************************************
+-- Underlying Status Message: The Underlying Status message is used to inform the subscribers of
+-- changes in the status of an Underlying symbol.
+
 nyse_options_deepfeed_xdp_v1_3_a.underlying_status_message = {}
 
 -- Size: Underlying Status Message
@@ -2500,12 +2645,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.underlying_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_status_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.underlying_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.underlying_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2514,7 +2659,10 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_status_message.dissect = function(bu
   end
 end
 
--- Outright Market Depth Sell Message
+-- ***********************************************************************
+-- Outright Market Depth Sell Message: The Sell Market Depth message provides prices and aggregated
+-- volumes for each of the best three Sell levels.
+
 nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message = {}
 
 -- Size: Outright Market Depth Sell Message
@@ -2615,12 +2763,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_market_depth_sell_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_market_depth_sell_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2629,7 +2777,10 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.dissect = fu
   end
 end
 
--- Outright Market Depth Buy Message
+-- ***********************************************************************
+-- Outright Market Depth Buy Message: The Buy Market Depth message provides prices and aggregated
+-- volumes for each of the best three Buy levels.
+
 nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message = {}
 
 -- Size: Outright Market Depth Buy Message
@@ -2730,12 +2881,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_market_depth_buy_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.outright_market_depth_buy_message, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2744,7 +2895,9 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.dissect = fun
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_options_deepfeed_xdp_v1_3_a.payload = {}
 
 -- Dispatch: Payload
@@ -2771,7 +2924,9 @@ nyse_options_deepfeed_xdp_v1_3_a.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nyse_options_deepfeed_xdp_v1_3_a.message_header = {}
 
 -- Size: Message Header
@@ -2801,12 +2956,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_header, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2815,7 +2970,9 @@ nyse_options_deepfeed_xdp_v1_3_a.message_header.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 nyse_options_deepfeed_xdp_v1_3_a.message = {}
 
 -- Display: Message
@@ -2829,8 +2986,8 @@ nyse_options_deepfeed_xdp_v1_3_a.message.fields = function(buffer, offset, packe
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2854,16 +3011,16 @@ nyse_options_deepfeed_xdp_v1_3_a.message.dissect = function(buffer, offset, pack
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_options_deepfeed_xdp_v1_3_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_nyse_options_deepfeed_xdp_v1_3_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_options_deepfeed_xdp_v1_3_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_options_deepfeed_xdp_v1_3_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2879,7 +3036,9 @@ nyse_options_deepfeed_xdp_v1_3_a.message.dissect = function(buffer, offset, pack
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_options_deepfeed_xdp_v1_3_a.send_time = {}
 
 -- Size: Send Time
@@ -2930,7 +3089,7 @@ nyse_options_deepfeed_xdp_v1_3_a.send_time.dissect = function(buffer, offset, pa
     -- The preference picks the field declared in its time base
     local field = omi_nyse_options_deepfeed_xdp_v1_3_a.fields.send_time_utc
     if nyse_options_deepfeed_xdp_v1_3_a.timestamp_format == 2 then field = omi_nyse_options_deepfeed_xdp_v1_3_a.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_options_deepfeed_xdp_v1_3_a.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -2940,7 +3099,9 @@ nyse_options_deepfeed_xdp_v1_3_a.send_time.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nyse_options_deepfeed_xdp_v1_3_a.packet_header = {}
 
 -- Size: Packet Header
@@ -2982,12 +3143,12 @@ end
 nyse_options_deepfeed_xdp_v1_3_a.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.packet_header, buffer(offset, 0))
     local index = nyse_options_deepfeed_xdp_v1_3_a.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_options_deepfeed_xdp_v1_3_a.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2996,7 +3157,9 @@ nyse_options_deepfeed_xdp_v1_3_a.packet_header.dissect = function(buffer, offset
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Xdp Udp Packet
+
 nyse_options_deepfeed_xdp_v1_3_a.packet = {}
 
 -- Verify required size of Udp packet
@@ -3090,7 +3253,7 @@ function omi_nyse_options_deepfeed_xdp_v1_3_a.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nyse_options_deepfeed_xdp_v1_3_a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_options_deepfeed_xdp_v1_3_a, buffer(), omi_nyse_options_deepfeed_xdp_v1_3_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a, buffer(), omi_nyse_options_deepfeed_xdp_v1_3_a.description, "("..buffer:len().." Bytes)")
   return nyse_options_deepfeed_xdp_v1_3_a.packet.dissect(buffer, packet, protocol)
 end
 

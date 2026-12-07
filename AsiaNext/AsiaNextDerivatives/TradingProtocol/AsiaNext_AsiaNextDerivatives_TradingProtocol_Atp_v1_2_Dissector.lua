@@ -174,6 +174,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -190,7 +204,10 @@ end
 -- AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Clearing account identifier. 2 or above = ID for an agreed Client Account code. Account
+-- value assigned by AsiaNext is mandatory
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.account = {}
 
 -- Size: Account
@@ -211,12 +228,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.dissect = function
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.account, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Aqx Order Id
+-- ***********************************************************************
+-- Aqx Order Id: Unique Quote ID
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id = {}
 
 -- Size: Aqx Order Id
@@ -237,12 +256,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.dissect = fun
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.aqx_order_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.aqx_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Atp Seq No
+-- ***********************************************************************
+-- Atp Seq No: The next sequence number that the trading Member is expecting to receive on messages
+-- from AsiaNext
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no = {}
 
 -- Size: Atp Seq No
@@ -263,12 +285,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.dissect = funct
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.atp_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.atp_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ccp Code
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code = {}
 
 -- Size: Ccp Code
@@ -289,12 +313,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.dissect = functio
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.ccp_code, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.ccp_code, range, value, display)
 
   return offset + length, value
 end
 
--- Client Seq No
+-- ***********************************************************************
+-- Client Seq No: Next sequence number AsiaNext expects to receive
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no = {}
 
 -- Size: Client Seq No
@@ -315,12 +341,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.dissect = fu
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.client_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.client_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Display Quantity
+-- ***********************************************************************
+-- Display Quantity: Value must be set to 0
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity = {}
 
 -- Size: Display Quantity
@@ -341,12 +369,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.dissect =
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.display_quantity, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.display_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: Expire date/time for Good Till Date orders. Mandatory if timeInForce = 4. If not
+-- applicable, value must be set to 0
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time = {}
 
 -- Size: Expire Time
@@ -367,12 +398,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.dissect = func
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.expire_time, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.expire_time, range, value, display)
 
   return offset + length, value
 end
 
--- Inactivity Timeout
+-- ***********************************************************************
+-- Inactivity Timeout: It is recommended to use 5 seconds. If there are no messages received for
+-- this period of time then AsiaNext will close the session (triggering cancel on disconnect)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout = {}
 
 -- Size: Inactivity Timeout
@@ -393,12 +427,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.dissect
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.inactivity_timeout, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.inactivity_timeout, range, value, display)
 
   return offset + length, value
 end
 
--- Liq Indicator
+-- ***********************************************************************
+-- Liq Indicator: Liquidity indicator
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator = {}
 
 -- Size: Liq Indicator
@@ -424,12 +460,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.dissect = fu
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.liq_indicator, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.liq_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason Code
+-- ***********************************************************************
+-- Logout Reason Code: Reason code for logout
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code = {}
 
 -- Size: Logout Reason Code
@@ -461,12 +499,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.dissect
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.logout_reason_code, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.logout_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Id
+-- ***********************************************************************
+-- Market Data Id: The ID of this order as seen in the AsiaNext market data. This value will be zero
+-- if the order is cancelled (IOC) or fully traded on entry.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id = {}
 
 -- Size: Market Data Id
@@ -487,12 +528,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.dissect = f
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_data_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_data_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Code 1
+-- ***********************************************************************
+-- Market Maker Code 1: Market Maker code of recipient of Quote Request
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_1 = {}
 
 -- Size: Market Maker Code 1
@@ -526,12 +569,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_1.dissec
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_1, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_1, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Code 2
+-- ***********************************************************************
+-- Market Maker Code 2: Market Maker code of recipient of Quote Request
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_2 = {}
 
 -- Size: Market Maker Code 2
@@ -565,12 +610,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_2.dissec
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_2, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_2, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Code 3
+-- ***********************************************************************
+-- Market Maker Code 3: Market Maker code of recipient of Quote Request
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_3 = {}
 
 -- Size: Market Maker Code 3
@@ -604,12 +651,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_3.dissec
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_3, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_3, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Code 4
+-- ***********************************************************************
+-- Market Maker Code 4: Market Maker code of recipient of Quote Request
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_4 = {}
 
 -- Size: Market Maker Code 4
@@ -643,12 +692,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_4.dissec
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_4, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_4, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Code 5
+-- ***********************************************************************
+-- Market Maker Code 5: Market Maker code of recipient of Quote Request
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_5 = {}
 
 -- Size: Market Maker Code 5
@@ -682,12 +733,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_5.dissec
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_5, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_maker_code_5, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Value must be set to 0
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty = {}
 
 -- Size: Min Qty
@@ -708,12 +761,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.dissect = function
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.min_qty, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of message including this header
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length = {}
 
 -- Size: Msg Length
@@ -734,12 +789,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.dissect = funct
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_length, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Ref
+-- ***********************************************************************
+-- Msg Ref: Message reference number
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref = {}
 
 -- Size: Msg Ref
@@ -760,12 +817,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.dissect = function
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq No
+-- ***********************************************************************
+-- Msg Seq No: Message sequence number, from the user or AsiaNext
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no = {}
 
 -- Size: Msg Seq No
@@ -786,12 +845,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.dissect = funct
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Atp Message type
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type = {}
 
 -- Size: Msg Type
@@ -835,12 +896,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.dissect = functio
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: 1 = AOTC (A), 2 = DEAL (P), 3 = MTCH (R)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity = {}
 
 -- Size: Order Capacity
@@ -867,12 +930,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.dissect = f
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Order reference number
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref = {}
 
 -- Size: Order Ref
@@ -893,12 +958,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.dissect = functi
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type = {}
 
 -- Size: Order Type
@@ -927,12 +994,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.dissect = funct
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password as agreed with AsiaNext to verify the user
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.password = {}
 
 -- Size: Password
@@ -966,12 +1035,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.password.dissect = functio
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.password, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.price = {}
 
 -- Size: Price
@@ -998,12 +1069,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.dissect = function(b
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.translate(raw)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.price, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Version of the protocol being used
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version = {}
 
 -- Size: Protocol Version
@@ -1024,12 +1097,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.dissect =
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of contracts
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity = {}
 
 -- Size: Quantity
@@ -1050,12 +1125,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.dissect = functio
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quantity, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Request Status
+-- ***********************************************************************
+-- Quote Request Status: 1 = Acknowledgement, 2 = Expired, 3 = Rejected
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status = {}
 
 -- Size: Quote Request Status
@@ -1082,12 +1159,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.disse
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_status, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_status, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Text
+-- ***********************************************************************
+-- Reason Text: Text describing reason for logout
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.reason_text = {}
 
 -- Size: Reason Text
@@ -1121,12 +1200,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.reason_text.dissect = func
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.reason_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reason_text, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reason_text, range, value, display)
 
   return offset + length, value
 end
 
--- Request Ref
+-- ***********************************************************************
+-- Request Ref: Sequence number (msgSeqNo) of the trading Member’s Order Cancel message. Note that
+-- this field will be zero in the case of a forced cancel generated by AsiaNext
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref = {}
 
 -- Size: Request Ref
@@ -1147,12 +1229,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.dissect = func
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.request_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.request_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Result Code
+-- ***********************************************************************
+-- Result Code: Set to 0 for successful login
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code = {}
 
 -- Size: Result Code
@@ -1182,12 +1266,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.dissect = func
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.result_code, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.result_code, range, value, display)
 
   return offset + length, value
 end
 
--- Rfq Session Id
+-- ***********************************************************************
+-- Rfq Session Id: ID of RFQ Session
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id = {}
 
 -- Size: Rfq Session Id
@@ -1208,12 +1294,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.dissect = f
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.rfq_session_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.rfq_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Long
+-- ***********************************************************************
+-- Security Id Long: Numeric security identifier
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long = {}
 
 -- Size: Security Id Long
@@ -1234,12 +1322,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.dissect =
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_long, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_long, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Short
+-- ***********************************************************************
+-- Security Id Short: Numeric security identifier
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short = {}
 
 -- Size: Security Id Short
@@ -1260,12 +1350,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.dissect 
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_short, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_short, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Id
+-- ***********************************************************************
+-- Sender Id: Value as agreed with AsiaNext to identify the Member’s ATP session
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.sender_id = {}
 
 -- Size: Sender Id
@@ -1299,12 +1391,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.sender_id.dissect = functi
 
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.sender_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.sender_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.sender_id, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 1
+-- ***********************************************************************
+-- Short Code 1: Short Code (as qualified by previous field)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1 = {}
 
 -- Size: Short Code 1
@@ -1332,12 +1426,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.dissect = fun
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_1, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_1, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 2
+-- ***********************************************************************
+-- Short Code 2: Short Code (as qualified by previous field)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2 = {}
 
 -- Size: Short Code 2
@@ -1365,12 +1461,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.dissect = fun
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_2, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_2, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 3
+-- ***********************************************************************
+-- Short Code 3: Short Code (as qualified by previous field)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3 = {}
 
 -- Size: Short Code 3
@@ -1398,12 +1496,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.dissect = fun
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_3, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_3, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: 1 = Buy Order, 2 = Sell Order
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.side = {}
 
 -- Size: Side
@@ -1430,12 +1530,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.dissect = function(bu
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.side, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status Details
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details = {}
 
 -- Size: Status Details
@@ -1472,12 +1574,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.dissect = f
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_details, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_details, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force = {}
 
 -- Size: Time In Force
@@ -1505,12 +1609,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.dissect = fu
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time that the order was accepted or rejected by the AsiaNext system
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp = {}
 
 -- Size: Timestamp
@@ -1531,12 +1637,15 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Ref
+-- ***********************************************************************
+-- Trade Ref: Trade reference number. Corresponds to the TVTIC (RTS 24 Art.12 & RTS 22 Field 3 Table
+-- 2).
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref = {}
 
 -- Size: Trade Ref
@@ -1557,12 +1666,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.dissect = functi
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Number of contracts traded, if any
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1583,12 +1694,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.dissect = 
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- User Tag
+-- ***********************************************************************
+-- User Tag: Free form tag assigned by trading Member
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag = {}
 
 -- Size: User Tag
@@ -1609,7 +1722,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.dissect = functio
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.user_tag, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.user_tag, range, value, display)
 
   return offset + length, value
 end
@@ -1619,7 +1732,10 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2
 -----------------------------------------------------------------------
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If a trade is invalidated, a Trade Bust message is sent to notify the trading
+-- Member.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -1665,12 +1781,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_bust_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1679,7 +1795,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message.dissect
   end
 end
 
--- Trade Flags
+-- ***********************************************************************
+-- Trade Flags: Reserved
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags = {}
 
 -- Size: Trade Flags
@@ -1700,7 +1818,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.bits = function(range, value, packet, parent)
 
   -- Unused 8: 8 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -1709,7 +1827,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.dissect = func
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.bits(range, value, packet, element)
@@ -1718,7 +1836,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.dissect = func
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: The Trade message is published by AsiaNext when an order executes.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message = {}
 
 -- Size: Trade Message
@@ -1784,12 +1904,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1798,7 +1918,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message.dissect = fu
   end
 end
 
--- Quote Cancel Message
+-- ***********************************************************************
+-- Quote Cancel Message: Quote Cancel Message is used to disseminate any quote cancelation messages
+-- submitted by the market makers to the RFQ session requestor.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message = {}
 
 -- Size: Quote Cancel Message
@@ -1828,12 +1951,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_cancel_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1842,7 +1965,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message.disse
   end
 end
 
--- Quote Modify Message
+-- ***********************************************************************
+-- Quote Modify Message: Quote Modify Message is used to disseminate any quote modification
+-- submitted by the market makers to the RFQ session requestor.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message = {}
 
 -- Size: Quote Modify Message
@@ -1880,12 +2006,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_modify_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1894,7 +2020,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message.disse
   end
 end
 
--- Quote Add Message
+-- ***********************************************************************
+-- Quote Add Message: The Quote Add Message is used to disseminate quotes sent by Market Makers to
+-- the RFQ session requestor.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message = {}
 
 -- Size: Quote Add Message
@@ -1940,12 +2069,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_add_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1954,7 +2083,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message.dissect 
   end
 end
 
--- Quote Request Notification Message
+-- ***********************************************************************
+-- Quote Request Notification Message: The Quote Request Notification is sent back to requestor to
+-- acknowledge the Quote Request. It is also sent to Market Maker to share the Quote Request.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification_message = {}
 
 -- Size: Quote Request Notification Message
@@ -2008,12 +2140,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_notification_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2022,7 +2154,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification
   end
 end
 
--- Quote Request Message
+-- ***********************************************************************
+-- Quote Request Message: The Quote Request Message is sent to commence RFQ session.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -2080,12 +2214,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2094,7 +2228,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message.diss
   end
 end
 
--- Order Modify Response Flags
+-- ***********************************************************************
+-- Order Modify Response Flags: Reserved
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags = {}
 
 -- Size: Order Modify Response Flags
@@ -2115,7 +2251,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.bits = function(range, value, packet, parent)
 
   -- Unused 8: 8 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
 end
 
 -- Dissect: Order Modify Response Flags
@@ -2124,7 +2260,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flag
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_response_flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_response_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.bits(range, value, packet, element)
@@ -2133,7 +2269,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flag
   return offset + size, value
 end
 
--- Status Modification Reason
+-- ***********************************************************************
+-- Status Modification Reason: Order status and reason code
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason = {}
 
 -- Size: Status Modification Reason
@@ -2158,10 +2296,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.bits = function(range, value, packet, parent)
 
   -- Modification Reason: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.modification_reason, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.modification_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
 end
 
 -- Dissect: Status Modification Reason
@@ -2170,7 +2308,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_modification_reason, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_modification_reason, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.bits(range, value, packet, element)
@@ -2179,7 +2317,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason
   return offset + size, value
 end
 
--- Status Reject Reason
+-- ***********************************************************************
+-- Status Reject Reason: Order status and reason code
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason = {}
 
 -- Size: Status Reject Reason
@@ -2204,10 +2344,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.bits = function(range, value, packet, parent)
 
   -- Reject Reason: 5 Bit Unsigned Fixed Width Integer Enum with 26 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reject_reason, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reject_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
 end
 
 -- Dissect: Status Reject Reason
@@ -2216,7 +2356,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.disse
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_reject_reason, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_reject_reason, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.bits(range, value, packet, element)
@@ -2225,7 +2365,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.disse
   return offset + size, value
 end
 
--- Order Modify Response Status
+-- ***********************************************************************
+-- Order Modify Response Status: Status of order and reject or cancel code (if needed)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_status = {}
 
 -- Size: Order Modify Response Status
@@ -2248,7 +2390,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_stat
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.dissect(buffer, offset, packet, parent)
 end
 
--- Order Modify Response Message
+-- ***********************************************************************
+-- Order Modify Response Message: AsiaNext sends an Order Modify Response to accept or reject an
+-- Order Modify or an Order Modify Extended message.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_message = {}
 
 -- Size: Order Modify Response Message
@@ -2294,12 +2439,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_response_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2308,7 +2453,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_mess
   end
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Order status and reason code
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status = {}
 
 -- Size: Status
@@ -2333,10 +2480,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.bits = function(range, value, packet, parent)
 
   -- Reason Code: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reason_code, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.reason_code, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
 end
 
 -- Dissect: Status
@@ -2345,7 +2492,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect = function(
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.bits(range, value, packet, element)
@@ -2354,7 +2501,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect = function(
   return offset + size, value
 end
 
--- Status Cancel Reason
+-- ***********************************************************************
+-- Status Cancel Reason: Order status and reason code
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason = {}
 
 -- Size: Status Cancel Reason
@@ -2379,10 +2528,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.bits = function(range, value, packet, parent)
 
   -- Cancel Reason: 5 Bit Unsigned Fixed Width Integer Enum with 13 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.cancel_reason, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.cancel_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_status, range, value)
 end
 
 -- Dissect: Status Cancel Reason
@@ -2391,7 +2540,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.disse
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_cancel_reason, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_cancel_reason, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.bits(range, value, packet, element)
@@ -2400,7 +2549,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.disse
   return offset + size, value
 end
 
--- Order Cancel Response Status
+-- ***********************************************************************
+-- Order Cancel Response Status: Status of order and reject or cancel code (if needed)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_status = {}
 
 -- Size: Order Cancel Response Status
@@ -2424,7 +2575,11 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_stat
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- Order Cancel Response Message
+-- ***********************************************************************
+-- Order Cancel Response Message: AsiaNext sends an Order Cancel Response to accept or reject an
+-- Order Cancel message. The message is also used if an order is cancelled by Market Operations or
+-- due to cancel on disconnect.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_message = {}
 
 -- Size: Order Cancel Response Message
@@ -2466,12 +2621,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_cancel_response_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2480,7 +2635,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_mess
   end
 end
 
--- Order Add Response Flags
+-- ***********************************************************************
+-- Order Add Response Flags: Reserved
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags = {}
 
 -- Size: Order Add Response Flags
@@ -2501,7 +2658,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.bits = function(range, value, packet, parent)
 
   -- Unused 8: 8 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
 end
 
 -- Dissect: Order Add Response Flags
@@ -2510,7 +2667,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.d
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_response_flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_response_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.bits(range, value, packet, element)
@@ -2519,7 +2676,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.d
   return offset + size, value
 end
 
--- Order Add Response Status
+-- ***********************************************************************
+-- Order Add Response Status: Status of order and reject or cancel code (if needed)
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_status = {}
 
 -- Size: Order Add Response Status
@@ -2543,7 +2702,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_status.
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- Order Add Response Message
+-- ***********************************************************************
+-- Order Add Response Message: AsiaNext sends an Order Add Response message to acknowledge the
+-- receipt of an Order Add or an Order Add Extended message.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message = {}
 
 -- Size: Order Add Response Message
@@ -2593,12 +2755,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_response_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2607,7 +2769,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message
   end
 end
 
--- Table Select 3
+-- ***********************************************************************
+-- Table Select 3: Party role qualifier and role
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3 = {}
 
 -- Size: Table Select 3
@@ -2632,10 +2796,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 3
@@ -2644,7 +2808,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.dissect = f
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_3, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_3, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.bits(range, value, packet, element)
@@ -2653,7 +2817,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.dissect = f
   return offset + size, value
 end
 
--- Table Select 2
+-- ***********************************************************************
+-- Table Select 2: Party role qualifier and role
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2 = {}
 
 -- Size: Table Select 2
@@ -2678,10 +2844,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 2
@@ -2690,7 +2856,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.dissect = f
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_2, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_2, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.bits(range, value, packet, element)
@@ -2699,7 +2865,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.dissect = f
   return offset + size, value
 end
 
--- Table Select 1
+-- ***********************************************************************
+-- Table Select 1: Party role qualifier and role
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1 = {}
 
 -- Size: Table Select 1
@@ -2724,10 +2892,10 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 1
@@ -2736,7 +2904,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.dissect = f
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_1, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_1, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.bits(range, value, packet, element)
@@ -2745,7 +2913,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.dissect = f
   return offset + size, value
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Order flags
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags = {}
 
 -- Size: Flags
@@ -2778,16 +2948,16 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.bits = function(range, value, packet, parent)
 
   -- Liq Prov: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.liq_prov, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.liq_prov, range, value)
 
   -- Algo Trade Flag: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.algo_trade_flag, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.algo_trade_flag, range, value)
 
   -- Dea Flag: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.dea_flag, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.dea_flag, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_5, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_5, range, value)
 end
 
 -- Dissect: Flags
@@ -2796,7 +2966,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.dissect = function(b
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.bits(range, value, packet, element)
@@ -2805,7 +2975,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.dissect = function(b
   return offset + size, value
 end
 
--- Order Modify Extended Message
+-- ***********************************************************************
+-- Order Modify Extended Message: The Order Modify Extended message is sent when a user wants to
+-- modify an open Order Add Extended.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_message = {}
 
 -- Size: Order Modify Extended Message
@@ -2887,12 +3060,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_extended_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2901,7 +3074,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_mess
   end
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: The Order Modify message is sent when a user wishes to modify an open
+-- order. Order quantity and/or limit price may be modified.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -2971,12 +3147,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2985,7 +3161,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message.disse
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: The Order Cancel message is sent when a user wishes to cancel an open
+-- order.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -3043,12 +3222,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_cancel_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3057,7 +3236,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message.disse
   end
 end
 
--- Extended Order Flags
+-- ***********************************************************************
+-- Extended Order Flags: Reserved
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags = {}
 
 -- Size: Extended Order Flags
@@ -3078,7 +3259,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.bits = function(range, value, packet, parent)
 
   -- Unused 8: 8 Bit
-  parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.unused_8, range, value)
 end
 
 -- Dissect: Extended Order Flags
@@ -3087,7 +3268,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.disse
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.extended_order_flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.extended_order_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.bits(range, value, packet, element)
@@ -3096,7 +3277,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.disse
   return offset + size, value
 end
 
--- Order Add Extended Message
+-- ***********************************************************************
+-- Order Add Extended Message: The Order Add Extended message is sent by the trading Member to enter
+-- an order for a particular security with additional attributes.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message = {}
 
 -- Size: Order Add Extended Message
@@ -3202,12 +3386,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_extended_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3216,7 +3400,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: The Order Add message is sent by the trading Member to enter an order for a
+-- particular security.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message = {}
 
 -- Size: Order Add Message
@@ -3302,12 +3489,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3316,7 +3503,11 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message.dissect 
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: The Logout message is usually sent as a response to the Logout Request. However
+-- it may also be sent by AsiaNext in case of a low sequence number or other protocol violation, or
+-- for other reasons.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message = {}
 
 -- Size: Logout Message
@@ -3346,12 +3537,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.logout_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3360,7 +3551,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message.dissect = f
   end
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: The Logout Request message is used by the trading Member to request the
+-- closure of a trading session.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -3377,7 +3571,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_request_message.dis
   return offset
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: A Heartbeat message is simply a message header with msgType is set to 0 and
+-- msgSeqNo set to the sequence number that will be sent on the next business message.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -3394,7 +3591,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.heartbeat_message.dissect 
   return offset
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by AsiaNext to acknowledge a Login
+-- request, and either accept or reject it.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message = {}
 
 -- Size: Login Response Message
@@ -3424,12 +3624,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.login_response_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3438,7 +3638,10 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message.dis
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is sent by the trading Member as the initial message used to
+-- establish a trading session. It is also used to re-establish a session after a break.
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message = {}
 
 -- Size: Login Message
@@ -3480,12 +3683,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.login_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3494,7 +3697,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.payload = {}
 
 -- Dispatch: Payload
@@ -3531,7 +3736,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.payload.dissect = function
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: AsiaNext Atp message header
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header = {}
 
 -- Size: Message Header
@@ -3565,12 +3772,12 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.message_header, buffer(offset, 0))
     local index = asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3579,7 +3786,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header.dissect = f
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: AsiaNext Atp Message
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.message = {}
 
 -- Display: Message
@@ -3612,16 +3821,16 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3658,7 +3867,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: AsiaNext Atp Tcp Message Block
+
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3717,7 +3928,7 @@ function omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.dissector(buf
   packet.cols.protocol = omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2, buffer(), omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2, buffer(), omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.description, "("..buffer:len().." Bytes)")
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.packet.dissect(buffer, packet, protocol)
 end
 

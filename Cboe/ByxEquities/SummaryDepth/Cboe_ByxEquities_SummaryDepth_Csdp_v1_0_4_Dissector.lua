@@ -152,6 +152,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -171,7 +185,9 @@ end
 -- Cboe ByxEquities SummaryDepth Csdp 1.0.4 Fields
 -----------------------------------------------------------------------
 
--- Adap Block Size
+-- ***********************************************************************
+-- Adap Block Size: Size of each ADAP Block
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block_size = {}
 
 -- Size: Adap Block Size
@@ -192,12 +208,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block_size.dissect = function(buf
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block_size.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block_size, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block_size, range, value, display)
 
   return offset + length, value
 end
 
--- Adap Blocks
+-- ***********************************************************************
+-- Adap Blocks: Number of ADAP Blocks to follow
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_blocks = {}
 
 -- Size: Adap Blocks
@@ -218,12 +236,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_blocks.dissect = function(buffer,
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_blocks.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_blocks.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_blocks, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_blocks, range, value, display)
 
   return offset + length, value
 end
 
--- Cboe Cumulative Executed Volume
+-- ***********************************************************************
+-- Cboe Cumulative Executed Volume: Cumulative number of shares traded today.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_cumulative_executed_volume = {}
 
 -- Size: Cboe Cumulative Executed Volume
@@ -244,12 +264,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_cumulative_executed_volume.dissec
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_cumulative_executed_volume.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_cumulative_executed_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.cboe_cumulative_executed_volume, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.cboe_cumulative_executed_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Execution identifier of this trade.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.execution_id = {}
 
 -- Size: Execution Id
@@ -270,12 +292,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.execution_id.dissect = function(buffer
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.execution_id.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Halt Status
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.halt_status = {}
 
 -- Size: Halt Status
@@ -304,12 +328,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.halt_status.dissect = function(buffer,
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.halt_status.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.halt_status, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last trade price.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.last_price = {}
 
 -- Size: Last Price
@@ -336,12 +362,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.last_price.dissect = function(buffer, 
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.last_price.translate(raw)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_price, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Quantity
+-- ***********************************************************************
+-- Last Quantity: Last trade quantity.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.last_quantity = {}
 
 -- Size: Last Quantity
@@ -362,12 +390,15 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.last_quantity.dissect = function(buffe
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.last_quantity.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.last_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_quantity, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Timestamp
+-- ***********************************************************************
+-- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
+-- information for this symbol in the Cboe Summary Depth server's cache.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.last_update_timestamp = {}
 
 -- Size: Last Update Timestamp
@@ -419,12 +450,15 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.last_update_timestamp.dissect = functi
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.last_update_timestamp.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.last_update_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_update_timestamp, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_update_timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.length = {}
 
 -- Size: Length
@@ -445,12 +479,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.length.dissect = function(buffer, offs
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.length.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Status
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.market_status = {}
 
 -- Size: Market Status
@@ -477,12 +513,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.market_status.dissect = function(buffe
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.market_status.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.market_status, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.message_count = {}
 
 -- Size: Message Count
@@ -503,12 +541,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message_count.dissect = function(buffe
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.message_count.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.message_length = {}
 
 -- Size: Message Length
@@ -529,12 +569,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message_length.dissect = function(buff
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.message_length.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.message_type = {}
 
 -- Size: Message Type
@@ -577,12 +619,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message_type.dissect = function(buffer
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.message_type.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Price level to add/update in the ADAP book
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.price_long = {}
 
 -- Size: Price Long
@@ -609,12 +653,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.price_long.dissect = function(buffer, 
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.price_long.translate(raw)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Price level to add/update in the ADAP book
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.price_short = {}
 
 -- Size: Price Short
@@ -641,12 +687,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.price_short.dissect = function(buffer,
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.price_short.translate(raw)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Quantity of shares at this price level in the ADAP book
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_long = {}
 
 -- Size: Quantity Long
@@ -667,12 +715,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_long.dissect = function(buffe
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_long.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Quantity of shares at this price level in the ADAP book
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_short = {}
 
 -- Size: Quantity Short
@@ -693,12 +743,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_short.dissect = function(buff
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_short.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reg Sho Action
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -724,12 +776,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.reg_sho_action.dissect = function(buff
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.reg_sho_action.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -750,12 +804,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_1.dissect = function(buffer, 
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -776,12 +832,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_8.dissect = function(buffer, 
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_8.parse(range):tohex(false, " ")
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Retail Price Improvement
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.retail_price_improvement = {}
 
 -- Size: Retail Price Improvement
@@ -809,12 +867,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.retail_price_improvement.dissect = fun
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.retail_price_improvement.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.retail_price_improvement, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.retail_price_improvement, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.sequence = {}
 
 -- Size: Sequence
@@ -835,12 +895,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.sequence.dissect = function(buffer, of
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.sequence.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Indicator
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.session_indicator = {}
 
 -- Size: Session Indicator
@@ -866,12 +928,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.session_indicator.dissect = function(b
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.session_indicator.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.session_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.session_indicator, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.session_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.side = {}
 
 -- Size: Side
@@ -897,12 +961,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.side.dissect = function(buffer, offset
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.side.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.symbol = {}
 
 -- Size: Symbol
@@ -920,12 +986,15 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of when the Market Status changed, encoded as the number of nanoseconds
+-- since midnight.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.timestamp = {}
 
 -- Size: Timestamp
@@ -977,12 +1046,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.timestamp.dissect = function(buffer, o
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.timestamp.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Break Flags
+-- ***********************************************************************
+-- Trade Break Flags: Reserved
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_flags = {}
 
 -- Size: Trade Break Flags
@@ -1003,12 +1074,15 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_flags.dissect = function(b
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_flags.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_break_flags, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_break_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the trade occurred, encoded as the number of nanoseconds since
+-- midnight.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.transaction_time = {}
 
 -- Size: Transaction Time
@@ -1060,12 +1134,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.transaction_time.dissect = function(bu
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.transaction_time.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.transaction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.transaction_time, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.transaction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.unit = {}
 
 -- Size: Unit
@@ -1086,7 +1162,7 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.unit.dissect = function(buffer, offset
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.unit.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -1096,7 +1172,9 @@ end
 -- Dissect Cboe ByxEquities SummaryDepth Csdp 1.0.4
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Trading Status Message
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1142,12 +1220,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1156,7 +1234,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trading_status_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Trade Break Message
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -1214,12 +1294,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1228,7 +1308,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trade_break_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags = {}
 
 -- Size: Trade Flags
@@ -1253,13 +1335,13 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_1, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_1, range, value)
 
   -- Last Sale Eligible: 1 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_sale_eligible, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.last_sale_eligible, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -1268,7 +1350,7 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_flags, range, display)
 
   if show.structs then
     cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.bits(range, value, packet, element)
@@ -1277,7 +1359,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trade_flags.dissect = function(buffer,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Trade Message
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_message = {}
 
 -- Size: Trade Message
@@ -1343,12 +1427,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.trade_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1357,7 +1441,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.trade_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Rpi Message
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.rpi_message = {}
 
 -- Size: Rpi Message
@@ -1399,12 +1485,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.rpi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.rpi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.rpi_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.rpi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.rpi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1413,7 +1499,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.rpi_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Long Update Adap Block
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.long_update_adap_block = {}
 
 -- Size: Long Update Adap Block
@@ -1447,12 +1535,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.long_update_adap_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.long_update_adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.long_update_adap_block, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.long_update_adap_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.long_update_adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1461,7 +1549,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.long_update_adap_block.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Short Update Adap Block
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.short_update_adap_block = {}
 
 -- Size: Short Update Adap Block
@@ -1495,12 +1585,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.short_update_adap_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.short_update_adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.short_update_adap_block, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.short_update_adap_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.short_update_adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1509,7 +1599,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.short_update_adap_block.dissect = func
   end
 end
 
--- Adap Update
+-- ***********************************************************************
+-- Adap Update: Branch
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_update = {}
 
 -- Dispatch: Adap Update
@@ -1528,7 +1620,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_update.dissect = function(buffer,
   return offset
 end
 
+-- ***********************************************************************
 -- Adap Block
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block = {}
 
 -- Calculate size of: Adap Block
@@ -1556,8 +1650,8 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block.fields = function(buffer, o
 
   -- Implicit Adap Block Index
   if adap_block_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block_index, adap_block_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block_index, adap_block_index)
+    tree.set_generated(iteration)
   end
 
   -- Adap Block Size: Binary
@@ -1573,12 +1667,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block.dissect = function(buffer, offset, packet, parent, adap_block_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_block, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block.fields(buffer, offset, packet, parent, adap_block_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1587,7 +1681,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_block.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Adap Flags
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags = {}
 
 -- Size: Adap Flags
@@ -1620,16 +1716,16 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.bits = function(range, value, packet, parent)
 
   -- Clear: 1 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.clear, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.clear, range, value)
 
   -- Complete: 1 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.complete, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.complete, range, value)
 
   -- Block Type: 1 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.block_type, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.block_type, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_5, range, value)
+  tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.unused_5, range, value)
 end
 
 -- Dissect: Adap Flags
@@ -1638,7 +1734,7 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.parse(range)
   local display = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_flags, range, display)
+  local element = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_flags, range, display)
 
   if show.structs then
     cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.bits(range, value, packet, element)
@@ -1647,7 +1743,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Adap Message
+-- ***********************************************************************
+-- Adap Message: Each ADAP message delivers one or more updates for a Symbol's ADAP book.
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_message = {}
 
 -- Calculate size of: Adap Message
@@ -1712,12 +1810,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.adap_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.adap_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.adap_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1726,7 +1824,10 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.adap_message.dissect = function(buffer
   end
 end
 
--- Cboe Market Status Message
+-- ***********************************************************************
+-- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
+-- the status of the market
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_market_status_message = {}
 
 -- Size: Cboe Market Status Message
@@ -1768,12 +1869,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.cboe_market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.cboe_market_status_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1782,7 +1883,10 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.cboe_market_status_message.dissect = f
   end
 end
 
--- Clear Quote Message
+-- ***********************************************************************
+-- Clear Quote Message: The Clear Quote message instructs feed recipients to clear all quotes and
+-- ADAP information for the specified symbol
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.clear_quote_message = {}
 
 -- Size: Clear Quote Message
@@ -1820,12 +1924,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.clear_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.clear_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.clear_quote_message, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.clear_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.clear_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1834,7 +1938,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.clear_quote_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.payload = {}
 
 -- Dissect: Payload
@@ -1871,7 +1977,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.payload.dissect = function(buffer, off
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.message_header = {}
 
 -- Size: Message Header
@@ -1901,12 +2009,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_header, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1915,7 +2023,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message_header.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.message = {}
 
 -- Read runtime size of: Message
@@ -1939,14 +2049,14 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_byxequities_summarydepth_csdp_v1_0_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_sequence_number, UInt64.new(cboe_byxequities_summarydepth_csdp_v1_0_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message_sequence_number, UInt64.new(cboe_byxequities_summarydepth_csdp_v1_0_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1968,11 +2078,11 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.message, buffer(offset, 0))
     local current = cboe_byxequities_summarydepth_csdp_v1_0_4.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1983,7 +2093,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.message.dissect = function(buffer, off
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2000,7 +2112,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.messages = {}
 
 -- Dispatch: Messages
@@ -2026,7 +2140,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.messages.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.packet_header = {}
 
 -- Size: Packet Header
@@ -2067,12 +2183,12 @@ end
 cboe_byxequities_summarydepth_csdp_v1_0_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4.fields.packet_header, buffer(offset, 0))
     local index = cboe_byxequities_summarydepth_csdp_v1_0_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_summarydepth_csdp_v1_0_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2081,7 +2197,9 @@ cboe_byxequities_summarydepth_csdp_v1_0_4.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_byxequities_summarydepth_csdp_v1_0_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -2120,7 +2238,7 @@ function omi_cboe_byxequities_summarydepth_csdp_v1_0_4.dissector(buffer, packet,
   packet.cols.protocol = omi_cboe_byxequities_summarydepth_csdp_v1_0_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_byxequities_summarydepth_csdp_v1_0_4, buffer(), omi_cboe_byxequities_summarydepth_csdp_v1_0_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_byxequities_summarydepth_csdp_v1_0_4, buffer(), omi_cboe_byxequities_summarydepth_csdp_v1_0_4.description, "("..buffer:len().." Bytes)")
   return cboe_byxequities_summarydepth_csdp_v1_0_4.packet.dissect(buffer, packet, protocol)
 end
 

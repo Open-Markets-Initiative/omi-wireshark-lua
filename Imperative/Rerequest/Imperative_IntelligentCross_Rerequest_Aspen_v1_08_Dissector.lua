@@ -55,10 +55,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Imperative IntelligentCross Rerequest Aspen 1.08 Fields
 -----------------------------------------------------------------------
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages requested
+
 imperative_intelligentcross_rerequest_aspen_v1_08.count = {}
 
 -- Size: Count
@@ -79,12 +95,14 @@ imperative_intelligentcross_rerequest_aspen_v1_08.count.dissect = function(buffe
   local value = imperative_intelligentcross_rerequest_aspen_v1_08.count.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.count, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Identifier
+-- ***********************************************************************
+-- Feed Identifier: Must match Feed Identifier of rerequest server
+
 imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier = {}
 
 -- Size: Feed Identifier
@@ -105,12 +123,14 @@ imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.dissect = func
   local value = imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.feed_identifier, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.feed_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Day Identifier
+-- ***********************************************************************
+-- Market Day Identifier: Must match current Market Day Identifier
+
 imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier = {}
 
 -- Size: Market Day Identifier
@@ -130,25 +150,27 @@ imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
+    local item = tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
     item:add_proto_expert_info(omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence number for the first requested message
+
 imperative_intelligentcross_rerequest_aspen_v1_08.sequence = {}
 
 -- Size: Sequence
@@ -169,7 +191,7 @@ imperative_intelligentcross_rerequest_aspen_v1_08.sequence.dissect = function(bu
   local value = imperative_intelligentcross_rerequest_aspen_v1_08.sequence.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.sequence, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.sequence, range, value, display)
 
   return offset + length, value
 end
@@ -179,7 +201,9 @@ end
 -- Dissect Imperative IntelligentCross Rerequest Aspen 1.08
 -----------------------------------------------------------------------
 
--- Rerequest Packet
+-- ***********************************************************************
+-- Rerequest Packet: Udp rerequest for missed IQX messages
+
 imperative_intelligentcross_rerequest_aspen_v1_08.rerequest_packet = {}
 
 -- Verify required size of Udp packet
@@ -221,7 +245,7 @@ function omi_imperative_intelligentcross_rerequest_aspen_v1_08.dissector(buffer,
   packet.cols.protocol = omi_imperative_intelligentcross_rerequest_aspen_v1_08.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08, buffer(), omi_imperative_intelligentcross_rerequest_aspen_v1_08.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_imperative_intelligentcross_rerequest_aspen_v1_08, buffer(), omi_imperative_intelligentcross_rerequest_aspen_v1_08.description, "("..buffer:len().." Bytes)")
   return imperative_intelligentcross_rerequest_aspen_v1_08.rerequest_packet.dissect(buffer, packet, protocol)
 end
 

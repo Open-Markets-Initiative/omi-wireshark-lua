@@ -206,6 +206,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -263,7 +277,9 @@ end
 -- Miax EmeraldOptions Ais Mach 1.0.a Fields
 -----------------------------------------------------------------------
 
--- Active On Emerald
+-- ***********************************************************************
+-- Active On Emerald: Indicates if this symbol is tradable on Emerald in the current session
+
 miax_emeraldoptions_ais_mach_v1_0_a.active_on_emerald = {}
 
 -- Size: Active On Emerald
@@ -289,12 +305,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.active_on_emerald.dissect = function(buffer,
   local value = miax_emeraldoptions_ais_mach_v1_0_a.active_on_emerald.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.active_on_emerald.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.active_on_emerald, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.active_on_emerald, range, value, display)
 
   return offset + length, value
 end
 
--- Ais Version
+-- ***********************************************************************
+-- Ais Version: Eg: AIS1.0
+
 miax_emeraldoptions_ais_mach_v1_0_a.ais_version = {}
 
 -- Size: Ais Version
@@ -312,12 +330,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.ais_version.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.ais_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.ais_version, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.ais_version, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_emeraldoptions_ais_mach_v1_0_a.application_protocol = {}
 
 -- Size: Application Protocol
@@ -335,12 +355,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.application_protocol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Attributable Id
+-- ***********************************************************************
+-- Attributable Id: Emerald assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise,
+-- it is space filled.
+
 miax_emeraldoptions_ais_mach_v1_0_a.attributable_id = {}
 
 -- Size: Attributable Id
@@ -368,12 +391,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.attributable_id.dissect = function(buffer, o
     display = "Attributable Id: No Value"
   end
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.attributable_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.attributable_id, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_emeraldoptions_ais_mach_v1_0_a.call_or_put = {}
 
 -- Size: Call Or Put
@@ -399,12 +424,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.call_or_put.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.call_or_put.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
+
 miax_emeraldoptions_ais_mach_v1_0_a.closing_time = {}
 
 -- Size: Closing Time
@@ -422,12 +449,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.closing_time.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Emerald Options Exchange during initial setup
+
 miax_emeraldoptions_ais_mach_v1_0_a.computer_id = {}
 
 -- Size: Computer Id
@@ -445,12 +474,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.computer_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Emerald Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Emerald Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by Emerald
+
 miax_emeraldoptions_ais_mach_v1_0_a.emerald_bbo_posting_increment_indicator = {}
 
 -- Size: Emerald Bbo Posting Increment Indicator
@@ -477,12 +509,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.emerald_bbo_posting_increment_indicator.diss
   local value = miax_emeraldoptions_ais_mach_v1_0_a.emerald_bbo_posting_increment_indicator.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.emerald_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.emerald_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.emerald_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_emeraldoptions_ais_mach_v1_0_a.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -503,12 +537,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.end_sequence_number.dissect = function(buffe
   local value = miax_emeraldoptions_ais_mach_v1_0_a.end_sequence_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Id
+-- ***********************************************************************
+-- Event Id: When Event Type is 'O': always 0. When Event Type is 'R', or 'P': Unique Event ID for
+-- the current event.
+
 miax_emeraldoptions_ais_mach_v1_0_a.event_id = {}
 
 -- Size: Event Id
@@ -529,12 +566,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.event_id.dissect = function(buffer, offset, 
   local value = miax_emeraldoptions_ais_mach_v1_0_a.event_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason
+-- ***********************************************************************
+-- Event Reason: Event Reason value
+
 miax_emeraldoptions_ais_mach_v1_0_a.event_reason = {}
 
 -- Size: Event Reason
@@ -560,12 +599,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.event_reason.dissect = function(buffer, offs
   local value = miax_emeraldoptions_ais_mach_v1_0_a.event_reason.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: Type of Event
+
 miax_emeraldoptions_ais_mach_v1_0_a.event_type = {}
 
 -- Size: Event Type
@@ -595,12 +636,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.event_type.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.event_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
+-- field.
+
 miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_nano_seconds_part = {}
 
 -- Size: Expected Event Time Nano Seconds Part
@@ -621,12 +666,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_nano_seconds_part.dissec
   local value = miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
+-- in conjunction with the Nano-seconds part field.
+
 miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_seconds_part = {}
 
 -- Size: Expected Event Time Seconds Part
@@ -647,19 +695,21 @@ miax_emeraldoptions_ais_mach_v1_0_a.expected_event_time_seconds_part.dissect = f
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_emeraldoptions_ais_mach_v1_0_a.expiration_date = {}
 
 -- Size: Expiration Date
@@ -681,12 +731,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.expiration_date.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_emeraldoptions_ais_mach_v1_0_a.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -707,12 +759,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.highest_sequence_number.dissect = function(b
   local value = miax_emeraldoptions_ais_mach_v1_0_a.highest_sequence_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: When Event Type is 'C': Number of strategies on the Imbalance Side that
+-- cannot be matched. Other Even Types: 0 (zero)
+
 miax_emeraldoptions_ais_mach_v1_0_a.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -733,12 +788,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.imbalance_quantity.dissect = function(buffer
   local value = miax_emeraldoptions_ais_mach_v1_0_a.imbalance_quantity.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: This is the side of the excess liquidity that is waiting to get matched. Please
+-- refer to Appendix C for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -764,12 +822,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.imbalance_side.dissect = function(buffer, of
   local value = miax_emeraldoptions_ais_mach_v1_0_a.imbalance_side.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
+-- shares for this leg is: LegRatioQty * OrderQty
+
 miax_emeraldoptions_ais_mach_v1_0_a.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -790,12 +851,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.leg_ratio_qty.dissect = function(buffer, off
   local value = miax_emeraldoptions_ais_mach_v1_0_a.leg_ratio_qty.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_emeraldoptions_ais_mach_v1_0_a.leg_side = {}
 
 -- Size: Leg Side
@@ -821,12 +884,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.leg_side.dissect = function(buffer, offset, 
   local value = miax_emeraldoptions_ais_mach_v1_0_a.leg_side.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per Emerald rules
+
 miax_emeraldoptions_ais_mach_v1_0_a.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -853,12 +919,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.liquidity_acceptance_increment_indicator.dis
   local value = miax_emeraldoptions_ais_mach_v1_0_a.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_emeraldoptions_ais_mach_v1_0_a.login_status = {}
 
 -- Size: Login Status
@@ -904,12 +972,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.login_status.dissect = function(buffer, offs
   local value = miax_emeraldoptions_ais_mach_v1_0_a.login_status.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_emeraldoptions_ais_mach_v1_0_a.logout_reason = {}
 
 -- Size: Logout Reason
@@ -943,12 +1013,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.logout_reason.dissect = function(buffer, off
   local value = miax_emeraldoptions_ais_mach_v1_0_a.logout_reason.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_emeraldoptions_ais_mach_v1_0_a.logout_text = {}
 
 -- Display: Logout Text
@@ -962,12 +1034,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.logout_text.dissect = function(buffer, offse
   local value = range:string()
   local display = miax_emeraldoptions_ais_mach_v1_0_a.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Long Term Option
+-- ***********************************************************************
+-- Long Term Option: Long Term Option value
+
 miax_emeraldoptions_ais_mach_v1_0_a.long_term_option = {}
 
 -- Size: Long Term Option
@@ -993,12 +1067,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.long_term_option.dissect = function(buffer, 
   local value = miax_emeraldoptions_ais_mach_v1_0_a.long_term_option.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Quantity
+-- ***********************************************************************
+-- Matched Quantity: Number of strategies ready to be matched (both buyers and sellers already
+-- present).
+
 miax_emeraldoptions_ais_mach_v1_0_a.matched_quantity = {}
 
 -- Size: Matched Quantity
@@ -1019,12 +1096,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.matched_quantity.dissect = function(buffer, 
   local value = miax_emeraldoptions_ais_mach_v1_0_a.matched_quantity.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.matched_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.matched_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.matched_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -1045,12 +1124,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.matching_engine_id.dissect = function(buffer
   local value = miax_emeraldoptions_ais_mach_v1_0_a.matching_engine_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_emeraldoptions_ais_mach_v1_0_a.message_type = {}
 
 -- Size: Message Type
@@ -1081,12 +1162,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.message_type.dissect = function(buffer, offs
   local value = miax_emeraldoptions_ais_mach_v1_0_a.message_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on Emerald system today.
+
 miax_emeraldoptions_ais_mach_v1_0_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1107,12 +1190,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.nanoseconds.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.nanoseconds.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Variable from 2 to 8
+
 miax_emeraldoptions_ais_mach_v1_0_a.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1133,12 +1218,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.number_of_legs.dissect = function(buffer, of
   local value = miax_emeraldoptions_ais_mach_v1_0_a.number_of_legs.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_emeraldoptions_ais_mach_v1_0_a.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -1159,12 +1246,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.number_of_matching_engines.dissect = functio
   local value = miax_emeraldoptions_ais_mach_v1_0_a.number_of_matching_engines.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_emeraldoptions_ais_mach_v1_0_a.opening_time = {}
 
 -- Size: Opening Time
@@ -1182,12 +1271,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.opening_time.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_emeraldoptions_ais_mach_v1_0_a.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1232,12 +1324,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.opening_underlying_market_code.dissect = fun
   local value = miax_emeraldoptions_ais_mach_v1_0_a.opening_underlying_market_code.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_emeraldoptions_ais_mach_v1_0_a.packet_length = {}
 
 -- Size: Packet Length
@@ -1258,12 +1352,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.packet_length.dissect = function(buffer, off
   local value = miax_emeraldoptions_ais_mach_v1_0_a.packet_length.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_emeraldoptions_ais_mach_v1_0_a.packet_type = {}
 
 -- Size: Packet Type
@@ -1291,12 +1387,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.packet_type.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.packet_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: The net limit price for the strategy. When Event Type is 'P': Auction Start Price of
+-- the cPRIME auction
+
 miax_emeraldoptions_ais_mach_v1_0_a.price_long = {}
 
 -- Size: Price Long
@@ -1323,12 +1422,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.price_long.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.price_long.translate(raw)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.price_long, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Current price of the Event. Please refer to Appendix C for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.price_short = {}
 
 -- Size: Price Short
@@ -1355,12 +1456,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.price_short.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.price_short.translate(raw)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.price_short, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Quote Width
+-- ***********************************************************************
+-- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
+-- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
+
 miax_emeraldoptions_ais_mach_v1_0_a.priority_quote_width = {}
 
 -- Size: Priority Quote Width
@@ -1387,12 +1491,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.priority_quote_width.dissect = function(buff
   local value = miax_emeraldoptions_ais_mach_v1_0_a.priority_quote_width.translate(raw)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.priority_quote_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.priority_quote_width, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.priority_quote_width, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Emerald Product ID mapped to a given option. It is assigned per trading session and
+-- is valid for that session.
+
 miax_emeraldoptions_ais_mach_v1_0_a.product_id = {}
 
 -- Size: Product Id
@@ -1413,12 +1520,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.product_id.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.product_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 1
+-- ***********************************************************************
+-- Quantity 1: When Event Type is 'O', 'R', or 'P': MatchQty - Number of contracts ready to be
+-- matched (both buyers and sellers already present). Other Event Types: 0 (zero). Please refer to
+-- Appendix C for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.quantity_1 = {}
 
 -- Size: Quantity 1
@@ -1439,12 +1550,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.quantity_1.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.quantity_1.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.quantity_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_1, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_1, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 2
+-- ***********************************************************************
+-- Quantity 2: When Event Type is 'O' or 'R': Routable Quantity. Number of contracts that may be
+-- routed. Other Event Types: 0 (zero). Please refer to Appendix C for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.quantity_2 = {}
 
 -- Size: Quantity 2
@@ -1465,12 +1579,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.quantity_2.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.quantity_2.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.quantity_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_2, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_2, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 3
+-- ***********************************************************************
+-- Quantity 3: When Event Type is 'O' or 'R': Imbalance Quantity. Number of contracts on the
+-- Imbalance Side that cannot be matched. Other Event Types: 0 (zero). Please refer to Appendix C
+-- for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.quantity_3 = {}
 
 -- Size: Quantity 3
@@ -1491,12 +1609,17 @@ miax_emeraldoptions_ais_mach_v1_0_a.quantity_3.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.quantity_3.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.quantity_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_3, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_3, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 4
+-- ***********************************************************************
+-- Quantity 4: When Event Type is 'O' or 'R': Must Fill Quantity. Number of contracts, on the
+-- provided Side, that must be matched at the provided Price. These contracts are crossing the
+-- provided Price and Emerald is seeking liquidity for these contracts. Other Event Types: 0 (zero).
+-- Please refer to Appendix C for details.
+
 miax_emeraldoptions_ais_mach_v1_0_a.quantity_4 = {}
 
 -- Size: Quantity 4
@@ -1517,12 +1640,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.quantity_4.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.quantity_4.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.quantity_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_4, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.quantity_4, range, value, display)
 
   return offset + length, value
 end
 
--- Refresh Message Type
+-- ***********************************************************************
+-- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
+
 miax_emeraldoptions_ais_mach_v1_0_a.refresh_message_type = {}
 
 -- Size: Refresh Message Type
@@ -1550,12 +1675,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.refresh_message_type.dissect = function(buff
   local value = miax_emeraldoptions_ais_mach_v1_0_a.refresh_message_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.refresh_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_emeraldoptions_ais_mach_v1_0_a.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1576,12 +1703,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.requested_sequence_number.dissect = function
   local value = miax_emeraldoptions_ais_mach_v1_0_a.requested_sequence_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
+-- log into the currently active session
+
 miax_emeraldoptions_ais_mach_v1_0_a.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -1602,12 +1732,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.requested_trading_session_id.dissect = funct
   local value = miax_emeraldoptions_ais_mach_v1_0_a.requested_trading_session_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_emeraldoptions_ais_mach_v1_0_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1628,12 +1760,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.reserved_1.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.reserved_1.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_ais_mach_v1_0_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_emeraldoptions_ais_mach_v1_0_a.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1654,12 +1788,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.reserved_10.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.reserved_10.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_ais_mach_v1_0_a.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_emeraldoptions_ais_mach_v1_0_a.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1680,12 +1816,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.reserved_8.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.reserved_8.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_ais_mach_v1_0_a.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restricted Option
+-- ***********************************************************************
+-- Restricted Option: Restricted Option value
+
 miax_emeraldoptions_ais_mach_v1_0_a.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1711,12 +1849,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.restricted_option.dissect = function(buffer,
   local value = miax_emeraldoptions_ais_mach_v1_0_a.restricted_option.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_emeraldoptions_ais_mach_v1_0_a.seconds = {}
 
 -- Size: Seconds
@@ -1733,8 +1874,8 @@ miax_emeraldoptions_ais_mach_v1_0_a.seconds.generated = function(value, range, p
   -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.seconds
   if miax_emeraldoptions_ais_mach_v1_0_a.timestamp_format == 3 then field = omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -1749,12 +1890,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.seconds.dissect = function(buffer, offset, p
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_emeraldoptions_ais_mach_v1_0_a.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1772,12 +1915,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.security_symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Original sequence number from the live feed.
+
 miax_emeraldoptions_ais_mach_v1_0_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1798,12 +1943,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.sequence_number.dissect = function(buffer, o
   local value = miax_emeraldoptions_ais_mach_v1_0_a.sequence_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
+-- channel (matches the MACH UDP Message Type byte; Miax Emerald Options uses Ascii message codes)
+
 miax_emeraldoptions_ais_mach_v1_0_a.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1824,12 +1972,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.sequenced_message_type.dissect = function(bu
   local value = miax_emeraldoptions_ais_mach_v1_0_a.sequenced_message_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -1850,12 +2000,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_length.dissect = function(buffer
   local value = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_length.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -1891,12 +2043,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_type.dissect = function(buffer, 
   local value = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: Protocol version
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_version = {}
 
 -- Size: Sesm Version
@@ -1914,12 +2068,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_version.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Emerald assigned ID for the current trading session
+
 miax_emeraldoptions_ais_mach_v1_0_a.session_id = {}
 
 -- Size: Session Id
@@ -1940,12 +2096,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.session_id.dissect = function(buffer, offset
   local value = miax_emeraldoptions_ais_mach_v1_0_a.session_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_emeraldoptions_ais_mach_v1_0_a.session_number = {}
 
 -- Size: Session Number
@@ -1966,12 +2124,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.session_number.dissect = function(buffer, of
   local value = miax_emeraldoptions_ais_mach_v1_0_a.session_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side. When Event Type is 'P': Agency side of the cPRIME order being auctioned
+
 miax_emeraldoptions_ais_mach_v1_0_a.side = {}
 
 -- Size: Side
@@ -1997,12 +2157,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.side.dissect = function(buffer, offset, pack
   local value = miax_emeraldoptions_ais_mach_v1_0_a.side.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.side, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_emeraldoptions_ais_mach_v1_0_a.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2023,12 +2185,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.start_sequence_number.dissect = function(buf
   local value = miax_emeraldoptions_ais_mach_v1_0_a.start_sequence_number.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Emerald Strategy ID is assigned per trading day and is valid only for that day.
+
 miax_emeraldoptions_ais_mach_v1_0_a.strategy_id = {}
 
 -- Size: Strategy Id
@@ -2049,12 +2213,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.strategy_id.dissect = function(buffer, offse
   local value = miax_emeraldoptions_ais_mach_v1_0_a.strategy_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_emeraldoptions_ais_mach_v1_0_a.strike_price = {}
 
 -- Size: Strike Price
@@ -2081,12 +2247,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.strike_price.dissect = function(buffer, offs
   local value = miax_emeraldoptions_ais_mach_v1_0_a.strike_price.translate(raw)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_emeraldoptions_ais_mach_v1_0_a.system_status = {}
 
 -- Size: System Status
@@ -2114,12 +2282,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.system_status.dissect = function(buffer, off
   local value = miax_emeraldoptions_ais_mach_v1_0_a.system_status.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_emeraldoptions_ais_mach_v1_0_a.test_text = {}
 
 -- Display: Test Text
@@ -2133,12 +2303,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.test_text.dissect = function(buffer, offset,
   local value = range:string()
   local display = miax_emeraldoptions_ais_mach_v1_0_a.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_emeraldoptions_ais_mach_v1_0_a.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2159,12 +2331,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.trading_session_id.dissect = function(buffer
   local value = miax_emeraldoptions_ais_mach_v1_0_a.trading_session_id.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status value
+
 miax_emeraldoptions_ais_mach_v1_0_a.trading_status = {}
 
 -- Size: Trading Status
@@ -2191,12 +2365,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.trading_status.dissect = function(buffer, of
   local value = miax_emeraldoptions_ais_mach_v1_0_a.trading_status.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_emeraldoptions_ais_mach_v1_0_a.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2214,12 +2390,15 @@ miax_emeraldoptions_ais_mach_v1_0_a.underlying_symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
+-- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+
 miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2246,12 +2425,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message_type.dissect = function(
   local value = miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message_type.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Reason
+-- ***********************************************************************
+-- Update Reason: Update Reason value
+
 miax_emeraldoptions_ais_mach_v1_0_a.update_reason = {}
 
 -- Size: Update Reason
@@ -2277,12 +2458,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.update_reason.dissect = function(buffer, off
   local value = miax_emeraldoptions_ais_mach_v1_0_a.update_reason.parse(range)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_emeraldoptions_ais_mach_v1_0_a.username = {}
 
 -- Size: Username
@@ -2300,12 +2483,14 @@ miax_emeraldoptions_ais_mach_v1_0_a.username.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.username, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_emeraldoptions_ais_mach_v1_0_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -2330,12 +2515,12 @@ miax_emeraldoptions_ais_mach_v1_0_a.timestamp.composite = function(buffer, offse
   local nanoseconds = range:le_uint()
   local value = miax_emeraldoptions_ais_mach_v1_0_a.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_emeraldoptions_ais_mach_v1_0_a.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.timestamp, range, value, display)
 
   miax_emeraldoptions_ais_mach_v1_0_a.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_emeraldoptions_ais_mach_v1_0_a.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2358,7 +2543,10 @@ end
 -- Dissect Miax EmeraldOptions Ais Mach 1.0.a
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_emeraldoptions_ais_mach_v1_0_a.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -2397,12 +2585,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2411,7 +2599,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.test_packet.dissect = function(buffer, offse
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_emeraldoptions_ais_mach_v1_0_a.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2428,7 +2619,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.client_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_emeraldoptions_ais_mach_v1_0_a.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2445,7 +2639,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.server_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- session is finished
+
 miax_emeraldoptions_ais_mach_v1_0_a.trading_session_update = {}
 
 -- Display: Trading Session Update
@@ -2462,7 +2659,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.trading_session_update.dissect = function(bu
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_emeraldoptions_ais_mach_v1_0_a.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -2506,12 +2706,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2520,7 +2720,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.goodbye_packet.dissect = function(buffer, of
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_emeraldoptions_ais_mach_v1_0_a.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -2564,12 +2767,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2578,7 +2781,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.logout_request.dissect = function(buffer, of
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_emeraldoptions_ais_mach_v1_0_a.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -2608,12 +2814,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2622,7 +2828,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.retransmission_request.dissect = function(bu
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_emeraldoptions_ais_mach_v1_0_a.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -2648,12 +2857,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2662,7 +2871,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.synchronization_complete.dissect = function(
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_emeraldoptions_ais_mach_v1_0_a.login_response = {}
 
 -- Size: Login Response
@@ -2700,12 +2912,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_response, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2714,7 +2926,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.login_response.dissect = function(buffer, of
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_emeraldoptions_ais_mach_v1_0_a.login_request = {}
 
 -- Size: Login Request
@@ -2760,12 +2975,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.login_request, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2774,7 +2989,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.login_request.dissect = function(buffer, off
   end
 end
 
--- End Of Refresh Notification Message
+-- ***********************************************************************
+-- End Of Refresh Notification Message: Sent by MIAX Emerald over the AIS Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
 miax_emeraldoptions_ais_mach_v1_0_a.end_of_refresh_notification_message = {}
 
 -- Size: End Of Refresh Notification Message
@@ -2800,12 +3018,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.end_of_refresh_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2814,7 +3032,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.end_of_refresh_notification_message.dissect 
   end
 end
 
--- Underlying Trading Status Notification Message
+-- ***********************************************************************
+-- Underlying Trading Status Notification Message: This message format will be used to notify firms
+-- of changes to the trading status of all the options of an underlying.
+
 miax_emeraldoptions_ais_mach_v1_0_a.underlying_trading_status_notification_message = {}
 
 -- Size: Underlying Trading Status Notification Message
@@ -2860,12 +3081,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.underlying_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.underlying_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.underlying_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2874,7 +3095,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.underlying_trading_status_notification_messa
   end
 end
 
--- Complex Liquidity Seeking Event Notification Message
+-- ***********************************************************************
+-- Complex Liquidity Seeking Event Notification Message: This is the message format that will be
+-- used to disseminate information each time a Liquidity seeking event (defined in Event Type field
+-- below) starts at Emerald
+
 miax_emeraldoptions_ais_mach_v1_0_a.complex_liquidity_seeking_event_notification_message = {}
 
 -- Size: Complex Liquidity Seeking Event Notification Message
@@ -2940,12 +3165,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.complex_liquidity_seeking_event_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.complex_liquidity_seeking_event_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.complex_liquidity_seeking_event_notification_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.complex_liquidity_seeking_event_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.complex_liquidity_seeking_event_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2954,7 +3179,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.complex_liquidity_seeking_event_notification
   end
 end
 
--- Simple Liquidity Seeking Event Notification Message
+-- ***********************************************************************
+-- Simple Liquidity Seeking Event Notification Message: This is the message format that will be used
+-- to disseminate information each time a Liquidity seeking event (defined in Event Type field
+-- below) starts at Emerald.
+
 miax_emeraldoptions_ais_mach_v1_0_a.simple_liquidity_seeking_event_notification_message = {}
 
 -- Size: Simple Liquidity Seeking Event Notification Message
@@ -3028,12 +3257,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.simple_liquidity_seeking_event_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.simple_liquidity_seeking_event_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.simple_liquidity_seeking_event_notification_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.simple_liquidity_seeking_event_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.simple_liquidity_seeking_event_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3042,7 +3271,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.simple_liquidity_seeking_event_notification_
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_emeraldoptions_ais_mach_v1_0_a.system_state_message = {}
 
 -- Size: System State Message
@@ -3080,12 +3313,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3094,7 +3327,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.system_state_message.dissect = function(buff
   end
 end
 
--- Leg Definition
+-- ***********************************************************************
+-- Leg Definition: Complex Strategy Number of Legs
+
 miax_emeraldoptions_ais_mach_v1_0_a.leg_definition = {}
 
 -- Size: Leg Definition
@@ -3115,8 +3350,8 @@ miax_emeraldoptions_ais_mach_v1_0_a.leg_definition.fields = function(buffer, off
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -3142,12 +3377,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3156,7 +3391,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.leg_definition.dissect = function(buffer, of
   end
 end
 
--- Complex Strategy Definition Update Message
+-- ***********************************************************************
+-- Complex Strategy Definition Update Message: This is the message format that will be used to
+-- disseminate stock option strategies traded on Emerald for the current session.
+
 miax_emeraldoptions_ais_mach_v1_0_a.complex_strategy_definition_update_message = {}
 
 -- Calculate size of: Complex Strategy Definition Update Message
@@ -3239,12 +3477,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.complex_strategy_definition_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.complex_strategy_definition_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.complex_strategy_definition_update_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.complex_strategy_definition_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.complex_strategy_definition_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3253,7 +3491,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.complex_strategy_definition_update_message.d
   end
 end
 
--- Simple Series Update Message
+-- ***********************************************************************
+-- Simple Series Update Message: This is the message format that will be used to disseminate all
+-- Option series traded on Emerald for the current session.
+
 miax_emeraldoptions_ais_mach_v1_0_a.simple_series_update_message = {}
 
 -- Size: Simple Series Update Message
@@ -3347,12 +3588,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.simple_series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.simple_series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.simple_series_update_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.simple_series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.simple_series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3361,7 +3602,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.simple_series_update_message.dissect = funct
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the "seconds"
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_emeraldoptions_ais_mach_v1_0_a.system_time_message = {}
 
 -- Size: System Time Message
@@ -3394,12 +3638,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3408,7 +3652,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.system_time_message.dissect = function(buffe
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_emeraldoptions_ais_mach_v1_0_a.data = {}
 
 -- Dispatch: Data
@@ -3432,7 +3678,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.data.dissect = function(buffer, offset, pack
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_emeraldoptions_ais_mach_v1_0_a.application_message = {}
 
 -- Display: Application Message
@@ -3462,16 +3710,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.application_message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.application_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_emeraldoptions_ais_mach_v1_0_a.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3487,7 +3735,13 @@ miax_emeraldoptions_ais_mach_v1_0_a.application_message.dissect = function(buffe
   end
 end
 
--- Refresh Response Message
+-- ***********************************************************************
+-- Refresh Response Message: Sent by MIAX Emerald over the AIS Retransmission Interface (SesM
+-- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
+-- Request. Note: MIAX Emerald PDF assigns Response Type "R" (uppercase) to this message, colliding
+-- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
+-- case-distinct discrimination.
+
 miax_emeraldoptions_ais_mach_v1_0_a.refresh_response_message = {}
 
 -- Calculate size of: Refresh Response Message
@@ -3531,12 +3785,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.refresh_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.refresh_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.refresh_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3545,7 +3799,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.refresh_response_message.dissect = function(
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by the firm over the AIS Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
+
 miax_emeraldoptions_ais_mach_v1_0_a.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -3571,12 +3829,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3585,7 +3843,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.refresh_request_message.dissect = function(b
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3605,7 +3865,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_message.dissect = function(buffe
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3643,11 +3906,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_data_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3658,7 +3921,10 @@ miax_emeraldoptions_ais_mach_v1_0_a.unsequenced_data_packet.dissect = function(b
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_emeraldoptions_ais_mach_v1_0_a.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3702,11 +3968,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.sequenced_data_packet.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_emeraldoptions_ais_mach_v1_0_a.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3717,7 +3983,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.sequenced_data_packet.dissect = function(buf
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -3746,7 +4014,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_payload.dissect = function(buffer, offs
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -3776,12 +4046,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3790,7 +4060,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_packet_header.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -3823,16 +4095,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.sesm_tcp_packet.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_emeraldoptions_ais_mach_v1_0_a.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3869,7 +4141,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: SesM Packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3921,7 +4195,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.tcp_packet.dissect = function(buffer, packet
   return index
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_emeraldoptions_ais_mach_v1_0_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -3938,7 +4214,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_emeraldoptions_ais_mach_v1_0_a.start_of_session = {}
 
 -- Display: Start Of Session
@@ -3955,7 +4233,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.start_of_session.dissect = function(buffer, 
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3972,7 +4252,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.heartbeat.dissect = function(buffer, offset,
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_emeraldoptions_ais_mach_v1_0_a.payload = {}
 
 -- Dispatch: Payload
@@ -3993,7 +4275,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_emeraldoptions_ais_mach_v1_0_a.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -4031,12 +4315,12 @@ end
 miax_emeraldoptions_ais_mach_v1_0_a.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_emeraldoptions_ais_mach_v1_0_a.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4045,7 +4329,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.mach_packet_header.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_emeraldoptions_ais_mach_v1_0_a.mach_message = {}
 
 -- Display: Mach Message
@@ -4078,16 +4364,16 @@ miax_emeraldoptions_ais_mach_v1_0_a.mach_message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_emeraldoptions_ais_mach_v1_0_a.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_emeraldoptions_ais_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_emeraldoptions_ais_mach_v1_0_a.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4103,7 +4389,9 @@ miax_emeraldoptions_ais_mach_v1_0_a.mach_message.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Udp Packet
+
 miax_emeraldoptions_ais_mach_v1_0_a.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -4178,13 +4466,13 @@ function omi_miax_emeraldoptions_ais_mach_v1_0_a.dissector(buffer, packet, paren
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a, buffer(), omi_miax_emeraldoptions_ais_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a, buffer(), omi_miax_emeraldoptions_ais_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_emeraldoptions_ais_mach_v1_0_a.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a, buffer(), omi_miax_emeraldoptions_ais_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_emeraldoptions_ais_mach_v1_0_a, buffer(), omi_miax_emeraldoptions_ais_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_emeraldoptions_ais_mach_v1_0_a.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

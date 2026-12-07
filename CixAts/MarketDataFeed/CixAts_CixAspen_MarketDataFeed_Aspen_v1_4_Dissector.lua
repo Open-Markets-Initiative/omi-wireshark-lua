@@ -136,6 +136,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -163,7 +177,9 @@ end
 -- CixAts CixAspen MarketDataFeed Aspen 1.4 Fields
 -----------------------------------------------------------------------
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Board Lot Size in Shares
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -184,12 +200,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.dissect = function(buff
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Broker
+-- ***********************************************************************
+-- Broker: Three digit number Broker Number or 001 for anonymous
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.broker = {}
 
 -- Size: Broker
@@ -207,12 +225,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.broker.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.broker, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.broker, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: Three digit number Broker Number of the contra order or 001 for anonymous
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.contra_broker = {}
 
 -- Size: Contra Broker
@@ -230,12 +250,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.contra_broker.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price
+-- ***********************************************************************
+-- Corrected Trade Price: Price the trade is being amended/corrected to
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
@@ -262,12 +284,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.dissect = functi
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.corrected_trade_price, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.corrected_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Quantity
+-- ***********************************************************************
+-- Corrected Trade Quantity: Quantity the trade is being amended/corrected to
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity = {}
 
 -- Size: Corrected Trade Quantity
@@ -294,12 +318,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.dissect = fun
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.corrected_trade_quantity, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.corrected_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages in packet
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.count = {}
 
 -- Size: Count
@@ -320,12 +346,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.count.dissect = function(buffer, offse
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.count.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.count, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Event
+-- ***********************************************************************
+-- Event: Session state event code
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.event = {}
 
 -- Size: Event
@@ -354,12 +382,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.event.dissect = function(buffer, offse
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.event.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.event, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.event, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Market Issued Unique Execution ID
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id = {}
 
 -- Size: Execution Id
@@ -380,12 +410,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.dissect = function(buffer
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Identifier
+-- ***********************************************************************
+-- Feed Identifier: Unique code for feed
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier = {}
 
 -- Size: Feed Identifier
@@ -415,12 +447,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.dissect = function(buf
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.feed_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.feed_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Info
+-- ***********************************************************************
+-- Info: optional text
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.info = {}
 
 -- Size: Info
@@ -438,12 +472,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.info.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.info, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.info, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of data message not including this field
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.length = {}
 
 -- Size: Length
@@ -464,12 +500,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.length.dissect = function(buffer, offs
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.length.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.length, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Code identifying the primary listing market
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market = {}
 
 -- Size: Listing Market
@@ -497,12 +535,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.dissect = function(buff
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.listing_market, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Day Identifier
+-- ***********************************************************************
+-- Market Day Identifier: Unique identifier for trading day
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier = {}
 
 -- Size: Market Day Identifier
@@ -522,25 +562,27 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
+    local item = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
     item:add_proto_expert_info(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_day_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying message type
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type = {}
 
 -- Size: Message Type
@@ -574,12 +616,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.dissect = function(buffer
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Market Issued Unique Order ID
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id = {}
 
 -- Size: Order Id
@@ -600,12 +644,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.dissect = function(buffer, of
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Execution Id
+-- ***********************************************************************
+-- Original Execution Id: Execution ID of the original trade being corrected
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id = {}
 
 -- Size: Original Execution Id
@@ -626,12 +672,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.dissect = functi
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_execution_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price
+-- ***********************************************************************
+-- Original Trade Price: Price of the trade being corrected
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price = {}
 
 -- Size: Original Trade Price
@@ -658,12 +706,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.dissect = functio
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_trade_price, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Quantity
+-- ***********************************************************************
+-- Original Trade Quantity: Quantity of the trade being corrected
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity = {}
 
 -- Size: Original Trade Quantity
@@ -690,12 +740,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.dissect = func
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_trade_quantity, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price - 6 implied decimals
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.price = {}
 
 -- Size: Price
@@ -722,12 +774,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.price.dissect = function(buffer, offse
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quantity - 6 implied decimals
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity = {}
 
 -- Size: Quantity
@@ -754,12 +808,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.dissect = function(buffer, of
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Canceled
+-- ***********************************************************************
+-- Quantity Canceled: Quantity canceled - Quantity 6 implied decimals
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled = {}
 
 -- Size: Quantity Canceled
@@ -786,12 +842,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.dissect = function(b
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.quantity_canceled, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.quantity_canceled, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -812,12 +870,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.dissect = function(buffer, 
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -835,12 +895,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_2.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -861,12 +923,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.dissect = function(buffer, 
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_8, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_8, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence number for next message
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence = {}
 
 -- Size: Sequence
@@ -887,12 +951,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.dissect = function(buffer, of
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.sequence, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Qty Executed - 6 implied decimals
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.shares = {}
 
 -- Size: Shares
@@ -919,12 +985,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.dissect = function(buffer, offs
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.shares, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.side = {}
 
 -- Size: Side
@@ -950,12 +1018,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.side.dissect = function(buffer, offset
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.side.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.side, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: Symbol trading state
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.state = {}
 
 -- Size: State
@@ -981,12 +1051,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.state.dissect = function(buffer, offse
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.state.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.state, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Stock Symbol
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol = {}
 
 -- Size: Symbol
@@ -1004,12 +1076,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol Index
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id = {}
 
 -- Size: Symbol Id
@@ -1030,12 +1104,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.dissect = function(buffer, o
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds Since Epoch (UTC)
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp = {}
 
 -- Size: Timestamp
@@ -1056,7 +1132,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1066,7 +1142,9 @@ end
 -- Dissect CixAts CixAspen MarketDataFeed Aspen 1.4
 -----------------------------------------------------------------------
 
--- Trade Correct Message
+-- ***********************************************************************
+-- Trade Correct Message: Sent whenever an execution on CIX ATS is amended
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message = {}
 
 -- Size: Trade Correct Message
@@ -1140,12 +1218,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_correct_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1154,7 +1232,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message.dissect = functi
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: Sent whenever an execution on CIX ATS is cancelled
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -1216,12 +1296,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_cancel_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1230,7 +1310,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message.dissect = functio
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent when a hidden order is executed
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message = {}
 
 -- Size: Trade Message
@@ -1292,12 +1374,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.trade_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1306,7 +1388,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message.dissect = function(buffe
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent when an order is executed
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1360,12 +1444,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_executed_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1374,7 +1458,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message.dissect = funct
   end
 end
 
--- Order Cancel All Message
+-- ***********************************************************************
+-- Order Cancel All Message: Sent when the order is canceled in its entirety
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message = {}
 
 -- Size: Order Cancel All Message
@@ -1404,12 +1490,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_cancel_all_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_cancel_all_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1418,7 +1504,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message.dissect = fun
   end
 end
 
--- Order Partial Cancel Message
+-- ***********************************************************************
+-- Order Partial Cancel Message: Part of a resting order is canceled
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message = {}
 
 -- Size: Order Partial Cancel Message
@@ -1452,12 +1540,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_partial_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_partial_cancel_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1466,7 +1554,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message.dissect =
   end
 end
 
--- New Order Add Message
+-- ***********************************************************************
+-- New Order Add Message: A new resting order added to the book
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message = {}
 
 -- Size: New Order Add Message
@@ -1524,12 +1614,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.new_order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.new_order_add_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1538,7 +1628,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message.dissect = functi
   end
 end
 
--- Symbol State Message
+-- ***********************************************************************
+-- Symbol State Message: Individual symbol trading state (halts)
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message = {}
 
 -- Size: Symbol State Message
@@ -1584,12 +1676,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_state_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1598,7 +1690,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message.dissect = functio
   end
 end
 
--- Symbol Information Message
+-- ***********************************************************************
+-- Symbol Information Message: Reference data for each symbol that may be traded
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message = {}
 
 -- Size: Symbol Information Message
@@ -1640,12 +1734,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_information_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1654,7 +1748,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message.dissect = f
   end
 end
 
--- Market Event Message
+-- ***********************************************************************
+-- Market Event Message: Transitions in the overall session state
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message = {}
 
 -- Size: Market Event Message
@@ -1688,12 +1784,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.market_event_message, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1702,7 +1798,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -1729,7 +1827,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Length of the message
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header = {}
 
 -- Size: Message Header
@@ -1759,12 +1859,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_header, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1773,7 +1873,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message = {}
 
 -- Display: Message
@@ -1787,8 +1889,8 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1812,16 +1914,16 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cixats_cixaspen_marketdatafeed_aspen_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1837,7 +1939,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header = {}
 
 -- Size: Packet Header
@@ -1875,12 +1979,12 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.packet_header, buffer(offset, 0))
     local index = cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1889,7 +1993,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aspen Udp Packet
+
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -1963,7 +2069,7 @@ function omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.dissector(buffer, packet,
   packet.cols.protocol = omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4, buffer(), omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cixats_cixaspen_marketdatafeed_aspen_v1_4, buffer(), omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.description, "("..buffer:len().." Bytes)")
   return cixats_cixaspen_marketdatafeed_aspen_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

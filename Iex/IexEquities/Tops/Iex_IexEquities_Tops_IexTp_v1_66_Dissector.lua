@@ -170,6 +170,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -189,7 +203,9 @@ end
 -- Iex IexEquities Tops IexTp 1.66 Fields
 -----------------------------------------------------------------------
 
--- Adjusted Poc Price
+-- ***********************************************************************
+-- Adjusted Poc Price: Corporate action adjusted previous official closing price
+
 iex_iexequities_tops_iextp_v1_66.adjusted_poc_price = {}
 
 -- Size: Adjusted Poc Price
@@ -216,12 +232,14 @@ iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.dissect = function(buffer, o
   local value = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.adjusted_poc_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.adjusted_poc_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Best quoted ask price
+
 iex_iexequities_tops_iextp_v1_66.ask_price = {}
 
 -- Size: Ask Price
@@ -248,12 +266,14 @@ iex_iexequities_tops_iextp_v1_66.ask_price.dissect = function(buffer, offset, pa
   local value = iex_iexequities_tops_iextp_v1_66.ask_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.ask_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Aggregate quoted best ask size
+
 iex_iexequities_tops_iextp_v1_66.ask_size = {}
 
 -- Size: Ask Size
@@ -274,12 +294,14 @@ iex_iexequities_tops_iextp_v1_66.ask_size.dissect = function(buffer, offset, pac
   local value = iex_iexequities_tops_iextp_v1_66.ask_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.ask_size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Book Clearing Price
+-- ***********************************************************************
+-- Auction Book Clearing Price: Clearing price using orders on the Auction Book
+
 iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price = {}
 
 -- Size: Auction Book Clearing Price
@@ -306,12 +328,14 @@ iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.dissect = function(
   local value = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.auction_book_clearing_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.auction_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type identifier
+
 iex_iexequities_tops_iextp_v1_66.auction_type = {}
 
 -- Size: Auction Type
@@ -340,12 +364,14 @@ iex_iexequities_tops_iextp_v1_66.auction_type.dissect = function(buffer, offset,
   local value = iex_iexequities_tops_iextp_v1_66.auction_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.auction_type, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Best quoted bid price
+
 iex_iexequities_tops_iextp_v1_66.bid_price = {}
 
 -- Size: Bid Price
@@ -372,12 +398,14 @@ iex_iexequities_tops_iextp_v1_66.bid_price.dissect = function(buffer, offset, pa
   local value = iex_iexequities_tops_iextp_v1_66.bid_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.bid_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Aggregate quoted best bid size
+
 iex_iexequities_tops_iextp_v1_66.bid_size = {}
 
 -- Size: Bid Size
@@ -398,12 +426,14 @@ iex_iexequities_tops_iextp_v1_66.bid_size.dissect = function(buffer, offset, pac
   local value = iex_iexequities_tops_iextp_v1_66.bid_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.bid_size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the stream of bytes sequenced messages
+
 iex_iexequities_tops_iextp_v1_66.channel_id = {}
 
 -- Size: Channel Id
@@ -428,12 +458,14 @@ iex_iexequities_tops_iextp_v1_66.channel_id.dissect = function(buffer, offset, p
   local value = iex_iexequities_tops_iextp_v1_66.channel_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.channel_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Reference Price
+-- ***********************************************************************
+-- Collar Reference Price: Reference priced used for the auction collar, if any
+
 iex_iexequities_tops_iextp_v1_66.collar_reference_price = {}
 
 -- Size: Collar Reference Price
@@ -460,12 +492,14 @@ iex_iexequities_tops_iextp_v1_66.collar_reference_price.dissect = function(buffe
   local value = iex_iexequities_tops_iextp_v1_66.collar_reference_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.collar_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.collar_reference_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.collar_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Detail
+-- ***********************************************************************
+-- Detail: Detail of the Reg. SHO short sale price test restriction status
+
 iex_iexequities_tops_iextp_v1_66.detail = {}
 
 -- Size: Detail
@@ -502,12 +536,14 @@ iex_iexequities_tops_iextp_v1_66.detail.dissect = function(buffer, offset, packe
   local value = iex_iexequities_tops_iextp_v1_66.detail.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.detail.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.detail, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.detail, range, value, display)
 
   return offset + length, value
 end
 
--- Extension Number
+-- ***********************************************************************
+-- Extension Number: Number of extensions an auction received
+
 iex_iexequities_tops_iextp_v1_66.extension_number = {}
 
 -- Size: Extension Number
@@ -528,12 +564,14 @@ iex_iexequities_tops_iextp_v1_66.extension_number.dissect = function(buffer, off
   local value = iex_iexequities_tops_iextp_v1_66.extension_number.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.extension_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.extension_number, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.extension_number, range, value, display)
 
   return offset + length, value
 end
 
--- First Message Sequence Number
+-- ***********************************************************************
+-- First Message Sequence Number: Sequence of the first message in the segment
+
 iex_iexequities_tops_iextp_v1_66.first_message_sequence_number = {}
 
 -- Size: First Message Sequence Number
@@ -554,12 +592,15 @@ iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.dissect = functio
   local value = iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.first_message_sequence_number, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.first_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Shares
+-- ***********************************************************************
+-- Imbalance Shares: Number of unpaired shares at the Reference Price using orders on the Auction
+-- Book
+
 iex_iexequities_tops_iextp_v1_66.imbalance_shares = {}
 
 -- Size: Imbalance Shares
@@ -580,12 +621,15 @@ iex_iexequities_tops_iextp_v1_66.imbalance_shares.dissect = function(buffer, off
   local value = iex_iexequities_tops_iextp_v1_66.imbalance_shares.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.imbalance_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_shares, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: Side of the unpaired shares at the Reference Price using orders on the Auction
+-- Book
+
 iex_iexequities_tops_iextp_v1_66.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -612,12 +656,14 @@ iex_iexequities_tops_iextp_v1_66.imbalance_side.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.imbalance_side.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Clearing Price
+-- ***********************************************************************
+-- Indicative Clearing Price: Clearing price using Eligible Auction Orders
+
 iex_iexequities_tops_iextp_v1_66.indicative_clearing_price = {}
 
 -- Size: Indicative Clearing Price
@@ -644,12 +690,14 @@ iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.dissect = function(bu
   local value = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.indicative_clearing_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.indicative_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Auction Collar
+-- ***********************************************************************
+-- Lower Auction Collar: Lower threshold price of the auction collar, if any
+
 iex_iexequities_tops_iextp_v1_66.lower_auction_collar = {}
 
 -- Size: Lower Auction Collar
@@ -676,12 +724,14 @@ iex_iexequities_tops_iextp_v1_66.lower_auction_collar.dissect = function(buffer,
   local value = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.lower_auction_collar, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.lower_auction_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Tier
+-- ***********************************************************************
+-- Luld Tier: Indicates which Limit Up-Limit Down price band calculation parameter is to be used
+
 iex_iexequities_tops_iextp_v1_66.luld_tier = {}
 
 -- Size: Luld Tier
@@ -708,12 +758,14 @@ iex_iexequities_tops_iextp_v1_66.luld_tier.dissect = function(buffer, offset, pa
   local value = iex_iexequities_tops_iextp_v1_66.luld_tier.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.luld_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.luld_tier, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.luld_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in the payload
+
 iex_iexequities_tops_iextp_v1_66.message_count = {}
 
 -- Size: Message Count
@@ -734,12 +786,14 @@ iex_iexequities_tops_iextp_v1_66.message_count.dissect = function(buffer, offset
   local value = iex_iexequities_tops_iextp_v1_66.message_count.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_count, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message
+
 iex_iexequities_tops_iextp_v1_66.message_length = {}
 
 -- Size: Message Length
@@ -760,12 +814,14 @@ iex_iexequities_tops_iextp_v1_66.message_length.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.message_length.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Protocol Id
+-- ***********************************************************************
+-- Message Protocol Id: Unique identifier of the higher layer protocol
+
 iex_iexequities_tops_iextp_v1_66.message_protocol_id = {}
 
 -- Size: Message Protocol Id
@@ -790,12 +846,14 @@ iex_iexequities_tops_iextp_v1_66.message_protocol_id.dissect = function(buffer, 
   local value = iex_iexequities_tops_iextp_v1_66.message_protocol_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_protocol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_protocol_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_protocol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 iex_iexequities_tops_iextp_v1_66.message_type = {}
 
 -- Size: Message Type
@@ -830,12 +888,14 @@ iex_iexequities_tops_iextp_v1_66.message_type.dissect = function(buffer, offset,
   local value = iex_iexequities_tops_iextp_v1_66.message_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_type, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Official Price
+-- ***********************************************************************
+-- Official Price: Official opening or closing price, as specified
+
 iex_iexequities_tops_iextp_v1_66.official_price = {}
 
 -- Size: Official Price
@@ -862,12 +922,14 @@ iex_iexequities_tops_iextp_v1_66.official_price.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.official_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.official_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.official_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.official_price, range, value, display)
 
   return offset + length, value
 end
 
--- Operational Halt Status
+-- ***********************************************************************
+-- Operational Halt Status: Operational halt status identifier
+
 iex_iexequities_tops_iextp_v1_66.operational_halt_status = {}
 
 -- Size: Operational Halt Status
@@ -893,12 +955,14 @@ iex_iexequities_tops_iextp_v1_66.operational_halt_status.dissect = function(buff
   local value = iex_iexequities_tops_iextp_v1_66.operational_halt_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.operational_halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.operational_halt_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.operational_halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Shares
+-- ***********************************************************************
+-- Paired Shares: Number of shares paired at the Reference Price using orders on the Auction Book
+
 iex_iexequities_tops_iextp_v1_66.paired_shares = {}
 
 -- Size: Paired Shares
@@ -919,12 +983,14 @@ iex_iexequities_tops_iextp_v1_66.paired_shares.dissect = function(buffer, offset
   local value = iex_iexequities_tops_iextp_v1_66.paired_shares.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.paired_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.paired_shares, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.paired_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Payload Length
+-- ***********************************************************************
+-- Payload Length: Byte length of the payload
+
 iex_iexequities_tops_iextp_v1_66.payload_length = {}
 
 -- Size: Payload Length
@@ -945,12 +1011,14 @@ iex_iexequities_tops_iextp_v1_66.payload_length.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.payload_length.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.payload_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.payload_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.payload_length, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price
+
 iex_iexequities_tops_iextp_v1_66.price = {}
 
 -- Size: Price
@@ -977,12 +1045,14 @@ iex_iexequities_tops_iextp_v1_66.price.dissect = function(buffer, offset, packet
   local value = iex_iexequities_tops_iextp_v1_66.price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Price type identifier
+
 iex_iexequities_tops_iextp_v1_66.price_type = {}
 
 -- Size: Price Type
@@ -1008,12 +1078,14 @@ iex_iexequities_tops_iextp_v1_66.price_type.dissect = function(buffer, offset, p
   local value = iex_iexequities_tops_iextp_v1_66.price_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.price_type, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason for the trading status change
+
 iex_iexequities_tops_iextp_v1_66.reason = {}
 
 -- Size: Reason
@@ -1031,12 +1103,15 @@ iex_iexequities_tops_iextp_v1_66.reason.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = iex_iexequities_tops_iextp_v1_66.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.reason, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Clearing price at or within the Reference Price Range using orders on the
+-- Auction Book
+
 iex_iexequities_tops_iextp_v1_66.reference_price = {}
 
 -- Size: Reference Price
@@ -1063,12 +1138,14 @@ iex_iexequities_tops_iextp_v1_66.reference_price.dissect = function(buffer, offs
   local value = iex_iexequities_tops_iextp_v1_66.reference_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.reference_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved byte
+
 iex_iexequities_tops_iextp_v1_66.reserved = {}
 
 -- Size: Reserved
@@ -1089,12 +1166,14 @@ iex_iexequities_tops_iextp_v1_66.reserved.dissect = function(buffer, offset, pac
   local value = iex_iexequities_tops_iextp_v1_66.reserved.parse(range):tohex(false, " ")
   local display = iex_iexequities_tops_iextp_v1_66.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retail Liquidity Indicator
+-- ***********************************************************************
+-- Retail Liquidity Indicator: Retail Liquidity Indicator identifier
+
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator = {}
 
 -- Size: Retail Liquidity Indicator
@@ -1128,12 +1207,14 @@ iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.dissect = function(b
   local value = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.retail_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.retail_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot
+
 iex_iexequities_tops_iextp_v1_66.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1154,12 +1235,14 @@ iex_iexequities_tops_iextp_v1_66.round_lot_size.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.round_lot_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Scheduled Auction Time
+-- ***********************************************************************
+-- Scheduled Auction Time: Projected time of the auction match
+
 iex_iexequities_tops_iextp_v1_66.scheduled_auction_time = {}
 
 -- Size: Scheduled Auction Time
@@ -1180,12 +1263,14 @@ iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.dissect = function(buffe
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time of segment
+
 iex_iexequities_tops_iextp_v1_66.send_time = {}
 
 -- Size: Send Time
@@ -1206,12 +1291,14 @@ iex_iexequities_tops_iextp_v1_66.send_time.dissect = function(buffer, offset, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Identifies the session
+
 iex_iexequities_tops_iextp_v1_66.session_id = {}
 
 -- Size: Session Id
@@ -1232,12 +1319,14 @@ iex_iexequities_tops_iextp_v1_66.session_id.dissect = function(buffer, offset, p
   local value = iex_iexequities_tops_iextp_v1_66.session_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.session_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Price Test Status
+-- ***********************************************************************
+-- Short Sale Price Test Status: Reg. SHO short sale price test restriction status
+
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status = {}
 
 -- Size: Short Sale Price Test Status
@@ -1263,12 +1352,14 @@ iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.dissect = function
   local value = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.short_sale_price_test_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.short_sale_price_test_status, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Trade volume
+
 iex_iexequities_tops_iextp_v1_66.size = {}
 
 -- Size: Size
@@ -1289,12 +1380,14 @@ iex_iexequities_tops_iextp_v1_66.size.dissect = function(buffer, offset, packet,
   local value = iex_iexequities_tops_iextp_v1_66.size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Offset
+-- ***********************************************************************
+-- Stream Offset: Byte offset of the data stream
+
 iex_iexequities_tops_iextp_v1_66.stream_offset = {}
 
 -- Size: Stream Offset
@@ -1315,12 +1408,14 @@ iex_iexequities_tops_iextp_v1_66.stream_offset.dissect = function(buffer, offset
   local value = iex_iexequities_tops_iextp_v1_66.stream_offset.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.stream_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.stream_offset, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.stream_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security identifier
+
 iex_iexequities_tops_iextp_v1_66.symbol = {}
 
 -- Size: Symbol
@@ -1338,12 +1433,14 @@ iex_iexequities_tops_iextp_v1_66.symbol.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = iex_iexequities_tops_iextp_v1_66.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.symbol, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: System event identifier
+
 iex_iexequities_tops_iextp_v1_66.system_event = {}
 
 -- Size: System Event
@@ -1373,12 +1470,14 @@ iex_iexequities_tops_iextp_v1_66.system_event.dissect = function(buffer, offset,
   local value = iex_iexequities_tops_iextp_v1_66.system_event.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.system_event, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time stamp of the system event
+
 iex_iexequities_tops_iextp_v1_66.timestamp = {}
 
 -- Size: Timestamp
@@ -1399,12 +1498,14 @@ iex_iexequities_tops_iextp_v1_66.timestamp.dissect = function(buffer, offset, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: IEX Generated Identifier
+
 iex_iexequities_tops_iextp_v1_66.trade_id = {}
 
 -- Size: Trade Id
@@ -1425,12 +1526,14 @@ iex_iexequities_tops_iextp_v1_66.trade_id.dissect = function(buffer, offset, pac
   local value = iex_iexequities_tops_iextp_v1_66.trade_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trade_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status identifier
+
 iex_iexequities_tops_iextp_v1_66.trading_status = {}
 
 -- Size: Trading Status
@@ -1458,12 +1561,14 @@ iex_iexequities_tops_iextp_v1_66.trading_status.dissect = function(buffer, offse
   local value = iex_iexequities_tops_iextp_v1_66.trading_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trading_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Auction Collar
+-- ***********************************************************************
+-- Upper Auction Collar: Upper threshold price of the auction collar, if any
+
 iex_iexequities_tops_iextp_v1_66.upper_auction_collar = {}
 
 -- Size: Upper Auction Collar
@@ -1490,12 +1595,14 @@ iex_iexequities_tops_iextp_v1_66.upper_auction_collar.dissect = function(buffer,
   local value = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.upper_auction_collar, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.upper_auction_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of transport specification
+
 iex_iexequities_tops_iextp_v1_66.version = {}
 
 -- Size: Version
@@ -1520,7 +1627,7 @@ iex_iexequities_tops_iextp_v1_66.version.dissect = function(buffer, offset, pack
   local value = iex_iexequities_tops_iextp_v1_66.version.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1530,7 +1637,11 @@ end
 -- Dissect Iex IexEquities Tops IexTp 1.66
 -----------------------------------------------------------------------
 
--- Auction Information Message
+-- ***********************************************************************
+-- Auction Information Message: Broadcasts an Auction Information Message every one second between
+-- the Lock-in Time and the auction match for Opening and Closing Auctions, and during the Display
+-- Only Period for IPO, Halt, and Volatility Auctions.
+
 iex_iexequities_tops_iextp_v1_66.auction_information_message = {}
 
 -- Size: Auction Information Message
@@ -1608,12 +1719,12 @@ end
 iex_iexequities_tops_iextp_v1_66.auction_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.auction_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.auction_information_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.auction_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.auction_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1622,7 +1733,9 @@ iex_iexequities_tops_iextp_v1_66.auction_information_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Sale Condition Flags
+
 iex_iexequities_tops_iextp_v1_66.sale_condition_flags = {}
 
 -- Size: Sale Condition Flags
@@ -1663,22 +1776,22 @@ end
 iex_iexequities_tops_iextp_v1_66.sale_condition_flags.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.unused_3, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.unused_3, range, value)
 
   -- Single Price Cross Trade: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.single_price_cross_trade, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.single_price_cross_trade, range, value)
 
   -- Trade Through Exempt: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trade_through_exempt, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trade_through_exempt, range, value)
 
   -- Odd Lot: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.odd_lot, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.odd_lot, range, value)
 
   -- Extended Hours: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.extended_hours, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.extended_hours, range, value)
 
   -- Intermarket Sweep: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.intermarket_sweep, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.intermarket_sweep, range, value)
 end
 
 -- Dissect: Sale Condition Flags
@@ -1687,7 +1800,7 @@ iex_iexequities_tops_iextp_v1_66.sale_condition_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = iex_iexequities_tops_iextp_v1_66.sale_condition_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.sale_condition_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.sale_condition_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.sale_condition_flags, range, display)
 
   if show.structs then
     iex_iexequities_tops_iextp_v1_66.sale_condition_flags.bits(range, value, packet, element)
@@ -1696,7 +1809,10 @@ iex_iexequities_tops_iextp_v1_66.sale_condition_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: Trade Break Messages are sent when an execution on IEX is broken on that
+-- same trading day
+
 iex_iexequities_tops_iextp_v1_66.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -1742,12 +1858,12 @@ end
 iex_iexequities_tops_iextp_v1_66.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trade_break_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1756,7 +1872,10 @@ iex_iexequities_tops_iextp_v1_66.trade_break_message.dissect = function(buffer, 
   end
 end
 
--- Official Price Message
+-- ***********************************************************************
+-- Official Price Message: Official Price Messages are sent for each IEX-listed security to indicate
+-- the IEX Official Opening Price and IEX Official Closing Price.
+
 iex_iexequities_tops_iextp_v1_66.official_price_message = {}
 
 -- Size: Official Price Message
@@ -1794,12 +1913,12 @@ end
 iex_iexequities_tops_iextp_v1_66.official_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.official_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.official_price_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.official_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.official_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1808,7 +1927,10 @@ iex_iexequities_tops_iextp_v1_66.official_price_message.dissect = function(buffe
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: Trade Report Messages are sent when an order on the IEX Order Book is
+-- executed in whole or in part
+
 iex_iexequities_tops_iextp_v1_66.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -1854,12 +1976,12 @@ end
 iex_iexequities_tops_iextp_v1_66.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trade_report_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1868,7 +1990,9 @@ iex_iexequities_tops_iextp_v1_66.trade_report_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Quote Update Flags
+
 iex_iexequities_tops_iextp_v1_66.quote_update_flags = {}
 
 -- Size: Quote Update Flags
@@ -1897,13 +2021,13 @@ end
 iex_iexequities_tops_iextp_v1_66.quote_update_flags.bits = function(range, value, packet, parent)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.unused_6, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.unused_6, range, value)
 
   -- Market Session: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.market_session, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.market_session, range, value)
 
   -- Symbol Availability: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.symbol_availability, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.symbol_availability, range, value)
 end
 
 -- Dissect: Quote Update Flags
@@ -1912,7 +2036,7 @@ iex_iexequities_tops_iextp_v1_66.quote_update_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = iex_iexequities_tops_iextp_v1_66.quote_update_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.quote_update_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.quote_update_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.quote_update_flags, range, display)
 
   if show.structs then
     iex_iexequities_tops_iextp_v1_66.quote_update_flags.bits(range, value, packet, element)
@@ -1921,7 +2045,10 @@ iex_iexequities_tops_iextp_v1_66.quote_update_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Quote Update Message
+-- ***********************************************************************
+-- Quote Update Message: Tops broadcasts a real-time Quote Update Message each time IEX's best bid
+-- or offer quotation is updated during the trading day
+
 iex_iexequities_tops_iextp_v1_66.quote_update_message = {}
 
 -- Size: Quote Update Message
@@ -1971,12 +2098,12 @@ end
 iex_iexequities_tops_iextp_v1_66.quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.quote_update_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1985,7 +2112,10 @@ iex_iexequities_tops_iextp_v1_66.quote_update_message.dissect = function(buffer,
   end
 end
 
--- Short Sale Price Test Status Message
+-- ***********************************************************************
+-- Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when
+-- a short sale price test restriction is in effect for a security.
+
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status_message = {}
 
 -- Size: Short Sale Price Test Status Message
@@ -2023,12 +2153,12 @@ end
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.short_sale_price_test_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.short_sale_price_test_status_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2037,7 +2167,11 @@ iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status_message.dissect = 
   end
 end
 
--- Operational Halt Status Message
+-- ***********************************************************************
+-- Operational Halt Status Message: The Exchange may suspend trading of one or more securities on
+-- IEX for operational reasons and indicates such operational halt using the Operational Halt Status
+-- Message.
+
 iex_iexequities_tops_iextp_v1_66.operational_halt_status_message = {}
 
 -- Size: Operational Halt Status Message
@@ -2071,12 +2205,12 @@ end
 iex_iexequities_tops_iextp_v1_66.operational_halt_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.operational_halt_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.operational_halt_status_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.operational_halt_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.operational_halt_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2085,7 +2219,10 @@ iex_iexequities_tops_iextp_v1_66.operational_halt_status_message.dissect = funct
   end
 end
 
--- Retail Liquidity Indicator Message
+-- ***********************************************************************
+-- Retail Liquidity Indicator Message: broadcasts a real-time Retail Liquidity Indicator Message
+-- each time there is an update to IEX's eligible retail liquidity interest during the trading day
+
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator_message = {}
 
 -- Size: Retail Liquidity Indicator Message
@@ -2119,12 +2256,12 @@ end
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.retail_liquidity_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.retail_liquidity_indicator_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2133,7 +2270,10 @@ iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator_message.dissect = fu
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status Message is used to indicate the current trading status
+-- of a security.
+
 iex_iexequities_tops_iextp_v1_66.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2171,12 +2311,12 @@ end
 iex_iexequities_tops_iextp_v1_66.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.trading_status_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2185,7 +2325,9 @@ iex_iexequities_tops_iextp_v1_66.trading_status_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Security Directory Flags
+
 iex_iexequities_tops_iextp_v1_66.security_directory_flags = {}
 
 -- Size: Security Directory Flags
@@ -2218,16 +2360,16 @@ end
 iex_iexequities_tops_iextp_v1_66.security_directory_flags.bits = function(range, value, packet, parent)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.unused_5, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.unused_5, range, value)
 
   -- Etp: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.etp, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.etp, range, value)
 
   -- When Issued: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.when_issued, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.when_issued, range, value)
 
   -- Test Security: 1 Bit
-  parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.test_security, range, value)
+  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.test_security, range, value)
 end
 
 -- Dissect: Security Directory Flags
@@ -2236,7 +2378,7 @@ iex_iexequities_tops_iextp_v1_66.security_directory_flags.dissect = function(buf
   local range = buffer(offset, size)
   local value = iex_iexequities_tops_iextp_v1_66.security_directory_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.security_directory_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.security_directory_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.security_directory_flags, range, display)
 
   if show.structs then
     iex_iexequities_tops_iextp_v1_66.security_directory_flags.bits(range, value, packet, element)
@@ -2245,7 +2387,11 @@ iex_iexequities_tops_iextp_v1_66.security_directory_flags.dissect = function(buf
   return offset + size, value
 end
 
--- Security Directory Message
+-- ***********************************************************************
+-- Security Directory Message: IEX disseminates a full pre-market spin of Security Directory
+-- Messages for all IEX-listed securities. After the pre-market spin, IEX will use the Security
+-- Directory Message to relay changes for an individual security.
+
 iex_iexequities_tops_iextp_v1_66.security_directory_message = {}
 
 -- Size: Security Directory Message
@@ -2291,12 +2437,12 @@ end
 iex_iexequities_tops_iextp_v1_66.security_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.security_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.security_directory_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.security_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.security_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2305,7 +2451,10 @@ iex_iexequities_tops_iextp_v1_66.security_directory_message.dissect = function(b
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The System Event Message is used to indicate events that apply to the
+-- market or the data feed
+
 iex_iexequities_tops_iextp_v1_66.system_event_message = {}
 
 -- Size: System Event Message
@@ -2335,12 +2484,12 @@ end
 iex_iexequities_tops_iextp_v1_66.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.system_event_message, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2349,7 +2498,9 @@ iex_iexequities_tops_iextp_v1_66.system_event_message.dissect = function(buffer,
   end
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Branch
+
 iex_iexequities_tops_iextp_v1_66.message_data = {}
 
 -- Dispatch: Message Data
@@ -2377,7 +2528,9 @@ iex_iexequities_tops_iextp_v1_66.message_data.dissect = function(buffer, offset,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: IexTp message header
+
 iex_iexequities_tops_iextp_v1_66.message_header = {}
 
 -- Size: Message Header
@@ -2407,12 +2560,12 @@ end
 iex_iexequities_tops_iextp_v1_66.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_header, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2421,7 +2574,9 @@ iex_iexequities_tops_iextp_v1_66.message_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: IexTp message
+
 iex_iexequities_tops_iextp_v1_66.message = {}
 
 -- Read runtime size of: Message
@@ -2445,14 +2600,14 @@ iex_iexequities_tops_iextp_v1_66.message.fields = function(buffer, offset, packe
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and iex_iexequities_tops_iextp_v1_66.packet_sequence ~= nil then
-    local sequence = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_sequence_number, UInt64.new(iex_iexequities_tops_iextp_v1_66.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message_sequence_number, UInt64.new(iex_iexequities_tops_iextp_v1_66.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2474,11 +2629,11 @@ iex_iexequities_tops_iextp_v1_66.message.dissect = function(buffer, offset, pack
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.message, buffer(offset, 0))
     local current = iex_iexequities_tops_iextp_v1_66.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = iex_iexequities_tops_iextp_v1_66.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2489,7 +2644,9 @@ iex_iexequities_tops_iextp_v1_66.message.dissect = function(buffer, offset, pack
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: IexTp heartbeat packet
+
 iex_iexequities_tops_iextp_v1_66.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2506,7 +2663,9 @@ iex_iexequities_tops_iextp_v1_66.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 iex_iexequities_tops_iextp_v1_66.messages = {}
 
 -- Dispatch: Messages
@@ -2535,7 +2694,9 @@ iex_iexequities_tops_iextp_v1_66.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- Iextp Header
+-- ***********************************************************************
+-- Iextp Header: IexTp packet header
+
 iex_iexequities_tops_iextp_v1_66.iextp_header = {}
 
 -- Size: Iextp Header
@@ -2604,12 +2765,12 @@ end
 iex_iexequities_tops_iextp_v1_66.iextp_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.iextp_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66.fields.iextp_header, buffer(offset, 0))
     local index = iex_iexequities_tops_iextp_v1_66.iextp_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_tops_iextp_v1_66.iextp_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2618,7 +2779,9 @@ iex_iexequities_tops_iextp_v1_66.iextp_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: IexTp Udp Packet
+
 iex_iexequities_tops_iextp_v1_66.packet = {}
 
 -- Verify required size of Udp packet
@@ -2657,7 +2820,7 @@ function omi_iex_iexequities_tops_iextp_v1_66.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_iex_iexequities_tops_iextp_v1_66.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexequities_tops_iextp_v1_66, buffer(), omi_iex_iexequities_tops_iextp_v1_66.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_66, buffer(), omi_iex_iexequities_tops_iextp_v1_66.description, "("..buffer:len().." Bytes)")
   return iex_iexequities_tops_iextp_v1_66.packet.dissect(buffer, packet, protocol)
 end
 

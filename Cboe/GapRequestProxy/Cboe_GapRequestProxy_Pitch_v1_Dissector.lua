@@ -90,6 +90,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -109,7 +123,9 @@ end
 -- Cboe GapRequestProxy Pitch 1 Fields
 -----------------------------------------------------------------------
 
--- Count
+-- ***********************************************************************
+-- Count: Count of messages requested.
+
 cboe_gaprequestproxy_pitch_v1.count = {}
 
 -- Size: Count
@@ -130,12 +146,14 @@ cboe_gaprequestproxy_pitch_v1.count.dissect = function(buffer, offset, packet, p
   local value = cboe_gaprequestproxy_pitch_v1.count.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.count, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: (space filled)
+
 cboe_gaprequestproxy_pitch_v1.filler = {}
 
 -- Size: Filler
@@ -153,12 +171,15 @@ cboe_gaprequestproxy_pitch_v1.filler.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = cboe_gaprequestproxy_pitch_v1.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Response Status
+-- ***********************************************************************
+-- Gap Response Status: Accepted or reason for reject. All non-'A' status codes should be
+-- interpreted as a reject.
+
 cboe_gaprequestproxy_pitch_v1.gap_response_status = {}
 
 -- Size: Gap Response Status
@@ -190,12 +211,14 @@ cboe_gaprequestproxy_pitch_v1.gap_response_status.dissect = function(buffer, off
   local value = cboe_gaprequestproxy_pitch_v1.gap_response_status.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_response_status, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.gap_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Sequence
+-- ***********************************************************************
+-- Gap Sequence: Sequence of first message, (lowest sequence in range).
+
 cboe_gaprequestproxy_pitch_v1.gap_sequence = {}
 
 -- Size: Gap Sequence
@@ -216,12 +239,14 @@ cboe_gaprequestproxy_pitch_v1.gap_sequence.dissect = function(buffer, offset, pa
   local value = cboe_gaprequestproxy_pitch_v1.gap_sequence.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_sequence, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.gap_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Unit
+-- ***********************************************************************
+-- Gap Unit: Unit that the gap is requested for.
+
 cboe_gaprequestproxy_pitch_v1.gap_unit = {}
 
 -- Size: Gap Unit
@@ -242,12 +267,15 @@ cboe_gaprequestproxy_pitch_v1.gap_unit.dissect = function(buffer, offset, packet
   local value = cboe_gaprequestproxy_pitch_v1.gap_unit.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_unit, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.gap_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_gaprequestproxy_pitch_v1.length = {}
 
 -- Size: Length
@@ -268,12 +296,14 @@ cboe_gaprequestproxy_pitch_v1.length.dissect = function(buffer, offset, packet, 
   local value = cboe_gaprequestproxy_pitch_v1.length.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted or reason for reject.
+
 cboe_gaprequestproxy_pitch_v1.login_response_status = {}
 
 -- Size: Login Response Status
@@ -301,12 +331,14 @@ cboe_gaprequestproxy_pitch_v1.login_response_status.dissect = function(buffer, o
   local value = cboe_gaprequestproxy_pitch_v1.login_response_status.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_gaprequestproxy_pitch_v1.message_count = {}
 
 -- Size: Message Count
@@ -327,12 +359,14 @@ cboe_gaprequestproxy_pitch_v1.message_count.dissect = function(buffer, offset, p
   local value = cboe_gaprequestproxy_pitch_v1.message_count.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_gaprequestproxy_pitch_v1.message_length = {}
 
 -- Size: Message Length
@@ -353,12 +387,14 @@ cboe_gaprequestproxy_pitch_v1.message_length.dissect = function(buffer, offset, 
   local value = cboe_gaprequestproxy_pitch_v1.message_length.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_gaprequestproxy_pitch_v1.message_type = {}
 
 -- Size: Message Type
@@ -392,12 +428,14 @@ cboe_gaprequestproxy_pitch_v1.message_type.dissect = function(buffer, offset, pa
   local value = cboe_gaprequestproxy_pitch_v1.message_type.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe.
+
 cboe_gaprequestproxy_pitch_v1.password = {}
 
 -- Size: Password
@@ -415,12 +453,14 @@ cboe_gaprequestproxy_pitch_v1.password.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = cboe_gaprequestproxy_pitch_v1.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_gaprequestproxy_pitch_v1.sequence = {}
 
 -- Size: Sequence
@@ -441,12 +481,14 @@ cboe_gaprequestproxy_pitch_v1.sequence.dissect = function(buffer, offset, packet
   local value = cboe_gaprequestproxy_pitch_v1.sequence.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by Cboe.
+
 cboe_gaprequestproxy_pitch_v1.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -464,12 +506,14 @@ cboe_gaprequestproxy_pitch_v1.session_sub_id.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = cboe_gaprequestproxy_pitch_v1.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_gaprequestproxy_pitch_v1.unit = {}
 
 -- Size: Unit
@@ -490,12 +534,14 @@ cboe_gaprequestproxy_pitch_v1.unit.dissect = function(buffer, offset, packet, pa
   local value = cboe_gaprequestproxy_pitch_v1.unit.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe.
+
 cboe_gaprequestproxy_pitch_v1.username = {}
 
 -- Size: Username
@@ -513,7 +559,7 @@ cboe_gaprequestproxy_pitch_v1.username.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = cboe_gaprequestproxy_pitch_v1.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -523,7 +569,12 @@ end
 -- Dissect Cboe GapRequestProxy Pitch 1
 -----------------------------------------------------------------------
 
--- Gap Response Message
+-- ***********************************************************************
+-- Gap Response Message: The Gap Response message is sent by the Gap Request Proxy in response to a
+-- Gap Request message. The Unit and Sequence fields will match the values supplied in the Gap
+-- Request message. A Gap Response message, with a Status of Accepted or reason for failure, will be
+-- sent for each Gap Request message received by the Gap Request Proxy.
+
 cboe_gaprequestproxy_pitch_v1.gap_response_message = {}
 
 -- Size: Gap Response Message
@@ -561,12 +612,12 @@ end
 cboe_gaprequestproxy_pitch_v1.gap_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.gap_response_message, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.gap_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.gap_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -575,7 +626,10 @@ cboe_gaprequestproxy_pitch_v1.gap_response_message.dissect = function(buffer, of
   end
 end
 
--- Gap Request Message
+-- ***********************************************************************
+-- Gap Request Message: The Gap Request message is used by a user's process to request
+-- retransmission of a sequenced message (or messages) by one of Cboe's gap servers.
+
 cboe_gaprequestproxy_pitch_v1.gap_request_message = {}
 
 -- Size: Gap Request Message
@@ -609,12 +663,12 @@ end
 cboe_gaprequestproxy_pitch_v1.gap_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.gap_request_message, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.gap_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.gap_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -623,7 +677,12 @@ cboe_gaprequestproxy_pitch_v1.gap_request_message.dissect = function(buffer, off
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by the Gap Request Proxy to a user's
+-- process in response to a Login message. The status field is used to reflect an accepted login or
+-- the reason the session was not accepted. If login fails, the connection will be dropped after the
+-- Login Response message is sent.
+
 cboe_gaprequestproxy_pitch_v1.login_response_message = {}
 
 -- Size: Login Response Message
@@ -649,12 +708,12 @@ end
 cboe_gaprequestproxy_pitch_v1.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_message, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -663,7 +722,11 @@ cboe_gaprequestproxy_pitch_v1.login_response_message.dissect = function(buffer, 
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is the first message sent to the Gap Request Proxy by a user's
+-- process after the connection is established. Failure to login before sending any other message
+-- type will result in the connection being dropped by the Gap Request Proxy.
+
 cboe_gaprequestproxy_pitch_v1.login_message = {}
 
 -- Size: Login Message
@@ -701,12 +764,12 @@ end
 cboe_gaprequestproxy_pitch_v1.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.login_message, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -715,7 +778,9 @@ cboe_gaprequestproxy_pitch_v1.login_message.dissect = function(buffer, offset, p
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_gaprequestproxy_pitch_v1.payload = {}
 
 -- Dissect: Payload
@@ -740,7 +805,9 @@ cboe_gaprequestproxy_pitch_v1.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_gaprequestproxy_pitch_v1.message_header = {}
 
 -- Size: Message Header
@@ -770,12 +837,12 @@ end
 cboe_gaprequestproxy_pitch_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message_header, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -784,7 +851,9 @@ cboe_gaprequestproxy_pitch_v1.message_header.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_gaprequestproxy_pitch_v1.message = {}
 
 -- Read runtime size of: Message
@@ -808,8 +877,8 @@ cboe_gaprequestproxy_pitch_v1.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -831,11 +900,11 @@ cboe_gaprequestproxy_pitch_v1.message.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.message, buffer(offset, 0))
     local current = cboe_gaprequestproxy_pitch_v1.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_gaprequestproxy_pitch_v1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -846,7 +915,9 @@ cboe_gaprequestproxy_pitch_v1.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_gaprequestproxy_pitch_v1.heartbeat = {}
 
 -- Display: Heartbeat
@@ -863,7 +934,9 @@ cboe_gaprequestproxy_pitch_v1.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_gaprequestproxy_pitch_v1.messages = {}
 
 -- Dispatch: Messages
@@ -889,7 +962,9 @@ cboe_gaprequestproxy_pitch_v1.messages.dissect = function(buffer, offset, packet
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_gaprequestproxy_pitch_v1.packet_header = {}
 
 -- Size: Packet Header
@@ -927,12 +1002,12 @@ end
 cboe_gaprequestproxy_pitch_v1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1.fields.packet_header, buffer(offset, 0))
     local index = cboe_gaprequestproxy_pitch_v1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_gaprequestproxy_pitch_v1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -941,7 +1016,9 @@ cboe_gaprequestproxy_pitch_v1.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_gaprequestproxy_pitch_v1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1007,9 +1084,9 @@ function omi_cboe_gaprequestproxy_pitch_v1.dissector(buffer, packet, parent)
       return length
     end
 
-    local protocol = parent:add(omi_cboe_gaprequestproxy_pitch_v1, buffer(index, size), omi_cboe_gaprequestproxy_pitch_v1.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_gaprequestproxy_pitch_v1, buffer(index, size), omi_cboe_gaprequestproxy_pitch_v1.description, "("..size.." Bytes)")
     cboe_gaprequestproxy_pitch_v1.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

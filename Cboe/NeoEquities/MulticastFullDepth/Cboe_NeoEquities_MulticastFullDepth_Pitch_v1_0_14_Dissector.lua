@@ -176,6 +176,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -195,7 +209,10 @@ end
 -- Cboe NeoEquities MulticastFullDepth Pitch 1.0.14 Fields
 -----------------------------------------------------------------------
 
--- Active Market Maker
+-- ***********************************************************************
+-- Active Market Maker: The active market maker broker id who will be carrying our market maker
+-- obligations for the instrument.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.active_market_maker = {}
 
 -- Size: Active Market Maker
@@ -216,12 +233,15 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.active_market_maker.dissect = 
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.active_market_maker.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.active_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.active_market_maker, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.active_market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Only Price
+-- ***********************************************************************
+-- Auction Only Price: For the Closing Call: Price at which the Closing Call Book would match using
+-- only eligible auction orders. Not used for the Opening Call and reopening call.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_only_price = {}
 
 -- Size: Auction Only Price
@@ -248,12 +268,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_only_price.dissect = f
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_only_price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_only_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_only_price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_only_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of auction.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_type = {}
 
 -- Size: Auction Type
@@ -280,12 +302,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_type.dissect = functio
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Id
+-- ***********************************************************************
+-- Broker Id: Identity of trading Member that submitted the order (or 1 for anonymous).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.broker_id = {}
 
 -- Size: Broker Id
@@ -306,12 +330,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.broker_id.dissect = function(b
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.broker_id.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.broker_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Broker Id
+-- ***********************************************************************
+-- Buy Broker Id: Trading participant identity of the buyer of the trade (or 1 for anonymous).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.buy_broker_id = {}
 
 -- Size: Buy Broker Id
@@ -332,12 +358,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.buy_broker_id.dissect = functi
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.buy_broker_id.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.buy_broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.buy_broker_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.buy_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Quantity
+-- ***********************************************************************
+-- Cancelled Quantity: Number of shares cancelled.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cancelled_quantity = {}
 
 -- Size: Cancelled Quantity
@@ -358,12 +386,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cancelled_quantity.dissect = f
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cancelled_quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cancelled_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.cancelled_quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.cancelled_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Price
+-- ***********************************************************************
+-- Corrected Price: Corrected price of the execution.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_price = {}
 
 -- Size: Corrected Price
@@ -390,12 +420,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_price.dissect = func
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Quantity
+-- ***********************************************************************
+-- Corrected Quantity: Corrected number of shares executed or reported.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_quantity = {}
 
 -- Size: Corrected Quantity
@@ -416,12 +448,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_quantity.dissect = f
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Settlement Date
+-- ***********************************************************************
+-- Corrected Settlement Date: Corrected date the order would settle.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_date = {}
 
 -- Size: Corrected Settlement Date
@@ -445,12 +479,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_date.diss
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_date.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_settlement_date, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Settlement Type
+-- ***********************************************************************
+-- Corrected Settlement Type: Corrected settlement terms of the order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_type = {}
 
 -- Size: Corrected Settlement Type
@@ -471,12 +507,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_type.diss
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.corrected_settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_settlement_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.corrected_settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The type of the Cross order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cross_type = {}
 
 -- Size: Cross Type
@@ -509,12 +547,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cross_type.dissect = function(
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cross_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.cross_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The possible values will be the ISO 4217 codes for currency.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.currency = {}
 
 -- Size: Currency
@@ -532,12 +572,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.currency.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.currency, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -558,12 +600,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.executed_quantity.dissect = fu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.executed_quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Cboe Canada NEO generated day-unique execution identifier of this execution.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_id = {}
 
 -- Size: Execution Id
@@ -584,12 +628,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_id.dissect = functio
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_id.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Full Name
+-- ***********************************************************************
+-- Full Name: The unique long name assigned to the symbol.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.full_name = {}
 
 -- Size: Full Name
@@ -607,12 +653,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.full_name.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.full_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.full_name, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.full_name, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Reason code for a halt condition.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.halt_reason = {}
 
 -- Size: Halt Reason
@@ -652,12 +700,16 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.halt_reason.dissect = function
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.halt_reason.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: The size of the auction unmatched shares at the Reference Price (for the
+-- Closing Call). The size of the auction unmatched shares at the Indicative Price (for the Opening
+-- Call and reopening call).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -678,12 +730,16 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_quantity.dissect = f
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side Indicator
+-- ***********************************************************************
+-- Imbalance Side Indicator: The side of the auction imbalance at the Reference Price (for the
+-- Closing Call). The side of the auction imbalance at the Indicative Price (for the Opening Call
+-- and reopening call).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_side_indicator = {}
 
 -- Size: Imbalance Side Indicator
@@ -710,12 +766,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_side_indicator.disse
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_side_indicator.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.imbalance_side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.imbalance_side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.imbalance_side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Price at which the auction book and the continuous book would match.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.indicative_price = {}
 
 -- Size: Indicative Price
@@ -742,12 +800,15 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.indicative_price.dissect = fun
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.indicative_price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.length = {}
 
 -- Size: Length
@@ -768,12 +829,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.length.dissect = function(buff
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.length.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Indicates the minimum quantity/nominal value tradable on the market for a security.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.lot_size = {}
 
 -- Size: Lot Size
@@ -794,12 +857,15 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.lot_size.dissect = function(bu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.lot_size.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.lot_size, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Shares
+-- ***********************************************************************
+-- Matched Shares: The matched shares at the Reference Price (for the Closing Call). The matched
+-- shares at the Indicative Price (for the Opening Call and reopening).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.matched_shares = {}
 
 -- Size: Matched Shares
@@ -820,12 +886,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.matched_shares.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.matched_shares.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.matched_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.matched_shares, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.matched_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_count = {}
 
 -- Size: Message Count
@@ -846,12 +914,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_count.dissect = functi
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_count.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_length = {}
 
 -- Size: Message Length
@@ -872,12 +942,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_length.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_length.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_type = {}
 
 -- Size: Message Type
@@ -941,12 +1013,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_type.dissect = functio
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book to which the trading status applies.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_book_type = {}
 
 -- Size: Order Book Type
@@ -976,12 +1050,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_book_type.dissect = func
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_book_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier assigned to this order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_id = {}
 
 -- Size: Order Id
@@ -1002,12 +1078,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_id.dissect = function(bu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_id.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Price
+-- ***********************************************************************
+-- Original Price: Original price of the execution.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_price = {}
 
 -- Size: Original Price
@@ -1034,12 +1112,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_price.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Quantity
+-- ***********************************************************************
+-- Original Quantity: Original number of shares executed or reported.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_quantity = {}
 
 -- Size: Original Quantity
@@ -1060,12 +1140,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_quantity.dissect = fu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Original Settlement Date
+-- ***********************************************************************
+-- Original Settlement Date: Original date the order would settle.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_date = {}
 
 -- Size: Original Settlement Date
@@ -1089,12 +1171,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_date.disse
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_date.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_settlement_date, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Original Settlement Type
+-- ***********************************************************************
+-- Original Settlement Type: Original settlement terms of the order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_type = {}
 
 -- Size: Original Settlement Type
@@ -1115,12 +1199,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_type.disse
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.original_settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_settlement_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.original_settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Close
+-- ***********************************************************************
+-- Previous Close: The previous day's closing price.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.previous_close = {}
 
 -- Size: Previous Close
@@ -1147,12 +1233,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.previous_close.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.previous_close.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.previous_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.previous_close, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.previous_close, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.price = {}
 
 -- Size: Price
@@ -1179,12 +1267,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.price.dissect = function(buffe
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares being added to the order book.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.quantity = {}
 
 -- Size: Quantity
@@ -1205,12 +1295,15 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.quantity.dissect = function(bu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.quantity.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Midpoint of the BBO, or NLSP if entering a delayed closing (trading status 'M').
+-- Not used ($0.00) for Opening Call and reopening call.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reference_price = {}
 
 -- Size: Reference Price
@@ -1237,12 +1330,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reference_price.dissect = func
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reference_price.translate(raw)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reference_price, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved (undefined).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1263,12 +1358,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_1.dissect = function(
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved (undefined).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1289,12 +1386,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_4.dissect = function(
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_4.parse(range):tohex(false, " ")
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: The security type of the instrument.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.security_type = {}
 
 -- Size: Security Type
@@ -1328,12 +1427,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.security_type.dissect = functi
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.security_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.security_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the symbol is assigned to (right padded with spaces).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.segment = {}
 
 -- Size: Segment
@@ -1360,12 +1461,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.segment.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.segment, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Broker Id
+-- ***********************************************************************
+-- Sell Broker Id: Trading participant identity of the seller of the trade (or 1 for anonymous).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sell_broker_id = {}
 
 -- Size: Sell Broker Id
@@ -1386,12 +1489,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sell_broker_id.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sell_broker_id.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sell_broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sell_broker_id, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sell_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sequence = {}
 
 -- Size: Sequence
@@ -1412,12 +1517,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sequence.dissect = function(bu
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sequence.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: The date the order would settle.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_date = {}
 
 -- Size: Settlement Date
@@ -1441,12 +1548,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_date.dissect = func
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_date.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Settlement terms of the order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_type = {}
 
 -- Size: Settlement Type
@@ -1474,12 +1583,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_type.dissect = func
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_type.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Cumulative number of shares executed during the auction.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.shares = {}
 
 -- Size: Shares
@@ -1500,12 +1611,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.shares.dissect = function(buff
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.shares.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.shares, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: Order side indicator.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1531,12 +1644,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.side_indicator.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.side_indicator.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol (right padded with spaces).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.symbol = {}
 
 -- Size: Symbol
@@ -1554,12 +1669,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.timestamp = {}
 
 -- Size: Timestamp
@@ -1580,12 +1697,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.timestamp.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current trading status code.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status = {}
 
 -- Size: Trading Status
@@ -1618,12 +1737,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status.dissect = funct
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Sub Status
+-- ***********************************************************************
+-- Trading Sub Status: Current trading sub-status code.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_sub_status = {}
 
 -- Size: Trading Sub Status
@@ -1663,12 +1784,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_sub_status.dissect = f
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_sub_status.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_sub_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_sub_status, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_sub_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit = {}
 
 -- Size: Unit
@@ -1689,7 +1812,7 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit.dissect = function(buffer
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -1699,7 +1822,10 @@ end
 -- Dissect Cboe NeoEquities MulticastFullDepth Pitch 1.0.14
 -----------------------------------------------------------------------
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
+-- messages will be delivered for this unit, but heartbeats from the unit may be received.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -1729,12 +1855,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1743,7 +1869,12 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.end_of_session_message.dissect
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Disseminates the results of an Opening Call, Closing Call, or reopening
+-- call (Halt) on Cboe Canada NEO. An Auction Summary message for each Cboe Canada Listed Security
+-- is sent at the conclusion of its Opening Call and represents the Cboe official Opening Price (or
+-- Closing Price).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -1797,12 +1928,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1811,7 +1942,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_summary_message.dissec
   end
 end
 
--- Auction Update Message
+-- ***********************************************************************
+-- Auction Update Message: Disseminates price and size information and Composite Market bid and
+-- offer prices during Opening Call, Closing Call, and reopening call (halt). Auction Update
+-- messages are sent during an auction period, unless in a delayed closing.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_update_message = {}
 
 -- Size: Auction Update Message
@@ -1881,12 +2016,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction_update_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1895,7 +2030,10 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.auction_update_message.dissect
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Sent whenever an execution on Cboe Canada NEO is corrected.
+-- Applications that simply build a Cboe Canada NEO book can ignore Trade Correction messages.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -1965,12 +2103,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_correction_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1979,7 +2117,10 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_correction_message.disse
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: Sent whenever an execution on Cboe Canada NEO is cancelled. Applications
+-- that simply build a Cboe Canada NEO book can ignore Trade Break messages.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -2025,12 +2166,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2039,7 +2180,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_break_message.dissect = 
   end
 end
 
--- Trade Flags
+-- ***********************************************************************
+-- Trade Flags: Trade flags.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags = {}
 
 -- Size: Trade Flags
@@ -2068,13 +2211,13 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.bits = function(range, value, packet, parent)
 
   -- Bypass: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.bypass, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.bypass, range, value)
 
   -- Auction: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -2083,7 +2226,7 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.dissect = function
   local range = buffer(offset, size)
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_flags, range, display)
 
   if show.structs then
     cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.bits(range, value, packet, element)
@@ -2092,7 +2235,12 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_flags.dissect = function
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Provides information about executions of orders not displayed on any Cboe Canada
+-- trading book. Trade messages may also provide information about displayed orders that are traded
+-- at a price other than their displayed price. Trade messages do not alter the book and can be
+-- ignored if messages are being used solely to build a book.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_message = {}
 
 -- Size: Trade Message
@@ -2170,12 +2318,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trade_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2184,7 +2332,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trade_message.dissect = functi
   end
 end
 
--- Execution Flags
+-- ***********************************************************************
+-- Execution Flags: Execution flags.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags = {}
 
 -- Size: Execution Flags
@@ -2209,13 +2359,13 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_1, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_1, range, value)
 
   -- Auction: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.auction, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
 end
 
 -- Dissect: Execution Flags
@@ -2224,7 +2374,7 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.dissect = func
   local range = buffer(offset, size)
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.execution_flags, range, display)
+  local element = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.execution_flags, range, display)
 
   if show.structs then
     cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.bits(range, value, packet, element)
@@ -2233,7 +2383,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.execution_flags.dissect = func
   return offset + size, value
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent when a visible order on Cboe Canada NEO is executed in whole or in
+-- part. The execution price equals the order price found in the original Add Order message or the
+-- order price in the latest Modify Order message referencing the Order Id.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2287,12 +2441,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.order_executed_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2301,7 +2455,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.order_executed_message.dissect
   end
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: Sent whenever an open order is visibly modified. The Order Id refers to the
+-- Order Id of the original Add Order message. Modify Order messages appearing to be no ops will
+-- still lose priority.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -2351,12 +2509,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.modify_order_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2365,7 +2523,13 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.modify_order_message.dissect =
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: Sent whenever a booked order is cancelled or leaves the order book. The
+-- Order Id refers to the Order Id of the original Add Order message. An order that is deleted from
+-- the book may return to the book later. Therefore, a Delete Order message does not indicate that a
+-- given Order Id will not be sent again on a subsequent Add Order message. Members should be
+-- prepared to handle this scenario.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -2399,12 +2563,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.delete_order_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2413,7 +2577,10 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.delete_order_message.dissect =
   end
 end
 
--- Reduce Size Message
+-- ***********************************************************************
+-- Reduce Size Message: Sent when a visible order on Cboe Canada NEO is partially reduced. Orders
+-- that are reduced in size do not lose priority.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reduce_size_message = {}
 
 -- Size: Reduce Size Message
@@ -2451,12 +2618,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reduce_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reduce_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.reduce_size_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reduce_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reduce_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2465,7 +2632,10 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.reduce_size_message.dissect = 
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Represents a newly accepted order on Cboe Canada NEO. It includes a unique
+-- Order Id assigned by Cboe Canada NEO to the order.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2535,12 +2705,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.add_order_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2549,7 +2719,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.add_order_message.dissect = fu
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Indicates the current trading status of a security on the Cboe Canada NEO
+-- system. Sequenced Trading Status messages are sent upon system startup for all active securities
+-- with Trading Status = S (suspended).
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2595,12 +2769,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2609,7 +2783,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.trading_status_message.dissect
   end
 end
 
--- Instrument Flags
+-- ***********************************************************************
+-- Instrument Flags: Instrument flags.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags = {}
 
 -- Size: Instrument Flags
@@ -2638,13 +2814,13 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.bits = function(range, value, packet, parent)
 
   -- Odd Lot Allowed: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.odd_lot_allowed, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.odd_lot_allowed, range, value)
 
   -- Closing Eligible: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.closing_eligible, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.closing_eligible, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_6, range, value)
 end
 
 -- Dissect: Instrument Flags
@@ -2653,7 +2829,7 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.dissect = fun
   local range = buffer(offset, size)
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.instrument_flags, range, display)
+  local element = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.instrument_flags, range, display)
 
   if show.structs then
     cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.bits(range, value, packet, element)
@@ -2662,7 +2838,10 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_flags.dissect = fun
   return offset + size, value
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Defines the order book types allowed for the symbol. 0 means not allowed and
+-- 1 means allowed.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -2703,22 +2882,22 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_3, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unused_3, range, value)
 
   -- Neo L: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_l, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_l, range, value)
 
   -- Neo N: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_n, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_n, range, value)
 
   -- Neo D: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_d, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.neo_d, range, value)
 
   -- Crossing Facility: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.crossing_facility, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.crossing_facility, range, value)
 
   -- Sst: 1 Bit
-  parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sst, range, value)
+  tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.sst, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -2727,7 +2906,7 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.dissect = f
   local range = buffer(offset, size)
   local value = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.parse(range)
   local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.allowed_book_types, range, display)
 
   if show.structs then
     cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.bits(range, value, packet, element)
@@ -2736,7 +2915,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.allowed_book_types.dissect = f
   return offset + size, value
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Disseminates information for each symbol. A separate Trading Status
+-- message indicates the status of each symbol. If no Trading Status message is received for a
+-- symbol, it is assumed to be Suspended.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -2802,12 +2985,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.instrument_directory_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2816,7 +2999,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.instrument_directory_message.d
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: Instructs feed recipients to clear all orders for the Cboe Canada order book
+-- in the unit specified in the Sequenced Unit Header. Distributed in rare recovery events such as a
+-- data center fail-over.
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -2846,12 +3033,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2860,7 +3047,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.unit_clear_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.payload = {}
 
 -- Dissect: Payload
@@ -2925,7 +3114,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.payload.dissect = function(buf
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_header = {}
 
 -- Size: Message Header
@@ -2955,12 +3146,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_header, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2969,7 +3160,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message_header.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message = {}
 
 -- Read runtime size of: Message
@@ -2993,14 +3186,14 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message.fields = function(buff
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_sequence_number, UInt64.new(cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message_sequence_number, UInt64.new(cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3022,11 +3215,11 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.message, buffer(offset, 0))
     local current = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3037,7 +3230,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.message.dissect = function(buf
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3054,7 +3249,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.heartbeat.dissect = function(b
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.messages = {}
 
 -- Dispatch: Messages
@@ -3080,7 +3277,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.messages.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_header = {}
 
 -- Size: Packet Header
@@ -3121,12 +3320,12 @@ end
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.fields.packet_header, buffer(offset, 0))
     local index = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3135,7 +3334,9 @@ cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet_header.dissect = functi
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet = {}
 
 -- Verify required size of Udp packet
@@ -3174,7 +3375,7 @@ function omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.dissector(buffer,
   packet.cols.protocol = omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14, buffer(), omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14, buffer(), omi_cboe_neoequities_multicastfulldepth_pitch_v1_0_14.description, "("..buffer:len().." Bytes)")
   return cboe_neoequities_multicastfulldepth_pitch_v1_0_14.packet.dissect(buffer, packet, protocol)
 end
 

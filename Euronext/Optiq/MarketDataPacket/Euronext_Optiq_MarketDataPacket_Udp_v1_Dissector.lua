@@ -95,6 +95,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -179,7 +193,10 @@ end
 -- Euronext Optiq MarketDataPacket Udp 1 Fields
 -----------------------------------------------------------------------
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 euronext_optiq_marketdatapacket_udp_v1.block_length = {}
 
 -- Size: Block Length
@@ -200,12 +217,14 @@ euronext_optiq_marketdatapacket_udp_v1.block_length.dissect = function(buffer, o
   local value = euronext_optiq_marketdatapacket_udp_v1.block_length.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.block_length, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the channel
+
 euronext_optiq_marketdatapacket_udp_v1.channel_id = {}
 
 -- Size: Channel Id
@@ -226,12 +245,14 @@ euronext_optiq_marketdatapacket_udp_v1.channel_id.dissect = function(buffer, off
   local value = euronext_optiq_marketdatapacket_udp_v1.channel_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.channel_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Total bytes of packet including this header
+
 euronext_optiq_marketdatapacket_udp_v1.frame = {}
 
 -- Size: Frame
@@ -252,12 +273,14 @@ euronext_optiq_marketdatapacket_udp_v1.frame.dissect = function(buffer, offset, 
   local value = euronext_optiq_marketdatapacket_udp_v1.frame.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.frame, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.frame, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: Each channel has its own PSN sequence
+
 euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -278,12 +301,14 @@ euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.dissect = function
   local value = euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Time
+-- ***********************************************************************
+-- Packet Time: Time when the packet is pushed to the clients
+
 euronext_optiq_marketdatapacket_udp_v1.packet_time = {}
 
 -- Size: Packet Time
@@ -304,12 +329,14 @@ euronext_optiq_marketdatapacket_udp_v1.packet_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Raw message bytes
+
 euronext_optiq_marketdatapacket_udp_v1.payload = {}
 
 -- Display: Payload
@@ -323,12 +350,14 @@ euronext_optiq_marketdatapacket_udp_v1.payload.dissect = function(buffer, offset
   local value = range:bytes():tohex(false, " ")
   local display = euronext_optiq_marketdatapacket_udp_v1.payload.display(value, packet, parent, size)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.payload, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 euronext_optiq_marketdatapacket_udp_v1.schema_id = {}
 
 -- Size: Schema Id
@@ -349,12 +378,14 @@ euronext_optiq_marketdatapacket_udp_v1.schema_id.dissect = function(buffer, offs
   local value = euronext_optiq_marketdatapacket_udp_v1.schema_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.schema_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 euronext_optiq_marketdatapacket_udp_v1.template_id = {}
 
 -- Size: Template Id
@@ -379,12 +410,14 @@ euronext_optiq_marketdatapacket_udp_v1.template_id.dissect = function(buffer, of
   local value = euronext_optiq_marketdatapacket_udp_v1.template_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.template_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 euronext_optiq_marketdatapacket_udp_v1.version = {}
 
 -- Size: Version
@@ -405,7 +438,7 @@ euronext_optiq_marketdatapacket_udp_v1.version.dissect = function(buffer, offset
   local value = euronext_optiq_marketdatapacket_udp_v1.version.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.version, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -415,7 +448,9 @@ end
 -- Dissect Euronext Optiq MarketDataPacket Udp 1
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Optiq Sbe message header — message identifiers and length of message root
+
 euronext_optiq_marketdatapacket_udp_v1.message_header = {}
 
 -- Size: Message Header
@@ -453,12 +488,12 @@ end
 euronext_optiq_marketdatapacket_udp_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.message_header, buffer(offset, 0))
     local index = euronext_optiq_marketdatapacket_udp_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatapacket_udp_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -467,7 +502,9 @@ euronext_optiq_marketdatapacket_udp_v1.message_header.dissect = function(buffer,
   end
 end
 
--- Optiq Message
+-- ***********************************************************************
+-- Optiq Message: Optiq Udp Message
+
 euronext_optiq_marketdatapacket_udp_v1.optiq_message = {}
 
 -- Display: Optiq Message
@@ -503,16 +540,16 @@ euronext_optiq_marketdatapacket_udp_v1.optiq_message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.optiq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.optiq_message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_marketdatapacket_udp_v1.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
       undecoded(failure, parent, omi_euronext_optiq_marketdatapacket_udp_v1.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_euronext_optiq_marketdatapacket_udp_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
-    parent:set_len(size_of_optiq_message)
+    tree.set_len(parent, size_of_optiq_message)
     local display = euronext_optiq_marketdatapacket_udp_v1.optiq_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -528,7 +565,9 @@ euronext_optiq_marketdatapacket_udp_v1.optiq_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Flags
+
 euronext_optiq_marketdatapacket_udp_v1.packet_flags = {}
 
 -- Size: Packet Flags
@@ -565,25 +604,25 @@ end
 euronext_optiq_marketdatapacket_udp_v1.packet_flags.bits = function(range, value, packet, parent)
 
   -- Compression: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.compression, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.compression, range, value)
 
   -- Mdg Restart Count: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.mdg_restart_count, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.mdg_restart_count, range, value)
 
   -- Psn High Weight: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.psn_high_weight, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.psn_high_weight, range, value)
 
   -- Has Start Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_start_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_start_of_day_snapshot, range, value)
 
   -- Has End Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_end_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_end_of_day_snapshot, range, value)
 
   -- Has Status Message: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_status_message, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.has_status_message, range, value)
 
   -- Reserved Bits: 6 Bit
-  parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.reserved_bits, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Packet Flags
@@ -592,7 +631,7 @@ euronext_optiq_marketdatapacket_udp_v1.packet_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatapacket_udp_v1.packet_flags.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.packet_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_flags, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_flags, range, display)
 
   if show.structs then
     euronext_optiq_marketdatapacket_udp_v1.packet_flags.bits(range, value, packet, element)
@@ -601,7 +640,9 @@ euronext_optiq_marketdatapacket_udp_v1.packet_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: Optiq Udp Market Data Packet Header
+
 euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -639,12 +680,12 @@ end
 euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1.fields.market_data_packet_header, buffer(offset, 0))
     local index = euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -653,7 +694,9 @@ euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Optiq Udp Packet
+
 euronext_optiq_marketdatapacket_udp_v1.packet = {}
 
 -- Verify required size of Udp packet
@@ -738,7 +781,7 @@ function omi_euronext_optiq_marketdatapacket_udp_v1.dissector(buffer, packet, pa
   packet.cols.protocol = omi_euronext_optiq_marketdatapacket_udp_v1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_euronext_optiq_marketdatapacket_udp_v1, buffer(), omi_euronext_optiq_marketdatapacket_udp_v1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_euronext_optiq_marketdatapacket_udp_v1, buffer(), omi_euronext_optiq_marketdatapacket_udp_v1.description, "("..buffer:len().." Bytes)")
   return euronext_optiq_marketdatapacket_udp_v1.packet.dissect(buffer, packet, protocol)
 end
 

@@ -147,6 +147,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -166,7 +180,9 @@ end
 -- Nextrade Nextrade Etp5Level NxtBinary 2.12 Fields
 -----------------------------------------------------------------------
 
--- A Base Price To Trigger Dynamic Vi
+-- ***********************************************************************
+-- A Base Price To Trigger Dynamic Vi: A Base Price to trigger dynamic VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi = {}
 
 -- Size: A Base Price To Trigger Dynamic Vi
@@ -187,12 +203,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.d
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, display)
 
   return offset + length, value
 end
 
--- A Base Price To Trigger Static Vi
+-- ***********************************************************************
+-- A Base Price To Trigger Static Vi: A Base Price to trigger Static VI - if there is no previous
+-- single-price (call auction) execution price, base price is set.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_static_vi = {}
 
 -- Size: A Base Price To Trigger Static Vi
@@ -213,12 +232,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.di
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_base_price_to_trigger_static_vi, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_base_price_to_trigger_static_vi, range, value, display)
 
   return offset + length, value
 end
 
--- A Designated Number For An Issue From Krx
+-- ***********************************************************************
+-- A Designated Number For An Issue From Krx: A designated number for each issue on a daily basis
+-- from KRX.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx = {}
 
 -- Size: A Designated Number For An Issue From Krx
@@ -239,12 +261,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.a_designated_number_for_an_issue_fro
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, display)
 
   return offset + length, value
 end
 
--- A Price Change Against The Previous Day
+-- ***********************************************************************
+-- A Price Change Against The Previous Day: A Price change against the previous day.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.a_price_change_against_the_previous_day = {}
 
 -- Size: A Price Change Against The Previous Day
@@ -265,12 +289,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.a_price_change_against_the_previous_
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_price_change_against_the_previous_day.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.a_price_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_price_change_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.a_price_change_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Value
+-- ***********************************************************************
+-- Accumulated Trading Value: Accumulated trading value Trading value=trading amount*trading price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_value = {}
 
 -- Size: Accumulated Trading Value
@@ -291,12 +317,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_value.dissect = 
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.accumulated_trading_value, range, range:raw(), display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.accumulated_trading_value, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Volume
+-- ***********************************************************************
+-- Accumulated Trading Volume: Accumulated Trading Volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_volume = {}
 
 -- Size: Accumulated Trading Volume
@@ -317,12 +345,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_volume.dissect =
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 1 Price
+-- ***********************************************************************
+-- Ask Level 1 Price: The best ask.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_price = {}
 
 -- Size: Ask Level 1 Price
@@ -343,12 +373,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_1_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_1_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 1 Volume
+-- ***********************************************************************
+-- Ask Level 1 Volume: The best ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_volume = {}
 
 -- Size: Ask Level 1 Volume
@@ -369,12 +401,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_1_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 2 Price
+-- ***********************************************************************
+-- Ask Level 2 Price: The second highest ask price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_price = {}
 
 -- Size: Ask Level 2 Price
@@ -395,12 +429,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_2_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_2_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 2 Volume
+-- ***********************************************************************
+-- Ask Level 2 Volume: The second highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_volume = {}
 
 -- Size: Ask Level 2 Volume
@@ -421,12 +457,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_2_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 3 Price
+-- ***********************************************************************
+-- Ask Level 3 Price: The third highest ask price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_price = {}
 
 -- Size: Ask Level 3 Price
@@ -447,12 +485,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_3_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_3_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 3 Volume
+-- ***********************************************************************
+-- Ask Level 3 Volume: The third highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_volume = {}
 
 -- Size: Ask Level 3 Volume
@@ -473,12 +513,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_3_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 4 Price
+-- ***********************************************************************
+-- Ask Level 4 Price: The fourth highest ask price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_price = {}
 
 -- Size: Ask Level 4 Price
@@ -499,12 +541,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_4_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_4_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 4 Volume
+-- ***********************************************************************
+-- Ask Level 4 Volume: The fourth highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_volume = {}
 
 -- Size: Ask Level 4 Volume
@@ -525,12 +569,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_4_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 5 Price
+-- ***********************************************************************
+-- Ask Level 5 Price: The fifth highest ask price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_price = {}
 
 -- Size: Ask Level 5 Price
@@ -551,12 +597,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_5_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_5_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 5 Volume
+-- ***********************************************************************
+-- Ask Level 5 Volume: The fifth highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_volume = {}
 
 -- Size: Ask Level 5 Volume
@@ -577,12 +625,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_5_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.ask_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 1 Price
+-- ***********************************************************************
+-- Bid Level 1 Price: The best bid.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_price = {}
 
 -- Size: Bid Level 1 Price
@@ -603,12 +653,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_1_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_1_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 1 Volume
+-- ***********************************************************************
+-- Bid Level 1 Volume: The best bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_volume = {}
 
 -- Size: Bid Level 1 Volume
@@ -629,12 +681,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_1_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 2 Price
+-- ***********************************************************************
+-- Bid Level 2 Price: The second lowest bid price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_price = {}
 
 -- Size: Bid Level 2 Price
@@ -655,12 +709,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_2_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_2_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 2 Volume
+-- ***********************************************************************
+-- Bid Level 2 Volume: The second lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_volume = {}
 
 -- Size: Bid Level 2 Volume
@@ -681,12 +737,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_2_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 3 Price
+-- ***********************************************************************
+-- Bid Level 3 Price: The third lowest bid price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_price = {}
 
 -- Size: Bid Level 3 Price
@@ -707,12 +765,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_3_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_3_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 3 Volume
+-- ***********************************************************************
+-- Bid Level 3 Volume: The third lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_volume = {}
 
 -- Size: Bid Level 3 Volume
@@ -733,12 +793,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_3_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 4 Price
+-- ***********************************************************************
+-- Bid Level 4 Price: The fourth lowest bid price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_price = {}
 
 -- Size: Bid Level 4 Price
@@ -759,12 +821,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_4_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_4_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 4 Volume
+-- ***********************************************************************
+-- Bid Level 4 Volume: The fourth lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_volume = {}
 
 -- Size: Bid Level 4 Volume
@@ -785,12 +849,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_4_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 5 Price
+-- ***********************************************************************
+-- Bid Level 5 Price: The fifth lowest bid price.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_price = {}
 
 -- Size: Bid Level 5 Price
@@ -811,12 +877,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_price.dissect = function
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_5_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_5_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 5 Volume
+-- ***********************************************************************
+-- Bid Level 5 Volume: The fifth lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_volume = {}
 
 -- Size: Bid Level 5 Volume
@@ -837,12 +905,16 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_volume.dissect = functio
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_5_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.bid_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Group Code
+-- ***********************************************************************
+-- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
+-- (not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
+-- (not a unit trading issue) 8: Uni.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_group_code = {}
 
 -- Size: Board Event Group Code
@@ -863,12 +935,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_group_code.dissect = fun
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_group_code.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_event_group_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_event_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Id
+-- ***********************************************************************
+-- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_id = {}
 
 -- Size: Board Event Id
@@ -886,12 +960,16 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_id.dissect = function(bu
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.board_event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_event_id, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_event_id, range, value, display)
 
   return offset + length, value
 end
 
--- Board Id
+-- ***********************************************************************
+-- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
+-- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
+-- schedule and with d.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.board_id = {}
 
 -- Size: Board Id
@@ -909,12 +987,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.board_id.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.board_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_id, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.board_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Closing price on the day's regular session. However, for G3 board, the closing
+-- price of KRX is set.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price = {}
 
 -- Size: Closing Price
@@ -935,12 +1016,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price.dissect = function(buf
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Base Price Of Buy In
+-- ***********************************************************************
+-- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_base_price_of_buy_in = {}
 
 -- Size: Closing Price Base Price Of Buy In
@@ -961,12 +1044,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_base_price_of_buy_in.d
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_base_price_of_buy_in.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_base_price_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_base_price_of_buy_in, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_base_price_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Lower Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in = {}
 
 -- Size: Closing Price Lower Limit Of Buy In
@@ -987,12 +1072,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Type Code
+-- ***********************************************************************
+-- Closing Price Type Code: 1: Closing price 3: No Trades Closing price type code of NXT is set on
+-- each board.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_type_code = {}
 
 -- Size: Closing Price Type Code
@@ -1013,12 +1101,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_type_code.dissect = fu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_type_code.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_type_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Upper Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in = {}
 
 -- Size: Closing Price Upper Limit Of Buy In
@@ -1039,12 +1129,16 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Weighted Stock Price Average
+-- ***********************************************************************
+-- Closing Price Weighted Stock Price Average: Weighted Average is calculated by adding up an
+-- issue's aggregated market value, which is part of a certain index or markets, and dividing it
+-- with the total shares listed. - Weighted Stock Price Averag.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_weighted_stock_price_average = {}
 
 -- Size: Closing Price Weighted Stock Price Average
@@ -1065,12 +1159,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_weighted_stock_price_a
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_weighted_stock_price_average.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_weighted_stock_price_average.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_weighted_stock_price_average, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_weighted_stock_price_average, range, value, display)
 
   return offset + length, value
 end
 
--- Current Time 1 Minute Interval
+-- ***********************************************************************
+-- Current Time 1 Minute Interval: Current Time (1-minute interval).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.current_time_1_minute_interval = {}
 
 -- Size: Current Time 1 Minute Interval
@@ -1088,12 +1184,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.current_time_1_minute_interval.disse
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.current_time_1_minute_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.current_time_1_minute_interval, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.current_time_1_minute_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Disparate Ratio To Trigger Dynamic Vi
+-- ***********************************************************************
+-- Disparate Ratio To Trigger Dynamic Vi: A disparate ratio of a previously traded price to an
+-- expected price to trigger dynamic VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi = {}
 
 -- Size: Disparate Ratio To Trigger Dynamic Vi
@@ -1114,12 +1213,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_v
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, display)
 
   return offset + length, value
 end
 
--- Disparate Ratio To Trigger Static Vi
+-- ***********************************************************************
+-- Disparate Ratio To Trigger Static Vi: A disparate ratio of a base price to an expected price to
+-- trigger static VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi = {}
 
 -- Size: Disparate Ratio To Trigger Static Vi
@@ -1140,12 +1242,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_static_vi, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_static_vi, range, value, display)
 
   return offset + length, value
 end
 
--- End Keyword
+-- ***********************************************************************
+-- End Keyword: A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.end_keyword = {}
 
 -- Size: End Keyword
@@ -1166,12 +1270,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.end_keyword.dissect = function(buffe
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.end_keyword.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.end_keyword.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.end_keyword, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.end_keyword, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Price
+-- ***********************************************************************
+-- Estimated Trading Price: An estimated trading price before the single price trade session.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_price = {}
 
 -- Size: Estimated Trading Price
@@ -1192,12 +1298,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_price.dissect = fu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.estimated_trading_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.estimated_trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Volume
+-- ***********************************************************************
+-- Estimated Trading Volume: An estimated trading volume before the single price trade session.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_volume = {}
 
 -- Size: Estimated Trading Volume
@@ -1218,12 +1326,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_volume.dissect = f
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.estimated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.estimated_trading_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.estimated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Final Ask Bid Type Code
+-- ***********************************************************************
+-- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price. 0: N/A 1: ASK
+-- 2: BID.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.final_ask_bid_type_code = {}
 
 -- Size: Final Ask Bid Type Code
@@ -1244,12 +1355,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.final_ask_bid_type_code.dissect = fu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.final_ask_bid_type_code.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.final_ask_bid_type_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.final_ask_bid_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN Code.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.isin_code = {}
 
 -- Size: Isin Code
@@ -1267,12 +1380,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.isin_code.dissect = function(buffer,
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.isin_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Price On The Single Price Trade In The Off Hours Session
+-- ***********************************************************************
+-- Lower Limit Price On The Single Price Trade In The Off Hours Session: Lower Limit Price on the
+-- Single Price in the Off-Hours Session.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session = {}
 
 -- Size: Lower Limit Price On The Single Price Trade In The Off Hours Session
@@ -1293,12 +1409,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lower_limit_price_on_the_single_pric
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 1 Volume
+-- ***********************************************************************
+-- Lp Ask Level 1 Volume: LP_The best ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_1_volume = {}
 
 -- Size: Lp Ask Level 1 Volume
@@ -1319,12 +1437,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_1_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_1_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_1_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 2 Volume
+-- ***********************************************************************
+-- Lp Ask Level 2 Volume: LP_The second highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_2_volume = {}
 
 -- Size: Lp Ask Level 2 Volume
@@ -1345,12 +1465,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_2_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_2_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_2_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 3 Volume
+-- ***********************************************************************
+-- Lp Ask Level 3 Volume: LP_The third highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_3_volume = {}
 
 -- Size: Lp Ask Level 3 Volume
@@ -1371,12 +1493,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_3_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_3_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_3_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 4 Volume
+-- ***********************************************************************
+-- Lp Ask Level 4 Volume: LP_The fourth highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_4_volume = {}
 
 -- Size: Lp Ask Level 4 Volume
@@ -1397,12 +1521,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_4_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_4_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_4_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 5 Volume
+-- ***********************************************************************
+-- Lp Ask Level 5 Volume: LP_The fifth highest ask volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_5_volume = {}
 
 -- Size: Lp Ask Level 5 Volume
@@ -1423,12 +1549,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_5_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_5_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_5_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_ask_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 1 Volume
+-- ***********************************************************************
+-- Lp Bid Level 1 Volume: LP_The best bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_1_volume = {}
 
 -- Size: Lp Bid Level 1 Volume
@@ -1449,12 +1577,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_1_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_1_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_1_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 2 Volume
+-- ***********************************************************************
+-- Lp Bid Level 2 Volume: LP_The second lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_2_volume = {}
 
 -- Size: Lp Bid Level 2 Volume
@@ -1475,12 +1605,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_2_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_2_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_2_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 3 Volume
+-- ***********************************************************************
+-- Lp Bid Level 3 Volume: LP_The third lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_3_volume = {}
 
 -- Size: Lp Bid Level 3 Volume
@@ -1501,12 +1633,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_3_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_3_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_3_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 4 Volume
+-- ***********************************************************************
+-- Lp Bid Level 4 Volume: LP_The fourth lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_4_volume = {}
 
 -- Size: Lp Bid Level 4 Volume
@@ -1527,12 +1661,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_4_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_4_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_4_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 5 Volume
+-- ***********************************************************************
+-- Lp Bid Level 5 Volume: LP_The fifth lowest bid volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_5_volume = {}
 
 -- Size: Lp Bid Level 5 Volume
@@ -1553,12 +1689,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_5_volume.dissect = func
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_5_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_5_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_bid_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Holding Quantity
+-- ***********************************************************************
+-- Lp Holding Quantity: LP holding quantity per each account.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_holding_quantity = {}
 
 -- Size: Lp Holding Quantity
@@ -1579,12 +1717,16 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_holding_quantity.dissect = functi
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_holding_quantity.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_holding_quantity, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.lp_holding_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
+-- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
+-- number is given by Information Ca.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -1605,12 +1747,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.message_sequence_number.dissect = fu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.message_sequence_number.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Price
+-- ***********************************************************************
+-- Mid Price: Average price of NXT BBO with midpoint quote effectiveness(truncation of decimal
+-- places).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.mid_price = {}
 
 -- Size: Mid Price
@@ -1631,12 +1776,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.mid_price.dissect = function(buffer,
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.mid_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.mid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.mid_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: The first price that a security traded upon the opening of the regular session.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.opening_price = {}
 
 -- Size: Opening Price
@@ -1657,12 +1804,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.opening_price.dissect = function(buf
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.opening_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.opening_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Change Against Previous Day
+-- ***********************************************************************
+-- Price Change Against Previous Day: 0: Initial value 1:high limit 2:ascended 3:unchanged 4:low
+-- limit 5:declined.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.price_change_against_previous_day = {}
 
 -- Size: Price Change Against Previous Day
@@ -1683,12 +1833,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.price_change_against_previous_day.di
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.price_change_against_previous_day.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.price_change_against_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.price_change_against_previous_day, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.price_change_against_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Processing Time Of Trading System
+-- ***********************************************************************
+-- Processing Time Of Trading System: HHMMSSuuuuuu.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.processing_time_of_trading_system = {}
 
 -- Size: Processing Time Of Trading System
@@ -1713,12 +1865,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.processing_time_of_trading_system.di
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.processing_time_of_trading_system.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.processing_time_of_trading_system, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.processing_time_of_trading_system, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: A Session is a subordinate concept of a Board and each session follows different
+-- trading methods and rules.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.session_id = {}
 
 -- Size: Session Id
@@ -1736,12 +1891,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.session_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.session_id, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time Of A Board Event
+-- ***********************************************************************
+-- Start Time Of A Board Event: The time when a Board Event occurs.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.start_time_of_a_board_event = {}
 
 -- Size: Start Time Of A Board Event
@@ -1759,12 +1916,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.start_time_of_a_board_event.dissect 
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.start_time_of_a_board_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.start_time_of_a_board_event, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.start_time_of_a_board_event, range, value, display)
 
   return offset + length, value
 end
 
--- The Best Ask
+-- ***********************************************************************
+-- The Best Ask: The lowest price among the ask quotes.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_ask = {}
 
 -- Size: The Best Ask
@@ -1785,12 +1944,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_ask.dissect = function(buff
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_ask.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_best_ask, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_best_ask, range, value, display)
 
   return offset + length, value
 end
 
--- The Best Bid
+-- ***********************************************************************
+-- The Best Bid: The highest price among the bid quotes.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_bid = {}
 
 -- Size: The Best Bid
@@ -1811,12 +1972,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_bid.dissect = function(buff
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_bid.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.the_best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_best_bid, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- The Time Ending Vi
+-- ***********************************************************************
+-- The Time Ending Vi: The time ending VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.the_time_ending_vi = {}
 
 -- Size: The Time Ending Vi
@@ -1834,12 +1997,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.the_time_ending_vi.dissect = functio
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.the_time_ending_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_time_ending_vi, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.the_time_ending_vi, range, value, display)
 
   return offset + length, value
 end
 
--- Todays High
+-- ***********************************************************************
+-- Todays High: The highest price during the course of a trading day.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_high = {}
 
 -- Size: Todays High
@@ -1860,12 +2025,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_high.dissect = function(buffe
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_high.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.todays_high, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.todays_high, range, value, display)
 
   return offset + length, value
 end
 
--- Todays Low
+-- ***********************************************************************
+-- Todays Low: The lowest price during the course of a trading day.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_low = {}
 
 -- Size: Todays Low
@@ -1886,12 +2053,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_low.dissect = function(buffer
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_low.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.todays_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.todays_low, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.todays_low, range, value, display)
 
   return offset + length, value
 end
 
--- Total Ask Volume
+-- ***********************************************************************
+-- Total Ask Volume: Total ask volume on Closing Price Trading.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume = {}
 
 -- Size: Total Ask Volume
@@ -1912,12 +2081,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume.dissect = function(
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_ask_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Ask Volume Level 10
+-- ***********************************************************************
+-- Total Ask Volume Level 10: Total ask volume(Level 10).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume_level_10 = {}
 
 -- Size: Total Ask Volume Level 10
@@ -1938,12 +2109,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume_level_10.dissect = 
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume_level_10.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_ask_volume_level_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_ask_volume_level_10, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_ask_volume_level_10, range, value, display)
 
   return offset + length, value
 end
 
--- Total Bid Volume
+-- ***********************************************************************
+-- Total Bid Volume: Total bid volume on Closing Price Trading.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume = {}
 
 -- Size: Total Bid Volume
@@ -1964,12 +2137,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume.dissect = function(
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_bid_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Bid Volume Level 10
+-- ***********************************************************************
+-- Total Bid Volume Level 10: Total bid volume(Level 10).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume_level_10 = {}
 
 -- Size: Total Bid Volume Level 10
@@ -1990,12 +2165,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume_level_10.dissect = 
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume_level_10.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_bid_volume_level_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_bid_volume_level_10, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_bid_volume_level_10, range, value, display)
 
   return offset + length, value
 end
 
--- Total Mid Price Ask Volume Total Ask Volume On Mid Price
+-- ***********************************************************************
+-- Total Mid Price Ask Volume Total Ask Volume On Mid Price: Total quantity of ask midpoint quotes.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price = {}
 
 -- Size: Total Mid Price Ask Volume Total Ask Volume On Mid Price
@@ -2016,12 +2193,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Total Mid Price Bid Volume Total Bid Volume On Mid Price
+-- ***********************************************************************
+-- Total Mid Price Bid Volume Total Bid Volume On Mid Price: Total quantity of bid midpoint quotes.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price = {}
 
 -- Size: Total Mid Price Bid Volume Total Bid Volume On Mid Price
@@ -2042,12 +2221,19 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_mid_price_bid_volume_total_bid_volume_on_mid_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.total_mid_price_bid_volume_total_bid_volume_on_mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- TR Code
+-- ***********************************************************************
+-- TR Code: Five-character Ascii TR-CODE identifying the disseminated market data record. Formed by
+-- concatenating a 2-character Data Category naming the message family (e.g. "B6" Quote, "A3" Order
+-- Filled, "G7" Order Filled plus Quote, "A7" Market Operation TS, "A0" Equities Batch) with a
+-- 3-character Information Category naming the market or product variant, typically a 2-digit
+-- information code plus a 1-character market code (e.g. "51S" = KOSPI stock, "51Q" = KOSDAQ stock,
+-- "53S" = exchange traded product).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.tr_code = {}
 
 -- Size: TR Code
@@ -2077,12 +2263,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.tr_code.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.tr_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.tr_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.tr_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt Reason Code
+-- ***********************************************************************
+-- Trading Halt Reason Code: Trading Halt Reason Code X01: Market Administrative from NXT X99:
+-- Request from KRX 1XX~301: KOSPI 6XX: KOSDAQ.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_halt_reason_code = {}
 
 -- Size: Trading Halt Reason Code
@@ -2100,12 +2289,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_halt_reason_code.dissect = f
   local value = trim_right_spaces(range:string(nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_halt_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_halt_reason_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_halt_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Price
+-- ***********************************************************************
+-- Trading Price: The price at which a security is traded between ask and bid quotes.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_price = {}
 
 -- Size: Trading Price
@@ -2126,12 +2317,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_price.dissect = function(buf
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume
+-- ***********************************************************************
+-- Trading Volume: Trading volume.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_volume = {}
 
 -- Size: Trading Volume
@@ -2152,12 +2345,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_volume.dissect = function(bu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_volume.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_volume, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Price On The Single Price Trade In The Off Hours Session
+-- ***********************************************************************
+-- Upper Limit Price On The Single Price Trade In The Off Hours Session: Upper Limit Price on the
+-- Single Price Trade in the Off-Hours Session.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session = {}
 
 -- Size: Upper Limit Price On The Single Price Trade In The Off Hours Session
@@ -2178,12 +2374,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.upper_limit_price_on_the_single_pric
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Status Code
+-- ***********************************************************************
+-- Vi Status Code: A code to show triggering or removal of VI 1: VI triggered 2: VI removed.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_status_code = {}
 
 -- Size: Vi Status Code
@@ -2204,12 +2402,14 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_status_code.dissect = function(bu
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_status_code.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_status_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Triggering Price
+-- ***********************************************************************
+-- Vi Triggering Price: A price to trigger VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_triggering_price = {}
 
 -- Size: Vi Triggering Price
@@ -2230,12 +2430,15 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_triggering_price.dissect = functi
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_triggering_price.parse(range)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_triggering_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_triggering_price, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_triggering_price, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Type Code
+-- ***********************************************************************
+-- Vi Type Code: A code to distinguish static VI or dynamic VI 1: Static VI 2: Dynamic VI 3:
+-- Static/Dynamic VI 4. Extended VI.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_type_code = {}
 
 -- Size: Vi Type Code
@@ -2256,7 +2459,7 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_type_code.dissect = function(buff
   local value = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_type_code.parse(range, nextrade_nextrade_etp5level_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.vi_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_type_code, range, value, display)
+  tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.vi_type_code, range, value, display)
 
   return offset + length, value
 end
@@ -2266,7 +2469,9 @@ end
 -- Dissect Nextrade Nextrade Etp5Level NxtBinary 2.12
 -----------------------------------------------------------------------
 
--- Closing Price Trading Quote Message
+-- ***********************************************************************
+-- Closing Price Trading Quote Message: Total Ask/Bid volume per Issue on Closing Price Trade.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_trading_quote_message = {}
 
 -- Size: Closing Price Trading Quote Message
@@ -2316,12 +2521,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_trading_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_trading_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.closing_price_trading_quote_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_trading_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_trading_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2330,7 +2535,9 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.closing_price_trading_quote_message.
   end
 end
 
--- Triggering Removing Vi Message
+-- ***********************************************************************
+-- Triggering Removing Vi Message: Triggering/removing VI (Volatility Interruption).
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.triggering_removing_vi_message = {}
 
 -- Size: Triggering Removing Vi Message
@@ -2408,12 +2615,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.triggering_removing_vi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.triggering_removing_vi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.triggering_removing_vi_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.triggering_removing_vi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.triggering_removing_vi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2422,7 +2629,9 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.triggering_removing_vi_message.disse
   end
 end
 
--- Issue Closing Message
+-- ***********************************************************************
+-- Issue Closing Message: The data is provided in case of an issue closing per board.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.issue_closing_message = {}
 
 -- Size: Issue Closing Message
@@ -2496,12 +2705,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.issue_closing_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.issue_closing_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.issue_closing_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.issue_closing_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.issue_closing_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2510,7 +2719,10 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.issue_closing_message.dissect = func
   end
 end
 
--- Market Operation Ts Message
+-- ***********************************************************************
+-- Market Operation Ts Message: The data is provided per an issue if a Market Operation Trading
+-- session event occurs.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_message = {}
 
 -- Size: Market Operation Ts Message
@@ -2576,12 +2788,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.market_operation_ts_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.market_operation_ts_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2590,7 +2802,10 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_message.dissect 
   end
 end
 
--- Securities Order Filled Message
+-- ***********************************************************************
+-- Securities Order Filled Message: Securities_Order Filled Order Filled Data on NXT trading items
+-- provided.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_message = {}
 
 -- Size: Securities Order Filled Message
@@ -2692,12 +2907,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_order_filled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_order_filled_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2706,7 +2921,11 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_message.diss
   end
 end
 
--- Market Operation Ts Plus Quote Mm Lp Quotes Included 5 Level Message
+-- ***********************************************************************
+-- Market Operation Ts Plus Quote Mm Lp Quotes Included 5 Level Message: Market Operation TS with
+-- Best Order on NXT trading items - MM/LP Quotes Included The data is provided per an issue if a
+-- Market Operation Trading session event occurs and Best Order changes. * 5 Level.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message = {}
 
 -- Size: Market Operation Ts Plus Quote Mm Lp Quotes Included 5 Level Message
@@ -2920,12 +3139,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp_quotes_included_5_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2934,7 +3153,10 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp
   end
 end
 
--- Securities Order Filled Plus Quote Mm Lp Quotes Included 5 Level Message
+-- ***********************************************************************
+-- Securities Order Filled Plus Quote Mm Lp Quotes Included 5 Level Message: Order Filled data with
+-- Best Order on NXT trading items - MM/LP Quotes Included * 5 Level Best Order on Ask/Bid.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message = {}
 
 -- Size: Securities Order Filled Plus Quote Mm Lp Quotes Included 5 Level Message
@@ -3168,12 +3390,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_plus_quote_mm_lp_quotes_included_5_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3182,7 +3404,11 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_order_filled_plus_quote_m
   end
 end
 
--- Securities Quote Mm Lp Quotes Included 5 Level Message
+-- ***********************************************************************
+-- Securities Quote Mm Lp Quotes Included 5 Level Message: Securities_Quote (MM/LP Quotes Included,
+-- 5 Level) Best Order Data on NXT Trading Items provided - MM/LP Quotes Included * 5 Level Best
+-- Order on Ask/Bid.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_included_5_level_message = {}
 
 -- Size: Securities Quote Mm Lp Quotes Included 5 Level Message
@@ -3380,12 +3606,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_included_5_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.securities_quote_mm_lp_quotes_included_5_level_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_included_5_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_included_5_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3394,7 +3620,9 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_includ
   end
 end
 
--- Polling Data Message
+-- ***********************************************************************
+-- Polling Data Message: The data is provided periodically in order to check multicast group status.
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.polling_data_message = {}
 
 -- Size: Polling Data Message
@@ -3424,12 +3652,12 @@ end
 nextrade_nextrade_etp5level_nxtbinary_v2_12.polling_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.polling_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.fields.polling_data_message, buffer(offset, 0))
     local index = nextrade_nextrade_etp5level_nxtbinary_v2_12.polling_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nextrade_nextrade_etp5level_nxtbinary_v2_12.polling_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3438,7 +3666,9 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.polling_data_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.payload = {}
 
 -- Dispatch: Payload
@@ -3464,7 +3694,9 @@ nextrade_nextrade_etp5level_nxtbinary_v2_12.payload.dissect = function(buffer, o
   return offset
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Nextrade Market Data Udp Packet
+
 nextrade_nextrade_etp5level_nxtbinary_v2_12.packet = {}
 
 -- Verify required size of Udp packet
@@ -3506,7 +3738,7 @@ function omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.dissector(buffer, packe
   packet.cols.protocol = omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nextrade_nextrade_etp5level_nxtbinary_v2_12, buffer(), omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nextrade_nextrade_etp5level_nxtbinary_v2_12, buffer(), omi_nextrade_nextrade_etp5level_nxtbinary_v2_12.description, "("..buffer:len().." Bytes)")
   return nextrade_nextrade_etp5level_nxtbinary_v2_12.packet.dissect(buffer, packet, protocol)
 end
 

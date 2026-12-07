@@ -173,6 +173,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -265,7 +279,10 @@ end
 -- Biva BivaEquities OrderEntry Ouch 1.05 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 biva_bivaequities_orderentry_ouch_v1_05.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -285,25 +302,27 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_sequence_number.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_biva_bivaequities_orderentry_ouch_v1_05.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = biva_bivaequities_orderentry_ouch_v1_05.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 biva_bivaequities_orderentry_ouch_v1_05.accepted_session = {}
 
 -- Size: Accepted Session
@@ -321,12 +340,14 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_session.dissect = function(buff
   local value = trim_left_spaces(range:string())
   local display = biva_bivaequities_orderentry_ouch_v1_05.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Account Id
+-- ***********************************************************************
+-- Account Id: Assigned by the participant and forwarded to the clearing and settlement venues
+
 biva_bivaequities_orderentry_ouch_v1_05.account_id = {}
 
 -- Size: Account Id
@@ -347,12 +368,14 @@ biva_bivaequities_orderentry_ouch_v1_05.account_id.dissect = function(buffer, of
   local value = biva_bivaequities_orderentry_ouch_v1_05.account_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.account_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type
+
 biva_bivaequities_orderentry_ouch_v1_05.account_type = {}
 
 -- Size: Account Type
@@ -382,12 +405,14 @@ biva_bivaequities_orderentry_ouch_v1_05.account_type.dissect = function(buffer, 
   local value = biva_bivaequities_orderentry_ouch_v1_05.account_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Trade Reason
+-- ***********************************************************************
+-- Broken Trade Reason: The reason the trade was broken
+
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
@@ -413,12 +438,14 @@ biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.dissect = function(b
   local value = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.broken_trade_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.broken_trade_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Reason
+-- ***********************************************************************
+-- Canceled Reason: Reason the order was cancelled
+
 biva_bivaequities_orderentry_ouch_v1_05.canceled_reason = {}
 
 -- Size: Canceled Reason
@@ -454,12 +481,14 @@ biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.dissect = function(buffe
   local value = biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.canceled_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.canceled_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Id
+-- ***********************************************************************
+-- Client Id: The client identifier for this order, returned via the Accepted or Replaced messages
+
 biva_bivaequities_orderentry_ouch_v1_05.client_id = {}
 
 -- Size: Client Id
@@ -480,12 +509,14 @@ biva_bivaequities_orderentry_ouch_v1_05.client_id.dissect = function(buffer, off
   local value = biva_bivaequities_orderentry_ouch_v1_05.client_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -514,12 +545,14 @@ biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.dissect = function(bu
   local value = biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Counter Party Id
+-- ***********************************************************************
+-- Counter Party Id: Counterparty identifier, may contain a masking Ccp or a trading counterparty
+
 biva_bivaequities_orderentry_ouch_v1_05.counter_party_id = {}
 
 -- Size: Counter Party Id
@@ -540,12 +573,14 @@ biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.dissect = function(buff
   local value = biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.counter_party_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.counter_party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 biva_bivaequities_orderentry_ouch_v1_05.debug_text = {}
 
 -- Display: Debug Text
@@ -559,12 +594,14 @@ biva_bivaequities_orderentry_ouch_v1_05.debug_text.dissect = function(buffer, of
   local value = range:string()
   local display = biva_bivaequities_orderentry_ouch_v1_05.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.debug_text, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System event code
+
 biva_bivaequities_orderentry_ouch_v1_05.event_code = {}
 
 -- Size: Event Code
@@ -590,12 +627,14 @@ biva_bivaequities_orderentry_ouch_v1_05.event_code.dissect = function(buffer, of
   local value = biva_bivaequities_orderentry_ouch_v1_05.event_code.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.event_code, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Price
+-- ***********************************************************************
+-- Executed Price: The executed price for executed quantity
+
 biva_bivaequities_orderentry_ouch_v1_05.executed_price = {}
 
 -- Size: Executed Price
@@ -616,12 +655,14 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_price.dissect = function(buffer
   local value = biva_bivaequities_orderentry_ouch_v1_05.executed_price.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.executed_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_price, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Incremental quantity executed for this execution only
+
 biva_bivaequities_orderentry_ouch_v1_05.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -642,12 +683,15 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.dissect = function(buf
   local value = biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Existing Order Token
+-- ***********************************************************************
+-- Existing Order Token: The token to match exactly with the original Enter Order or Replace Order
+-- Message
+
 biva_bivaequities_orderentry_ouch_v1_05.existing_order_token = {}
 
 -- Size: Existing Order Token
@@ -668,12 +712,14 @@ biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.dissect = function(
   local value = biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.existing_order_token, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.existing_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Flag
+-- ***********************************************************************
+-- Liquidity Flag: Liquidity indicator for this execution
+
 biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag = {}
 
 -- Size: Liquidity Flag
@@ -700,12 +746,14 @@ biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.dissect = function(buffer
   local value = biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.liquidity_flag, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.liquidity_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Match identifier for each trade, the same for buy and sell sides
+
 biva_bivaequities_orderentry_ouch_v1_05.match_number = {}
 
 -- Size: Match Number
@@ -726,12 +774,14 @@ biva_bivaequities_orderentry_ouch_v1_05.match_number.dissect = function(buffer, 
   local value = biva_bivaequities_orderentry_ouch_v1_05.match_number.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.match_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity
+-- ***********************************************************************
+-- Minimum Quantity: Minimum number of shares to execute for an immediate order
+
 biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -752,12 +802,14 @@ biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.dissect = function(buff
   local value = biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: Day unique order reference number
+
 biva_bivaequities_orderentry_ouch_v1_05.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -778,12 +830,14 @@ biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.dissect = functio
   local value = biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order State
+-- ***********************************************************************
+-- Order State: Order state upon acceptance
+
 biva_bivaequities_orderentry_ouch_v1_05.order_state = {}
 
 -- Size: Order State
@@ -809,12 +863,14 @@ biva_bivaequities_orderentry_ouch_v1_05.order_state.dissect = function(buffer, o
   local value = biva_bivaequities_orderentry_ouch_v1_05.order_state.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_state, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: Token must be unique for each Ouch user per trading cycle
+
 biva_bivaequities_orderentry_ouch_v1_05.order_token = {}
 
 -- Size: Order Token
@@ -835,12 +891,14 @@ biva_bivaequities_orderentry_ouch_v1_05.order_token.dissect = function(buffer, o
   local value = biva_bivaequities_orderentry_ouch_v1_05.order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_token, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: Side of the order
+
 biva_bivaequities_orderentry_ouch_v1_05.order_verb = {}
 
 -- Size: Order Verb
@@ -867,12 +925,14 @@ biva_bivaequities_orderentry_ouch_v1_05.order_verb.dissect = function(buffer, of
   local value = biva_bivaequities_orderentry_ouch_v1_05.order_verb.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_verb, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Unique orderbook identifier
+
 biva_bivaequities_orderentry_ouch_v1_05.orderbook = {}
 
 -- Size: Orderbook
@@ -893,12 +953,14 @@ biva_bivaequities_orderentry_ouch_v1_05.orderbook.dissect = function(buffer, off
   local value = biva_bivaequities_orderentry_ouch_v1_05.orderbook.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.orderbook, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 biva_bivaequities_orderentry_ouch_v1_05.packet_length = {}
 
 -- Size: Packet Length
@@ -919,12 +981,14 @@ biva_bivaequities_orderentry_ouch_v1_05.packet_length.dissect = function(buffer,
   local value = biva_bivaequities_orderentry_ouch_v1_05.packet_length.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.packet_length, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 biva_bivaequities_orderentry_ouch_v1_05.password = {}
 
 -- Size: Password
@@ -942,12 +1006,14 @@ biva_bivaequities_orderentry_ouch_v1_05.password.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_orderentry_ouch_v1_05.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.password, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Order Token
+-- ***********************************************************************
+-- Previous Order Token: The order token of the order that was replaced
+
 biva_bivaequities_orderentry_ouch_v1_05.previous_order_token = {}
 
 -- Size: Previous Order Token
@@ -968,12 +1034,14 @@ biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.dissect = function(
   local value = biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.previous_order_token, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.previous_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of this order, 0x7FFFFFFF for a market order
+
 biva_bivaequities_orderentry_ouch_v1_05.price = {}
 
 -- Size: Price
@@ -994,12 +1062,14 @@ biva_bivaequities_orderentry_ouch_v1_05.price.dissect = function(buffer, offset,
   local value = biva_bivaequities_orderentry_ouch_v1_05.price.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares
+
 biva_bivaequities_orderentry_ouch_v1_05.quantity = {}
 
 -- Size: Quantity
@@ -1020,12 +1090,14 @@ biva_bivaequities_orderentry_ouch_v1_05.quantity.dissect = function(buffer, offs
   local value = biva_bivaequities_orderentry_ouch_v1_05.quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1051,12 +1123,14 @@ biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.dissect = function(bu
   local value = biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Reason
+-- ***********************************************************************
+-- Rejected Reason: The reason the order was rejected
+
 biva_bivaequities_orderentry_ouch_v1_05.rejected_reason = {}
 
 -- Size: Rejected Reason
@@ -1089,12 +1163,14 @@ biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.dissect = function(buffe
   local value = biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.rejected_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.rejected_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Replacement Order Token
+-- ***********************************************************************
+-- Replacement Order Token: Token must be unique for each Ouch user per trading cycle
+
 biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token = {}
 
 -- Size: Replacement Order Token
@@ -1115,12 +1191,15 @@ biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.dissect = functi
   local value = biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replacement_order_token, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replacement_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 biva_bivaequities_orderentry_ouch_v1_05.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1140,25 +1219,28 @@ biva_bivaequities_orderentry_ouch_v1_05.requested_sequence_number.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_biva_bivaequities_orderentry_ouch_v1_05.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = biva_bivaequities_orderentry_ouch_v1_05.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 biva_bivaequities_orderentry_ouch_v1_05.requested_session = {}
 
 -- Size: Requested Session
@@ -1176,12 +1258,14 @@ biva_bivaequities_orderentry_ouch_v1_05.requested_session.dissect = function(buf
   local value = trim_left_spaces(range:string())
   local display = biva_bivaequities_orderentry_ouch_v1_05.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_session, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1212,12 +1296,14 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.dissect = functio
   local value = biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1247,12 +1333,14 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.dissect = function(bu
   local value = biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: How long the order remains in effect
+
 biva_bivaequities_orderentry_ouch_v1_05.time_in_force = {}
 
 -- Size: Time In Force
@@ -1279,12 +1367,14 @@ biva_bivaequities_orderentry_ouch_v1_05.time_in_force.dissect = function(buffer,
   local value = biva_bivaequities_orderentry_ouch_v1_05.time_in_force.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Number of nanoseconds past midnight
+
 biva_bivaequities_orderentry_ouch_v1_05.timestamp = {}
 
 -- Size: Timestamp
@@ -1336,12 +1426,14 @@ biva_bivaequities_orderentry_ouch_v1_05.timestamp.dissect = function(buffer, off
   local value = biva_bivaequities_orderentry_ouch_v1_05.timestamp.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.timestamp, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1368,12 +1460,14 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.dissect = funct
   local value = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 biva_bivaequities_orderentry_ouch_v1_05.username = {}
 
 -- Size: Username
@@ -1391,7 +1485,7 @@ biva_bivaequities_orderentry_ouch_v1_05.username.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_orderentry_ouch_v1_05.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.username, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1401,7 +1495,10 @@ end
 -- Dissect Biva BivaEquities OrderEntry Ouch 1.05
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 biva_bivaequities_orderentry_ouch_v1_05.end_of_session = {}
 
 -- Display: End Of Session
@@ -1418,7 +1515,10 @@ biva_bivaequities_orderentry_ouch_v1_05.end_of_session.dissect = function(buffer
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 biva_bivaequities_orderentry_ouch_v1_05.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1435,7 +1535,9 @@ biva_bivaequities_orderentry_ouch_v1_05.server_heartbeat.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Rejected Order Message
+
 biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message = {}
 
 -- Size: Rejected Order Message
@@ -1469,12 +1571,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.rejected_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.rejected_order_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1483,7 +1585,9 @@ biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Broken Trade Message
+
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -1521,12 +1625,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.broken_trade_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1535,7 +1639,9 @@ biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message.dissect = function(
   end
 end
 
--- Executed Order Message
+-- ***********************************************************************
+-- Executed Order Message: Order executed message
+
 biva_bivaequities_orderentry_ouch_v1_05.executed_order_message = {}
 
 -- Size: Executed Order Message
@@ -1585,12 +1691,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.executed_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_order_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.executed_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.executed_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1599,7 +1705,9 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_order_message.dissect = functio
   end
 end
 
--- Canceled Message
+-- ***********************************************************************
+-- Canceled Message: Canceled order message
+
 biva_bivaequities_orderentry_ouch_v1_05.canceled_message = {}
 
 -- Size: Canceled Message
@@ -1637,12 +1745,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.canceled_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1651,7 +1759,9 @@ biva_bivaequities_orderentry_ouch_v1_05.canceled_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Replaced Message
+
 biva_bivaequities_orderentry_ouch_v1_05.replaced_message = {}
 
 -- Size: Replaced Message
@@ -1709,12 +1819,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replaced_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1723,7 +1833,9 @@ biva_bivaequities_orderentry_ouch_v1_05.replaced_message.dissect = function(buff
   end
 end
 
--- Accepted Message
+-- ***********************************************************************
+-- Accepted Message: Accepted message echoing the data fields of the Enter Order Message
+
 biva_bivaequities_orderentry_ouch_v1_05.accepted_message = {}
 
 -- Size: Accepted Message
@@ -1797,12 +1909,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.accepted_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1811,7 +1923,9 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- System Event Message
+
 biva_bivaequities_orderentry_ouch_v1_05.system_event_message = {}
 
 -- Size: System Event Message
@@ -1841,12 +1955,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.system_event_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1855,7 +1969,10 @@ biva_bivaequities_orderentry_ouch_v1_05.system_event_message.dissect = function(
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -1879,7 +1996,11 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_message.dissect = function(buf
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -1918,8 +2039,8 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.fields = function(
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -1931,8 +2052,8 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.fields = function(
         biva_bivaequities_orderentry_ouch_v1_05.stream_occurrence = biva_bivaequities_orderentry_ouch_v1_05.stream_occurrence + 1
         local value = memo[biva_bivaequities_orderentry_ouch_v1_05.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -1954,11 +2075,11 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet, buffer(offset, 0))
     local current = biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1969,7 +2090,10 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.dissect = function
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -1995,12 +2119,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_rejected_packet, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2009,7 +2133,10 @@ biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet.dissect = function
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2046,12 +2173,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_accepted_packet, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2060,7 +2187,10 @@ biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet.dissect = function
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 biva_bivaequities_orderentry_ouch_v1_05.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2099,12 +2229,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.debug_packet, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2113,7 +2243,9 @@ biva_bivaequities_orderentry_ouch_v1_05.debug_packet.dissect = function(buffer, 
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 biva_bivaequities_orderentry_ouch_v1_05.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2136,7 +2268,9 @@ biva_bivaequities_orderentry_ouch_v1_05.server_payload.dissect = function(buffer
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2166,12 +2300,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_packet_header, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2180,7 +2314,9 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet_header.dissect = function(
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 biva_bivaequities_orderentry_ouch_v1_05.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2213,16 +2349,16 @@ biva_bivaequities_orderentry_ouch_v1_05.server_soup_bin_tcp_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(biva_bivaequities_orderentry_ouch_v1_05.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_biva_bivaequities_orderentry_ouch_v1_05.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_biva_bivaequities_orderentry_ouch_v1_05.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = biva_bivaequities_orderentry_ouch_v1_05.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2259,7 +2395,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 biva_bivaequities_orderentry_ouch_v1_05.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2311,7 +2449,10 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet.dissect = function(buffer,
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 biva_bivaequities_orderentry_ouch_v1_05.logout_request = {}
 
 -- Display: Logout Request
@@ -2328,7 +2469,10 @@ biva_bivaequities_orderentry_ouch_v1_05.logout_request.dissect = function(buffer
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 biva_bivaequities_orderentry_ouch_v1_05.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2345,7 +2489,9 @@ biva_bivaequities_orderentry_ouch_v1_05.client_heartbeat.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Cancel Order Message
+
 biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -2371,12 +2517,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.cancel_order_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2385,7 +2531,10 @@ biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message.dissect = function(
   end
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: Replace order message, the account id orderbook client id and order verb
+-- are inherited from the original order
+
 biva_bivaequities_orderentry_ouch_v1_05.replace_order_message = {}
 
 -- Size: Replace Order Message
@@ -2423,12 +2572,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replace_order_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2437,7 +2586,9 @@ biva_bivaequities_orderentry_ouch_v1_05.replace_order_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Enter Order Message
+
 biva_bivaequities_orderentry_ouch_v1_05.enter_order_message = {}
 
 -- Size: Enter Order Message
@@ -2499,12 +2650,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.enter_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.enter_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.enter_order_message, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.enter_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.enter_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2513,7 +2664,10 @@ biva_bivaequities_orderentry_ouch_v1_05.enter_order_message.dissect = function(b
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -2533,7 +2687,10 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message.dissect = function(b
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2571,11 +2728,11 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2586,7 +2743,10 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet.dissect = functi
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 biva_bivaequities_orderentry_ouch_v1_05.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2624,12 +2784,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.login_request_packet, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2638,7 +2798,9 @@ biva_bivaequities_orderentry_ouch_v1_05.login_request_packet.dissect = function(
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 biva_bivaequities_orderentry_ouch_v1_05.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2660,7 +2822,9 @@ biva_bivaequities_orderentry_ouch_v1_05.client_payload.dissect = function(buffer
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -2690,12 +2854,12 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_packet_header, buffer(offset, 0))
     local index = biva_bivaequities_orderentry_ouch_v1_05.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_orderentry_ouch_v1_05.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2704,7 +2868,9 @@ biva_bivaequities_orderentry_ouch_v1_05.client_packet_header.dissect = function(
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 biva_bivaequities_orderentry_ouch_v1_05.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -2737,16 +2903,16 @@ biva_bivaequities_orderentry_ouch_v1_05.client_soup_bin_tcp_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(biva_bivaequities_orderentry_ouch_v1_05.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_biva_bivaequities_orderentry_ouch_v1_05.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_biva_bivaequities_orderentry_ouch_v1_05.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = biva_bivaequities_orderentry_ouch_v1_05.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2783,7 +2949,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 biva_bivaequities_orderentry_ouch_v1_05.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2931,12 +3099,12 @@ function omi_biva_bivaequities_orderentry_ouch_v1_05.dissector(buffer, packet, p
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05, buffer(), omi_biva_bivaequities_orderentry_ouch_v1_05.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05, buffer(), omi_biva_bivaequities_orderentry_ouch_v1_05.description, "("..buffer:len().." Bytes)")
     return biva_bivaequities_orderentry_ouch_v1_05.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05, buffer(), omi_biva_bivaequities_orderentry_ouch_v1_05.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_biva_bivaequities_orderentry_ouch_v1_05, buffer(), omi_biva_bivaequities_orderentry_ouch_v1_05.description, "("..buffer:len().." Bytes)")
   return biva_bivaequities_orderentry_ouch_v1_05.server_packet.dissect(buffer, packet, protocol)
 end
 

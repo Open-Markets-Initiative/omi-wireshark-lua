@@ -118,6 +118,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -137,7 +151,10 @@ end
 -- BruceAts BruceEquities LastSale Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Authenticity
+-- ***********************************************************************
+-- Authenticity: Flags whether the issue is treated by the Bruce ATS as a live/production symbol or
+-- a test symbol
+
 bruceats_bruceequities_lastsale_itch_v1_0.authenticity = {}
 
 -- Size: Authenticity
@@ -163,12 +180,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.authenticity.dissect = function(buffer
   local value = bruceats_bruceequities_lastsale_itch_v1_0.authenticity.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.authenticity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.authenticity, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.authenticity, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Denotes the type of event for which the message is being generated.
+
 bruceats_bruceequities_lastsale_itch_v1_0.event_code = {}
 
 -- Size: Event Code
@@ -198,12 +217,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.event_code.dissect = function(buffer, 
   local value = bruceats_bruceequities_lastsale_itch_v1_0.event_code.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market for the issue
+
 bruceats_bruceequities_lastsale_itch_v1_0.market_category = {}
 
 -- Size: Market Category
@@ -246,12 +267,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.market_category.dissect = function(buf
   local value = bruceats_bruceequities_lastsale_itch_v1_0.market_category.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.market_category, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Unique identifier for the trade
+
 bruceats_bruceequities_lastsale_itch_v1_0.match_id = {}
 
 -- Size: Match Id
@@ -272,12 +295,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.match_id.dissect = function(buffer, of
   local value = bruceats_bruceequities_lastsale_itch_v1_0.match_id.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 bruceats_bruceequities_lastsale_itch_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -298,12 +323,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.message_count.dissect = function(buffe
   local value = bruceats_bruceequities_lastsale_itch_v1_0.message_count.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 bruceats_bruceequities_lastsale_itch_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -324,12 +351,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.message_length.dissect = function(buff
   local value = bruceats_bruceequities_lastsale_itch_v1_0.message_length.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 bruceats_bruceequities_lastsale_itch_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -359,12 +388,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.message_type.dissect = function(buffer
   local value = bruceats_bruceequities_lastsale_itch_v1_0.message_type.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price
+
 bruceats_bruceequities_lastsale_itch_v1_0.price = {}
 
 -- Size: Price
@@ -391,12 +422,15 @@ bruceats_bruceequities_lastsale_itch_v1_0.price.dissect = function(buffer, offse
   local value = bruceats_bruceequities_lastsale_itch_v1_0.price.translate(raw)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
+-- time of the message dissemination.
+
 bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -423,12 +457,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_action.dissect = function(buff
   local value = bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_action.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
+
 bruceats_bruceequities_lastsale_itch_v1_0.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -449,12 +485,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.round_lot_size.dissect = function(buff
   local value = bruceats_bruceequities_lastsale_itch_v1_0.round_lot_size.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 bruceats_bruceequities_lastsale_itch_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -475,12 +513,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.sequence_number.dissect = function(buf
   local value = bruceats_bruceequities_lastsale_itch_v1_0.sequence_number.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 bruceats_bruceequities_lastsale_itch_v1_0.session = {}
 
 -- Size: Session
@@ -514,12 +554,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.session.dissect = function(buffer, off
 
   local display = bruceats_bruceequities_lastsale_itch_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Trade size
+
 bruceats_bruceequities_lastsale_itch_v1_0.size = {}
 
 -- Size: Size
@@ -540,12 +582,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.size.dissect = function(buffer, offset
   local value = bruceats_bruceequities_lastsale_itch_v1_0.size.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.size, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol for the issue in the execution system.
+
 bruceats_bruceequities_lastsale_itch_v1_0.stock = {}
 
 -- Size: Stock
@@ -563,12 +607,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.stock.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = bruceats_bruceequities_lastsale_itch_v1_0.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Locate
+-- ***********************************************************************
+-- Stock Locate: Locate Code uniquely assigned to the security symbol for the day
+
 bruceats_bruceequities_lastsale_itch_v1_0.stock_locate = {}
 
 -- Size: Stock Locate
@@ -589,12 +635,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.stock_locate.dissect = function(buffer
   local value = bruceats_bruceequities_lastsale_itch_v1_0.stock_locate.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.stock_locate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_locate, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_locate, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: The system time when the outbound message was generated
+
 bruceats_bruceequities_lastsale_itch_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -615,12 +663,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.timestamp.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: The current trading state for the issue.
+
 bruceats_bruceequities_lastsale_itch_v1_0.trading_state = {}
 
 -- Size: Trading State
@@ -646,7 +696,7 @@ bruceats_bruceequities_lastsale_itch_v1_0.trading_state.dissect = function(buffe
   local value = bruceats_bruceequities_lastsale_itch_v1_0.trading_state.parse(range)
   local display = bruceats_bruceequities_lastsale_itch_v1_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
@@ -656,7 +706,10 @@ end
 -- Dissect BruceAts BruceEquities LastSale Itch 1.0
 -----------------------------------------------------------------------
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: Bruce Last Sale will broadcast a real-time update every time that the
+-- system cancels a trade during the trading day.
+
 bruceats_bruceequities_lastsale_itch_v1_0.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -702,12 +755,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trade_cancel_message, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -716,7 +769,10 @@ bruceats_bruceequities_lastsale_itch_v1_0.trade_cancel_message.dissect = functio
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: Bruce Last Sale will broadcast a real-time update every time that the
+-- system produces a trade during the trading day.
+
 bruceats_bruceequities_lastsale_itch_v1_0.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -762,12 +818,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.trade_report_message, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -776,7 +832,11 @@ bruceats_bruceequities_lastsale_itch_v1_0.trade_report_message.dissect = functio
   end
 end
 
--- Reg Sho Short Sale Price Test Restricted Indicator
+-- ***********************************************************************
+-- Reg Sho Short Sale Price Test Restricted Indicator: For all exchange-listed issues, Bruce relays
+-- the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an update from
+-- the primary listing exchange.
+
 bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator = {}
 
 -- Size: Reg Sho Short Sale Price Test Restricted Indicator
@@ -814,12 +874,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -828,7 +888,10 @@ bruceats_bruceequities_lastsale_itch_v1_0.reg_sho_short_sale_price_test_restrict
   end
 end
 
--- Stock Trading Action
+-- ***********************************************************************
+-- Stock Trading Action: Bruce uses this administrative message to indicate the current trading
+-- status of a security to the trading community.
+
 bruceats_bruceequities_lastsale_itch_v1_0.stock_trading_action = {}
 
 -- Size: Stock Trading Action
@@ -866,12 +929,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.stock_trading_action.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_trading_action, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_trading_action, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.stock_trading_action.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.stock_trading_action.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -880,7 +943,10 @@ bruceats_bruceequities_lastsale_itch_v1_0.stock_trading_action.dissect = functio
   end
 end
 
--- Stock Directory
+-- ***********************************************************************
+-- Stock Directory: At the start of each trading day, Bruce disseminates stock directory messages
+-- for all active symbols in its trading system.
+
 bruceats_bruceequities_lastsale_itch_v1_0.stock_directory = {}
 
 -- Size: Stock Directory
@@ -926,12 +992,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.stock_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.stock_directory, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.stock_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.stock_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -940,7 +1006,10 @@ bruceats_bruceequities_lastsale_itch_v1_0.stock_directory.dissect = function(buf
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The System Event message is used to communicate key market or data feed
+-- control events.
+
 bruceats_bruceequities_lastsale_itch_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -974,12 +1043,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -988,7 +1057,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.system_event_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bruceats_bruceequities_lastsale_itch_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -1011,7 +1082,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 bruceats_bruceequities_lastsale_itch_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -1041,12 +1114,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_header, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1055,7 +1128,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.message_header.dissect = function(buff
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 bruceats_bruceequities_lastsale_itch_v1_0.message = {}
 
 -- Read runtime size of: Message
@@ -1079,14 +1154,14 @@ bruceats_bruceequities_lastsale_itch_v1_0.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and bruceats_bruceequities_lastsale_itch_v1_0.packet_sequence ~= nil then
-    local sequence = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_sequence_number, UInt64.new(bruceats_bruceequities_lastsale_itch_v1_0.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message_sequence_number, UInt64.new(bruceats_bruceequities_lastsale_itch_v1_0.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1108,11 +1183,11 @@ bruceats_bruceequities_lastsale_itch_v1_0.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.message, buffer(offset, 0))
     local current = bruceats_bruceequities_lastsale_itch_v1_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1123,7 +1198,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.message.dissect = function(buffer, off
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 bruceats_bruceequities_lastsale_itch_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1140,7 +1217,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.end_of_session.dissect = function(buff
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 bruceats_bruceequities_lastsale_itch_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1157,7 +1236,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 bruceats_bruceequities_lastsale_itch_v1_0.messages = {}
 
 -- Dispatch: Messages
@@ -1187,7 +1268,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.messages.dissect = function(buffer, of
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 bruceats_bruceequities_lastsale_itch_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -1224,12 +1307,12 @@ end
 bruceats_bruceequities_lastsale_itch_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0.fields.packet_header, buffer(offset, 0))
     local index = bruceats_bruceequities_lastsale_itch_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bruceats_bruceequities_lastsale_itch_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1238,7 +1321,9 @@ bruceats_bruceequities_lastsale_itch_v1_0.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 bruceats_bruceequities_lastsale_itch_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -1277,7 +1362,7 @@ function omi_bruceats_bruceequities_lastsale_itch_v1_0.dissector(buffer, packet,
   packet.cols.protocol = omi_bruceats_bruceequities_lastsale_itch_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bruceats_bruceequities_lastsale_itch_v1_0, buffer(), omi_bruceats_bruceequities_lastsale_itch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bruceats_bruceequities_lastsale_itch_v1_0, buffer(), omi_bruceats_bruceequities_lastsale_itch_v1_0.description, "("..buffer:len().." Bytes)")
   return bruceats_bruceequities_lastsale_itch_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

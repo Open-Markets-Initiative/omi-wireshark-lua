@@ -207,6 +207,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -264,7 +278,9 @@ end
 -- Miax MiaxOptions OrderFeed Mach 2.1.c Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Order Status.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.action = {}
 
 -- Size: Action
@@ -290,12 +306,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.action.dissect = function(buffer, offset,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.action.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.action, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Active On Miax
+-- ***********************************************************************
+-- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax = {}
 
 -- Size: Active On Miax
@@ -321,12 +339,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax.dissect = function(buffer,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.active_on_miax, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.active_on_miax, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.application_protocol = {}
 
 -- Size: Application Protocol
@@ -344,12 +364,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.application_protocol.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Attributed Id
+-- ***********************************************************************
+-- Attributed Id: MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it
+-- is space filled.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.attributed_id = {}
 
 -- Size: Attributed Id
@@ -377,12 +400,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.attributed_id.dissect = function(buffer, 
     display = "Attributed Id: No Value"
   end
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.attributed_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.attributed_id, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put = {}
 
 -- Size: Call Or Put
@@ -408,12 +433,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.closing_time = {}
 
 -- Size: Closing Time
@@ -431,12 +458,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.closing_time.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Futures Exchange during initial setup
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.computer_id = {}
 
 -- Size: Computer Id
@@ -454,12 +483,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.computer_id.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -480,12 +511,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number.dissect = function(bu
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason
+-- ***********************************************************************
+-- Event Reason: Event Reason value
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason = {}
 
 -- Size: Event Reason
@@ -511,12 +544,16 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason.dissect = function(buffer, o
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
+-- field.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_nano_seconds_part = {}
 
 -- Size: Expected Event Time Nano Seconds Part
@@ -537,12 +574,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_nano_seconds_part.dis
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.expected_event_time_nano_seconds_part, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.expected_event_time_nano_seconds_part, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
+-- in conjunction with the Nano-seconds part field.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_seconds_part = {}
 
 -- Size: Expected Event Time Seconds Part
@@ -563,19 +603,21 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_seconds_part.dissect 
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.expiration_date = {}
 
 -- Size: Expiration Date
@@ -597,12 +639,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expiration_date.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -623,12 +667,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number.dissect = functio
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of contracts for this leg is: LegRatioQty
+-- * OrderQty
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -649,12 +696,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_ratio_qty.dissect = function(buffer, 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_ratio_qty.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side = {}
 
 -- Size: Leg Side
@@ -680,12 +729,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side.dissect = function(buffer, offse
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per MIAX rules
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -712,12 +764,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.liquidity_acceptance_increment_indicator.
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_status = {}
 
 -- Size: Login Status
@@ -763,12 +817,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_status.dissect = function(buffer, o
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.login_status.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason = {}
 
 -- Size: Logout Reason
@@ -802,12 +858,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason.dissect = function(buffer, 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_text = {}
 
 -- Display: Logout Text
@@ -821,12 +879,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_text.dissect = function(buffer, of
   local value = range:string()
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Long Term Option
+-- ***********************************************************************
+-- Long Term Option: Long Term Option value
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option = {}
 
 -- Size: Long Term Option
@@ -852,12 +912,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option.dissect = function(buffe
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -878,12 +940,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id.dissect = function(buf
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.message_type = {}
 
 -- Size: Message Type
@@ -914,12 +978,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.message_type.dissect = function(buffer, o
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.message_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Miax Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by MIAX
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.miax_bbo_posting_increment_indicator = {}
 
 -- Size: Miax Bbo Posting Increment Indicator
@@ -946,12 +1013,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.miax_bbo_posting_increment_indicator.diss
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.miax_bbo_posting_increment_indicator.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.miax_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.miax_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.miax_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mor Version
+-- ***********************************************************************
+-- Mor Version: Eg: MOR2.0
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.mor_version = {}
 
 -- Size: Mor Version
@@ -969,12 +1038,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mor_version.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.mor_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mor_version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mor_version, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on MIAX system today.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -995,12 +1066,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Variable from 2 to 8
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1021,12 +1094,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs.dissect = function(buffer,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -1047,12 +1122,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines.dissect = func
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Openclose Indicator
+-- ***********************************************************************
+-- Openclose Indicator: Specifies if this order opens a position or closes a position. N/A when
+-- Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.openclose_indicator = {}
 
 -- Size: Openclose Indicator
@@ -1083,12 +1161,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.openclose_indicator.dissect = function(bu
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.openclose_indicator.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.openclose_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.openclose_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.openclose_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.opening_time = {}
 
 -- Size: Opening Time
@@ -1106,12 +1186,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.opening_time.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1152,12 +1235,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.opening_underlying_market_code.dissect = 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.opening_underlying_market_code.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: MIAX assigned Order ID
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_id = {}
 
 -- Size: Order Id
@@ -1178,12 +1263,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_id.dissect = function(buffer, offse
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Original Volume
+-- ***********************************************************************
+-- Order Original Volume: Number of contracts specified on the order.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume = {}
 
 -- Size: Order Original Volume
@@ -1204,12 +1291,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume.dissect = function(
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_original_volume, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_original_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price Long
+-- ***********************************************************************
+-- Order Price Long: Limit price of the order. Not applicable for Market Orders.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long = {}
 
 -- Size: Order Price Long
@@ -1236,12 +1325,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long.dissect = function(buffe
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long.translate(raw)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_price_long, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price Short
+-- ***********************************************************************
+-- Order Price Short: Limit price of the order. Zero for market orders.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short = {}
 
 -- Size: Order Price Short
@@ -1268,12 +1359,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short.dissect = function(buff
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short.translate(raw)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_price_short, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side
+-- ***********************************************************************
+-- Order Side: Side of order.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_side = {}
 
 -- Size: Order Side
@@ -1299,12 +1392,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_side.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_side.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order price type.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_type = {}
 
 -- Size: Order Type
@@ -1330,12 +1425,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_type.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.order_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Origin
+-- ***********************************************************************
+-- Origin: Specifies the order origin type.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.origin = {}
 
 -- Size: Origin
@@ -1365,12 +1462,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.origin.dissect = function(buffer, offset,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.origin.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.origin, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.origin, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length = {}
 
 -- Size: Packet Length
@@ -1391,12 +1490,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length.dissect = function(buffer, 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type = {}
 
 -- Size: Packet Type
@@ -1424,12 +1525,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Quote Width
+-- ***********************************************************************
+-- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
+-- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.priority_quote_width = {}
 
 -- Size: Priority Quote Width
@@ -1456,12 +1560,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.priority_quote_width.dissect = function(b
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.priority_quote_width.translate(raw)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.priority_quote_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.priority_quote_width, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.priority_quote_width, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
+-- valid for that session.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.product_id = {}
 
 -- Size: Product Id
@@ -1482,12 +1589,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.product_id.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.product_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Refresh Message Type
+-- ***********************************************************************
+-- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type = {}
 
 -- Size: Refresh Message Type
@@ -1515,12 +1624,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type.dissect = function(b
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Volume Open
+-- ***********************************************************************
+-- Remaining Volume Open: Number of contracts that are still open for trading at MIAX.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open = {}
 
 -- Size: Remaining Volume Open
@@ -1541,12 +1652,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open.dissect = function(
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.remaining_volume_open, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.remaining_volume_open, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1567,12 +1680,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number.dissect = funct
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
+-- log into the currently active session
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -1593,12 +1709,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.requested_trading_session_id.dissect = fu
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.requested_trading_session_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1619,12 +1737,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1645,12 +1765,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future use
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -1671,12 +1793,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1697,12 +1821,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restricted Option
+-- ***********************************************************************
+-- Restricted Option: Restricted Option value
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1728,12 +1854,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option.dissect = function(buff
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Route Instruction
+-- ***********************************************************************
+-- Route Instruction: Route instruction that came with the order.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction = {}
 
 -- Size: Route Instruction
@@ -1759,12 +1887,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction.dissect = function(buff
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.route_instruction, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.route_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.seconds = {}
 
 -- Size: Seconds
@@ -1781,8 +1912,8 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.seconds.generated = function(value, range
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.seconds
   if miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp_format == 3 then field = omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -1797,12 +1928,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.seconds.dissect = function(buffer, offset
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1820,12 +1953,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.security_symbol.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Original sequence number from the live feed.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1846,12 +1981,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number.dissect = function(buffer
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
+-- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1872,12 +2010,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_message_type.dissect = function
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -1898,12 +2038,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length.dissect = function(buf
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -1939,12 +2081,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type.dissect = function(buffe
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: Protocol version
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_version = {}
 
 -- Size: Sesm Version
@@ -1962,12 +2106,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_version.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: MIAX assigned ID for the current trading session
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.session_id = {}
 
 -- Size: Session Id
@@ -1988,12 +2134,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.session_id.dissect = function(buffer, off
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.session_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.session_number = {}
 
 -- Size: Session Number
@@ -2014,12 +2162,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.session_number.dissect = function(buffer,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.session_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2040,12 +2190,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number.dissect = function(
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: MIAX Strategy ID is assigned per trading day and is valid only for that day.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id = {}
 
 -- Size: Strategy Id
@@ -2066,12 +2218,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id.dissect = function(buffer, of
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price = {}
 
 -- Size: Strike Price
@@ -2098,12 +2252,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price.dissect = function(buffer, o
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price.translate(raw)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_status = {}
 
 -- Size: System Status
@@ -2131,12 +2287,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_status.dissect = function(buffer, 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.system_status.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.test_text = {}
 
 -- Display: Test Text
@@ -2150,12 +2308,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.test_text.dissect = function(buffer, offs
   local value = range:string()
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Time In Force Tif
+-- ***********************************************************************
+-- Time In Force Tif: Specifies how long the order remains in effect.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif = {}
 
 -- Size: Time In Force Tif
@@ -2183,12 +2343,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif.dissect = function(buff
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.time_in_force_tif, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.time_in_force_tif, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2209,12 +2371,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id.dissect = function(buf
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status value
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status = {}
 
 -- Size: Trading Status
@@ -2241,12 +2405,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status.dissect = function(buffer,
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2264,12 +2430,15 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
+-- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2296,12 +2465,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message_type.dissect = functi
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Reason
+-- ***********************************************************************
+-- Update Reason: Update Reason value
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason = {}
 
 -- Size: Update Reason
@@ -2327,12 +2498,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason.dissect = function(buffer, 
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason.parse(range)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.username = {}
 
 -- Size: Username
@@ -2350,12 +2523,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.username.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.username, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp = {}
 
 -- Translate: Timestamp
@@ -2380,12 +2555,12 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp.composite = function(buffer, of
   local nanoseconds = range:le_uint()
   local value = miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.timestamp, range, value, display)
 
   miax_miaxoptions_orderfeed_mach_v2_1_c.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2408,7 +2583,10 @@ end
 -- Dissect Miax MiaxOptions OrderFeed Mach 2.1.c
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -2447,12 +2625,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.test_packet, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2461,7 +2639,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet.dissect = function(buffer, of
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2478,7 +2659,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.client_heartbeat.dissect = function(buffe
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2495,7 +2679,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.server_heartbeat.dissect = function(buffe
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- session is finished
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_update = {}
 
 -- Display: Trading Session Update
@@ -2512,7 +2699,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_update.dissect = function
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -2556,12 +2746,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2570,7 +2760,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet.dissect = function(buffer,
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -2614,12 +2807,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.logout_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2628,7 +2821,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request.dissect = function(buffer,
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -2658,12 +2854,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.retransmission_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2672,7 +2868,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request.dissect = function
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -2698,12 +2897,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2712,7 +2911,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete.dissect = functi
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_response = {}
 
 -- Size: Login Response
@@ -2750,12 +2952,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_response, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2764,7 +2966,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_response.dissect = function(buffer,
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_request = {}
 
 -- Size: Login Request
@@ -2810,12 +3015,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.login_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2824,7 +3029,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_request.dissect = function(buffer, 
   end
 end
 
--- End Of Refresh Notification Message
+-- ***********************************************************************
+-- End Of Refresh Notification Message: Sent by MIAX Options over the MOR Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message = {}
 
 -- Size: End Of Refresh Notification Message
@@ -2850,12 +3058,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.end_of_refresh_notification_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2864,7 +3072,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message.disse
   end
 end
 
--- Complex Order Message
+-- ***********************************************************************
+-- Complex Order Message: This is the message format that will be used to disseminate MIAX Options
+-- Complex Orders.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message = {}
 
 -- Size: Complex Order Message
@@ -2938,12 +3149,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.complex_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.complex_order_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2952,7 +3163,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message.dissect = function(
   end
 end
 
--- Leg Definition
+-- ***********************************************************************
+-- Leg Definition: Complex Strategy Number of Legs
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition = {}
 
 -- Size: Leg Definition
@@ -2973,8 +3186,8 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.fields = function(buffer, 
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -3000,12 +3213,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.leg_definition, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3014,7 +3227,14 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.dissect = function(buffer,
   end
 end
 
--- Complex Strategy Definition Update Message
+-- ***********************************************************************
+-- Complex Strategy Definition Update Message: This is the message format that will be used to
+-- disseminate stock option strategies traded on MIAX for the current session. The Strategy ID sent
+-- in this message is utilized by the Administrative Information Subscriber (AIS) Feed for Complex
+-- Liquidity Seeking Events, the MIAX Order Feed (MOR) for Complex Order dissemination, the Complex
+-- Top of Market Feed (cToM) for Complex Trade and Top of Market dissemination and the MIAX Express
+-- Interface (MEI) for Complex eQuotes.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_message = {}
 
 -- Calculate size of: Complex Strategy Definition Update Message
@@ -3097,12 +3317,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.complex_strategy_definition_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.complex_strategy_definition_update_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3111,7 +3331,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_messag
   end
 end
 
--- Simple Order Message
+-- ***********************************************************************
+-- Simple Order Message: This is the message format that will be used to disseminate MIAX Options
+-- Simple Orders.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message = {}
 
 -- Size: Simple Order Message
@@ -3197,12 +3420,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.simple_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.simple_order_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3211,7 +3434,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message.dissect = function(b
   end
 end
 
--- Underlying Trading Status Notification Message
+-- ***********************************************************************
+-- Underlying Trading Status Notification Message: This message format will be used to notify firms
+-- of changes to the trading status of all the options of an underlying.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_message = {}
 
 -- Size: Underlying Trading Status Notification Message
@@ -3257,12 +3483,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.underlying_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.underlying_trading_status_notification_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3271,7 +3497,11 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_me
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message = {}
 
 -- Size: System State Message
@@ -3309,12 +3539,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_state_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3323,7 +3553,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message.dissect = function(b
   end
 end
 
--- Simple Series Update Message
+-- ***********************************************************************
+-- Simple Series Update Message: This is the message format that will be used to disseminate all
+-- Option series traded on MIAX for the current session.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message = {}
 
 -- Size: Simple Series Update Message
@@ -3417,12 +3650,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.simple_series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.simple_series_update_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3431,7 +3664,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message.dissect = fu
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the “seconds”
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message = {}
 
 -- Size: System Time Message
@@ -3464,12 +3700,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.system_time_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3478,7 +3714,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message.dissect = function(bu
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.data = {}
 
 -- Dispatch: Data
@@ -3502,7 +3740,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.data.dissect = function(buffer, offset, p
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.application_message = {}
 
 -- Display: Application Message
@@ -3532,16 +3772,16 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.application_message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.application_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_1_c.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3557,7 +3797,13 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.application_message.dissect = function(bu
   end
 end
 
--- Refresh Response Message
+-- ***********************************************************************
+-- Refresh Response Message: Sent by MIAX Options over the MOR Retransmission Interface (SesM
+-- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
+-- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
+-- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
+-- case-distinct discrimination.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message = {}
 
 -- Calculate size of: Refresh Response Message
@@ -3601,12 +3847,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_response_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3615,7 +3861,11 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message.dissect = functi
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -3641,12 +3891,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.refresh_request_message, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3655,7 +3905,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message.dissect = functio
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3675,7 +3927,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message.dissect = function(bu
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3713,11 +3968,11 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3728,7 +3983,10 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet.dissect = functio
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3772,11 +4030,11 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3787,7 +4045,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet.dissect = function(
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -3816,7 +4076,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_payload.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -3846,12 +4108,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3860,7 +4122,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -3893,16 +4157,16 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_tcp_packet.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3939,7 +4203,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: SesM Packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3991,7 +4257,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.tcp_packet.dissect = function(buffer, pac
   return index
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_session = {}
 
 -- Display: End Of Session
@@ -4008,7 +4276,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_session.dissect = function(buffer,
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.start_of_session = {}
 
 -- Display: Start Of Session
@@ -4025,7 +4295,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.start_of_session.dissect = function(buffe
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4042,7 +4314,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.payload = {}
 
 -- Dispatch: Payload
@@ -4063,7 +4337,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -4101,12 +4377,12 @@ end
 miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4115,7 +4391,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message = {}
 
 -- Display: Mach Message
@@ -4148,16 +4426,16 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_orderfeed_mach_v2_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4173,7 +4451,9 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Udp Packet
+
 miax_miaxoptions_orderfeed_mach_v2_1_c.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -4248,13 +4528,13 @@ function omi_miax_miaxoptions_orderfeed_mach_v2_1_c.dissector(buffer, packet, pa
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c, buffer(), omi_miax_miaxoptions_orderfeed_mach_v2_1_c.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c, buffer(), omi_miax_miaxoptions_orderfeed_mach_v2_1_c.description, "("..buffer:len().." Bytes)")
     return miax_miaxoptions_orderfeed_mach_v2_1_c.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_1_c, buffer(), omi_miax_miaxoptions_orderfeed_mach_v2_1_c.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_1_c, buffer(), omi_miax_miaxoptions_orderfeed_mach_v2_1_c.description, "("..buffer:len().." Bytes)")
     return miax_miaxoptions_orderfeed_mach_v2_1_c.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

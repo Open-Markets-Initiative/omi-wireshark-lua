@@ -151,6 +151,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -200,7 +214,9 @@ end
 -- Cboe C1Options OpeningProcess Pitch 1.0.34 Fields
 -----------------------------------------------------------------------
 
--- Auction Only Price
+-- ***********************************************************************
+-- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.auction_only_price = {}
 
 -- Size: Auction Only Price
@@ -227,12 +243,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.auction_only_price.dissect = functio
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.auction_only_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.auction_only_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_only_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_only_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type indicator
+
 cboe_c1options_openingprocess_pitch_v1_0_34.auction_type = {}
 
 -- Size: Auction Type
@@ -260,12 +278,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.auction_type.dissect = function(buff
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.auction_type.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Contracts
+-- ***********************************************************************
+-- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.buy_contracts = {}
 
 -- Size: Buy Contracts
@@ -286,12 +306,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.buy_contracts.dissect = function(buf
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.buy_contracts.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.buy_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.buy_contracts, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.buy_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Composite Market Bid Price
+-- ***********************************************************************
+-- Composite Market Bid Price: Bid Price of the prevailing Composite Market
+
 cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_bid_price = {}
 
 -- Size: Composite Market Bid Price
@@ -318,12 +340,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_bid_price.dissect =
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_bid_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.composite_market_bid_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.composite_market_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Composite Market Offer Price
+-- ***********************************************************************
+-- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_offer_price = {}
 
 -- Size: Composite Market Offer Price
@@ -350,12 +374,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_offer_price.dissect
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_offer_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.composite_market_offer_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.composite_market_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Epoch Time
+-- ***********************************************************************
+-- Epoch Time: Number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
+
 cboe_c1options_openingprocess_pitch_v1_0_34.epoch_time = {}
 
 -- Size: Epoch Time
@@ -376,12 +402,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.epoch_time.dissect = function(buffer
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Feed Symbol
+-- ***********************************************************************
+-- Feed Symbol: Symbol right padded with spaces
+
 cboe_c1options_openingprocess_pitch_v1_0_34.feed_symbol = {}
 
 -- Size: Feed Symbol
@@ -399,12 +427,15 @@ cboe_c1options_openingprocess_pitch_v1_0_34.feed_symbol.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.feed_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.feed_symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.feed_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Collared VMIM price computed on the combined queuing book and the continuous
+-- book. Equal to Reference Price for options that do not have a GTH trading session.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.indicative_price = {}
 
 -- Size: Indicative Price
@@ -431,12 +462,15 @@ cboe_c1options_openingprocess_pitch_v1_0_34.indicative_price.dissect = function(
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.indicative_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_c1options_openingprocess_pitch_v1_0_34.length = {}
 
 -- Size: Length
@@ -457,12 +491,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.length.dissect = function(buffer, of
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.length.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Strike Price
+-- ***********************************************************************
+-- Lower Strike Price: SOQ lower strike price
+
 cboe_c1options_openingprocess_pitch_v1_0_34.lower_strike_price = {}
 
 -- Size: Lower Strike Price
@@ -489,12 +525,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.lower_strike_price.dissect = functio
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.lower_strike_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.lower_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.lower_strike_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.lower_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_c1options_openingprocess_pitch_v1_0_34.message_count = {}
 
 -- Size: Message Count
@@ -515,12 +553,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message_count.dissect = function(buf
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.message_count.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_c1options_openingprocess_pitch_v1_0_34.message_length = {}
 
 -- Size: Message Length
@@ -541,12 +581,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message_length.dissect = function(bu
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.message_length.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_c1options_openingprocess_pitch_v1_0_34.message_type = {}
 
 -- Size: Message Type
@@ -595,12 +637,15 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message_type.dissect = function(buff
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.message_type.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Midnight Reference
+-- ***********************************************************************
+-- Midnight Reference: Midnight Eastern Time reference time for subsequent Time messages, expressed
+-- as number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
+
 cboe_c1options_openingprocess_pitch_v1_0_34.midnight_reference = {}
 
 -- Size: Midnight Reference
@@ -617,8 +662,8 @@ cboe_c1options_openingprocess_pitch_v1_0_34.midnight_reference.generated = funct
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.midnight_reference
   if cboe_c1options_openingprocess_pitch_v1_0_34.timestamp_format == 3 then field = omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.midnight_reference_utc end
-  local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
-  midnight_reference:set_generated()
+  local midnight_reference = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(midnight_reference)
 end
 
 -- Dissect: Midnight Reference
@@ -636,17 +681,19 @@ cboe_c1options_openingprocess_pitch_v1_0_34.midnight_reference.dissect = functio
   -- Read on America/New York's clock: the instant moved by the offset the reader states for it
   if cboe_c1options_openingprocess_pitch_v1_0_34.timestamp_format == 4 and cboe_c1options_openingprocess_pitch_v1_0_34.zone_offset ~= 0 then
     local clock = seconds + cboe_c1options_openingprocess_pitch_v1_0_34.zone_offset
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Midnight Reference: "..os.date("!%Y-%m-%d %H:%M:%S", clock).." America/New York")
     return offset + length, value
   end
 
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, value
 end
 
--- Multiplier
+-- ***********************************************************************
+-- Multiplier: Width multiplier.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.multiplier = {}
 
 -- Size: Multiplier
@@ -673,12 +720,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.multiplier.dissect = function(buffer
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.multiplier.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.multiplier, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Condition
+-- ***********************************************************************
+-- Opening Condition: Opening condition indicator
+
 cboe_c1options_openingprocess_pitch_v1_0_34.opening_condition = {}
 
 -- Size: Opening Condition
@@ -707,12 +756,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.opening_condition.dissect = function
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.opening_condition.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.opening_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.opening_condition, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.opening_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Osi Symbol
+
 cboe_c1options_openingprocess_pitch_v1_0_34.osi_symbol = {}
 
 -- Size: Osi Symbol
@@ -730,12 +781,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.osi_symbol.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.osi_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.osi_symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.osi_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Auction price.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.price = {}
 
 -- Size: Price
@@ -762,12 +815,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.price.dissect = function(buffer, off
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Cumulative number of contracts executed during the auction.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.quantity = {}
 
 -- Size: Quantity
@@ -788,12 +843,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.quantity.dissect = function(buffer, 
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.quantity.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Collared VMIM price computed on the queuing book only.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.reference_price = {}
 
 -- Size: Reference Price
@@ -820,12 +877,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.reference_price.dissect = function(b
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.reference_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.reference_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Contracts
+-- ***********************************************************************
+-- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.sell_contracts = {}
 
 -- Size: Sell Contracts
@@ -846,12 +905,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.sell_contracts.dissect = function(bu
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.sell_contracts.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.sell_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.sell_contracts, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.sell_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_c1options_openingprocess_pitch_v1_0_34.sequence = {}
 
 -- Size: Sequence
@@ -872,12 +933,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.sequence.dissect = function(buffer, 
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.sequence.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Soq Identifier
+-- ***********************************************************************
+-- Soq Identifier: Dissemination symbol of the final SOQ right padded with spaces.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.soq_identifier = {}
 
 -- Size: Soq Identifier
@@ -895,12 +958,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.soq_identifier.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.soq_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.soq_identifier, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.soq_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.symbol = {}
 
 -- Size: Symbol
@@ -918,12 +983,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Condition
+-- ***********************************************************************
+-- Symbol Condition: Symbol condition indicator
+
 cboe_c1options_openingprocess_pitch_v1_0_34.symbol_condition = {}
 
 -- Size: Symbol Condition
@@ -949,12 +1016,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.symbol_condition.dissect = function(
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.symbol_condition.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.symbol_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol_condition, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.time = {}
 
 -- Size: Time
@@ -969,8 +1038,8 @@ cboe_c1options_openingprocess_pitch_v1_0_34.time.current = nil
 -- Generated: Time
 cboe_c1options_openingprocess_pitch_v1_0_34.time.generated = function(value, range, packet, parent)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.time.display(value)
-  local time = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time, range, value, display)
-  time:set_generated()
+  local time = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time, range, value, display)
+  tree.set_generated(time)
 end
 
 -- Display: Time
@@ -985,12 +1054,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.time.dissect = function(buffer, offs
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.time.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.time_offset = {}
 
 -- Size: Time Offset
@@ -1011,12 +1082,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.time_offset.dissect = function(buffe
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.time_offset.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Current Trade Date
+
 cboe_c1options_openingprocess_pitch_v1_0_34.trade_date = {}
 
 -- Size: Trade Date
@@ -1040,12 +1113,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.trade_date.dissect = function(buffer
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.trade_date.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Underlying right padded with spaces.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.underlying = {}
 
 -- Size: Underlying
@@ -1063,12 +1138,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.underlying.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.underlying, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_c1options_openingprocess_pitch_v1_0_34.unit = {}
 
 -- Size: Unit
@@ -1089,12 +1166,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.unit.dissect = function(buffer, offs
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.unit.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Strike Price
+-- ***********************************************************************
+-- Upper Strike Price: SOQ upper strike price
+
 cboe_c1options_openingprocess_pitch_v1_0_34.upper_strike_price = {}
 
 -- Size: Upper Strike Price
@@ -1121,12 +1200,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.upper_strike_price.dissect = functio
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.upper_strike_price.translate(raw)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.upper_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.upper_strike_price, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.upper_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Width Type
+-- ***********************************************************************
+-- Width Type: Width type indicator
+
 cboe_c1options_openingprocess_pitch_v1_0_34.width_type = {}
 
 -- Size: Width Type
@@ -1153,12 +1234,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.width_type.dissect = function(buffer
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.width_type.parse(range)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.width_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.width_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.width_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_c1options_openingprocess_pitch_v1_0_34.timestamp = {}
 
 -- Translate: Timestamp
@@ -1183,12 +1266,12 @@ cboe_c1options_openingprocess_pitch_v1_0_34.timestamp.composite = function(buffe
   local time_offset = range:le_uint()
   local value = cboe_c1options_openingprocess_pitch_v1_0_34.timestamp.translate(time_offset, stored_midnight_reference, stored_time)
   local display = cboe_c1options_openingprocess_pitch_v1_0_34.timestamp.display(time_offset, stored_midnight_reference, stored_time)
-  parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.timestamp, range, value, display)
 
   cboe_c1options_openingprocess_pitch_v1_0_34.time.generated(stored_time, range, packet, parent)
 
   display = cboe_c1options_openingprocess_pitch_v1_0_34.time_offset.display(time_offset)
-  parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -1210,7 +1293,11 @@ end
 -- Dissect Cboe C1Options OpeningProcess Pitch 1.0.34
 -----------------------------------------------------------------------
 
--- Constituent Symbol Mapping Message
+-- ***********************************************************************
+-- Constituent Symbol Mapping Message: The Constituent Symbol Mapping message is only available on
+-- the C1 Exchange. This message is used to communicate which options series (if any) are
+-- Constituent Series in a Volatility Settlement Special Opening Quote (SOQ).
+
 cboe_c1options_openingprocess_pitch_v1_0_34.constituent_symbol_mapping_message = {}
 
 -- Size: Constituent Symbol Mapping Message
@@ -1252,12 +1339,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.constituent_symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.constituent_symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.constituent_symbol_mapping_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.constituent_symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.constituent_symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1266,7 +1353,11 @@ cboe_c1options_openingprocess_pitch_v1_0_34.constituent_symbol_mapping_message.d
   end
 end
 
--- Soq Strike Range Update Message
+-- ***********************************************************************
+-- Soq Strike Range Update Message: The SOQ Strike Range Update message is only available on the C1
+-- Exchange. This message disseminates the minimum and maximum strike prices of the price range used
+-- to calculate the Special Opening Quote (SOQ) on a Volatility Settlement date.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.soq_strike_range_update_message = {}
 
 -- Size: Soq Strike Range Update Message
@@ -1304,12 +1395,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.soq_strike_range_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.soq_strike_range_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.soq_strike_range_update_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.soq_strike_range_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.soq_strike_range_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1318,7 +1409,10 @@ cboe_c1options_openingprocess_pitch_v1_0_34.soq_strike_range_update_message.diss
   end
 end
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: The End of Session message is sent for the feed when all the units have
+-- shut down.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -1344,12 +1438,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1358,7 +1452,10 @@ cboe_c1options_openingprocess_pitch_v1_0_34.end_of_session_message.dissect = fun
   end
 end
 
--- Symbol Mapping Message
+-- ***********************************************************************
+-- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
+-- symbol field to an OSI symbol.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.symbol_mapping_message = {}
 
 -- Size: Symbol Mapping Message
@@ -1396,12 +1493,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.symbol_mapping_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1410,7 +1507,10 @@ cboe_c1options_openingprocess_pitch_v1_0_34.symbol_mapping_message.dissect = fun
   end
 end
 
--- Width Update Message
+-- ***********************************************************************
+-- Width Update Message: The Width Update message is used to communicate the opening quote width
+-- multiplier.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.width_update_message = {}
 
 -- Size: Width Update Message
@@ -1448,12 +1548,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.width_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.width_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.width_update_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.width_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.width_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1462,7 +1562,11 @@ cboe_c1options_openingprocess_pitch_v1_0_34.width_update_message.dissect = funct
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
+-- auction. An Opening or Re-Opening Auction Summary message for each symbol is sent at the
+-- conclusion of its Opening or Re-Opening auction and represents the Cboe Opening Price.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -1504,12 +1608,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1518,7 +1622,11 @@ cboe_c1options_openingprocess_pitch_v1_0_34.auction_summary_message.dissect = fu
   end
 end
 
--- Options Auction Update Message
+-- ***********************************************************************
+-- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
+-- size information and Composite Market bid and offer prices during Opening and Re-Opening (halt)
+-- auctions on the Cboe Options Exchange.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.options_auction_update_message = {}
 
 -- Size: Options Auction Update Message
@@ -1584,12 +1692,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.options_auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.options_auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.options_auction_update_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.options_auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.options_auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1598,7 +1706,10 @@ cboe_c1options_openingprocess_pitch_v1_0_34.options_auction_update_message.disse
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is sent whenever the source time for a unit passes over a second
+-- boundary.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.time_message = {}
 
 -- Size: Time Message
@@ -1635,12 +1746,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1649,7 +1760,10 @@ cboe_c1options_openingprocess_pitch_v1_0_34.time_message.dissect = function(buff
   end
 end
 
--- Time Reference Message
+-- ***********************************************************************
+-- Time Reference Message: The Time Reference message is used to provide a midnight reference point
+-- for recipients of the feed.
+
 cboe_c1options_openingprocess_pitch_v1_0_34.time_reference_message = {}
 
 -- Size: Time Reference Message
@@ -1701,12 +1815,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.time_reference_message, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1715,7 +1829,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.time_reference_message.dissect = fun
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_c1options_openingprocess_pitch_v1_0_34.payload = {}
 
 -- Dissect: Payload
@@ -1760,7 +1876,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.payload.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_c1options_openingprocess_pitch_v1_0_34.message_header = {}
 
 -- Size: Message Header
@@ -1790,12 +1908,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_header, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1804,7 +1922,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message_header.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_c1options_openingprocess_pitch_v1_0_34.message = {}
 
 -- Read runtime size of: Message
@@ -1828,14 +1948,14 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message.fields = function(buffer, of
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_c1options_openingprocess_pitch_v1_0_34.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_sequence_number, UInt64.new(cboe_c1options_openingprocess_pitch_v1_0_34.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message_sequence_number, UInt64.new(cboe_c1options_openingprocess_pitch_v1_0_34.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1857,11 +1977,11 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.message, buffer(offset, 0))
     local current = cboe_c1options_openingprocess_pitch_v1_0_34.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1872,7 +1992,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.message.dissect = function(buffer, o
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_c1options_openingprocess_pitch_v1_0_34.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1889,7 +2011,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_c1options_openingprocess_pitch_v1_0_34.messages = {}
 
 -- Dispatch: Messages
@@ -1915,7 +2039,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.messages.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_c1options_openingprocess_pitch_v1_0_34.packet_header = {}
 
 -- Size: Packet Header
@@ -1956,12 +2082,12 @@ end
 cboe_c1options_openingprocess_pitch_v1_0_34.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34.fields.packet_header, buffer(offset, 0))
     local index = cboe_c1options_openingprocess_pitch_v1_0_34.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_openingprocess_pitch_v1_0_34.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1970,7 +2096,9 @@ cboe_c1options_openingprocess_pitch_v1_0_34.packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_c1options_openingprocess_pitch_v1_0_34.packet = {}
 
 -- Verify required size of Udp packet
@@ -2025,7 +2153,7 @@ function omi_cboe_c1options_openingprocess_pitch_v1_0_34.dissector(buffer, packe
   packet.cols.protocol = omi_cboe_c1options_openingprocess_pitch_v1_0_34.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_c1options_openingprocess_pitch_v1_0_34, buffer(), omi_cboe_c1options_openingprocess_pitch_v1_0_34.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_c1options_openingprocess_pitch_v1_0_34, buffer(), omi_cboe_c1options_openingprocess_pitch_v1_0_34.description, "("..buffer:len().." Bytes)")
   return cboe_c1options_openingprocess_pitch_v1_0_34.packet.dissect(buffer, packet, protocol)
 end
 

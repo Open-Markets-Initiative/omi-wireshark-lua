@@ -225,6 +225,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -317,7 +331,10 @@ end
 -- NsxAustralia Nets MarketDataFeed Itch 4.2.55 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -337,25 +354,27 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_sequence_number.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session = {}
 
 -- Size: Accepted Session
@@ -373,12 +392,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Aggressor Firm Id
+-- ***********************************************************************
+-- Aggressor Firm Id: The unique firm identifier for the aggressor order. Value of 0 indicates no
+-- applicable firm.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id = {}
 
 -- Size: Aggressor Firm Id
@@ -399,12 +421,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.dissect = functi
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.aggressor_firm_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.aggressor_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Asset Type
+-- ***********************************************************************
+-- Asset Type: Asset type code. Blank if not applicable.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type = {}
 
 -- Size: Asset Type
@@ -431,12 +455,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.dissect = function(buff
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.asset_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.asset_type, range, value, display)
 
   return offset + length, value
 end
 
--- Attribute Type
+-- ***********************************************************************
+-- Attribute Type: Identifies the attribute type being referenced.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type = {}
 
 -- Size: Attribute Type
@@ -468,12 +494,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.dissect = function(
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_type, range, value, display)
 
   return offset + length, value
 end
 
--- Attribute Value
+-- ***********************************************************************
+-- Attribute Value: The value that has been set, according to the AttributeType. Decode using the
+-- Price Decimals for the orderbook, unless otherwise specified.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value = {}
 
 -- Size: Attribute Value
@@ -494,12 +523,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.dissect = function
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_value, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_value, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: Current best buy price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid = {}
 
 -- Size: Best Bid
@@ -520,12 +551,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.dissect = function(buffer
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Size
+-- ***********************************************************************
+-- Best Bid Size: Aggregated quantity at best bid price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size = {}
 
 -- Size: Best Bid Size
@@ -546,12 +579,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.dissect = function(b
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid_size, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: Current best sell price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer = {}
 
 -- Size: Best Offer
@@ -572,12 +607,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.dissect = function(buff
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer Size
+-- ***********************************************************************
+-- Best Offer Size: Aggregated quantity available at best offer price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size = {}
 
 -- Size: Best Offer Size
@@ -598,12 +635,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.dissect = function
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer_size, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Board
+-- ***********************************************************************
+-- Board: Identifies the Board this orderbook trades on.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.board = {}
 
 -- Size: Board
@@ -621,12 +660,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.board.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.board.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.board, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.board, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Firm Id
+-- ***********************************************************************
+-- Buy Firm Id: Firm ID of buy-side counterparty.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id = {}
 
 -- Size: Buy Firm Id
@@ -647,12 +688,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.dissect = function(buf
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.buy_firm_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.buy_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -681,12 +724,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.dissect = funct
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Auction type identifier. Blank if not applicable.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type = {}
 
 -- Size: Cross Type
@@ -713,12 +758,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.dissect = function(buff
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.currency = {}
 
 -- Size: Currency
@@ -736,12 +783,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.currency.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.currency, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_text = {}
 
 -- Display: Debug Text
@@ -755,12 +804,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_text.dissect = function(buff
   local value = range:string()
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Text identifier for the event.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_code = {}
 
 -- Size: Event Code
@@ -794,12 +845,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_code.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.event_code, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Event Status
+-- ***********************************************************************
+-- Event Status: Current status of the event.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status = {}
 
 -- Size: Event Status
@@ -826,12 +879,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.dissect = function(bu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.event_status, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.event_status, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The quantity executed.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -852,12 +907,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.dissect = functi
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The price at which the execution occurred.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price = {}
 
 -- Size: Execution Price
@@ -878,12 +935,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.dissect = function
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.execution_price, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry
+-- ***********************************************************************
+-- Expiry: Expiry/delist date/time in YYYYMMDDHHMMSS format. Zero indicates none.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry = {}
 
 -- Size: Expiry
@@ -910,7 +969,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, 
   local second = packed % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expiry: " .. tostring(packed))
     return offset + length, packed
   end
@@ -924,12 +983,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, 
   local days = era * 146097 + doe - 719468
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, packed
 end
 
--- Firm Code
+-- ***********************************************************************
+-- Firm Code: The firm's text identifier.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_code = {}
 
 -- Size: Firm Code
@@ -947,12 +1008,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_code.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_code, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_code, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Unique firm identifier.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id = {}
 
 -- Size: Firm Id
@@ -973,12 +1036,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.dissect = function(buffer,
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Identifies the Board for which this event applies. Left blank if not at Board level.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.group = {}
 
 -- Size: Group
@@ -996,12 +1061,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.group.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.group, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Index Orderbook
+-- ***********************************************************************
+-- Index Orderbook: Unique orderbook identifier for the index.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook = {}
 
 -- Size: Index Orderbook
@@ -1022,12 +1089,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.dissect = function
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_orderbook, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Value for the index, using the price decimals for the orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value = {}
 
 -- Size: Index Value
@@ -1048,12 +1117,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.dissect = function(buf
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_value, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code. Left blank if not applicable.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.isin = {}
 
 -- Size: Isin
@@ -1071,12 +1142,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.isin.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.isin, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Listing
+-- ***********************************************************************
+-- Listing: Listing date/time in YYYYMMDDHHMMSS format. Zero indicates none.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing = {}
 
 -- Size: Listing
@@ -1103,7 +1176,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer,
   local second = packed % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Listing: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1117,12 +1190,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer,
   local days = era * 146097 + doe - 719468
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, packed
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The day unique match identifier.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number = {}
 
 -- Size: Match Number
@@ -1143,12 +1218,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.dissect = function(bu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.match_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Member Orderbook
+-- ***********************************************************************
+-- Member Orderbook: Unique orderbook identifier for the index member.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook = {}
 
 -- Size: Member Orderbook
@@ -1169,12 +1246,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.dissect = functio
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.member_orderbook, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.member_orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity
+-- ***********************************************************************
+-- Minimum Quantity: Minimum order quantity. Maximum value indicates non-tradeable.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -1195,12 +1274,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.dissect = functio
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Nanosecond
+-- ***********************************************************************
+-- Nanosecond: Nanoseconds since Epoch.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond = {}
 
 -- Size: Nanosecond
@@ -1217,8 +1298,8 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.generated = function(va
   -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond_utc end
-  local nanosecond = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
-  nanosecond:set_generated()
+  local nanosecond = tree.add(parent, field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
+  tree.set_generated(nanosecond)
 end
 
 -- Dissect: Nanosecond
@@ -1233,12 +1314,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: The new reference number for the order following its replacement.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number = {}
 
 -- Size: New Order Number
@@ -1259,12 +1342,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.dissect = functio
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: Unique news item identifier.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id = {}
 
 -- Size: News Id
@@ -1285,12 +1370,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.dissect = function(buffer,
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- News Text
+-- ***********************************************************************
+-- News Text: News data. Null-terminated string, maximum 512 characters.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_text = {}
 
 -- Size: News Text
@@ -1324,12 +1411,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_text.dissect = function(buffe
 
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_text, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_text, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: The day unique reference number assigned to the new order.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number = {}
 
 -- Size: Order Number
@@ -1350,12 +1439,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.dissect = function(bu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: Buy/Sell indicator.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb = {}
 
 -- Size: Order Verb
@@ -1381,12 +1472,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.dissect = function(buff
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_verb, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Identifies the Orderbook for which this event applies. Set to 0 if not at Orderbook
+-- level.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook = {}
 
 -- Size: Orderbook
@@ -1407,12 +1501,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.dissect = function(buffe
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: The original order number of the order being replaced.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number = {}
 
 -- Size: Original Order Number
@@ -1433,12 +1529,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.dissect = fu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length = {}
 
 -- Size: Packet Length
@@ -1459,12 +1557,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.dissect = function(b
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.password = {}
 
 -- Size: Password
@@ -1482,12 +1582,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.password.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.password, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the new order.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price = {}
 
 -- Size: Price
@@ -1508,12 +1610,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.dissect = function(buffer, o
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Decimals for price field decoding. Price = Integer / 10^PriceDecimals.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals = {}
 
 -- Size: Price Decimals
@@ -1534,12 +1638,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.dissect = function(
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Starting Price for this Tick Size.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start = {}
 
 -- Size: Price Start
@@ -1560,12 +1666,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.dissect = function(buf
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_start, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Cross-reference to Price Tick Size [L] messages.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -1586,12 +1694,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.dissect =
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if execution reflects in volume calculations.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable = {}
 
 -- Size: Printable
@@ -1617,12 +1727,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.dissect = function(buffe
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.printable, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Product
+-- ***********************************************************************
+-- Product: Identifies the Product for which this event applies. Left blank if not at Product level.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.product = {}
 
 -- Size: Product
@@ -1640,12 +1752,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.product.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.product, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.product, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The total quantity of the order being added to the book.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity = {}
 
 -- Size: Quantity
@@ -1666,12 +1780,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.dissect = function(buffer
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Decimals
+-- ***********************************************************************
+-- Quantity Decimals: Decimals for quantity field decoding. Quantity = Integer /
+-- 10^QuantityDecimals.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals = {}
 
 -- Size: Quantity Decimals
@@ -1692,12 +1809,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.dissect = functi
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_decimals, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Start
+-- ***********************************************************************
+-- Quantity Start: Starting Quantity for this Tick Size.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start = {}
 
 -- Size: Quantity Start
@@ -1718,12 +1837,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.dissect = function(
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_start, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_start, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Size Table Id
+-- ***********************************************************************
+-- Quantity Tick Size Table Id: Cross-reference to Quantity Tick Size [M] messages.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id = {}
 
 -- Size: Quantity Tick Size Table Id
@@ -1744,12 +1865,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.dissec
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Trading state reason. Blank if not applicable.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason = {}
 
 -- Size: Reason
@@ -1776,12 +1899,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.dissect = function(buffer, 
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reason, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Alpha 12
+-- ***********************************************************************
+-- Reference Alpha 12: Reserved for future use.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_alpha_12 = {}
 
 -- Size: Reference Alpha 12
@@ -1799,12 +1924,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_alpha_12.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_alpha_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reference_alpha_12, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reference_alpha_12, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Null Terminated Char 256
+-- ***********************************************************************
+-- Reference Null Terminated Char 256: Reference text for the news item (e.g. a URL, file pathname).
+-- Null-terminated string, maximum 256 characters.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_null_terminated_char_256 = {}
 
 -- Size: Reference Null Terminated Char 256
@@ -1838,12 +1966,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_null_terminated_char_256
 
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_null_terminated_char_256.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reference_null_terminated_char_256, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reference_null_terminated_char_256, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1869,12 +1999,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.dissect = funct
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Remarks
+-- ***********************************************************************
+-- Remarks: Security board remarks for conditional markets.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.remarks = {}
 
 -- Size: Remarks
@@ -1892,12 +2024,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.remarks.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.remarks.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.remarks, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.remarks, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1917,25 +2052,28 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_sequence_number.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_session = {}
 
 -- Size: Requested Session
@@ -1953,12 +2091,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_session.dissect = functi
   local value = trim_left_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Scheduled Time
+-- ***********************************************************************
+-- Scheduled Time: Event trigger time in nanoseconds since Epoch (UTC).
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time = {}
 
 -- Size: Scheduled Time
@@ -1979,12 +2119,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Code
+-- ***********************************************************************
+-- Security Code: Unique text identifier for the security.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_code = {}
 
 -- Size: Security Code
@@ -2002,12 +2144,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_code.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.security_code, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.security_code, range, value, display)
 
   return offset + length, value
 end
 
--- Security Name
+-- ***********************************************************************
+-- Security Name: Descriptive name for the security.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_name = {}
 
 -- Size: Security Name
@@ -2025,12 +2169,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_name.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.security_name, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.security_name, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Firm Id
+-- ***********************************************************************
+-- Sell Firm Id: Firm ID of sell-side counterparty.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id = {}
 
 -- Size: Sell Firm Id
@@ -2051,12 +2197,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.dissect = function(bu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sell_firm_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sell_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2099,12 +2247,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.dissect = f
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -2134,12 +2284,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.dissect = funct
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Settle Date
+-- ***********************************************************************
+-- Settle Date: Settlement date in YYYYMMDD format.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date = {}
 
 -- Size: Settle Date
@@ -2163,12 +2315,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.dissect = function(buf
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.settle_date, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.settle_date, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Price
+-- ***********************************************************************
+-- Theoretical Opening Price: Theoretical price eligible for matching upon auction uncross.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price = {}
 
 -- Size: Theoretical Opening Price
@@ -2189,12 +2343,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.dissect 
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_price, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Quantity
+-- ***********************************************************************
+-- Theoretical Opening Quantity: Total quantity eligible for matching at current theoretical opening
+-- price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity = {}
 
 -- Size: Theoretical Opening Quantity
@@ -2215,12 +2372,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.disse
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_quantity, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: The incremental price step value.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size = {}
 
 -- Size: Tick Size
@@ -2241,12 +2400,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.dissect = function(buffe
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size Table Id
+-- ***********************************************************************
+-- Tick Size Table Id: Price Tick Size Table identifier, to be looked up from Orderbook Directory
+-- [R] messages.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id = {}
 
 -- Size: Tick Size Table Id
@@ -2267,12 +2429,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.dissect = funct
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size_table_id, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since last ITCH Timestamp "T" message.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp = {}
 
 -- Size: Timestamp
@@ -2293,12 +2457,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.dissect = function(buffe
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Title
+-- ***********************************************************************
+-- Title: News Title. Null-terminated string, maximum 81 characters.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.title = {}
 
 -- Size: Title
@@ -2332,12 +2498,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.title.dissect = function(buffer, o
 
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.title.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.title, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.title, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Indicator
+-- ***********************************************************************
+-- Trade Indicator: Trade type. Blank for regular trade.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator = {}
 
 -- Size: Trade Indicator
@@ -2362,12 +2530,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.dissect = function
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_indicator, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Source
+-- ***********************************************************************
+-- Trade Source: NSX source code (A-Z). Supplied only when TradeIndicator = B.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source = {}
 
 -- Size: Trade Source
@@ -2411,12 +2581,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.dissect = function(bu
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_source, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_source, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state code for orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state = {}
 
 -- Size: Trading State
@@ -2442,12 +2614,15 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.dissect = function(b
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2461,12 +2636,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message.dissect = func
   local value = range:bytes():tohex(false, " ")
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2487,12 +2664,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.dissect =
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.username = {}
 
 -- Size: Username
@@ -2510,12 +2689,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.username.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.username, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Weight
+-- ***********************************************************************
+-- Weight: Index member's weighting as part of the index.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight = {}
 
 -- Size: Weight
@@ -2536,12 +2717,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.dissect = function(buffer, 
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.weight, range, value, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.weight, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Composite Timestamp
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp = {}
 
 -- Translate: Composite Timestamp
@@ -2566,12 +2749,12 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp.composite = fu
   local timestamp = range:uint()
   local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp.translate(timestamp, stored_nanosecond)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp.display(timestamp, stored_nanosecond, packet)
-  parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.composite_timestamp, range, value, display)
+  parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.composite_timestamp, range, value, display)
 
   nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.generated(stored_nanosecond, range, packet, parent)
 
   display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.display(timestamp)
-  parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp, range, timestamp, display)
+  tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp, range, timestamp, display)
 
   return offset + length, value
 end
@@ -2594,7 +2777,10 @@ end
 -- Dissect NsxAustralia Nets MarketDataFeed Itch 4.2.55
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.end_of_session = {}
 
 -- Display: End Of Session
@@ -2611,7 +2797,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.end_of_session.dissect = function(
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2628,7 +2817,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_heartbeat.dissect = functio
   return offset
 end
 
--- Index Value Message
+-- ***********************************************************************
+-- Index Value Message: This message disseminates index values to market participants.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message = {}
 
 -- Size: Index Value Message
@@ -2662,12 +2853,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_value_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2676,7 +2867,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message.dissect = func
   end
 end
 
--- Index Member Directory Message
+-- ***********************************************************************
+-- Index Member Directory Message: This message provides details about index members and their
+-- respective weightings within an index.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message = {}
 
 -- Size: Index Member Directory Message
@@ -2714,12 +2908,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_member_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_member_directory_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2728,7 +2922,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message.dis
   end
 end
 
--- News Message
+-- ***********************************************************************
+-- News Message: This message disseminates exchange news.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message = {}
 
 -- Size: News Message
@@ -2778,12 +2974,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2792,7 +2988,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message.dissect = function(bu
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This message is sent to provide information about off-book matching.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message = {}
 
 -- Size: Trade Message
@@ -2854,12 +3052,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2868,7 +3066,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message.dissect = function(b
   end
 end
 
--- Indicative Price Quantity Message
+-- ***********************************************************************
+-- Indicative Price Quantity Message: This message provides auction information including the
+-- theoretical opening price and quantity.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message = {}
 
 -- Size: Indicative Price Quantity Message
@@ -2926,12 +3127,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.indicative_price_quantity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.indicative_price_quantity_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2940,7 +3141,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message.
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: This message indicates when an order in the orderbook has been modified.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2982,12 +3185,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_replace_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2996,7 +3199,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message.dissect = fu
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: This message indicates when an order has been removed from the orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -3026,12 +3231,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_delete_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3040,7 +3245,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message.dissect = fun
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: This message is sent when a trade is cancelled.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -3074,12 +3281,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.broken_trade_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3088,7 +3295,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message.dissect = fun
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: This message is sent when an order on the book is executed in
+-- whole or in part at a negotiated price different from the order price.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -3134,12 +3344,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3148,7 +3358,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message.
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: This message is sent when an order on the book is executed in whole or in
+-- part.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -3194,12 +3407,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_executed_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3208,7 +3421,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message.dissect = f
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: This message is sent when an order is added to the orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message = {}
 
 -- Size: Add Order Message
@@ -3258,12 +3473,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.add_order_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3272,7 +3487,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message.dissect = functi
   end
 end
 
--- Firm Directory Message
+-- ***********************************************************************
+-- Firm Directory Message: This message provides reference information about system participants.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message = {}
 
 -- Size: Firm Directory Message
@@ -3306,12 +3523,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_directory_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3320,7 +3537,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message.dissect = f
   end
 end
 
--- Orderbook Attribute Message
+-- ***********************************************************************
+-- Orderbook Attribute Message: This message provides dynamic reference values for an orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message = {}
 
 -- Size: Orderbook Attribute Message
@@ -3362,12 +3581,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_attribute_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_attribute_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3376,7 +3595,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message.dissec
   end
 end
 
--- Orderbook Trading Action Message
+-- ***********************************************************************
+-- Orderbook Trading Action Message: This message indicates the current trading state of an
+-- orderbook.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message = {}
 
 -- Size: Orderbook Trading Action Message
@@ -3414,12 +3636,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_trading_action_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3428,7 +3650,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message.d
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Orderbook Directory Messages are transmitted during the reference
+-- data spin. Static data messages are sent at the beginning of the feed and contain exchange
+-- reference information.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -3526,12 +3752,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook_directory_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3540,7 +3766,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message.dissec
   end
 end
 
--- Quantity Tick Size Message
+-- ***********************************************************************
+-- Quantity Tick Size Message: This message provides the quantity ticks (steps) for the orderbooks
+-- in the system. It should be used as a lookup from Orderbook Directory [R] messages.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message = {}
 
 -- Size: Quantity Tick Size Message
@@ -3578,12 +3807,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_tick_size_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3592,7 +3821,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message.dissect
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: This message provides the price ticks (steps) for the orderbooks in the
+-- system. It should be used as a lookup from Orderbook Directory [R] messages.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -3630,12 +3862,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_tick_size_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3644,7 +3876,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message.dissect = 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: This message will be sent to provide information about events that are
+-- scheduled or triggered by the system. Events may occur at Orderbook, Board, Board+Product or
+-- System level.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message = {}
 
 -- Size: System Event Message
@@ -3694,12 +3930,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.system_event_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3708,7 +3944,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message.dissect = fun
   end
 end
 
--- Timestamp Message
+-- ***********************************************************************
+-- Timestamp Message: This message is sent to provide the time since Epoch. It should be used in
+-- combination with the Timestamp field of individual messages to determine the exact time for each
+-- message.
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message = {}
 
 -- Size: Timestamp Message
@@ -3741,12 +3981,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp_message, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3755,7 +3995,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message.dissect = functi
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -3791,7 +4034,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message.dissect = functi
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3830,8 +4077,8 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.fields = fun
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -3843,8 +4090,8 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.fields = fun
         nsxaustralia_nets_marketdatafeed_itch_v4_2_55.stream_occurrence = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.stream_occurrence + 1
         local value = memo[nsxaustralia_nets_marketdatafeed_itch_v4_2_55.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -3866,11 +4113,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3881,7 +4128,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.dissect = fu
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -3907,12 +4157,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_rejected_packet, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3921,7 +4171,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet.dissect = fu
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -3958,12 +4211,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_accepted_packet, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3972,7 +4225,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.dissect = fu
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -4011,12 +4267,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.debug_packet, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4025,7 +4281,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet.dissect = function(bu
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -4048,7 +4306,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_payload.dissect = function(
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -4078,12 +4338,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_packet_header, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4092,7 +4352,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header.dissect = fun
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -4125,16 +4387,16 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4171,7 +4433,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4225,7 +4489,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet.dissect = function(b
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.logout_request = {}
 
 -- Display: Logout Request
@@ -4242,7 +4509,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.logout_request.dissect = function(
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -4259,7 +4529,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_heartbeat.dissect = functio
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4303,11 +4576,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4318,7 +4591,10 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet.dissect = 
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -4356,12 +4632,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.login_request_packet, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4370,7 +4646,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.dissect = fun
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -4392,7 +4670,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_payload.dissect = function(
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -4422,12 +4702,12 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_packet_header, buffer(offset, 0))
     local index = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4436,7 +4716,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header.dissect = fun
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -4469,16 +4751,16 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4515,7 +4797,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4664,12 +4948,12 @@ function omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.dissector(buffer, pac
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55, buffer(), omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55, buffer(), omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.description, "("..buffer:len().." Bytes)")
     return nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55, buffer(), omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55, buffer(), omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.description, "("..buffer:len().." Bytes)")
   return nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet.dissect(buffer, packet, protocol)
 end
 

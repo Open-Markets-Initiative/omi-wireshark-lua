@@ -1037,10 +1037,28 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Cboe CboeEurope TradeReporting Boe 2.0.15 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Corresponds to Account (1) in Bats FIX. Contains the Account specified on this leg on
+-- the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac-
+-- ters are alphanumeric and colon.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.account = {}
 
 -- Size: Account
@@ -1079,12 +1097,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.account.dissect = function(buffer, of
     display = "Account: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.account, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Algorithmic Indicator
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.algorithmic_indicator = {}
 
 -- Size: Algorithmic Indicator
@@ -1127,12 +1147,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.algorithmic_indicator.dissect = funct
     display = "Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Px
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_px = {}
 
 -- Size: Bid Px
@@ -1159,12 +1181,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_px.dissect = function(buffer, off
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_px.translate(raw)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.bid_px, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_size = {}
 
 -- Size: Bid Size
@@ -1185,12 +1209,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_size.dissect = function(buffer, o
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_size.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.bid_size, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Capacity
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.capacity = {}
 
 -- Size: Capacity
@@ -1236,12 +1262,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.capacity.dissect = function(buffer, o
     display = "Capacity: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.capacity, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Central Counterparty
+-- ***********************************************************************
+-- Central Counterparty: The CCP handling the trade Counterparty N = None
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.central_counterparty = {}
 
 -- Size: Central Counterparty
@@ -1277,12 +1305,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.central_counterparty.dissect = functi
     display = "Central Counterparty: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.central_counterparty, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.central_counterparty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Firm
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.clearing_firm = {}
 
 -- Size: Clearing Firm
@@ -1321,12 +1351,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.clearing_firm.dissect = function(buff
     display = "Clearing Firm: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.clearing_firm, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: Corresponds to ContraBroker (375) in Bats FIX. Indicates the market of execution.
+-- 1
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.contra_broker = {}
 
 -- Size: Contra Broker
@@ -1365,12 +1398,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.contra_broker.dissect = function(buff
     display = "Contra Broker: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corrected Size
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.corrected_size = {}
 
 -- Size: Corrected Size
@@ -1391,12 +1426,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.corrected_size.dissect = function(buf
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.corrected_size.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.corrected_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.corrected_size, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.corrected_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.currency = {}
 
 -- Size: Currency
@@ -1435,12 +1472,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.currency.dissect = function(buffer, o
     display = "Currency: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.currency, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Deferral Reason
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.deferral_reason = {}
 
 -- Size: Deferral Reason
@@ -1489,12 +1528,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.deferral_reason.dissect = function(bu
     display = "Deferral Reason: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.deferral_reason, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Echo Text
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.echo_text = {}
 
 -- Size: Echo Text
@@ -1533,12 +1574,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.echo_text.dissect = function(buffer, 
     display = "Echo Text: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.echo_text, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.echo_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Inst
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.exec_inst = {}
 
 -- Size: Exec Inst
@@ -1599,12 +1642,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.exec_inst.dissect = function(buffer, 
     display = "Exec Inst: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.exec_inst, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.exec_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Method
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.execution_method = {}
 
 -- Size: Execution Method
@@ -1650,12 +1695,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.execution_method.dissect = function(b
     display = "Execution Method: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.execution_method, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.execution_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fee Code
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.fee_code = {}
 
 -- Size: Fee Code
@@ -1694,12 +1741,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.fee_code.dissect = function(buffer, o
     display = "Fee Code: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.fee_code, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.fee_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Trade Amt
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.gross_trade_amt = {}
 
 -- Size: Gross Trade Amt
@@ -1726,12 +1775,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.gross_trade_amt.dissect = function(bu
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.gross_trade_amt.translate(raw)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.gross_trade_amt, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.gross_trade_amt, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Id Source
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.id_source = {}
 
 -- Size: Id Source
@@ -1774,12 +1825,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.id_source.dissect = function(buffer, 
     display = "Id Source: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.id_source, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Large Size
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.large_size = {}
 
 -- Size: Large Size
@@ -1800,12 +1853,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.large_size.dissect = function(buffer,
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.large_size.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.large_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.large_size, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.large_size, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Corresponds to LastPx (31) in Bats FIX. Price of this fill.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.last_px = {}
 
 -- Size: Last Px
@@ -1832,12 +1887,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.last_px.dissect = function(buffer, of
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_px.translate(raw)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_px, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Received Sequence Number
+-- ***********************************************************************
+-- Last Received Sequence Number: Last inbound (Participant to Bats) message se- quence number
+-- processed by Bats.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.last_received_sequence_number = {}
 
 -- Size: Last Received Sequence Number
@@ -1858,12 +1916,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.last_received_sequence_number.dissect
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_received_sequence_number.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_received_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_received_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_received_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Last Shares
+-- ***********************************************************************
+-- Last Shares: Corresponds to LastShares (32) in Bats FIX. Executed share quantity. If the
+-- LargeSize op- tional field is specified, that value holds pre- cedance over this field.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.last_shares = {}
 
 -- Size: Last Shares
@@ -1884,12 +1945,17 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.last_shares.dissect = function(buffer
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_shares.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_shares, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted, or the reason for the rejection. A = Login Accepted N = Not
+-- authorized (invalid user- name/password) D = Session is disabled B = Session in use S = Invalid
+-- session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid
+-- return bitfield in login message M = Invalid Login Request message structure
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_status = {}
 
 -- Size: Login Response Status
@@ -1953,12 +2019,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_status.dissect = funct
     display = "Login Response Status: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Text
+-- ***********************************************************************
+-- Login Response Text: Human-readable text with additional informa- tion about the reason for
+-- rejection. For suc- cessful logins, this is empty. ASCII NUL (0x00) filled on the right, if
+-- necessary.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_text = {}
 
 -- Size: Login Response Text
@@ -1997,12 +2067,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_text.dissect = functio
     display = "Login Response Text: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_text, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_text, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: The reason why the Logout message was sent. U = User Requested E = End of Day A =
+-- Administrative ! = Protocol Violation
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason = {}
 
 -- Size: Logout Reason
@@ -2051,12 +2124,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason.dissect = function(buff
     display = "Logout Reason: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason Text
+-- ***********************************************************************
+-- Logout Reason Text: Human-readable text with additional informa- tion about the reason for
+-- logout. Particularly useful if LogoutReason = ! (Protocol Viola- tion).
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason_text = {}
 
 -- Size: Logout Reason Text
@@ -2095,12 +2171,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason_text.dissect = function
     display = "Logout Reason Text: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason_text, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.match_type = {}
 
 -- Size: Match Type
@@ -2127,12 +2205,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.match_type.dissect = function(buffer,
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.match_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.match_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.match_type, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Unit
+-- ***********************************************************************
+-- Matching Unit: The matching unit which created this message. Only populated on sequenced,
+-- non-session level messages sent from Cboe to the Member; 0 for inbound and all session level
+-- messages.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.matching_unit = {}
 
 -- Size: Matching Unit
@@ -2153,12 +2235,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.matching_unit.dissect = function(buff
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.matching_unit.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.matching_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.matching_unit, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.matching_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Number of bytes for the message, including this field but not including the two
+-- bytes of the StartOfMessage field.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.message_length = {}
 
 -- Size: Message Length
@@ -2179,12 +2264,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.message_length.dissect = function(buf
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_length.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Return message type for which the bitfields are being specified (e.g., 0x30 for a
+-- Trade Cap- ture Report Acknowledgment V2 mes- sage)
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.message_type = {}
 
 -- Size: Message Type
@@ -2254,12 +2342,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.message_type.dissect = function(buffe
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- No Quote Entries
+-- ***********************************************************************
+-- No Quote Entries: Mandatory. Corresponds to NoQuoteEntries- Text (295) in Bats FIX. Indicates the
+-- number of repeating groups to fol- low. Currently, can be 0 or 1. 0 - Cancel all symbols 1 -
+-- Cancel quote for the specified symbol
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.no_quote_entries = {}
 
 -- Size: No Quote Entries
@@ -2280,12 +2372,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.no_quote_entries.dissect = function(b
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_quote_entries.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_quote_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_quote_entries, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_quote_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Sides
+-- ***********************************************************************
+-- No Sides: Corresponds to NoSides (552) in Bats FIX. Indicates the number of repeating groups to
+-- fol- low. Currently, can be 1 or 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.no_sides = {}
 
 -- Size: No Sides
@@ -2306,12 +2401,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.no_sides.dissect = function(buffer, o
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_sides.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_sides.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_sides, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_sides, range, value, display)
 
   return offset + length, value
 end
 
--- No Unspecified Unit Replay
+-- ***********************************************************************
+-- No Unspecified Unit Replay: Echoed back from the original Login Request V2 message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.no_unspecified_unit_replay = {}
 
 -- Size: No Unspecified Unit Replay
@@ -2332,12 +2429,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.no_unspecified_unit_replay.dissect = 
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_unspecified_unit_replay.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.no_unspecified_unit_replay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_unspecified_unit_replay, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.no_unspecified_unit_replay, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Param Groups
+-- ***********************************************************************
+-- Number Of Param Groups: A number, n (possibly 0), of parameter groups to follow.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_param_groups = {}
 
 -- Size: Number Of Param Groups
@@ -2358,12 +2457,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_param_groups.dissect = func
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_param_groups.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_param_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_param_groups, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_param_groups, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quote Cancel V 2 Bitfields
+-- ***********************************************************************
+-- Number Of Quote Cancel V 2 Bitfields: Number of bitfields that follow; the fields they gate are
+-- appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_cancel_v_2_bitfields = {}
 
 -- Size: Number Of Quote Cancel V 2 Bitfields
@@ -2384,12 +2486,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_cancel_v_2_bitfields.
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_cancel_v_2_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_cancel_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_quote_cancel_v_2_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_quote_cancel_v_2_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quote V 2 Bitfields
+-- ***********************************************************************
+-- Number Of Quote V 2 Bitfields: Number of bitfields that follow; the fields they gate are
+-- appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_v_2_bitfields = {}
 
 -- Size: Number Of Quote V 2 Bitfields
@@ -2410,12 +2515,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_v_2_bitfields.dissect
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_v_2_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_quote_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_quote_v_2_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_quote_v_2_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Return Bitfields
+-- ***********************************************************************
+-- Number Of Return Bitfields: Number of bitfields that follow; the fields they gate are appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_return_bitfields = {}
 
 -- Size: Number Of Return Bitfields
@@ -2436,12 +2543,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_return_bitfields.dissect = 
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_return_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_return_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_return_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_return_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trade Capture Confirm V 2 Bitfields
+-- ***********************************************************************
+-- Number Of Trade Capture Confirm V 2 Bitfields: Number of bitfields that follow; the fields they
+-- gate are appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_confirm_v_2_bitfields = {}
 
 -- Size: Number Of Trade Capture Confirm V 2 Bitfields
@@ -2462,12 +2572,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_confirm_v_2_b
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_confirm_v_2_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_confirm_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_confirm_v_2_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_confirm_v_2_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trade Capture Report Acknowledgment V 2 Bitfields
+-- ***********************************************************************
+-- Number Of Trade Capture Report Acknowledgment V 2 Bitfields: Number of bitfields that follow; the
+-- fields they gate are appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_acknowledgment_v_2_bitfields = {}
 
 -- Size: Number Of Trade Capture Report Acknowledgment V 2 Bitfields
@@ -2488,12 +2601,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_acknow
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_acknowledgment_v_2_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_acknowledgment_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_report_acknowledgment_v_2_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_report_acknowledgment_v_2_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trade Capture Report V 2 Bitfields
+-- ***********************************************************************
+-- Number Of Trade Capture Report V 2 Bitfields: Number of bitfields that follow; the fields they
+-- gate are appended.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_v_2_bitfields = {}
 
 -- Size: Number Of Trade Capture Report V 2 Bitfields
@@ -2514,12 +2630,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_v_2_bi
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_v_2_bitfields.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_trade_capture_report_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_report_v_2_bitfields, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_trade_capture_report_v_2_bitfields, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Units
+-- ***********************************************************************
+-- Number Of Units: A number, n, of unit/sequence pairs to follow, one per unit. A pair for every
+-- unit will be sent, even if no messages have been sent to this port today. For unsuccessful
+-- logins, this will be 0.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_units = {}
 
 -- Size: Number Of Units
@@ -2540,12 +2660,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_units.dissect = function(bu
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_units.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.number_of_units.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_units, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.number_of_units, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Px
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_px = {}
 
 -- Size: Offer Px
@@ -2572,12 +2694,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_px.dissect = function(buffer, o
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_px.translate(raw)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.offer_px, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Size
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_size = {}
 
 -- Size: Offer Size
@@ -2598,12 +2722,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_size.dissect = function(buffer,
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_size.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.offer_size, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Category
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.order_category = {}
 
 -- Size: Order Category
@@ -2629,12 +2755,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.order_category.dissect = function(buf
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.order_category.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.order_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.order_category, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.order_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.order_qty = {}
 
 -- Size: Order Qty
@@ -2655,12 +2783,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.order_qty.dissect = function(buffer, 
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.order_qty.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.order_qty, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Param Group Length
+-- ***********************************************************************
+-- Param Group Length: Number of bytes for the parameter group, in- cluding this field.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_length = {}
 
 -- Size: Param Group Length
@@ -2681,12 +2811,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_length.dissect = function
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_length.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_length, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_length, range, value, display)
 
   return offset + length, value
 end
 
--- Param Group Type
+-- ***********************************************************************
+-- Param Group Type: 0x80 = Unit Sequences, 0x81 = Return Bitfields
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_type = {}
 
 -- Size: Param Group Type
@@ -2707,12 +2839,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_type.dissect = function(b
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_type, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id
+-- ***********************************************************************
+-- Party Id: Corresponds to PartyID (448) in Bats FIX. The end-client responsible for the trade.
+-- Must be an identifier (4 uppercase letters) known to Bats.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.party_id = {}
 
 -- Size: Party Id
@@ -2751,12 +2886,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.party_id.dissect = function(buffer, o
     display = "Party Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Role
+-- ***********************************************************************
+-- Party Role: Corresponds to PartyRole (452) in Bats FIX. Contains the PartyRole specified on this
+-- leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 =
+-- EnteringFirm (the party reporting the trade)
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.party_role = {}
 
 -- Size: Party Role
@@ -2792,12 +2931,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.party_role.dissect = function(buffer,
     display = "Party Role: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_role, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_role, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Bats.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.password = {}
 
 -- Size: Password
@@ -2836,12 +2977,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.password.dissect = function(buffer, o
     display = "Password: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Formation
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.price_formation = {}
 
 -- Size: Price Formation
@@ -2877,12 +3020,18 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.price_formation.dissect = function(bu
     display = "Price Formation: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.price_formation, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.price_formation, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Corresponds to QuoteID (117) in Bats FIX. Mandatory unique ID chosen by client for a
+-- Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except
+-- for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use.
+-- Note: Bats only enforces the uniqueness of QuoteID values among currently live quotes. However,
+-- we strongly recommend that you keep your QuoteID values day unique.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_id = {}
 
 -- Size: Quote Id
@@ -2921,12 +3070,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_id.dissect = function(buffer, o
     display = "Quote Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 60) for a
+-- list of possible reasons.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.reason = {}
 
 -- Size: Reason
@@ -2972,12 +3124,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.reason.dissect = function(buffer, off
     display = "Reason: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.reason, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for Bats’ internal use.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2998,12 +3152,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.reserved_1.dissect = function(buffer,
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Return Bitfield
+-- ***********************************************************************
+-- Return Bitfield: Bitfield identifying fields to return.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfield = {}
 
 -- Size: Return Bitfield
@@ -3024,12 +3180,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfield.dissect = function(bu
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfield.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfield, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfield, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rpt Time
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.rpt_time = {}
 
 -- Size: Rpt Time
@@ -3050,12 +3208,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.rpt_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secondary Trd Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.secondary_trd_type = {}
 
 -- Size: Secondary Trd Type
@@ -3076,12 +3236,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.secondary_trd_type.dissect = function
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.secondary_trd_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.secondary_trd_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.secondary_trd_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.secondary_trd_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Exchange
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.security_exchange = {}
 
 -- Size: Security Exchange
@@ -3120,12 +3282,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.security_exchange.dissect = function(
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.security_id = {}
 
 -- Size: Security Id
@@ -3164,12 +3328,16 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.security_id.dissect = function(buffer
     display = "Security Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number for this message. Cboe-to-Member messages sequenced
+-- distinctly per matching unit; Member-to-Cboe sequenced across all matching units with a single
+-- stream.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.sequence_number = {}
 
 -- Size: Sequence Number
@@ -3190,12 +3358,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.sequence_number.dissect = function(bu
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.sequence_number.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: Session Sub ID supplied by Bats.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -3234,12 +3404,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.session_sub_id.dissect = function(buf
     display = "Session Sub Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Corresponds to Side (54) in Bats FIX. 1 = Buy 2 = Sell 8 = Cross
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.side = {}
 
 -- Size: Side
@@ -3285,12 +3457,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.side.dissect = function(buffer, offse
     display = "Side: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: BA BA (47802). Two initial bytes present to aid in message reassembly for
+-- network capture purposes.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.start_of_message = {}
 
 -- Size: Start Of Message
@@ -3311,12 +3486,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.start_of_message.dissect = function(b
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.start_of_message.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Indicates the acceptance or otherwise of a Quote or QuoteCancel message. 0 = Accepted in
+-- response to a Quote message 1 = Cancelled in response to a QuoteCancel message
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.status = {}
 
 -- Size: Status
@@ -3359,12 +3537,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.status.dissect = function(buffer, off
     display = "Status: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.status, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.symbol = {}
 
 -- Size: Symbol
@@ -3403,12 +3583,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.symbol.dissect = function(buffer, off
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Human readable text with more information about the reject reason.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.text = {}
 
 -- Size: Text
@@ -3447,12 +3629,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.text.dissect = function(buffer, offse
     display = "Text: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_id = {}
 
 -- Size: Trade Id
@@ -3473,12 +3657,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_id.dissect = function(buffer, o
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_id.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price Condition
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_price_condition = {}
 
 -- Size: Trade Price Condition
@@ -3505,12 +3691,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_price_condition.dissect = funct
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_price_condition.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_price_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_price_condition, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_price_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Publish Indicator
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_publish_indicator = {}
 
 -- Size: Trade Publish Indicator
@@ -3537,12 +3725,19 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_publish_indicator.dissect = fun
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_publish_indicator.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_publish_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_publish_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_publish_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report Id
+-- ***********************************************************************
+-- Trade Report Id: Corresponds to TradeReportID (571) in Bats FIX. Day-unique ID chosen by client.
+-- 20 characters or less. Characters in ASCII range 33–126 are allowed, except for comma, semi-
+-- colon, and pipe. If the TradeReportID matches a live trade report (one that has been acked, but
+-- not confirmed or declined), it will be rejected as duplicate. Note: Bats only enforces the
+-- uniqueness of TradeReportID values among currently live trade reports. However, we strongly rec-
+-- ommend that you keep your TradeReportID values day unique.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_id = {}
 
 -- Size: Trade Report Id
@@ -3581,12 +3776,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_id.dissect = function(bu
     display = "Trade Report Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Report Ref Id
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_ref_id = {}
 
 -- Size: Trade Report Ref Id
@@ -3625,12 +3822,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_ref_id.dissect = functio
     display = "Trade Report Ref Id: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_ref_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_ref_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Report Trans Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_trans_type = {}
 
 -- Size: Trade Report Trans Type
@@ -3658,12 +3857,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_trans_type.dissect = fun
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_trans_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_trans_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_trans_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Report Type Return
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_type_return = {}
 
 -- Size: Trade Report Type Return
@@ -3684,12 +3885,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_type_return.dissect = fu
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_type_return.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_type_return.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_type_return, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_type_return, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Time
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_time = {}
 
 -- Size: Trade Time
@@ -3710,12 +3913,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Sub Id
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -3747,12 +3952,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trading_session_sub_id.dissect = func
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trading_session_sub_id.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Category
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_category = {}
 
 -- Size: Transaction Category
@@ -3798,12 +4005,15 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_category.dissect = functi
     display = "Transaction Category: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the event occurred in the Bats match- ing engine (not the time the
+-- message was sent).
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_time = {}
 
 -- Size: Transaction Time
@@ -3824,12 +4034,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Sub Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_sub_type = {}
 
 -- Size: Trd Sub Type
@@ -3850,12 +4062,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_sub_type.dissect = function(buffe
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_sub_type.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_sub_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Number
+-- ***********************************************************************
+-- Unit Number: A unit number.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_number = {}
 
 -- Size: Unit Number
@@ -3876,12 +4090,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_number.dissect = function(buffer
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_number.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_number, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_number, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Sequence
+-- ***********************************************************************
+-- Unit Sequence: Highest available Bats to Participant sequence number for the unit.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequence = {}
 
 -- Size: Unit Sequence
@@ -3902,12 +4118,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequence.dissect = function(buff
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequence.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_sequence, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Bats.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.username = {}
 
 -- Size: Username
@@ -3946,12 +4164,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.username.dissect = function(buffer, o
     display = "Username: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Venue Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.venue_type = {}
 
 -- Size: Venue Type
@@ -4006,12 +4226,14 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.venue_type.dissect = function(buffer,
     display = "Venue Type: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.venue_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.venue_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Waiver Type
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.waiver_type = {}
 
 -- Size: Waiver Type
@@ -4060,7 +4282,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.waiver_type.dissect = function(buffer
     display = "Waiver Type: No Value"
   end
 
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.waiver_type, range, value, display)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.waiver_type, range, value, display)
 
   return offset + length, value
 end
@@ -4070,7 +4292,9 @@ end
 -- Dissect Cboe CboeEurope TradeReporting Boe 2.0.15
 -----------------------------------------------------------------------
 
--- Quote Reject V 2 Return Bitfield 14
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 14: BitSet QuoteRejectV2 byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 14
@@ -4123,28 +4347,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_cfi_code, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_maturity_date, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_leg_strike_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_8, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_16, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_32, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_64, range, value)
 
   -- Quote Reject V 2 Return Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 14
@@ -4153,7 +4377,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.bits(range, value, packet, element)
@@ -4162,7 +4386,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_14.d
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 13
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 13: BitSet QuoteRejectV2 byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 13
@@ -4215,28 +4441,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_cum_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_order_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_cum_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_avg_px, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_day_avg_px, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_pending_status, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_drill_thru_protection, range, value)
 
   -- Quote Reject V 2 Return Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 13
@@ -4245,7 +4471,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.bits(range, value, packet, element)
@@ -4254,7 +4480,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_13.d
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 12
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 12: BitSet QuoteRejectV2 byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 12
@@ -4307,28 +4535,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_cti_code, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_manual_order_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_operator_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_trade_date, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_variance_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_variance_size, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_orig_symbol_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 12
@@ -4337,7 +4565,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.bits(range, value, packet, element)
@@ -4346,7 +4574,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_12.d
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 11
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 11: BitSet QuoteRejectV2 byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 11
@@ -4399,28 +4629,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_client_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_investor_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_executor_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_order_origination, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_algorithmic_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_deferral_reason, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_investor_qualified_role, range, value)
 
   -- Quote Reject V 2 Return Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 11
@@ -4429,7 +4659,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.bits(range, value, packet, element)
@@ -4438,7 +4668,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_11.d
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 10
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 10: BitSet QuoteRejectV2 byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 10
@@ -4491,28 +4723,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_cross_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_alloc_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_give_up_firm_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_routing_firm_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_waiver_type, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_price_formation, range, value)
 
   -- Quote Reject V 2 Return Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 10
@@ -4521,7 +4753,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.bits(range, value, packet, element)
@@ -4530,7 +4762,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_10.d
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 9
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 9: BitSet QuoteRejectV2 byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 9
@@ -4583,28 +4817,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_marketing_fee_code, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_target_party_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_auction_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_order_category, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_liquidity_provision, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cmta_number, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cross_type, range, value)
 
   -- Quote Reject V 2 Return Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 9
@@ -4613,7 +4847,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.bits(range, value, packet, element)
@@ -4622,7 +4856,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_9.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 8
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 8: BitSet QuoteRejectV2 byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 8
@@ -4675,28 +4911,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_fee_code, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_echo_text, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_stop_px, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_routing_inst, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_rout_strategy, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_route_delivery_method, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_ex_destination, range, value)
 
   -- Quote Reject V 2 Return Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 8
@@ -4705,7 +4941,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.bits(range, value, packet, element)
@@ -4714,7 +4950,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_8.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 7
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 7: BitSet QuoteRejectV2 byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 7
@@ -4767,28 +5005,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_trade_report_type_return, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_text, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_bid, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_offer, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_large_size, range, value)
 
   -- Quote Reject V 2 Return Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 7
@@ -4797,7 +5035,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.bits(range, value, packet, element)
@@ -4806,7 +5044,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_7.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 6
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 6: BitSet QuoteRejectV2 byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 6
@@ -4859,28 +5099,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_secondary_order_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Ccp: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_ccp, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_ccp, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_contra_capacity, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_attributed_order, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_ext_exec_inst, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_bulk_order_ids, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Quote Reject V 2 Return Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 6
@@ -4889,7 +5129,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.bits(range, value, packet, element)
@@ -4898,7 +5138,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_6.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 5
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 5: BitSet QuoteRejectV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 5
@@ -4951,28 +5193,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_leaves_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_last_shares, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_last_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_display_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_working_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 5
@@ -4981,7 +5223,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.bits(range, value, packet, element)
@@ -4990,7 +5232,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_5.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 4
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 4: BitSet QuoteRejectV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 4
@@ -5043,28 +5287,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_maturity_date, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_strike_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_put_or_call, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_open_close, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_corrected_size, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_party_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 4
@@ -5073,7 +5317,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.bits(range, value, packet, element)
@@ -5082,7 +5326,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_4.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 3
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 3: BitSet QuoteRejectV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 3
@@ -5135,28 +5381,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_account, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_clearing_firm, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_clearing_account, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_display_indicator, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_max_floor, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_discretion_amount, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_order_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 3
@@ -5165,7 +5411,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.bits(range, value, packet, element)
@@ -5174,7 +5420,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_3.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 2
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 2: BitSet QuoteRejectV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 2
@@ -5227,28 +5475,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_symbol, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_symbol_sfx, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_currency, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_id_source, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_security_id, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_security_exchange, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_capacity, range, value)
 
   -- Quote Reject V 2 Return Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 2
@@ -5257,7 +5505,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.bits(range, value, packet, element)
@@ -5266,7 +5514,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_2.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Return Bitfield 1
+-- ***********************************************************************
+-- Quote Reject V 2 Return Bitfield 1: BitSet QuoteRejectV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1 = {}
 
 -- Size: Quote Reject V 2 Return Bitfield 1
@@ -5319,28 +5569,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Quote Reject V 2 Return Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_side, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_peg_difference, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_price, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_exec_inst, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_ord_type, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_time_in_force, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_min_qty, range, value)
 
   -- Quote Reject V 2 Return Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Quote Reject V 2 Return Bitfield 1
@@ -5349,7 +5599,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_return_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.bits(range, value, packet, element)
@@ -5358,7 +5608,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_return_bitfield_1.di
   return offset + size, value
 end
 
--- Quote Reject V 2 Message
+-- ***********************************************************************
+-- Quote Reject V 2 Message: Quote Reject V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_message = {}
 
 -- Read runtime size of: Quote Reject V 2 Message
@@ -5662,11 +5914,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_reject_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_message.fields(buffer, offset, packet, parent, size_of_quote_reject_v_2_message)
-    parent:set_len(size_of_quote_reject_v_2_message)
+    tree.set_len(parent, size_of_quote_reject_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5677,7 +5929,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_reject_v_2_message.dissect = fu
   end
 end
 
--- Quote Status V 2 Return Bitfield 14
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 14: BitSet QuoteStatusV2 byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 14
@@ -5730,28 +5984,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_cfi_code, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_maturity_date, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_leg_strike_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_8, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_16, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_32, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_64, range, value)
 
   -- Quote Status V 2 Return Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 14
@@ -5760,7 +6014,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.bits(range, value, packet, element)
@@ -5769,7 +6023,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_14.d
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 13
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 13: BitSet QuoteStatusV2 byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 13
@@ -5822,28 +6078,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_cum_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_order_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_cum_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_avg_px, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_day_avg_px, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_pending_status, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_drill_thru_protection, range, value)
 
   -- Quote Status V 2 Return Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 13
@@ -5852,7 +6108,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.bits(range, value, packet, element)
@@ -5861,7 +6117,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_13.d
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 12
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 12: BitSet QuoteStatusV2 byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 12
@@ -5914,28 +6172,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_cti_code, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_manual_order_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_operator_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_trade_date, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_variance_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_variance_size, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_orig_symbol_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 12
@@ -5944,7 +6202,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.bits(range, value, packet, element)
@@ -5953,7 +6211,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_12.d
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 11
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 11: BitSet QuoteStatusV2 byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 11
@@ -6006,28 +6266,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_client_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_investor_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_executor_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_order_origination, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_algorithmic_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_deferral_reason, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_investor_qualified_role, range, value)
 
   -- Quote Status V 2 Return Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 11
@@ -6036,7 +6296,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.bits(range, value, packet, element)
@@ -6045,7 +6305,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_11.d
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 10
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 10: BitSet QuoteStatusV2 byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 10
@@ -6098,28 +6360,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_cross_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_alloc_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_give_up_firm_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_routing_firm_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_waiver_type, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_price_formation, range, value)
 
   -- Quote Status V 2 Return Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 10
@@ -6128,7 +6390,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.bits(range, value, packet, element)
@@ -6137,7 +6399,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_10.d
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 9
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 9: BitSet QuoteStatusV2 byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 9
@@ -6190,28 +6454,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_marketing_fee_code, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_target_party_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_auction_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_order_category, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_liquidity_provision, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cmta_number, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cross_type, range, value)
 
   -- Quote Status V 2 Return Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 9
@@ -6220,7 +6484,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.bits(range, value, packet, element)
@@ -6229,7 +6493,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_9.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 8
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 8: BitSet QuoteStatusV2 byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 8
@@ -6282,28 +6548,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_fee_code, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_echo_text, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_stop_px, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_routing_inst, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_rout_strategy, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_route_delivery_method, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_ex_destination, range, value)
 
   -- Quote Status V 2 Return Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 8
@@ -6312,7 +6578,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.bits(range, value, packet, element)
@@ -6321,7 +6587,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_8.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 7
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 7: BitSet QuoteStatusV2 byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 7
@@ -6374,28 +6642,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_trade_report_type_return, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_text, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_bid, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_offer, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_large_size, range, value)
 
   -- Quote Status V 2 Return Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 7
@@ -6404,7 +6672,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.bits(range, value, packet, element)
@@ -6413,7 +6681,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_7.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 6
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 6: BitSet QuoteStatusV2 byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 6
@@ -6466,28 +6736,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_secondary_order_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Ccp: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_ccp, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_ccp, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_contra_capacity, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_attributed_order, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_ext_exec_inst, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_bulk_order_ids, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Quote Status V 2 Return Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 6
@@ -6496,7 +6766,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.bits(range, value, packet, element)
@@ -6505,7 +6775,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_6.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 5
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 5: BitSet QuoteStatusV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 5
@@ -6558,28 +6830,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_leaves_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_last_shares, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_last_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_display_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_working_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 5
@@ -6588,7 +6860,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.bits(range, value, packet, element)
@@ -6597,7 +6869,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_5.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 4
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 4: BitSet QuoteStatusV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 4
@@ -6650,28 +6924,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_maturity_date, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_strike_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_put_or_call, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_open_close, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_corrected_size, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_party_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 4
@@ -6680,7 +6954,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.bits(range, value, packet, element)
@@ -6689,7 +6963,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_4.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 3
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 3: BitSet QuoteStatusV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 3
@@ -6742,28 +7018,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_account, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_clearing_firm, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_clearing_account, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_display_indicator, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_max_floor, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_discretion_amount, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_order_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 3
@@ -6772,7 +7048,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.bits(range, value, packet, element)
@@ -6781,7 +7057,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_3.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 2
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 2: BitSet QuoteStatusV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 2
@@ -6834,28 +7112,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_symbol, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_symbol_sfx, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_currency, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_id_source, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_security_id, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_security_exchange, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_capacity, range, value)
 
   -- Quote Status V 2 Return Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 2
@@ -6864,7 +7142,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.bits(range, value, packet, element)
@@ -6873,7 +7151,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_2.di
   return offset + size, value
 end
 
--- Quote Status V 2 Return Bitfield 1
+-- ***********************************************************************
+-- Quote Status V 2 Return Bitfield 1: BitSet QuoteStatusV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1 = {}
 
 -- Size: Quote Status V 2 Return Bitfield 1
@@ -6926,28 +7206,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Quote Status V 2 Return Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_side, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_peg_difference, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_price, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_exec_inst, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_ord_type, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_time_in_force, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_min_qty, range, value)
 
   -- Quote Status V 2 Return Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Quote Status V 2 Return Bitfield 1
@@ -6956,7 +7236,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.di
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_return_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.bits(range, value, packet, element)
@@ -6965,7 +7245,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_return_bitfield_1.di
   return offset + size, value
 end
 
--- Quote Status V 2 Message
+-- ***********************************************************************
+-- Quote Status V 2 Message: Quote Status V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_message = {}
 
 -- Read runtime size of: Quote Status V 2 Message
@@ -7266,11 +7548,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_status_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_message.fields(buffer, offset, packet, parent, size_of_quote_status_v_2_message)
-    parent:set_len(size_of_quote_status_v_2_message)
+    tree.set_len(parent, size_of_quote_status_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7281,7 +7563,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_status_v_2_message.dissect = fu
   end
 end
 
--- Trade Capture Report Decline V 2 Trd Cap Ack Side Grp
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_cap_ack_side_grp = {}
 
 -- Size of Trade Capture Report Decline V 2 Trd Cap Ack Side Grp: not written, it needs Number Of Return Bitfields, Trade Capture Report Decline V 2 Return Bitfield 1, Trade Capture Report Decline V 2 Return Bitfield 2, Trade Capture Report Decline V 2 Return Bitfield 3, Trade Capture Report Decline V 2 Return Bitfield 4, Trade Capture Report Decline V 2 Return Bitfield 6 passed down from Trade Capture Report Decline V 2 Message
@@ -7297,8 +7581,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_
 
   -- Implicit Trade Capture Report Decline V 2 Trd Cap Ack Side Grp Index
   if trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index, trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index, trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Runtime optional field: Side
@@ -7353,12 +7637,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_cap_ack_side_grp.dissect = function(buffer, offset, packet, parent, trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index, number_of_return_bitfields, trade_capture_report_decline_v_2_return_bitfield_1, trade_capture_report_decline_v_2_return_bitfield_2, trade_capture_report_decline_v_2_return_bitfield_3, trade_capture_report_decline_v_2_return_bitfield_4, trade_capture_report_decline_v_2_return_bitfield_6)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_cap_ack_side_grp.fields(buffer, offset, packet, parent, trade_capture_report_decline_v_2_trd_cap_ack_side_grp_index, number_of_return_bitfields, trade_capture_report_decline_v_2_return_bitfield_1, trade_capture_report_decline_v_2_return_bitfield_2, trade_capture_report_decline_v_2_return_bitfield_3, trade_capture_report_decline_v_2_return_bitfield_4, trade_capture_report_decline_v_2_return_bitfield_6)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_cap_ack_side_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7367,7 +7651,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_trd_
   end
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 14
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 14: BitSet TradeCaptureReportDeclineV2 byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_14 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 14
@@ -7420,28 +7706,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_cfi_code, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_maturity_date, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_leg_strike_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_8, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_16, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_32, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_64, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 14
@@ -7450,7 +7736,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_14.bits(range, value, packet, element)
@@ -7459,7 +7745,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 13
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 13: BitSet TradeCaptureReportDeclineV2 byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_13 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 13
@@ -7512,28 +7800,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_cum_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_order_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_cum_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_avg_px, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_day_avg_px, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_pending_status, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_drill_thru_protection, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 13
@@ -7542,7 +7830,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_13.bits(range, value, packet, element)
@@ -7551,7 +7839,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 12
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 12: BitSet TradeCaptureReportDeclineV2 byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_12 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 12
@@ -7604,28 +7894,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_cti_code, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_manual_order_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_operator_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_trade_date, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_variance_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_variance_size, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_orig_symbol_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 12
@@ -7634,7 +7924,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_12.bits(range, value, packet, element)
@@ -7643,7 +7933,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 11
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 11: BitSet TradeCaptureReportDeclineV2 byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_11 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 11
@@ -7696,28 +7988,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_client_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_investor_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_executor_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_order_origination, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_algorithmic_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_deferral_reason, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_investor_qualified_role, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 11
@@ -7726,7 +8018,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_11.bits(range, value, packet, element)
@@ -7735,7 +8027,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 10
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 10: BitSet TradeCaptureReportDeclineV2 byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_10 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 10
@@ -7788,28 +8082,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_cross_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_alloc_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_give_up_firm_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_routing_firm_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_waiver_type, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_price_formation, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 10
@@ -7818,7 +8112,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_10.bits(range, value, packet, element)
@@ -7827,7 +8121,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 9
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 9: BitSet TradeCaptureReportDeclineV2 byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_9 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 9
@@ -7880,28 +8176,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_marketing_fee_code, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_target_party_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_auction_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_order_category, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_liquidity_provision, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cmta_number, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cross_type, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 9
@@ -7910,7 +8206,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_9.bits(range, value, packet, element)
@@ -7919,7 +8215,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 8
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 8: BitSet TradeCaptureReportDeclineV2 byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_8 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 8
@@ -7972,28 +8270,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_fee_code, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_echo_text, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_stop_px, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_routing_inst, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_rout_strategy, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_route_delivery_method, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_ex_destination, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 8
@@ -8002,7 +8300,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_8.bits(range, value, packet, element)
@@ -8011,7 +8309,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 7
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 7: BitSet TradeCaptureReportDeclineV2 byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_7 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 7
@@ -8064,28 +8364,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_trade_report_type_return, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_text, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_bid, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_offer, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_large_size, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 7
@@ -8094,7 +8394,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_7.bits(range, value, packet, element)
@@ -8103,7 +8403,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 6
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 6: BitSet TradeCaptureReportDeclineV2 byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_6 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 6
@@ -8156,28 +8458,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_secondary_order_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Ccp: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_ccp, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_ccp, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_contra_capacity, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_attributed_order, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_ext_exec_inst, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_bulk_order_ids, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 6
@@ -8186,7 +8488,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_6.bits(range, value, packet, element)
@@ -8195,7 +8497,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 5
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 5: BitSet TradeCaptureReportDeclineV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_5 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 5
@@ -8248,28 +8552,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_leaves_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_last_shares, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_last_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_display_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_working_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 5
@@ -8278,7 +8582,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_5.bits(range, value, packet, element)
@@ -8287,7 +8591,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 4
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 4: BitSet TradeCaptureReportDeclineV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_4 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 4
@@ -8340,28 +8646,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_maturity_date, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_strike_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_put_or_call, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_open_close, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_corrected_size, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_party_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 4
@@ -8370,7 +8676,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_4.bits(range, value, packet, element)
@@ -8379,7 +8685,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 3
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 3: BitSet TradeCaptureReportDeclineV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_3 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 3
@@ -8432,28 +8740,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_account, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_clearing_firm, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_clearing_account, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_display_indicator, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_max_floor, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_discretion_amount, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_order_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 3
@@ -8462,7 +8770,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_3.bits(range, value, packet, element)
@@ -8471,7 +8779,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 2
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 2: BitSet TradeCaptureReportDeclineV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_2 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 2
@@ -8524,28 +8834,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_symbol, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_symbol_sfx, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_currency, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_id_source, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_security_id, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_security_exchange, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_capacity, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 2
@@ -8554,7 +8864,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_2.bits(range, value, packet, element)
@@ -8563,7 +8873,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Return Bitfield 1
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Return Bitfield 1: BitSet TradeCaptureReportDeclineV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_1 = {}
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 1
@@ -8616,28 +8928,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_side, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_peg_difference, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_price, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_exec_inst, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_ord_type, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_time_in_force, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_min_qty, range, value)
 
   -- Trade Capture Report Decline V 2 Return Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Trade Capture Report Decline V 2 Return Bitfield 1
@@ -8646,7 +8958,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_return_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_return_bitfield_1.bits(range, value, packet, element)
@@ -8655,7 +8967,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- Trade Capture Report Decline V 2 Message
+-- ***********************************************************************
+-- Trade Capture Report Decline V 2 Message: Trade Capture Report Decline V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_message = {}
 
 -- Read runtime size of: Trade Capture Report Decline V 2 Message
@@ -9039,11 +9353,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_mess
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_decline_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_capture_report_decline_v_2_message)
-    parent:set_len(size_of_trade_capture_report_decline_v_2_message)
+    tree.set_len(parent, size_of_trade_capture_report_decline_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9054,7 +9368,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_decline_v_2_mess
   end
 end
 
--- Trade Capture Confirm V 2 Trd Cap Ack Side Grp
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack_side_grp = {}
 
 -- Size of Trade Capture Confirm V 2 Trd Cap Ack Side Grp: not written, it needs Number Of Trade Capture Confirm V 2 Bitfields, Trade Capture Confirm V 2 Bitfield 1, Trade Capture Confirm V 2 Bitfield 2, Trade Capture Confirm V 2 Bitfield 3, Trade Capture Confirm V 2 Bitfield 4, Trade Capture Confirm V 2 Bitfield 6 passed down from Trade Capture Confirm V 2 Message
@@ -9070,8 +9386,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack
 
   -- Implicit Trade Capture Confirm V 2 Trd Cap Ack Side Grp Index
   if trade_capture_confirm_v_2_trd_cap_ack_side_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_trd_cap_ack_side_grp_index, trade_capture_confirm_v_2_trd_cap_ack_side_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_trd_cap_ack_side_grp_index, trade_capture_confirm_v_2_trd_cap_ack_side_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Runtime optional field: Side
@@ -9135,12 +9451,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack_side_grp.dissect = function(buffer, offset, packet, parent, trade_capture_confirm_v_2_trd_cap_ack_side_grp_index, number_of_trade_capture_confirm_v_2_bitfields, trade_capture_confirm_v_2_bitfield_1, trade_capture_confirm_v_2_bitfield_2, trade_capture_confirm_v_2_bitfield_3, trade_capture_confirm_v_2_bitfield_4, trade_capture_confirm_v_2_bitfield_6)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack_side_grp.fields(buffer, offset, packet, parent, trade_capture_confirm_v_2_trd_cap_ack_side_grp_index, number_of_trade_capture_confirm_v_2_bitfields, trade_capture_confirm_v_2_bitfield_1, trade_capture_confirm_v_2_bitfield_2, trade_capture_confirm_v_2_bitfield_3, trade_capture_confirm_v_2_bitfield_4, trade_capture_confirm_v_2_bitfield_6)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack_side_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9149,7 +9465,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_trd_cap_ack
   end
 end
 
--- Trade Capture Confirm V 2 Bitfield 14
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 14: BitSet TradeCaptureConfirmV2 byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 14
@@ -9202,28 +9520,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_cfi_code, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_maturity_date, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_leg_strike_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_8, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_16, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_32, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_64, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 14
@@ -9232,7 +9550,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14.bits(range, value, packet, element)
@@ -9241,7 +9559,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_14
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 13
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 13: BitSet TradeCaptureConfirmV2 byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 13
@@ -9294,28 +9614,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_cum_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_order_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_cum_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_avg_px, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_day_avg_px, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_pending_status, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_drill_thru_protection, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 13
@@ -9324,7 +9644,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13.bits(range, value, packet, element)
@@ -9333,7 +9653,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_13
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 12
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 12: BitSet TradeCaptureConfirmV2 byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 12
@@ -9386,28 +9708,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_cti_code, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_manual_order_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_operator_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_trade_date, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_variance_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_variance_size, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_orig_symbol_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 12
@@ -9416,7 +9738,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12.bits(range, value, packet, element)
@@ -9425,7 +9747,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_12
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 11
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 11: BitSet TradeCaptureConfirmV2 byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 11
@@ -9478,28 +9802,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_client_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_investor_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_executor_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_order_origination, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_algorithmic_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_deferral_reason, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_investor_qualified_role, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 11
@@ -9508,7 +9832,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11.bits(range, value, packet, element)
@@ -9517,7 +9841,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_11
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 10
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 10: BitSet TradeCaptureConfirmV2 byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 10
@@ -9570,28 +9896,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_cross_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_alloc_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_give_up_firm_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_routing_firm_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_waiver_type, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_price_formation, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 10
@@ -9600,7 +9926,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10.bits(range, value, packet, element)
@@ -9609,7 +9935,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_10
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 9
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 9: BitSet TradeCaptureConfirmV2 byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 9
@@ -9662,28 +9990,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_marketing_fee_code, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_target_party_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_auction_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_order_category, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_liquidity_provision, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cmta_number, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cross_type, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 9
@@ -9692,7 +10020,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.bits(range, value, packet, element)
@@ -9701,7 +10029,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_9.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 8
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 8: BitSet TradeCaptureConfirmV2 byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 8
@@ -9754,28 +10084,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_fee_code, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_echo_text, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_stop_px, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_routing_inst, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_rout_strategy, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_route_delivery_method, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_ex_destination, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 8
@@ -9784,7 +10114,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.bits(range, value, packet, element)
@@ -9793,7 +10123,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_8.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 7
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 7: BitSet TradeCaptureConfirmV2 byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 7
@@ -9846,28 +10178,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_trade_report_type_return, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_text, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_bid, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_offer, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_large_size, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 7
@@ -9876,7 +10208,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.bits(range, value, packet, element)
@@ -9885,7 +10217,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_7.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 6
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 6: BitSet TradeCaptureConfirmV2 byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 6
@@ -9938,28 +10272,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_secondary_order_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Central Counterparty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_central_counterparty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_central_counterparty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_contra_capacity, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_attributed_order, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_ext_exec_inst, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_bulk_order_ids, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 6
@@ -9968,7 +10302,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.bits(range, value, packet, element)
@@ -9977,7 +10311,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_6.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 5
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 5: BitSet TradeCaptureConfirmV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 5
@@ -10030,28 +10366,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_leaves_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_last_shares, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_last_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_display_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_working_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 5
@@ -10060,7 +10396,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.bits(range, value, packet, element)
@@ -10069,7 +10405,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_5.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 4
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 4: BitSet TradeCaptureConfirmV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 4
@@ -10122,28 +10460,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_maturity_date, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_strike_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_put_or_call, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_open_close, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_corrected_size, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_party_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 4
@@ -10152,7 +10490,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.bits(range, value, packet, element)
@@ -10161,7 +10499,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_4.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 3
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 3: BitSet TradeCaptureConfirmV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 3
@@ -10214,28 +10554,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_account, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_clearing_firm, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_clearing_account, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_display_indicator, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_max_floor, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_discretion_amount, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_order_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 3
@@ -10244,7 +10584,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.bits(range, value, packet, element)
@@ -10253,7 +10593,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_3.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 2
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 2: BitSet TradeCaptureConfirmV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 2
@@ -10306,28 +10648,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_symbol, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_symbol_sfx, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_currency, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_id_source, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_security_id, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_security_exchange, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_capacity, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 2
@@ -10336,7 +10678,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.bits(range, value, packet, element)
@@ -10345,7 +10687,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_2.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Bitfield 1
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Bitfield 1: BitSet TradeCaptureConfirmV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1 = {}
 
 -- Size: Trade Capture Confirm V 2 Bitfield 1
@@ -10398,28 +10742,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_side, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_peg_difference, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_price, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_exec_inst, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_ord_type, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_time_in_force, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_min_qty, range, value)
 
   -- Trade Capture Confirm V 2 Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Trade Capture Confirm V 2 Bitfield 1
@@ -10428,7 +10772,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.bits(range, value, packet, element)
@@ -10437,7 +10781,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_bitfield_1.
   return offset + size, value
 end
 
--- Trade Capture Confirm V 2 Message
+-- ***********************************************************************
+-- Trade Capture Confirm V 2 Message: Trade Capture Confirm V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_message = {}
 
 -- Read runtime size of: Trade Capture Confirm V 2 Message
@@ -10851,11 +11197,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_message.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_confirm_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_capture_confirm_v_2_message)
-    parent:set_len(size_of_trade_capture_confirm_v_2_message)
+    tree.set_len(parent, size_of_trade_capture_confirm_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10866,7 +11212,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_confirm_v_2_message.dis
   end
 end
 
--- Trade Capture Report Reject V 2 Trd Cap Ack Side Grp
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_cap_ack_side_grp = {}
 
 -- Size of Trade Capture Report Reject V 2 Trd Cap Ack Side Grp: not written, it needs Number Of Return Bitfields, Trade Capture Report Reject V 2 Return Bitfield 1, Trade Capture Report Reject V 2 Return Bitfield 2, Trade Capture Report Reject V 2 Return Bitfield 3, Trade Capture Report Reject V 2 Return Bitfield 4, Trade Capture Report Reject V 2 Return Bitfield 6 passed down from Trade Capture Report Reject V 2 Message
@@ -10882,8 +11230,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_c
 
   -- Implicit Trade Capture Report Reject V 2 Trd Cap Ack Side Grp Index
   if trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index, trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index, trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Runtime optional field: Side
@@ -10938,12 +11286,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_cap_ack_side_grp.dissect = function(buffer, offset, packet, parent, trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index, number_of_return_bitfields, trade_capture_report_reject_v_2_return_bitfield_1, trade_capture_report_reject_v_2_return_bitfield_2, trade_capture_report_reject_v_2_return_bitfield_3, trade_capture_report_reject_v_2_return_bitfield_4, trade_capture_report_reject_v_2_return_bitfield_6)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_trd_cap_ack_side_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_cap_ack_side_grp.fields(buffer, offset, packet, parent, trade_capture_report_reject_v_2_trd_cap_ack_side_grp_index, number_of_return_bitfields, trade_capture_report_reject_v_2_return_bitfield_1, trade_capture_report_reject_v_2_return_bitfield_2, trade_capture_report_reject_v_2_return_bitfield_3, trade_capture_report_reject_v_2_return_bitfield_4, trade_capture_report_reject_v_2_return_bitfield_6)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_cap_ack_side_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10952,7 +11300,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_trd_c
   end
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 14
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 14: BitSet TradeCaptureReportRejectV2 byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_14 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 14
@@ -11005,28 +11355,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_cfi_code, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_maturity_date, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_leg_strike_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_8, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_16, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_32, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_64, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 14
@@ -11035,7 +11385,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_14.bits(range, value, packet, element)
@@ -11044,7 +11394,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 13
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 13: BitSet TradeCaptureReportRejectV2 byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_13 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 13
@@ -11097,28 +11449,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_cum_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_order_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_cum_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_avg_px, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_day_avg_px, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_pending_status, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_drill_thru_protection, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 13
@@ -11127,7 +11479,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_13.bits(range, value, packet, element)
@@ -11136,7 +11488,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 12
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 12: BitSet TradeCaptureReportRejectV2 byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_12 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 12
@@ -11189,28 +11543,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_cti_code, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_manual_order_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_operator_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_trade_date, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_variance_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_variance_size, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_orig_symbol_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 12
@@ -11219,7 +11573,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_12.bits(range, value, packet, element)
@@ -11228,7 +11582,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 11
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 11: BitSet TradeCaptureReportRejectV2 byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_11 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 11
@@ -11281,28 +11637,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_client_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_investor_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_executor_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_order_origination, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_algorithmic_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_deferral_reason, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_investor_qualified_role, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 11
@@ -11311,7 +11667,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_11.bits(range, value, packet, element)
@@ -11320,7 +11676,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 10
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 10: BitSet TradeCaptureReportRejectV2 byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_10 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 10
@@ -11373,28 +11731,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_cross_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_alloc_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_give_up_firm_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_routing_firm_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_waiver_type, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_price_formation, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 10
@@ -11403,7 +11761,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_10.bits(range, value, packet, element)
@@ -11412,7 +11770,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 9
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 9: BitSet TradeCaptureReportRejectV2 byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_9 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 9
@@ -11465,28 +11825,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_marketing_fee_code, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_target_party_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_auction_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_order_category, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_liquidity_provision, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cmta_number, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cross_type, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 9
@@ -11495,7 +11855,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_9.bits(range, value, packet, element)
@@ -11504,7 +11864,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 8
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 8: BitSet TradeCaptureReportRejectV2 byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_8 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 8
@@ -11557,28 +11919,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_fee_code, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_echo_text, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_stop_px, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_routing_inst, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_rout_strategy, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_route_delivery_method, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_ex_destination, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 8
@@ -11587,7 +11949,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_8.bits(range, value, packet, element)
@@ -11596,7 +11958,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 7
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 7: BitSet TradeCaptureReportRejectV2 byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_7 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 7
@@ -11649,28 +12013,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_trade_report_type_return, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_text, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_bid, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_offer, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_large_size, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 7
@@ -11679,7 +12043,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_7.bits(range, value, packet, element)
@@ -11688,7 +12052,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 6
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 6: BitSet TradeCaptureReportRejectV2 byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_6 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 6
@@ -11741,28 +12107,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_secondary_order_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Ccp: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_ccp, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_ccp, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_contra_capacity, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_attributed_order, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_ext_exec_inst, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_bulk_order_ids, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 6
@@ -11771,7 +12137,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_6.bits(range, value, packet, element)
@@ -11780,7 +12146,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 5
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 5: BitSet TradeCaptureReportRejectV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_5 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 5
@@ -11833,28 +12201,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_leaves_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_last_shares, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_last_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_display_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_working_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 5
@@ -11863,7 +12231,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_5.bits(range, value, packet, element)
@@ -11872,7 +12240,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 4
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 4: BitSet TradeCaptureReportRejectV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_4 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 4
@@ -11925,28 +12295,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_maturity_date, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_strike_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_put_or_call, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_open_close, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_corrected_size, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_party_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 4
@@ -11955,7 +12325,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_4.bits(range, value, packet, element)
@@ -11964,7 +12334,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 3
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 3: BitSet TradeCaptureReportRejectV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_3 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 3
@@ -12017,28 +12389,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_account, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_clearing_firm, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_clearing_account, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_display_indicator, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_max_floor, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_discretion_amount, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_order_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 3
@@ -12047,7 +12419,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_3.bits(range, value, packet, element)
@@ -12056,7 +12428,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 2
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 2: BitSet TradeCaptureReportRejectV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_2 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 2
@@ -12109,28 +12483,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_symbol, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_symbol_sfx, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_currency, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_id_source, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_security_id, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_security_exchange, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_capacity, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 2
@@ -12139,7 +12513,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_2.bits(range, value, packet, element)
@@ -12148,7 +12522,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Return Bitfield 1
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Return Bitfield 1: BitSet TradeCaptureReportRejectV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_1 = {}
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 1
@@ -12201,28 +12577,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_side, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_peg_difference, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_price, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_exec_inst, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_ord_type, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_time_in_force, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_min_qty, range, value)
 
   -- Trade Capture Report Reject V 2 Return Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Trade Capture Report Reject V 2 Return Bitfield 1
@@ -12231,7 +12607,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_return_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_return_bitfield_1.bits(range, value, packet, element)
@@ -12240,7 +12616,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- Trade Capture Report Reject V 2 Message
+-- ***********************************************************************
+-- Trade Capture Report Reject V 2 Message: Trade Capture Report Reject V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_message = {}
 
 -- Read runtime size of: Trade Capture Report Reject V 2 Message
@@ -12609,11 +12987,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_messa
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_reject_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_capture_report_reject_v_2_message)
-    parent:set_len(size_of_trade_capture_report_reject_v_2_message)
+    tree.set_len(parent, size_of_trade_capture_report_reject_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12624,7 +13002,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_reject_v_2_messa
   end
 end
 
--- Trd Cap Ack Side Grp
+-- ***********************************************************************
+-- Trd Cap Ack Side Grp: Repeating group stated NoSides times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp = {}
 
 -- Size of Trd Cap Ack Side Grp: not written, it needs Number Of Trade Capture Report Acknowledgment V 2 Bitfields, Trade Capture Report Acknowledgment V 2 Bitfield 1, Trade Capture Report Acknowledgment V 2 Bitfield 2, Trade Capture Report Acknowledgment V 2 Bitfield 3, Trade Capture Report Acknowledgment V 2 Bitfield 4, Trade Capture Report Acknowledgment V 2 Bitfield 6 passed down from Trade Capture Report Acknowledgment V 2 Message
@@ -12640,8 +13020,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp.fields = functio
 
   -- Implicit Trd Cap Ack Side Grp Index
   if trd_cap_ack_side_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_ack_side_grp_index, trd_cap_ack_side_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_ack_side_grp_index, trd_cap_ack_side_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Runtime optional field: Side
@@ -12696,12 +13076,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp.dissect = function(buffer, offset, packet, parent, trd_cap_ack_side_grp_index, number_of_trade_capture_report_acknowledgment_v_2_bitfields, trade_capture_report_acknowledgment_v_2_bitfield_1, trade_capture_report_acknowledgment_v_2_bitfield_2, trade_capture_report_acknowledgment_v_2_bitfield_3, trade_capture_report_acknowledgment_v_2_bitfield_4, trade_capture_report_acknowledgment_v_2_bitfield_6)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_ack_side_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_ack_side_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp.fields(buffer, offset, packet, parent, trd_cap_ack_side_grp_index, number_of_trade_capture_report_acknowledgment_v_2_bitfields, trade_capture_report_acknowledgment_v_2_bitfield_1, trade_capture_report_acknowledgment_v_2_bitfield_2, trade_capture_report_acknowledgment_v_2_bitfield_3, trade_capture_report_acknowledgment_v_2_bitfield_4, trade_capture_report_acknowledgment_v_2_bitfield_6)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12710,7 +13090,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_ack_side_grp.dissect = functi
   end
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 14
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 14: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 14.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_14 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 14
@@ -12763,28 +13146,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_14.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Leg Cfi Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_cfi_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_cfi_code, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Leg Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_maturity_date, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Leg Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_leg_strike_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 8: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_8, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_8, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 16: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_16, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_16, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_32, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_64, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 14
@@ -12793,7 +13176,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_14.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_14.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_14, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_14.bits(range, value, packet, element)
@@ -12802,7 +13185,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 13
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 13: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 13.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_13 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 13
@@ -12855,28 +13241,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_13.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_cum_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Day Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_order_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Day Cum Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_cum_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_cum_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_avg_px, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Day Avg Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_avg_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_day_avg_px, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Pending Status: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_pending_status, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_pending_status, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Drill Thru Protection: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_drill_thru_protection, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_drill_thru_protection, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 13 Multileg Reporting Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_multileg_reporting_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13_multileg_reporting_type, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 13
@@ -12885,7 +13271,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_13.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_13.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_13, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_13.bits(range, value, packet, element)
@@ -12894,7 +13280,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 12
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 12: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 12.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_12 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 12
@@ -12947,28 +13336,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_12.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Cti Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_cti_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_cti_code, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Manual Order Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_manual_order_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_manual_order_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Operator Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_operator_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_operator_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Trade Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_trade_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_trade_date, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Variance Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_variance_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_variance_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Variance Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_variance_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_variance_size, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Orig Symbol Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_orig_symbol_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_orig_symbol_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 12 Orig Tas Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_orig_tas_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12_orig_tas_price, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 12
@@ -12977,7 +13366,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_12.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_12.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_12, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_12.bits(range, value, packet, element)
@@ -12986,7 +13375,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 11
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 11: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 11.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_11 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 11
@@ -13039,28 +13431,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_11.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Client Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_client_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_client_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Investor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_investor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_investor_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Executor Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_executor_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_executor_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Order Origination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_order_origination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_order_origination, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_algorithmic_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_deferral_reason, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Investor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_investor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_investor_qualified_role, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 11 Executor Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_executor_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11_executor_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 11
@@ -13069,7 +13461,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_11.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_11.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_11, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_11.bits(range, value, packet, element)
@@ -13078,7 +13470,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 10
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 10: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 10.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_10 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 10
@@ -13131,28 +13526,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_10.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Cross Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_cross_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_cross_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Alloc Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_alloc_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_alloc_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Give Up Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_give_up_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_give_up_firm_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Routing Firm Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_routing_firm_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_routing_firm_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_waiver_type, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Cross Exclusion Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_cross_exclusion_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_cross_exclusion_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_price_formation, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 10 Client Qualified Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_client_qualified_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10_client_qualified_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 10
@@ -13161,7 +13556,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_10.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_10.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_10, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_10.bits(range, value, packet, element)
@@ -13170,7 +13565,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 9
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 9: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 9.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_9 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 9
@@ -13223,28 +13621,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_9.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Marketing Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_marketing_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_marketing_fee_code, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Target Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_target_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_target_party_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Auction Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_auction_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_auction_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_order_category, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Liquidity Provision: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_liquidity_provision, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_liquidity_provision, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Cmta Number: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cmta_number, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cmta_number, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Cross Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cross_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cross_type, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 9 Cross Prioritization: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cross_prioritization, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9_cross_prioritization, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 9
@@ -13253,7 +13651,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_9.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_9.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_9, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_9.bits(range, value, packet, element)
@@ -13262,7 +13660,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 8
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 8: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 8.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_8 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 8
@@ -13315,28 +13716,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_8.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Fee Code: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_fee_code, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_fee_code, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Echo Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_echo_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_echo_text, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Stop Px: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_stop_px, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_stop_px, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Routing Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_routing_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_routing_inst, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Rout Strategy: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_rout_strategy, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_rout_strategy, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Route Delivery Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_route_delivery_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_route_delivery_method, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Ex Destination: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_ex_destination, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_ex_destination, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 8 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8_trade_report_ref_id, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 8
@@ -13345,7 +13746,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_8.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_8.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_8, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_8.bits(range, value, packet, element)
@@ -13354,7 +13755,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 7
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 7: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 7.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_7 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 7
@@ -13407,28 +13811,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_7.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Sub Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_sub_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_sub_liquidity_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Trade Report Type Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_trade_report_type_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_trade_report_type_return, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Trade Publish Ind Return: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_trade_publish_ind_return, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_trade_publish_ind_return, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Text: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_text, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_text, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_bid, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_offer, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_large_size, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 7 Last Mkt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_last_mkt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7_last_mkt, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 7
@@ -13437,7 +13841,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_7.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_7.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_7, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_7.bits(range, value, packet, element)
@@ -13446,7 +13850,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 6
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 6: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 6.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_6 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 6
@@ -13499,28 +13906,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_6.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Secondary Order Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_secondary_order_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_secondary_order_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Ccp: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_ccp, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_ccp, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Contra Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_contra_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_contra_capacity, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Attributed Order: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_attributed_order, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_attributed_order, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Ext Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_ext_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_ext_exec_inst, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Bulk Order Ids: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_bulk_order_ids, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_bulk_order_ids, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Bulk Reject Reasons: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_bulk_reject_reasons, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_bulk_reject_reasons, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 6 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6_party_role, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 6
@@ -13529,7 +13936,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_6.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_6.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_6, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_6.bits(range, value, packet, element)
@@ -13538,7 +13945,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 5
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 5: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_5 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 5
@@ -13591,28 +14001,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Orig Cl Ord Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_orig_cl_ord_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_orig_cl_ord_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Leaves Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_leaves_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_leaves_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Last Shares: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_last_shares, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_last_shares, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Last Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_last_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_last_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Display Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_display_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_display_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Working Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_working_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_working_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Base Liquidity Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_base_liquidity_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_base_liquidity_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 5 Expire Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_expire_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5_expire_time, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 5
@@ -13621,7 +14031,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_5.bits(range, value, packet, element)
@@ -13630,7 +14040,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 4
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 4: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_4 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 4
@@ -13683,28 +14096,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Maturity Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_maturity_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_maturity_date, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Strike Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_strike_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_strike_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Put Or Call: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_put_or_call, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_put_or_call, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Open Close: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_open_close, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_open_close, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Cl Ord Id Batch: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_cl_ord_id_batch, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_cl_ord_id_batch, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Corrected Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_corrected_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_corrected_size, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Party Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_party_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_party_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 4 Access Fee: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_access_fee, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4_access_fee, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 4
@@ -13713,7 +14126,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_4.bits(range, value, packet, element)
@@ -13722,7 +14135,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 3
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 3: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_3 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 3
@@ -13775,28 +14191,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_account, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_clearing_firm, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Clearing Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_clearing_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_clearing_account, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Display Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_display_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_display_indicator, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Max Floor: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_max_floor, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_max_floor, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Discretion Amount: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_discretion_amount, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_discretion_amount, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Order Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_order_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_order_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 3 Prevent Participant Match: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_prevent_participant_match, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3_prevent_participant_match, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 3
@@ -13805,7 +14221,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_3.bits(range, value, packet, element)
@@ -13814,7 +14230,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 2
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 2: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_2 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 2
@@ -13867,28 +14286,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_symbol, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Symbol Sfx: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_symbol_sfx, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_symbol_sfx, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_currency, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_id_source, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_security_id, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_security_exchange, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_capacity, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 2 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 2
@@ -13897,7 +14316,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_2.bits(range, value, packet, element)
@@ -13906,7 +14325,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Bitfield 1
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Bitfield 1: BitSet TradeCaptureReportAcknowledgmentV2
+-- byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_1 = {}
 
 -- Size: Trade Capture Report Acknowledgment V 2 Bitfield 1
@@ -13959,28 +14381,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Side: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_side, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_side, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Peg Difference: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_peg_difference, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_peg_difference, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_price, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_exec_inst, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Ord Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_ord_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_ord_type, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Time In Force: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_time_in_force, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_time_in_force, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Min Qty: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_min_qty, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_min_qty, range, value)
 
   -- Trade Capture Report Acknowledgment V 2 Bitfield 1 Max Remove Pct: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_max_remove_pct, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1_max_remove_pct, range, value)
 end
 
 -- Dissect: Trade Capture Report Acknowledgment V 2 Bitfield 1
@@ -13989,7 +14411,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_bitfield_1.bits(range, value, packet, element)
@@ -13998,7 +14420,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- Trade Capture Report Acknowledgment V 2 Message
+-- ***********************************************************************
+-- Trade Capture Report Acknowledgment V 2 Message: Trade Capture Report Acknowledgment V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_message = {}
 
 -- Read runtime size of: Trade Capture Report Acknowledgment V 2 Message
@@ -14352,11 +14776,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_acknowledgment_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_capture_report_acknowledgment_v_2_message)
-    parent:set_len(size_of_trade_capture_report_acknowledgment_v_2_message)
+    tree.set_len(parent, size_of_trade_capture_report_acknowledgment_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14367,7 +14791,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_acknowledgment_v
   end
 end
 
--- Quote Cancel Rpt Grp
+-- ***********************************************************************
+-- Quote Cancel Rpt Grp: Repeating group stated NoQuoteEntries times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp = {}
 
 -- Size of Quote Cancel Rpt Grp: not written, it needs Number Of Quote Cancel V 2 Bitfields, Quote Cancel V 2 Bitfield 1 passed down from Quote Cancel V 2 Message
@@ -14383,8 +14809,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp.fields = functio
 
   -- Implicit Quote Cancel Rpt Grp Index
   if quote_cancel_rpt_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_rpt_grp_index, quote_cancel_rpt_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_rpt_grp_index, quote_cancel_rpt_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Runtime optional field: Symbol
@@ -14439,12 +14865,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp.dissect = function(buffer, offset, packet, parent, quote_cancel_rpt_grp_index, number_of_quote_cancel_v_2_bitfields, quote_cancel_v_2_bitfield_1)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_rpt_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_rpt_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp.fields(buffer, offset, packet, parent, quote_cancel_rpt_grp_index, number_of_quote_cancel_v_2_bitfields, quote_cancel_v_2_bitfield_1)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14453,7 +14879,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_rpt_grp.dissect = functi
   end
 end
 
--- Quote Cancel V 2 Bitfield 1
+-- ***********************************************************************
+-- Quote Cancel V 2 Bitfield 1: BitSet QuoteCancelV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1 = {}
 
 -- Size: Quote Cancel V 2 Bitfield 1
@@ -14506,28 +14934,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Quote Cancel V 2 Bitfield 1 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_symbol, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_currency, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_id_source, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_security_id, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_security_exchange, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_clearing_firm, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_reserved_64, range, value)
 
   -- Quote Cancel V 2 Bitfield 1 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1_reserved_128, range, value)
 end
 
 -- Dissect: Quote Cancel V 2 Bitfield 1
@@ -14536,7 +14964,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.dissect =
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.bits(range, value, packet, element)
@@ -14545,7 +14973,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_bitfield_1.dissect =
   return offset + size, value
 end
 
--- Quote Cancel V 2 Message
+-- ***********************************************************************
+-- Quote Cancel V 2 Message: Quote Cancel V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_message = {}
 
 -- Read runtime size of: Quote Cancel V 2 Message
@@ -14611,11 +15041,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_cancel_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_message.fields(buffer, offset, packet, parent, size_of_quote_cancel_v_2_message)
-    parent:set_len(size_of_quote_cancel_v_2_message)
+    tree.set_len(parent, size_of_quote_cancel_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14626,7 +15056,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_cancel_v_2_message.dissect = fu
   end
 end
 
--- Quote V 2 Bitfield 1
+-- ***********************************************************************
+-- Quote V 2 Bitfield 1: BitSet QuoteV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1 = {}
 
 -- Size: Quote V 2 Bitfield 1
@@ -14679,28 +15111,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Quote V 2 Bitfield 1 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_symbol, range, value)
 
   -- Quote V 2 Bitfield 1 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_currency, range, value)
 
   -- Quote V 2 Bitfield 1 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_id_source, range, value)
 
   -- Quote V 2 Bitfield 1 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_security_id, range, value)
 
   -- Quote V 2 Bitfield 1 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_security_exchange, range, value)
 
   -- Quote V 2 Bitfield 1 Bid: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_bid, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_bid, range, value)
 
   -- Quote V 2 Bitfield 1 Offer: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_offer, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_offer, range, value)
 
   -- Quote V 2 Bitfield 1 Clearing Firm: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_clearing_firm, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1_clearing_firm, range, value)
 end
 
 -- Dissect: Quote V 2 Bitfield 1
@@ -14709,7 +15141,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.dissect = functi
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.bits(range, value, packet, element)
@@ -14718,7 +15150,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_bitfield_1.dissect = functi
   return offset + size, value
 end
 
--- Quote V 2 Message
+-- ***********************************************************************
+-- Quote V 2 Message: Quote V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_message = {}
 
 -- Read runtime size of: Quote V 2 Message
@@ -14857,11 +15291,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_message.fields(buffer, offset, packet, parent, size_of_quote_v_2_message)
-    parent:set_len(size_of_quote_v_2_message)
+    tree.set_len(parent, size_of_quote_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14872,7 +15306,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_v_2_message.dissect = function(
   end
 end
 
--- Trd Cap Rpt Side Grp
+-- ***********************************************************************
+-- Trd Cap Rpt Side Grp: Repeating group stated NoSides times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp = {}
 
 -- Size of Trd Cap Rpt Side Grp: not written, it needs Number Of Trade Capture Report V 2 Bitfields, Trade Capture Report V 2 Bitfield 2 passed down from Trade Capture Report V 2 Message
@@ -14888,8 +15324,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp.fields = functio
 
   -- Implicit Trd Cap Rpt Side Grp Index
   if trd_cap_rpt_side_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_rpt_side_grp_index, trd_cap_rpt_side_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_rpt_side_grp_index, trd_cap_rpt_side_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Side: Alphanumeric
@@ -14932,12 +15368,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp.dissect = function(buffer, offset, packet, parent, trd_cap_rpt_side_grp_index, number_of_trade_capture_report_v_2_bitfields, trade_capture_report_v_2_bitfield_2)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_rpt_side_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_rpt_side_grp, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp.fields(buffer, offset, packet, parent, trd_cap_rpt_side_grp_index, number_of_trade_capture_report_v_2_bitfields, trade_capture_report_v_2_bitfield_2)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14946,7 +15382,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trd_cap_rpt_side_grp.dissect = functi
   end
 end
 
--- Trade Capture Report V 2 Bitfield 5
+-- ***********************************************************************
+-- Trade Capture Report V 2 Bitfield 5: BitSet TradeCaptureReportV2 byte 5.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5 = {}
 
 -- Size: Trade Capture Report V 2 Bitfield 5
@@ -14999,28 +15437,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report V 2 Bitfield 5 Settlement Date: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_settlement_date, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_settlement_date, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Price Formation: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_price_formation, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_price_formation, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Algorithmic Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_algorithmic_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_algorithmic_indicator, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Waiver Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_waiver_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_waiver_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Deferral Reason: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_deferral_reason, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_deferral_reason, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Reserved 32: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_32, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_32, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Reserved 64: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_64, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_64, range, value)
 
   -- Trade Capture Report V 2 Bitfield 5 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report V 2 Bitfield 5
@@ -15029,7 +15467,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_5, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.bits(range, value, packet, element)
@@ -15038,7 +15476,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_5.d
   return offset + size, value
 end
 
--- Trade Capture Report V 2 Bitfield 4
+-- ***********************************************************************
+-- Trade Capture Report V 2 Bitfield 4: BitSet TradeCaptureReportV2 byte 4.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4 = {}
 
 -- Size: Trade Capture Report V 2 Bitfield 4
@@ -15091,28 +15531,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report V 2 Bitfield 4 Trade Report Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_report_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_report_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Trade Handling Instruction: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_handling_instruction, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_handling_instruction, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Trade Link Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_link_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_link_id, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Trade Report Ref Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_report_ref_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_trade_report_ref_id, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Gross Trade Amt: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_gross_trade_amt, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_gross_trade_amt, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Tolerance: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_tolerance, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_tolerance, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Order Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_order_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_order_category, range, value)
 
   -- Trade Capture Report V 2 Bitfield 4 Settlement Price: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_settlement_price, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4_settlement_price, range, value)
 end
 
 -- Dissect: Trade Capture Report V 2 Bitfield 4
@@ -15121,7 +15561,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_4, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.bits(range, value, packet, element)
@@ -15130,7 +15570,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_4.d
   return offset + size, value
 end
 
--- Trade Capture Report V 2 Bitfield 3
+-- ***********************************************************************
+-- Trade Capture Report V 2 Bitfield 3: BitSet TradeCaptureReportV2 byte 3.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3 = {}
 
 -- Size: Trade Capture Report V 2 Bitfield 3
@@ -15183,28 +15625,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report V 2 Bitfield 3 Trading Session Sub Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trading_session_sub_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trading_session_sub_id, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Match Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_match_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_match_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Trd Sub Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trd_sub_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trd_sub_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Secondary Trd Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_secondary_trd_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_secondary_trd_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Trade Price Condition: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trade_price_condition, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trade_price_condition, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Trade Publish Indicator: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trade_publish_indicator, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_trade_publish_indicator, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Large Size: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_large_size, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_large_size, range, value)
 
   -- Trade Capture Report V 2 Bitfield 3 Execution Method: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_execution_method, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3_execution_method, range, value)
 end
 
 -- Dissect: Trade Capture Report V 2 Bitfield 3
@@ -15213,7 +15655,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_3, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.bits(range, value, packet, element)
@@ -15222,7 +15664,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_3.d
   return offset + size, value
 end
 
--- Trade Capture Report V 2 Bitfield 2
+-- ***********************************************************************
+-- Trade Capture Report V 2 Bitfield 2: BitSet TradeCaptureReportV2 byte 2.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2 = {}
 
 -- Size: Trade Capture Report V 2 Bitfield 2
@@ -15275,28 +15719,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report V 2 Bitfield 2 Capacity: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_capacity, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_capacity, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Account: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_account, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_account, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Transaction Category: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_transaction_category, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_transaction_category, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Trade Time: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_time, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_time, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Party Role: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_party_role, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_party_role, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Trade Report Trans Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_report_trans_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_report_trans_type, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Trade Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_trade_id, range, value)
 
   -- Trade Capture Report V 2 Bitfield 2 Venue Type: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_venue_type, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2_venue_type, range, value)
 end
 
 -- Dissect: Trade Capture Report V 2 Bitfield 2
@@ -15305,7 +15749,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_2, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.bits(range, value, packet, element)
@@ -15314,7 +15758,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_2.d
   return offset + size, value
 end
 
--- Trade Capture Report V 2 Bitfield 1
+-- ***********************************************************************
+-- Trade Capture Report V 2 Bitfield 1: BitSet TradeCaptureReportV2 byte 1.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1 = {}
 
 -- Size: Trade Capture Report V 2 Bitfield 1
@@ -15367,28 +15813,28 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.bits = function(range, value, packet, parent)
 
   -- Trade Capture Report V 2 Bitfield 1 Symbol: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_symbol, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_symbol, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Reserved 2: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_reserved_2, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_reserved_2, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Currency: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_currency, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_currency, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Id Source: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_id_source, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_id_source, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Security Id: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_security_id, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_security_id, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Security Exchange: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_security_exchange, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_security_exchange, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Exec Inst: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_exec_inst, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_exec_inst, range, value)
 
   -- Trade Capture Report V 2 Bitfield 1 Reserved 128: 1 Bit
-  parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_reserved_128, range, value)
+  tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1_reserved_128, range, value)
 end
 
 -- Dissect: Trade Capture Report V 2 Bitfield 1
@@ -15397,7 +15843,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.d
   local range = buffer(offset, size)
   local value = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.parse(range)
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1, range, display)
+  local element = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_bitfield_1, range, display)
 
   if show.structs then
     cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.bits(range, value, packet, element)
@@ -15406,7 +15852,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_bitfield_1.d
   return offset + size, value
 end
 
--- Trade Capture Report V 2 Message
+-- ***********************************************************************
+-- Trade Capture Report V 2 Message: Trade Capture Report V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_message = {}
 
 -- Read runtime size of: Trade Capture Report V 2 Message
@@ -15729,11 +16177,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_message.diss
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_capture_report_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_capture_report_v_2_message)
-    parent:set_len(size_of_trade_capture_report_v_2_message)
+    tree.set_len(parent, size_of_trade_capture_report_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15744,7 +16192,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_capture_report_v_2_message.diss
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: Replay Complete Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.replay_complete_message = {}
 
 -- Display: Replay Complete Message
@@ -15761,7 +16211,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.replay_complete_message.dissect = fun
   return offset
 end
 
--- Server Heartbeat Message
+-- ***********************************************************************
+-- Server Heartbeat Message: Server Heartbeat Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.server_heartbeat_message = {}
 
 -- Display: Server Heartbeat Message
@@ -15778,7 +16230,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.server_heartbeat_message.dissect = fu
   return offset
 end
 
--- Units
+-- ***********************************************************************
+-- Units: Repeating group stated NumberOfUnits times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.units = {}
 
 -- Size: Units
@@ -15797,8 +16251,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.units.fields = function(buffer, offse
 
   -- Implicit Units Index
   if units_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.units_index, units_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.units_index, units_index)
+    tree.set_generated(iteration)
   end
 
   -- Unit Number: Binary
@@ -15814,12 +16268,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.units.dissect = function(buffer, offset, packet, parent, units_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.units, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.units, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.units.fields(buffer, offset, packet, parent, units_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.units.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15828,7 +16282,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.units.dissect = function(buffer, offs
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Logout Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_message = {}
 
 -- Read runtime size of: Logout Message
@@ -15877,11 +16333,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_message.fields(buffer, offset, packet, parent, size_of_logout_message)
-    parent:set_len(size_of_logout_message)
+    tree.set_len(parent, size_of_logout_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15892,7 +16348,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_message.dissect = function(buf
   end
 end
 
--- Return Bitfields
+-- ***********************************************************************
+-- Return Bitfields: Repeating group stated NumberOfReturnBitfields times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields = {}
 
 -- Size: Return Bitfields
@@ -15910,8 +16368,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields.fields = function(bu
 
   -- Implicit Return Bitfields Index
   if return_bitfields_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields_index, return_bitfields_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields_index, return_bitfields_index)
+    tree.set_generated(iteration)
   end
 
   -- Return Bitfield: Binary
@@ -15924,12 +16382,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields.dissect = function(buffer, offset, packet, parent, return_bitfields_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields.fields(buffer, offset, packet, parent, return_bitfields_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15938,7 +16396,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Return Bitfields Param Group
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields_param_group = {}
 
 -- Calculate size of: Return Bitfields Param Group
@@ -15983,12 +16443,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields_param_group.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields_param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.return_bitfields_param_group, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields_param_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields_param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15997,7 +16457,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.return_bitfields_param_group.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Unit Sequences Param Group
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequences_param_group = {}
 
 -- Calculate size of: Unit Sequences Param Group
@@ -16042,12 +16504,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequences_param_group.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_sequences_param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.unit_sequences_param_group, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequences_param_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequences_param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16056,7 +16518,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.unit_sequences_param_group.dissect = 
   end
 end
 
--- ParamGroupPayload
+-- ***********************************************************************
+-- ParamGroupPayload: Raw parameter group bytes, read as the group its ParamGroupType names
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.paramgrouppayload = {}
 
 -- Dissect: ParamGroupPayload
@@ -16073,7 +16537,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.paramgrouppayload.dissect = function(
   return offset
 end
 
--- Param Group
+-- ***********************************************************************
+-- Param Group: Repeating group stated NumberOfParamGroups times.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group = {}
 
 -- Calculate size of: Param Group
@@ -16103,8 +16569,8 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group.fields = function(buffer,
 
   -- Implicit Param Group Index
   if param_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_index, param_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group_index, param_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Param Group Length: Binary
@@ -16123,12 +16589,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group.dissect = function(buffer, offset, packet, parent, param_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.param_group, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group.fields(buffer, offset, packet, parent, param_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16137,7 +16603,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.param_group.dissect = function(buffer
   end
 end
 
--- Login Response V 2 Message
+-- ***********************************************************************
+-- Login Response V 2 Message: Login Response V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_v_2_message = {}
 
 -- Read runtime size of: Login Response V 2 Message
@@ -16197,11 +16665,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_v_2_message.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_v_2_message.fields(buffer, offset, packet, parent, size_of_login_response_v_2_message)
-    parent:set_len(size_of_login_response_v_2_message)
+    tree.set_len(parent, size_of_login_response_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16212,7 +16680,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_v_2_message.dissect = 
   end
 end
 
--- Client Heartbeat Message
+-- ***********************************************************************
+-- Client Heartbeat Message: Client Heartbeat Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -16229,7 +16699,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.client_heartbeat_message.dissect = fu
   return offset
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: Logout Request Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -16246,7 +16718,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_request_message.dissect = func
   return offset
 end
 
--- Login Request V 2 Message
+-- ***********************************************************************
+-- Login Request V 2 Message: Login Request V2 Message.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.login_request_v_2_message = {}
 
 -- Read runtime size of: Login Request V 2 Message
@@ -16295,11 +16769,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_request_v_2_message.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_request_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_request_v_2_message, buffer(offset, 0))
     local current = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_request_v_2_message.fields(buffer, offset, packet, parent, size_of_login_request_v_2_message)
-    parent:set_len(size_of_login_request_v_2_message)
+    tree.set_len(parent, size_of_login_request_v_2_message)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_request_v_2_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16310,7 +16784,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_request_v_2_message.dissect = f
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Branch
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.message = {}
 
 -- Dissect: Message
@@ -16383,7 +16859,10 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.message.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: 10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA
+-- 0xBA.
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.message_header = {}
 
 -- Size: Message Header
@@ -16425,12 +16904,12 @@ end
 cboe_cboeeurope_tradereporting_boe_v2_0_15.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.message_header, buffer(offset, 0))
     local index = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16439,7 +16918,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.message_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Binary Order Entry Tcp Packet
+
 cboe_cboeeurope_tradereporting_boe_v2_0_15.packet = {}
 
 -- Verify required size of Tcp packet
@@ -16505,9 +16986,9 @@ function omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.dissector(buffer, packet
       return length
     end
 
-    local protocol = parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15, buffer(index, size), omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_cboeeurope_tradereporting_boe_v2_0_15, buffer(index, size), omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.description, "("..size.." Bytes)")
     cboe_cboeeurope_tradereporting_boe_v2_0_15.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

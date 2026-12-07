@@ -164,6 +164,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -180,7 +194,10 @@ end
 -- Nyse AmexEquities OpenBook Ultra 2.1.b Fields
 -----------------------------------------------------------------------
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: The beginning sequence number of the requested range of packets to be
+-- retransmitted.
+
 nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -201,12 +218,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.dissect = function(buffer,
   local value = nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Chg Qty
+-- ***********************************************************************
+-- Chg Qty: The volume of the event taking place (i.e. size of the order, cancel or execution).
+
 nyse_amexequities_openbook_ultra_v2_1_b.chg_qty = {}
 
 -- Size: Chg Qty
@@ -227,12 +246,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.dissect = function(buffer, offse
   local value = nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.chg_qty, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.chg_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Delta Size
+-- ***********************************************************************
+-- Delta Size: The number of bytes in this message including this field.
+
 nyse_amexequities_openbook_ultra_v2_1_b.delta_size = {}
 
 -- Size: Delta Size
@@ -253,12 +274,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_size.dissect = function(buffer, of
   local value = nyse_amexequities_openbook_ultra_v2_1_b.delta_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_size, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: The ending sequence number of the requested range of packets to be retransmitted.
+
 nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -279,12 +302,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.dissect = function(buffer, o
   local value = nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Ignore any content.
+
 nyse_amexequities_openbook_ultra_v2_1_b.filler_1 = {}
 
 -- Size: Filler 1
@@ -305,12 +330,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.filler_1.dissect = function(buffer, offs
   local value = nyse_amexequities_openbook_ultra_v2_1_b.filler_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 2
+-- ***********************************************************************
+-- Filler 2: Reserved for future use.
+
 nyse_amexequities_openbook_ultra_v2_1_b.filler_2 = {}
 
 -- Size: Filler 2
@@ -331,12 +358,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.filler_2.dissect = function(buffer, offs
   local value = nyse_amexequities_openbook_ultra_v2_1_b.filler_2.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Link Flag
+-- ***********************************************************************
+-- Link Flag: The sequence number of this packet in a refresh sequence. If RetransFlag is not 5 or
+-- 6, this field is set to 0.
+
 nyse_amexequities_openbook_ultra_v2_1_b.link_flag = {}
 
 -- Size: Link Flag
@@ -357,12 +387,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_flag.dissect = function(buffer, off
   local value = nyse_amexequities_openbook_ultra_v2_1_b.link_flag.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_flag, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id 1
+-- ***********************************************************************
+-- Link Id 1: Unique ID for an execution. Correlates to the Deal ID in the gateway Execution Report
+-- msg.
+
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_1 = {}
 
 -- Size: Link Id 1
@@ -383,12 +416,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.dissect = function(buffer, off
   local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_1, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_1, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id 2
+-- ***********************************************************************
+-- Link Id 2: Unused. Ignore any content.
+
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_2 = {}
 
 -- Size: Link Id 2
@@ -409,12 +444,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.dissect = function(buffer, off
   local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_2, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_2, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id 3
+-- ***********************************************************************
+-- Link Id 3: Unused. Ignore any content.
+
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_3 = {}
 
 -- Size: Link Id 3
@@ -435,12 +472,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.dissect = function(buffer, off
   local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_3, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_3, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages following this header in the packet
+
 nyse_amexequities_openbook_ultra_v2_1_b.message_count = {}
 
 -- Size: Message Count
@@ -461,12 +500,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.message_count.dissect = function(buffer,
   local value = nyse_amexequities_openbook_ultra_v2_1_b.message_count.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_count, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: This field identifies the type of message
+
 nyse_amexequities_openbook_ultra_v2_1_b.message_type = {}
 
 -- Size: Message Type
@@ -503,12 +544,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.message_type.dissect = function(buffer, 
   local value = nyse_amexequities_openbook_ultra_v2_1_b.message_type.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: The minimum price variation, also known as Tick, the minimum amount by which prices can
+-- differ.
+
 nyse_amexequities_openbook_ultra_v2_1_b.mpv = {}
 
 -- Size: Mpv
@@ -529,12 +573,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.mpv.dissect = function(buffer, offset, p
   local value = nyse_amexequities_openbook_ultra_v2_1_b.mpv.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.mpv, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Unused. Any content will be ignored.
+
 nyse_amexequities_openbook_ultra_v2_1_b.msg_type = {}
 
 -- Size: Msg Type
@@ -555,12 +601,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.msg_type.dissect = function(buffer, offs
   local value = nyse_amexequities_openbook_ultra_v2_1_b.msg_type.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.msg_type, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: The sequence number that will follow in the next packet. Always = 2.
+
 nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -581,12 +629,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.dissect = function(
   local value = nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Num Orders
+-- ***********************************************************************
+-- Num Orders: The number of orders at this price point.
+
 nyse_amexequities_openbook_ultra_v2_1_b.num_orders = {}
 
 -- Size: Num Orders
@@ -607,12 +657,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.num_orders.dissect = function(buffer, of
   local value = nyse_amexequities_openbook_ultra_v2_1_b.num_orders.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.num_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.num_orders, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.num_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: The size of the packet in bytes, excluding these two bytes
+
 nyse_amexequities_openbook_ultra_v2_1_b.packet_size = {}
 
 -- Size: Packet Size
@@ -633,12 +685,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.packet_size.dissect = function(buffer, o
   local value = nyse_amexequities_openbook_ultra_v2_1_b.packet_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.packet_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Numerator
+-- ***********************************************************************
+-- Price Numerator: The price (numerator) of this price point. Use the PriceScaleCode to determine
+-- the true dollar value of the price point.
+
 nyse_amexequities_openbook_ultra_v2_1_b.price_numerator = {}
 
 -- Size: Price Numerator
@@ -659,12 +714,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.dissect = function(buffe
   local value = nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_numerator, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: The number of digits after the decimal place in all prices for this symbol.
+
 nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -685,12 +742,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.dissect = function(buff
   local value = nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Product identifier: 12 NYSE OpenBook Ultra, 62 NYSE American OpenBook Ultra
+
 nyse_amexequities_openbook_ultra_v2_1_b.product_id = {}
 
 -- Size: Product Id
@@ -715,12 +774,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.product_id.dissect = function(buffer, of
   local value = nyse_amexequities_openbook_ultra_v2_1_b.product_id.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.product_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: The current quote condition for the symbol.
+
 nyse_amexequities_openbook_ultra_v2_1_b.quote_condition = {}
 
 -- Size: Quote Condition
@@ -758,12 +819,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.quote_condition.dissect = function(buffe
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: This field identifies why the volume at the price point was modified.
+
 nyse_amexequities_openbook_ultra_v2_1_b.reason_code = {}
 
 -- Size: Reason Code
@@ -807,12 +870,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.reason_code.dissect = function(buffer, o
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reason_code, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: The reason why the request was rejected.
+
 nyse_amexequities_openbook_ultra_v2_1_b.reject_reason = {}
 
 -- Size: Reject Reason
@@ -865,12 +930,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.reject_reason.dissect = function(buffer,
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 nyse_amexequities_openbook_ultra_v2_1_b.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -891,12 +958,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.dissect = function(buffer, of
   local value = nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmission Flag
+-- ***********************************************************************
+-- Retransmission Flag: Indicates whether this packet contains original, retransmitted, or refresh
+-- message
+
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag = {}
 
 -- Size: Retransmission Flag
@@ -917,12 +987,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.dissect = function(b
   local value = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.retransmission_flag, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.retransmission_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The packet sequence number. Incremented by 1 for each packet published in this
+-- channel except heartbeat packets.
+
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number = {}
 
 -- Size: Sequence Number
@@ -943,12 +1016,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.dissect = function(buffe
   local value = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the order, Buy vs Sell.
+
 nyse_amexequities_openbook_ultra_v2_1_b.side = {}
 
 -- Size: Side
@@ -986,12 +1061,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.side.dissect = function(buffer, offset, 
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: The ID of the client that sent the request, left justified and null padded.
+
 nyse_amexequities_openbook_ultra_v2_1_b.source_id = {}
 
 -- Size: Source Id
@@ -1025,12 +1102,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_id.dissect = function(buffer, off
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: The sequence number assigned by the client to the original request. It is
+-- returned by NYSE in this message for the client's identification purposes.
+
 nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -1051,12 +1131,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.dissect = function(buffer
   local value = nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Session Id
+-- ***********************************************************************
+-- Source Session Id: Unused. Ignore any content.
+
 nyse_amexequities_openbook_ultra_v2_1_b.source_session_id = {}
 
 -- Size: Source Session Id
@@ -1077,12 +1159,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.dissect = function(buf
   local value = nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_session_id, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time the event occurred in the matching engine, in milliseconds since midnight.
+
 nyse_amexequities_openbook_ultra_v2_1_b.source_time = {}
 
 -- Size: Source Time
@@ -1127,12 +1211,16 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_time.dissect = function(buffer, o
   local value = nyse_amexequities_openbook_ultra_v2_1_b.source_time.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: The number of microseconds that have elapsed within the millisecond
+-- published in the SourceTime field. If the ME event occurred at 13:12:56, 170 millisecs and 30
+-- microsecs, this field will contain 30.
+
 nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -1153,12 +1241,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.dissect = functio
   local value = nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of the request.
+
 nyse_amexequities_openbook_ultra_v2_1_b.status = {}
 
 -- Size: Status
@@ -1196,12 +1286,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.status.dissect = function(buffer, offset
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol 11
+-- ***********************************************************************
+-- Symbol 11: The stock symbol in NYSE Symbology (the root, optionally followed by a space and a
+-- suffix), right-padded with NULLs.
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_11 = {}
 
 -- Size: Symbol 11
@@ -1235,12 +1328,16 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_11.dissect = function(buffer, off
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_11, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_11, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol 16
+-- ***********************************************************************
+-- Symbol 16: A sequence of characters representing the symbol, padded with NULLs. The symbol
+-- contains the root, optionally followed by a space and an optional suffix in host format, for
+-- example "IBM PRA".
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_16 = {}
 
 -- Size: Symbol 16
@@ -1274,12 +1371,15 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_16.dissect = function(buffer, off
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_16, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_16, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: The ID (from the last Full Refresh Update) of the symbol for which information is
+-- requested. 0 = Requesting all symbols in this channel.
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index = {}
 
 -- Size: Symbol Index
@@ -1300,12 +1400,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.dissect = function(buffer, 
   local value = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol.
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -1326,12 +1428,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.dissect = function(buffer
   local value = nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: The time this packet was published, in milliseconds since midnight
+
 nyse_amexequities_openbook_ultra_v2_1_b.timestamp = {}
 
 -- Size: Timestamp
@@ -1352,12 +1456,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.timestamp.dissect = function(buffer, off
   local value = nyse_amexequities_openbook_ultra_v2_1_b.timestamp.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: The current trading status of the equity.
+
 nyse_amexequities_openbook_ultra_v2_1_b.trading_status = {}
 
 -- Size: Trading Status
@@ -1413,12 +1519,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.trading_status.dissect = function(buffer
 
   local display = nyse_amexequities_openbook_ultra_v2_1_b.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.trading_status, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Update Size
+-- ***********************************************************************
+-- Update Size: The number of bytes in this message including this field.
+
 nyse_amexequities_openbook_ultra_v2_1_b.update_size = {}
 
 -- Size: Update Size
@@ -1439,12 +1547,14 @@ nyse_amexequities_openbook_ultra_v2_1_b.update_size.dissect = function(buffer, o
   local value = nyse_amexequities_openbook_ultra_v2_1_b.update_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.update_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.update_size, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.update_size, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The total interest quantity at this price point.
+
 nyse_amexequities_openbook_ultra_v2_1_b.volume = {}
 
 -- Size: Volume
@@ -1465,7 +1575,7 @@ nyse_amexequities_openbook_ultra_v2_1_b.volume.dissect = function(buffer, offset
   local value = nyse_amexequities_openbook_ultra_v2_1_b.volume.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -1475,7 +1585,9 @@ end
 -- Dissect Nyse AmexEquities OpenBook Ultra 2.1.b
 -----------------------------------------------------------------------
 
--- Delta Price Point
+-- ***********************************************************************
+-- Delta Price Point: Delta Message Price Point
+
 nyse_amexequities_openbook_ultra_v2_1_b.delta_price_point = {}
 
 -- Size: Delta Price Point
@@ -1533,12 +1645,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.delta_price_point.dissect = function(buffer, offset, packet, parent)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_price_point, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_price_point, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.delta_price_point.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_price_point.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1547,7 +1659,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_price_point.dissect = function(buf
   end
 end
 
--- Delta Update Message Body
+-- ***********************************************************************
+-- Delta Update Message Body: A Delta Update message is published in response to events that occur
+-- in the book such as interest being added, executions, cancellations and interest routed to a
+-- different market.
+
 nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message_body = {}
 
 -- Display: Delta Update Message Body
@@ -1611,16 +1727,16 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message_body.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message_body, buffer(offset, 0))
     local decoded, failure = pcall(nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message_body.fields, bounded, offset, packet, parent, size_of_delta_update_message_body)
     if not decoded then
       undecoded(failure, parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.undecoded, "Delta Update Message Body does not decode within its "..size_of_delta_update_message_body.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Delta Update Message Body reads "..(failure - offset).." of its "..size_of_delta_update_message_body.." bytes")
     end
-    parent:set_len(size_of_delta_update_message_body)
+    tree.set_len(parent, size_of_delta_update_message_body)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message_body.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1636,7 +1752,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message_body.dissect = func
   end
 end
 
--- Delta Update Message
+-- ***********************************************************************
+-- Delta Update Message: A Delta Update message is published in response to events that occur in the
+-- book such as interest being added, executions, cancellations and interest routed to a different
+-- market.
+
 nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message = {}
 
 -- Calculate size of: Delta Update Message
@@ -1663,8 +1783,8 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message.fields = function(b
 
   -- Implicit Delta Update Message Index
   if delta_update_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message_index, delta_update_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message_index, delta_update_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Delta Size: Binary
@@ -1683,12 +1803,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message.dissect = function(buffer, offset, packet, parent, delta_update_message_index)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message.fields(buffer, offset, packet, parent, delta_update_message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1697,7 +1817,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_update_message.dissect = function(
   end
 end
 
--- Delta Update Messages
+-- ***********************************************************************
+-- Delta Update Messages: A Delta Update message is published in response to events that occur in
+-- the book such as interest being added, executions, cancellations and interest routed to a
+-- different market.
+
 nyse_amexequities_openbook_ultra_v2_1_b.delta_update_messages = {}
 
 -- Calculate size of: Delta Update Messages
@@ -1736,12 +1860,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.delta_update_messages.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_messages, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_update_messages, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.delta_update_messages.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_update_messages.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1750,7 +1874,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_update_messages.dissect = function
   end
 end
 
--- Full Price Point
+-- ***********************************************************************
+-- Full Price Point: Full Message Price Point
+
 nyse_amexequities_openbook_ultra_v2_1_b.full_price_point = {}
 
 -- Size: Full Price Point
@@ -1796,12 +1922,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.full_price_point.dissect = function(buffer, offset, packet, parent)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_price_point, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_price_point, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.full_price_point.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.full_price_point.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1810,7 +1936,10 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_price_point.dissect = function(buff
   end
 end
 
--- Full Update Message Body
+-- ***********************************************************************
+-- Full Update Message Body: This message contains the complete order book for a single symbol, with
+-- all price points, an aggregated quantity at each price point and symbol mapping information.
+
 nyse_amexequities_openbook_ultra_v2_1_b.full_update_message_body = {}
 
 -- Display: Full Update Message Body
@@ -1887,16 +2016,16 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_update_message_body.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message_body, buffer(offset, 0))
     local decoded, failure = pcall(nyse_amexequities_openbook_ultra_v2_1_b.full_update_message_body.fields, bounded, offset, packet, parent, size_of_full_update_message_body)
     if not decoded then
       undecoded(failure, parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.undecoded, "Full Update Message Body does not decode within its "..size_of_full_update_message_body.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Full Update Message Body reads "..(failure - offset).." of its "..size_of_full_update_message_body.." bytes")
     end
-    parent:set_len(size_of_full_update_message_body)
+    tree.set_len(parent, size_of_full_update_message_body)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.full_update_message_body.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1912,7 +2041,10 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_update_message_body.dissect = funct
   end
 end
 
--- Full Update Message
+-- ***********************************************************************
+-- Full Update Message: This message contains the complete order book for a single symbol, with all
+-- price points, an aggregated quantity at each price point and symbol mapping information.
+
 nyse_amexequities_openbook_ultra_v2_1_b.full_update_message = {}
 
 -- Calculate size of: Full Update Message
@@ -1939,8 +2071,8 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_update_message.fields = function(bu
 
   -- Implicit Full Update Message Index
   if full_update_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message_index, full_update_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message_index, full_update_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Update Size: Binary
@@ -1959,12 +2091,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.full_update_message.dissect = function(buffer, offset, packet, parent, full_update_message_index)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.full_update_message.fields(buffer, offset, packet, parent, full_update_message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.full_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1973,7 +2105,10 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_update_message.dissect = function(b
   end
 end
 
--- Full Update Messages
+-- ***********************************************************************
+-- Full Update Messages: This message contains the complete order book for a single symbol, with all
+-- price points, an aggregated quantity at each price point and symbol mapping information.
+
 nyse_amexequities_openbook_ultra_v2_1_b.full_update_messages = {}
 
 -- Calculate size of: Full Update Messages
@@ -2012,12 +2147,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.full_update_messages.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_messages, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.full_update_messages, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.full_update_messages.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.full_update_messages.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2026,7 +2161,10 @@ nyse_amexequities_openbook_ultra_v2_1_b.full_update_messages.dissect = function(
   end
 end
 
--- Symbol Index Mapping Request Message
+-- ***********************************************************************
+-- Symbol Index Mapping Request Message: This message is sent by clients requesting a refresh of
+-- Symbol Index mapping information only.
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_request_message = {}
 
 -- Size: Symbol Index Mapping Request Message
@@ -2056,12 +2194,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_request_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2070,7 +2208,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_request_message.dis
   end
 end
 
--- Extended Book Refresh Request Message
+-- ***********************************************************************
+-- Extended Book Refresh Request Message: The Extended Book Refresh Request message allows the
+-- client to request a refresh by symbol index as opposed to symbol, and to request a refresh of all
+-- symbols in a channel.
+
 nyse_amexequities_openbook_ultra_v2_1_b.extended_book_refresh_request_message = {}
 
 -- Size: Extended Book Refresh Request Message
@@ -2104,12 +2246,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.extended_book_refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.extended_book_refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.extended_book_refresh_request_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.extended_book_refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.extended_book_refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2118,7 +2260,12 @@ nyse_amexequities_openbook_ultra_v2_1_b.extended_book_refresh_request_message.di
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Clients that remain connected to the Request server intraday must
+-- respond within 120 seconds to any heartbeat received with a single message of this type in its
+-- own packet. This response demonstrates that the TCP connection is still alive and prevents the
+-- Request Server from closing the connection.
+
 nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -2144,12 +2291,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2158,7 +2305,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_response_message.dissect = fun
   end
 end
 
--- Book Refresh Request Message
+-- ***********************************************************************
+-- Book Refresh Request Message: This message is sent by clients requesting a full book refresh.
+
 nyse_amexequities_openbook_ultra_v2_1_b.book_refresh_request_message = {}
 
 -- Size: Book Refresh Request Message
@@ -2188,12 +2337,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.book_refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.book_refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.book_refresh_request_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.book_refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.book_refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2202,7 +2351,12 @@ nyse_amexequities_openbook_ultra_v2_1_b.book_refresh_request_message.dissect = f
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: This message is sent by clients to request a retransmission of
+-- missed packets. In response, a Request Response message (type 10) will be sent back over the
+-- Request TCP connection, and the retransmitted packets will be delivered over the Retransmission
+-- channels.
+
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -2236,12 +2390,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.retransmission_request_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2250,7 +2404,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.retransmission_request_message.dissect =
   end
 end
 
--- Heartbeat Subscription Message
+-- ***********************************************************************
+-- Heartbeat Subscription Message: Heartbeat Subscription message.
+
 nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_subscription_message = {}
 
 -- Display: Heartbeat Subscription Message
@@ -2267,7 +2423,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_subscription_message.dissect =
   return offset
 end
 
--- Request Response Message
+-- ***********************************************************************
+-- Request Response Message: This message will be sent immediately via TCP/IP in response to the
+-- client's request for a retransmission, refresh, or Symbol Index information. The requested
+-- information will follow in the appropriate retransmission or refresh channel.
+
 nyse_amexequities_openbook_ultra_v2_1_b.request_response_message = {}
 
 -- Size: Request Response Message
@@ -2313,12 +2473,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.request_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.request_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.request_response_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.request_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.request_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2327,7 +2487,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.request_response_message.dissect = funct
   end
 end
 
--- Unavailable Message
+-- ***********************************************************************
+-- Unavailable Message: This message will be sent over the Retransmission multicast channels to
+-- inform the clients of unavailability of a range of messages for which they have requested a
+-- retransmission.
+
 nyse_amexequities_openbook_ultra_v2_1_b.unavailable_message = {}
 
 -- Size: Unavailable Message
@@ -2357,12 +2521,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.unavailable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.unavailable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.unavailable_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.unavailable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.unavailable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2371,7 +2535,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.unavailable_message.dissect = function(b
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Ultra heartbeat message.
+
 nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -2388,7 +2554,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.heartbeat_message.dissect = function(buf
   return offset
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: This message is sent to reset the Packet Sequence Number.
+
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -2414,12 +2582,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2428,7 +2596,11 @@ nyse_amexequities_openbook_ultra_v2_1_b.sequence_number_reset_message.dissect = 
   end
 end
 
--- Symbol Index Mapping Response Message
+-- ***********************************************************************
+-- Symbol Index Mapping Response Message: This message is sent by the NYSE in response to a Symbol
+-- Index Request. When requesting Symbol Index Mapping, the request must be sent to the symbol's
+-- corresponding channel, otherwise it will not be honored.
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message = {}
 
 -- Size: Symbol Index Mapping Response Message
@@ -2448,8 +2620,8 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message.fi
 
   -- Implicit Symbol Index Mapping Response Message Index
   if symbol_index_mapping_response_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_message_index, symbol_index_mapping_response_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_message_index, symbol_index_mapping_response_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol 11: ASCII
@@ -2472,12 +2644,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message.dissect = function(buffer, offset, packet, parent, symbol_index_mapping_response_message_index)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_message, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message.fields(buffer, offset, packet, parent, symbol_index_mapping_response_message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2486,7 +2658,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_message.di
   end
 end
 
+-- ***********************************************************************
 -- Symbol Index Mapping Response Messages
+
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_messages = {}
 
 -- Calculate size of: Symbol Index Mapping Response Messages
@@ -2524,12 +2698,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_messages.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_messages, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_messages, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_messages.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_messages.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2538,7 +2712,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index_mapping_response_messages.d
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_amexequities_openbook_ultra_v2_1_b.payload = {}
 
 -- Dispatch: Payload
@@ -2568,7 +2744,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.payload.dissect = function(buffer, offse
   return offset
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 nyse_amexequities_openbook_ultra_v2_1_b.packet_header = {}
 
 -- Size: Packet Header
@@ -2622,12 +2800,12 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.packet_header, buffer(offset, 0))
     local index = nyse_amexequities_openbook_ultra_v2_1_b.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_amexequities_openbook_ultra_v2_1_b.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2636,7 +2814,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.packet_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Xdp Udp Packet
+
 nyse_amexequities_openbook_ultra_v2_1_b.packet = {}
 
 -- Verify required size of Udp packet
@@ -2675,7 +2855,7 @@ function omi_nyse_amexequities_openbook_ultra_v2_1_b.dissector(buffer, packet, p
   packet.cols.protocol = omi_nyse_amexequities_openbook_ultra_v2_1_b.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b, buffer(), omi_nyse_amexequities_openbook_ultra_v2_1_b.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_amexequities_openbook_ultra_v2_1_b, buffer(), omi_nyse_amexequities_openbook_ultra_v2_1_b.description, "("..buffer:len().." Bytes)")
   return nyse_amexequities_openbook_ultra_v2_1_b.packet.dissect(buffer, packet, protocol)
 end
 

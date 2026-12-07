@@ -190,6 +190,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -238,7 +252,9 @@ end
 -- Lseg Turquoise Level1Incremental Gtp 26.3 Fields
 -----------------------------------------------------------------------
 
--- Auction Info
+-- ***********************************************************************
+-- Auction Info: Populated if the Statistic Type is 1:
+
 lseg_turquoise_level1incremental_gtp_v26_3.auction_info = {}
 
 -- Size: Auction Info
@@ -278,12 +294,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.auction_info.dissect = function(buffe
     display = "Auction Info: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.auction_info, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.auction_info, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Not Applicable to Turquoise
+
 lseg_turquoise_level1incremental_gtp_v26_3.auction_type = {}
 
 -- Size: Auction Type
@@ -323,12 +341,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.auction_type.dissect = function(buffe
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Average Daily Turnover Adt
+-- ***********************************************************************
+-- Average Daily Turnover Adt: Not Applicable to Turquoise.
+
 lseg_turquoise_level1incremental_gtp_v26_3.average_daily_turnover_adt = {}
 
 -- Size: Average Daily Turnover Adt
@@ -352,12 +372,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.average_daily_turnover_adt.dissect = 
   local value = lseg_turquoise_level1incremental_gtp_v26_3.average_daily_turnover_adt.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.average_daily_turnover_adt, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.average_daily_turnover_adt, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Limit Price
+-- ***********************************************************************
+-- Bid Limit Price: Price of the best buy limit order
+
 lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_price = {}
 
 -- Size: Bid Limit Price
@@ -381,12 +403,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_price.dissect = function(bu
   local value = lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_price.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_limit_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Limit Size
+-- ***********************************************************************
+-- Bid Limit Size: Aggregated size of all orders at the best buy limit price.
+
 lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_size = {}
 
 -- Size: Bid Limit Size
@@ -413,12 +437,15 @@ lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_size.dissect = function(buf
   local value = lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.bid_limit_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_limit_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_limit_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Market Size
+-- ***********************************************************************
+-- Bid Market Size: Aggregated size of all bid market orders. Value will be 0 if there are no market
+-- orders.
+
 lseg_turquoise_level1incremental_gtp_v26_3.bid_market_size = {}
 
 -- Size: Bid Market Size
@@ -445,12 +472,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.bid_market_size.dissect = function(bu
   local value = lseg_turquoise_level1incremental_gtp_v26_3.bid_market_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.bid_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_market_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: The unique ID of the BTF Order.
+
 lseg_turquoise_level1incremental_gtp_v26_3.cross_id = {}
 
 -- Size: Cross Id
@@ -478,12 +507,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.cross_id.dissect = function(buffer, o
     display = "Cross Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.cross_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The type of the BTF Order:
+
 lseg_turquoise_level1incremental_gtp_v26_3.cross_type = {}
 
 -- Size: Cross Type
@@ -509,12 +540,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.cross_type.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.cross_type.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.cross_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency Code as per ISO 4217.
+
 lseg_turquoise_level1incremental_gtp_v26_3.currency = {}
 
 -- Size: Currency
@@ -542,12 +575,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.currency.dissect = function(buffer, o
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_turquoise_level1incremental_gtp_v26_3.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -571,12 +606,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.dynamic_circuit_breaker_tolerances.di
   local value = lseg_turquoise_level1incremental_gtp_v26_3.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 lseg_turquoise_level1incremental_gtp_v26_3.event_code = {}
 
 -- Size: Event Code
@@ -619,12 +656,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.event_code.dissect = function(buffer,
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Size
+-- ***********************************************************************
+-- Executed Size: Total executed quantity.
+
 lseg_turquoise_level1incremental_gtp_v26_3.executed_size = {}
 
 -- Size: Executed Size
@@ -651,12 +690,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.executed_size.dissect = function(buff
   local value = lseg_turquoise_level1incremental_gtp_v26_3.executed_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.executed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.executed_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.executed_size, range, value, display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -677,12 +718,15 @@ lseg_turquoise_level1incremental_gtp_v26_3.fourth_reserved_8.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Hidden Execution Indicator
+-- ***********************************************************************
+-- Hidden Execution Indicator: For Turquoise Lit Order Book, 1[2] will be sent for execution of
+-- visible[hidden] quantities. For Turquoise Plato Order Book, it will always be set to 2 (Hidden).
+
 lseg_turquoise_level1incremental_gtp_v26_3.hidden_execution_indicator = {}
 
 -- Size: Hidden Execution Indicator
@@ -709,12 +753,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.hidden_execution_indicator.dissect = 
   local value = lseg_turquoise_level1incremental_gtp_v26_3.hidden_execution_indicator.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.hidden_execution_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.hidden_execution_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.hidden_execution_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Not Applicable to Turquoise
+
 lseg_turquoise_level1incremental_gtp_v26_3.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -741,12 +787,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.imbalance_quantity.dissect = function
   local value = lseg_turquoise_level1incremental_gtp_v26_3.imbalance_quantity.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier.
+
 lseg_turquoise_level1incremental_gtp_v26_3.instrument = {}
 
 -- Size: Instrument
@@ -767,12 +815,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.instrument.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.instrument.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN Code of an instrument.
+
 lseg_turquoise_level1incremental_gtp_v26_3.isin = {}
 
 -- Size: Isin
@@ -800,12 +850,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.isin.dissect = function(buffer, offse
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_turquoise_level1incremental_gtp_v26_3.length = {}
 
 -- Size: Length
@@ -826,12 +878,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.length.dissect = function(buffer, off
   local value = lseg_turquoise_level1incremental_gtp_v26_3.length.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_turquoise_level1incremental_gtp_v26_3.market_data_group = {}
 
 -- Size: Market Data Group
@@ -852,12 +906,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.market_data_group.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.market_data_group.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_turquoise_level1incremental_gtp_v26_3.message_count = {}
 
 -- Size: Message Count
@@ -878,12 +934,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.message_count.dissect = function(buff
   local value = lseg_turquoise_level1incremental_gtp_v26_3.message_count.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_turquoise_level1incremental_gtp_v26_3.message_length = {}
 
 -- Size: Message Length
@@ -904,12 +962,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.message_length.dissect = function(buf
   local value = lseg_turquoise_level1incremental_gtp_v26_3.message_length.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_turquoise_level1incremental_gtp_v26_3.message_type = {}
 
 -- Size: Message Type
@@ -958,12 +1018,16 @@ lseg_turquoise_level1incremental_gtp_v26_3.message_type.dissect = function(buffe
   local value = lseg_turquoise_level1incremental_gtp_v26_3.message_type.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_turquoise_level1incremental_gtp_v26_3.new_end_time = {}
 
 -- Size: New End Time
@@ -995,12 +1059,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.new_end_time.dissect = function(buffe
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Count of all trades for the day.
+
 lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -1021,12 +1087,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades.dissect = function(b
   local value = lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades On Book Only
+-- ***********************************************************************
+-- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
+
 lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades_on_book_only = {}
 
 -- Size: Number Of Trades On Book Only
@@ -1047,12 +1115,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades_on_book_only.dissect
   local value = lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades_on_book_only.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.number_of_trades_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.number_of_trades_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.number_of_trades_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Limit Price
+-- ***********************************************************************
+-- Offer Limit Price: Price of the best sell limit order
+
 lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_price = {}
 
 -- Size: Offer Limit Price
@@ -1076,12 +1146,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_price.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_price.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_limit_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Limit Size
+-- ***********************************************************************
+-- Offer Limit Size: Aggregated size of all orders at the best sell limit price.
+
 lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_size = {}
 
 -- Size: Offer Limit Size
@@ -1108,12 +1180,15 @@ lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_size.dissect = function(b
   local value = lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.offer_limit_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_limit_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_limit_size, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Market Size
+-- ***********************************************************************
+-- Offer Market Size: Aggregated size of all offer market orders. Value will be 0 if there are no
+-- market orders.
+
 lseg_turquoise_level1incremental_gtp_v26_3.offer_market_size = {}
 
 -- Size: Offer Market Size
@@ -1140,12 +1215,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.offer_market_size.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.offer_market_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.offer_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_market_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Closing Price Indicator
+-- ***********************************************************************
+-- Opening Closing Price Indicator: Not Applicable to Turquoise
+
 lseg_turquoise_level1incremental_gtp_v26_3.opening_closing_price_indicator = {}
 
 -- Size: Opening Closing Price Indicator
@@ -1181,12 +1258,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.opening_closing_price_indicator.disse
     display = "Opening Closing Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.opening_closing_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.opening_closing_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book the status applies to.
+
 lseg_turquoise_level1incremental_gtp_v26_3.order_book_type = {}
 
 -- Size: Order Book Type
@@ -1211,12 +1290,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.order_book_type.dissect = function(bu
   local value = lseg_turquoise_level1incremental_gtp_v26_3.order_book_type.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: Trading System's partition in which the instrument is traded.
+
 lseg_turquoise_level1incremental_gtp_v26_3.partition_id = {}
 
 -- Size: Partition Id
@@ -1252,12 +1333,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.partition_id.dissect = function(buffe
     display = "Partition Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.partition_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Executed price
+
 lseg_turquoise_level1incremental_gtp_v26_3.price = {}
 
 -- Size: Price
@@ -1281,12 +1364,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.price.dissect = function(buffer, offs
   local value = lseg_turquoise_level1incremental_gtp_v26_3.price.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1307,12 +1392,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.reserved_1.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1333,12 +1420,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.reserved_12.dissect = function(buffer
   local value = lseg_turquoise_level1incremental_gtp_v26_3.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1359,12 +1448,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.reserved_2.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.reserved_2.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1385,12 +1476,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.reserved_4.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1411,12 +1504,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.reserved_8.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -1437,12 +1532,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.second_reserved_8.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: Market Identifier Code.
+
 lseg_turquoise_level1incremental_gtp_v26_3.security_exchange = {}
 
 -- Size: Security Exchange
@@ -1470,12 +1567,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.security_exchange.dissect = function(
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_turquoise_level1incremental_gtp_v26_3.segment = {}
 
 -- Size: Segment
@@ -1503,12 +1602,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.segment.dissect = function(buffer, of
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first payload message
+
 lseg_turquoise_level1incremental_gtp_v26_3.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1529,12 +1630,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.sequence_number.dissect = function(bu
   local value = lseg_turquoise_level1incremental_gtp_v26_3.sequence_number.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason the trading session changed.
+
 lseg_turquoise_level1incremental_gtp_v26_3.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -1565,12 +1668,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.session_change_reason.dissect = funct
   local value = lseg_turquoise_level1incremental_gtp_v26_3.session_change_reason.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Venue from which market data is received for the instrument
+
 lseg_turquoise_level1incremental_gtp_v26_3.source_venue = {}
 
 -- Size: Source Venue
@@ -1600,12 +1705,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.source_venue.dissect = function(buffe
   local value = lseg_turquoise_level1incremental_gtp_v26_3.source_venue.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_turquoise_level1incremental_gtp_v26_3.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -1629,12 +1736,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.static_circuit_breaker_tolerances.dis
   local value = lseg_turquoise_level1incremental_gtp_v26_3.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Price
+-- ***********************************************************************
+-- Statistic Price: The value of price type statistics
+
 lseg_turquoise_level1incremental_gtp_v26_3.statistic_price = {}
 
 -- Size: Statistic Price
@@ -1658,12 +1767,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.statistic_price.dissect = function(bu
   local value = lseg_turquoise_level1incremental_gtp_v26_3.statistic_price.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.statistic_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_price, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_price, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Size
+-- ***********************************************************************
+-- Statistic Size: The value of size type statistics.
+
 lseg_turquoise_level1incremental_gtp_v26_3.statistic_size = {}
 
 -- Size: Statistic Size
@@ -1690,12 +1801,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.statistic_size.dissect = function(buf
   local value = lseg_turquoise_level1incremental_gtp_v26_3.statistic_size.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.statistic_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_size, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_size, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Type
+-- ***********************************************************************
+-- Statistic Type: The statistic that is disseminated with this message instance:
+
 lseg_turquoise_level1incremental_gtp_v26_3.statistic_type = {}
 
 -- Size: Statistic Type
@@ -1726,12 +1839,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.statistic_type.dissect = function(buf
   local value = lseg_turquoise_level1incremental_gtp_v26_3.statistic_type.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.statistic_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistic_type, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_turquoise_level1incremental_gtp_v26_3.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -1752,12 +1867,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.third_reserved_8.dissect = function(b
   local value = lseg_turquoise_level1incremental_gtp_v26_3.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_level1incremental_gtp_v26_3.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_turquoise_level1incremental_gtp_v26_3.tick_id = {}
 
 -- Size: Tick Id
@@ -1785,12 +1902,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.tick_id.dissect = function(buffer, of
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_turquoise_level1incremental_gtp_v26_3.timestamp = {}
 
 -- Size: Timestamp
@@ -1811,12 +1930,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.timestamp.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_id = {}
 
 -- Size: Trade Id
@@ -1837,12 +1958,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_id.dissect = function(buffer, o
   local value = lseg_turquoise_level1incremental_gtp_v26_3.trade_id.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: Qualifier of the trade.
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -1885,12 +2008,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_qualifier.dissect = function(bu
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Type of the trade.
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_type = {}
 
 -- Size: Trade Type
@@ -1917,12 +2042,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_type.dissect = function(buffer,
   local value = lseg_turquoise_level1incremental_gtp_v26_3.trade_type.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_type, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current trading status of the instrument.
+
 lseg_turquoise_level1incremental_gtp_v26_3.trading_status = {}
 
 -- Size: Trading Status
@@ -1986,12 +2113,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.trading_status.dissect = function(buf
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: Execution timestamp as reported by the supported market.
+
 lseg_turquoise_level1incremental_gtp_v26_3.transaction_time = {}
 
 -- Size: Transaction Time
@@ -2012,12 +2141,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.transaction_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of all trades for the day.
+
 lseg_turquoise_level1incremental_gtp_v26_3.turnover = {}
 
 -- Size: Turnover
@@ -2041,12 +2172,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.turnover.dissect = function(buffer, o
   local value = lseg_turquoise_level1incremental_gtp_v26_3.turnover.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.turnover, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover On Book Only
+-- ***********************************************************************
+-- Turnover On Book Only: Turnover for the day excluding off-book trades.
+
 lseg_turquoise_level1incremental_gtp_v26_3.turnover_on_book_only = {}
 
 -- Size: Turnover On Book Only
@@ -2070,12 +2203,15 @@ lseg_turquoise_level1incremental_gtp_v26_3.turnover_on_book_only.dissect = funct
   local value = lseg_turquoise_level1incremental_gtp_v26_3.turnover_on_book_only.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.turnover_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.turnover_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: MTF symbol used by the source venue. It will contain the suffixes as
+-- specified in the table below:
+
 lseg_turquoise_level1incremental_gtp_v26_3.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -2103,12 +2239,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.venue_instrument_id.dissect = functio
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Not Applicable to Turquoise.
+
 lseg_turquoise_level1incremental_gtp_v26_3.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -2129,12 +2267,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.venue_of_execution.dissect = function
   local value = lseg_turquoise_level1incremental_gtp_v26_3.venue_of_execution.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.venue_of_execution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Cumulative volume of all trades for the trading day.
+
 lseg_turquoise_level1incremental_gtp_v26_3.volume = {}
 
 -- Size: Volume
@@ -2161,12 +2301,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.volume.dissect = function(buffer, off
   local value = lseg_turquoise_level1incremental_gtp_v26_3.volume.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.volume, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume On Book Only
+-- ***********************************************************************
+-- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
+
 lseg_turquoise_level1incremental_gtp_v26_3.volume_on_book_only = {}
 
 -- Size: Volume On Book Only
@@ -2193,12 +2335,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.volume_on_book_only.dissect = functio
   local value = lseg_turquoise_level1incremental_gtp_v26_3.volume_on_book_only.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.volume_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.volume_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.volume_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price for the day for all trades.
+
 lseg_turquoise_level1incremental_gtp_v26_3.vwap = {}
 
 -- Size: Vwap
@@ -2222,12 +2366,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.vwap.dissect = function(buffer, offse
   local value = lseg_turquoise_level1incremental_gtp_v26_3.vwap.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.vwap, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap On Book Only
+-- ***********************************************************************
+-- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
+
 lseg_turquoise_level1incremental_gtp_v26_3.vwap_on_book_only = {}
 
 -- Size: Vwap On Book Only
@@ -2251,7 +2397,7 @@ lseg_turquoise_level1incremental_gtp_v26_3.vwap_on_book_only.dissect = function(
   local value = lseg_turquoise_level1incremental_gtp_v26_3.vwap_on_book_only.translate(raw)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.vwap_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.vwap_on_book_only, range, value, display)
 
   return offset + length, value
 end
@@ -2261,7 +2407,9 @@ end
 -- Dissect Lseg Turquoise Level1Incremental Gtp 26.3
 -----------------------------------------------------------------------
 
--- Statistics Update Message
+-- ***********************************************************************
+-- Statistics Update Message: Contains a set of statistics that are not updated frequently
+
 lseg_turquoise_level1incremental_gtp_v26_3.statistics_update_message = {}
 
 -- Size: Statistics Update Message
@@ -2323,12 +2471,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.statistics_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistics_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistics_update_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.statistics_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.statistics_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2337,7 +2485,10 @@ lseg_turquoise_level1incremental_gtp_v26_3.statistics_update_message.dissect = f
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Contains a set of statistics that are updated frequently, usually as a result
+-- of executions
+
 lseg_turquoise_level1incremental_gtp_v26_3.statistics_message = {}
 
 -- Size: Statistics Message
@@ -2403,12 +2554,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.statistics_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2417,7 +2568,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.statistics_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_flags = {}
 
 -- Size: Trade Flags
@@ -2442,10 +2595,10 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Cancellation: 1 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_cancellation, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_cancellation, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_7, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_7, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -2454,7 +2607,7 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.dissect = function(buffer
   local range = buffer(offset, size)
   local value = lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_flags, range, display)
 
   if show.structs then
     lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.bits(range, value, packet, element)
@@ -2463,7 +2616,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- Trade Cross Message
+-- ***********************************************************************
+-- Trade Cross Message: Sent to indicate a cross trade execution
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_cross_message = {}
 
 -- Size: Trade Cross Message
@@ -2533,12 +2688,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.trade_cross_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_cross_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_cross_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.trade_cross_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.trade_cross_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2547,7 +2702,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_cross_message.dissect = functio
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent to indicate trades executed on supported markets
+
 lseg_turquoise_level1incremental_gtp_v26_3.trade_message = {}
 
 -- Size: Trade Message
@@ -2645,12 +2802,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.trade_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2659,7 +2816,10 @@ lseg_turquoise_level1incremental_gtp_v26_3.trade_message.dissect = function(buff
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument
+
 lseg_turquoise_level1incremental_gtp_v26_3.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -2697,12 +2857,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.order_book_clear_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2711,7 +2871,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.order_book_clear_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Top Of Book Flags
+
 lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags = {}
 
 -- Size: Top Of Book Flags
@@ -2744,16 +2906,16 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.bits = function(range, value, packet, parent)
 
   -- Bid Depth: 1 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_depth, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.bid_depth, range, value)
 
   -- Offer Depth: 1 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_depth, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.offer_depth, range, value)
 
   -- Retail Lp: 1 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.retail_lp, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.retail_lp, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_5, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_5, range, value)
 end
 
 -- Dissect: Top Of Book Flags
@@ -2762,7 +2924,7 @@ lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.dissect = function(
   local range = buffer(offset, size)
   local value = lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.top_of_book_flags, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.top_of_book_flags, range, display)
 
   if show.structs then
     lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.bits(range, value, packet, element)
@@ -2771,7 +2933,10 @@ lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_flags.dissect = function(
   return offset + size, value
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Used to update the level 1 service following any change to the consolidated
+-- Best Bid and Offer
+
 lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -2853,12 +3018,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.top_of_book_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2867,7 +3032,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.top_of_book_message.dissect = functio
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
+
 lseg_turquoise_level1incremental_gtp_v26_3.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -2917,12 +3084,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2931,7 +3098,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.instrument_status_message.dissect = f
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Allowed Book Types Flags
+
 lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -2956,13 +3125,13 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_3, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.electronic_order_book, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_4, range, value)
+  tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unused_4, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -2971,7 +3140,7 @@ lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.dissect = function
   local range = buffer(offset, size)
   local value = lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.parse(range)
   local display = lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.bits(range, value, packet, element)
@@ -2980,7 +3149,10 @@ lseg_turquoise_level1incremental_gtp_v26_3.allowed_book_types.dissect = function
   return offset + size, value
 end
 
--- Instrument Directory Message
+-- ***********************************************************************
+-- Instrument Directory Message: Used to disseminate a common and limited set of data for all
+-- configured instrument types, except strategy instruments, on the real-time channels
+
 lseg_turquoise_level1incremental_gtp_v26_3.instrument_directory_message = {}
 
 -- Size: Instrument Directory Message
@@ -3114,12 +3286,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.instrument_directory_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3128,7 +3300,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.instrument_directory_message.dissect 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_turquoise_level1incremental_gtp_v26_3.system_event_message = {}
 
 -- Size: System Event Message
@@ -3162,12 +3336,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.system_event_message, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3176,7 +3350,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.system_event_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_turquoise_level1incremental_gtp_v26_3.payload = {}
 
 -- Dissect: Payload
@@ -3221,7 +3397,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Udp Message Header
+
 lseg_turquoise_level1incremental_gtp_v26_3.message_header = {}
 
 -- Size: Message Header
@@ -3251,12 +3429,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_header, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3265,7 +3443,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.message_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 lseg_turquoise_level1incremental_gtp_v26_3.message = {}
 
 -- Display: Message
@@ -3279,14 +3459,14 @@ lseg_turquoise_level1incremental_gtp_v26_3.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and lseg_turquoise_level1incremental_gtp_v26_3.packet_sequence ~= nil then
-    local sequence = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_sequence_number, UInt64.new(lseg_turquoise_level1incremental_gtp_v26_3.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message_sequence_number, UInt64.new(lseg_turquoise_level1incremental_gtp_v26_3.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3310,16 +3490,16 @@ lseg_turquoise_level1incremental_gtp_v26_3.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_level1incremental_gtp_v26_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_turquoise_level1incremental_gtp_v26_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3335,7 +3515,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Unit Header
+
 lseg_turquoise_level1incremental_gtp_v26_3.unit_header = {}
 
 -- Size: Unit Header
@@ -3376,12 +3558,12 @@ end
 lseg_turquoise_level1incremental_gtp_v26_3.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3.fields.unit_header, buffer(offset, 0))
     local index = lseg_turquoise_level1incremental_gtp_v26_3.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_turquoise_level1incremental_gtp_v26_3.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3390,7 +3572,9 @@ lseg_turquoise_level1incremental_gtp_v26_3.unit_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Udp Packet
+
 lseg_turquoise_level1incremental_gtp_v26_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -3461,7 +3645,7 @@ function omi_lseg_turquoise_level1incremental_gtp_v26_3.dissector(buffer, packet
   packet.cols.protocol = omi_lseg_turquoise_level1incremental_gtp_v26_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_turquoise_level1incremental_gtp_v26_3, buffer(), omi_lseg_turquoise_level1incremental_gtp_v26_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_turquoise_level1incremental_gtp_v26_3, buffer(), omi_lseg_turquoise_level1incremental_gtp_v26_3.description, "("..buffer:len().." Bytes)")
   return lseg_turquoise_level1incremental_gtp_v26_3.packet.dissect(buffer, packet, protocol)
 end
 

@@ -332,6 +332,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -348,7 +362,9 @@ end
 -- Iex IexOptions BinaryOrderEntry Sbe 1.03 Fields
 -----------------------------------------------------------------------
 
--- Account Account Optional
+-- ***********************************************************************
+-- Account Account Optional: account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.account_account_optional = {}
 
 -- Size: Account Account Optional
@@ -387,12 +403,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.account_account_optional.dissect = fun
     display = "Account Account Optional: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_account_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_account_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Account String 16 Optional
+-- ***********************************************************************
+-- Account String 16 Optional: account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.account_string_16_optional = {}
 
 -- Size: Account String 16 Optional
@@ -431,12 +449,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.account_string_16_optional.dissect = f
     display = "Account String 16 Optional: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_string_16_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_string_16_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Style Mass Cancel Ack Style
+-- ***********************************************************************
+-- Ack Style Mass Cancel Ack Style: ackStyle
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_mass_cancel_ack_style = {}
 
 -- Size: Ack Style Mass Cancel Ack Style
@@ -462,12 +482,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_mass_cancel_ack_style.dissec
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_mass_cancel_ack_style.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_mass_cancel_ack_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_style_mass_cancel_ack_style, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_style_mass_cancel_ack_style, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Style Purge Request Ack Style
+-- ***********************************************************************
+-- Ack Style Purge Request Ack Style: ackStyle
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_purge_request_ack_style = {}
 
 -- Size: Ack Style Purge Request Ack Style
@@ -493,12 +515,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_purge_request_ack_style.diss
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_purge_request_ack_style.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_style_purge_request_ack_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_style_purge_request_ack_style, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_style_purge_request_ack_style, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ack Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ack_type = {}
 
 -- Size: Ack Type
@@ -532,12 +556,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ack_type.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ack_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Aiq
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.aiq = {}
 
 -- Size: Aiq
@@ -576,12 +602,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.aiq.dissect = function(buffer, offset,
     display = "Aiq: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Aiq Default
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.aiq_default = {}
 
 -- Size: Aiq Default
@@ -620,12 +648,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.aiq_default.dissect = function(buffer,
     display = "Aiq Default: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq_default, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq_default, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Allow Iso Day
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.allow_iso_day = {}
 
 -- Size: Allow Iso Day
@@ -656,12 +686,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.allow_iso_day.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_iso_day.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_iso_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_iso_day, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_iso_day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Allow Isoioc
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.allow_isoioc = {}
 
 -- Size: Allow Isoioc
@@ -692,12 +724,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.allow_isoioc.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_isoioc.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_isoioc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_isoioc, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_isoioc, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Allow Market Orders
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.allow_market_orders = {}
 
 -- Size: Allow Market Orders
@@ -728,12 +762,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.allow_market_orders.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_market_orders.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.allow_market_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_market_orders, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.allow_market_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appointment Status
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_status = {}
 
 -- Size: Appointment Status
@@ -759,12 +795,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_status.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.appointment_status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.appointment_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Appointment Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_type = {}
 
 -- Size: Appointment Type
@@ -791,12 +829,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_type.dissect = function(bu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.appointment_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.appointment_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.appointment_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Attributed Quote
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote = {}
 
 -- Size: Attributed Quote
@@ -825,12 +865,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote.dissect = function(bu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.attributed_quote, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.attributed_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Attributed Quote Optional
+-- ***********************************************************************
+-- Attributed Quote Optional: attributedQuote
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote_optional = {}
 
 -- Size: Attributed Quote Optional
@@ -870,12 +912,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote_optional.dissect = fu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.attributed_quote_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.attributed_quote_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.attributed_quote_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.auction_id = {}
 
 -- Size: Auction Id
@@ -901,12 +945,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.auction_id.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.auction_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.auction_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the message root before repeating groups or variable-length fields
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.block_length = {}
 
 -- Size: Block Length
@@ -927,12 +973,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.block_length.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.block_length.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.block_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.block_length_short = {}
 
 -- Size: Block Length Short
@@ -953,12 +1001,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.block_length_short.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.block_length_short.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Blocked By Breach Indicator
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.blocked_by_breach_indicator = {}
 
 -- Size: Blocked By Breach Indicator
@@ -989,12 +1039,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.blocked_by_breach_indicator.dissect = 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.blocked_by_breach_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.blocked_by_breach_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.blocked_by_breach_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bulk Action
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_action = {}
 
 -- Size: Bulk Action
@@ -1021,12 +1073,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_action.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_action.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_action, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bust Or Correction
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.bust_or_correction = {}
 
 -- Size: Bust Or Correction
@@ -1052,12 +1106,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bust_or_correction.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.bust_or_correction.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.bust_or_correction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bust_or_correction, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bust_or_correction, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Count
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_count = {}
 
 -- Size: Cancel Count
@@ -1078,12 +1134,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_count.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_count.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_count, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Instead Of Slide
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide = {}
 
 -- Size: Cancel Instead Of Slide
@@ -1109,12 +1167,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide.dissect = func
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_instead_of_slide, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_instead_of_slide, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Instead Of Slide Optional
+-- ***********************************************************************
+-- Cancel Instead Of Slide Optional: cancelInsteadOfSlide
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide_optional = {}
 
 -- Size: Cancel Instead Of Slide Optional
@@ -1145,12 +1205,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide_optional.disse
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_instead_of_slide_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_instead_of_slide_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_instead_of_slide_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel On Disconnect
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
@@ -1181,12 +1243,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_on_disconnect.dissect = functio
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_on_disconnect.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_on_disconnect, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cancel_on_disconnect, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -1207,12 +1271,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id.dissect = function(buffer, o
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id Optional
+-- ***********************************************************************
+-- Cl Ord Id Optional: clOrdId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id_optional = {}
 
 -- Size: Cl Ord Id Optional
@@ -1238,12 +1304,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id_optional.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cl_ord_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cl_ord_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cl_ord_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account = {}
 
 -- Size: Clearing Account
@@ -1277,12 +1345,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account.dissect = function(bu
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account Optional
+-- ***********************************************************************
+-- Clearing Account Optional: clearingAccount
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account_optional = {}
 
 -- Size: Clearing Account Optional
@@ -1321,12 +1391,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account_optional.dissect = fu
     display = "Clearing Account Optional: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_account_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_account_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Firm
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_firm = {}
 
 -- Size: Clearing Firm
@@ -1352,12 +1424,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_firm.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_firm, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Only
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.closing_only = {}
 
 -- Size: Closing Only
@@ -1383,12 +1457,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.closing_only.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.closing_only.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.closing_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.closing_only, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.closing_only, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Clearing Account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_account = {}
 
 -- Size: Contra Clearing Account
@@ -1427,12 +1503,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_account.dissect = func
     display = "Contra Clearing Account: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_clearing_account, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Clearing Firm
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_firm = {}
 
 -- Size: Contra Clearing Firm
@@ -1458,12 +1536,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_firm.dissect = functio
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_clearing_firm, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_clearing_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Customer Or Firm
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_customer_or_firm = {}
 
 -- Size: Contra Customer Or Firm
@@ -1493,12 +1573,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_customer_or_firm.dissect = func
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_customer_or_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_customer_or_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_customer_or_firm, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_customer_or_firm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Mpid
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_mpid = {}
 
 -- Size: Contra Mpid
@@ -1532,12 +1614,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_mpid.dissect = function(buffer,
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_mpid, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_mpid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Occ Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_occ_id = {}
 
 -- Size: Contra Occ Id
@@ -1571,12 +1655,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_occ_id.dissect = function(buffe
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_occ_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_occ_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_occ_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Open Close
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.contra_open_close = {}
 
 -- Size: Contra Open Close
@@ -1603,12 +1689,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_open_close.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_open_close.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_open_close, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_open_close, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Count Limit
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.count_limit = {}
 
 -- Size: Count Limit
@@ -1634,12 +1722,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.count_limit.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.count_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.count_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.count_limit, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.count_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cum Qty
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1660,12 +1750,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cum_qty.dissect = function(buffer, off
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cum_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cust Capacity Weight
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.cust_capacity_weight = {}
 
 -- Size: Cust Capacity Weight
@@ -1691,12 +1783,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.cust_capacity_weight.dissect = functio
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.cust_capacity_weight.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.cust_capacity_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cust_capacity_weight, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.cust_capacity_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Custom Group Id
+-- ***********************************************************************
+-- Custom Group Id: Custom group identifier
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id = {}
 
 -- Size: Custom Group Id
@@ -1717,12 +1811,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id.dissect = function(buf
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Custom Group Id Optional
+-- ***********************************************************************
+-- Custom Group Id Optional: customGroupId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id_optional = {}
 
 -- Size: Custom Group Id Optional
@@ -1748,12 +1844,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id_optional.dissect = fun
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Customer Or Firm
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm = {}
 
 -- Size: Customer Or Firm
@@ -1783,12 +1881,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm.dissect = function(bu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.customer_or_firm, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.customer_or_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Or Firm Optional
+-- ***********************************************************************
+-- Customer Or Firm Optional: customerOrFirm
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm_optional = {}
 
 -- Size: Customer Or Firm Optional
@@ -1831,12 +1931,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm_optional.dissect = fu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.customer_or_firm_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.customer_or_firm_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.customer_or_firm_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_account = {}
 
 -- Size: Default Account
@@ -1875,12 +1977,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_account.dissect = function(buf
     display = "Default Account: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_account, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Attributed Quote
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_attributed_quote = {}
 
 -- Size: Default Attributed Quote
@@ -1920,12 +2024,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_attributed_quote.dissect = fun
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.default_attributed_quote.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_attributed_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_attributed_quote, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_attributed_quote, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Cancel Instead Of Slide
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_cancel_instead_of_slide = {}
 
 -- Size: Default Cancel Instead Of Slide
@@ -1956,12 +2062,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_cancel_instead_of_slide.dissec
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.default_cancel_instead_of_slide.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_cancel_instead_of_slide.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_cancel_instead_of_slide, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_cancel_instead_of_slide, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Clearing Account
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_clearing_account = {}
 
 -- Size: Default Clearing Account
@@ -2000,12 +2108,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_clearing_account.dissect = fun
     display = "Default Clearing Account: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_clearing_account, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_clearing_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Mpid
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_mpid = {}
 
 -- Size: Default Mpid
@@ -2044,12 +2154,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_mpid.dissect = function(buffer
     display = "Default Mpid: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_mpid, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_mpid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Default Optional Data
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.default_optional_data = {}
 
 -- Size: Default Optional Data
@@ -2088,12 +2200,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_optional_data.dissect = functi
     display = "Default Optional Data: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_optional_data, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_optional_data, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delta
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.delta = {}
 
 -- Size: Delta
@@ -2114,12 +2228,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.delta.dissect = function(buffer, offse
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.delta.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.delta, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Inst
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.display_inst = {}
 
 -- Size: Display Inst
@@ -2147,12 +2263,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.display_inst.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.display_inst.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.display_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.display_inst, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.display_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.display_price = {}
 
 -- Size: Display Price
@@ -2189,12 +2307,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.display_price.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.display_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.display_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.display_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.display_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Effective Limit Price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.effective_limit_price = {}
 
 -- Size: Effective Limit Price
@@ -2231,12 +2351,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.effective_limit_price.dissect = functi
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.effective_limit_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.effective_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.effective_limit_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.effective_limit_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Sequence
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.end_sequence = {}
 
 -- Size: End Sequence
@@ -2257,12 +2379,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.end_sequence.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.end_sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.end_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.end_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.end_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.exec_id = {}
 
 -- Size: Exec Id
@@ -2283,12 +2407,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.exec_id.dissect = function(buffer, off
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.exec_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.exec_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Inst
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.exec_inst = {}
 
 -- Size: Exec Inst
@@ -2319,12 +2445,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.exec_inst.dissect = function(buffer, o
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.exec_inst.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.exec_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.exec_inst, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.exec_inst, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fee Code
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.fee_code = {}
 
 -- Size: Fee Code
@@ -2358,12 +2486,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.fee_code.dissect = function(buffer, of
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.fee_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.fee_code, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.fee_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id = {}
 
 -- Size: Instrument Id
@@ -2384,12 +2514,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Instrument Id Optional
+-- ***********************************************************************
+-- Instrument Id Instrument Id Optional: instrumentId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id_instrument_id_optional = {}
 
 -- Size: Instrument Id Instrument Id Optional
@@ -2415,12 +2547,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id_instrument_id_optional.d
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id_instrument_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_id_instrument_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_id_instrument_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_id_instrument_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ioc Attribution
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ioc_attribution = {}
 
 -- Size: Ioc Attribution
@@ -2451,12 +2585,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ioc_attribution.dissect = function(buf
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ioc_attribution.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ioc_attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ioc_attribution, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ioc_attribution, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Joined
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.joined = {}
 
 -- Size: Joined
@@ -2482,12 +2618,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.joined.dissect = function(buffer, offs
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.joined.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.joined.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.joined, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.joined, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Keep Alive
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.keep_alive = {}
 
 -- Size: Keep Alive
@@ -2513,12 +2651,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.keep_alive.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.keep_alive.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.keep_alive.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.keep_alive, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.keep_alive, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.last_px = {}
 
 -- Size: Last Px
@@ -2545,12 +2685,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.last_px.dissect = function(buffer, off
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.last_px.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.last_px, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.last_qty = {}
 
 -- Size: Last Qty
@@ -2571,12 +2713,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.last_qty.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.last_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.last_qty, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -2597,12 +2741,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.leaves_qty.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.leaves_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logon Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.logon_id = {}
 
 -- Size: Logon Id
@@ -2636,12 +2782,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.logon_id.dissect = function(buffer, of
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.logon_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.logon_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.logon_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Participant Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id = {}
 
 -- Size: Market Participant Id
@@ -2675,12 +2823,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id.dissect = functi
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_participant_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Id Optional
+-- ***********************************************************************
+-- Market Participant Id Optional: marketParticipantId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id_optional = {}
 
 -- Size: Market Participant Id Optional
@@ -2719,12 +2869,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id_optional.dissect
     display = "Market Participant Id Optional: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_participant_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_participant_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Matching Unit
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.matching_unit = {}
 
 -- Size: Matching Unit
@@ -2745,12 +2897,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.matching_unit.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.matching_unit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.matching_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.matching_unit, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.matching_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.maturity_date = {}
 
 -- Size: Maturity Date
@@ -2784,12 +2938,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.maturity_date.dissect = function(buffe
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Allowable Width
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.max_allowable_width = {}
 
 -- Size: Max Allowable Width
@@ -2815,12 +2971,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.max_allowable_width.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.max_allowable_width.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.max_allowable_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_allowable_width, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_allowable_width, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Duplicative
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.max_duplicative = {}
 
 -- Size: Max Duplicative
@@ -2846,12 +3004,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.max_duplicative.dissect = function(buf
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.max_duplicative.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.max_duplicative.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_duplicative, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_duplicative, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Notional
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.max_notional = {}
 
 -- Size: Max Notional
@@ -2888,12 +3048,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.max_notional.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.max_notional.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.max_notional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_notional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_notional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Qty
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.max_qty = {}
 
 -- Size: Max Qty
@@ -2919,12 +3081,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.max_qty.dissect = function(buffer, off
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.max_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.max_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_qty, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.max_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Member
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.member = {}
 
 -- Size: Member
@@ -2958,12 +3122,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.member.dissect = function(buffer, offs
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.member.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.member, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.member, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mic
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mic = {}
 
 -- Size: Mic
@@ -2997,12 +3163,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mic.dissect = function(buffer, offset,
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mic, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mpid Filter
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_filter = {}
 
 -- Size: Mpid Filter
@@ -3028,12 +3196,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_filter.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_filter.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_filter.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_filter, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_filter, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mpid Status
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_status = {}
 
 -- Size: Mpid Status
@@ -3059,12 +3229,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_status.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mpv Group
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mpv_group = {}
 
 -- Size: Mpv Group
@@ -3091,12 +3263,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mpv_group.dissect = function(buffer, o
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.mpv_group.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mpv_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpv_group, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpv_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Seq No
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -3117,12 +3291,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.next_seq_no.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.next_seq_no.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notification Reason
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.notification_reason = {}
 
 -- Size: Notification Reason
@@ -3148,12 +3324,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.notification_reason.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.notification_reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.notification_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.notification_reason, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.notification_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.num_in_group = {}
 
 -- Size: Num In Group
@@ -3174,12 +3352,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.num_in_group.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.num_in_group.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Occ Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.occ_id = {}
 
 -- Size: Occ Id
@@ -3213,12 +3393,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.occ_id.dissect = function(buffer, offs
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.occ_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.occ_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.occ_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Close
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.open_close = {}
 
 -- Size: Open Close
@@ -3245,12 +3427,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.open_close.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.open_close.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.open_close, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Optional
+-- ***********************************************************************
+-- Open Close Optional: openClose
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.open_close_optional = {}
 
 -- Size: Open Close Optional
@@ -3284,12 +3468,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.open_close_optional.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.open_close_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.open_close_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.open_close_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.open_close_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.option_type = {}
 
 -- Size: Option Type
@@ -3315,12 +3501,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.option_type.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.option_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.option_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Optional Data
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.optional_data = {}
 
 -- Size: Optional Data
@@ -3359,12 +3547,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.optional_data.dissect = function(buffe
     display = "Optional Data: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.optional_data, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.optional_data, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type = {}
 
 -- Size: Ord Type
@@ -3390,12 +3580,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ord_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type Optional
+-- ***********************************************************************
+-- Ord Type Optional: ordType
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type_optional = {}
 
 -- Size: Ord Type Optional
@@ -3426,12 +3618,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type_optional.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.ord_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ord_type_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.ord_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_id = {}
 
 -- Size: Order Id
@@ -3452,12 +3646,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_id.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.order_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: orderId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -3483,12 +3679,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_id_optional.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.order_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty = {}
 
 -- Size: Order Qty
@@ -3509,12 +3707,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty.dissect = function(buffer, o
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_qty, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty Optional
+-- ***********************************************************************
+-- Order Qty Optional: Order quantity
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty_optional = {}
 
 -- Size: Order Qty Optional
@@ -3540,12 +3740,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty_optional.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_qty_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_qty_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_qty_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Unsolicited Ack Subscription
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_unsolicited_ack_subscription = {}
 
 -- Size: Order Unsolicited Ack Subscription
@@ -3576,12 +3778,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_unsolicited_ack_subscription.dis
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.order_unsolicited_ack_subscription.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_unsolicited_ack_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_unsolicited_ack_subscription, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_unsolicited_ack_subscription, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Cl Ord Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -3602,12 +3806,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id.dissect = function(buff
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id Optional
+-- ***********************************************************************
+-- Orig Cl Ord Id Optional: origClOrdId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id_optional = {}
 
 -- Size: Orig Cl Ord Id Optional
@@ -3633,12 +3839,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id_optional.dissect = func
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.orig_cl_ord_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orig_cl_ord_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orig_cl_ord_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orp Enabled
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.orp_enabled = {}
 
 -- Size: Orp Enabled
@@ -3664,12 +3872,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.orp_enabled.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.orp_enabled.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.orp_enabled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orp_enabled, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.orp_enabled, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Osi Symbol
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.osi_symbol = {}
 
 -- Size: Osi Symbol
@@ -3703,12 +3913,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.osi_symbol.dissect = function(buffer, 
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.osi_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.osi_symbol, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.osi_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Number of bytes after this field until the next packet
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.packet_length = {}
 
 -- Size: Packet Length
@@ -3729,12 +3941,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.packet_length.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.packet_length.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.packet_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Percentage Limit
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.percentage_limit = {}
 
 -- Size: Percentage Limit
@@ -3760,12 +3974,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.percentage_limit.dissect = function(bu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.percentage_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.percentage_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.percentage_limit, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.percentage_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Price Price 4
+-- ***********************************************************************
+-- Price Price 4: price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4 = {}
 
 -- Size: Price Price 4
@@ -3792,12 +4008,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_4, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_4, range, value, display)
 
   return offset + length, value
 end
 
--- Price Price 4 Optional
+-- ***********************************************************************
+-- Price Price 4 Optional: price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4_optional = {}
 
 -- Size: Price Price 4 Optional
@@ -3834,12 +4052,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4_optional.dissect = funct
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4_optional.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_4_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_4_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_4_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Price Price 8
+-- ***********************************************************************
+-- Price Price 8: price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8 = {}
 
 -- Size: Price Price 8
@@ -3866,12 +4086,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_8, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_8, range, value, display)
 
   return offset + length, value
 end
 
--- Price Price 8 Optional
+-- ***********************************************************************
+-- Price Price 8 Optional: price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8_optional = {}
 
 -- Size: Price Price 8 Optional
@@ -3908,12 +4130,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8_optional.dissect = funct
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8_optional.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.price_price_8_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_8_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.price_price_8_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Relief Mult
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_relief_mult = {}
 
 -- Size: Quote Relief Mult
@@ -3939,12 +4163,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_relief_mult.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_relief_mult.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_relief_mult.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_relief_mult, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_relief_mult, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Type
+-- ***********************************************************************
+-- Quote Type: Type of quote
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_type = {}
 
 -- Size: Quote Type
@@ -3971,12 +4197,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_type.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Unsolicited Ack Subscription
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_unsolicited_ack_subscription = {}
 
 -- Size: Quote Unsolicited Ack Subscription
@@ -4007,12 +4235,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_unsolicited_ack_subscription.dis
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_unsolicited_ack_subscription.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_unsolicited_ack_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_unsolicited_ack_subscription, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_unsolicited_ack_subscription, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.reason = {}
 
 -- Size: Reason
@@ -4054,12 +4284,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.reason.dissect = function(buffer, offs
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason Code
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code = {}
 
 -- Size: Reason Code
@@ -4198,12 +4430,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason_code, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code Optional
+-- ***********************************************************************
+-- Reason Code Optional: reasonCode
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code_optional = {}
 
 -- Size: Reason Code Optional
@@ -4573,12 +4807,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code_optional.dissect = functio
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.reason_code_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason_code_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reason_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reject Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.reject_type = {}
 
 -- Size: Reject Type
@@ -4611,12 +4847,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.reject_type.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.reject_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.reject_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reject_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reject_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Scratchpad – not validated.
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.reserved = {}
 
 -- Size: Reserved
@@ -4642,12 +4880,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.reserved.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.reserved.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reserved, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Restatement Reason
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.restatement_reason = {}
 
 -- Size: Restatement Reason
@@ -4676,12 +4916,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.restatement_reason.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.restatement_reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.restatement_reason, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Ack Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_ack_type = {}
 
 -- Size: Risk Ack Type
@@ -4707,12 +4949,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_ack_type.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_ack_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_ack_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_ack_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Action
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action = {}
 
 -- Size: Risk Action
@@ -4738,12 +4982,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Action Optional
+-- ***********************************************************************
+-- Risk Action Optional: riskAction
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_optional = {}
 
 -- Size: Risk Action Optional
@@ -4774,12 +5020,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_optional.dissect = functio
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Control
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control = {}
 
 -- Size: Risk Control
@@ -4810,12 +5058,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Control Optional
+-- ***********************************************************************
+-- Risk Control Optional: riskControl
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_optional = {}
 
 -- Size: Risk Control Optional
@@ -4861,12 +5111,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_optional.dissect = functi
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Control Status
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_status = {}
 
 -- Size: Risk Control Status
@@ -4897,12 +5149,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_status.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Routing Firm Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.routing_firm_id = {}
 
 -- Size: Routing Firm Id
@@ -4941,12 +5195,15 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.routing_firm_id.dissect = function(buf
     display = "Routing Firm Id: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.routing_firm_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.routing_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message (10000 market data, 20000 session,
+-- 20001 order entry business)
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.schema_id = {}
 
 -- Size: Schema Id
@@ -4972,12 +5229,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.schema_id.dissect = function(buffer, o
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.schema_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.schema_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Send Time
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.send_time = {}
 
 -- Size: Send Time
@@ -4998,12 +5257,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.send_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.sequence = {}
 
 -- Size: Sequence
@@ -5024,12 +5285,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.sequence.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.side = {}
 
 -- Size: Side
@@ -5055,12 +5318,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.side.dissect = function(buffer, offset
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.side.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.side, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Optional
+-- ***********************************************************************
+-- Side Optional: side
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.side_optional = {}
 
 -- Size: Side Optional
@@ -5091,12 +5356,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.side_optional.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.side_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.side_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.side_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.side_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Sequence
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.start_sequence = {}
 
 -- Size: Start Sequence
@@ -5117,12 +5384,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.start_sequence.dissect = function(buff
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.start_sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.start_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.start_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.start_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.status = {}
 
 -- Size: Status
@@ -5164,12 +5433,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.status.dissect = function(buffer, offs
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.strike_price = {}
 
 -- Size: Strike Price
@@ -5196,12 +5467,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.strike_price.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.strike_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.strike_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsession Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_id = {}
 
 -- Size: Subsession Id
@@ -5222,12 +5495,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_id.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsession Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_type = {}
 
 -- Size: Subsession Type
@@ -5254,12 +5529,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_type.dissect = function(buf
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Target Party Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.target_party_id = {}
 
 -- Size: Target Party Id
@@ -5298,12 +5575,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.target_party_id.dissect = function(buf
     display = "Target Party Id: No Value"
   end
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.target_party_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.target_party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.template_id = {}
 
 -- Size: Template Id
@@ -5365,12 +5644,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.template_id.dissect = function(buffer,
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.template_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.template_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Throttle Indicator
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator = {}
 
 -- Size: Throttle Indicator
@@ -5396,12 +5677,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator.dissect = function(
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.throttle_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.throttle_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Indicator Optional
+-- ***********************************************************************
+-- Throttle Indicator Optional: throttleIndicator
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator_optional = {}
 
 -- Size: Throttle Indicator Optional
@@ -5432,12 +5715,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator_optional.dissect = 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.throttle_indicator_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.throttle_indicator_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.throttle_indicator_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force = {}
 
 -- Size: Time In Force
@@ -5463,12 +5748,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force Optional
+-- ***********************************************************************
+-- Time In Force Optional: timeInForce
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force_optional = {}
 
 -- Size: Time In Force Optional
@@ -5499,12 +5786,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force_optional.dissect = funct
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.time_in_force_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time Limit
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.time_limit = {}
 
 -- Size: Time Limit
@@ -5530,12 +5819,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.time_limit.dissect = function(buffer, 
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.time_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.time_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_limit, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp = {}
 
 -- Size: Timestamp
@@ -5556,12 +5847,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Token
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.token = {}
 
 -- Size: Token
@@ -5595,12 +5888,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.token.dissect = function(buffer, offse
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.token, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.token, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id = {}
 
 -- Size: Trade Id
@@ -5621,12 +5916,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id.dissect = function(buffer, of
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Optional
+-- ***********************************************************************
+-- Trade Id Optional: tradeId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id_optional = {}
 
 -- Size: Trade Id Optional
@@ -5652,12 +5949,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id_optional.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Liquidity Indicator
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_liquidity_indicator = {}
 
 -- Size: Trade Liquidity Indicator
@@ -5689,12 +5988,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trade_liquidity_indicator.dissect = fu
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_liquidity_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Ref Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_ref_id = {}
 
 -- Size: Trade Ref Id
@@ -5715,12 +6016,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trade_ref_id.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_ref_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_ref_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_ref_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Ring
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring = {}
 
 -- Size: Trading Ring
@@ -5741,12 +6044,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring.dissect = function(buffer
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trading_ring, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trading_ring, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Ring Optional
+-- ***********************************************************************
+-- Trading Ring Optional: tradingRing
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring_optional = {}
 
 -- Size: Trading Ring Optional
@@ -5772,12 +6077,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring_optional.dissect = functi
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trading_ring_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trading_ring_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trading_ring_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.transact_time = {}
 
 -- Size: Transact Time
@@ -5798,12 +6105,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.transact_time.dissect = function(buffe
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Id
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id = {}
 
 -- Size: Underlying Id
@@ -5824,12 +6133,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id.dissect = function(buffe
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Id Optional
+-- ***********************************************************************
+-- Underlying Id Optional: underlyingId
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id_optional = {}
 
 -- Size: Underlying Id Optional
@@ -5855,12 +6166,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id_optional.dissect = funct
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_id_optional, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -5894,12 +6207,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_symbol.dissect = function(b
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- User Session Status
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_status = {}
 
 -- Size: User Session Status
@@ -5925,12 +6240,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_status.dissect = function
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.user_session_status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.user_session_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- User Session Type
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_type = {}
 
 -- Size: User Session Type
@@ -5957,12 +6274,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_type.dissect = function(b
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.user_session_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.user_session_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.user_session_type, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.version = {}
 
 -- Size: Version
@@ -5987,7 +6306,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.version.dissect = function(buffer, off
   local value = iex_iexoptions_binaryorderentry_sbe_v1_03.version.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -5997,7 +6316,9 @@ end
 -- Dissect Iex IexOptions BinaryOrderEntry Sbe 1.03
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Risk Control Alert Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_alert_message = {}
 
 -- Size: Risk Control Alert Message
@@ -6051,12 +6372,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_alert_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_alert_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_alert_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_alert_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_alert_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6065,7 +6386,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_alert_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Risk Control Acknowledgment Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_acknowledgment_message = {}
 
 -- Size: Risk Control Acknowledgment Message
@@ -6151,12 +6474,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_acknowledgment_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_control_acknowledgment_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_acknowledgment_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_acknowledgment_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6165,7 +6488,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_control_acknowledgment_message.di
   end
 end
 
+-- ***********************************************************************
 -- Session Configuration Acknowledgement Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.session_configuration_acknowledgement_message = {}
 
 -- Size: Session Configuration Acknowledgement Message
@@ -6239,12 +6564,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.session_configuration_acknowledgement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.session_configuration_acknowledgement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.session_configuration_acknowledgement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6253,7 +6578,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.session_configuration_acknowledgement_
   end
 end
 
+-- ***********************************************************************
 -- Market Maker Symbol Appointment Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.market_maker_symbol_appointment_message = {}
 
 -- Size: Market Maker Symbol Appointment Message
@@ -6303,12 +6630,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.market_maker_symbol_appointment_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_maker_symbol_appointment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_maker_symbol_appointment_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.market_maker_symbol_appointment_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.market_maker_symbol_appointment_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6317,7 +6644,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.market_maker_symbol_appointment_messag
   end
 end
 
+-- ***********************************************************************
 -- Mpid Configuration Acknowledgement Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_configuration_acknowledgement_message = {}
 
 -- Size: Mpid Configuration Acknowledgement Message
@@ -6391,12 +6720,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_configuration_acknowledgement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_configuration_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mpid_configuration_acknowledgement_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_configuration_acknowledgement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_configuration_acknowledgement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6405,7 +6734,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mpid_configuration_acknowledgement_mes
   end
 end
 
+-- ***********************************************************************
 -- Instrument Ref Data Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_ref_data_message = {}
 
 -- Size: Instrument Ref Data Message
@@ -6471,12 +6802,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_ref_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_ref_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.instrument_ref_data_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_ref_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_ref_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6485,7 +6816,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.instrument_ref_data_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Underlying Ref Data Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_ref_data_message = {}
 
 -- Size: Underlying Ref Data Message
@@ -6527,12 +6860,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_ref_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_ref_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.underlying_ref_data_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_ref_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_ref_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6541,7 +6874,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.underlying_ref_data_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Application Layer Reject Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.application_layer_reject_message = {}
 
 -- Size: Application Layer Reject Message
@@ -6599,12 +6934,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.application_layer_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.application_layer_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.application_layer_reject_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.application_layer_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.application_layer_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6613,7 +6948,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.application_layer_reject_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Trade Bust Correct Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_bust_correct_message = {}
 
 -- Size: Trade Bust Correct Message
@@ -6687,12 +7024,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.trade_bust_correct_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_bust_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_bust_correct_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_bust_correct_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.trade_bust_correct_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6701,7 +7038,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.trade_bust_correct_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Execution Report Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.execution_report_message = {}
 
 -- Size: Execution Report Message
@@ -6851,12 +7190,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.execution_report_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6865,7 +7204,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.execution_report_message.dissect = fun
   end
 end
 
--- Purge Ack Message Custom Group Ids Group
+-- ***********************************************************************
+-- Purge Ack Message Custom Group Ids Group: customGroupIds
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_group = {}
 
 -- Size: Purge Ack Message Custom Group Ids Group
@@ -6883,8 +7224,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_gro
 
   -- Implicit Purge Ack Message Custom Group Ids Group Index
   if purge_ack_message_custom_group_ids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_group_index, purge_ack_message_custom_group_ids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_group_index, purge_ack_message_custom_group_ids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Custom Group Id: uint16
@@ -6897,12 +7238,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_group.dissect = function(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_group, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6911,7 +7252,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_gro
   end
 end
 
+-- ***********************************************************************
 -- Custom Group Ids Group Encoding
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_ids_group_encoding = {}
 
 -- Size: Custom Group Ids Group Encoding
@@ -6941,12 +7284,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_ids_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_ids_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.custom_group_ids_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_ids_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_ids_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6955,7 +7298,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.custom_group_ids_group_encoding.dissec
   end
 end
 
--- Purge Ack Message Custom Group Ids Groups
+-- ***********************************************************************
+-- Purge Ack Message Custom Group Ids Groups: customGroupIds Block
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_groups = {}
 
 -- Calculate size of: Purge Ack Message Custom Group Ids Groups
@@ -6998,12 +7343,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message_custom_group_ids_groups, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7012,7 +7357,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message_custom_group_ids_gro
   end
 end
 
+-- ***********************************************************************
 -- Purge Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message = {}
 
 -- Calculate size of: Purge Ack Message
@@ -7083,12 +7430,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7097,7 +7444,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_ack_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Quote Canceled Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_canceled_message = {}
 
 -- Size: Quote Canceled Message
@@ -7155,12 +7504,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_canceled_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7169,7 +7518,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_canceled_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Quote Restated Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_restated_message = {}
 
 -- Size: Quote Restated Message
@@ -7231,12 +7582,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_restated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_restated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_restated_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_restated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_restated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7245,7 +7596,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_restated_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- New Ioc Quote Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_ioc_quote_ack_message = {}
 
 -- Size: New Ioc Quote Ack Message
@@ -7319,12 +7672,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_ioc_quote_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_ioc_quote_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_ioc_quote_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.new_ioc_quote_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.new_ioc_quote_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7333,7 +7686,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_ioc_quote_ack_message.dissect = fu
   end
 end
 
--- Bulk Quote Ack Message Quote Acks Group
+-- ***********************************************************************
+-- Bulk Quote Ack Message Quote Acks Group: quoteAcks
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_group = {}
 
 -- Size: Bulk Quote Ack Message Quote Acks Group
@@ -7357,8 +7712,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_grou
 
   -- Implicit Bulk Quote Ack Message Quote Acks Group Index
   if bulk_quote_ack_message_quote_acks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_group_index, bulk_quote_ack_message_quote_acks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_group_index, bulk_quote_ack_message_quote_acks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: InstrumentId
@@ -7389,12 +7744,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_group.dissect = function(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_group, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_group.fields(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7403,7 +7758,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_grou
   end
 end
 
+-- ***********************************************************************
 -- Quote Acks Group Encoding
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_acks_group_encoding = {}
 
 -- Size: Quote Acks Group Encoding
@@ -7433,12 +7790,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_acks_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_acks_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_acks_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_acks_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_acks_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7447,7 +7804,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_acks_group_encoding.dissect = fu
   end
 end
 
--- Bulk Quote Ack Message Quote Acks Groups
+-- ***********************************************************************
+-- Bulk Quote Ack Message Quote Acks Groups: quoteAcks Block
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_groups = {}
 
 -- Calculate size of: Bulk Quote Ack Message Quote Acks Groups
@@ -7490,12 +7849,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message_quote_acks_groups, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7504,7 +7863,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message_quote_acks_grou
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message = {}
 
 -- Calculate size of: Bulk Quote Ack Message
@@ -7570,12 +7931,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.bulk_quote_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7584,7 +7945,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.bulk_quote_ack_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_ack_message = {}
 
 -- Size: Mass Cancel Ack Message
@@ -7646,12 +8009,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mass_cancel_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mass_cancel_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7660,7 +8023,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_ack_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_ack_message = {}
 
 -- Size: Order Cancel Ack Message
@@ -7726,12 +8091,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7740,7 +8105,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_ack_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Unsolicited Modify Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.unsolicited_modify_ack_message = {}
 
 -- Size: Unsolicited Modify Ack Message
@@ -7814,12 +8181,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.unsolicited_modify_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.unsolicited_modify_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.unsolicited_modify_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.unsolicited_modify_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.unsolicited_modify_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7828,7 +8195,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.unsolicited_modify_ack_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Order Ack Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_ack_message = {}
 
 -- Size: Order Ack Message
@@ -7974,12 +8343,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_ack_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.order_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7988,7 +8357,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_ack_message.dissect = function(b
   end
 end
 
--- Server Business Payload
+-- ***********************************************************************
+-- Server Business Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_payload = {}
 
 -- Dispatch: Server Business Payload
@@ -8024,7 +8395,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_payload.dissect = func
   return offset
 end
 
--- Server Business Message
+-- ***********************************************************************
+-- Server Business Message: Message of sbe schema iex.options.boe.business (schema id 20001)
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_message = {}
 
 -- Calculate size of: Server Business Message
@@ -8061,15 +8434,15 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_business_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_business_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8078,7 +8451,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_business_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Subsession Leave Response Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_response_message = {}
 
 -- Size: Subsession Leave Response Message
@@ -8108,12 +8483,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_leave_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_leave_response_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8122,7 +8497,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_response_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Subsession Join Response Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_response_message = {}
 
 -- Size: Subsession Join Response Message
@@ -8152,12 +8529,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_join_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_join_response_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8166,7 +8543,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_response_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Sequenced Message Header Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.sequenced_message_header_message = {}
 
 -- Size: Sequenced Message Header Message
@@ -8200,12 +8579,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.sequenced_message_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sequenced_message_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sequenced_message_header_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.sequenced_message_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.sequenced_message_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8214,7 +8593,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.sequenced_message_header_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Terminate Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.terminate_message = {}
 
 -- Size: Terminate Message
@@ -8240,12 +8621,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.terminate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.terminate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.terminate_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.terminate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.terminate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8254,7 +8635,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.terminate_message.dissect = function(b
   end
 end
 
--- Sub Sessions Group
+-- ***********************************************************************
+-- Sub Sessions Group: SubSessions
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group = {}
 
 -- Size: Sub Sessions Group
@@ -8275,8 +8658,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group.fields = function(b
 
   -- Implicit Sub Sessions Group Index
   if sub_sessions_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_group_index, sub_sessions_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_group_index, sub_sessions_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Subsession Type: Subsession
@@ -8298,12 +8681,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group.dissect = function(buffer, offset, packet, parent, sub_sessions_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_group, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group.fields(buffer, offset, packet, parent, sub_sessions_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8312,7 +8695,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_group.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Session Info Group Encoding
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.session_info_group_encoding = {}
 
 -- Size: Session Info Group Encoding
@@ -8342,12 +8727,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.session_info_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.session_info_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.session_info_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.session_info_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.session_info_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8356,7 +8741,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.session_info_group_encoding.dissect = 
   end
 end
 
--- Sub Sessions Groups
+-- ***********************************************************************
+-- Sub Sessions Groups: SubSessions Block
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_groups = {}
 
 -- Calculate size of: Sub Sessions Groups
@@ -8399,12 +8786,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.sub_sessions_groups, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8413,7 +8800,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.sub_sessions_groups.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Gateway Heartbeat Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.gateway_heartbeat_message = {}
 
 -- Calculate size of: Gateway Heartbeat Message
@@ -8449,12 +8838,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.gateway_heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.gateway_heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.gateway_heartbeat_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.gateway_heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.gateway_heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8463,7 +8852,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.gateway_heartbeat_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Login Response Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.login_response_message = {}
 
 -- Size: Login Response Message
@@ -8493,12 +8884,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.login_response_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8507,7 +8898,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.login_response_message.dissect = funct
   end
 end
 
--- Server Session Payload
+-- ***********************************************************************
+-- Server Session Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_payload = {}
 
 -- Dispatch: Server Session Payload
@@ -8530,7 +8923,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_payload.dissect = funct
   return offset
 end
 
--- Server Session Message
+-- ***********************************************************************
+-- Server Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_message = {}
 
 -- Calculate size of: Server Session Message
@@ -8567,15 +8962,15 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_session_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8584,7 +8979,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_session_message.dissect = funct
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -8603,7 +9000,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_payload.dissect = function(buff
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Iex Options Sbe message header — message identifiers and length of message root
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.message_header = {}
 
 -- Size: Message Header
@@ -8641,12 +9040,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.message_header, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8655,7 +9054,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.message_header.dissect = function(buff
   end
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: Iex Options length-framed Sbe Message sent by Iex Options to the User
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_sbe_message = {}
 
 -- Display: Server Sbe Message
@@ -8691,16 +9092,16 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_sbe_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.server_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_03.server_sbe_message.fields, bounded, offset, packet, parent, size_of_server_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
     end
-    parent:set_len(size_of_server_sbe_message)
+    tree.set_len(parent, size_of_server_sbe_message)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.server_sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8737,7 +9138,9 @@ local server_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Iex Options Binary Session Tcp Packet sent by Iex Options to the User
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -8781,7 +9184,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.server_packet.dissect = function(buffe
   return index
 end
 
+-- ***********************************************************************
 -- Risk Action Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_request_message = {}
 
 -- Size: Risk Action Request Message
@@ -8827,12 +9232,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_action_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8841,7 +9246,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_action_request_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Risk Limit Update Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_limit_update_request_message = {}
 
 -- Size: Risk Limit Update Request Message
@@ -8903,12 +9310,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.risk_limit_update_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_limit_update_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.risk_limit_update_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_limit_update_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.risk_limit_update_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8917,7 +9324,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.risk_limit_update_request_message.diss
   end
 end
 
--- Purge Request Message Custom Group Ids Group
+-- ***********************************************************************
+-- Purge Request Message Custom Group Ids Group: customGroupIds
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_group = {}
 
 -- Size: Purge Request Message Custom Group Ids Group
@@ -8935,8 +9344,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids
 
   -- Implicit Purge Request Message Custom Group Ids Group Index
   if purge_request_message_custom_group_ids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_group_index, purge_request_message_custom_group_ids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_group_index, purge_request_message_custom_group_ids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Custom Group Id: uint16
@@ -8949,12 +9358,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_group.dissect = function(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_group, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8963,7 +9372,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids
   end
 end
 
--- Purge Request Message Custom Group Ids Groups
+-- ***********************************************************************
+-- Purge Request Message Custom Group Ids Groups: customGroupIds Block
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_groups = {}
 
 -- Calculate size of: Purge Request Message Custom Group Ids Groups
@@ -9006,12 +9417,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message_custom_group_ids_groups, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9020,7 +9431,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message_custom_group_ids
   end
 end
 
+-- ***********************************************************************
 -- Purge Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message = {}
 
 -- Calculate size of: Purge Request Message
@@ -9081,12 +9494,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.purge_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9095,7 +9508,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.purge_request_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_request_message = {}
 
 -- Size: Mass Cancel Request Message
@@ -9145,12 +9560,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.mass_cancel_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9159,7 +9574,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.mass_cancel_request_message.dissect = 
   end
 end
 
--- New Bulk Quote Message Quote Updates Group
+-- ***********************************************************************
+-- New Bulk Quote Message Quote Updates Group: quoteUpdates
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_group = {}
 
 -- Size: New Bulk Quote Message Quote Updates Group
@@ -9182,8 +9599,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_g
 
   -- Implicit New Bulk Quote Message Quote Updates Group Index
   if new_bulk_quote_message_quote_updates_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_group_index, new_bulk_quote_message_quote_updates_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_group_index, new_bulk_quote_message_quote_updates_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: InstrumentId
@@ -9211,12 +9628,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_group.dissect = function(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_group, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_group.fields(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9225,7 +9642,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_g
   end
 end
 
+-- ***********************************************************************
 -- Quote Updates Group Encoding
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_updates_group_encoding = {}
 
 -- Size: Quote Updates Group Encoding
@@ -9255,12 +9674,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.quote_updates_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_updates_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.quote_updates_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_updates_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.quote_updates_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9269,7 +9688,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.quote_updates_group_encoding.dissect =
   end
 end
 
--- New Bulk Quote Message Quote Updates Groups
+-- ***********************************************************************
+-- New Bulk Quote Message Quote Updates Groups: quoteUpdates Block
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_groups = {}
 
 -- Calculate size of: New Bulk Quote Message Quote Updates Groups
@@ -9312,12 +9733,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message_quote_updates_groups, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9326,7 +9747,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message_quote_updates_g
   end
 end
 
+-- ***********************************************************************
 -- New Bulk Quote Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message = {}
 
 -- Calculate size of: New Bulk Quote Message
@@ -9397,12 +9820,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_bulk_quote_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9411,7 +9834,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_bulk_quote_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -9449,12 +9874,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9463,7 +9888,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_request_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Replace Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_replace_request_message = {}
 
 -- Size: Order Cancel Replace Request Message
@@ -9577,12 +10004,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.order_cancel_replace_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9591,7 +10018,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.order_cancel_replace_request_message.d
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_order_single_message = {}
 
 -- Size: New Order Single Message
@@ -9701,12 +10130,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.new_order_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_order_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.new_order_single_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.new_order_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.new_order_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9715,7 +10144,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.new_order_single_message.dissect = fun
   end
 end
 
--- Client Business Payload
+-- ***********************************************************************
+-- Client Business Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_payload = {}
 
 -- Dispatch: Client Business Payload
@@ -9740,7 +10171,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_payload.dissect = func
   return offset
 end
 
--- Client Business Message
+-- ***********************************************************************
+-- Client Business Message: Message of sbe schema iex.options.boe.business (schema id 20001)
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_message = {}
 
 -- Calculate size of: Client Business Message
@@ -9777,15 +10210,15 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_business_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_business_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9794,7 +10227,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_business_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Subsession Leave Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_message = {}
 
 -- Size: Subsession Leave Message
@@ -9820,12 +10255,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_leave_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_leave_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9834,7 +10269,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_leave_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Subsession Join Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_message = {}
 
 -- Size: Subsession Join Message
@@ -9868,12 +10305,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_join_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.subsession_join_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9882,7 +10319,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.subsession_join_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Logout Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -9899,7 +10338,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.logout_request_message.dissect = funct
   return offset
 end
 
+-- ***********************************************************************
 -- Client Heartbeat Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -9916,7 +10357,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_heartbeat_message.dissect = fun
   return offset
 end
 
+-- ***********************************************************************
 -- Login Request Message
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.login_request_message = {}
 
 -- Size: Login Request Message
@@ -9946,12 +10389,12 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.login_request_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9960,7 +10403,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.login_request_message.dissect = functi
   end
 end
 
--- Client Session Payload
+-- ***********************************************************************
+-- Client Session Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_payload = {}
 
 -- Dispatch: Client Session Payload
@@ -9983,7 +10428,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_payload.dissect = funct
   return offset
 end
 
--- Client Session Message
+-- ***********************************************************************
+-- Client Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_message = {}
 
 -- Calculate size of: Client Session Message
@@ -10020,15 +10467,15 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_session_message, buffer(offset, 0))
     local index = iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10037,7 +10484,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_session_message.dissect = funct
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -10056,7 +10505,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_payload.dissect = function(buff
   return offset
 end
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: Iex Options length-framed Sbe Message sent by the User to Iex Options
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_sbe_message = {}
 
 -- Display: Client Sbe Message
@@ -10092,16 +10543,16 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.client_sbe_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.client_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_03.client_sbe_message.fields, bounded, offset, packet, parent, size_of_client_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
     end
-    parent:set_len(size_of_client_sbe_message)
+    tree.set_len(parent, size_of_client_sbe_message)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_03.client_sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10138,7 +10589,9 @@ local client_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Iex Options Binary Session Tcp Packet sent by the User to Iex Options
+
 iex_iexoptions_binaryorderentry_sbe_v1_03.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -10283,12 +10736,12 @@ function omi_iex_iexoptions_binaryorderentry_sbe_v1_03.dissector(buffer, packet,
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03, buffer(), omi_iex_iexoptions_binaryorderentry_sbe_v1_03.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03, buffer(), omi_iex_iexoptions_binaryorderentry_sbe_v1_03.description, "("..buffer:len().." Bytes)")
     return iex_iexoptions_binaryorderentry_sbe_v1_03.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03, buffer(), omi_iex_iexoptions_binaryorderentry_sbe_v1_03.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_03, buffer(), omi_iex_iexoptions_binaryorderentry_sbe_v1_03.description, "("..buffer:len().." Bytes)")
   return iex_iexoptions_binaryorderentry_sbe_v1_03.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -140,6 +140,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -173,7 +187,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.conversation.current = nil
 -- Nyse ArcaEquities ArcaBook Pillar 2.1 Fields
 -----------------------------------------------------------------------
 
--- Auction Time
+-- ***********************************************************************
+-- Auction Time: Projected Auction Time (hhmm)
+
 nyse_arcaequities_arcabook_pillar_v2_1.auction_time = {}
 
 -- Size: Auction Time
@@ -197,12 +213,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.auction_time.dissect = function(buffer, o
   local value = nyse_arcaequities_arcabook_pillar_v2_1.auction_time.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.auction_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.auction_time, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.auction_time, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type indicator
+
 nyse_arcaequities_arcabook_pillar_v2_1.auction_type = {}
 
 -- Size: Auction Type
@@ -246,12 +264,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.auction_type.dissect = function(buffer, o
 
   local display = nyse_arcaequities_arcabook_pillar_v2_1.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only Clearing Price
+-- ***********************************************************************
+-- Closing Only Clearing Price: Not supported, defaulted to 0.
+
 nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price = {}
 
 -- Size: Closing Only Clearing Price
@@ -272,12 +292,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.dissect = fun
   local value = nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.closing_only_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.closing_only_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Continuous Book Clearing Price
+-- ***********************************************************************
+-- Continuous Book Clearing Price: Not supported, defaulted to 0.
+
 nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price = {}
 
 -- Size: Continuous Book Clearing Price
@@ -298,12 +320,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.dissect = 
   local value = nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.continuous_book_clearing_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.continuous_book_clearing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Delete Reason Code
+-- ***********************************************************************
+-- Delete Reason Code: Delete Reason
+
 nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code = {}
 
 -- Size: Delete Reason Code
@@ -331,12 +355,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.dissect = function(buf
   local value = nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delete_reason_code, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delete_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or 'replayed'
+-- message
+
 nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -371,12 +398,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.dissect = function(buffer, 
   local value = nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Reason Code
+-- ***********************************************************************
+-- Execution Reason Code: Execution Reason
+
 nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code = {}
 
 -- Size: Execution Reason Code
@@ -403,12 +432,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.dissect = function(
   local value = nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.execution_reason_code, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.execution_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: This field provides market participant's firm ID
+
 nyse_arcaequities_arcabook_pillar_v2_1.firm_id = {}
 
 -- Size: Firm Id
@@ -429,12 +460,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.firm_id.dissect = function(buffer, offset
   local value = nyse_arcaequities_arcabook_pillar_v2_1.firm_id.parse(range):tohex(false, " ")
   local display = nyse_arcaequities_arcabook_pillar_v2_1.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.firm_id, range, range:raw(), display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.firm_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: Not supported, defaulted to 0.
+
 nyse_arcaequities_arcabook_pillar_v2_1.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -465,12 +498,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.imbalance_side.dissect = function(buffer,
 
   local display = nyse_arcaequities_arcabook_pillar_v2_1.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Match Price
+-- ***********************************************************************
+-- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
+-- applicable auction, subject to Auction Collars.
+
 nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price = {}
 
 -- Size: Indicative Match Price
@@ -491,12 +527,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.dissect = function
   local value = nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.indicative_match_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.indicative_match_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: The total market order imbalance at the Indicative Match Price. If the
+-- value is negative, the imbalance is on the Sell side, otherwise, the Buy side.
+
 nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -517,12 +556,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.dissect = function(b
   local value = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: The size of this message in bytes
+
 nyse_arcaequities_arcabook_pillar_v2_1.message_size = {}
 
 -- Size: Message Size
@@ -543,12 +584,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.message_size.dissect = function(buffer, o
   local value = nyse_arcaequities_arcabook_pillar_v2_1.message_size.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 nyse_arcaequities_arcabook_pillar_v2_1.message_type = {}
 
 -- Size: Message Type
@@ -580,12 +623,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.message_type.dissect = function(buffer, o
   local value = nyse_arcaequities_arcabook_pillar_v2_1.message_type.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Reason Code
+-- ***********************************************************************
+-- Modify Reason Code: Modify Reason
+
 nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code = {}
 
 -- Size: Modify Reason Code
@@ -613,12 +658,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.dissect = function(buf
   local value = nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.modify_reason_code, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.modify_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The nanosecond offset from the Send Time
+
 nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -639,12 +686,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.dissect = function(buffer, of
   local value = nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msgs
+-- ***********************************************************************
+-- Number Msgs: The number of messages in this packet
+
 nyse_arcaequities_arcabook_pillar_v2_1.number_msgs = {}
 
 -- Size: Number Msgs
@@ -665,12 +714,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.dissect = function(buffer, of
   local value = nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.number_msgs, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.number_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The Order ID identifies a unique order.
+
 nyse_arcaequities_arcabook_pillar_v2_1.order_id = {}
 
 -- Size: Order Id
@@ -691,12 +742,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.order_id.dissect = function(buffer, offse
   local value = nyse_arcaequities_arcabook_pillar_v2_1.order_id.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Idgtc Indicator
+-- ***********************************************************************
+-- Order Idgtc Indicator: This field specifies if Trade Order ID is a GTC order
+
 nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator = {}
 
 -- Size: Order Idgtc Indicator
@@ -722,12 +775,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.dissect = function(
   local value = nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_idgtc_indicator, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_idgtc_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: The number of shares paired off at the Indicative Match Price.
+
 nyse_arcaequities_arcabook_pillar_v2_1.paired_qty = {}
 
 -- Size: Paired Qty
@@ -748,12 +803,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.dissect = function(buffer, off
   local value = nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
+
 nyse_arcaequities_arcabook_pillar_v2_1.pkt_size = {}
 
 -- Size: Pkt Size
@@ -774,12 +831,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.dissect = function(buffer, offse
   local value = nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: This field contains the price point. Use the Price scale from the symbol-mapping index.
+
 nyse_arcaequities_arcabook_pillar_v2_1.price = {}
 
 -- Size: Price
@@ -800,12 +859,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.price.dissect = function(buffer, offset, 
   local value = nyse_arcaequities_arcabook_pillar_v2_1.price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
+
 nyse_arcaequities_arcabook_pillar_v2_1.seconds = {}
 
 -- Size: Seconds
@@ -826,12 +887,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.seconds.dissect = function(buffer, offset
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: The message sequence number of the first message in this packet
+
 nyse_arcaequities_arcabook_pillar_v2_1.seq_num = {}
 
 -- Size: Seq Num
@@ -852,12 +915,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.seq_num.dissect = function(buffer, offset
   local value = nyse_arcaequities_arcabook_pillar_v2_1.seq_num.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: This field indicates the side of the order.
+
 nyse_arcaequities_arcabook_pillar_v2_1.side = {}
 
 -- Size: Side
@@ -895,12 +960,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.side.dissect = function(buffer, offset, p
 
   local display = nyse_arcaequities_arcabook_pillar_v2_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
+-- 00:00:00 UTC.
+
 nyse_arcaequities_arcabook_pillar_v2_1.source_time = {}
 
 -- Size: Source Time
@@ -917,8 +985,8 @@ nyse_arcaequities_arcabook_pillar_v2_1.source_time.generated = function(value, r
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time
   if nyse_arcaequities_arcabook_pillar_v2_1.timestamp_format == 3 then field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_utc end
-  local source_time = parent:add(field, range, NSTime.new(value, 0))
-  source_time:set_generated()
+  local source_time = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(source_time)
 end
 
 -- Dissect: Source Time
@@ -933,12 +1001,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.source_time.dissect = function(buffer, of
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Source Time Ns
+-- ***********************************************************************
+-- Source Time Ns: This field represents the nanosecond offset from the time reference second in UTC
+-- time (EPOCH)
+
 nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns = {}
 
 -- Size: Source Time Ns
@@ -959,12 +1030,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.dissect = function(buffer,
   local value = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filing Price
+-- ***********************************************************************
+-- Ssr Filing Price: Not supported, defaulted to 0.
+
 nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
@@ -985,12 +1058,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.dissect = function(buffe
   local value = nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.ssr_filing_price, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.ssr_filing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: This field identifies the numerical representation of the symbol.
+
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_index = {}
 
 -- Size: Symbol Index
@@ -1011,12 +1086,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.dissect = function(buffer, o
   local value = nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Seq Num
+-- ***********************************************************************
+-- Symbol Seq Num: This field contains the symbol sequence number
+
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num = {}
 
 -- Size: Symbol Seq Num
@@ -1037,12 +1114,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.dissect = function(buffer,
   local value = nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: The total imbalance quantity at the Indicative Match Price. If the value is
+-- negative, the imbalance is on the Sell side, otherwise, the Buy side.
+
 nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -1063,12 +1143,15 @@ nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.dissect = function(bu
   local value = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: The TradeID identifies a unique transaction in the matching engine and allows clients
+-- to correlate execution reports to the last sale.
+
 nyse_arcaequities_arcabook_pillar_v2_1.trade_id = {}
 
 -- Size: Trade Id
@@ -1089,12 +1172,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.trade_id.dissect = function(buffer, offse
   local value = nyse_arcaequities_arcabook_pillar_v2_1.trade_id.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Session
+-- ***********************************************************************
+-- Trade Session: Trade session indicator
+
 nyse_arcaequities_arcabook_pillar_v2_1.trade_session = {}
 
 -- Size: Trade Session
@@ -1124,12 +1209,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.trade_session.dissect = function(buffer, 
   local value = nyse_arcaequities_arcabook_pillar_v2_1.trade_session.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.trade_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_session, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_session, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: This field contains the order quantity in shares.
+
 nyse_arcaequities_arcabook_pillar_v2_1.volume = {}
 
 -- Size: Volume
@@ -1150,12 +1237,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.volume.dissect = function(buffer, offset,
   local value = nyse_arcaequities_arcabook_pillar_v2_1.volume.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.volume, range, value, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nyse_arcaequities_arcabook_pillar_v2_1.timestamp = {}
 
 -- Translate: Timestamp
@@ -1180,12 +1269,12 @@ nyse_arcaequities_arcabook_pillar_v2_1.timestamp.composite = function(buffer, of
   local source_time_ns = range:le_uint()
   local value = nyse_arcaequities_arcabook_pillar_v2_1.timestamp.translate(source_time_ns, stored_source_time)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.timestamp.display(source_time_ns, stored_source_time, packet)
-  parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.timestamp, range, value, display)
 
   nyse_arcaequities_arcabook_pillar_v2_1.source_time.generated(stored_source_time, range, packet, parent)
 
   display = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.display(source_time_ns)
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns, range, source_time_ns, display)
+  tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns, range, source_time_ns, display)
 
   return offset + length, value
 end
@@ -1208,7 +1297,9 @@ end
 -- Dissect Nyse ArcaEquities ArcaBook Pillar 2.1
 -----------------------------------------------------------------------
 
--- Attributed Add Order Refresh Message
+-- ***********************************************************************
+-- Attributed Add Order Refresh Message: ArcaBook Attributed Add Order Refresh Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_refresh_message = {}
 
 -- Size: Attributed Add Order Refresh Message
@@ -1281,12 +1372,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.attributed_add_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.attributed_add_order_refresh_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1295,7 +1386,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_refresh_message.diss
   end
 end
 
--- Attributed Add Order Message
+-- ***********************************************************************
+-- Attributed Add Order Message: ArcaBook Attributed Add Order Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_message = {}
 
 -- Size: Attributed Add Order Message
@@ -1357,12 +1450,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.attributed_add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.attributed_add_order_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1371,7 +1464,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.attributed_add_order_message.dissect = fu
   end
 end
 
--- Add Order Refresh Message
+-- ***********************************************************************
+-- Add Order Refresh Message: ArcaBook Add Order Refresh Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.add_order_refresh_message = {}
 
 -- Size: Add Order Refresh Message
@@ -1440,12 +1535,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.add_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.add_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.add_order_refresh_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.add_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.add_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1454,7 +1549,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.add_order_refresh_message.dissect = funct
   end
 end
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: ArcaBook Imbalance Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -1539,12 +1636,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.imbalance_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1650,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.imbalance_message.dissect = function(buff
   end
 end
 
--- Execution Message
+-- ***********************************************************************
+-- Execution Message: ArcaBook Execution Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.execution_message = {}
 
 -- Size: Execution Message
@@ -1611,12 +1710,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.execution_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1625,7 +1724,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.execution_message.dissect = function(buff
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: ArcaBook Delete Order Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -1675,12 +1776,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delete_order_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1689,7 +1790,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.delete_order_message.dissect = function(b
   end
 end
 
--- Modify Order Message
+-- ***********************************************************************
+-- Modify Order Message: ArcaBook Modify Order Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -1747,12 +1850,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.modify_order_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1761,7 +1864,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.modify_order_message.dissect = function(b
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: ArcaBook Add Order Message
+
 nyse_arcaequities_arcabook_pillar_v2_1.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1819,12 +1924,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.add_order_message, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1833,7 +1938,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.add_order_message.dissect = function(buff
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_arcaequities_arcabook_pillar_v2_1.payload = {}
 
 -- Dispatch: Payload
@@ -1858,7 +1965,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: ArcaBook message header
+
 nyse_arcaequities_arcabook_pillar_v2_1.message_header = {}
 
 -- Size: Message Header
@@ -1888,12 +1997,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_header, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1902,7 +2011,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.message_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: ArcaBook message
+
 nyse_arcaequities_arcabook_pillar_v2_1.message = {}
 
 -- Read runtime size of: Message
@@ -1926,14 +2037,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nyse_arcaequities_arcabook_pillar_v2_1.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_sequence_number, UInt64.new(nyse_arcaequities_arcabook_pillar_v2_1.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_sequence_number, UInt64.new(nyse_arcaequities_arcabook_pillar_v2_1.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1955,11 +2066,11 @@ nyse_arcaequities_arcabook_pillar_v2_1.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message, buffer(offset, 0))
     local current = nyse_arcaequities_arcabook_pillar_v2_1.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1970,7 +2081,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.message.dissect = function(buffer, offset
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: ArcaBook heartbeat, a packet header with no messages behind it
+
 nyse_arcaequities_arcabook_pillar_v2_1.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1987,7 +2100,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nyse_arcaequities_arcabook_pillar_v2_1.messages = {}
 
 -- Dispatch: Messages
@@ -2013,7 +2128,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.messages.dissect = function(buffer, offse
   end
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: The time when this packet was published to the multicast channel
+
 nyse_arcaequities_arcabook_pillar_v2_1.send_time = {}
 
 -- Size: Send Time
@@ -2064,7 +2181,7 @@ nyse_arcaequities_arcabook_pillar_v2_1.send_time.dissect = function(buffer, offs
     -- The preference picks the field declared in its time base
     local field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.send_time_utc
     if nyse_arcaequities_arcabook_pillar_v2_1.timestamp_format == 2 then field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.send_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.send_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -2074,7 +2191,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.send_time.dissect = function(buffer, offs
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: ArcaBook common client udp packet header
+
 nyse_arcaequities_arcabook_pillar_v2_1.packet_header = {}
 
 -- Size: Packet Header
@@ -2119,12 +2238,12 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.packet_header, buffer(offset, 0))
     local index = nyse_arcaequities_arcabook_pillar_v2_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_arcaequities_arcabook_pillar_v2_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2133,7 +2252,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: ArcaBook common client udp packet
+
 nyse_arcaequities_arcabook_pillar_v2_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -2187,7 +2308,7 @@ function omi_nyse_arcaequities_arcabook_pillar_v2_1.dissector(buffer, packet, pa
   packet.cols.protocol = omi_nyse_arcaequities_arcabook_pillar_v2_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1, buffer(), omi_nyse_arcaequities_arcabook_pillar_v2_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_arcaequities_arcabook_pillar_v2_1, buffer(), omi_nyse_arcaequities_arcabook_pillar_v2_1.description, "("..buffer:len().." Bytes)")
   return nyse_arcaequities_arcabook_pillar_v2_1.packet.dissect(buffer, packet, protocol)
 end
 

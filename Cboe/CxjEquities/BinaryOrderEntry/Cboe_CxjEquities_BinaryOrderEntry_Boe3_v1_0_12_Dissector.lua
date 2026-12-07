@@ -196,10 +196,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Cboe CxjEquities BinaryOrderEntry Boe3 1.0.12 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Used by a trading participant to provide a broker cross reference
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.account = {}
 
 -- Size: Account
@@ -238,12 +254,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.account.dissect = function(buffer
     display = "Account: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.account, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Base Liquidity Indicator
+-- ***********************************************************************
+-- Base Liquidity Indicator: Indicates whether the trade added or removed liquidity
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.base_liquidity_indicator = {}
 
 -- Size: Base Liquidity Indicator
@@ -289,12 +307,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.base_liquidity_indicator.dissect 
     display = "Base Liquidity Indicator: N/A"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.base_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.base_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Orig On Reject
+-- ***********************************************************************
+-- Cancel Orig On Reject: Cancel original order if modification fails
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_orig_on_reject = {}
 
 -- Size: Cancel Orig On Reject
@@ -340,12 +360,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_orig_on_reject.dissect = f
     display = "Cancel Orig On Reject: Apply Port Default"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_orig_on_reject, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_orig_on_reject, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: See Section 4.5 - Order Reason Codes
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -427,12 +449,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reason.dissect = function(
     display = "Cancel Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Reason
+-- ***********************************************************************
+-- Cancel Reject Reason: See Section 4.5 - Order Reason Codes
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reject_reason = {}
 
 -- Size: Cancel Reject Reason
@@ -514,12 +538,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reject_reason.dissect = fu
     display = "Cancel Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Order Count
+-- ***********************************************************************
+-- Cancelled Order Count: Number of orders cancelled
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count = {}
 
 -- Size: Cancelled Order Count
@@ -540,12 +566,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count.dissect = f
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancelled_order_count, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancelled_order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: The capacity for the order. Required on all orders
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.capacity = {}
 
 -- Size: Capacity
@@ -588,12 +616,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.capacity.dissect = function(buffe
     display = "Capacity: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.capacity, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Margin
+-- ***********************************************************************
+-- Cash Margin: Indicates the type of cash or margin order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cash_margin = {}
 
 -- Size: Cash Margin
@@ -639,12 +669,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cash_margin.dissect = function(bu
     display = "Cash Margin: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cash_margin, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cash_margin, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: Unique Id chosen by the participant
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -683,12 +715,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cl_ord_id.dissect = function(buff
     display = "Cl Ord Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Sequence
+-- ***********************************************************************
+-- Client Sequence: Last inbound (TPH to CFE) message sequence number processed by CFE on this port.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence = {}
 
 -- Size: Client Sequence
@@ -709,12 +743,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence.dissect = functio
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.client_sequence, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.client_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Company Id
+-- ***********************************************************************
+-- Company Id: Up to 4 alphanumeric characters to identify the order entry firm. This field is not
+-- validated
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.company_id = {}
 
 -- Size: Company Id
@@ -753,12 +790,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.company_id.dissect = function(buf
     display = "Company Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.company_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.company_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Message Type
+-- ***********************************************************************
+-- Exchange Message Type: type of message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type = {}
 
 -- Size: Exchange Message Type
@@ -796,12 +835,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type.dissect = f
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exchange_message_type, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exchange_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Execution Id. Unique across all matching units on a given day
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id = {}
 
 -- Size: Exec Id
@@ -822,12 +863,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id.dissect = function(buffer
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exec_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: Required for GTD order (TimeInForce = 6), ExpireTime specifies the date-time (in
+-- UTC) when the order expires
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.expire_time = {}
 
 -- Size: Expire Time
@@ -848,12 +892,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.expire_time.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Firm Message Type
+-- ***********************************************************************
+-- Firm Message Type: type of message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type = {}
 
 -- Size: Firm Message Type
@@ -884,12 +930,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.dissect = funct
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_type, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Last Capacity
+-- ***********************************************************************
+-- Last Capacity: Capacity of the order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_capacity = {}
 
 -- Size: Last Capacity
@@ -938,12 +986,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_capacity.dissect = function(
     display = "Last Capacity: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_capacity, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of this fill
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px = {}
 
 -- Size: Last Px
@@ -970,12 +1020,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px.dissect = function(buffer
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px.translate(raw)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_px, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Shares
+-- ***********************************************************************
+-- Last Shares: Executed quantity
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares = {}
 
 -- Size: Last Shares
@@ -996,12 +1048,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares.dissect = function(bu
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_shares, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Quantity still open for further execution. If zero, the order is complete
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1022,12 +1076,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty.dissect = function(buf
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted, or the reason for the rejection.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status = {}
 
 -- Size: Login Response Status
@@ -1059,12 +1115,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status.dissect = f
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Text
+-- ***********************************************************************
+-- Login Response Text: Human-readable text with additional information about the reason for
+-- rejection. ASCII NUL (0x00) filled on the right, if necessary.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_text = {}
 
 -- Size: Login Response Text
@@ -1103,12 +1162,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_text.dissect = fun
     display = "Login Response Text: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_text, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_text, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: reason for the logout
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1135,12 +1196,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason.dissect = function(
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason Text
+-- ***********************************************************************
+-- Logout Reason Text: Human-readable text with additional information about the reason for logout
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason_text = {}
 
 -- Size: Logout Reason Text
@@ -1179,12 +1242,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason_text.dissect = func
     display = "Logout Reason Text: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason_text, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason_text, range, value, display)
 
   return offset + length, value
 end
 
--- Margin Transaction Type
+-- ***********************************************************************
+-- Margin Transaction Type: Specifies if a margin order is a Negotiable or a Standardized
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.margin_transaction_type = {}
 
 -- Size: Margin Transaction Type
@@ -1230,12 +1295,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.margin_transaction_type.dissect =
     display = "Margin Transaction Type: None"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.margin_transaction_type, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.margin_transaction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Id
+-- ***********************************************************************
+-- Mass Cancel Id: User-defined identifier of the mass cancel or purge request
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_id = {}
 
 -- Size: Mass Cancel Id
@@ -1274,12 +1341,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_id.dissect = function
     display = "Mass Cancel Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Inst
+-- ***********************************************************************
+-- Mass Cancel Inst: At least one character must be provided (Firm Filter)
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst = {}
 
 -- Size: Mass Cancel Inst
@@ -1318,12 +1387,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.dissect = functi
     display = "Mass Cancel Inst: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Unit
+-- ***********************************************************************
+-- Matching Unit: The matching unit which created this message. Matching units in BOE correspond to
+-- matching units on Multicast PITCH
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.matching_unit = {}
 
 -- Size: Matching Unit
@@ -1344,12 +1416,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.matching_unit.dissect = function(
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.matching_unit.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.matching_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.matching_unit, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.matching_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Number of bytes for the message, including this field but not including the two
+-- bytes of the StartOfMessage field
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.message_length = {}
 
 -- Size: Message Length
@@ -1370,12 +1445,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.message_length.dissect = function
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.message_length.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Reject Reason
+-- ***********************************************************************
+-- Modify Reject Reason: See Section 4.5 - Order Reason Codes
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_reject_reason = {}
 
 -- Size: Modify Reject Reason
@@ -1457,12 +1534,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_reject_reason.dissect = fu
     display = "Modify Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- No Trade Feat
+-- ***********************************************************************
+-- No Trade Feat: Ignored if NoTradeKey is not set. Declares the handling of self-trading
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_feat = {}
 
 -- Size: No Trade Feat
@@ -1523,12 +1602,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_feat.dissect = function(
     display = "No Trade Feat: Apply The Port Default"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.no_trade_feat, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.no_trade_feat, range, value, display)
 
   return offset + length, value
 end
 
--- No Trade Key
+-- ***********************************************************************
+-- No Trade Key: Interactions of orders from the same participant with the same NoTradeKey value
+-- will be managed by the newer order's NoTradeFeat instruction
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_key = {}
 
 -- Size: No Trade Key
@@ -1567,12 +1649,16 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_key.dissect = function(b
     display = "No Trade Key: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.no_trade_key, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.no_trade_key, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Units
+-- ***********************************************************************
+-- Number Of Units: The number (possibly 0) of unit/sequence pairs to follow, one per unit from
+-- which the TPH has received messages over this port. The value must be 0 or 1 since all BOEv3
+-- ports are associated to a single unit.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.number_of_units = {}
 
 -- Size: Number Of Units
@@ -1593,12 +1679,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.number_of_units.dissect = functio
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.number_of_units.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.number_of_units.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.number_of_units, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.number_of_units, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.ord_type = {}
 
 -- Size: Ord Type
@@ -1638,12 +1726,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.ord_type.dissect = function(buffe
     display = "Ord Type: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.ord_type, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Classification
+-- ***********************************************************************
+-- Order Classification: Specify the order classification
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_classification = {}
 
 -- Size: Order Classification
@@ -1701,12 +1791,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_classification.dissect = fu
     display = "Order Classification: Not Specified"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_classification, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Order identifier supplied by Cboe Japan
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id = {}
 
 -- Size: Order Id
@@ -1727,12 +1819,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id.dissect = function(buffe
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Order quantity. System limit is 999,999,999
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty = {}
 
 -- Size: Order Qty
@@ -1753,12 +1847,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty.dissect = function(buff
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_qty, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Reason
+-- ***********************************************************************
+-- Order Reject Reason: See Section 4.5 - Order Reason Codes
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_reject_reason = {}
 
 -- Size: Order Reject Reason
@@ -1840,12 +1936,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_reject_reason.dissect = fun
     display = "Order Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: The ClOrdID of the original order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -1884,12 +1982,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.orig_cl_ord_id.dissect = function
     display = "Orig Cl Ord Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: The password associated with the SessionId and SessionSubId.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.password = {}
 
 -- Size: Password
@@ -1928,12 +2028,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.password.dissect = function(buffe
     display = "Password: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Posting Instruction
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.posting_instruction = {}
 
 -- Size: Posting Instruction
@@ -1976,12 +2078,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.posting_instruction.dissect = fun
     display = "Posting Instruction: Allow Taking"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.posting_instruction, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.posting_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price must be an applicable minimum trading increment
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price = {}
 
 -- Size: Price
@@ -2008,12 +2112,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price.dissect = function(buffer, 
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price.translate(raw)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Purge Reject Reason
+-- ***********************************************************************
+-- Purge Reject Reason: Reason for the purge rejection. See Section 4.5 - Order Reason Codes
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_reject_reason = {}
 
 -- Size: Purge Reject Reason
@@ -2095,12 +2201,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_reject_reason.dissect = fun
     display = "Purge Reject Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Unspecified Unit
+-- ***********************************************************************
+-- Replay Unspecified Unit: Controls replay behavior for unknown units.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit = {}
 
 -- Size: Replay Unspecified Unit
@@ -2127,12 +2235,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit.dissect =
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.replay_unspecified_unit, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.replay_unspecified_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved Field
+-- ***********************************************************************
+-- Reserved Field: Reserved header field
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field = {}
 
 -- Size: Reserved Field
@@ -2153,12 +2263,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field.dissect = function
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field.parse(range):tohex(false, " ")
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.reserved_field, range, range:raw(), display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.reserved_field, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restatement Reason
+-- ***********************************************************************
+-- Restatement Reason: The reason for this Order Restated message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.restatement_reason = {}
 
 -- Size: Restatement Reason
@@ -2198,12 +2310,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.restatement_reason.dissect = func
     display = "Restatement Reason: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.restatement_reason, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Group Id
+-- ***********************************************************************
+-- Risk Group Id: Used to group orders for use in order purges where multiple orders can be
+-- cancelled by specifying a list of RiskGroupIDs
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id = {}
 
 -- Size: Risk Group Id
@@ -2224,12 +2339,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id.dissect = function(
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.risk_group_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.risk_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Group Id Cnt
+-- ***********************************************************************
+-- Risk Group Id Cnt: Number of repeating RiskGroupID included in this message. Value 0 to 10
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt = {}
 
 -- Size: Risk Group Id Cnt
@@ -2250,12 +2367,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt.dissect = funct
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.risk_group_id_cnt, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.risk_group_id_cnt, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: Present on a Self-Trade Protection triggered restatement. Cboe OrderID of
+-- contra side of prevented match
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -2276,12 +2396,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.secondary_order_id.dissect = func
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.secondary_order_id.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Last Received Sequence number for the unit.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2302,12 +2424,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number.dissect = functio
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Session Id as supplied by CFE
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_id = {}
 
 -- Size: Session Id
@@ -2346,12 +2470,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_id.dissect = function(buf
     display = "Session Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.session_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: Session Sub Id as supplied by CFE
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -2390,12 +2516,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_sub_id.dissect = function
     display = "Session Sub Id: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.side = {}
 
 -- Size: Side
@@ -2444,12 +2572,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.side.dissect = function(buffer, o
     display = "Side: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: B0 E3 (58288)
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message = {}
 
 -- Size: Start Of Message
@@ -2470,12 +2600,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message.dissect = functi
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument symbol (QUICK symbology)
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.symbol = {}
 
 -- Size: Symbol
@@ -2514,12 +2646,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.symbol.dissect = function(buffer,
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Human readable text with more information
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.text = {}
 
 -- Size: Text
@@ -2558,12 +2692,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.text.dissect = function(buffer, o
     display = "Text: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.time_in_force = {}
 
 -- Size: Time In Force
@@ -2612,12 +2748,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.time_in_force.dissect = function(
     display = "Time In Force: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Firm
+-- ***********************************************************************
+-- Trading Firm: The four-character identifier of the trading firm
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.trading_firm = {}
 
 -- Size: Trading Firm
@@ -2656,12 +2794,15 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.trading_firm.dissect = function(b
     display = "Trading Firm: No Value"
   end
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.trading_firm, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.trading_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time the event occurred in the Matching Engine (not the time the message
+-- was sent)
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.transaction_time = {}
 
 -- Size: Transaction Time
@@ -2682,12 +2823,14 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.transaction_time.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Unit Number
+-- ***********************************************************************
+-- Unit Number: A unit number.
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_number = {}
 
 -- Size: Unit Number
@@ -2708,7 +2851,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_number.dissect = function(bu
   local value = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_number.parse(range)
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_number, range, value, display)
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_number, range, value, display)
 
   return offset + length, value
 end
@@ -2718,7 +2861,10 @@ end
 -- Dissect Cboe CxjEquities BinaryOrderEntry Boe3 1.0.12
 -----------------------------------------------------------------------
 
--- Purge Rejected Jp Equities V 1
+-- ***********************************************************************
+-- Purge Rejected Jp Equities V 1: A Purge Rejected message is sent in response to a Purge Orders
+-- message to indicate that the mass cancellation cannot occur
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1 = {}
 
 -- Size: Purge Rejected Jp Equities V 1
@@ -2756,12 +2902,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_rejected_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_rejected_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2770,7 +2916,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1.di
   end
 end
 
--- Purge Acknowledgement Jp Equities V 1
+-- ***********************************************************************
+-- Purge Acknowledgement Jp Equities V 1: A Purge Acknowledgment is an unsequenced message sent when
+-- a Purge Orders message requesting an order purge has completed cancelling all individual orders
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities_v_1 = {}
 
 -- Size: Purge Acknowledgement Jp Equities V 1
@@ -2804,12 +2953,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_acknowledgement_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_acknowledgement_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2818,7 +2967,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities
   end
 end
 
--- Cancel Rejected Jp Equities V 1
+-- ***********************************************************************
+-- Cancel Rejected Jp Equities V 1: A Cancel Rejected message is sent in response to a Cancel Order
+-- message to indicate that the cancellation cannot occur
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1 = {}
 
 -- Size: Cancel Rejected Jp Equities V 1
@@ -2860,12 +3012,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_rejected_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_rejected_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2874,7 +3026,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1.d
   end
 end
 
--- Order Cancelled Jp Equities V 1
+-- ***********************************************************************
+-- Order Cancelled Jp Equities V 1: Order Cancelled message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1 = {}
 
 -- Size: Order Cancelled Jp Equities V 1
@@ -2912,12 +3066,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_cancelled_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_cancelled_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2926,7 +3080,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1.d
   end
 end
 
--- Order Execution Jp Equities V 1
+-- ***********************************************************************
+-- Order Execution Jp Equities V 1: An Order Execution is sent for each fill on an order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1 = {}
 
 -- Size: Order Execution Jp Equities V 1
@@ -2992,12 +3148,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_execution_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_execution_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3006,7 +3162,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1.d
   end
 end
 
--- Order Restated Jp Equities V 1
+-- ***********************************************************************
+-- Order Restated Jp Equities V 1: If an order is cancelled or reduced due to Self-Trade Protection
+-- instructions, the order will be restated with reductions to OrderQty and/or LeavesQty
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1 = {}
 
 -- Size: Order Restated Jp Equities V 1
@@ -3076,12 +3235,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_restated_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_restated_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3090,7 +3249,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1.di
   end
 end
 
--- Modify Rejected Jp Equities V 1
+-- ***********************************************************************
+-- Modify Rejected Jp Equities V 1: Modify Rejected messages are sent in response to a Modify Order
+-- for an order which cannot be modified
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1 = {}
 
 -- Size: Modify Rejected Jp Equities V 1
@@ -3136,12 +3298,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_rejected_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_rejected_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3150,7 +3312,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1.d
   end
 end
 
--- Order Modified Jp Equities V 1
+-- ***********************************************************************
+-- Order Modified Jp Equities V 1: Order Modified messages are sent in response to a Modify Order to
+-- indicate that the order has been successfully modified
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1 = {}
 
 -- Size: Order Modified Jp Equities V 1
@@ -3212,12 +3377,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_modified_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_modified_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3226,7 +3391,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1.di
   end
 end
 
--- Order Rejected Jp Equities V 1
+-- ***********************************************************************
+-- Order Rejected Jp Equities V 1: Order Rejected messages are sent in response to a New Order which
+-- must be rejected
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1 = {}
 
 -- Size: Order Rejected Jp Equities V 1
@@ -3268,12 +3436,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_rejected_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_rejected_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3282,7 +3450,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1.di
   end
 end
 
--- Order Acknowledgement Jp Equities V 1
+-- ***********************************************************************
+-- Order Acknowledgement Jp Equities V 1: Order Acknowledgement messages are sent in response to a
+-- New Order message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities_v_1 = {}
 
 -- Size: Order Acknowledgement Jp Equities V 1
@@ -3392,12 +3563,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_acknowledgement_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.order_acknowledgement_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3406,7 +3577,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities
   end
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: Boe3 server sends a heartbeat to indicate the connection is alive; carries no
+-- payload
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3423,7 +3597,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.server_heartbeat.dissect = functi
   return offset
 end
 
--- Logout Response Message
+-- ***********************************************************************
+-- Logout Response Message: A Logout Response is usually sent in response to a Logout Request
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message = {}
 
 -- Size: Logout Response Message
@@ -3453,12 +3629,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_response_message, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3467,7 +3643,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message.dissect =
   end
 end
 
--- Replay Complete
+-- ***********************************************************************
+-- Replay Complete: Boe3 server signals that the replay of missed messages is complete; carries no
+-- payload
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_complete = {}
 
 -- Display: Replay Complete
@@ -3484,7 +3663,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_complete.dissect = functio
   return offset
 end
 
+-- ***********************************************************************
 -- Unit Sequence
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence = {}
 
 -- Size: Unit Sequence
@@ -3503,8 +3684,8 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.fields = function(b
 
   -- Implicit Unit Sequence Index
   if unit_sequence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_sequence_index, unit_sequence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_sequence_index, unit_sequence_index)
+    tree.set_generated(iteration)
   end
 
   -- Unit Number: 1 Byte Unsigned Fixed Width Integer
@@ -3520,12 +3701,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.dissect = function(buffer, offset, packet, parent, unit_sequence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_sequence, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.unit_sequence, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.fields(buffer, offset, packet, parent, unit_sequence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3534,7 +3715,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.dissect = function(
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: A Login Response message is sent in response to a Login Request message
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message = {}
 
 -- Calculate size of: Login Response Message
@@ -3589,12 +3772,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_response_message, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3603,7 +3786,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message.dissect = 
   end
 end
 
--- Exchange Message
+-- ***********************************************************************
+-- Exchange Message: Branch
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message = {}
 
 -- Dispatch: Exchange Message
@@ -3634,7 +3819,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message.dissect = functi
   return offset
 end
 
--- Exchange Message Header
+-- ***********************************************************************
+-- Exchange Message Header: Message header of a packet sent by the exchange
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header = {}
 
 -- Size: Exchange Message Header
@@ -3684,12 +3871,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exchange_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exchange_message_header, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3698,7 +3885,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header.dissect =
   end
 end
 
--- Exchange Packet
+-- ***********************************************************************
+-- Exchange Packet: Binary Order Entry Tcp Packet sent by the exchange
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3722,7 +3911,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.dissect = functio
   return index
 end
 
--- Purge Orders Jp Equities V 1
+-- ***********************************************************************
+-- Purge Orders Jp Equities V 1: Request to cancel a group of orders across all of the participant's
+-- sessions
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1 = {}
 
 -- Calculate size of: Purge Orders Jp Equities V 1
@@ -3782,12 +3974,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_orders_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.purge_orders_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3796,7 +3988,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.diss
   end
 end
 
--- Cancel Order Jp Equities V 1
+-- ***********************************************************************
+-- Cancel Order Jp Equities V 1: Request to cancel a single order
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1 = {}
 
 -- Size: Cancel Order Jp Equities V 1
@@ -3826,12 +4020,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_order_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_order_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3840,7 +4034,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1.diss
   end
 end
 
--- Modify Order Jp Equities V 1
+-- ***********************************************************************
+-- Modify Order Jp Equities V 1: Request to modify an order. Only Price and OrderQty may be adjusted
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1 = {}
 
 -- Size: Modify Order Jp Equities V 1
@@ -3886,12 +4082,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_order_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_order_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3900,7 +4096,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1.diss
   end
 end
 
--- New Order Jp Equities V 1
+-- ***********************************************************************
+-- New Order Jp Equities V 1: Submission of a new order to Cboe Japan
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1 = {}
 
 -- Size: New Order Jp Equities V 1
@@ -3998,12 +4196,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.new_order_jp_equities_v_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.new_order_jp_equities_v_1, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4012,7 +4210,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1.dissect
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: Boe3 client sends a heartbeat to indicate the connection is alive; carries no
+-- payload
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -4029,7 +4230,10 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_heartbeat.dissect = functi
   return offset
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: Boe3 client requests session logout; server completes any in-flight messages then
+-- closes. Carries no payload
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_request = {}
 
 -- Display: Logout Request
@@ -4046,7 +4250,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_request.dissect = function
   return offset
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: A Login Request message must be sent as the first message upon connection
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message = {}
 
 -- Calculate size of: Login Request Message
@@ -4106,12 +4312,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.login_request_message, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4120,7 +4326,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message.dissect = f
   end
 end
 
--- Firm Message
+-- ***********************************************************************
+-- Firm Message: Branch
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message = {}
 
 -- Dispatch: Firm Message
@@ -4144,7 +4352,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message.dissect = function(b
   return offset
 end
 
--- Firm Message Header
+-- ***********************************************************************
+-- Firm Message Header: Message header of a packet sent by the firm
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header = {}
 
 -- Size: Firm Message Header
@@ -4194,12 +4404,12 @@ end
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_header, buffer(offset, 0))
     local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4208,7 +4418,9 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header.dissect = fun
   end
 end
 
--- Firm Packet
+-- ***********************************************************************
+-- Firm Packet: Binary Order Entry Tcp Packet sent by the firm
+
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4360,9 +4572,9 @@ function omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.dissector(buffer, pa
         return length
       end
 
-      local protocol = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12, buffer(index, size), omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12, buffer(index, size), omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.description, "("..size.." Bytes)")
       cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -4397,9 +4609,9 @@ function omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.dissector(buffer, pa
       return length
     end
 
-    local protocol = parent:add(omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12, buffer(index, size), omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12, buffer(index, size), omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.description, "("..size.." Bytes)")
     cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

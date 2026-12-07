@@ -94,6 +94,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -121,7 +135,9 @@ end
 -- Txse TxseEquities Framing Tcp 1.0 Fields
 -----------------------------------------------------------------------
 
--- Highest Known Sequence Number
+-- ***********************************************************************
+-- Highest Known Sequence Number: The highest sequence number the server knows at the time of logon
+
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number = {}
 
 -- Size: Highest Known Sequence Number
@@ -142,12 +158,15 @@ txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.dissect = funct
   local value = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Instance
+-- ***********************************************************************
+-- Instance: Informational only. A unique ID for this RAKE server instance. Differs between primary
+-- and backup; a change on successive intra-day connections indicates the server has been restarted.
+
 txse_txseequities_framing_tcp_v1_0.instance = {}
 
 -- Size: Instance
@@ -168,12 +187,14 @@ txse_txseequities_framing_tcp_v1_0.instance.dissect = function(buffer, offset, p
   local value = txse_txseequities_framing_tcp_v1_0.instance.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.instance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.instance, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.instance, range, value, display)
 
   return offset + length, value
 end
 
--- Logon Response Code
+-- ***********************************************************************
+-- Logon Response Code: Success or failure code from a Logon Request
+
 txse_txseequities_framing_tcp_v1_0.logon_response_code = {}
 
 -- Size: Logon Response Code
@@ -203,12 +224,14 @@ txse_txseequities_framing_tcp_v1_0.logon_response_code.dissect = function(buffer
   local value = txse_txseequities_framing_tcp_v1_0.logon_response_code.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of rake message not including this field
+
 txse_txseequities_framing_tcp_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -229,12 +252,15 @@ txse_txseequities_framing_tcp_v1_0.message_length.dissect = function(buffer, off
   local value = txse_txseequities_framing_tcp_v1_0.message_length.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Higher-level protocol message type code identifying the payload that follows.
+-- Interpretation is protocol-specific.
+
 txse_txseequities_framing_tcp_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -255,12 +281,16 @@ txse_txseequities_framing_tcp_v1_0.message_type.dissect = function(buffer, offse
   local value = txse_txseequities_framing_tcp_v1_0.message_type.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: 1-based numbering. Use 0 to skip currently stored messages; use 1 to replay
+-- all messages; otherwise send the next sequence number expected to receive from the Exchange to
+-- recover from a disconnection
+
 txse_txseequities_framing_tcp_v1_0.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -281,12 +311,14 @@ txse_txseequities_framing_tcp_v1_0.next_sequence_number.dissect = function(buffe
   local value = txse_txseequities_framing_tcp_v1_0.next_sequence_number.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Number Stream Ids
+-- ***********************************************************************
+-- Number Stream Ids: The total number of stream ids that will be used in this trading session
+
 txse_txseequities_framing_tcp_v1_0.number_stream_ids = {}
 
 -- Size: Number Stream Ids
@@ -307,12 +339,14 @@ txse_txseequities_framing_tcp_v1_0.number_stream_ids.dissect = function(buffer, 
   local value = txse_txseequities_framing_tcp_v1_0.number_stream_ids.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying this packet type
+
 txse_txseequities_framing_tcp_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -344,12 +378,14 @@ txse_txseequities_framing_tcp_v1_0.packet_type.dissect = function(buffer, offset
   local value = txse_txseequities_framing_tcp_v1_0.packet_type.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Comp
+-- ***********************************************************************
+-- Sender Comp: Unique id of the sender, assigned by exchange
+
 txse_txseequities_framing_tcp_v1_0.sender_comp = {}
 
 -- Size: Sender Comp
@@ -367,12 +403,14 @@ txse_txseequities_framing_tcp_v1_0.sender_comp.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_framing_tcp_v1_0.sender_comp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.sender_comp, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.sender_comp, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Raw sequenced message bytes
+
 txse_txseequities_framing_tcp_v1_0.sequenced_message = {}
 
 -- Display: Sequenced Message
@@ -386,12 +424,14 @@ txse_txseequities_framing_tcp_v1_0.sequenced_message.dissect = function(buffer, 
   local value = range:bytes():tohex(false, " ")
   local display = txse_txseequities_framing_tcp_v1_0.sequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.sequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The currently active trading session
+
 txse_txseequities_framing_tcp_v1_0.session = {}
 
 -- Size: Session
@@ -412,12 +452,14 @@ txse_txseequities_framing_tcp_v1_0.session.dissect = function(buffer, offset, pa
   local value = txse_txseequities_framing_tcp_v1_0.session.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.session, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: The internal exchange stream id that created this message
+
 txse_txseequities_framing_tcp_v1_0.stream_id = {}
 
 -- Size: Stream Id
@@ -438,12 +480,14 @@ txse_txseequities_framing_tcp_v1_0.stream_id.dissect = function(buffer, offset, 
   local value = txse_txseequities_framing_tcp_v1_0.stream_id.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free form human readable text
+
 txse_txseequities_framing_tcp_v1_0.text = {}
 
 -- Display: Text
@@ -457,12 +501,14 @@ txse_txseequities_framing_tcp_v1_0.text.dissect = function(buffer, offset, packe
   local value = range:string()
   local display = txse_txseequities_framing_tcp_v1_0.text.display(value, packet, parent, size)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.text, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.text, range, value, display)
 
   return offset + size, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Assigned by exchange
+
 txse_txseequities_framing_tcp_v1_0.token = {}
 
 -- Size: Token
@@ -480,12 +526,14 @@ txse_txseequities_framing_tcp_v1_0.token.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = txse_txseequities_framing_tcp_v1_0.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.token, range, value, display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 txse_txseequities_framing_tcp_v1_0.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -499,7 +547,7 @@ txse_txseequities_framing_tcp_v1_0.unsequenced_message.dissect = function(buffer
   local value = range:bytes():tohex(false, " ")
   local display = txse_txseequities_framing_tcp_v1_0.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
@@ -509,7 +557,9 @@ end
 -- Dissect Txse TxseEquities Framing Tcp 1.0
 -----------------------------------------------------------------------
 
--- Tcp Sequenced Message
+-- ***********************************************************************
+-- Tcp Sequenced Message: A sequenced message from the exchange
+
 txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message = {}
 
 -- Read runtime size of: Tcp Sequenced Message
@@ -556,11 +606,11 @@ txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_sequenced_message, buffer(offset, 0))
     local current = txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.fields(buffer, offset, packet, parent, size_of_tcp_sequenced_message)
-    parent:set_len(size_of_tcp_sequenced_message)
+    tree.set_len(parent, size_of_tcp_sequenced_message)
     local display = txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -571,7 +621,9 @@ txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.dissect = function(buff
   end
 end
 
--- Logon Response Message
+-- ***********************************************************************
+-- Logon Response Message: Response to a logon request
+
 txse_txseequities_framing_tcp_v1_0.logon_response_message = {}
 
 -- Size: Logon Response Message
@@ -617,12 +669,12 @@ end
 txse_txseequities_framing_tcp_v1_0.logon_response_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_message, buffer(offset, 0))
     local index = txse_txseequities_framing_tcp_v1_0.logon_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_framing_tcp_v1_0.logon_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -631,7 +683,9 @@ txse_txseequities_framing_tcp_v1_0.logon_response_message.dissect = function(buf
   end
 end
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: The exchange trading session has ended
+
 txse_txseequities_framing_tcp_v1_0.end_of_session_message = {}
 
 -- Display: End Of Session Message
@@ -648,7 +702,9 @@ txse_txseequities_framing_tcp_v1_0.end_of_session_message.dissect = function(buf
   return offset
 end
 
--- Debug Message
+-- ***********************************************************************
+-- Debug Message: human readable debug message
+
 txse_txseequities_framing_tcp_v1_0.debug_message = {}
 
 -- Calculate size of: Debug Message
@@ -687,12 +743,12 @@ end
 txse_txseequities_framing_tcp_v1_0.debug_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.debug_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.debug_message, buffer(offset, 0))
     local index = txse_txseequities_framing_tcp_v1_0.debug_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_framing_tcp_v1_0.debug_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -701,7 +757,9 @@ txse_txseequities_framing_tcp_v1_0.debug_message.dissect = function(buffer, offs
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 txse_txseequities_framing_tcp_v1_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -722,7 +780,10 @@ txse_txseequities_framing_tcp_v1_0.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- Rake Message Header
+-- ***********************************************************************
+-- Rake Message Header: Rake Tcp per-message header carrying the frame length and packet-level
+-- dispatch byte
+
 txse_txseequities_framing_tcp_v1_0.rake_message_header = {}
 
 -- Size: Rake Message Header
@@ -752,12 +813,12 @@ end
 txse_txseequities_framing_tcp_v1_0.rake_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.rake_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.rake_message_header, buffer(offset, 0))
     local index = txse_txseequities_framing_tcp_v1_0.rake_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_framing_tcp_v1_0.rake_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -766,7 +827,9 @@ txse_txseequities_framing_tcp_v1_0.rake_message_header.dissect = function(buffer
   end
 end
 
--- Server Rake Tcp Message
+-- ***********************************************************************
+-- Server Rake Tcp Message: Rake Tcp Message sent by the Exchange to the Member
+
 txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message = {}
 
 -- Display: Server Rake Tcp Message
@@ -799,16 +862,16 @@ txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.server_rake_tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.server_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_server_rake_tcp_message)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_framing_tcp_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_framing_tcp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
     end
-    parent:set_len(size_of_server_rake_tcp_message)
+    tree.set_len(parent, size_of_server_rake_tcp_message)
     local display = txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -845,7 +908,9 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Rake Packet sent by the Exchange
+
 txse_txseequities_framing_tcp_v1_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -889,7 +954,9 @@ txse_txseequities_framing_tcp_v1_0.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- Tcp Unsequenced Message
+-- ***********************************************************************
+-- Tcp Unsequenced Message: Send message from member to higher level protocol at exchange
+
 txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message = {}
 
 -- Read runtime size of: Tcp Unsequenced Message
@@ -933,11 +1000,11 @@ txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_unsequenced_message, buffer(offset, 0))
     local current = txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.fields(buffer, offset, packet, parent, size_of_tcp_unsequenced_message)
-    parent:set_len(size_of_tcp_unsequenced_message)
+    tree.set_len(parent, size_of_tcp_unsequenced_message)
     local display = txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -948,7 +1015,10 @@ txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.dissect = function(bu
   end
 end
 
--- Logon Request Packet
+-- ***********************************************************************
+-- Logon Request Packet: Must be the first message a Member sends to the Exchange after establishing
+-- a TCP/IP connection
+
 txse_txseequities_framing_tcp_v1_0.logon_request_packet = {}
 
 -- Size: Logon Request Packet
@@ -986,12 +1056,12 @@ end
 txse_txseequities_framing_tcp_v1_0.logon_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.logon_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.logon_request_packet, buffer(offset, 0))
     local index = txse_txseequities_framing_tcp_v1_0.logon_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = txse_txseequities_framing_tcp_v1_0.logon_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1000,7 +1070,9 @@ txse_txseequities_framing_tcp_v1_0.logon_request_packet.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 txse_txseequities_framing_tcp_v1_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -1019,7 +1091,9 @@ txse_txseequities_framing_tcp_v1_0.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- Client Rake Tcp Message
+-- ***********************************************************************
+-- Client Rake Tcp Message: Rake Tcp Message sent by the Member to the Exchange
+
 txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message = {}
 
 -- Display: Client Rake Tcp Message
@@ -1052,16 +1126,16 @@ txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.client_rake_tcp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0.fields.client_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_client_rake_tcp_message)
     if not decoded then
       undecoded(failure, parent, omi_txse_txseequities_framing_tcp_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_txse_txseequities_framing_tcp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
     end
-    parent:set_len(size_of_client_rake_tcp_message)
+    tree.set_len(parent, size_of_client_rake_tcp_message)
     local display = txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1098,7 +1172,9 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Rake Packet sent by the Member
+
 txse_txseequities_framing_tcp_v1_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1243,12 +1319,12 @@ function omi_txse_txseequities_framing_tcp_v1_0.dissector(buffer, packet, parent
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_txse_txseequities_framing_tcp_v1_0, buffer(), omi_txse_txseequities_framing_tcp_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0, buffer(), omi_txse_txseequities_framing_tcp_v1_0.description, "("..buffer:len().." Bytes)")
     return txse_txseequities_framing_tcp_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_txse_txseequities_framing_tcp_v1_0, buffer(), omi_txse_txseequities_framing_tcp_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_txse_txseequities_framing_tcp_v1_0, buffer(), omi_txse_txseequities_framing_tcp_v1_0.description, "("..buffer:len().." Bytes)")
   return txse_txseequities_framing_tcp_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

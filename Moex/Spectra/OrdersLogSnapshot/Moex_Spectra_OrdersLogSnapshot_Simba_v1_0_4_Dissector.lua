@@ -152,10 +152,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Moex Spectra OrdersLogSnapshot Simba 1.0.4 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Block Length
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.block_length = {}
 
 -- Size: Block Length
@@ -176,12 +192,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.block_length.dissect = function(buff
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.block_length.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Trading Session Id
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.exchange_trading_session_id = {}
 
 -- Size: Exchange Trading Session Id
@@ -202,12 +220,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.exchange_trading_session_id.dissect 
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.exchange_trading_session_id.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.exchange_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.exchange_trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.exchange_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Msg Seq Num Processed
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
@@ -228,12 +248,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.last_msg_seq_num_processed.dissect =
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.last_msg_seq_num_processed.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.last_msg_seq_num_processed, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.last_msg_seq_num_processed, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Id Optional
+-- ***********************************************************************
+-- Md Entry Id Optional: Order ID
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_id_optional = {}
 
 -- Size: Md Entry Id Optional
@@ -259,12 +281,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_id_optional.dissect = funct
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_id_optional.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_id_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px Optional
+-- ***********************************************************************
+-- Md Entry Px Optional: MDEntryPx
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_px_optional = {}
 
 -- Size: Md Entry Px Optional
@@ -301,12 +325,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_px_optional.dissect = funct
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_px_optional.translate(raw)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_px_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_px_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_px_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size Optional
+-- ***********************************************************************
+-- Md Entry Size Optional: MDEntrySize
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_size_optional = {}
 
 -- Size: Md Entry Size Optional
@@ -332,12 +358,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_size_optional.dissect = fun
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_size_optional.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_size_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_size_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_size_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Type
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -378,12 +406,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_type.dissect = function(buf
 
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -404,12 +434,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_seq_num.dissect = function(buffe
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_seq_num.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Size
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_size = {}
 
 -- Size: Msg Size
@@ -430,12 +462,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_size.dissect = function(buffer, 
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_size.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_size, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Seq No
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.new_seq_no = {}
 
 -- Size: New Seq No
@@ -456,12 +490,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.new_seq_no.dissect = function(buffer
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.new_seq_no.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.num_in_group = {}
 
 -- Size: Num In Group
@@ -482,12 +518,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.num_in_group.dissect = function(buff
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.num_in_group.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rpt Seq
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.rpt_seq = {}
 
 -- Size: Rpt Seq
@@ -508,12 +546,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.rpt_seq.dissect = function(buffer, o
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.rpt_seq.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.rpt_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.rpt_seq, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.rpt_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message schema identifier
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.schema_id = {}
 
 -- Size: Schema Id
@@ -538,12 +578,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.schema_id.dissect = function(buffer,
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.schema_id.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.security_id = {}
 
 -- Size: Security Id
@@ -564,12 +606,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.security_id.dissect = function(buffe
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.security_id.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.sending_time = {}
 
 -- Size: Sending Time
@@ -590,12 +634,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.sending_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message template identifier
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.template_id = {}
 
 -- Size: Template Id
@@ -634,12 +680,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.template_id.dissect = function(buffe
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.template_id.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Optional
+-- ***********************************************************************
+-- Trade Id Optional: Trade ID
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.trade_id_optional = {}
 
 -- Size: Trade Id Optional
@@ -665,12 +713,14 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.trade_id_optional.dissect = function
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.trade_id_optional.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.trade_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.trade_id_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.trade_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.transact_time = {}
 
 -- Size: Transact Time
@@ -691,19 +741,21 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.transact_time.dissect = function(buf
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message schema version
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.version = {}
 
 -- Size: Version
@@ -728,7 +780,7 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.version.dissect = function(buffer, o
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.version.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.version, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -738,7 +790,9 @@ end
 -- Dissect Moex Spectra OrdersLogSnapshot Simba 1.0.4
 -----------------------------------------------------------------------
 
--- Md Flags
+-- ***********************************************************************
+-- Md Flags: MDFlagsSet bit set
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags = {}
 
 -- Size: Md Flags
@@ -827,82 +881,82 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.bits = function(range, value, packet, parent)
 
   -- Day: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.day, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.day, range, value)
 
   -- Ioc: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.ioc, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.ioc, range, value)
 
   -- Non Quote: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.non_quote, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.non_quote, range, value)
 
   -- Unused Bits 4 To 12: 9 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_4_to_12, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_4_to_12, range, value)
 
   -- End Of Transaction: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.end_of_transaction, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.end_of_transaction, range, value)
 
   -- Unused Bit 14: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bit_14, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bit_14, range, value)
 
   -- Second Leg: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.second_leg, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.second_leg, range, value)
 
   -- Unused Bits 16 To 19: 4 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_16_to_19, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_16_to_19, range, value)
 
   -- Fok: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.fok, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.fok, range, value)
 
   -- Replace: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.replace, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.replace, range, value)
 
   -- Cancel: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cancel, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cancel, range, value)
 
   -- Mass Cancel: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.mass_cancel, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.mass_cancel, range, value)
 
   -- Unused Bits 24 To 26: 3 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_24_to_26, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_24_to_26, range, value)
 
   -- Negotiated: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.negotiated, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.negotiated, range, value)
 
   -- Multi Leg: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.multi_leg, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.multi_leg, range, value)
 
   -- Unused Bit 29: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bit_29, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bit_29, range, value)
 
   -- Cross Trade: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cross_trade, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cross_trade, range, value)
 
   -- Unused Bits 31 To 32: 2 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_31_to_32, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_31_to_32, range, value)
 
   -- Cod: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cod, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.cod, range, value)
 
   -- Unused Bits 34 To 41: 8 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_34_to_41, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_34_to_41, range, value)
 
   -- Active Side: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.active_side, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.active_side, range, value)
 
   -- Passive Side: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.passive_side, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.passive_side, range, value)
 
   -- Unused Bits 44 To 45: 2 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_44_to_45, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.unused_bits_44_to_45, range, value)
 
   -- Synthetic: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.synthetic, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.synthetic, range, value)
 
   -- Rfs: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.rfs, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.rfs, range, value)
 
   -- Reserved 48 To 64: 17 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.reserved_48_to_64, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.reserved_48_to_64, range, value)
 end
 
 -- Dissect: Md Flags
@@ -911,7 +965,7 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.md_flags, range, display)
 
   if show.structs then
     moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.bits(range, value, packet, element)
@@ -920,7 +974,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.md_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Order Book Snapshot Message No Md Entries Group
+-- ***********************************************************************
+-- Order Book Snapshot Message No Md Entries Group: NoMDEntries
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_group = {}
 
 -- Size: Order Book Snapshot Message No Md Entries Group
@@ -944,8 +1000,8 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_en
 
   -- Implicit Order Book Snapshot Message No Md Entries Group Index
   if order_book_snapshot_message_no_md_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_group_index, order_book_snapshot_message_no_md_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_group_index, order_book_snapshot_message_no_md_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Id Optional: Int64NULL
@@ -976,12 +1032,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_group.dissect = function(buffer, offset, packet, parent, order_book_snapshot_message_no_md_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_group, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_group.fields(buffer, offset, packet, parent, order_book_snapshot_message_no_md_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -990,7 +1046,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_en
   end
 end
 
+-- ***********************************************************************
 -- Group Size
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.group_size = {}
 
 -- Size: Group Size
@@ -1020,12 +1078,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.group_size, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1034,7 +1092,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.group_size.dissect = function(buffer
   end
 end
 
--- Order Book Snapshot Message No Md Entries Groups
+-- ***********************************************************************
+-- Order Book Snapshot Message No Md Entries Groups: NoMDEntries Block
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_groups = {}
 
 -- Calculate size of: Order Book Snapshot Message No Md Entries Groups
@@ -1077,12 +1137,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message_no_md_entries_groups, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1091,7 +1151,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message_no_md_en
   end
 end
 
+-- ***********************************************************************
 -- Order Book Snapshot Message
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message = {}
 
 -- Calculate size of: Order Book Snapshot Message
@@ -1142,12 +1204,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.order_book_snapshot_message, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1156,7 +1218,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.order_book_snapshot_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Sequence Reset Message
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -1182,12 +1246,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.sequence_reset_message, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1196,7 +1260,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.sequence_reset_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1213,7 +1279,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.heartbeat_message.dissect = function
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.payload = {}
 
 -- Dispatch: Payload
@@ -1233,7 +1301,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.payload.dissect = function(buffer, o
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Root block length, message template id, message schema id and schema version
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.sbe_header = {}
 
 -- Size: Sbe Header
@@ -1271,12 +1341,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.sbe_header, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1285,7 +1355,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.sbe_header.dissect = function(buffer
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Moex Simba Market Data Message
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.message = {}
 
 -- Calculate size of: Message
@@ -1327,12 +1399,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.message, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1341,7 +1413,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.message.dissect = function(buffer, o
   end
 end
 
--- Msg Flags
+-- ***********************************************************************
+-- Msg Flags: MsgFlagsSet bit set
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags = {}
 
 -- Size: Msg Flags
@@ -1382,22 +1456,22 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.bits = function(range, value, packet, parent)
 
   -- Last Fragment: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.last_fragment, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.last_fragment, range, value)
 
   -- Start Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.start_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.start_of_snapshot, range, value)
 
   -- End Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.end_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.end_of_snapshot, range, value)
 
   -- Incremental Packet: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.incremental_packet, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.incremental_packet, range, value)
 
   -- Poss Dup Flag: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.poss_dup_flag, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.poss_dup_flag, range, value)
 
   -- Reserved 6 To 16: 11 Bit
-  parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.reserved_6_to_16, range, value)
+  tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.reserved_6_to_16, range, value)
 end
 
 -- Dissect: Msg Flags
@@ -1406,7 +1480,7 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.parse(range)
   local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.msg_flags, range, display)
 
   if show.structs then
     moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.bits(range, value, packet, element)
@@ -1415,7 +1489,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.msg_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: MarketDataDummyMessage
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -1453,12 +1529,12 @@ end
 moex_spectra_orderslogsnapshot_simba_v1_0_4.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v1_0_4.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderslogsnapshot_simba_v1_0_4.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1467,7 +1543,9 @@ moex_spectra_orderslogsnapshot_simba_v1_0_4.market_data_packet_header.dissect = 
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Moex Simba Snapshot Packet
+
 moex_spectra_orderslogsnapshot_simba_v1_0_4.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -1516,7 +1594,7 @@ function omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.dissector(buffer, packe
   packet.cols.protocol = omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_spectra_orderslogsnapshot_simba_v1_0_4, buffer(), omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v1_0_4, buffer(), omi_moex_spectra_orderslogsnapshot_simba_v1_0_4.description, "("..buffer:len().." Bytes)")
   return moex_spectra_orderslogsnapshot_simba_v1_0_4.udp_packet.dissect(buffer, packet, protocol)
 end
 

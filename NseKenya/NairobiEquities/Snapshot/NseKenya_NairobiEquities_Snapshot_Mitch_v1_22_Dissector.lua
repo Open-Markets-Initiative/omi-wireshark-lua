@@ -262,6 +262,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -319,7 +333,9 @@ end
 -- NseKenya NairobiEquities Snapshot Mitch 1.22 Fields
 -----------------------------------------------------------------------
 
--- Action Type
+-- ***********************************************************************
+-- Action Type: Action on the trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type = {}
 
 -- Size: Action Type
@@ -346,12 +362,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.action_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Aon Status
+-- ***********************************************************************
+-- Aon Status: Status of the auction.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status = {}
 
 -- Size: Aon Status
@@ -380,12 +398,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.aon_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.aon_status, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Identity of firm that submitted the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.attribution = {}
 
 -- Size: Attribution
@@ -403,12 +423,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.attribution.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.attribution, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Trade Type
+-- ***********************************************************************
+-- Auction Trade Type: Denotes the type of the auction trade being disseminated. For regular trades
+-- this field will be unset.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_type = {}
 
 -- Size: Auction Trade Type
@@ -434,12 +457,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_type.dissect = funct
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_trade_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of auction.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type = {}
 
 -- Size: Auction Type
@@ -476,12 +501,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Book Type
+-- ***********************************************************************
+-- Book Type: Type of book to be cleared.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type = {}
 
 -- Size: Book Type
@@ -507,12 +534,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type.dissect = function(buffe
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.book_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Firm
+-- ***********************************************************************
+-- Buy Firm: Identifier of the firm which submitted the buy order. Required only if the 'Publish
+-- Firms' is enabled for the order book in which the execution occurred.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.buy_firm = {}
 
 -- Size: Buy Firm
@@ -530,12 +560,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.buy_firm.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.buy_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.buy_firm, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.buy_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Corporate Action
+-- ***********************************************************************
+-- Corporate Action: Pipe separated field. Identifies the type of Corporate Actions applicable on
+-- the instrument for the current Trading day.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.corporate_action = {}
 
 -- Size: Corporate Action
@@ -553,12 +586,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.corporate_action.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.corporate_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.corporate_action, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.corporate_action, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon
+-- ***********************************************************************
+-- Coupon: Rate of interest applied to the face value. This is a percentage field (e.g. 0.05
+-- represents 5%). The price will be zero if the instrument is not a fixed income instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.coupon = {}
 
 -- Size: Coupon
@@ -585,12 +621,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.coupon.dissect = function(buffer, 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.coupon.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.coupon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.coupon, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.coupon, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Foreign Buy Value
+-- ***********************************************************************
+-- Daily Foreign Buy Value: Total foreign buy trade value for the day for the sub book. Will be set
+-- to a negative value if the value is not set or withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_buy_value = {}
 
 -- Size: Daily Foreign Buy Value
@@ -617,12 +656,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_buy_value.dissect = 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_buy_value.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_buy_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.daily_foreign_buy_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.daily_foreign_buy_value, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Foreign Sell Value
+-- ***********************************************************************
+-- Daily Foreign Sell Value: Total foreign sell trade value for the day for the sub book. Will be
+-- set to a negative value if the value is not set or withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_sell_value = {}
 
 -- Size: Daily Foreign Sell Value
@@ -649,12 +691,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_sell_value.dissect =
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_sell_value.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_sell_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.daily_foreign_sell_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.daily_foreign_sell_value, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Date the auction is being held. This field will contain only spaces if the instrument
+-- contains an AON Status of 'Inactive' or 'Cancelled'.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.date = {}
 
 -- Size: Date
@@ -686,12 +731,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.date.dissect = function(buffer, of
     display = "Date: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.date, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.date, range, value, display)
 
   return offset + length, value
 end
 
--- Display Quantity
+-- ***********************************************************************
+-- Display Quantity: Displayed quantity of the order after the execution.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity = {}
 
 -- Size: Display Quantity
@@ -712,12 +759,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity.dissect = functio
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.display_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.display_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Start or end of day.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code = {}
 
 -- Size: Event Code
@@ -743,12 +792,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.event_code, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Quantity executed.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -769,12 +820,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity.dissect = functi
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date an instrument expires or matures. This field will contain only spaces if
+-- the instrument is not a derivative or fixed income instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.expiration_date = {}
 
 -- Size: Expiration Date
@@ -806,12 +860,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.expiration_date.dissect = function
     display = "Expiration Date: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Reason for the trading halt. This field will contain only spaces if Trading Status
+-- is not "H".
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.halt_reason = {}
 
 -- Size: Halt Reason
@@ -845,12 +902,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.halt_reason.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: Headline or subject of announcement.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.headline = {}
 
 -- Size: Headline
@@ -868,12 +927,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.headline.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.headline.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.headline, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: High price for the sub book. Will be set to a negative value if the value is not set
+-- or withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.high_price = {}
 
 -- Size: High Price
@@ -900,12 +962,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.high_price.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.high_price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.high_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Identification Number
+-- ***********************************************************************
+-- Identification Number: Instrument identification number (e.g. ISIN, CUSIP, etc.)
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.identification_number = {}
 
 -- Size: Identification Number
@@ -923,12 +987,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.identification_number.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.identification_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.identification_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.identification_number, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Direction of the imbalance.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -956,12 +1022,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction.dissect = func
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Quantity that is eligible to be matched at the indicative price but will not
+-- be matched.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -982,12 +1051,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_quantity.dissect = funct
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Index value.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value = {}
 
 -- Size: Index Value
@@ -1014,12 +1085,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.index_value, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Instruments
+-- ***********************************************************************
+-- Instruments: Pipe separated list of symbols of the instruments announcement relates to.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.instruments = {}
 
 -- Size: Instruments
@@ -1037,12 +1110,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.instruments.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.instruments, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.instruments, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Rate
+-- ***********************************************************************
+-- Interest Rate: Gives the interest rate for a Repo order. Only valid when Order Book is Block
+-- Trade (4).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.interest_rate = {}
 
 -- Size: Interest Rate
@@ -1069,12 +1145,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.interest_rate.dissect = function(b
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.interest_rate.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.interest_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.interest_rate, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.interest_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Date
+-- ***********************************************************************
+-- Issue Date: Date instrument was issued. This field will contain all spaces if the instrument is
+-- not a fixed income instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.issue_date = {}
 
 -- Size: Issue Date
@@ -1106,12 +1185,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issue_date.dissect = function(buff
     display = "Issue Date: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issue_date, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Quantity
+-- ***********************************************************************
+-- Issued Quantity: Issued Quantity of the instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity = {}
 
 -- Size: Issued Quantity
@@ -1138,12 +1219,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issued_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issued_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Issuer
+-- ***********************************************************************
+-- Issuer: Issuer of the instrument. This field will contain all spaces if the instrument is not an
+-- equity or fixed income instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.issuer = {}
 
 -- Size: Issuer
@@ -1161,12 +1245,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issuer.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issuer, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Last Opt Px
+-- ***********************************************************************
+-- Last Opt Px: Converted price of the executed volatility of the options instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px = {}
 
 -- Size: Last Opt Px
@@ -1193,12 +1279,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.last_opt_px, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.last_opt_px, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.length = {}
 
 -- Size: Length
@@ -1219,12 +1307,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.length.dissect = function(buffer, 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.length.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.length, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request. The document names this field Status.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status = {}
 
 -- Size: Login Status
@@ -1254,12 +1344,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Low price for the sub book. Will be set to a negative value if the value is not set or
+-- withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.low_price = {}
 
 -- Size: Low Price
@@ -1286,12 +1379,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.low_price.dissect = function(buffe
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.low_price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.low_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization
+-- ***********************************************************************
+-- Market Capitalization: Market Capitalization of the instrument. Will be set to a negative value
+-- if the value is not set or withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.market_capitalization = {}
 
 -- Size: Market Capitalization
@@ -1318,12 +1414,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_capitalization.dissect = fu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_capitalization.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_capitalization, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group = {}
 
 -- Size: Market Data Group
@@ -1344,12 +1442,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group.dissect = functi
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Quantity
+-- ***********************************************************************
+-- Market Order Quantity: Cumulative visible size of market orders.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity = {}
 
 -- Size: Market Order Quantity
@@ -1370,12 +1470,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity.dissect = fu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count = {}
 
 -- Size: Message Count
@@ -1396,12 +1498,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count.dissect = function(b
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_count, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length = {}
 
 -- Size: Message Length
@@ -1422,12 +1526,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length.dissect = function(
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_length, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type = {}
 
 -- Size: Message Type
@@ -1548,12 +1654,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanosecond
+-- ***********************************************************************
+-- Nanosecond: Nanoseconds offset from the last Time message.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond = {}
 
 -- Size: Nanosecond
@@ -1574,12 +1682,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.nanosecond, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.nanosecond, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New session end time specified in terms of local time for server (i.e. not UTC).
+-- The field will contain only spaces if Session Change Reason is "0" or "9".
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.new_end_time = {}
 
 -- Size: New End Time
@@ -1600,12 +1711,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_end_time.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_end_time.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- New Price
+-- ***********************************************************************
+-- New Price: New limit price of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price = {}
 
 -- Size: New Price
@@ -1632,12 +1745,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price.dissect = function(buffe
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_price, range, value, display)
 
   return offset + length, value
 end
 
--- New Quantity
+-- ***********************************************************************
+-- New Quantity: New displayed quantity of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity = {}
 
 -- Size: New Quantity
@@ -1658,12 +1773,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.new_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Delta Exposure
+-- ***********************************************************************
+-- Notional Delta Exposure: Notional exposure updated by the delta of the option based on trade
+-- executions.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_delta_exposure = {}
 
 -- Size: Notional Delta Exposure
@@ -1690,12 +1808,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_delta_exposure.dissect = 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_delta_exposure.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_delta_exposure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.notional_delta_exposure, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.notional_delta_exposure, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Exposure
+-- ***********************************************************************
+-- Notional Exposure: Notional exposure related to the options trade executions.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure = {}
 
 -- Size: Notional Exposure
@@ -1722,12 +1842,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure.dissect = functi
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.notional_exposure, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.notional_exposure, range, value, display)
 
   return offset + length, value
 end
 
--- Off Book Trade Type
+-- ***********************************************************************
+-- Off Book Trade Type: Type of off-book trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_type = {}
 
 -- Size: Off Book Trade Type
@@ -1761,12 +1883,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_type.dissect = func
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book_trade_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: How the price was determined.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -1805,12 +1929,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator.dissect = fun
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Call or put. This field will contain a space if the instrument is not an option.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type = {}
 
 -- Size: Option Type
@@ -1841,12 +1967,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.option_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of orders that will be transmitted in the snapshot. This will be zero if
+-- Order Book is empty or Status is not "A". Ignore if Snapshot Type is not Order Book (0).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_count = {}
 
 -- Size: Order Count
@@ -1867,12 +1996,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_count.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_count.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_count, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id = {}
 
 -- Size: Order Id
@@ -1893,12 +2024,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id.dissect = function(buffer
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_id, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Quantity
+-- ***********************************************************************
+-- Paired Quantity: Quantity that will be matched at the indicative price.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity = {}
 
 -- Size: Paired Quantity
@@ -1919,12 +2052,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.paired_quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.paired_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned to the CompID.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.password = {}
 
 -- Size: Password
@@ -1942,12 +2077,16 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.password.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.password, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Perctg Diff From Closing
+-- ***********************************************************************
+-- Perctg Diff From Closing: Percentage difference of the current Index value compared to the
+-- Previous Closing index value. This will be set to 0 when the Index Type is Previous Close (2);
+-- the document means Update Type.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.perctg_diff_from_closing = {}
 
 -- Size: Perctg Diff From Closing
@@ -1974,12 +2113,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.perctg_diff_from_closing.dissect =
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.perctg_diff_from_closing.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.perctg_diff_from_closing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.perctg_diff_from_closing, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.perctg_diff_from_closing, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price = {}
 
 -- Size: Price
@@ -2006,12 +2147,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price.dissect = function(buffer, o
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Level
+-- ***********************************************************************
+-- Price Level: Price Level of the order. A smaller number will denote a more marketable price
+-- point. A Price Level of 0 will denote market orders.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price_level = {}
 
 -- Size: Price Level
@@ -2032,12 +2176,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_level.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_level.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_level, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Price Point Action
+-- ***********************************************************************
+-- Price Point Action: Action on the price point. The document names this field Action.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action = {}
 
 -- Size: Price Point Action
@@ -2063,12 +2209,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action.dissect = funct
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_point_action, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_point_action, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Whether the trade should update time and sales and statistics displays.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.printable = {}
 
 -- Size: Printable
@@ -2094,12 +2242,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.printable.dissect = function(buffe
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.printable.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.printable, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Displayed quantity of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity = {}
 
 -- Size: Quantity
@@ -2120,12 +2270,16 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity.dissect = function(buffer
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.quantity, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Recover From Time
+-- ***********************************************************************
+-- Recover From Time: Sending time of the last processed trade with regards to Trades (3), or of the
+-- last received announcement with regards to News (5), in local time for the server (i.e. not UTC).
+-- Ignored if the Snapshot Type is not Trades (3) or News (5).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time = {}
 
 -- Size: Recover From Time
@@ -2146,12 +2300,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.dissect = functi
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.recover_from_time, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.recover_from_time, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: Optional identifier of the request.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id = {}
 
 -- Size: Request Id
@@ -2172,12 +2328,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.request_id, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2198,12 +2356,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2224,12 +2384,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2250,12 +2412,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight. Midnight will be in terms of the local time for the
+-- server (i.e. not UTC).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds = {}
 
 -- Size: Seconds
@@ -2270,8 +2435,8 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.current = nil
 -- Generated: Seconds
 nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.generated = function(value, range, packet, parent)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.display(value)
-  local seconds = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -2286,12 +2451,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.dissect = function(buffer,
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.seconds, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.segment = {}
 
 -- Size: Segment
@@ -2329,12 +2496,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.segment.dissect = function(buffer,
     display = "Segment: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.segment, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Firm
+-- ***********************************************************************
+-- Sell Firm: Identifier of the firm which submitted the sell order. Required only if the 'Publish
+-- Firms' is enabled for the order book in which the execution occurred.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sell_firm = {}
 
 -- Size: Sell Firm
@@ -2352,12 +2522,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sell_firm.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.sell_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sell_firm, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sell_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number from which client can build the order book.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2378,12 +2550,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason for the session change.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -2414,12 +2588,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason.dissect = fu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Type of settlement. Only valid when Order Book is Block Trade (4).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type = {}
 
 -- Size: Settlement Type
@@ -2447,12 +2623,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.side = {}
 
 -- Size: Side
@@ -2478,12 +2656,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.side.dissect = function(buffer, of
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.side.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.side, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Status
+-- ***********************************************************************
+-- Snapshot Status: Status of the snapshot request. The document names this field Status.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status = {}
 
 -- Size: Snapshot Status
@@ -2515,12 +2695,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_status, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Type
+-- ***********************************************************************
+-- Snapshot Type: Type of snapshot being requested.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type = {}
 
 -- Size: Snapshot Type
@@ -2551,12 +2733,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type.dissect = function(b
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Splits
+-- ***********************************************************************
+-- Splits: Number of orders that contribute to this price point. Only the orders with a visible
+-- portion will be considered.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.splits = {}
 
 -- Size: Splits
@@ -2577,12 +2762,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.splits.dissect = function(buffer, 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.splits.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.splits, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.splits, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Type
+-- ***********************************************************************
+-- Statistic Type: Type of statistic.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type = {}
 
 -- Size: Statistic Type
@@ -2609,12 +2796,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type.dissect = function(
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistic_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistic_type, range, value, display)
 
   return offset + length, value
 end
 
--- Statistics Type
+-- ***********************************************************************
+-- Statistics Type: Level the statistics relate to.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type = {}
 
 -- Size: Statistics Type
@@ -2641,12 +2830,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type.dissect = function
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistics_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistics_type, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price of an option. The price will be zero if the instrument is not an
+-- option.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.strike_price = {}
 
 -- Size: Strike Price
@@ -2673,12 +2865,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.strike_price.dissect = function(bu
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.strike_price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Book
+-- ***********************************************************************
+-- Sub Book: Order book the status relates to.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book = {}
 
 -- Size: Sub Book
@@ -2710,12 +2904,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book.dissect = function(buffer
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sub_book, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sub_book, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument's symbol.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol = {}
 
 -- Size: Symbol
@@ -2743,12 +2939,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol.dissect = function(buffer, 
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status
+-- ***********************************************************************
+-- Symbol Status: Status of the instrument. This field will contain a space if the instrument is
+-- active.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status = {}
 
 -- Size: Symbol Status
@@ -2782,12 +2981,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status.dissect = function(b
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status, range, value, display)
 
   return offset + length, value
 end
 
--- Term
+-- ***********************************************************************
+-- Term: Gives the term of settlement of the 2nd leg of the Repo. Only valid when Order Book is
+-- Block Trade (4).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.term = {}
 
 -- Size: Term
@@ -2808,12 +3010,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.term.dissect = function(buffer, of
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.term.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.term.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.term, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.term, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Text of the announcement.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.text = {}
 
 -- Size: Text
@@ -2831,12 +3035,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.text.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.text, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Time the announcement was published. The time is specified in terms of the local time for
+-- the server (i.e. not UTC).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.time = {}
 
 -- Size: Time
@@ -2857,12 +3064,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.time.dissect = function(buffer, of
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.time.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.time, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Top Of Book Action
+-- ***********************************************************************
+-- Top Of Book Action: Action on the top of book. The document names this field Action.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action = {}
 
 -- Size: Top Of Book Action
@@ -2888,12 +3097,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action.dissect = funct
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.top_of_book_action, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.top_of_book_action, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Date off-book trade was executed.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_date = {}
 
 -- Size: Trade Date
@@ -2925,12 +3136,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_date.dissect = function(buff
     display = "Trade Date: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_date, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id = {}
 
 -- Size: Trade Id
@@ -2951,12 +3164,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id.dissect = function(buffer
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Time off-book trade was executed. The time is specified in terms of the local time
+-- for the server (i.e. not UTC).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_time = {}
 
 -- Size: Trade Time
@@ -2977,12 +3193,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_time.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_time.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_time, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: On-book or off-book trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type = {}
 
 -- Size: Trade Type
@@ -3008,12 +3226,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trades
+-- ***********************************************************************
+-- Trades: Number of trades for the sub book. Will be set to a negative value if the value is not
+-- set or withdrawn. The document types the field as an unsigned integer.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trades = {}
 
 -- Size: Trades
@@ -3034,12 +3255,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trades.dissect = function(buffer, 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.trades.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trades, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trades, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading session that applies to the instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status = {}
 
 -- Size: Trading Status
@@ -3085,12 +3308,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status.dissect = function(
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trading_status, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover for the sub book. Will be set to a negative value if the value is not set or
+-- withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.turnover = {}
 
 -- Size: Turnover
@@ -3117,12 +3343,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.turnover.dissect = function(buffer
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.turnover.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.turnover, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Symbol of the underlying instrument. This field will contain only spaces if the
+-- instrument is not a derivative.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying = {}
 
 -- Size: Underlying
@@ -3150,12 +3379,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying.dissect = function(buff
     display = "Underlying: No Value"
   end
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlying, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Reference Price
+-- ***********************************************************************
+-- Underlying Reference Price: Underlying Reference Price related to converted value calculated upon
+-- an options instrument trade execution.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying_reference_price = {}
 
 -- Size: Underlying Reference Price
@@ -3182,12 +3414,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying_reference_price.dissect
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying_reference_price.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlying_reference_price, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlying_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Underlyings
+-- ***********************************************************************
+-- Underlyings: Pipe separated list of symbols of the underlyings announcement relates to.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.underlyings = {}
 
 -- Size: Underlyings
@@ -3205,12 +3439,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlyings.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.underlyings.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlyings, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.underlyings, range, value, display)
 
   return offset + length, value
 end
 
--- Update Type
+-- ***********************************************************************
+-- Update Type: Type of index value.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type = {}
 
 -- Size: Update Type
@@ -3240,12 +3476,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type.dissect = function(buf
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_type, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_type, range, value, display)
 
   return offset + length, value
 end
 
--- Urgency
+-- ***********************************************************************
+-- Urgency: Urgency of the announcement.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency = {}
 
 -- Size: Urgency
@@ -3272,12 +3510,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency.dissect = function(buffer,
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.urgency, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.urgency, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.username = {}
 
 -- Size: Username
@@ -3295,12 +3535,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.username.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.username, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Converted volatility of the executed price of the options instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility = {}
 
 -- Size: Volatility
@@ -3327,12 +3569,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility.dissect = function(buff
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.volatility, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Volume for the sub book. Will be set to a negative value if the value is not set or
+-- withdrawn. The document types the field as an unsigned integer.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.volume = {}
 
 -- Size: Volume
@@ -3353,12 +3598,15 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.volume.dissect = function(buffer, 
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.volume.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.volume, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: VWAP for the sub book. Will be set to a negative value if the value is not set or
+-- withdrawn.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.vwap = {}
 
 -- Size: Vwap
@@ -3385,12 +3633,14 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.vwap.dissect = function(buffer, of
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.vwap.translate(raw)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.vwap, range, value, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.timestamp = {}
 
 -- Translate: Timestamp
@@ -3434,12 +3684,12 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.timestamp.composite = function(buf
   local nanosecond = range:le_uint()
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.timestamp.translate(nanosecond, stored_seconds)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.timestamp.display(nanosecond, stored_seconds, packet)
-  parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.timestamp, range, value, display)
 
   nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.generated(stored_seconds, range, packet, parent)
 
   display = nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond.display(nanosecond)
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.nanosecond, range, nanosecond, display)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.nanosecond, range, nanosecond, display)
 
   return offset + length, value
 end
@@ -3462,7 +3712,11 @@ end
 -- Dissect NseKenya NairobiEquities Snapshot Mitch 1.22
 -----------------------------------------------------------------------
 
--- Price Point Sub Book Flags
+-- ***********************************************************************
+-- Price Point Sub Book Flags: Order books of an Update Price Point, Delete Price Point or Top of
+-- Book message, one bit per book. The document labels this field Sub book or Sub Book; it defines
+-- no bit 1 or bit 7, and its bit 6 is Default Auction.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags = {}
 
 -- Size: Price Point Sub Book Flags
@@ -3507,28 +3761,28 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.bits = function(range, value, packet, parent)
 
   -- Regular: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.regular, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.regular, range, value)
 
   -- Reserved 11: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_11, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_11, range, value)
 
   -- Block Trade: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.block_trade, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.block_trade, range, value)
 
   -- Odd Lot: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.odd_lot, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.odd_lot, range, value)
 
   -- Early Settlement: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.early_settlement, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.early_settlement, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
 
   -- Default Auction: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.default_auction, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.default_auction, range, value)
 
   -- Reserved 7: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_7, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_7, range, value)
 end
 
 -- Dissect: Price Point Sub Book Flags
@@ -3537,7 +3791,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.dissect
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_point_sub_book_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.price_point_sub_book_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.bits(range, value, packet, element)
@@ -3546,7 +3800,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.dissect
   return offset + size, value
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Communicates the best price and cumulative visible size of a side of an
+-- order book.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -3608,12 +3865,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.top_of_book_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3622,7 +3879,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message.dissect = func
   end
 end
 
--- Delete Price Point Message
+-- ***********************************************************************
+-- Delete Price Point Message: Communicates the removal of a price point.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message = {}
 
 -- Size: Delete Price Point Message
@@ -3672,12 +3931,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.delete_price_point_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.delete_price_point_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3686,7 +3945,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message.dissect
   end
 end
 
--- Update Price Point Flags
+-- ***********************************************************************
+-- Update Price Point Flags: Flags of the Update Price Point message, which the document labels
+-- Flags.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags = {}
 
 -- Size: Update Price Point Flags
@@ -3711,13 +3973,13 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 03: 4 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_03, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_03, range, value)
 
   -- Market Order: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order, range, value)
 
   -- Reserved 57: 3 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_57, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_57, range, value)
 end
 
 -- Dissect: Update Price Point Flags
@@ -3726,7 +3988,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.dissect =
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_price_point_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_price_point_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.bits(range, value, packet, element)
@@ -3735,7 +3997,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.dissect =
   return offset + size, value
 end
 
--- Update Price Point Message
+-- ***********************************************************************
+-- Update Price Point Message: Communicates the addition of a new price point or a size update to an
+-- already published price point.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message = {}
 
 -- Size: Update Price Point Message
@@ -3805,12 +4070,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_price_point_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.update_price_point_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3819,7 +4084,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message.dissect
   end
 end
 
--- News Message
+-- ***********************************************************************
+-- News Message: Sent to disseminate an announcement.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message = {}
 
 -- Size: News Message
@@ -3869,12 +4136,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.news_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.news_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3883,7 +4150,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message.dissect = function(bu
   end
 end
 
--- Aon Info Message
+-- ***********************************************************************
+-- Aon Info Message: Sent to disseminate the details of an All or None auction.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message = {}
 
 -- Size: Aon Info Message
@@ -3933,12 +4202,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.aon_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.aon_info_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3947,7 +4216,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message.dissect = functio
   end
 end
 
--- Index Message
+-- ***********************************************************************
+-- Index Message: Sent to disseminate the value of an index.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message = {}
 
 -- Size: Index Message
@@ -3989,12 +4260,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.index_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4003,7 +4274,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message.dissect = function(b
   end
 end
 
--- Consolidated Statistics Message
+-- ***********************************************************************
+-- Consolidated Statistics Message: Sent to disseminate the volume, turnover and trades of a market,
+-- sector or instrument type.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message = {}
 
 -- Size: Consolidated Statistics Message
@@ -4061,12 +4335,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.consolidated_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.consolidated_statistics_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4075,7 +4349,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message.di
   end
 end
 
--- Extended Statistics Message
+-- ***********************************************************************
+-- Extended Statistics Message: Sent to disseminate the high, low, VWAP, volume, turnover and other
+-- statistics of an instrument for a sub book.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message = {}
 
 -- Size: Extended Statistics Message
@@ -4161,12 +4438,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.extended_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.extended_statistics_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4175,7 +4452,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message.dissec
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Sent to disseminate the opening, closing and previous closing prices of an
+-- instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message = {}
 
 -- Size: Statistics Message
@@ -4221,12 +4501,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.statistics_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4235,7 +4515,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message.dissect = funct
   end
 end
 
--- Auction Info Message
+-- ***********************************************************************
+-- Auction Info Message: Indicative auction information for an instrument; the document labels the
+-- message type Indicative Auction Info.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message = {}
 
 -- Size: Auction Info Message
@@ -4285,12 +4568,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_info_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4299,7 +4582,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message.dissect = fun
   end
 end
 
--- Recovery Trade Message
+-- ***********************************************************************
+-- Recovery Trade Message: Sent on the Snapshot channel to retransmit the trades published on the
+-- Real-Time channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message = {}
 
 -- Size: Recovery Trade Message
@@ -4389,12 +4675,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.recovery_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.recovery_trade_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4403,7 +4689,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message.dissect = f
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Sent to report the correction of the executed quantity of a trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -4457,12 +4745,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_correction_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4471,7 +4759,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message.dissect =
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: Sent to indicate that a previously reported trade is cancelled.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -4505,12 +4795,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_break_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4519,7 +4809,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message.dissect = func
   end
 end
 
--- Off Book Trade Message
+-- ***********************************************************************
+-- Off Book Trade Message: Sent to report the details of an off-book trade.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message = {}
 
 -- Size: Off Book Trade Message
@@ -4585,12 +4877,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book_trade_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4599,7 +4891,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message.dissect = f
   end
 end
 
--- Auction Trade Message
+-- ***********************************************************************
+-- Auction Trade Message: Sent to report details of an auction (e.g. opening, closing, intra-day,
+-- etc.).
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message = {}
 
 -- Size: Auction Trade Message
@@ -4657,12 +4952,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction_trade_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4671,7 +4966,11 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message.dissect = fu
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent if the non-displayed portion of an iceberg order or a reserve order is fully
+-- or partially filled, or if the negotiated non-disclosed order in the block trade order book is
+-- executed.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message = {}
 
 -- Size: Trade Message
@@ -4737,12 +5036,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.trade_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4751,7 +5050,11 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message.dissect = function(b
   end
 end
 
--- Order Executed With Price Size Message
+-- ***********************************************************************
+-- Order Executed With Price Size Message: Sent if a displayed order is fully or partially filled at
+-- a price that is different from its displayed price, with an indication of whether the trade
+-- should update time and sales and statistics displays.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_message = {}
 
 -- Size: Order Executed With Price Size Message
@@ -4821,12 +5124,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_executed_with_price_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_executed_with_price_size_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4835,7 +5138,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_mes
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Indicates that the displayed portion of an order is fully or partially
+-- filled at its displayed price. The executed quantity is included in the message.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -4893,12 +5199,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_executed_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4907,7 +5213,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message.dissect = f
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -4945,12 +5254,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_book_clear_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4959,7 +5268,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message.dissect =
   end
 end
 
--- Order Modified Flags
+-- ***********************************************************************
+-- Order Modified Flags: Flags of the Order Modified message, which the document labels Flags.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags = {}
 
 -- Size: Order Modified Flags
@@ -4984,10 +5295,10 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.bits = function(range, value, packet, parent)
 
   -- Priority Flag: 1 Bit Enum with 2 values
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.priority_flag, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.priority_flag, range, value)
 
   -- Reserved 17: 7 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_17, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_17, range, value)
 end
 
 -- Dissect: Order Modified Flags
@@ -4996,7 +5307,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.dissect = fun
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_modified_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_modified_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.bits(range, value, packet, element)
@@ -5005,7 +5316,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.dissect = fun
   return offset + size, value
 end
 
--- Order Modified Message
+-- ***********************************************************************
+-- Order Modified Message: Indicates that the displayed quantity or price of a displayed order has
+-- been updated, and whether the order has retained or lost its time priority.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message = {}
 
 -- Size: Order Modified Message
@@ -5059,12 +5373,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_modified_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_modified_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5073,7 +5387,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message.dissect = f
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: Sent to indicate that the remainder of a displayed order is cancelled.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -5103,12 +5419,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.order_deleted_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5117,7 +5433,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message.dissect = fu
   end
 end
 
--- Add Attributed Order Flags
+-- ***********************************************************************
+-- Add Attributed Order Flags: Flags of the Add Attributed Order message, which the document labels
+-- Flags.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags = {}
 
 -- Size: Add Attributed Order Flags
@@ -5142,13 +5461,13 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 04: 5 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_04, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_04, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
 
   -- Reserved 67: 2 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_67, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_67, range, value)
 end
 
 -- Dissect: Add Attributed Order Flags
@@ -5157,7 +5476,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.dissect
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_attributed_order_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_attributed_order_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.bits(range, value, packet, element)
@@ -5166,7 +5485,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.dissect
   return offset + size, value
 end
 
--- Add Attributed Order Message
+-- ***********************************************************************
+-- Add Attributed Order Message: Indicates that an attributable limit order is added to the order
+-- book. The identity of the submitting firm is included in the message.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message = {}
 
 -- Size: Add Attributed Order Message
@@ -5224,12 +5546,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_attributed_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_attributed_order_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5238,7 +5560,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message.disse
   end
 end
 
--- Add Order Flags
+-- ***********************************************************************
+-- Add Order Flags: Flags of the Add Order message, which the document labels Flags.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags = {}
 
 -- Size: Add Order Flags
@@ -5267,16 +5591,16 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 03: 4 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_03, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_03, range, value)
 
   -- Market Order: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.market_order, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
 
   -- Reserved 67: 2 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_67, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_67, range, value)
 end
 
 -- Dissect: Add Order Flags
@@ -5285,7 +5609,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.dissect = function
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_order_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_order_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.bits(range, value, packet, element)
@@ -5294,7 +5618,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.dissect = function
   return offset + size, value
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Sent to indicate that an anonymous limit or market order is added to the order
+-- book.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message = {}
 
 -- Size: Add Order Message
@@ -5360,12 +5687,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.add_order_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5374,7 +5701,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message.dissect = functi
   end
 end
 
--- Symbol Status Flags
+-- ***********************************************************************
+-- Symbol Status Flags: Flags of the Symbol Status message, which the document labels Flags and
+-- reserves for future use.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags = {}
 
 -- Size: Symbol Status Flags
@@ -5395,7 +5725,7 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 07: 8 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_07, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_07, range, value)
 end
 
 -- Dissect: Symbol Status Flags
@@ -5404,7 +5734,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.dissect = func
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.bits(range, value, packet, element)
@@ -5413,7 +5743,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.dissect = func
   return offset + size, value
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Indicates the trading session (e.g. pre-opening, regular trading, etc.)
+-- that currently applies to an instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message = {}
 
 -- Size: Symbol Status Message
@@ -5467,12 +5800,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_status_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5481,7 +5814,11 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message.dissect = fu
   end
 end
 
--- Sub Book Flags
+-- ***********************************************************************
+-- Sub Book Flags: Order books a message relates to, one bit per book. The document labels this
+-- field Sub Book, the label it also gives the single valued order book code of the trade and
+-- statistics messages; the two are different encodings.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags = {}
 
 -- Size: Sub Book Flags
@@ -5534,28 +5871,28 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.bits = function(range, value, packet, parent)
 
   -- Regular: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.regular, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.regular, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.off_book, range, value)
 
   -- Block Trade: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.block_trade, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.block_trade, range, value)
 
   -- Odd Lot: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.odd_lot, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.odd_lot, range, value)
 
   -- Early Settlement: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.early_settlement, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.early_settlement, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.bulletin_board, range, value)
 
   -- Auction: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.auction, range, value)
 
   -- All Or None: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.all_or_none, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.all_or_none, range, value)
 end
 
 -- Dissect: Sub Book Flags
@@ -5564,7 +5901,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.dissect = function(
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sub_book_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.sub_book_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.bits(range, value, packet, element)
@@ -5573,7 +5910,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.dissect = function(
   return offset + size, value
 end
 
--- Symbol Directory Flags
+-- ***********************************************************************
+-- Symbol Directory Flags: Instrument flags of the Symbol Directory message, which the document
+-- labels Flags.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags = {}
 
 -- Size: Symbol Directory Flags
@@ -5598,10 +5938,10 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.bits = function(range, value, packet, parent)
 
   -- Inverse Order Book: 1 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.inverse_order_book, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.inverse_order_book, range, value)
 
   -- Reserved 17: 7 Bit
-  parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_17, range, value)
+  tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.reserved_17, range, value)
 end
 
 -- Dissect: Symbol Directory Flags
@@ -5610,7 +5950,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.dissect = f
   local range = buffer(offset, size)
   local value = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.parse(range)
   local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_directory_flags, range, display)
+  local element = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_directory_flags, range, display)
 
   if show.structs then
     nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.bits(range, value, packet, element)
@@ -5619,7 +5959,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.dissect = f
   return offset + size, value
 end
 
--- Symbol Directory Message
+-- ***********************************************************************
+-- Symbol Directory Message: Used to disseminate information (e.g. symbol, segment, ISIN,
+-- underlying, etc.) on each instrument.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message = {}
 
 -- Size: Symbol Directory Message
@@ -5705,12 +6048,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.symbol_directory_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5719,7 +6062,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message.dissect =
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message = {}
 
 -- Size: System Event Message
@@ -5749,12 +6094,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.system_event_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5763,7 +6108,11 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message.dissect = fun
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: Sent by the server for every second for which at least one application message is
+-- generated; its time is the reference for the nanosecond offsets of every other application
+-- message.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message = {}
 
 -- Size: Time Message
@@ -5796,12 +6145,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.time_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5810,7 +6159,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message.dissect = function(bu
   end
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: Used by the client to logout of the Replay or Snapshot channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -5827,7 +6178,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.logout_request_message.dissect = f
   return offset
 end
 
--- Snapshot Complete Message
+-- ***********************************************************************
+-- Snapshot Complete Message: Used by the server to indicate that the transmission of an order book
+-- snapshot is complete.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message = {}
 
 -- Size: Snapshot Complete Message
@@ -5877,12 +6231,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_complete_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5891,7 +6245,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message.dissect 
   end
 end
 
--- Snapshot Response Message
+-- ***********************************************************************
+-- Snapshot Response Message: Used by the server to respond to a snapshot request on the Snapshot
+-- channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message = {}
 
 -- Size: Snapshot Response Message
@@ -5933,12 +6290,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_response_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5947,7 +6304,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message.dissect 
   end
 end
 
--- Snapshot Request Message
+-- ***********************************************************************
+-- Snapshot Request Message: Used by the client to request for a snapshot of the current order book
+-- on the Snapshot channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message = {}
 
 -- Size: Snapshot Request Message
@@ -5997,12 +6357,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.snapshot_request_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6011,7 +6371,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message.dissect =
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request to the Replay or
+-- Snapshot channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message = {}
 
 -- Size: Login Response Message
@@ -6037,12 +6400,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_response_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6051,7 +6414,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message.dissect = f
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to login to the Replay or Snapshot channel.
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message = {}
 
 -- Size: Login Request Message
@@ -6081,12 +6446,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.login_request_message, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6095,7 +6460,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.payload = {}
 
 -- Dissect: Payload
@@ -6236,7 +6603,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.payload.dissect = function(buffer,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Nairobi Mitch Tcp Message Header
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header = {}
 
 -- Size: Message Header
@@ -6266,12 +6635,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_header, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6280,7 +6649,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header.dissect = function(
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: One Mitch message: its message header and payload
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message = {}
 
 -- Display: Message
@@ -6294,8 +6665,8 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message.fields = function(buffer, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -6319,16 +6690,16 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobiequities_snapshot_mitch_v1_22.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6344,7 +6715,10 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message.dissect = function(buffer,
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Nairobi Mitch Unit Header, defining the length of a unit, its message count, market
+-- data group and first sequence number
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header = {}
 
 -- Size: Unit Header
@@ -6382,12 +6756,12 @@ end
 nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.unit_header, buffer(offset, 0))
     local index = nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6396,7 +6770,9 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header.dissect = function(buf
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -6461,16 +6837,16 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.tcp_unit.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobiequities_snapshot_mitch_v1_22.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = nsekenya_nairobiequities_snapshot_mitch_v1_22.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6507,7 +6883,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Nairobi Mitch Tcp Packet
+
 nsekenya_nairobiequities_snapshot_mitch_v1_22.packet = {}
 
 -- Verify required size of Tcp packet
@@ -6577,7 +6955,7 @@ function omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.dissector(buffer, pac
   packet.cols.protocol = omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nsekenya_nairobiequities_snapshot_mitch_v1_22, buffer(), omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nsekenya_nairobiequities_snapshot_mitch_v1_22, buffer(), omi_nsekenya_nairobiequities_snapshot_mitch_v1_22.description, "("..buffer:len().." Bytes)")
   return nsekenya_nairobiequities_snapshot_mitch_v1_22.packet.dissect(buffer, packet, protocol)
 end
 

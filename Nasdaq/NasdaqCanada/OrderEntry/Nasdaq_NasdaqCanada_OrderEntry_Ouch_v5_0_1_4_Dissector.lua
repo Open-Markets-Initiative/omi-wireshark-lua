@@ -253,6 +253,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -345,7 +359,10 @@ end
 -- Nasdaq NasdaqCanada OrderEntry Ouch 5.0.1.4 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -365,25 +382,27 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_sequence_number.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_session = {}
 
 -- Size: Accepted Session
@@ -401,12 +420,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_session.dissect = function
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account = {}
 
 -- Size: Account
@@ -424,12 +445,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Account Query Request Optional Field
+-- ***********************************************************************
+-- Account Query Request Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field = {}
 
 -- Size: Account Query Request Optional Field
@@ -454,12 +477,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_fiel
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Account Query Response Optional Field
+-- ***********************************************************************
+-- Account Query Response Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field = {}
 
 -- Size: Account Query Response Optional Field
@@ -484,12 +509,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_fie
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Algorithm Id
+-- ***********************************************************************
+-- Algorithm Id: Unique identifier for the end-client (orders automatically generated on a
+-- predetermined basis)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.algorithm_id = {}
 
 -- Size: Algorithm Id
@@ -507,12 +535,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.algorithm_id.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.algorithm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.algorithm_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.algorithm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Allow Conditional
+-- ***********************************************************************
+-- Allow Conditional: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional = {}
 
 -- Size: Allow Conditional
@@ -538,12 +568,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.dissect = functio
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.allow_conditional, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.allow_conditional, range, value, display)
 
   return offset + length, value
 end
 
--- Anonymous
+-- ***********************************************************************
+-- Anonymous: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous = {}
 
 -- Size: Anonymous
@@ -569,12 +601,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.dissect = function(buffer
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.anonymous, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.anonymous, range, value, display)
 
   return offset + length, value
 end
 
--- Appendage Length
+-- ***********************************************************************
+-- Appendage Length: The length of the remaining Optional Appendage Field. Required. If no optional
+-- appendage, length=0
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length = {}
 
 -- Size: Appendage Length
@@ -595,12 +630,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.dissect = function
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.appendage_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.appendage_length, range, value, display)
 
   return offset + length, value
 end
 
--- Basket Trade
+-- ***********************************************************************
+-- Basket Trade: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade = {}
 
 -- Size: Basket Trade
@@ -626,12 +663,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.basket_trade, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.basket_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Lei
+-- ***********************************************************************
+-- Broker Lei: Non-PO IIROC Dealer Member (Correspondent Broker)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_lei = {}
 
 -- Size: Broker Lei
@@ -649,12 +688,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_lei.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_lei.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.broker_lei, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.broker_lei, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Pref
+-- ***********************************************************************
+-- Broker Pref: Y = Yes; N = No. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref = {}
 
 -- Size: Broker Pref
@@ -680,12 +721,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.broker_pref, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.broker_pref, range, value, display)
 
   return offset + length, value
 end
 
--- Bypass
+-- ***********************************************************************
+-- Bypass: Order marker that indicates the order should only trade with displayed quantity. N = No;
+-- Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass = {}
 
 -- Size: Bypass
@@ -711,12 +755,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.dissect = function(buffer, o
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.bypass, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.bypass, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Order Request Optional Field
+-- ***********************************************************************
+-- Cancel Order Request Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field = {}
 
 -- Size: Cancel Order Request Optional Field
@@ -741,12 +787,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: Reasons the order was reduced or canceled. See Appendix C for the available
+-- reasons (printed as Reason)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -807,12 +856,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reason.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Optional Field
+-- ***********************************************************************
+-- Cancel Reject Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field = {}
 
 -- Size: Cancel Reject Optional Field
@@ -837,12 +888,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.dissec
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -871,12 +924,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.dissect = functi
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Conditional Order
+-- ***********************************************************************
+-- Conditional Order: C = Conditional Order (CXD only); X = eXtended Firm-up Time (XFT) conditional
+-- order (CXD only)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order = {}
 
 -- Size: Conditional Order
@@ -902,12 +958,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.dissect = functio
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.conditional_order, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.conditional_order, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: TSX Broker Number on the opposite side of the trade. Will be set to 0 if the
+-- contra order is anonymous
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker = {}
 
 -- Size: Contra Broker
@@ -928,12 +987,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Optional Field
+-- ***********************************************************************
+-- Corrected Trade Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field = {}
 
 -- Size: Corrected Trade Optional Field
@@ -958,12 +1019,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.diss
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Rate
+-- ***********************************************************************
+-- Cum Rate: The current cumulative streaming rate the order is achieving. Includes multiple
+-- streams, if applicable.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate = {}
 
 -- Size: Cum Rate
@@ -984,12 +1048,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cum_rate, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cum_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Account
+-- ***********************************************************************
+-- Customer Account: Account number for clients not eligible to obtain an LEI
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_account = {}
 
 -- Size: Customer Account
@@ -1007,12 +1073,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_account.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.customer_account, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.customer_account, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Lei
+-- ***********************************************************************
+-- Customer Lei: LEI for clients eligible to obtain an LEI including LEI of the foreign dealer
+-- equivalent (Encryption Required)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_lei = {}
 
 -- Size: Customer Lei
@@ -1030,12 +1099,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_lei.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_lei.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.customer_lei, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.customer_lei, range, value, display)
 
   return offset + length, value
 end
 
--- Cxd Connect
+-- ***********************************************************************
+-- Cxd Connect: Y = Yes; N = No. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect = {}
 
 -- Size: Cxd Connect
@@ -1061,12 +1132,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cxd_connect, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cxd_connect, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_text = {}
 
 -- Display: Debug Text
@@ -1080,12 +1153,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_text.dissect = function(buffe
   local value = range:string()
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Decrement Shares
+-- ***********************************************************************
+-- Decrement Shares: Total quantity of the order cancelled due to STP
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares = {}
 
 -- Size: Decrement Shares
@@ -1106,12 +1181,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.dissect = function
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.decrement_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.decrement_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Display Range
+-- ***********************************************************************
+-- Display Range: Quantity assigned to max floor orders indicating the range in which the displayed
+-- quantity will randomly increase or decrease.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range = {}
 
 -- Size: Display Range
@@ -1132,12 +1210,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.display_range, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.display_range, range, value, display)
 
   return offset + length, value
 end
 
--- Enter Order Optional Field
+-- ***********************************************************************
+-- Enter Order Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field = {}
 
 -- Size: Enter Order Optional Field
@@ -1198,12 +1278,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.dissect 
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: S = Start of Day; E = End of Day
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code = {}
 
 -- Size: Event Code
@@ -1229,12 +1311,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Destination
+-- ***********************************************************************
+-- Ex Destination: Indicates how the order should be routed: C = CXC; 2 = CX2; D = CXD; S = Smart
+-- Order Router (requires RoutingStrategy)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination = {}
 
 -- Size: Ex Destination
@@ -1262,12 +1347,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.dissect = function(b
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.ex_destination, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.ex_destination, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Broker
+-- ***********************************************************************
+-- Exec Broker: See Appendix F
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker = {}
 
 -- Size: Exec Broker
@@ -1337,12 +1424,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.exec_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.exec_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Execute Match
+-- ***********************************************************************
+-- Execute Match: Y = Yes; N = No. Indicates that the trade was matched and suppressed due to no
+-- self-trade. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match = {}
 
 -- Size: Execute Match
@@ -1368,12 +1458,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.execute_match, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.execute_match, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: Seconds to live. Must be less than 86400 (number of seconds in a day). Default 0
+-- (zero), no expire time
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time = {}
 
 -- Size: Expire Time
@@ -1394,12 +1487,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.expire_time, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.expire_time, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Up Id
+-- ***********************************************************************
+-- Firm Up Id: Unique firm up ID for a Conditional match
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id = {}
 
 -- Size: Firm Up Id
@@ -1420,12 +1515,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.firm_up_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.firm_up_id, range, value, display)
 
   return offset + length, value
 end
 
--- Gef Eligible
+-- ***********************************************************************
+-- Gef Eligible: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible = {}
 
 -- Size: Gef Eligible
@@ -1451,12 +1548,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.gef_eligible, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.gef_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Handl Inst
+-- ***********************************************************************
+-- Handl Inst: f = DAO; 1 = OPR Reprice; 5 = OPR Cancel. Default 1
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst = {}
 
 -- Size: Handl Inst
@@ -1483,12 +1582,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.handl_inst, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.handl_inst, range, value, display)
 
   return offset + length, value
 end
 
--- Jitney
+-- ***********************************************************************
+-- Jitney: To mark an order as being executed on behalf of another broker: TSX Broker Number, 3
+-- digit numbers
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.jitney = {}
 
 -- Size: Jitney
@@ -1506,12 +1608,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.jitney.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.jitney.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.jitney, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.jitney, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Flag
+-- ***********************************************************************
+-- Liquidity Flag: Liquidity flag the order received. See Appendix E
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag = {}
 
 -- Size: Liquidity Flag
@@ -1551,12 +1655,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.dissect = function(b
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.liquidity_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.liquidity_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Assigned by the exchange to identify the trade. Both the buy and sell executions
+-- participating in the trade will have the same match number
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number = {}
 
 -- Size: Match Number
@@ -1577,12 +1684,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Max Floor
+-- ***********************************************************************
+-- Max Floor: Represents the portion of the order to be displayed (0=Hidden). Default Max
+-- Floor=OrderQty
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor = {}
 
 -- Size: Max Floor
@@ -1603,12 +1713,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.dissect = function(buffer
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_floor, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_floor, range, value, display)
 
   return offset + length, value
 end
 
--- Max Rate
+-- ***********************************************************************
+-- Max Rate: Required maximum rate for CXD PureStream Custom Reference Rate Range orders. Specified
+-- in percent as integer. Should be between 1% and 500%.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate = {}
 
 -- Size: Max Rate
@@ -1629,12 +1742,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_rate, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Works in conjunction with MinQtyType. Order will be rejected if Bypass=Y is combined
+-- with MinQty. Requires MaxFloor=0 (Hidden). Default 0 (zero), no minimum quantity
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty = {}
 
 -- Size: Min Qty
@@ -1655,12 +1771,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.dissect = function(buffer, 
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty Type
+-- ***********************************************************************
+-- Min Qty Type: N = MAQ; m = MAQ at touch (CXD only); t = MQ at touch (CXD only); z = Minimum
+-- Quantity (MQ). Default N
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type = {}
 
 -- Size: Min Qty Type
@@ -1688,12 +1807,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty_type, range, value, display)
 
   return offset + length, value
 end
 
--- Min Rate
+-- ***********************************************************************
+-- Min Rate: Minimum rate for CXD PureStream Customer Reference Rate Range. Specified in percent as
+-- integer. Default 1 (1%)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate = {}
 
 -- Size: Min Rate
@@ -1714,12 +1836,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_rate, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Nbbo Setter
+-- ***********************************************************************
+-- Nbbo Setter: Y = Order is NBBO Setter
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter = {}
 
 -- Size: Nbbo Setter
@@ -1744,12 +1868,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.nbbo_setter, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.nbbo_setter, range, value, display)
 
   return offset + length, value
 end
 
--- Next User Ref Num
+-- ***********************************************************************
+-- Next User Ref Num: The next available UserRefNum
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num = {}
 
 -- Size: Next User Ref Num
@@ -1770,12 +1896,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.dissect = functio
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.next_user_ref_num, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.next_user_ref_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Trade Feat
+-- ***********************************************************************
+-- No Trade Feat: Defines the behavior of self-trade prevention when using NoTradeKey. If option E
+-- is selected, resulting trades are suppressed on public market data, and ExecuteMatch appendage
+-- will be returned to entry firm. Default N (Cancel Newest)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat = {}
 
 -- Size: No Trade Feat
@@ -1803,12 +1933,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.no_trade_feat, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.no_trade_feat, range, value, display)
 
   return offset + length, value
 end
 
--- No Trade Key
+-- ***********************************************************************
+-- No Trade Key: Participant-generated key prevents the order from trading against orders with the
+-- same key value
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_key = {}
 
 -- Size: No Trade Key
@@ -1826,12 +1959,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_key.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.no_trade_key, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.no_trade_key, range, value, display)
 
   return offset + length, value
 end
 
--- Optional Field Length
+-- ***********************************************************************
+-- Optional Field Length: Appendage Length Type
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length = {}
 
 -- Size: Optional Field Length
@@ -1852,12 +1987,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.dissect = fun
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.optional_field_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.optional_field_length, range, value, display)
 
   return offset + length, value
 end
 
--- Order Accepted Optional Field
+-- ***********************************************************************
+-- Order Accepted Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field = {}
 
 -- Size: Order Accepted Optional Field
@@ -1920,12 +2057,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Order Canceled Optional Field
+-- ***********************************************************************
+-- Order Canceled Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field = {}
 
 -- Size: Order Canceled Optional Field
@@ -1950,12 +2089,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Order Executed Optional Field
+-- ***********************************************************************
+-- Order Executed Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field = {}
 
 -- Size: Order Executed Optional Field
@@ -1986,12 +2127,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Order Origination
+-- ***********************************************************************
+-- Order Origination: Broker/Dealer needs to report, as specified by the customer
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination = {}
 
 -- Size: Order Origination
@@ -2018,12 +2161,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.dissect = functio
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_origination, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_origination, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Total number of shares
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty = {}
 
 -- Size: Order Qty
@@ -2044,12 +2189,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.dissect = function(buffer
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: The day-unique Order Reference Number assigned by Nasdaq Canada to this
+-- order
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -2070,12 +2218,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.dissect = fu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Replaced Optional Field
+-- ***********************************************************************
+-- Order Replaced Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field = {}
 
 -- Size: Order Replaced Optional Field
@@ -2124,12 +2274,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Order Restated Optional Field
+-- ***********************************************************************
+-- Order Restated Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field = {}
 
 -- Size: Order Restated Optional Field
@@ -2155,12 +2307,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Order State
+-- ***********************************************************************
+-- Order State: L = Order Live; D = Order Dead
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state = {}
 
 -- Size: Order State
@@ -2186,12 +2340,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.dissect = function(buff
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Orig User Ref Num
+-- ***********************************************************************
+-- Orig User Ref Num: This must be filled out with the Order UserRefNum sent on the Enter Order
+-- Message or last Replace Order Message
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num = {}
 
 -- Size: Orig User Ref Num
@@ -2212,12 +2369,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.dissect = functio
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.orig_user_ref_num, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.orig_user_ref_num, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length = {}
 
 -- Size: Packet Length
@@ -2238,12 +2397,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.password = {}
 
 -- Size: Password
@@ -2261,12 +2422,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.password.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Offset
+-- ***********************************************************************
+-- Peg Offset: Offset amount for the pegged value. Default 0 (zero), no peg offset
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset = {}
 
 -- Size: Peg Offset
@@ -2293,12 +2456,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.translate(raw)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.peg_offset, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.peg_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Type
+-- ***********************************************************************
+-- Peg Type: M = Midpoint Peg; R = Primary Peg; x = Minimum Price Improvement; S = Seek Price
+-- Improvement; L = M-ELO (CXC Only); o = Odd Lot Liquidity Providing (OLP) (CXD Only)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type = {}
 
 -- Size: Peg Type
@@ -2328,12 +2494,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.peg_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.peg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Po Comment
+-- ***********************************************************************
+-- Po Comment: A free-form pass-through field for use by the participants
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.po_comment = {}
 
 -- Size: Po Comment
@@ -2351,12 +2519,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.po_comment.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.po_comment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.po_comment, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.po_comment, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Maximum 999,999. A price of 0 will be treated as a market order. Implied 8 decimal places
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price = {}
 
 -- Size: Price
@@ -2383,12 +2553,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.dissect = function(buffer, of
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.translate(raw)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Principal Trade
+-- ***********************************************************************
+-- Principal Trade: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade = {}
 
 -- Size: Principal Trade
@@ -2414,12 +2586,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.dissect = function(
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.principal_trade, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.principal_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Program Trade
+-- ***********************************************************************
+-- Program Trade: N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade = {}
 
 -- Size: Program Trade
@@ -2445,12 +2619,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.program_trade, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.program_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Pure Stream Connect
+-- ***********************************************************************
+-- Pure Stream Connect: Y = Yes; N = No. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect = {}
 
 -- Size: Pure Stream Connect
@@ -2476,12 +2652,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.dissect = funct
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.pure_stream_connect, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.pure_stream_connect, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The incremental number of shares just executed
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity = {}
 
 -- Size: Quantity
@@ -2502,12 +2680,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Prevented From Trading
+-- ***********************************************************************
+-- Quantity Prevented From Trading: Shares that would have executed if the trade would have
+-- occurred. Depending on the STP type and the sizes of orders in question, the value for this field
+-- could differ from that in the Decrement Shares field.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading = {}
 
 -- Size: Quantity Prevented From Trading
@@ -2528,12 +2710,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.dis
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity_prevented_from_trading, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity_prevented_from_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: The reason the order was rejected. See Appendix D (printed as Reason)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason = {}
 
 -- Size: Reject Reason
@@ -2691,12 +2875,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -2722,12 +2908,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.dissect = functi
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Order Optional Field
+-- ***********************************************************************
+-- Rejected Order Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field = {}
 
 -- Size: Rejected Order Optional Field
@@ -2752,12 +2940,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Replace Order Request Optional Field
+-- ***********************************************************************
+-- Replace Order Request Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field = {}
 
 -- Size: Replace Order Request Optional Field
@@ -2804,12 +2994,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_fiel
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Reprice Reason
+-- ***********************************************************************
+-- Reprice Reason: Populated with a reason code if the order is repriced
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason = {}
 
 -- Size: Reprice Reason
@@ -2837,12 +3029,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.dissect = function(b
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reprice_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reprice_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2862,25 +3057,28 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_sequence_number.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_session = {}
 
 -- Size: Requested Session
@@ -2898,12 +3096,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_session.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Restate Reason
+-- ***********************************************************************
+-- Restate Reason: The reason for this order being restated (printed as Reason)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason = {}
 
 -- Size: Restate Reason
@@ -2930,12 +3130,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.dissect = function(b
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.restate_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.restate_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Routing Arrangement Indicator
+-- ***********************************************************************
+-- Routing Arrangement Indicator: 0 = No routing arrangement in place; 1 = Routing arrangement in
+-- place
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator = {}
 
 -- Size: Routing Arrangement Indicator
@@ -2961,12 +3164,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.disse
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.routing_arrangement_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.routing_arrangement_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Routing Strategy
+-- ***********************************************************************
+-- Routing Strategy: Routing Strategy provided by Nasdaq Canada
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_strategy = {}
 
 -- Size: Routing Strategy
@@ -2984,12 +3189,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_strategy.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.routing_strategy, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.routing_strategy, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: When present, Nasdaq Canada order number as reported in the market data feed.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -3010,12 +3217,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.dissect = functi
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -3050,12 +3259,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.dissect = fu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -3085,12 +3296,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.dissect = functi
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Marking Exempt
+-- ***********************************************************************
+-- Short Marking Exempt: 0 = SME
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt = {}
 
 -- Size: Short Marking Exempt
@@ -3115,12 +3328,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.dissect = func
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.short_marking_exempt, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.short_marking_exempt, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: 1 = Buy; 2 = Sell; 5 = Sell Short
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side = {}
 
 -- Size: Side
@@ -3147,12 +3362,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.dissect = function(buffer, off
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stp Canceled Optional Field
+-- ***********************************************************************
+-- Stp Canceled Optional Field: Appendage Id
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field = {}
 
 -- Size: Stp Canceled Optional Field
@@ -3177,12 +3394,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.dissect
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_optional_field, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_optional_field, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Local/exchange symbol only
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.symbol = {}
 
 -- Size: Symbol
@@ -3200,12 +3419,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Target Strategy
+-- ***********************************************************************
+-- Target Strategy: 1000 = Liquidity Rate 5-15%; 1001 = Liquidity Rate 5-30%; 1002 = Mach Two 10 -
+-- 200%; 1003 = Custom Liquidity Rate
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy = {}
 
 -- Size: Target Strategy
@@ -3233,12 +3455,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.dissect = function(
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.target_strategy, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.target_strategy, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: 0 = Day; 3 = Immediate or Cancel; 6 = Good Till Date (GTD), must be used with
+-- ExpireTime; 8 = Stream Or Kill (SOK), CXD PureStream only; P = Post-Only Order
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force = {}
 
 -- Size: Time In Force
@@ -3267,12 +3492,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.dissect = function(bu
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Expressed as nanoseconds since midnight
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp = {}
 
 -- Size: Timestamp
@@ -3324,12 +3551,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.dissect = function(buffer
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tsxncib
+-- ***********************************************************************
+-- Tsxncib: Identifies Normal-Course Issuer Bid (NCIB) orders. N = No; Y = Yes. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib = {}
 
 -- Size: Tsxncib
@@ -3355,12 +3584,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.dissect = function(buffer, 
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.tsxncib, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.tsxncib, range, value, display)
 
   return offset + length, value
 end
 
--- Umir Account Type
+-- ***********************************************************************
+-- Umir Account Type: Required for Canadian regulatory reporting
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_account_type = {}
 
 -- Size: Umir Account Type
@@ -3389,12 +3620,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_account_type.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_account_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Umir Regulation Id
+-- ***********************************************************************
+-- Umir Regulation Id: IA = Insider Account; SS = Significant Shareholder
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_regulation_id = {}
 
 -- Size: Umir Regulation Id
@@ -3417,12 +3650,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_regulation_id.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_regulation_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_regulation_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_regulation_id, range, value, display)
 
   return offset + length, value
 end
 
--- Umir User Id
+-- ***********************************************************************
+-- Umir User Id: Required for Canadian regulatory reporting, and represents the trading system's
+-- user ID for the trader
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_user_id = {}
 
 -- Size: Umir User Id
@@ -3440,12 +3676,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_user_id.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_user_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.umir_user_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3473,12 +3711,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.dissect = 
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- User Ref Idx
+-- ***********************************************************************
+-- User Ref Idx: User Reference Index - identifies the channel within the given port
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx = {}
 
 -- Size: User Ref Idx
@@ -3499,12 +3739,15 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_idx, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_idx, range, value, display)
 
   return offset + length, value
 end
 
--- User Ref Num
+-- ***********************************************************************
+-- User Ref Num: As described above in Data Types. UserRefNum must be day-unique and strictly
+-- increasing for each OUCH account
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num = {}
 
 -- Size: User Ref Num
@@ -3525,12 +3768,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.dissect = function(buf
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_num, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_num, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.username = {}
 
 -- Size: Username
@@ -3548,12 +3793,14 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.username.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Wash Trade
+-- ***********************************************************************
+-- Wash Trade: Y = Yes; N = No. Default N (No)
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade = {}
 
 -- Size: Wash Trade
@@ -3579,7 +3826,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.wash_trade, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.wash_trade, range, value, display)
 
   return offset + length, value
 end
@@ -3589,7 +3836,10 @@ end
 -- Dissect Nasdaq NasdaqCanada OrderEntry Ouch 5.0.1.4
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.end_of_session = {}
 
 -- Display: End Of Session
@@ -3606,7 +3856,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.end_of_session.dissect = function(b
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3623,7 +3876,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_heartbeat.dissect = function
   return offset
 end
 
--- Account Query Response Optional Value
+-- ***********************************************************************
+-- Account Query Response Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_value = {}
 
 -- Dispatch: Account Query Response Optional Value
@@ -3641,7 +3896,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_val
   return offset
 end
 
+-- ***********************************************************************
 -- Account Query Response Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage = {}
 
 -- Display: Account Query Response Appendage
@@ -3674,16 +3931,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage.di
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage.fields, bounded, offset, packet, parent, size_of_account_query_response_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Account Query Response Appendage does not decode within its "..size_of_account_query_response_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Account Query Response Appendage reads "..(failure - offset).." of its "..size_of_account_query_response_appendage.." bytes")
     end
-    parent:set_len(size_of_account_query_response_appendage)
+    tree.set_len(parent, size_of_account_query_response_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3699,7 +3956,12 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage.di
   end
 end
 
--- Account Query Response Message
+-- ***********************************************************************
+-- Account Query Response Message: The Account Query Response message is sent in response to an
+-- Account Query Request to indicate the next available UserRefNum that can be used to identify new
+-- transactions. It only carries the Appendage Length and Optional Appendage fields if the Appendage
+-- Length was specified on the inbound message.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message = {}
 
 -- Size: Account Query Response Message
@@ -3770,12 +4032,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3784,7 +4046,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message.diss
   end
 end
 
--- Order Restated Optional Value
+-- ***********************************************************************
+-- Order Restated Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_value = {}
 
 -- Dispatch: Order Restated Optional Value
@@ -3803,7 +4067,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Order Restated Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage = {}
 
 -- Display: Order Restated Appendage
@@ -3836,16 +4102,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage.fields, bounded, offset, packet, parent, size_of_order_restated_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Order Restated Appendage does not decode within its "..size_of_order_restated_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Order Restated Appendage reads "..(failure - offset).." of its "..size_of_order_restated_appendage.." bytes")
     end
-    parent:set_len(size_of_order_restated_appendage)
+    tree.set_len(parent, size_of_order_restated_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3861,7 +4127,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage.dissect = 
   end
 end
 
--- Order Restated Message
+-- ***********************************************************************
+-- Order Restated Message: The Order Restated Message is sent to indicate that the system has
+-- modified an order as part of its order management.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message = {}
 
 -- Size: Order Restated Message
@@ -3929,12 +4198,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3943,7 +4212,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message.dissect = fu
   end
 end
 
--- Cancel Reject Optional Value
+-- ***********************************************************************
+-- Cancel Reject Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_value = {}
 
 -- Dispatch: Cancel Reject Optional Value
@@ -3961,7 +4232,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_value.dissec
   return offset
 end
 
+-- ***********************************************************************
 -- Cancel Reject Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage = {}
 
 -- Display: Cancel Reject Appendage
@@ -3994,16 +4267,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage.fields, bounded, offset, packet, parent, size_of_cancel_reject_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Cancel Reject Appendage does not decode within its "..size_of_cancel_reject_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Cancel Reject Appendage reads "..(failure - offset).." of its "..size_of_cancel_reject_appendage.." bytes")
     end
-    parent:set_len(size_of_cancel_reject_appendage)
+    tree.set_len(parent, size_of_cancel_reject_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4019,7 +4292,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Cancel Reject Message
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message = {}
 
 -- Size: Cancel Reject Message
@@ -4087,12 +4362,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4101,7 +4376,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message.dissect = fun
   end
 end
 
--- Rejected Order Optional Value
+-- ***********************************************************************
+-- Rejected Order Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_value = {}
 
 -- Dispatch: Rejected Order Optional Value
@@ -4119,7 +4396,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Rejected Order Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage = {}
 
 -- Display: Rejected Order Appendage
@@ -4152,16 +4431,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage.fields, bounded, offset, packet, parent, size_of_rejected_order_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Rejected Order Appendage does not decode within its "..size_of_rejected_order_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Rejected Order Appendage reads "..(failure - offset).." of its "..size_of_rejected_order_appendage.." bytes")
     end
-    parent:set_len(size_of_rejected_order_appendage)
+    tree.set_len(parent, size_of_rejected_order_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4177,7 +4456,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Rejected Order Message
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message = {}
 
 -- Size: Rejected Order Message
@@ -4245,12 +4526,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4259,7 +4540,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message.dissect = fu
   end
 end
 
--- Corrected Trade Optional Value
+-- ***********************************************************************
+-- Corrected Trade Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_value = {}
 
 -- Dispatch: Corrected Trade Optional Value
@@ -4277,7 +4560,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_value.diss
   return offset
 end
 
+-- ***********************************************************************
 -- Corrected Trade Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage = {}
 
 -- Display: Corrected Trade Appendage
@@ -4310,16 +4595,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage.fields, bounded, offset, packet, parent, size_of_corrected_trade_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Corrected Trade Appendage does not decode within its "..size_of_corrected_trade_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Corrected Trade Appendage reads "..(failure - offset).." of its "..size_of_corrected_trade_appendage.." bytes")
     end
-    parent:set_len(size_of_corrected_trade_appendage)
+    tree.set_len(parent, size_of_corrected_trade_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4335,7 +4620,12 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage.dissect =
   end
 end
 
--- Corrected Trade Message
+-- ***********************************************************************
+-- Corrected Trade Message: A Corrected Trade Message informs you that an execution has been
+-- corrected. The corrected trade details are provided in the message. You will always get an
+-- Executed Order Message prior to getting a Corrected Trade Message for a given execution. If no
+-- Optional Appendage fields are present, the Appendage Length will be set to 0.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message = {}
 
 -- Size: Corrected Trade Message
@@ -4409,12 +4699,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4423,7 +4713,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message.dissect = f
   end
 end
 
--- Order Executed Optional Value
+-- ***********************************************************************
+-- Order Executed Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_value = {}
 
 -- Dispatch: Order Executed Optional Value
@@ -4447,7 +4739,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Order Executed Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage = {}
 
 -- Display: Order Executed Appendage
@@ -4480,16 +4774,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage.fields, bounded, offset, packet, parent, size_of_order_executed_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Order Executed Appendage does not decode within its "..size_of_order_executed_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Order Executed Appendage reads "..(failure - offset).." of its "..size_of_order_executed_appendage.." bytes")
     end
-    parent:set_len(size_of_order_executed_appendage)
+    tree.set_len(parent, size_of_order_executed_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4505,7 +4799,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage.dissect = 
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An Executed Order Message informs you that all or part of an order has
+-- been executed.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -4588,12 +4885,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4602,7 +4899,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message.dissect = fu
   end
 end
 
--- Stp Canceled Optional Value
+-- ***********************************************************************
+-- Stp Canceled Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_value = {}
 
 -- Dispatch: Stp Canceled Optional Value
@@ -4620,7 +4919,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_value.dissect
   return offset
 end
 
+-- ***********************************************************************
 -- Stp Canceled Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage = {}
 
 -- Display: Stp Canceled Appendage
@@ -4653,16 +4954,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage.fields, bounded, offset, packet, parent, size_of_stp_canceled_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Stp Canceled Appendage does not decode within its "..size_of_stp_canceled_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Stp Canceled Appendage reads "..(failure - offset).." of its "..size_of_stp_canceled_appendage.." bytes")
     end
-    parent:set_len(size_of_stp_canceled_appendage)
+    tree.set_len(parent, size_of_stp_canceled_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4678,7 +4979,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Stp Canceled Message
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message = {}
 
 -- Size: Stp Canceled Message
@@ -4758,12 +5061,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4772,7 +5075,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message.dissect = func
   end
 end
 
--- Order Canceled Optional Value
+-- ***********************************************************************
+-- Order Canceled Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_value = {}
 
 -- Dispatch: Order Canceled Optional Value
@@ -4790,7 +5095,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Order Canceled Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage = {}
 
 -- Display: Order Canceled Appendage
@@ -4823,16 +5130,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage.fields, bounded, offset, packet, parent, size_of_order_canceled_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Order Canceled Appendage does not decode within its "..size_of_order_canceled_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Order Canceled Appendage reads "..(failure - offset).." of its "..size_of_order_canceled_appendage.." bytes")
     end
-    parent:set_len(size_of_order_canceled_appendage)
+    tree.set_len(parent, size_of_order_canceled_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4848,7 +5155,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage.dissect = 
   end
 end
 
--- Order Canceled Message
+-- ***********************************************************************
+-- Order Canceled Message: A Canceled Message informs you that an order has been reduced or
+-- canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the
+-- order timing out or being canceled automatically.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message = {}
 
 -- Size: Order Canceled Message
@@ -4919,12 +5230,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4933,7 +5244,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message.dissect = fu
   end
 end
 
--- Order Replaced Optional Value
+-- ***********************************************************************
+-- Order Replaced Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_value = {}
 
 -- Dispatch: Order Replaced Optional Value
@@ -4975,7 +5288,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Order Replaced Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage = {}
 
 -- Display: Order Replaced Appendage
@@ -5008,16 +5323,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage.fields, bounded, offset, packet, parent, size_of_order_replaced_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Order Replaced Appendage does not decode within its "..size_of_order_replaced_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Order Replaced Appendage reads "..(failure - offset).." of its "..size_of_order_replaced_appendage.." bytes")
     end
-    parent:set_len(size_of_order_replaced_appendage)
+    tree.set_len(parent, size_of_order_replaced_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5033,7 +5348,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage.dissect = 
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace
+-- Order Message. The data fields from the Replace Order Message are echoed back in this message.
+-- The OrderQty indicates how many shares were left exposed when the replacement completed.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -5119,12 +5438,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5133,7 +5452,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message.dissect = fu
   end
 end
 
--- Order Accepted Optional Value
+-- ***********************************************************************
+-- Order Accepted Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_value = {}
 
 -- Dispatch: Order Accepted Optional Value
@@ -5189,7 +5510,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_value.disse
   return offset
 end
 
+-- ***********************************************************************
 -- Order Accepted Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage = {}
 
 -- Display: Order Accepted Appendage
@@ -5222,16 +5545,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage.fields, bounded, offset, packet, parent, size_of_order_accepted_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Order Accepted Appendage does not decode within its "..size_of_order_accepted_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Order Accepted Appendage reads "..(failure - offset).." of its "..size_of_order_accepted_appendage.." bytes")
     end
-    parent:set_len(size_of_order_accepted_appendage)
+    tree.set_len(parent, size_of_order_accepted_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5247,7 +5570,12 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage.dissect = 
   end
 end
 
--- Order Accepted Message
+-- ***********************************************************************
+-- Order Accepted Message: This message acknowledges the receipt and acceptance of a valid Enter
+-- Order Message. The data fields from the Enter Order Message are echoed back in this message. When
+-- the Order State is Order Dead (D) the order was accepted and automatically canceled and no
+-- additional messages will be received for it.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message = {}
 
 -- Size: Order Accepted Message
@@ -5342,12 +5670,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5356,7 +5684,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message.dissect = fu
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages signal events that affect the entire Nasdaq Canada
+-- system.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -5386,12 +5717,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5400,7 +5731,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message.dissect = func
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -5428,7 +5762,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message.dissect = functio
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -5467,8 +5805,8 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.fields = func
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -5480,8 +5818,8 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.fields = func
         nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stream_occurrence = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stream_occurrence + 1
         local value = memo[nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -5503,11 +5841,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5518,7 +5856,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.dissect = fun
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -5544,12 +5885,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5558,7 +5899,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet.dissect = fun
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -5595,12 +5939,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5609,7 +5953,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet.dissect = fun
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -5648,12 +5995,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5662,7 +6009,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet.dissect = function(buf
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -5685,7 +6034,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_payload.dissect = function(b
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -5715,12 +6066,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5729,7 +6080,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header.dissect = func
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -5762,16 +6115,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_soup_bin_tcp_packet.dissect 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5808,7 +6161,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5860,7 +6215,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet.dissect = function(bu
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.logout_request = {}
 
 -- Display: Logout Request
@@ -5877,7 +6235,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.logout_request.dissect = function(b
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -5894,7 +6255,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_heartbeat.dissect = function
   return offset
 end
 
--- Account Query Request Optional Value
+-- ***********************************************************************
+-- Account Query Request Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_value = {}
 
 -- Dispatch: Account Query Request Optional Value
@@ -5912,7 +6275,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_valu
   return offset
 end
 
+-- ***********************************************************************
 -- Account Query Request Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage = {}
 
 -- Display: Account Query Request Appendage
@@ -5945,16 +6310,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage.fields, bounded, offset, packet, parent, size_of_account_query_request_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Account Query Request Appendage does not decode within its "..size_of_account_query_request_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Account Query Request Appendage reads "..(failure - offset).." of its "..size_of_account_query_request_appendage.." bytes")
     end
-    parent:set_len(size_of_account_query_request_appendage)
+    tree.set_len(parent, size_of_account_query_request_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5970,7 +6335,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage.dis
   end
 end
 
--- Account Query Request Message
+-- ***********************************************************************
+-- Account Query Request Message: The Account Query Request message can be used when recovering
+-- state to request the next available UserRefNum that can be used for identifying new transactions.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message = {}
 
 -- Size: Account Query Request Message
@@ -6029,12 +6397,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6043,7 +6411,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message.disse
   end
 end
 
--- Cancel Order Request Optional Value
+-- ***********************************************************************
+-- Cancel Order Request Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_value = {}
 
 -- Dispatch: Cancel Order Request Optional Value
@@ -6061,7 +6431,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_value
   return offset
 end
 
+-- ***********************************************************************
 -- Cancel Order Request Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage = {}
 
 -- Display: Cancel Order Request Appendage
@@ -6094,16 +6466,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage.diss
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage.fields, bounded, offset, packet, parent, size_of_cancel_order_request_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Cancel Order Request Appendage does not decode within its "..size_of_cancel_order_request_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Cancel Order Request Appendage reads "..(failure - offset).." of its "..size_of_cancel_order_request_appendage.." bytes")
     end
-    parent:set_len(size_of_cancel_order_request_appendage)
+    tree.set_len(parent, size_of_cancel_order_request_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6119,7 +6491,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage.diss
   end
 end
 
--- Cancel Order Request Message
+-- ***********************************************************************
+-- Cancel Order Request Message: The Cancel Order Message is used to request that an order be
+-- canceled or reduced. You must specify the new intended order size, the maximum number of shares
+-- that can be executed in total after the cancel is applied.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message = {}
 
 -- Size: Cancel Order Request Message
@@ -6184,12 +6560,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6198,7 +6574,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message.dissec
   end
 end
 
--- Replace Order Request Optional Value
+-- ***********************************************************************
+-- Replace Order Request Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_value = {}
 
 -- Dispatch: Replace Order Request Optional Value
@@ -6238,7 +6616,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_valu
   return offset
 end
 
+-- ***********************************************************************
 -- Replace Order Request Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage = {}
 
 -- Display: Replace Order Request Appendage
@@ -6271,16 +6651,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage.dis
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage.fields, bounded, offset, packet, parent, size_of_replace_order_request_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Replace Order Request Appendage does not decode within its "..size_of_replace_order_request_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Replace Order Request Appendage reads "..(failure - offset).." of its "..size_of_replace_order_request_appendage.." bytes")
     end
-    parent:set_len(size_of_replace_order_request_appendage)
+    tree.set_len(parent, size_of_replace_order_request_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6296,7 +6676,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage.dis
   end
 end
 
--- Replace Order Request Message
+-- ***********************************************************************
+-- Replace Order Request Message: The Replace Order Message allows you to alter most of the
+-- attributes of an order in a single message. This is more efficient than canceling an existing
+-- order and immediately succeeding it with a new order.
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message = {}
 
 -- Size: Replace Order Request Message
@@ -6373,12 +6757,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6387,7 +6771,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message.disse
   end
 end
 
--- Enter Order Optional Value
+-- ***********************************************************************
+-- Enter Order Optional Value: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_value = {}
 
 -- Dispatch: Enter Order Optional Value
@@ -6441,7 +6827,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_value.dissect 
   return offset
 end
 
+-- ***********************************************************************
 -- Enter Order Appendage
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage = {}
 
 -- Display: Enter Order Appendage
@@ -6474,16 +6862,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_appendage, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage.fields, bounded, offset, packet, parent, size_of_enter_order_appendage)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Enter Order Appendage does not decode within its "..size_of_enter_order_appendage.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Enter Order Appendage reads "..(failure - offset).." of its "..size_of_enter_order_appendage.." bytes")
     end
-    parent:set_len(size_of_enter_order_appendage)
+    tree.set_len(parent, size_of_enter_order_appendage)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6499,7 +6887,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Enter Order Message
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message = {}
 
 -- Size: Enter Order Message
@@ -6585,12 +6975,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6599,7 +6989,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message.dissect = funct
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -6620,7 +7013,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message.dissect = funct
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -6658,11 +7054,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6673,7 +7069,10 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet.dissect = f
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -6711,12 +7110,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6725,7 +7124,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet.dissect = func
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -6747,7 +7148,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_payload.dissect = function(b
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -6777,12 +7180,12 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6791,7 +7194,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header.dissect = func
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -6824,16 +7229,16 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_soup_bin_tcp_packet.dissect 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6870,7 +7275,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -7018,12 +7425,12 @@ function omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.dissector(buffer, pack
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4, buffer(), omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4, buffer(), omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.description, "("..buffer:len().." Bytes)")
     return nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4, buffer(), omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4, buffer(), omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.description, "("..buffer:len().." Bytes)")
   return nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -180,6 +180,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -272,7 +286,10 @@ end
 -- Odx OdxSecurityToken Pts Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 odx_odxsecuritytoken_pts_itch_v1_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -292,25 +309,27 @@ odx_odxsecuritytoken_pts_itch_v1_0.accepted_sequence_number.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = odx_odxsecuritytoken_pts_itch_v1_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 odx_odxsecuritytoken_pts_itch_v1_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -328,12 +347,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.accepted_session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Attention Flag
+-- ***********************************************************************
+-- Attention Flag: Security under supervision.
+
 odx_odxsecuritytoken_pts_itch_v1_0.attention_flag = {}
 
 -- Size: Attention Flag
@@ -359,12 +380,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.attention_flag.dissect = function(buffer, off
   local value = odx_odxsecuritytoken_pts_itch_v1_0.attention_flag.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.attention_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.attention_flag, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.attention_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of the order. Ignore if reference price message.
+
 odx_odxsecuritytoken_pts_itch_v1_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -390,12 +413,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.buy_sell_indicator.dissect = function(buffer,
   local value = odx_odxsecuritytoken_pts_itch_v1_0.buy_sell_indicator.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -424,12 +449,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.client_packet_type.dissect = function(buffer,
   local value = odx_odxsecuritytoken_pts_itch_v1_0.client_packet_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 odx_odxsecuritytoken_pts_itch_v1_0.debug_text = {}
 
 -- Display: Debug Text
@@ -443,12 +470,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.debug_text.dissect = function(buffer, offset,
   local value = range:string()
   local display = odx_odxsecuritytoken_pts_itch_v1_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: Equilibrium Price. 7FFFFFFF hex = no price available.
+
 odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -485,12 +514,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price.dissect = function(buffer, 
   local value = odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Symbol
+-- ***********************************************************************
+-- Exchange Symbol: Exchange Symbol.
+
 odx_odxsecuritytoken_pts_itch_v1_0.exchange_symbol = {}
 
 -- Size: Exchange Symbol
@@ -508,12 +539,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.exchange_symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.exchange_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.exchange_symbol, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.exchange_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 odx_odxsecuritytoken_pts_itch_v1_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -534,12 +567,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.executed_quantity.dissect = function(buffer, 
   local value = odx_odxsecuritytoken_pts_itch_v1_0.executed_quantity.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Orderbook group identifier. Blank if system wide event.
+
 odx_odxsecuritytoken_pts_itch_v1_0.group = {}
 
 -- Size: Group
@@ -557,12 +592,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.group.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.group, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Price Limit
+-- ***********************************************************************
+-- Lower Price Limit: Minimum tradable price.
+
 odx_odxsecuritytoken_pts_itch_v1_0.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -589,12 +626,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.lower_price_limit.dissect = function(buffer, 
   local value = odx_odxsecuritytoken_pts_itch_v1_0.lower_price_limit.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Reference number of the match.
+
 odx_odxsecuritytoken_pts_itch_v1_0.match_number = {}
 
 -- Size: Match Number
@@ -615,12 +654,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.match_number.dissect = function(buffer, offse
   local value = odx_odxsecuritytoken_pts_itch_v1_0.match_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message.
+
 odx_odxsecuritytoken_pts_itch_v1_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -641,12 +682,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.nanoseconds.dissect = function(buffer, offset
   local value = odx_odxsecuritytoken_pts_itch_v1_0.nanoseconds.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: Reference number of the replaced order.
+
 odx_odxsecuritytoken_pts_itch_v1_0.new_order_number = {}
 
 -- Size: New Order Number
@@ -667,12 +710,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.new_order_number.dissect = function(buffer, o
   local value = odx_odxsecuritytoken_pts_itch_v1_0.new_order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred As Cross
+-- ***********************************************************************
+-- Occurred As Cross: Y = trade occurred at the cross.
+
 odx_odxsecuritytoken_pts_itch_v1_0.occurred_as_cross = {}
 
 -- Size: Occurred As Cross
@@ -697,12 +742,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.occurred_as_cross.dissect = function(buffer, 
   local value = odx_odxsecuritytoken_pts_itch_v1_0.occurred_as_cross.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.occurred_as_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.occurred_as_cross, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.occurred_as_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Reference number of the accepted order. Zero indicates reference price message.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_number = {}
 
 -- Size: Order Number
@@ -723,12 +770,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_number.dissect = function(buffer, offse
   local value = odx_odxsecuritytoken_pts_itch_v1_0.order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Code
+-- ***********************************************************************
+-- Orderbook Code: International Securities Identification Number (ISIN).
+
 odx_odxsecuritytoken_pts_itch_v1_0.orderbook_code = {}
 
 -- Size: Orderbook Code
@@ -746,12 +795,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.orderbook_code.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.orderbook_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_code, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_code, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: Orderbook ID.
+
 odx_odxsecuritytoken_pts_itch_v1_0.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -769,12 +820,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.orderbook_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: Reference number of the original order.
+
 odx_odxsecuritytoken_pts_itch_v1_0.original_order_number = {}
 
 -- Size: Original Order Number
@@ -795,12 +848,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.original_order_number.dissect = function(buff
   local value = odx_odxsecuritytoken_pts_itch_v1_0.original_order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 odx_odxsecuritytoken_pts_itch_v1_0.packet_length = {}
 
 -- Size: Packet Length
@@ -821,12 +876,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.packet_length.dissect = function(buffer, offs
   local value = odx_odxsecuritytoken_pts_itch_v1_0.packet_length.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 odx_odxsecuritytoken_pts_itch_v1_0.password = {}
 
 -- Size: Password
@@ -844,12 +901,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.password.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.password, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order. 7FFFFFFF hex = market order. Reference Price if zero in Order Number.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price = {}
 
 -- Size: Price
@@ -886,12 +945,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.price.dissect = function(buffer, offset, pack
   local value = odx_odxsecuritytoken_pts_itch_v1_0.price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Number of decimal places in price fields. Value is 2.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price_decimals = {}
 
 -- Size: Price Decimals
@@ -912,12 +973,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.price_decimals.dissect = function(buffer, off
   local value = odx_odxsecuritytoken_pts_itch_v1_0.price_decimals.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of price range for this price tick size.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price_start = {}
 
 -- Size: Price Start
@@ -944,12 +1007,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.price_start.dissect = function(buffer, offset
   local value = odx_odxsecuritytoken_pts_itch_v1_0.price_start.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_start, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size
+-- ***********************************************************************
+-- Price Tick Size: Price tick size.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -976,12 +1041,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size.dissect = function(buffer, of
   local value = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price tick size table identifier.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -1002,12 +1069,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_table_id.dissect = function(b
   local value = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_table_id.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares added to the book. Ignore if reference price message.
+
 odx_odxsecuritytoken_pts_itch_v1_0.quantity = {}
 
 -- Size: Quantity
@@ -1028,12 +1097,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.quantity.dissect = function(buffer, offset, p
   local value = odx_odxsecuritytoken_pts_itch_v1_0.quantity.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 odx_odxsecuritytoken_pts_itch_v1_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1059,12 +1130,15 @@ odx_odxsecuritytoken_pts_itch_v1_0.reject_reason_code.dissect = function(buffer,
   local value = odx_odxsecuritytoken_pts_itch_v1_0.reject_reason_code.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 odx_odxsecuritytoken_pts_itch_v1_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1084,25 +1158,28 @@ odx_odxsecuritytoken_pts_itch_v1_0.requested_sequence_number.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = odx_odxsecuritytoken_pts_itch_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 odx_odxsecuritytoken_pts_itch_v1_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1120,12 +1197,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.requested_session.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Restriction Of Market Order
+-- ***********************************************************************
+-- Restriction Of Market Order: Restriction of Market Order.
+
 odx_odxsecuritytoken_pts_itch_v1_0.restriction_of_market_order = {}
 
 -- Size: Restriction Of Market Order
@@ -1151,12 +1230,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.restriction_of_market_order.dissect = functio
   local value = odx_odxsecuritytoken_pts_itch_v1_0.restriction_of_market_order.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.restriction_of_market_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.restriction_of_market_order, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.restriction_of_market_order, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot.
+
 odx_odxsecuritytoken_pts_itch_v1_0.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1177,12 +1258,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.round_lot_size.dissect = function(buffer, off
   local value = odx_odxsecuritytoken_pts_itch_v1_0.round_lot_size.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight.
+
 odx_odxsecuritytoken_pts_itch_v1_0.seconds = {}
 
 -- Size: Seconds
@@ -1197,8 +1280,8 @@ odx_odxsecuritytoken_pts_itch_v1_0.seconds.current = nil
 -- Generated: Seconds
 odx_odxsecuritytoken_pts_itch_v1_0.seconds.generated = function(value, range, packet, parent)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.seconds.display(value)
-  local seconds = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -1213,12 +1296,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.seconds.dissect = function(buffer, offset, pa
   local value = odx_odxsecuritytoken_pts_itch_v1_0.seconds.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1253,12 +1338,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message_type.dissect = function(buf
   local value = odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1288,12 +1375,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_packet_type.dissect = function(buffer,
   local value = odx_odxsecuritytoken_pts_itch_v1_0.server_packet_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Orderbook State.
+
 odx_odxsecuritytoken_pts_itch_v1_0.state_name = {}
 
 -- Size: State Name
@@ -1322,12 +1411,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.state_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.state_name, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: System event code.
+
 odx_odxsecuritytoken_pts_itch_v1_0.system_event = {}
 
 -- Size: System Event
@@ -1353,12 +1444,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.system_event.dissect = function(buffer, offse
   local value = odx_odxsecuritytoken_pts_itch_v1_0.system_event.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.system_event, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Termination Flag
+-- ***********************************************************************
+-- Termination Flag: Security to be delisted.
+
 odx_odxsecuritytoken_pts_itch_v1_0.termination_flag = {}
 
 -- Size: Termination Flag
@@ -1384,12 +1477,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.termination_flag.dissect = function(buffer, o
   local value = odx_odxsecuritytoken_pts_itch_v1_0.termination_flag.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.termination_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.termination_flag, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.termination_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Trade Price.
+
 odx_odxsecuritytoken_pts_itch_v1_0.trade_price = {}
 
 -- Size: Trade Price
@@ -1416,12 +1511,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.trade_price.dissect = function(buffer, offset
   local value = odx_odxsecuritytoken_pts_itch_v1_0.trade_price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state.
+
 odx_odxsecuritytoken_pts_itch_v1_0.trading_state = {}
 
 -- Size: Trading State
@@ -1447,12 +1544,15 @@ odx_odxsecuritytoken_pts_itch_v1_0.trading_state.dissect = function(buffer, offs
   local value = odx_odxsecuritytoken_pts_itch_v1_0.trading_state.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1466,12 +1566,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message.dissect = function(buffer
   local value = range:bytes():tohex(false, " ")
   local display = odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1492,12 +1594,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message_type.dissect = function(b
   local value = odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Price Limit
+-- ***********************************************************************
+-- Upper Price Limit: Maximum tradable price.
+
 odx_odxsecuritytoken_pts_itch_v1_0.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -1524,12 +1628,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.upper_price_limit.dissect = function(buffer, 
   local value = odx_odxsecuritytoken_pts_itch_v1_0.upper_price_limit.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 odx_odxsecuritytoken_pts_itch_v1_0.username = {}
 
 -- Size: Username
@@ -1547,12 +1653,14 @@ odx_odxsecuritytoken_pts_itch_v1_0.username.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = odx_odxsecuritytoken_pts_itch_v1_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.username, range, value, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 odx_odxsecuritytoken_pts_itch_v1_0.timestamp = {}
 
 -- Translate: Timestamp
@@ -1596,12 +1704,12 @@ odx_odxsecuritytoken_pts_itch_v1_0.timestamp.composite = function(buffer, offset
   local nanoseconds = range:uint()
   local value = odx_odxsecuritytoken_pts_itch_v1_0.timestamp.translate(nanoseconds, stored_seconds)
   local display = odx_odxsecuritytoken_pts_itch_v1_0.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.timestamp, range, value, display)
 
   odx_odxsecuritytoken_pts_itch_v1_0.seconds.generated(stored_seconds, range, packet, parent)
 
   display = odx_odxsecuritytoken_pts_itch_v1_0.nanoseconds.display(nanoseconds)
-  parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1624,7 +1732,10 @@ end
 -- Dissect Odx OdxSecurityToken Pts Itch 1.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 odx_odxsecuritytoken_pts_itch_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1641,7 +1752,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.end_of_session.dissect = function(buffer, off
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1658,7 +1772,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Equilibrium Price Update Message
+-- ***********************************************************************
+-- Equilibrium Price Update Message: The Equilibrium Price Update Message is used to communicate the
+-- equilibrium price of an orderbook during an auction period.
+
 odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price_update_message = {}
 
 -- Size: Equilibrium Price Update Message
@@ -1692,12 +1809,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.equilibrium_price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.equilibrium_price_update_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1706,7 +1823,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.equilibrium_price_update_message.dissect = fu
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: The Order Book State Message is used to communicate the state of an
+-- orderbook.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -1740,12 +1860,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_book_state_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1754,7 +1874,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_book_state_message.dissect = function(b
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: An Order Replaced Message is sent whenever an order on the book is
+-- replaced.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -1796,12 +1919,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_replaced_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1810,7 +1933,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_replaced_message.dissect = function(buf
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: An Order Deleted Message is sent whenever an order on the book is
+-- cancelled.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -1840,12 +1966,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_deleted_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1854,7 +1980,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_deleted_message.dissect = function(buff
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: An Order Executed with Price Message is sent whenever an order
+-- on the book is executed in whole or in part with a specific trade price.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -1900,12 +2029,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1914,7 +2043,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_executed_with_price_message.dissect = f
   end
 end
 
--- Order Added Message
+-- ***********************************************************************
+-- Order Added Message: An Order Added Message is generated each time a new order is accepted by the
+-- ODX PTS execution system.
+
 odx_odxsecuritytoken_pts_itch_v1_0.order_added_message = {}
 
 -- Size: Order Added Message
@@ -1964,12 +2096,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.order_added_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1978,7 +2110,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.order_added_message.dissect = function(buffer
   end
 end
 
--- Trading State Message
+-- ***********************************************************************
+-- Trading State Message: The Trading State Message is used to indicate the current trading state of
+-- an orderbook.
+
 odx_odxsecuritytoken_pts_itch_v1_0.trading_state_message = {}
 
 -- Size: Trading State Message
@@ -2016,12 +2151,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.trading_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trading_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.trading_state_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.trading_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.trading_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2030,7 +2165,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.trading_state_message.dissect = function(buff
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: The Orderbook Directory Message is used to disseminate orderbook
+-- information for all active orderbooks.
+
 odx_odxsecuritytoken_pts_itch_v1_0.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -2104,12 +2242,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.orderbook_directory_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2118,7 +2256,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.orderbook_directory_message.dissect = functio
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: The Price Tick Size Message is used to communicate tick size information
+-- for a given price range.
+
 odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -2156,12 +2297,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.price_tick_size_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2170,7 +2311,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.price_tick_size_message.dissect = function(bu
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages signal data feed, system and market events.
+
 odx_odxsecuritytoken_pts_itch_v1_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -2204,12 +2347,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.system_event_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2218,7 +2361,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.system_event_message.dissect = function(buffe
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Reflects the number of seconds past midnight.
+
 odx_odxsecuritytoken_pts_itch_v1_0.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2251,12 +2396,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.seconds_message, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2265,7 +2410,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.seconds_message.dissect = function(buffer, of
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2293,7 +2441,11 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2332,8 +2484,8 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.fields = function(buffe
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2345,8 +2497,8 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.fields = function(buffe
         odx_odxsecuritytoken_pts_itch_v1_0.stream_occurrence = odx_odxsecuritytoken_pts_itch_v1_0.stream_occurrence + 1
         local value = memo[odx_odxsecuritytoken_pts_itch_v1_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2368,11 +2520,11 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2383,7 +2535,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.sequenced_data_packet.dissect = function(buff
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2409,12 +2564,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2423,7 +2578,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.login_rejected_packet.dissect = function(buff
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2460,12 +2618,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2474,7 +2632,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.login_accepted_packet.dissect = function(buff
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 odx_odxsecuritytoken_pts_itch_v1_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2513,12 +2674,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.debug_packet, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2527,7 +2688,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.debug_packet.dissect = function(buffer, offse
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2550,7 +2713,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2580,12 +2745,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_packet_header, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2594,7 +2759,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_packet_header.dissect = function(buffe
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2627,16 +2794,16 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(odx_odxsecuritytoken_pts_itch_v1_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2673,7 +2840,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2727,7 +2896,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 odx_odxsecuritytoken_pts_itch_v1_0.logout_request = {}
 
 -- Display: Logout Request
@@ -2744,7 +2916,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.logout_request.dissect = function(buffer, off
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2761,7 +2936,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.client_heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2805,11 +2983,11 @@ odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_data_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2820,7 +2998,10 @@ odx_odxsecuritytoken_pts_itch_v1_0.unsequenced_data_packet.dissect = function(bu
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 odx_odxsecuritytoken_pts_itch_v1_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2858,12 +3039,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.login_request_packet, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2872,7 +3053,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.login_request_packet.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2894,7 +3077,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -2924,12 +3109,12 @@ end
 odx_odxsecuritytoken_pts_itch_v1_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_packet_header, buffer(offset, 0))
     local index = odx_odxsecuritytoken_pts_itch_v1_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2938,7 +3123,9 @@ odx_odxsecuritytoken_pts_itch_v1_0.client_packet_header.dissect = function(buffe
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -2971,16 +3158,16 @@ odx_odxsecuritytoken_pts_itch_v1_0.client_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(odx_odxsecuritytoken_pts_itch_v1_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_odx_odxsecuritytoken_pts_itch_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = odx_odxsecuritytoken_pts_itch_v1_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3017,7 +3204,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 odx_odxsecuritytoken_pts_itch_v1_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3166,12 +3355,12 @@ function omi_odx_odxsecuritytoken_pts_itch_v1_0.dissector(buffer, packet, parent
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0, buffer(), omi_odx_odxsecuritytoken_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0, buffer(), omi_odx_odxsecuritytoken_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
     return odx_odxsecuritytoken_pts_itch_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0, buffer(), omi_odx_odxsecuritytoken_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_odx_odxsecuritytoken_pts_itch_v1_0, buffer(), omi_odx_odxsecuritytoken_pts_itch_v1_0.description, "("..buffer:len().." Bytes)")
   return odx_odxsecuritytoken_pts_itch_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -194,10 +194,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- OtcMarkets LinkAts QuoteBookGlobalOtc Link 4.13 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask price, 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_price = {}
 
 -- Size: Ask Price
@@ -224,12 +240,16 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_price.dissect = function(bu
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Qap
+-- ***********************************************************************
+-- Ask Qap: Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a
+-- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
+-- fee.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_qap = {}
 
 -- Size: Ask Qap
@@ -250,12 +270,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_qap.dissect = function(buff
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_qap.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_qap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_qap, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_qap, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Unsigned Integer 4
+-- ***********************************************************************
+-- Ask Size Unsigned Integer 4: Number of shares on the ask.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_4 = {}
 
 -- Size: Ask Size Unsigned Integer 4
@@ -276,12 +298,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_4.dis
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_4.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_size_unsigned_integer_4, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_size_unsigned_integer_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size Unsigned Integer 8
+-- ***********************************************************************
+-- Ask Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_8 = {}
 
 -- Size: Ask Size Unsigned Integer 8
@@ -308,12 +332,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_8.dis
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_8.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_size_unsigned_integer_8, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_size_unsigned_integer_8, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Time Milli
+-- ***********************************************************************
+-- Ask Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_time_milli = {}
 
 -- Size: Ask Time Milli
@@ -334,12 +360,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.ask_time_milli.dissect = functi
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Asset Class
+-- ***********************************************************************
+-- Asset Class: Asset class of the security.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.asset_class = {}
 
 -- Size: Asset Class
@@ -365,12 +393,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.asset_class.dissect = function(
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.asset_class.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.asset_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.asset_class, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.asset_class, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid price, 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_price = {}
 
 -- Size: Bid Price
@@ -397,12 +427,16 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_price.dissect = function(bu
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Qap
+-- ***********************************************************************
+-- Bid Qap: Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a
+-- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
+-- fee.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_qap = {}
 
 -- Size: Bid Qap
@@ -423,12 +457,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_qap.dissect = function(buff
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_qap.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_qap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_qap, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_qap, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Unsigned Integer 4
+-- ***********************************************************************
+-- Bid Size Unsigned Integer 4: Number of shares on the bid.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_4 = {}
 
 -- Size: Bid Size Unsigned Integer 4
@@ -449,12 +485,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_4.dis
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_4.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_size_unsigned_integer_4, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_size_unsigned_integer_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Unsigned Integer 8
+-- ***********************************************************************
+-- Bid Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_8 = {}
 
 -- Size: Bid Size Unsigned Integer 8
@@ -481,12 +519,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_8.dis
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_8.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_size_unsigned_integer_8, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_size_unsigned_integer_8, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Time Milli
+-- ***********************************************************************
+-- Bid Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_time_milli = {}
 
 -- Size: Bid Time Milli
@@ -507,12 +547,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.bid_time_milli.dissect = functi
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Channel Seq Num
+-- ***********************************************************************
+-- Channel Seq Num: Monotonically increasing message sequence number at the channel level.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.channel_seq_num = {}
 
 -- Size: Channel Seq Num
@@ -533,12 +575,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.channel_seq_num.dissect = funct
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.channel_seq_num.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.channel_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.channel_seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.channel_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Ask Price
+-- ***********************************************************************
+-- Fractional Ask Price: Ask price, 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_ask_price = {}
 
 -- Size: Fractional Ask Price
@@ -565,12 +609,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_ask_price.dissect = 
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_ask_price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_ask_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Bid Price
+-- ***********************************************************************
+-- Fractional Bid Price: Bid price, 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_bid_price = {}
 
 -- Size: Fractional Bid Price
@@ -597,12 +643,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_bid_price.dissect = 
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_bid_price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_bid_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Price
+-- ***********************************************************************
+-- Fractional Price: Price with 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_price = {}
 
 -- Size: Fractional Price
@@ -629,12 +677,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_price.dissect = func
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Milli
+-- ***********************************************************************
+-- Last Update Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.last_update_milli = {}
 
 -- Size: Last Update Milli
@@ -655,12 +705,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.last_update_milli.dissect = fun
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Market Close
+-- ***********************************************************************
+-- Market Close: Anticipated market close time in milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close = {}
 
 -- Size: Market Close
@@ -681,12 +733,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close.dissect = function
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Market Close Time Milli
+-- ***********************************************************************
+-- Market Close Time Milli: Market close time in milliseconds since UTC epoch midnight.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_time_milli = {}
 
 -- Size: Market Close Time Milli
@@ -707,12 +761,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_time_milli.dissect
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Market Msg Ct
+-- ***********************************************************************
+-- Market Msg Ct: Total day message count.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_msg_ct = {}
 
 -- Size: Market Msg Ct
@@ -733,12 +789,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_msg_ct.dissect = functio
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_msg_ct.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_msg_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_msg_ct, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_msg_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Market Open
+-- ***********************************************************************
+-- Market Open: Market open time in milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open = {}
 
 -- Size: Market Open
@@ -759,12 +817,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open.dissect = function(
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in packet
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_count = {}
 
 -- Size: Message Count
@@ -785,12 +845,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_count.dissect = functio
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_count.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_count, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of message in bytes
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_size = {}
 
 -- Size: Message Size
@@ -811,12 +873,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_size.dissect = function
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_size.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_type = {}
 
 -- Size: Message Type
@@ -850,12 +914,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_type.dissect = function
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_type.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Min Notional Value
+-- ***********************************************************************
+-- Min Notional Value: Notional value below which quotes and trade messages cannot be entered.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_notional_value = {}
 
 -- Size: Min Notional Value
@@ -876,12 +942,15 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_notional_value.dissect = fu
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_notional_value.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_notional_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.min_notional_value, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.min_notional_value, range, value, display)
 
   return offset + length, value
 end
 
--- Min Quote Size
+-- ***********************************************************************
+-- Min Quote Size: Minimum size that can be entered on a quote. Zero means any size can be entered,
+-- even fractions below 1.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_quote_size = {}
 
 -- Size: Min Quote Size
@@ -902,12 +971,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_quote_size.dissect = functi
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_quote_size.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.min_quote_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.min_quote_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.min_quote_size, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Market Participant ID owning the quote (always 4 characters).
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.mpid = {}
 
 -- Size: Mpid
@@ -928,12 +999,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.mpid.dissect = function(buffer,
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.mpid.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.mpid, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Milli
+-- ***********************************************************************
+-- Packet Milli: Milliseconds since local time midnight (EST/EDT)
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_milli = {}
 
 -- Size: Packet Milli
@@ -985,12 +1058,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_milli.dissect = function
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_milli.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_milli.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_milli, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_milli, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: Size of packet in bytes
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_size = {}
 
 -- Size: Packet Size
@@ -1011,12 +1086,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_size.dissect = function(
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_size.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price with 6 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.price = {}
 
 -- Size: Price
@@ -1043,12 +1120,16 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.price.dissect = function(buffer
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.price.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.price, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Qap
+-- ***********************************************************************
+-- Qap: Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a
+-- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
+-- fee.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.qap = {}
 
 -- Size: Qap
@@ -1069,12 +1150,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.qap.dissect = function(buffer, 
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.qap.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.qap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.qap, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.qap, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Action
+-- ***********************************************************************
+-- Quote Action: Quote action indicator.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_action = {}
 
 -- Size: Quote Action
@@ -1095,12 +1178,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_action.dissect = function
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_action.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_action, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_action, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Unique Quote ID.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_id = {}
 
 -- Size: Quote Id
@@ -1121,12 +1206,15 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_id.dissect = function(buf
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_id.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Reference Id
+-- ***********************************************************************
+-- Quote Reference Id: Numeric value (0 to 64,999) assigned by the quote owner for correlation
+-- purposes (FIX Tag 9670).
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_reference_id = {}
 
 -- Size: Quote Reference Id
@@ -1147,12 +1235,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_reference_id.dissect = fu
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_reference_id.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_reference_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_reference_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Time Milli
+-- ***********************************************************************
+-- Quote Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_time_milli = {}
 
 -- Size: Quote Time Milli
@@ -1173,12 +1263,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_time_milli.dissect = func
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Reporting Status
+-- ***********************************************************************
+-- Reporting Status: Reporting status of the issuer.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.reporting_status = {}
 
 -- Size: Reporting Status
@@ -1213,12 +1305,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.reporting_status.dissect = func
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.reporting_status.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.reporting_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reporting_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reporting_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Action
+-- ***********************************************************************
+-- Security Action: Security action indicator.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_action = {}
 
 -- Size: Security Action
@@ -1246,12 +1340,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_action.dissect = funct
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_action.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_action, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_action, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Unique security ID issued by OTC Markets.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_id = {}
 
 -- Size: Security Id
@@ -1272,12 +1368,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_id.dissect = function(
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_id.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: Current security status.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_status = {}
 
 -- Size: Security Status
@@ -1308,12 +1406,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_status.dissect = funct
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_status.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Channel specific Sequence number of packet
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.seq_num = {}
 
 -- Size: Seq Num
@@ -1334,12 +1434,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.seq_num.dissect = function(buff
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.seq_num.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Size Unsigned Integer 4
+-- ***********************************************************************
+-- Size Unsigned Integer 4: Number of shares.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_4 = {}
 
 -- Size: Size Unsigned Integer 4
@@ -1360,12 +1462,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_4.dissect
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_4.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.size_unsigned_integer_4, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.size_unsigned_integer_4, range, value, display)
 
   return offset + length, value
 end
 
--- Size Unsigned Integer 8
+-- ***********************************************************************
+-- Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_8 = {}
 
 -- Size: Size Unsigned Integer 8
@@ -1392,12 +1496,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_8.dissect
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_8.translate(raw)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.size_unsigned_integer_8, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.size_unsigned_integer_8, range, value, display)
 
   return offset + length, value
 end
 
--- Spin End Time Milli
+-- ***********************************************************************
+-- Spin End Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_end_time_milli = {}
 
 -- Size: Spin End Time Milli
@@ -1418,12 +1524,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_end_time_milli.dissect = f
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spin Last Seq Num
+-- ***********************************************************************
+-- Spin Last Seq Num: Last sequence number applied to this spin.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_last_seq_num = {}
 
 -- Size: Spin Last Seq Num
@@ -1444,12 +1552,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_last_seq_num.dissect = fun
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_last_seq_num.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_last_seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Msg Ct
+-- ***********************************************************************
+-- Spin Msg Ct: Total number of messages in the spin.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_msg_ct = {}
 
 -- Size: Spin Msg Ct
@@ -1470,12 +1580,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_msg_ct.dissect = function(
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_msg_ct.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_msg_ct, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_msg_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Start Time Milli
+-- ***********************************************************************
+-- Spin Start Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_start_time_milli = {}
 
 -- Size: Spin Start Time Milli
@@ -1496,12 +1608,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_start_time_milli.dissect =
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Spin Type
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_type = {}
 
 -- Size: Spin Type
@@ -1528,12 +1642,15 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_type.dissect = function(bu
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_type.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.spin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.spin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the
+-- SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.symbol = {}
 
 -- Size: Symbol
@@ -1554,12 +1671,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.symbol.dissect = function(buffe
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.symbol.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.symbol, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tier
+-- ***********************************************************************
+-- Tier: Market tier assigned by OTC Markets Group.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.tier = {}
 
 -- Size: Tier
@@ -1596,7 +1715,7 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.tier.dissect = function(buffer,
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.tier.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.tier, range, value, display)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.tier, range, value, display)
 
   return offset + length, value
 end
@@ -1606,7 +1725,9 @@ end
 -- Dissect OtcMarkets LinkAts QuoteBookGlobalOtc Link 4.13
 -----------------------------------------------------------------------
 
--- Security Flags
+-- ***********************************************************************
+-- Security Flags: Notes security level attributes
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags = {}
 
 -- Size: Security Flags
@@ -1659,28 +1780,28 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.bits = function(range, value, packet, parent)
 
   -- Proprietary Quote Eligible: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.proprietary_quote_eligible, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.proprietary_quote_eligible, range, value)
 
   -- Caveat Emptor Warning: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.caveat_emptor_warning, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.caveat_emptor_warning, range, value)
 
   -- Qualified Institutional Buyers Only: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.qualified_institutional_buyers_only, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.qualified_institutional_buyers_only, range, value)
 
   -- Unsolicited Only: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.unsolicited_only, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.unsolicited_only, range, value)
 
   -- Multiplier Flag: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.multiplier_flag, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.multiplier_flag, range, value)
 
   -- Otc Link Ecn Eligible: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.otc_link_ecn_eligible, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.otc_link_ecn_eligible, range, value)
 
   -- Otc Link Messaging Disabled: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.otc_link_messaging_disabled, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.otc_link_messaging_disabled, range, value)
 
   -- Saturation Eligible: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.saturation_eligible, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.saturation_eligible, range, value)
 end
 
 -- Dissect: Security Flags
@@ -1689,7 +1810,7 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.dissect = functi
   local range = buffer(offset, size)
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_flags, range, display)
+  local element = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_flags, range, display)
 
   if show.structs then
     otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.bits(range, value, packet, element)
@@ -1698,7 +1819,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_flags.dissect = functi
   return offset + size, value
 end
 
--- Fractional Security Message
+-- ***********************************************************************
+-- Fractional Security Message: The Security Message is included in all the quote channels and
+-- provides basic security attribute information.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_security_message = {}
 
 -- Size: Fractional Security Message
@@ -1768,12 +1892,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_security_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_security_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_security_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_security_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_security_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1782,7 +1906,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_security_message.dis
   end
 end
 
--- Extended Quote Flags
+-- ***********************************************************************
+-- Extended Quote Flags: Extended Quote Information
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags = {}
 
 -- Size: Extended Quote Flags
@@ -1823,22 +1949,22 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.bits = function(range, value, packet, parent)
 
   -- Quote Saturated: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_saturated, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_saturated, range, value)
 
   -- Bid Auto Ex: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_auto_ex, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_auto_ex, range, value)
 
   -- Offer Auto Ex: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.offer_auto_ex, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.offer_auto_ex, range, value)
 
   -- Nms Conditional Quote: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.nms_conditional_quote, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.nms_conditional_quote, range, value)
 
   -- Accepts Fractional Trade Messages Flag: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.accepts_fractional_trade_messages_flag, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.accepts_fractional_trade_messages_flag, range, value)
 
   -- Reserved 3: 3 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reserved_3, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reserved_3, range, value)
 end
 
 -- Dissect: Extended Quote Flags
@@ -1847,7 +1973,7 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.dissect = 
   local range = buffer(offset, size)
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.extended_quote_flags, range, display)
+  local element = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.extended_quote_flags, range, display)
 
   if show.structs then
     otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.bits(range, value, packet, element)
@@ -1856,7 +1982,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.extended_quote_flags.dissect = 
   return offset + size, value
 end
 
--- Quote Flags
+-- ***********************************************************************
+-- Quote Flags: Quote Information
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags = {}
 
 -- Size: Quote Flags
@@ -1909,28 +2037,28 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.bits = function(range, value, packet, parent)
 
   -- Update Side: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.update_side, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.update_side, range, value)
 
   -- State: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.state, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.state, range, value)
 
   -- Ask Unsolicited: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_unsolicited, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_unsolicited, range, value)
 
   -- Ask Priced: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_priced, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_priced, range, value)
 
   -- Ask Bid Wanted: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_bid_wanted, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.ask_bid_wanted, range, value)
 
   -- Bid Unsolicited: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_unsolicited, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_unsolicited, range, value)
 
   -- Bid Priced: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_priced, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_priced, range, value)
 
   -- Bid Ask Wanted: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_ask_wanted, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.bid_ask_wanted, range, value)
 end
 
 -- Dissect: Quote Flags
@@ -1939,7 +2067,7 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.dissect = function(
   local range = buffer(offset, size)
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_flags, range, display)
+  local element = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_flags, range, display)
 
   if show.structs then
     otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.bits(range, value, packet, element)
@@ -1948,7 +2076,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_flags.dissect = function(
   return offset + size, value
 end
 
--- Fractional Quote Update Message
+-- ***********************************************************************
+-- Fractional Quote Update Message: Quote update information for the Quote Book channel and the
+-- Quote Book with Global OTC data channel.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_update_message = {}
 
 -- Size: Fractional Quote Update Message
@@ -2006,12 +2137,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_quote_update_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2020,7 +2151,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_update_message
   end
 end
 
--- Fractional Quote Message
+-- ***********************************************************************
+-- Fractional Quote Message: This message is sent on the Quote Book channel and the Quote Book with
+-- Global OTC data channel.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_message = {}
 
 -- Size: Fractional Quote Message
@@ -2106,12 +2240,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.fractional_quote_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2120,7 +2254,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.fractional_quote_message.dissec
   end
 end
 
--- Quote Update Message
+-- ***********************************************************************
+-- Quote Update Message: Quote update information for the Quote Book channel and the Quote Book with
+-- Global OTC data channel.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_update_message = {}
 
 -- Size: Quote Update Message
@@ -2178,12 +2315,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_update_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2192,7 +2329,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_update_message.dissect = 
   end
 end
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: This message is sent on the Quote Book channel and the Quote Book with Global OTC
+-- data channel.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_message = {}
 
 -- Size: Quote Message
@@ -2278,12 +2418,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.quote_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2292,7 +2432,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.quote_message.dissect = functio
   end
 end
 
--- Security Message
+-- ***********************************************************************
+-- Security Message: The Security Message is included in all quote channels and provides basic
+-- security attribute information.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_message = {}
 
 -- Size: Security Message
@@ -2354,12 +2497,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.security_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2368,7 +2511,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.security_message.dissect = func
   end
 end
 
--- Market Close Message
+-- ***********************************************************************
+-- Market Close Message: This message is sent out at 5 PM on all channels. The message can also be
+-- sent mid-day if a technical outage causes a temporary closure of the market.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_message = {}
 
 -- Size: Market Close Message
@@ -2402,12 +2548,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_close_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2416,7 +2562,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_close_message.dissect = 
   end
 end
 
--- Market Open Message
+-- ***********************************************************************
+-- Market Open Message: This message is sent out at 6 AM on all channels. The message can also be
+-- sent mid-day if a technical outage caused a temporary closure of the market.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open_message = {}
 
 -- Size: Market Open Message
@@ -2450,12 +2599,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.market_open_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2464,7 +2613,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.market_open_message.dissect = f
   end
 end
 
--- End Of Spin Message
+-- ***********************************************************************
+-- End Of Spin Message: This message appears on all quote channels and indicates the end of a spin
+-- message cycle.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.end_of_spin_message = {}
 
 -- Size: End Of Spin Message
@@ -2506,12 +2658,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.end_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.end_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.end_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.end_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.end_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2520,7 +2672,10 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.end_of_spin_message.dissect = f
   end
 end
 
--- Start Of Spin Message
+-- ***********************************************************************
+-- Start Of Spin Message: This message appears on all quote channels and indicates the beginning of
+-- a spin message cycle.
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.start_of_spin_message = {}
 
 -- Size: Start Of Spin Message
@@ -2558,12 +2713,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.start_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.start_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.start_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.start_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.start_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2572,7 +2727,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.start_of_spin_message.dissect =
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.payload = {}
 
 -- Dispatch: Payload
@@ -2599,7 +2756,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.payload.dissect = function(buff
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Otc Udp Message Header
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_header = {}
 
 -- Size: Message Header
@@ -2629,12 +2788,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_header, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2643,7 +2802,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_header.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message = {}
 
 -- Read runtime size of: Message
@@ -2667,14 +2828,14 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message.fields = function(buffe
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_sequence ~= nil then
-    local sequence = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_sequence_number, UInt64.new(otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_sequence))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message_sequence_number, UInt64.new(otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_sequence))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2696,11 +2857,11 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.message, buffer(offset, 0))
     local current = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2711,7 +2872,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message.dissect = function(buff
   end
 end
 
--- Heartbeat Packet
+-- ***********************************************************************
+-- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.heartbeat_packet = {}
 
 -- Display: Heartbeat Packet
@@ -2728,7 +2891,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.heartbeat_packet.dissect = func
   return offset
 end
 
--- Message Block
+-- ***********************************************************************
+-- Message Block: Branch
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_block = {}
 
 -- Dispatch: Message Block
@@ -2754,7 +2919,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.message_block.dissect = functio
   end
 end
 
--- Packet Flag
+-- ***********************************************************************
+-- Packet Flag: Packet Flags
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag = {}
 
 -- Size: Packet Flag
@@ -2791,19 +2958,19 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.bits = function(range, value, packet, parent)
 
   -- Heartbeat: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.heartbeat, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.heartbeat, range, value)
 
   -- Seq Num Reset: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.seq_num_reset, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.seq_num_reset, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reserved_4, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.reserved_4, range, value)
 
   -- Replay: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.replay, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.replay, range, value)
 
   -- Test: 1 Bit
-  parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.test, range, value)
+  tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.test, range, value)
 end
 
 -- Dissect: Packet Flag
@@ -2812,7 +2979,7 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.dissect = function(
   local range = buffer(offset, size)
   local value = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.parse(range)
   local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_flag, range, display)
+  local element = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_flag, range, display)
 
   if show.structs then
     otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.bits(range, value, packet, element)
@@ -2821,7 +2988,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_flag.dissect = function(
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_header = {}
 
 -- Size: Packet Header
@@ -2866,12 +3035,12 @@ end
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.fields.packet_header, buffer(offset, 0))
     local index = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2880,7 +3049,9 @@ otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet_header.dissect = functio
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Otc Udp Packet
+
 otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet = {}
 
 -- Verify required size of Udp packet
@@ -2916,7 +3087,7 @@ function omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.dissector(buffer, 
   packet.cols.protocol = omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13, buffer(), omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13, buffer(), omi_otcmarkets_linkats_quotebookglobalotc_link_v4_13.description, "("..buffer:len().." Bytes)")
   return otcmarkets_linkats_quotebookglobalotc_link_v4_13.packet.dissect(buffer, packet, protocol)
 end
 

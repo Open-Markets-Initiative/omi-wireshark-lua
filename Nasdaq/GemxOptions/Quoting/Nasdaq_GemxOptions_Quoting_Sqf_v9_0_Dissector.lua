@@ -302,6 +302,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -394,7 +408,10 @@ end
 -- Nasdaq GemxOptions Quoting Sqf 9.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -414,25 +431,27 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_sequence_number.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -450,12 +469,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_session.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Active Counter Value
+-- ***********************************************************************
+-- Active Counter Value: Risk counter value after processing replenishment request.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value = {}
 
 -- Size: Active Counter Value
@@ -476,12 +497,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.dissect = function(buff
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_counter_value, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_counter_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price = {}
 
 -- Size: Ask Price
@@ -508,12 +531,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Sequence
+-- ***********************************************************************
+-- Ask Sequence: Day-unique order reference number assigned by NASDAQ to the Sell side of the quote
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence = {}
 
 -- Size: Ask Sequence
@@ -534,12 +559,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_sequence, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Size
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size = {}
 
 -- Size: Ask Size
@@ -560,12 +587,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Duration
+-- ***********************************************************************
+-- Auction Duration: Duration of the auction
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration = {}
 
 -- Size: Auction Duration
@@ -586,12 +615,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.dissect = function(buffer, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_duration, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Event
+-- ***********************************************************************
+-- Auction Event: S=Start, U=Auction Update, E=End of Auction
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event = {}
 
 -- Size: Auction Event
@@ -618,12 +649,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.dissect = function(buffer, off
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_event, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_event, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: The exchange assigned Auction ID as provided in the Auction Notification message if
+-- applicable.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id = {}
 
 -- Size: Auction Id
@@ -644,12 +678,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction Type Field
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type = {}
 
 -- Size: Auction Type
@@ -680,12 +716,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Badge
+-- ***********************************************************************
+-- Badge: Participant identifier
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.badge = {}
 
 -- Size: Badge
@@ -703,12 +741,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.badge.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.badge.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.badge, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.badge, range, value, display)
 
   return offset + length, value
 end
 
--- Best Response Price
+-- ***********************************************************************
+-- Best Response Price: Best response price; 0 if not disclosed
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price = {}
 
 -- Size: Best Response Price
@@ -735,12 +775,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.dissect = function(buffe
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.best_response_price, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.best_response_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Response Size
+-- ***********************************************************************
+-- Best Response Size: Aggregated quantity at best response price; 0 if not disclosed
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size = {}
 
 -- Size: Best Response Size
@@ -761,12 +803,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.dissect = function(buffer
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.best_response_size, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.best_response_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price = {}
 
 -- Size: Bid Price
@@ -793,12 +837,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Sequence
+-- ***********************************************************************
+-- Bid Sequence: Day-unique order reference number assigned by NASDAQ to the Bid side of the quote
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence = {}
 
 -- Size: Bid Sequence
@@ -819,12 +865,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_sequence, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size = {}
 
 -- Size: Bid Size
@@ -845,12 +893,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Status Code
+-- ***********************************************************************
+-- Block Status Code: See Status Code Appendix
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code = {}
 
 -- Size: Block Status Code
@@ -938,12 +988,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.block_status_code, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.block_status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -972,12 +1024,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.dissect = function(buffer
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Type
+-- ***********************************************************************
+-- Closing Type: N=Normal Hours, L=Late Hours, W=WCO Early Closing 12:00 Noon, E=Extended Close
+-- (extended trading hours edition)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type = {}
 
 -- Size: Closing Type
@@ -1004,12 +1059,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.closing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta
+-- ***********************************************************************
+-- Cmta: 0 when auction not flagged Attributable
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.cmta = {}
 
 -- Size: Cmta
@@ -1030,12 +1087,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.dissect = function(buffer, offset, pack
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cmta, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Contracts
+-- ***********************************************************************
+-- Contracts: Volume of contracts to sweep
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.contracts = {}
 
 -- Size: Contracts
@@ -1056,12 +1115,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Identifies the execution. Can be matched with the Cross Id in the Clearing Trade
+-- Interface (CTI) messages
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id = {}
 
 -- Size: Cross Id
@@ -1082,12 +1144,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Total execution volume that will trigger a rapid fire within the interval 1 <= n <=
+-- MAX_INT
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty = {}
 
 -- Size: Cum Qty
@@ -1108,12 +1173,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.dissect = function(buffer, offset, p
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Debit Credit
+-- ***********************************************************************
+-- Debit Credit: Indicates whether the specified sweep price is debit or credit: D=Sweep Price is
+-- Debit, C=Sweep Price is Credit, space=Sweep Price is 0.0
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit = {}
 
 -- Size: Debit Credit
@@ -1144,12 +1212,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debit_credit, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debit_credit, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.debug_text = {}
 
 -- Display: Debug Text
@@ -1163,12 +1233,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.debug_text.dissect = function(buffer, offset
   local value = range:string()
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: 1 <= n <= MAX_INT
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.delta = {}
 
 -- Size: Delta
@@ -1189,12 +1261,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.delta.dissect = function(buffer, offset, pac
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.delta.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.delta, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Codes
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.event_code = {}
 
 -- Size: Event Code
@@ -1227,12 +1301,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Flag
+-- ***********************************************************************
+-- Exec Flag: 0=None, 1=AON
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag = {}
 
 -- Size: Exec Flag
@@ -1258,12 +1334,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.exec_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.exec_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration
+-- ***********************************************************************
+-- Expiration: Expiration Field: year (bits 0-6, 0-99), month (bits 7-10) and day (bits 11-15)
+-- encoded into a 2 byte integer; bit 15 is the least significant bit
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.expiration = {}
 
 -- Size: Expiration
@@ -1284,12 +1363,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.expiration, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.expiration, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Spaces when auction not flagged Attributable
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id = {}
 
 -- Size: Firm Id
@@ -1317,12 +1398,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id.dissect = function(buffer, offset, p
     display = "Firm Id: No Value"
   end
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.firm_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Heartbeat Timeout
+-- ***********************************************************************
+-- Heartbeat Timeout: Client Heartbeat Timeout in milliseconds, in ASCII. Failure to receive a
+-- message or a heartbeat for the specified duration causes the server socket to close
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.heartbeat_timeout = {}
 
 -- Size: Heartbeat Timeout
@@ -1342,25 +1426,27 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.heartbeat_timeout.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, "Heartbeat Timeout: No Value")
+    tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, "Heartbeat Timeout: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, "Heartbeat Timeout: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, "Heartbeat Timeout: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.not_a_number, "Heartbeat Timeout is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.heartbeat_timeout.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Simple Instrument ID
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1381,12 +1467,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.dissect = function(buffer, off
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: S=Simple Instruments, C=Complex Instruments
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type = {}
 
 -- Size: Instrument Type
@@ -1413,12 +1501,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.dissect = function(buffer, o
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Interval
+-- ***********************************************************************
+-- Interval: Time interval (in milliseconds) 100 <= n <= 30,000
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.interval = {}
 
 -- Size: Interval
@@ -1439,12 +1529,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.interval.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.interval.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.interval, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.interval, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Id
+-- ***********************************************************************
+-- Leg Id: Leg reference of the strategy involved in the execution: the index of the leg, starting
+-- at zero, in the Complex Instrument Directory message
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id = {}
 
 -- Size: Leg Id
@@ -1465,12 +1558,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.dissect = function(buffer, offset, pa
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Id
+-- ***********************************************************************
+-- Leg Instrument Id: Leg Instrument ID, 0 (zero) for stock leg
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -1491,12 +1586,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Strategy Leg Ratio
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1517,12 +1614,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: B=Buy side sweep (Leg), S=Sell side sweep (Leg)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side = {}
 
 -- Size: Leg Side
@@ -1548,12 +1647,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidity Indicator
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1650,12 +1751,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.dissect = function(buffe
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Identifies the component of an execution
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.match_id = {}
 
 -- Size: Match Id
@@ -1676,12 +1779,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Volume
+-- ***********************************************************************
+-- Matched Volume: For Opening Auction indicates matched volume at the specified price; for all
+-- other auction types set to 0
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume = {}
 
 -- Size: Matched Volume
@@ -1702,12 +1808,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.dissect = function(buffer, of
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.matched_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.matched_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Message Id
+-- ***********************************************************************
+-- Message Id: Message ID. Binary data type: any combination of bits.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.message_id = {}
 
 -- Size: Message Id
@@ -1728,12 +1836,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.message_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: See MPV
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.mpv = {}
 
 -- Size: Mpv
@@ -1760,12 +1870,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.dissect = function(buffer, offset, packe
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Msar Type
+-- ***********************************************************************
+-- Msar Type: A=Auction Response, M=SQF Market Sweep
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type = {}
 
 -- Size: Msar Type
@@ -1791,12 +1903,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_type, range, value, display)
 
   return offset + length, value
 end
 
--- Multiplier
+-- ***********************************************************************
+-- Multiplier: Spread Multiplier
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier = {}
 
 -- Size: Multiplier
@@ -1817,12 +1931,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.multiplier, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp (0 to 999999999)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1843,12 +1959,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Type
+-- ***********************************************************************
+-- Notification Type: E=Executed, C=Cancelled
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type = {}
 
 -- Size: Notification Type
@@ -1874,12 +1992,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Flex Dac Legs
+-- ***********************************************************************
+-- Number Of Flex Dac Legs: To be used in future to support Delta-Adjusted at Close functionality on
+-- Flex.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs = {}
 
 -- Size: Number Of Flex Dac Legs
@@ -1900,12 +2021,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.dissect = function(b
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_flex_dac_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_flex_dac_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs in the combo.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1926,12 +2049,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.dissect = function(buffer, of
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Occ Account
+-- ***********************************************************************
+-- Occ Account: Account number used for clearing give up. 0 when auction not flagged Attributable
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account = {}
 
 -- Size: Occ Account
@@ -1952,12 +2077,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.occ_account, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.occ_account, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: C=Call, P=Put
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.option_type = {}
 
 -- Size: Option Type
@@ -1983,12 +2110,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Capacity Indicator. Not displayed for NOM and NTX Options
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity = {}
 
 -- Size: Order Capacity
@@ -2031,12 +2160,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.dissect = function(buffer, of
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: L=Limit, M=Market, N=Not Disclosed
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_type = {}
 
 -- Size: Order Type
@@ -2063,12 +2194,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length = {}
 
 -- Size: Packet Length
@@ -2089,12 +2222,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.dissect = function(buffer, off
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.password = {}
 
 -- Size: Password
@@ -2112,12 +2247,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.password.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage
+-- ***********************************************************************
+-- Percentage: Displayed size percentage 1 <= n <= MAX INT
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.percentage = {}
 
 -- Size: Percentage
@@ -2138,12 +2275,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.percentage, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Permitted
+-- ***********************************************************************
+-- Permitted: Y=Permitted, N=Not Permitted
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.permitted = {}
 
 -- Size: Permitted
@@ -2169,12 +2308,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.permitted, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.permitted, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price at which to sweep
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.price = {}
 
 -- Size: Price
@@ -2201,12 +2342,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price.dissect = function(buffer, offset, pac
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 6
+-- ***********************************************************************
+-- Price 6: Execution Price (6.6 format)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_6 = {}
 
 -- Size: Price 6
@@ -2233,12 +2376,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.dissect = function(buffer, offset, p
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price_6, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price_6, range, value, display)
 
   return offset + length, value
 end
 
--- Price Protection
+-- ***********************************************************************
+-- Price Protection: L=Local Market, N=National Market
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection = {}
 
 -- Size: Price Protection
@@ -2264,12 +2409,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.dissect = function(buffer, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price_protection, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price_protection, range, value, display)
 
   return offset + length, value
 end
 
--- Purge Reason
+-- ***********************************************************************
+-- Purge Reason: S=System initiated, Q=Anti-Internalize
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason = {}
 
 -- Size: Purge Reason
@@ -2301,12 +2448,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.purge_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.purge_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Count
+-- ***********************************************************************
+-- Quote Count: Number of quotes in the message (1 to 200)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count = {}
 
 -- Size: Quote Count
@@ -2327,12 +2476,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_count, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_count, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Firm defined quote identifier reported on clearing executions. Overrides the message
+-- identifier on clearing executions. Binary data type.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id = {}
 
 -- Size: Quote Id
@@ -2353,12 +2505,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_id, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Status Code
+-- ***********************************************************************
+-- Quote Status Code: See Status Code Appendix
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code = {}
 
 -- Size: Quote Status Code
@@ -2446,12 +2600,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_status_code, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reentry Indicator
+-- ***********************************************************************
+-- Reentry Indicator: N=Normal, R=Re-entry
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator = {}
 
 -- Size: Reentry Indicator
@@ -2477,12 +2633,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Reentry Scope
+-- ***********************************************************************
+-- Reentry Scope: N=User requested (Simple Instruments), n=User requested (Complex Instruments),
+-- K=Post-Killswitch (All Instruments)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope = {}
 
 -- Size: Reentry Scope
@@ -2509,12 +2668,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.dissect = function(buffer, off
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_scope, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -2540,12 +2701,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.dissect = function(buffer
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Replenishment Value
+-- ***********************************************************************
+-- Replenishment Value: Number of contracts for replenishment or 0 for full replenishment. Full
+-- replenishment is required after underlying purge
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value = {}
 
 -- Size: Replenishment Value
@@ -2566,12 +2730,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.dissect = function(buffe
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.replenishment_value, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.replenishment_value, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Replenishment Value
+-- ***********************************************************************
+-- Requested Replenishment Value: Echo requested replenishment value
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value = {}
 
 -- Size: Requested Replenishment Value
@@ -2592,12 +2758,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.dissect = func
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_replenishment_value, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_replenishment_value, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2617,25 +2786,28 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.requested_sequence_number.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_session = {}
 
 -- Size: Requested Session
@@ -2653,12 +2825,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.requested_session.dissect = function(buffer,
   local value = trim_left_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved field with value zero
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2679,12 +2853,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -2705,12 +2881,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future enhancements
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -2731,12 +2909,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future enhancements
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2757,12 +2937,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Unused
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2783,12 +2965,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: Reserved for future use
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -2809,12 +2993,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.dissect = function(buffer, offset
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to
+-- 86399)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.seconds = {}
 
 -- Size: Seconds
@@ -2835,12 +3022,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.dissect = function(buffer, offset, p
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.seconds, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Industry assigned security symbol for the option contract
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2858,12 +3047,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.security_symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sent Timestamp
+-- ***********************************************************************
+-- Sent Timestamp: UNIX epoch time in nanoseconds. Time the message is sent to the Exchange; passed
+-- to CAT
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp = {}
 
 -- Size: Sent Timestamp
@@ -2884,12 +3076,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Relative sequence of the underlying purge processed by the matching engine.
+-- Quotes/purges with higher sequence number occur after quotes/purges with lower sequence number
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequence = {}
 
 -- Size: Sequence
@@ -2910,12 +3105,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequence, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Two character SQF Message Type (Type/Subtype) of the sequenced message
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2958,12 +3155,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.dissect = function(bu
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -2994,12 +3193,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.dissect = function(buffer
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Unsequenced Message Type
+-- ***********************************************************************
+-- Server Unsequenced Message Type: Two character SQF Message Type (Type/Subtype) of the unsequenced
+-- message sent by the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type = {}
 
 -- Size: Server Unsequenced Message Type
@@ -3036,12 +3238,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.dissect = fu
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Set Contract Limit
+-- ***********************************************************************
+-- Set Contract Limit: Current Set Contract limit for triggering purge
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit = {}
 
 -- Size: Set Contract Limit
@@ -3062,12 +3266,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.dissect = function(buffer
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_contract_limit, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_contract_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Set Value
+-- ***********************************************************************
+-- Set Value: Absolute value of new contract limit for self-replenishment purge
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_value = {}
 
 -- Size: Set Value
@@ -3088,12 +3294,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.dissect = function(buffer, offset,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_value, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_value, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: B=Buy side sweep, S=Sell side sweep
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.side = {}
 
 -- Size: Side
@@ -3124,12 +3332,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.side.dissect = function(buffer, offset, pack
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.side.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Status Code
+-- ***********************************************************************
+-- Status Code: See Status Code Appendix
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.status_code = {}
 
 -- Size: Status Code
@@ -3217,12 +3427,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.status_code, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Leg Short Sale
+-- ***********************************************************************
+-- Stock Leg Short Sale: N=Not Applicable, H=Sell Short, E=Sell Short Exempt. If this is a quote for
+-- a stock combo StockLegShortSale may be set to H or E. In all other cases value N should be used
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale = {}
 
 -- Size: Stock Leg Short Sale
@@ -3249,12 +3462,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.dissect = function(buff
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.stock_leg_short_sale, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.stock_leg_short_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Denotes the explicit strike price of the option.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price = {}
 
 -- Size: Strike Price
@@ -3281,12 +3496,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.dissect = function(buffer, offs
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Version
+-- ***********************************************************************
+-- Sub Version: Sub-version of the SQF Quote Interface. Currently set to 0
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version = {}
 
 -- Size: Sub Version
@@ -3307,12 +3524,22 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.dissect = function(buffer, offse
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sub_version, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sub_version, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription
+-- ***********************************************************************
+-- Subscription: A list of notification types to be included in the current session, 0 or more types
+-- padded with spaces on the right: U=Underlying Permission Notification, M=Opening Spread
+-- Multiplier Notification, F=MM Parameter Definition Notification, f=ActiveQP/Self-Replenishment
+-- Parameter Definition Notification, R=Rapid-Fire Configuration Notification (to be deprecated),
+-- H=Simple Instrument Trading Action, h=Complex Instrument Trading Action, A=Auction Notification,
+-- Z=Underlying and Instrument Purge Notifications (NU/ND), E=Market Reentry Notification, Q=Simple
+-- Quote Execution Notification, q=Complex Quote Execution Notification, e=Complex Quote Leg
+-- Execution Notification, O=Simple MSAR Notification, o=Complex MSAR Notification, L=Complex MSAR
+-- Leg Notification, I=Order Exposure Notification (Auction Notification for Order Exposure only)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.subscription = {}
 
 -- Size: Subscription
@@ -3330,12 +3557,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.subscription.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.subscription, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Y=Option is tradable, N=Option is not tradable
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.tradable = {}
 
 -- Size: Tradable
@@ -3361,12 +3590,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.dissect = function(buffer, offset, 
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: H=Halt in effect, T=Trading Resumed
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state = {}
 
 -- Size: Trading State
@@ -3392,12 +3623,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.dissect = function(buffer, off
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Underlying Stock Symbol
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying = {}
 
 -- Size: Underlying
@@ -3415,12 +3648,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique underlying stock symbol for the option symbol. Normally
+-- matches the stock symbol.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3438,12 +3674,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Two character SQF Message Type (Type/Subtype) of the unsequenced
+-- message sent by the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3482,12 +3721,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.dissect = function(
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.username = {}
 
 -- Size: Username
@@ -3505,12 +3746,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.username.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Valid Quote Count
+-- ***********************************************************************
+-- Valid Quote Count: The number of valid quotes in the submitted quote block. A valid quote is a
+-- quote or purge (0 x 0 quote) that has a Quote Status Code of space
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count = {}
 
 -- Size: Valid Quote Count
@@ -3531,12 +3775,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.dissect = function(buffer,
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.valid_quote_count, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.valid_quote_count, range, value, display)
 
   return offset + length, value
 end
 
--- Vega
+-- ***********************************************************************
+-- Vega: 1 <= n <= MAX_INT
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.vega = {}
 
 -- Size: Vega
@@ -3557,12 +3803,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.vega.dissect = function(buffer, offset, pack
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.vega.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.vega.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.vega, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.vega, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of the SQF Quote Interface. Currently set to 9
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.version = {}
 
 -- Size: Version
@@ -3583,12 +3831,15 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.version.dissect = function(buffer, offset, p
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.version.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.version, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: For Opening Auction the total number of contracts better than Price (includes Orders that
+-- cannot be filled); for all other auction types the quantity being auctioned
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.volume = {}
 
 -- Size: Volume
@@ -3609,7 +3860,7 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.volume.dissect = function(buffer, offset, pa
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.volume.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.volume, range, value, display)
+  tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -3619,7 +3870,10 @@ end
 -- Dissect Nasdaq GemxOptions Quoting Sqf 9.0
 -----------------------------------------------------------------------
 
--- End Of Session Packet
+-- ***********************************************************************
+-- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
+-- Carries no payload
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.end_of_session_packet = {}
 
 -- Display: End Of Session Packet
@@ -3636,7 +3890,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.end_of_session_packet.dissect = function(buf
   return offset
 end
 
--- Server Heartbeat Packet
+-- ***********************************************************************
+-- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_heartbeat_packet = {}
 
 -- Display: Server Heartbeat Packet
@@ -3653,7 +3910,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_heartbeat_packet.dissect = function(b
   return offset
 end
 
--- Market Reentry Notification Message
+-- ***********************************************************************
+-- Market Reentry Notification Message: Informs that risk protection triggered by rapid fire/purge
+-- has been reset for the specified scope. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_notification_message = {}
 
 -- Size: Market Reentry Notification Message
@@ -3707,12 +3967,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3721,7 +3981,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_notification_message.dissect 
   end
 end
 
--- Underlying Purge Notification Message
+-- ***********************************************************************
+-- Underlying Purge Notification Message: Informs the firm that all the quotes for instruments
+-- associated with the given underlying have been purged (user request, Rapid Fire/ActiveQP risk
+-- protection or Kill-Switch). Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_notification_message = {}
 
 -- Size: Underlying Purge Notification Message
@@ -3771,12 +4035,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3785,7 +4049,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_notification_message.dissec
   end
 end
 
--- Instrument Purge Notification Message
+-- ***********************************************************************
+-- Instrument Purge Notification Message: Informs the firm that its quotes for a given simple or
+-- complex instrument have been purged. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_purge_notification_message = {}
 
 -- Size: Instrument Purge Notification Message
@@ -3843,12 +4110,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_purge_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_purge_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_purge_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_purge_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_purge_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3857,7 +4124,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_purge_notification_message.dissec
   end
 end
 
--- Flex Dac Legs
+-- ***********************************************************************
+-- Flex Dac Legs: Auction Notification leg definitions, to be used in future to support
+-- Delta-Adjusted at Close functionality on Flex
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs = {}
 
 -- Size: Flex Dac Legs
@@ -3875,8 +4145,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs.fields = function(buffer, offs
 
   -- Implicit Flex Dac Legs Index
   if flex_dac_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.flex_dac_legs_index, flex_dac_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.flex_dac_legs_index, flex_dac_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Reserved 8: Alpha
@@ -3893,12 +4163,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs.dissect = function(buffer, offset, packet, parent, flex_dac_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.flex_dac_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.flex_dac_legs, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs.fields(buffer, offset, packet, parent, flex_dac_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3907,7 +4177,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.flex_dac_legs.dissect = function(buffer, off
   end
 end
 
--- Auction Notification Message
+-- ***********************************************************************
+-- Auction Notification Message: Announces start, update or end of an Auction (Block, Exposure,
+-- Flash, Facilitation, Solicitation, PIM) for simple, complex and stock combo instruments. An end
+-- of auction notification has all fields after Auction ID zeroed and blanked out. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_notification_message = {}
 
 -- Calculate size of: Auction Notification Message
@@ -4056,12 +4330,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4070,7 +4344,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_notification_message.dissect = funct
   end
 end
 
--- Active Qp Self Replenishment Request Reentry Reply Message
+-- ***********************************************************************
+-- Active Qp Self Replenishment Request Reentry Reply Message: Acknowledgement for the ActiveQP
+-- Request/Reentry Message. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_reply_message = {}
 
 -- Size: Active Qp Self Replenishment Request Reentry Reply Message
@@ -4120,12 +4397,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_request_reentry_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_request_reentry_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4134,7 +4411,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry
   end
 end
 
--- Market Reentry Reply Message
+-- ***********************************************************************
+-- Market Reentry Reply Message: Market Reentry Reply Message. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_reply_message = {}
 
 -- Size: Market Reentry Reply Message
@@ -4176,12 +4455,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4190,7 +4469,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_reply_message.dissect = funct
   end
 end
 
--- Underlying Purge Reply Message
+-- ***********************************************************************
+-- Underlying Purge Reply Message: Underlying Purge Reply Message including SentTimestamp.
+-- Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_reply_message = {}
 
 -- Size: Underlying Purge Reply Message
@@ -4232,12 +4514,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4246,7 +4528,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_reply_message.dissect = fun
   end
 end
 
--- Detailed Quote Responses
+-- ***********************************************************************
+-- Detailed Quote Responses: 1-200 quote responses of a Detailed Quote Block Reply, one per quote of
+-- the submitted block
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses = {}
 
 -- Size: Detailed Quote Responses
@@ -4267,8 +4552,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.fields = function(b
 
   -- Implicit Detailed Quote Responses Index
   if detailed_quote_responses_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_responses_index, detailed_quote_responses_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_responses_index, detailed_quote_responses_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Status Code: Alphanumeric
@@ -4290,12 +4575,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.dissect = function(buffer, offset, packet, parent, detailed_quote_responses_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_responses, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_responses, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.fields(buffer, offset, packet, parent, detailed_quote_responses_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4304,7 +4589,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.dissect = function(
   end
 end
 
--- Detailed Quote Block Reply Message
+-- ***********************************************************************
+-- Detailed Quote Block Reply Message: Detailed Quote Reply Message including SentTimestamp.
+-- Response to Qa, Qm and Qd; adds individual Bid/Ask sequence numbers. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message = {}
 
 -- Calculate size of: Detailed Quote Block Reply Message
@@ -4369,12 +4657,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_block_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.detailed_quote_block_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4383,7 +4671,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.dissect =
   end
 end
 
--- Quote Responses
+-- ***********************************************************************
+-- Quote Responses: 1-200 quote responses of a Quote Block Reply, one per quote of the submitted
+-- block
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses = {}
 
 -- Size: Quote Responses
@@ -4402,8 +4693,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.fields = function(buffer, of
 
   -- Implicit Quote Responses Index
   if quote_responses_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_responses_index, quote_responses_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_responses_index, quote_responses_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Status Code: Alphanumeric
@@ -4419,12 +4710,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.dissect = function(buffer, offset, packet, parent, quote_responses_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_responses, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_responses, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.fields(buffer, offset, packet, parent, quote_responses_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4433,7 +4724,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.dissect = function(buffer, o
   end
 end
 
--- Quote Block Reply Message
+-- ***********************************************************************
+-- Quote Block Reply Message: Quote Block Reply Message including SentTimestamp. Response to QA, QM
+-- and QD. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message = {}
 
 -- Calculate size of: Quote Block Reply Message
@@ -4498,12 +4792,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_block_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_block_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4512,7 +4806,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.dissect = function
   end
 end
 
--- Active Qp Self Replenishment Set Limit Reply Message
+-- ***********************************************************************
+-- Active Qp Self Replenishment Set Limit Reply Message: Acknowledgement message for Set Limit
+-- Message. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply_message = {}
 
 -- Size: Active Qp Self Replenishment Set Limit Reply Message
@@ -4554,12 +4851,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_set_limit_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_set_limit_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4568,7 +4865,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply
   end
 end
 
--- Mm Parameter Definition Reply Message
+-- ***********************************************************************
+-- Mm Parameter Definition Reply Message: Response to the MM Parameter Definition Request (AE)
+-- indicating the validity of the request. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message = {}
 
 -- Size: Mm Parameter Definition Reply Message
@@ -4602,12 +4902,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4616,7 +4916,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message.dissec
   end
 end
 
--- Add Complex Instrument Reply Message
+-- ***********************************************************************
+-- Add Complex Instrument Reply Message: Response to the Add Complex Instrument Request (AC)
+-- indicating the validity of the request. Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message = {}
 
 -- Size: Add Complex Instrument Reply Message
@@ -4650,12 +4953,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.add_complex_instrument_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.add_complex_instrument_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4664,7 +4967,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message.dissect
   end
 end
 
--- Notification Subscription Reply Message
+-- ***********************************************************************
+-- Notification Subscription Reply Message: Reply to a Notification Subscription Request.
+-- Unsequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_reply_message = {}
 
 -- Size: Notification Subscription Reply Message
@@ -4698,12 +5004,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_subscription_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_subscription_reply_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4712,7 +5018,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_reply_message.diss
   end
 end
 
--- Server Unsequenced Message
+-- ***********************************************************************
+-- Server Unsequenced Message: The unsequenced (server to client) message carried by the packet,
+-- opaque bytes unless an application source dispatches it
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message = {}
 
 -- Dispatch: Server Unsequenced Message
@@ -4742,7 +5051,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message.dissect = functio
   return offset
 end
 
--- Server Unsequenced Data Packet
+-- ***********************************************************************
+-- Server Unsequenced Data Packet: The Unsequenced Data Packets sent by the server carry unsequenced
+-- messages from the server to the client. They are delivered on a best-effort basis and do not
+-- advance the sequence number
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_data_packet = {}
 
 -- Read runtime size of: Server Unsequenced Data Packet
@@ -4780,11 +5093,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_server_unsequenced_data_packet)
-    parent:set_len(size_of_server_unsequenced_data_packet)
+    tree.set_len(parent, size_of_server_unsequenced_data_packet)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4795,7 +5108,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_data_packet.dissect = fun
   end
 end
 
--- Opening Rotation Quote Spread Multiplier Notification Message
+-- ***********************************************************************
+-- Opening Rotation Quote Spread Multiplier Notification Message: Quote Spread Multiplier Message:
+-- sent once per underlying permitted on the port and whenever the effective multiplier changes
+-- intraday. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_notification_message = {}
 
 -- Size: Opening Rotation Quote Spread Multiplier Notification Message
@@ -4833,12 +5150,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.opening_rotation_quote_spread_multiplier_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.opening_rotation_quote_spread_multiplier_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4847,7 +5164,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_not
   end
 end
 
--- Complex Msar Notification Message
+-- ***********************************************************************
+-- Complex Msar Notification Message: Complex MSAR Execution Notification: the Complex MSAR Request
+-- has been executed or cancelled. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_notification_message = {}
 
 -- Size: Complex Msar Notification Message
@@ -4925,12 +5245,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4939,7 +5259,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_notification_message.dissect = 
   end
 end
 
--- Complex Msar Leg Notification Message
+-- ***********************************************************************
+-- Complex Msar Leg Notification Message: Leg-level information on the execution/out of an MSAR for
+-- a complex instrument. Precedes the corresponding Complex MSAR Notification. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message = {}
 
 -- Size: Complex Msar Leg Notification Message
@@ -5029,12 +5352,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_leg_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_leg_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5043,7 +5366,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message.dissec
   end
 end
 
--- Simple Msar Notification Message
+-- ***********************************************************************
+-- Simple Msar Notification Message: Execution Notification Message: the MSAR Request for a given
+-- simple instrument has been executed or cancelled. The Side field reflects the side being swept.
+-- Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_notification_message = {}
 
 -- Size: Simple Msar Notification Message
@@ -5117,12 +5444,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_msar_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_msar_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5131,7 +5458,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_notification_message.dissect = f
   end
 end
 
--- Complex Quote Leg Execution Notification Message
+-- ***********************************************************************
+-- Complex Quote Leg Execution Notification Message: Leg level execution of a quote in a complex
+-- instrument. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_message = {}
 
 -- Size: Complex Quote Leg Execution Notification Message
@@ -5209,12 +5539,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_leg_execution_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_leg_execution_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5223,7 +5553,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_mes
   end
 end
 
--- Complex Quote Execution Notification Message
+-- ***********************************************************************
+-- Complex Quote Execution Notification Message: Informs the participant that its quote for a given
+-- complex instrument has been executed. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message = {}
 
 -- Size: Complex Quote Execution Notification Message
@@ -5293,12 +5626,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_execution_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_execution_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5307,7 +5640,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message
   end
 end
 
--- Simple Quote Execution Notification Message
+-- ***********************************************************************
+-- Simple Quote Execution Notification Message: Informs the firm that its quote for a given simple
+-- instrument has been executed. Only sent if subscribed. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message = {}
 
 -- Size: Simple Quote Execution Notification Message
@@ -5377,12 +5713,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_execution_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_execution_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5391,7 +5727,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message.
   end
 end
 
--- Complex Instrument Trading Action Message
+-- ***********************************************************************
+-- Complex Instrument Trading Action Message: Relays changes in trading status for a complex
+-- strategy. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message = {}
 
 -- Size: Complex Instrument Trading Action Message
@@ -5429,12 +5768,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_instrument_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_instrument_trading_action_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5443,7 +5782,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message.di
   end
 end
 
--- Simple Instrument Trading Action Message
+-- ***********************************************************************
+-- Simple Instrument Trading Action Message: Relays changes in trading status for a simple
+-- instrument. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message = {}
 
 -- Size: Simple Instrument Trading Action Message
@@ -5481,12 +5823,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_instrument_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_instrument_trading_action_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5495,7 +5837,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message.dis
   end
 end
 
--- Complex Legs
+-- ***********************************************************************
+-- Complex Legs: Leg Definitions, Repeated Number Of Legs times
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs = {}
 
 -- Size: Complex Legs
@@ -5515,8 +5859,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs.fields = function(buffer, offse
 
   -- Implicit Complex Legs Index
   if complex_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_legs_index, complex_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_legs_index, complex_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Instrument Id: Integer
@@ -5535,12 +5879,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs.dissect = function(buffer, offset, packet, parent, complex_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_legs, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs.fields(buffer, offset, packet, parent, complex_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5549,7 +5893,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_legs.dissect = function(buffer, offs
   end
 end
 
--- Complex Instrument Directory Message
+-- ***********************************************************************
+-- Complex Instrument Directory Message: Sent when a new complex strategy is created for the first
+-- time. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_directory_message = {}
 
 -- Calculate size of: Complex Instrument Directory Message
@@ -5618,12 +5965,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_instrument_directory_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5632,7 +5979,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_instrument_directory_message.dissect
   end
 end
 
--- Simple Instrument Directory Message
+-- ***********************************************************************
+-- Simple Instrument Directory Message: Disseminated at the start of each trading day for all
+-- symbols trading on the system, and intra-day when attributes change. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_directory_message = {}
 
 -- Size: Simple Instrument Directory Message
@@ -5706,12 +6056,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_instrument_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_instrument_directory_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5720,7 +6070,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_instrument_directory_message.dissect 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signals a market or data feed handler event. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -5762,12 +6114,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5776,7 +6128,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.system_event_message.dissect = function(buff
   end
 end
 
--- Active Qp Self Replenishment Parameter Definition Notification Message
+-- ***********************************************************************
+-- Active Qp Self Replenishment Parameter Definition Notification Message: Optionally delivered
+-- contract limit on the badges configured for ActiveQP. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_definition_notification_message = {}
 
 -- Size: Active Qp Self Replenishment Parameter Definition Notification Message
@@ -5826,12 +6181,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_definition_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_parameter_definition_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_parameter_definition_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_definition_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_definition_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5840,7 +6195,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_defin
   end
 end
 
--- Mm Parameter Definition Notification Message
+-- ***********************************************************************
+-- Mm Parameter Definition Notification Message: Optionally delivered participant
+-- per-underlying/instrument type configuration settings. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message = {}
 
 -- Size: Mm Parameter Definition Notification Message
@@ -5910,12 +6268,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5924,7 +6282,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message
   end
 end
 
--- Underlying Permission Notification Message
+-- ***********************************************************************
+-- Underlying Permission Notification Message: Sent once per badge/underlying pair, typically right
+-- after the instrument directory messages, and intra-day when permissions change. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_permission_notification_message = {}
 
 -- Size: Underlying Permission Notification Message
@@ -5966,12 +6327,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_permission_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_permission_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_permission_notification_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_permission_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_permission_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5980,7 +6341,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_permission_notification_message.d
   end
 end
 
--- Complex Msar Reject Message
+-- ***********************************************************************
+-- Complex Msar Reject Message: The Complex MSAR Request is invalid and therefore rejected.
+-- Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_reject_message = {}
 
 -- Size: Complex Msar Reject Message
@@ -6014,12 +6378,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_reject_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6028,7 +6392,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_reject_message.dissect = functi
   end
 end
 
--- Complex Msar Accept Message
+-- ***********************************************************************
+-- Complex Msar Accept Message: The Complex MSAR Request was accepted by the matching engine.
+-- Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_accept_message = {}
 
 -- Size: Complex Msar Accept Message
@@ -6094,12 +6461,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_accept_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_accept_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_accept_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_accept_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_accept_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6108,7 +6475,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_accept_message.dissect = functi
   end
 end
 
--- Msar Reject Message
+-- ***********************************************************************
+-- Msar Reject Message: The MSAR Request is invalid and therefore rejected. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_reject_message = {}
 
 -- Size: Msar Reject Message
@@ -6142,12 +6511,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_reject_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6156,7 +6525,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.msar_reject_message.dissect = function(buffe
   end
 end
 
--- Msar Accept Message
+-- ***********************************************************************
+-- Msar Accept Message: The MSAR Request was accepted by the matching engine. Sequenced.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_accept_message = {}
 
 -- Size: Msar Accept Message
@@ -6210,12 +6581,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_accept_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_accept_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_accept_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_accept_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_accept_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6224,7 +6595,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.msar_accept_message.dissect = function(buffe
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -6260,7 +6634,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message.dissect = function(buffer,
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -6299,8 +6677,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.fields = function(buff
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -6312,8 +6690,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.fields = function(buff
         nasdaq_gemxoptions_quoting_sqf_v9_0.stream_occurrence = nasdaq_gemxoptions_quoting_sqf_v9_0.stream_occurrence + 1
         local value = memo[nasdaq_gemxoptions_quoting_sqf_v9_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -6335,11 +6713,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6350,7 +6728,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_data_packet.dissect = function(buf
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -6376,12 +6757,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6390,7 +6771,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.login_rejected_packet.dissect = function(buf
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -6427,12 +6811,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6441,7 +6825,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.login_accepted_packet.dissect = function(buf
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -6480,12 +6867,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6494,7 +6881,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.debug_packet.dissect = function(buffer, offs
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -6518,7 +6907,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_payload.dissect = function(buffer, of
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -6548,12 +6939,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6562,7 +6953,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_header.dissect = function(buff
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -6595,16 +6988,16 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_soup_bin_tcp_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_gemxoptions_quoting_sqf_v9_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6641,7 +7034,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Sqf Packet sent by the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6693,7 +7088,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet.dissect = function(buffer, pac
   return index
 end
 
--- Logout Request Packet
+-- ***********************************************************************
+-- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.logout_request_packet = {}
 
 -- Display: Logout Request Packet
@@ -6710,7 +7108,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.logout_request_packet.dissect = function(buf
   return offset
 end
 
--- Client Heartbeat Packet
+-- ***********************************************************************
+-- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_heartbeat_packet = {}
 
 -- Display: Client Heartbeat Packet
@@ -6727,7 +7128,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_heartbeat_packet.dissect = function(b
   return offset
 end
 
--- Complex Msar Request Message
+-- ***********************************************************************
+-- Complex Msar Request Message: MSAR request for a complex instrument. Price cannot be negative;
+-- the Debit/Credit indicator gives the sign.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_request_message = {}
 
 -- Size: Complex Msar Request Message
@@ -6797,12 +7201,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_msar_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6811,7 +7215,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_msar_request_message.dissect = funct
   end
 end
 
--- Simple Msar Request Message
+-- ***********************************************************************
+-- Simple Msar Request Message: SQF Market Sweep and Auction Response (MSAR) request for a simple
+-- instrument. A size of zero cancels a prior auction response for the same instrument/price/side.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_request_message = {}
 
 -- Size: Simple Msar Request Message
@@ -6865,12 +7272,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_msar_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_msar_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6879,7 +7286,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_msar_request_message.dissect = functi
   end
 end
 
--- Active Qp Self Replenishment Request Reentry Message
+-- ***********************************************************************
+-- Active Qp Self Replenishment Request Reentry Message: ActiveQP/Self-Replenishment Request/Reentry
+-- Message: partial replenishment (removes a number of contracts from the Active QP counter) or full
+-- replenishment/reentry (value 0).
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_message = {}
 
 -- Size: Active Qp Self Replenishment Request Reentry Message
@@ -6917,12 +7328,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_request_reentry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_request_reentry_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6931,7 +7342,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry
   end
 end
 
--- Market Reentry Request Message
+-- ***********************************************************************
+-- Market Reentry Request Message: Market Reentry Message: resets risk protection previously
+-- triggered by a Rapid Fire/Curtailment event or a user Purge request.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_request_message = {}
 
 -- Size: Market Reentry Request Message
@@ -6969,12 +7383,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.market_reentry_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6983,7 +7397,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.market_reentry_request_message.dissect = fun
   end
 end
 
--- Underlying Purge Request Message
+-- ***********************************************************************
+-- Underlying Purge Request Message: Underlying Purge Message including SentTimestamp: pulls all
+-- quotes for all options contracts of the specified underlying and inhibits new quotes until
+-- reentry.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_request_message = {}
 
 -- Size: Underlying Purge Request Message
@@ -7025,12 +7443,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.underlying_purge_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7039,7 +7457,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.underlying_purge_request_message.dissect = f
   end
 end
 
--- Complex Quotes
+-- ***********************************************************************
+-- Complex Quotes: Quotes of a Complex Quote Block
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes = {}
 
 -- Size: Complex Quotes
@@ -7065,8 +7485,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes.fields = function(buffer, off
 
   -- Implicit Complex Quotes Index
   if complex_quotes_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quotes_index, complex_quotes_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quotes_index, complex_quotes_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Id: Integer
@@ -7107,12 +7527,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes.dissect = function(buffer, offset, packet, parent, complex_quotes_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quotes, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quotes, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes.fields(buffer, offset, packet, parent, complex_quotes_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7121,7 +7541,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quotes.dissect = function(buffer, of
   end
 end
 
--- Complex Quote Block Detailed Message
+-- ***********************************************************************
+-- Complex Quote Block Detailed Message: Complex Quote Block including SentTimestamp, results in a
+-- Detailed Quote Block Reply (Qs).
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message = {}
 
 -- Calculate size of: Complex Quote Block Detailed Message
@@ -7176,12 +7599,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_block_detailed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_block_detailed_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7190,7 +7613,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message.dissect
   end
 end
 
--- Complex Quote Block Message
+-- ***********************************************************************
+-- Complex Quote Block Message: Complex Quote Block including SentTimestamp, results in a regular
+-- Quote Block Reply (QS). Bid/Ask prices for complex instruments can be zero or negative.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_message = {}
 
 -- Calculate size of: Complex Quote Block Message
@@ -7245,12 +7671,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_block_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.complex_quote_block_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7259,7 +7685,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.complex_quote_block_message.dissect = functi
   end
 end
 
--- Simple Quotes Long Form
+-- ***********************************************************************
+-- Simple Quotes Long Form: Quotes of a Simple Quote Block (long form)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form = {}
 
 -- Size: Simple Quotes Long Form
@@ -7283,8 +7711,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form.fields = function(bu
 
   -- Implicit Simple Quotes Long Form Index
   if simple_quotes_long_form_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_long_form_index, simple_quotes_long_form_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_long_form_index, simple_quotes_long_form_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Id: Integer
@@ -7315,12 +7743,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form.dissect = function(buffer, offset, packet, parent, simple_quotes_long_form_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_long_form, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_long_form, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form.fields(buffer, offset, packet, parent, simple_quotes_long_form_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7329,7 +7757,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes_long_form.dissect = function(b
   end
 end
 
--- Simple Quote Block Long Form Detailed Message
+-- ***********************************************************************
+-- Simple Quote Block Long Form Detailed Message: Simple Quote Block (long form) including
+-- SentTimestamp, results in a Detailed Quote Block Reply (Qs).
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_message = {}
 
 -- Calculate size of: Simple Quote Block Long Form Detailed Message
@@ -7384,12 +7815,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_long_form_detailed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_long_form_detailed_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7398,7 +7829,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_messag
   end
 end
 
--- Simple Quote Block Long Form Message
+-- ***********************************************************************
+-- Simple Quote Block Long Form Message: Simple Quote Block (long form) including SentTimestamp,
+-- results in a regular Quote Block Reply (QS). Adds a per quote QuoteID.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message = {}
 
 -- Calculate size of: Simple Quote Block Long Form Message
@@ -7453,12 +7887,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_long_form_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7467,7 +7901,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message.dissect
   end
 end
 
--- Simple Quotes
+-- ***********************************************************************
+-- Simple Quotes: Quotes of a Simple Quote Block (short form)
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes = {}
 
 -- Size: Simple Quotes
@@ -7490,8 +7926,8 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes.fields = function(buffer, offs
 
   -- Implicit Simple Quotes Index
   if simple_quotes_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_index, simple_quotes_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes_index, simple_quotes_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: Integer
@@ -7519,12 +7955,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes.dissect = function(buffer, offset, packet, parent, simple_quotes_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quotes, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes.fields(buffer, offset, packet, parent, simple_quotes_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7533,7 +7969,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quotes.dissect = function(buffer, off
   end
 end
 
--- Simple Quote Block Short Form Detailed Message
+-- ***********************************************************************
+-- Simple Quote Block Short Form Detailed Message: Simple Quote Block (short form) including
+-- SentTimestamp, results in a Detailed Quote Block Reply (Qs).
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_message = {}
 
 -- Calculate size of: Simple Quote Block Short Form Detailed Message
@@ -7588,12 +8027,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_short_form_detailed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_short_form_detailed_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7602,7 +8041,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_messa
   end
 end
 
--- Simple Quote Block Short Form Message
+-- ***********************************************************************
+-- Simple Quote Block Short Form Message: Simple Quote Block (short form) including SentTimestamp,
+-- results in a regular Quote Block Reply (QS). Up to 200 quotes for simple instruments; the
+-- MessageID identifies the whole block.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message = {}
 
 -- Calculate size of: Simple Quote Block Short Form Message
@@ -7657,12 +8100,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.simple_quote_block_short_form_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7671,7 +8114,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message.dissec
   end
 end
 
--- Active Qp Self Replenishment Set Limit Message
+-- ***********************************************************************
+-- Active Qp Self Replenishment Set Limit Message: ActiveQP/Self-Replenishment Set Limit Message:
+-- sets the contract limit for self-replenishment purge.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_message = {}
 
 -- Size: Active Qp Self Replenishment Set Limit Message
@@ -7709,12 +8155,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_set_limit_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_qp_self_replenishment_set_limit_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7723,7 +8169,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_messa
   end
 end
 
--- Mm Parameter Definition Request Message
+-- ***********************************************************************
+-- Mm Parameter Definition Request Message: Sets the Rapid Fire/Curtailment parameters (CumQty,
+-- Percentage, Delta, Vega and Interval) per underlying and instrument type. Rejected if the badge
+-- is configured for ActiveQP.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message = {}
 
 -- Size: Mm Parameter Definition Request Message
@@ -7789,12 +8239,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mm_parameter_definition_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7803,7 +8253,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message.diss
   end
 end
 
--- Add Complex Instrument Request Message
+-- ***********************************************************************
+-- Add Complex Instrument Request Message: Defines a new complex instrument. A valid request results
+-- in an Add Complex Instrument Reply with Status Code space and a Complex Instrument Directory
+-- message.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_request_message = {}
 
 -- Calculate size of: Add Complex Instrument Request Message
@@ -7858,12 +8312,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.add_complex_instrument_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.add_complex_instrument_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7872,7 +8326,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.add_complex_instrument_request_message.disse
   end
 end
 
--- Notification Subscription Request Message
+-- ***********************************************************************
+-- Notification Subscription Request Message: Modifies the set of optional notification types
+-- delivered on the current session.
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_request_message = {}
 
 -- Size: Notification Subscription Request Message
@@ -7906,12 +8363,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_subscription_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_subscription_request_message, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7920,7 +8377,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.notification_subscription_request_message.di
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -7952,7 +8412,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message.dissect = function(buffe
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -7990,11 +8453,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_data_packet.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8005,7 +8468,10 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_data_packet.dissect = function(b
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -8047,12 +8513,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8061,7 +8527,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.login_request_packet.dissect = function(buff
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -8083,7 +8551,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_payload.dissect = function(buffer, of
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -8113,12 +8583,12 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8127,7 +8597,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_header.dissect = function(buff
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -8160,16 +8632,16 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_soup_bin_tcp_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_gemxoptions_quoting_sqf_v9_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_gemxoptions_quoting_sqf_v9_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8206,7 +8678,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Sqf Packet sent by the client
+
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -8354,12 +8828,12 @@ function omi_nasdaq_gemxoptions_quoting_sqf_v9_0.dissector(buffer, packet, paren
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0, buffer(), omi_nasdaq_gemxoptions_quoting_sqf_v9_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0, buffer(), omi_nasdaq_gemxoptions_quoting_sqf_v9_0.description, "("..buffer:len().." Bytes)")
     return nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0, buffer(), omi_nasdaq_gemxoptions_quoting_sqf_v9_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_gemxoptions_quoting_sqf_v9_0, buffer(), omi_nasdaq_gemxoptions_quoting_sqf_v9_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -192,6 +192,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -208,7 +222,9 @@ end
 -- Iex IexOptions MarketData Sbe 1.03 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- As Of Sequence Number
+
 iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number = {}
 
 -- Size: As Of Sequence Number
@@ -229,12 +245,14 @@ iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.dissect = function(buf
   local value = iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.as_of_sequence_number, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.as_of_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Customer Size
+
 iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size = {}
 
 -- Size: Ask Customer Size
@@ -255,12 +273,14 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.dissect = function(buffer,
   local value = iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_customer_size, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_customer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price
+
 iex_iexoptions_marketdata_sbe_v1_03.ask_price = {}
 
 -- Size: Ask Price
@@ -287,12 +307,14 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_price.dissect = function(buffer, offset,
   local value = iex_iexoptions_marketdata_sbe_v1_03.ask_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Size
+
 iex_iexoptions_marketdata_sbe_v1_03.ask_size = {}
 
 -- Size: Ask Size
@@ -313,12 +335,14 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_size.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.ask_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_size, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Summary Type
+
 iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type = {}
 
 -- Size: Auction Summary Type
@@ -344,12 +368,14 @@ iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.dissect = function(buff
   local value = iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.auction_summary_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.auction_summary_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Begin Sequence
+
 iex_iexoptions_marketdata_sbe_v1_03.begin_sequence = {}
 
 -- Size: Begin Sequence
@@ -370,12 +396,14 @@ iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.dissect = function(buffer, of
   local value = iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.begin_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.begin_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Customer Size
+
 iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size = {}
 
 -- Size: Bid Customer Size
@@ -396,12 +424,14 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.dissect = function(buffer,
   local value = iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_customer_size, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_customer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 iex_iexoptions_marketdata_sbe_v1_03.bid_price = {}
 
 -- Size: Bid Price
@@ -428,12 +458,14 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_price.dissect = function(buffer, offset,
   local value = iex_iexoptions_marketdata_sbe_v1_03.bid_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 iex_iexoptions_marketdata_sbe_v1_03.bid_size = {}
 
 -- Size: Bid Size
@@ -454,12 +486,14 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_size.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.bid_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_size, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the message root before repeating groups or variable-length fields
+
 iex_iexoptions_marketdata_sbe_v1_03.block_length = {}
 
 -- Size: Block Length
@@ -480,12 +514,14 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length.dissect = function(buffer, offs
   local value = iex_iexoptions_marketdata_sbe_v1_03.block_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 iex_iexoptions_marketdata_sbe_v1_03.block_length_short = {}
 
 -- Size: Block Length Short
@@ -506,12 +542,14 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length_short.dissect = function(buffer
   local value = iex_iexoptions_marketdata_sbe_v1_03.block_length_short.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Capacity
+
 iex_iexoptions_marketdata_sbe_v1_03.capacity = {}
 
 -- Size: Capacity
@@ -542,12 +580,14 @@ iex_iexoptions_marketdata_sbe_v1_03.capacity.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.capacity.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.capacity, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Channel Id
+
 iex_iexoptions_marketdata_sbe_v1_03.channel_id = {}
 
 -- Size: Channel Id
@@ -568,12 +608,14 @@ iex_iexoptions_marketdata_sbe_v1_03.channel_id.dissect = function(buffer, offset
   local value = iex_iexoptions_marketdata_sbe_v1_03.channel_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.channel_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Close Indicator
+
 iex_iexoptions_marketdata_sbe_v1_03.close_indicator = {}
 
 -- Size: Close Indicator
@@ -599,12 +641,14 @@ iex_iexoptions_marketdata_sbe_v1_03.close_indicator.dissect = function(buffer, o
   local value = iex_iexoptions_marketdata_sbe_v1_03.close_indicator.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.close_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.close_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Only Series
+
 iex_iexoptions_marketdata_sbe_v1_03.closing_only_series = {}
 
 -- Size: Closing Only Series
@@ -630,12 +674,14 @@ iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.dissect = function(buffe
   local value = iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.closing_only_series, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.closing_only_series, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contracts
+
 iex_iexoptions_marketdata_sbe_v1_03.contracts = {}
 
 -- Size: Contracts
@@ -656,12 +702,14 @@ iex_iexoptions_marketdata_sbe_v1_03.contracts.dissect = function(buffer, offset,
   local value = iex_iexoptions_marketdata_sbe_v1_03.contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.contracts, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.contracts, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Current Packet Number
+
 iex_iexoptions_marketdata_sbe_v1_03.current_packet_number = {}
 
 -- Size: Current Packet Number
@@ -682,12 +730,14 @@ iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.dissect = function(buf
   local value = iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.current_packet_number, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.current_packet_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Customer Indicator
+
 iex_iexoptions_marketdata_sbe_v1_03.customer_indicator = {}
 
 -- Size: Customer Indicator
@@ -713,12 +763,14 @@ iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.dissect = function(buffer
   local value = iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.customer_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.customer_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Sequence
+
 iex_iexoptions_marketdata_sbe_v1_03.end_sequence = {}
 
 -- Size: End Sequence
@@ -739,12 +791,14 @@ iex_iexoptions_marketdata_sbe_v1_03.end_sequence.dissect = function(buffer, offs
   local value = iex_iexoptions_marketdata_sbe_v1_03.end_sequence.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.end_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.end_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.end_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event End Offset
+
 iex_iexoptions_marketdata_sbe_v1_03.event_end_offset = {}
 
 -- Size: Event End Offset
@@ -765,12 +819,14 @@ iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.dissect = function(buffer, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_end_offset, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_end_offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Id
+
 iex_iexoptions_marketdata_sbe_v1_03.event_id = {}
 
 -- Size: Event Id
@@ -791,12 +847,14 @@ iex_iexoptions_marketdata_sbe_v1_03.event_id.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.event_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Code
+
 iex_iexoptions_marketdata_sbe_v1_03.exchange_code = {}
 
 -- Size: Exchange Code
@@ -827,12 +885,14 @@ iex_iexoptions_marketdata_sbe_v1_03.exchange_code.dissect = function(buffer, off
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Executed Contracts
+
 iex_iexoptions_marketdata_sbe_v1_03.executed_contracts = {}
 
 -- Size: Executed Contracts
@@ -853,12 +913,14 @@ iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.dissect = function(buffer
   local value = iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.executed_contracts, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.executed_contracts, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Feed
+
 iex_iexoptions_marketdata_sbe_v1_03.feed = {}
 
 -- Size: Feed
@@ -884,12 +946,14 @@ iex_iexoptions_marketdata_sbe_v1_03.feed.dissect = function(buffer, offset, pack
   local value = iex_iexoptions_marketdata_sbe_v1_03.feed.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.feed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.feed, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.feed, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Id
+
 iex_iexoptions_marketdata_sbe_v1_03.instrument_id = {}
 
 -- Size: Instrument Id
@@ -910,12 +974,14 @@ iex_iexoptions_marketdata_sbe_v1_03.instrument_id.dissect = function(buffer, off
   local value = iex_iexoptions_marketdata_sbe_v1_03.instrument_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidity Event Type
+
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type = {}
 
 -- Size: Liquidity Event Type
@@ -940,12 +1006,14 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.dissect = function(buff
   local value = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logon Id
+
 iex_iexoptions_marketdata_sbe_v1_03.logon_id = {}
 
 -- Size: Logon Id
@@ -979,12 +1047,14 @@ iex_iexoptions_marketdata_sbe_v1_03.logon_id.dissect = function(buffer, offset, 
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.logon_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.logon_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.logon_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 iex_iexoptions_marketdata_sbe_v1_03.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1017,12 +1087,14 @@ iex_iexoptions_marketdata_sbe_v1_03.maturity_date.dissect = function(buffer, off
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Data
+
 iex_iexoptions_marketdata_sbe_v1_03.message_data = {}
 
 -- Display: Message Data
@@ -1036,12 +1108,14 @@ iex_iexoptions_marketdata_sbe_v1_03.message_data.dissect = function(buffer, offs
   local value = range:bytes():tohex(false, " ")
   local display = iex_iexoptions_marketdata_sbe_v1_03.message_data.display(value, packet, parent, size)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_data, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_data, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Message Length
+
 iex_iexoptions_marketdata_sbe_v1_03.message_length = {}
 
 -- Size: Message Length
@@ -1062,12 +1136,14 @@ iex_iexoptions_marketdata_sbe_v1_03.message_length.dissect = function(buffer, of
   local value = iex_iexoptions_marketdata_sbe_v1_03.message_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mod Flag
+
 iex_iexoptions_marketdata_sbe_v1_03.mod_flag = {}
 
 -- Size: Mod Flag
@@ -1093,12 +1169,14 @@ iex_iexoptions_marketdata_sbe_v1_03.mod_flag.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.mod_flag.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.mod_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mod_flag, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mod_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mpv Group
+
 iex_iexoptions_marketdata_sbe_v1_03.mpv_group = {}
 
 -- Size: Mpv Group
@@ -1125,12 +1203,14 @@ iex_iexoptions_marketdata_sbe_v1_03.mpv_group.dissect = function(buffer, offset,
   local value = iex_iexoptions_marketdata_sbe_v1_03.mpv_group.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.mpv_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mpv_group, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mpv_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 iex_iexoptions_marketdata_sbe_v1_03.num_in_group = {}
 
 -- Size: Num In Group
@@ -1151,12 +1231,14 @@ iex_iexoptions_marketdata_sbe_v1_03.num_in_group.dissect = function(buffer, offs
   local value = iex_iexoptions_marketdata_sbe_v1_03.num_in_group.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 iex_iexoptions_marketdata_sbe_v1_03.option_type = {}
 
 -- Size: Option Type
@@ -1182,12 +1264,14 @@ iex_iexoptions_marketdata_sbe_v1_03.option_type.dissect = function(buffer, offse
   local value = iex_iexoptions_marketdata_sbe_v1_03.option_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.option_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 iex_iexoptions_marketdata_sbe_v1_03.order_id = {}
 
 -- Size: Order Id
@@ -1208,12 +1292,14 @@ iex_iexoptions_marketdata_sbe_v1_03.order_id.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.order_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.order_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Trade Id
+
 iex_iexoptions_marketdata_sbe_v1_03.original_trade_id = {}
 
 -- Size: Original Trade Id
@@ -1234,12 +1320,14 @@ iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.dissect = function(buffer,
   local value = iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.original_trade_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.original_trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orp Enablement
+
 iex_iexoptions_marketdata_sbe_v1_03.orp_enablement = {}
 
 -- Size: Orp Enablement
@@ -1265,12 +1353,14 @@ iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.dissect = function(buffer, of
   local value = iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.orp_enablement, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.orp_enablement, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Osi Symbol
+
 iex_iexoptions_marketdata_sbe_v1_03.osi_symbol = {}
 
 -- Size: Osi Symbol
@@ -1304,12 +1394,14 @@ iex_iexoptions_marketdata_sbe_v1_03.osi_symbol.dissect = function(buffer, offset
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.osi_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.osi_symbol, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.osi_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Total packet length in bytes including this field
+
 iex_iexoptions_marketdata_sbe_v1_03.packet_length = {}
 
 -- Size: Packet Length
@@ -1330,12 +1422,14 @@ iex_iexoptions_marketdata_sbe_v1_03.packet_length.dissect = function(buffer, off
   local value = iex_iexoptions_marketdata_sbe_v1_03.packet_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.packet_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Participant Id
+
 iex_iexoptions_marketdata_sbe_v1_03.participant_id = {}
 
 -- Size: Participant Id
@@ -1369,12 +1463,14 @@ iex_iexoptions_marketdata_sbe_v1_03.participant_id.dissect = function(buffer, of
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.participant_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 iex_iexoptions_marketdata_sbe_v1_03.price = {}
 
 -- Size: Price
@@ -1401,12 +1497,14 @@ iex_iexoptions_marketdata_sbe_v1_03.price.dissect = function(buffer, offset, pac
   local value = iex_iexoptions_marketdata_sbe_v1_03.price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Relief Multiplier
+
 iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier = {}
 
 -- Size: Quote Relief Multiplier
@@ -1427,12 +1525,14 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.dissect = function(b
   local value = iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_relief_multiplier, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_relief_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Remaining Contracts
+
 iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts = {}
 
 -- Size: Remaining Contracts
@@ -1453,12 +1553,14 @@ iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.dissect = function(buffe
   local value = iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.remaining_contracts, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.remaining_contracts, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Id
+
 iex_iexoptions_marketdata_sbe_v1_03.request_id = {}
 
 -- Size: Request Id
@@ -1479,12 +1581,15 @@ iex_iexoptions_marketdata_sbe_v1_03.request_id.dissect = function(buffer, offset
   local value = iex_iexoptions_marketdata_sbe_v1_03.request_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.request_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message (10000 market data, 20000 session,
+-- 20001 order entry business)
+
 iex_iexoptions_marketdata_sbe_v1_03.schema_id = {}
 
 -- Size: Schema Id
@@ -1509,12 +1614,14 @@ iex_iexoptions_marketdata_sbe_v1_03.schema_id.dissect = function(buffer, offset,
   local value = iex_iexoptions_marketdata_sbe_v1_03.schema_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.schema_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence Number
+
 iex_iexoptions_marketdata_sbe_v1_03.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1535,12 +1642,14 @@ iex_iexoptions_marketdata_sbe_v1_03.sequence_number.dissect = function(buffer, o
   local value = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 iex_iexoptions_marketdata_sbe_v1_03.side = {}
 
 -- Size: Side
@@ -1566,12 +1675,14 @@ iex_iexoptions_marketdata_sbe_v1_03.side.dissect = function(buffer, offset, pack
   local value = iex_iexoptions_marketdata_sbe_v1_03.side.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.side, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Snapshot Id
+
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_id = {}
 
 -- Size: Snapshot Id
@@ -1592,12 +1703,14 @@ iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.dissect = function(buffer, offse
   local value = iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_id, range, value, display)
 
   return offset + length, value
 end
 
--- Status Retransmission Status Type
+-- ***********************************************************************
+-- Status Retransmission Status Type: status
+
 iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type = {}
 
 -- Size: Status Retransmission Status Type
@@ -1634,12 +1747,14 @@ iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.dissect = 
   local value = iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_retransmission_status_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_retransmission_status_type, range, value, display)
 
   return offset + length, value
 end
 
--- Status Status Type
+-- ***********************************************************************
+-- Status Status Type: status
+
 iex_iexoptions_marketdata_sbe_v1_03.status_status_type = {}
 
 -- Size: Status Status Type
@@ -1665,12 +1780,14 @@ iex_iexoptions_marketdata_sbe_v1_03.status_status_type.dissect = function(buffer
   local value = iex_iexoptions_marketdata_sbe_v1_03.status_status_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.status_status_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_status_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_status_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 iex_iexoptions_marketdata_sbe_v1_03.strike_price = {}
 
 -- Size: Strike Price
@@ -1697,12 +1814,14 @@ iex_iexoptions_marketdata_sbe_v1_03.strike_price.dissect = function(buffer, offs
   local value = iex_iexoptions_marketdata_sbe_v1_03.strike_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.strike_price, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 iex_iexoptions_marketdata_sbe_v1_03.template_id = {}
 
 -- Size: Template Id
@@ -1754,12 +1873,14 @@ iex_iexoptions_marketdata_sbe_v1_03.template_id.dissect = function(buffer, offse
   local value = iex_iexoptions_marketdata_sbe_v1_03.template_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.template_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time
+
 iex_iexoptions_marketdata_sbe_v1_03.time = {}
 
 -- Size: Time
@@ -1780,12 +1901,14 @@ iex_iexoptions_marketdata_sbe_v1_03.time.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Packet Count
+
 iex_iexoptions_marketdata_sbe_v1_03.total_packet_count = {}
 
 -- Size: Total Packet Count
@@ -1806,12 +1929,14 @@ iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.dissect = function(buffer
   local value = iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.total_packet_count, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.total_packet_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Condition
+
 iex_iexoptions_marketdata_sbe_v1_03.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1842,12 +1967,14 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_condition.dissect = function(buffer, o
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 iex_iexoptions_marketdata_sbe_v1_03.trade_id = {}
 
 -- Size: Trade Id
@@ -1868,12 +1995,14 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_id.dissect = function(buffer, offset, 
   local value = iex_iexoptions_marketdata_sbe_v1_03.trade_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Ring
+
 iex_iexoptions_marketdata_sbe_v1_03.trading_ring = {}
 
 -- Size: Trading Ring
@@ -1894,12 +2023,14 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_ring.dissect = function(buffer, offs
   local value = iex_iexoptions_marketdata_sbe_v1_03.trading_ring.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trading_ring.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_ring, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_ring, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 iex_iexoptions_marketdata_sbe_v1_03.trading_status = {}
 
 -- Size: Trading Status
@@ -1930,12 +2061,14 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_status.dissect = function(buffer, of
   local value = iex_iexoptions_marketdata_sbe_v1_03.trading_status.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Id
+
 iex_iexoptions_marketdata_sbe_v1_03.underlying_id = {}
 
 -- Size: Underlying Id
@@ -1956,12 +2089,14 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_id.dissect = function(buffer, off
   local value = iex_iexoptions_marketdata_sbe_v1_03.underlying_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol
+
 iex_iexoptions_marketdata_sbe_v1_03.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1995,12 +2130,14 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_symbol.dissect = function(buffer,
 
   local display = iex_iexoptions_marketdata_sbe_v1_03.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 iex_iexoptions_marketdata_sbe_v1_03.version = {}
 
 -- Size: Version
@@ -2025,7 +2162,7 @@ iex_iexoptions_marketdata_sbe_v1_03.version.dissect = function(buffer, offset, p
   local value = iex_iexoptions_marketdata_sbe_v1_03.version.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2035,7 +2172,9 @@ end
 -- Dissect Iex IexOptions MarketData Sbe 1.03
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Snapshot Header Message
+
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message = {}
 
 -- Size: Snapshot Header Message
@@ -2073,12 +2212,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_header_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2087,7 +2226,9 @@ iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Retransmission Response Message
+
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message = {}
 
 -- Size: Retransmission Response Message
@@ -2129,12 +2270,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.retransmission_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.retransmission_response_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2143,7 +2284,9 @@ iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Retransmission Request Message
+
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -2189,12 +2332,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.retransmission_request_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2203,7 +2346,9 @@ iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Client Heartbeat Message
+
 iex_iexoptions_marketdata_sbe_v1_03.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -2220,7 +2365,9 @@ iex_iexoptions_marketdata_sbe_v1_03.client_heartbeat_message.dissect = function(
   return offset
 end
 
+-- ***********************************************************************
 -- Server Heartbeat Message
+
 iex_iexoptions_marketdata_sbe_v1_03.server_heartbeat_message = {}
 
 -- Display: Server Heartbeat Message
@@ -2237,7 +2384,9 @@ iex_iexoptions_marketdata_sbe_v1_03.server_heartbeat_message.dissect = function(
   return offset
 end
 
+-- ***********************************************************************
 -- Session Shutdown Message
+
 iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message = {}
 
 -- Size: Session Shutdown Message
@@ -2267,12 +2416,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.session_shutdown_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.session_shutdown_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2281,7 +2430,9 @@ iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message.dissect = function(
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: message data struct
+
 iex_iexoptions_marketdata_sbe_v1_03.message = {}
 
 -- Calculate size of: Message
@@ -2331,12 +2482,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2345,7 +2496,9 @@ iex_iexoptions_marketdata_sbe_v1_03.message.dissect = function(buffer, offset, p
   end
 end
 
--- Sequenced Packet Message Messages Group
+-- ***********************************************************************
+-- Sequenced Packet Message Messages Group: messages
+
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group = {}
 
 -- Calculate size of: Sequenced Packet Message Messages Group
@@ -2368,8 +2521,8 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fiel
 
   -- Implicit Sequenced Packet Message Messages Group Index
   if sequenced_packet_message_messages_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group_index, sequenced_packet_message_messages_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group_index, sequenced_packet_message_messages_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Message: Struct of 2 fields
@@ -2382,12 +2535,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.dissect = function(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fields(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2396,7 +2549,9 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.diss
   end
 end
 
+-- ***********************************************************************
 -- Message List Group Encoding
+
 iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding = {}
 
 -- Size: Message List Group Encoding
@@ -2426,12 +2581,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_list_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_list_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2440,7 +2595,9 @@ iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.dissect = functi
   end
 end
 
--- Sequenced Packet Message Messages Groups
+-- ***********************************************************************
+-- Sequenced Packet Message Messages Groups: messages Block
+
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups = {}
 
 -- Calculate size of: Sequenced Packet Message Messages Groups
@@ -2484,12 +2641,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_groups, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2498,7 +2655,9 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.dis
   end
 end
 
+-- ***********************************************************************
 -- Sequenced Packet Message
+
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message = {}
 
 -- Calculate size of: Sequenced Packet Message
@@ -2539,12 +2698,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2553,7 +2712,9 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -2583,12 +2744,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.heartbeat_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2597,7 +2758,9 @@ iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Tops Trade Break Message
+
 iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message = {}
 
 -- Size: Tops Trade Break Message
@@ -2635,12 +2798,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.tops_trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.tops_trade_break_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2649,7 +2812,9 @@ iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Trade Correction Message
+
 iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -2699,12 +2864,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_correction_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2713,7 +2878,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Trade Message
+
 iex_iexoptions_marketdata_sbe_v1_03.trade_message = {}
 
 -- Size: Trade Message
@@ -2759,12 +2926,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2773,7 +2940,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_message.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Quote Update Customer Interest Message
+
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message = {}
 
 -- Size: Quote Update Customer Interest Message
@@ -2831,12 +3000,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_update_customer_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_update_customer_interest_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2845,7 +3014,9 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Quote Update No Customer Interest Message
+
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message = {}
 
 -- Size: Quote Update No Customer Interest Message
@@ -2895,12 +3066,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_update_no_customer_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_update_no_customer_interest_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2909,7 +3080,9 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message.di
   end
 end
 
+-- ***********************************************************************
 -- Deep Trade Break Message
+
 iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message = {}
 
 -- Size: Deep Trade Break Message
@@ -2943,12 +3116,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.deep_trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.deep_trade_break_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2957,7 +3130,9 @@ iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Order Execution Message
+
 iex_iexoptions_marketdata_sbe_v1_03.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -3011,12 +3186,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.order_execution_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3025,7 +3200,9 @@ iex_iexoptions_marketdata_sbe_v1_03.order_execution_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Delete Order Message
+
 iex_iexoptions_marketdata_sbe_v1_03.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -3059,12 +3236,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.delete_order_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3073,7 +3250,9 @@ iex_iexoptions_marketdata_sbe_v1_03.delete_order_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Message
+
 iex_iexoptions_marketdata_sbe_v1_03.modify_order_message = {}
 
 -- Size: Modify Order Message
@@ -3119,12 +3298,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.modify_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.modify_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.modify_order_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.modify_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.modify_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3133,7 +3312,9 @@ iex_iexoptions_marketdata_sbe_v1_03.modify_order_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Add Order Customer Message
+
 iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message = {}
 
 -- Size: Add Order Customer Message
@@ -3183,12 +3364,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.add_order_customer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.add_order_customer_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3197,7 +3378,9 @@ iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Add Order Non Customer Message
+
 iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message = {}
 
 -- Size: Add Order Non Customer Message
@@ -3243,12 +3426,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.add_order_non_customer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.add_order_non_customer_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3257,7 +3440,9 @@ iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Liquidity Event Cancel Message
+
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message = {}
 
 -- Size: Liquidity Event Cancel Message
@@ -3291,12 +3476,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_cancel_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3305,7 +3490,9 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Liquidity Event Execution Message
+
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message = {}
 
 -- Size: Liquidity Event Execution Message
@@ -3351,12 +3538,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_execution_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3365,7 +3552,9 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Liquidity Event Notification Message
+
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message = {}
 
 -- Size: Liquidity Event Notification Message
@@ -3427,12 +3616,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_notification_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3441,7 +3630,9 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Options Auction Width Update Message
+
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message = {}
 
 -- Size: Options Auction Width Update Message
@@ -3475,12 +3666,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.options_auction_width_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.options_auction_width_update_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3489,7 +3680,9 @@ iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Options Auction Summary Message
+
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message = {}
 
 -- Size: Options Auction Summary Message
@@ -3531,12 +3724,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.options_auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.options_auction_summary_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3545,7 +3738,9 @@ iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Trading Status Message
+
 iex_iexoptions_marketdata_sbe_v1_03.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -3579,12 +3774,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_status_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3593,7 +3788,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_status_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Instrument Clear Message
+
 iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message = {}
 
 -- Size: Instrument Clear Message
@@ -3623,12 +3820,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.instrument_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.instrument_clear_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3637,7 +3834,9 @@ iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Symbol Mapping Message
+
 iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message = {}
 
 -- Size: Symbol Mapping Message
@@ -3699,12 +3898,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.symbol_mapping_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3713,7 +3912,9 @@ iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Underlying Ref Data Message
+
 iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message = {}
 
 -- Size: Underlying Ref Data Message
@@ -3759,12 +3960,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_ref_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_ref_data_message, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3773,7 +3974,9 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 iex_iexoptions_marketdata_sbe_v1_03.payload = {}
 
 -- Dispatch: Payload
@@ -3818,7 +4021,9 @@ iex_iexoptions_marketdata_sbe_v1_03.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Iex Options Sbe message header — message identifiers and length of message root
+
 iex_iexoptions_marketdata_sbe_v1_03.message_header = {}
 
 -- Size: Message Header
@@ -3856,12 +4061,12 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_header, buffer(offset, 0))
     local index = iex_iexoptions_marketdata_sbe_v1_03.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_marketdata_sbe_v1_03.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3870,7 +4075,9 @@ iex_iexoptions_marketdata_sbe_v1_03.message_header.dissect = function(buffer, of
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Iex Options length-framed Sbe Message
+
 iex_iexoptions_marketdata_sbe_v1_03.sbe_message = {}
 
 -- Display: Sbe Message
@@ -3906,16 +4113,16 @@ iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_marketdata_sbe_v1_03.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
-    parent:set_len(size_of_sbe_message)
+    tree.set_len(parent, size_of_sbe_message)
     local display = iex_iexoptions_marketdata_sbe_v1_03.sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3931,7 +4138,9 @@ iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect = function(buffer, offse
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Iex Options Market Data Udp Packet
+
 iex_iexoptions_marketdata_sbe_v1_03.packet = {}
 
 -- Verify required size of Udp packet
@@ -3997,7 +4206,7 @@ function omi_iex_iexoptions_marketdata_sbe_v1_03.dissector(buffer, packet, paren
   packet.cols.protocol = omi_iex_iexoptions_marketdata_sbe_v1_03.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03, buffer(), omi_iex_iexoptions_marketdata_sbe_v1_03.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03, buffer(), omi_iex_iexoptions_marketdata_sbe_v1_03.description, "("..buffer:len().." Bytes)")
   return iex_iexoptions_marketdata_sbe_v1_03.packet.dissect(buffer, packet, protocol)
 end
 

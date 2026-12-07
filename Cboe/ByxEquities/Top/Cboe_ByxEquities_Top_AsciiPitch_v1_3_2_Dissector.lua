@@ -135,6 +135,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -225,7 +239,9 @@ end
 -- Cboe ByxEquities Top AsciiPitch 1.3.2 Fields
 -----------------------------------------------------------------------
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Ask price; 0 if no offers
+
 cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -251,13 +267,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, "Ask Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, "Ask Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, "Ask Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, "Ask Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -265,12 +281,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long.dissect = function(buffer,
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Ask price; 0 if no offers
+
 cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -296,13 +314,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, "Ask Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, "Ask Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, "Ask Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, "Ask Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -310,12 +328,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short.dissect = function(buffer
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Long
+-- ***********************************************************************
+-- Ask Quantity Long: Ask quantity; 0 if no offers
+
 cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long = {}
 
 -- Size: Ask Quantity Long
@@ -335,25 +355,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, "Ask Quantity Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, "Ask Quantity Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, "Ask Quantity Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, "Ask Quantity Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Short
+-- ***********************************************************************
+-- Ask Quantity Short: Ask size; 0 if no offers
+
 cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short = {}
 
 -- Size: Ask Quantity Short
@@ -373,25 +395,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, "Ask Quantity Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, "Ask Quantity Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, "Ask Quantity Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, "Ask Quantity Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Bid price; 0 if no bids
+
 cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -417,13 +441,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, "Bid Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, "Bid Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, "Bid Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, "Bid Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -431,12 +455,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long.dissect = function(buffer,
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Bid price; 0 if no bids
+
 cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -462,13 +488,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, "Bid Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, "Bid Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, "Bid Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, "Bid Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -476,12 +502,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short.dissect = function(buffer
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Long
+-- ***********************************************************************
+-- Bid Quantity Long: Bid quantity; 0 if no bids
+
 cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long = {}
 
 -- Size: Bid Quantity Long
@@ -501,25 +529,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, "Bid Quantity Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, "Bid Quantity Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, "Bid Quantity Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, "Bid Quantity Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Short
+-- ***********************************************************************
+-- Bid Quantity Short: Bid size; 0 if no bids
+
 cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short = {}
 
 -- Size: Bid Quantity Short
@@ -539,25 +569,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, "Bid Quantity Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, "Bid Quantity Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, "Bid Quantity Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, "Bid Quantity Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Volume Long
+-- ***********************************************************************
+-- Cumulative Volume Long: Cumulative volume executed today; 0 if no trades
+
 cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long = {}
 
 -- Size: Cumulative Volume Long
@@ -577,25 +609,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Volume Short
+-- ***********************************************************************
+-- Cumulative Volume Short: Cumulative number of shares traded today
+
 cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short = {}
 
 -- Size: Cumulative Volume Short
@@ -615,25 +649,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Halt Status
+
 cboe_byxequities_top_asciipitch_v1_3_2.halt_status = {}
 
 -- Size: Halt Status
@@ -662,12 +698,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.halt_status.dissect = function(buffer, of
   local value = cboe_byxequities_top_asciipitch_v1_3_2.halt_status.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.halt_status, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price Long
+-- ***********************************************************************
+-- Last Price Long: Last trade price
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_price_long = {}
 
 -- Size: Last Price Long
@@ -693,13 +731,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_long.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, "Last Price Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, "Last Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, "Last Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, "Last Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -707,12 +745,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_long.dissect = function(buffer
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price Short
+-- ***********************************************************************
+-- Last Price Short: Last trade price
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_price_short = {}
 
 -- Size: Last Price Short
@@ -738,13 +778,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_short.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, "Last Price Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, "Last Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, "Last Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, "Last Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -752,12 +792,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_short.dissect = function(buffe
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Last Quantity Long
+-- ***********************************************************************
+-- Last Quantity Long: Last trade quantity
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long = {}
 
 -- Size: Last Quantity Long
@@ -777,25 +819,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, "Last Quantity Long: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, "Last Quantity Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, "Last Quantity Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, "Last Quantity Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Quantity Short
+-- ***********************************************************************
+-- Last Quantity Short: Last trade quantity
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short = {}
 
 -- Size: Last Quantity Short
@@ -815,25 +859,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, "Last Quantity Short: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, "Last Quantity Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, "Last Quantity Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, "Last Quantity Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Last trade price; 0 if no trades
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -859,13 +905,13 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, "Last Trade Price: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, "Last Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, "Last Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, "Last Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -873,12 +919,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price.dissect = function(buffe
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size
+-- ***********************************************************************
+-- Last Trade Size: Last trade size; 0 if no trades
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size = {}
 
 -- Size: Last Trade Size
@@ -898,25 +946,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, "Last Trade Size: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, "Last Trade Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, "Last Trade Size: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, "Last Trade Size: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Time of last trade; milliseconds since midnight, Eastern time
+
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -974,25 +1024,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, "Last Trade Time: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, "Last Trade Time: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, "Last Trade Time: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, "Last Trade Time: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Time is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Single ASCII byte identifying this packet type
+
 cboe_byxequities_top_asciipitch_v1_3_2.message_type = {}
 
 -- Size: Message Type
@@ -1038,12 +1090,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.message_type.dissect = function(buffer, o
   local value = cboe_byxequities_top_asciipitch_v1_3_2.message_type.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Milliseconds
+-- ***********************************************************************
+-- Milliseconds: Number of milliseconds since last Second message
+
 cboe_byxequities_top_asciipitch_v1_3_2.milliseconds = {}
 
 -- Size: Milliseconds
@@ -1063,25 +1117,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.milliseconds.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, "Milliseconds: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, "Milliseconds: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, "Milliseconds: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, "Milliseconds: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Milliseconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.milliseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password, assigned by Cboe
+
 cboe_byxequities_top_asciipitch_v1_3_2.password = {}
 
 -- Size: Password
@@ -1099,12 +1155,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.password.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_top_asciipitch_v1_3_2.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reg Sho Action
+
 cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -1130,12 +1188,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action.dissect = function(buffer,
   local value = cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: "A" = Authentication or authorization problem (currently the only reason sent)
+
 cboe_byxequities_top_asciipitch_v1_3_2.reject_reason = {}
 
 -- Size: Reject Reason
@@ -1156,12 +1216,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.reject_reason.dissect = function(buffer, 
   local value = cboe_byxequities_top_asciipitch_v1_3_2.reject_reason.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 cboe_byxequities_top_asciipitch_v1_3_2.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1182,12 +1244,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.reserved_1.dissect = function(buffer, off
   local value = cboe_byxequities_top_asciipitch_v1_3_2.reserved_1.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 cboe_byxequities_top_asciipitch_v1_3_2.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1208,12 +1272,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.reserved_2.dissect = function(buffer, off
   local value = cboe_byxequities_top_asciipitch_v1_3_2.reserved_2.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight; e.g,. 32400 = 9:00am
+
 cboe_byxequities_top_asciipitch_v1_3_2.seconds = {}
 
 -- Size: Seconds
@@ -1269,25 +1335,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.seconds.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, "Seconds: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, "Seconds: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, "Seconds: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, "Seconds: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Seconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Flag
+-- ***********************************************************************
+-- Spin Flag: If "Y", spin current top of book
+
 cboe_byxequities_top_asciipitch_v1_3_2.spin_flag = {}
 
 -- Size: Spin Flag
@@ -1308,12 +1376,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.spin_flag.dissect = function(buffer, offs
   local value = cboe_byxequities_top_asciipitch_v1_3_2.spin_flag.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.spin_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.spin_flag, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.spin_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Expanded
+-- ***********************************************************************
+-- Symbol Expanded: Symbol
+
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_expanded = {}
 
 -- Size: Symbol Expanded
@@ -1331,12 +1401,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_expanded.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_top_asciipitch_v1_3_2.symbol_expanded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_expanded, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_expanded, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Long
+-- ***********************************************************************
+-- Symbol Long: Symbol
+
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_long = {}
 
 -- Size: Symbol Long
@@ -1354,12 +1426,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_long.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_top_asciipitch_v1_3_2.symbol_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_long, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_long, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Short
+-- ***********************************************************************
+-- Symbol Short: Symbol
+
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_short = {}
 
 -- Size: Symbol Short
@@ -1377,12 +1451,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_short.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_top_asciipitch_v1_3_2.symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_short, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time of top of book update; milliseconds since midnight, Eastern time
+
 cboe_byxequities_top_asciipitch_v1_3_2.timestamp = {}
 
 -- Size: Timestamp
@@ -1440,25 +1516,27 @@ cboe_byxequities_top_asciipitch_v1_3_2.timestamp.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_byxequities_top_asciipitch_v1_3_2.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Top Lf
+-- ***********************************************************************
+-- Top Lf: Terminating line feed character (0x0A)
+
 cboe_byxequities_top_asciipitch_v1_3_2.top_lf = {}
 
 -- Size: Top Lf
@@ -1483,12 +1561,14 @@ cboe_byxequities_top_asciipitch_v1_3_2.top_lf.dissect = function(buffer, offset,
   local value = cboe_byxequities_top_asciipitch_v1_3_2.top_lf.parse(range)
   local display = cboe_byxequities_top_asciipitch_v1_3_2.top_lf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.top_lf, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.top_lf, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username, assigned by Cboe
+
 cboe_byxequities_top_asciipitch_v1_3_2.username = {}
 
 -- Size: Username
@@ -1506,7 +1586,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.username.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_top_asciipitch_v1_3_2.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1516,7 +1596,10 @@ end
 -- Dissect Cboe ByxEquities Top AsciiPitch 1.3.2
 -----------------------------------------------------------------------
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status Message is used to indicate the current trading status
+-- of a security.
+
 cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1558,12 +1641,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1572,7 +1655,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Short Trade Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message = {}
 
 -- Size: Short Trade Message
@@ -1610,12 +1695,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_trade_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1624,7 +1709,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Long Trade Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message = {}
 
 -- Size: Long Trade Message
@@ -1662,12 +1749,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_trade_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1676,7 +1763,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Expanded Trade Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message = {}
 
 -- Size: Expanded Trade Message
@@ -1714,12 +1803,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_trade_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1728,7 +1817,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message.dissect = function
   end
 end
 
--- Short Two Sided Update Message
+-- ***********************************************************************
+-- Short Two Sided Update Message: Short Two-Sided Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message = {}
 
 -- Size: Short Two Sided Update Message
@@ -1770,12 +1861,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_two_sided_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_two_sided_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1784,7 +1875,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message.dissect = 
   end
 end
 
--- Long Two Sided Update Message
+-- ***********************************************************************
+-- Long Two Sided Update Message: Long Two-Sided Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message = {}
 
 -- Size: Long Two Sided Update Message
@@ -1826,12 +1919,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_two_sided_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_two_sided_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1840,7 +1933,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message.dissect = f
   end
 end
 
--- Expanded Two Sided Update Message
+-- ***********************************************************************
+-- Expanded Two Sided Update Message: Expanded Two-Sided Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message = {}
 
 -- Size: Expanded Two Sided Update Message
@@ -1882,12 +1977,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_two_sided_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_two_sided_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1896,7 +1991,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Short Ask Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message = {}
 
 -- Size: Short Ask Update Message
@@ -1930,12 +2027,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_ask_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1944,7 +2041,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Long Ask Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message = {}
 
 -- Size: Long Ask Update Message
@@ -1978,12 +2077,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_ask_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1992,7 +2091,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Expanded Ask Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message = {}
 
 -- Size: Expanded Ask Update Message
@@ -2026,12 +2127,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_ask_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2040,7 +2141,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Short Bid Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message = {}
 
 -- Size: Short Bid Update Message
@@ -2074,12 +2177,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_bid_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_bid_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2088,7 +2191,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Long Bid Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message = {}
 
 -- Size: Long Bid Update Message
@@ -2122,12 +2227,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_bid_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.long_bid_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2136,7 +2241,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Expanded Bid Update Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message = {}
 
 -- Size: Expanded Bid Update Message
@@ -2170,12 +2277,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_bid_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_bid_update_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2184,7 +2291,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Client Heartbeat Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -2201,7 +2310,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.client_heartbeat_message.dissect = functi
   return offset
 end
 
+-- ***********************************************************************
 -- Server Heartbeat Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.server_heartbeat_message = {}
 
 -- Display: Server Heartbeat Message
@@ -2218,7 +2329,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.server_heartbeat_message.dissect = functi
   return offset
 end
 
+-- ***********************************************************************
 -- Spin Done Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.spin_done_message = {}
 
 -- Display: Spin Done Message
@@ -2235,7 +2348,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.spin_done_message.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Expanded Spin Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message = {}
 
 -- Size: Expanded Spin Message
@@ -2313,12 +2428,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.expanded_spin_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2327,7 +2442,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Logon Accepted Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.logon_accepted_message = {}
 
 -- Display: Logon Accepted Message
@@ -2344,7 +2461,10 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_accepted_message.dissect = function
   return offset
 end
 
--- Milliseconds Message
+-- ***********************************************************************
+-- Milliseconds Message: Sent for every millisecond for which at least one message is being
+-- generated.
+
 cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message = {}
 
 -- Size: Milliseconds Message
@@ -2370,12 +2490,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2384,7 +2504,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message.dissect = function(b
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Sent for every second for which at least one message is being generated.
+
 cboe_byxequities_top_asciipitch_v1_3_2.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2410,12 +2532,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2424,7 +2546,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.seconds_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Logon Rejected Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message = {}
 
 -- Size: Logon Rejected Message
@@ -2450,12 +2574,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.logon_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.logon_rejected_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2464,7 +2588,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Logon Message
+
 cboe_byxequities_top_asciipitch_v1_3_2.logon_message = {}
 
 -- Size: Logon Message
@@ -2498,12 +2624,12 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.logon_message, buffer(offset, 0))
     local index = cboe_byxequities_top_asciipitch_v1_3_2.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2512,7 +2638,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_message.dissect = function(buffer, 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_byxequities_top_asciipitch_v1_3_2.payload = {}
 
 -- Dispatch: Payload
@@ -2551,7 +2679,10 @@ cboe_byxequities_top_asciipitch_v1_3_2.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Cboe TOP Tcp Lf terminated record — packet type byte, type-determined payload, terminating
+-- LF
+
 cboe_byxequities_top_asciipitch_v1_3_2.frame = {}
 
 -- Display: Frame
@@ -2584,16 +2715,16 @@ cboe_byxequities_top_asciipitch_v1_3_2.frame.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_byxequities_top_asciipitch_v1_3_2.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
-    parent:set_len(size_of_frame)
+    tree.set_len(parent, size_of_frame)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2632,7 +2763,9 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Cboe TOP Tcp packet
+
 cboe_byxequities_top_asciipitch_v1_3_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -2685,7 +2818,7 @@ function omi_cboe_byxequities_top_asciipitch_v1_3_2.dissector(buffer, packet, pa
   packet.cols.protocol = omi_cboe_byxequities_top_asciipitch_v1_3_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2, buffer(), omi_cboe_byxequities_top_asciipitch_v1_3_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_byxequities_top_asciipitch_v1_3_2, buffer(), omi_cboe_byxequities_top_asciipitch_v1_3_2.description, "("..buffer:len().." Bytes)")
   return cboe_byxequities_top_asciipitch_v1_3_2.packet.dissect(buffer, packet, protocol)
 end
 

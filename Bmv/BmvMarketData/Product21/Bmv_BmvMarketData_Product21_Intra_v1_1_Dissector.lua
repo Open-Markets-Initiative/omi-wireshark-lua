@@ -169,6 +169,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -196,7 +210,9 @@ end
 -- Bmv BmvMarketData Product21 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- 24 Hours Annual Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1._24_hours_annual_performance = {}
 
 -- Size: 24 Hours Annual Performance
@@ -223,12 +239,14 @@ bmv_bmvmarketdata_product21_intra_v1_1._24_hours_annual_performance.dissect = fu
   local value = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_annual_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_annual_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_annual_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_annual_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- 24 Hours Daily Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1._24_hours_daily_performance = {}
 
 -- Size: 24 Hours Daily Performance
@@ -255,12 +273,14 @@ bmv_bmvmarketdata_product21_intra_v1_1._24_hours_daily_performance.dissect = fun
   local value = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_daily_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_daily_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_daily_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_daily_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- 24 Hours Monthly Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1._24_hours_monthly_performance = {}
 
 -- Size: 24 Hours Monthly Performance
@@ -287,12 +307,14 @@ bmv_bmvmarketdata_product21_intra_v1_1._24_hours_monthly_performance.dissect = f
   local value = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_monthly_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1._24_hours_monthly_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_monthly_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields._24_hours_monthly_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Amount Traded
+
 bmv_bmvmarketdata_product21_intra_v1_1.amount_traded = {}
 
 -- Size: Amount Traded
@@ -313,12 +335,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.amount_traded.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.amount_traded.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.amount_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.amount_traded, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.amount_traded, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Annual Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1.annual_performance = {}
 
 -- Size: Annual Performance
@@ -345,12 +369,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.annual_performance.dissect = function(buf
   local value = bmv_bmvmarketdata_product21_intra_v1_1.annual_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.annual_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.annual_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.annual_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Benchmark Date
+
 bmv_bmvmarketdata_product21_intra_v1_1.benchmark_date = {}
 
 -- Size: Benchmark Date
@@ -371,12 +397,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.benchmark_date.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Benchmark Name
+
 bmv_bmvmarketdata_product21_intra_v1_1.benchmark_name = {}
 
 -- Size: Benchmark Name
@@ -394,12 +422,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.benchmark_name.dissect = function(buffer,
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bmv_bmvmarketdata_product21_intra_v1_1.benchmark_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.benchmark_name, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.benchmark_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Business Line
+
 bmv_bmvmarketdata_product21_intra_v1_1.business_line = {}
 
 -- Size: Business Line
@@ -420,12 +450,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.business_line.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.business_line.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.business_line.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.business_line, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.business_line, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Buy
+
 bmv_bmvmarketdata_product21_intra_v1_1.buy = {}
 
 -- Size: Buy
@@ -452,12 +484,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.buy.dissect = function(buffer, offset, pa
   local value = bmv_bmvmarketdata_product21_intra_v1_1.buy.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.buy, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.buy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Buybacks
+
 bmv_bmvmarketdata_product21_intra_v1_1.buybacks = {}
 
 -- Size: Buybacks
@@ -478,12 +512,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.buybacks.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.buybacks.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.buybacks.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.buybacks, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.buybacks, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 bmv_bmvmarketdata_product21_intra_v1_1.currency = {}
 
 -- Size: Currency
@@ -501,12 +537,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.currency.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bmv_bmvmarketdata_product21_intra_v1_1.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.currency, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Current Balance
+
 bmv_bmvmarketdata_product21_intra_v1_1.current_balance = {}
 
 -- Size: Current Balance
@@ -527,12 +565,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.current_balance.dissect = function(buffer
   local value = bmv_bmvmarketdata_product21_intra_v1_1.current_balance.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.current_balance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.current_balance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.current_balance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Daily Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1.daily_performance = {}
 
 -- Size: Daily Performance
@@ -559,12 +599,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.daily_performance.dissect = function(buff
   local value = bmv_bmvmarketdata_product21_intra_v1_1.daily_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.daily_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.daily_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.daily_performance, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Information Date
+
 bmv_bmvmarketdata_product21_intra_v1_1.date = {}
 
 -- Size: Date
@@ -585,12 +627,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.date.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Datetime
+-- ***********************************************************************
+-- Datetime: Date and time the packet is created
+
 bmv_bmvmarketdata_product21_intra_v1_1.datetime = {}
 
 -- Size: Datetime
@@ -611,12 +655,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.datetime.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Decimal Amount
+-- ***********************************************************************
+-- Decimal Amount: Decimal amount of Circulation field
+
 bmv_bmvmarketdata_product21_intra_v1_1.decimal_amount = {}
 
 -- Size: Decimal Amount
@@ -637,12 +683,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.decimal_amount.dissect = function(buffer,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.decimal_amount.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.decimal_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.decimal_amount, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.decimal_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Dollar Side
+-- ***********************************************************************
+-- Dollar Side: Side (Document label: Side)
+
 bmv_bmvmarketdata_product21_intra_v1_1.dollar_side = {}
 
 -- Size: Dollar Side
@@ -663,12 +711,15 @@ bmv_bmvmarketdata_product21_intra_v1_1.dollar_side.dissect = function(buffer, of
   local value = bmv_bmvmarketdata_product21_intra_v1_1.dollar_side.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.dollar_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.dollar_side, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.dollar_side, range, value, display)
 
   return offset + length, value
 end
 
--- Ending Time
+-- ***********************************************************************
+-- Ending Time: Recess official ending time. Only used when an official recess or automatic recess
+-- occurred.
+
 bmv_bmvmarketdata_product21_intra_v1_1.ending_time = {}
 
 -- Size: Ending Time
@@ -689,12 +740,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.ending_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See the table of System Event Codes Catalog on the Connections and Appendix document
+
 bmv_bmvmarketdata_product21_intra_v1_1.event_code = {}
 
 -- Size: Event Code
@@ -739,12 +792,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.event_code.dissect = function(buffer, off
   local value = bmv_bmvmarketdata_product21_intra_v1_1.event_code.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.event_code, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- F 1 P U
+-- ***********************************************************************
+-- F 1 P U: F1_P_U
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_u = {}
 
 -- Size: F 1 P U
@@ -771,12 +826,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_u.dissect = function(buffer, offset
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_u.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_u.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_u, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_u, range, value, display)
 
   return offset + length, value
 end
 
--- F 1 P Ue
+-- ***********************************************************************
+-- F 1 P Ue: F1_P_UE
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_ue = {}
 
 -- Size: F 1 P Ue
@@ -803,12 +860,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_ue.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_ue.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_ue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_ue, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_ue, range, value, display)
 
   return offset + length, value
 end
 
--- F 1 P Unoc
+-- ***********************************************************************
+-- F 1 P Unoc: F1_P_UNOC
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_unoc = {}
 
 -- Size: F 1 P Unoc
@@ -835,12 +894,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_unoc.dissect = function(buffer, off
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_unoc.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_unoc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_unoc, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_unoc, range, value, display)
 
   return offset + length, value
 end
 
--- F 1 P Vl
+-- ***********************************************************************
+-- F 1 P Vl: F1_P_VL
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_vl = {}
 
 -- Size: F 1 P Vl
@@ -867,12 +928,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_vl.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_vl.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_1_p_vl.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_vl, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_p_vl, range, value, display)
 
   return offset + length, value
 end
 
--- F 1 Ve Uaiida
+-- ***********************************************************************
+-- F 1 Ve Uaiida: F1_VE_UAIIDA
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_1_ve_uaiida = {}
 
 -- Size: F 1 Ve Uaiida
@@ -899,12 +962,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_1_ve_uaiida.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_1_ve_uaiida.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_1_ve_uaiida.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_ve_uaiida, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_1_ve_uaiida, range, value, display)
 
   return offset + length, value
 end
 
--- F 2 P U
+-- ***********************************************************************
+-- F 2 P U: F2_P_U
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_u = {}
 
 -- Size: F 2 P U
@@ -931,12 +996,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_u.dissect = function(buffer, offset
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_u.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_u.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_u, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_u, range, value, display)
 
   return offset + length, value
 end
 
--- F 2 P Ue
+-- ***********************************************************************
+-- F 2 P Ue: F2_P_UE
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_ue = {}
 
 -- Size: F 2 P Ue
@@ -963,12 +1030,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_ue.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_ue.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_ue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_ue, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_ue, range, value, display)
 
   return offset + length, value
 end
 
--- F 2 P Unoc
+-- ***********************************************************************
+-- F 2 P Unoc: F2_P_UNOC
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_unoc = {}
 
 -- Size: F 2 P Unoc
@@ -995,12 +1064,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_unoc.dissect = function(buffer, off
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_unoc.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_unoc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_unoc, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_unoc, range, value, display)
 
   return offset + length, value
 end
 
--- F 2 P Vl
+-- ***********************************************************************
+-- F 2 P Vl: F2_P_VL
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_vl = {}
 
 -- Size: F 2 P Vl
@@ -1027,12 +1098,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_vl.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_vl.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_2_p_vl.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_vl, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_p_vl, range, value, display)
 
   return offset + length, value
 end
 
--- F 2 Ve Uaiida
+-- ***********************************************************************
+-- F 2 Ve Uaiida: F2_VE_UAIIDA
+
 bmv_bmvmarketdata_product21_intra_v1_1.f_2_ve_uaiida = {}
 
 -- Size: F 2 Ve Uaiida
@@ -1059,12 +1132,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.f_2_ve_uaiida.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.f_2_ve_uaiida.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.f_2_ve_uaiida.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_ve_uaiida, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.f_2_ve_uaiida, range, value, display)
 
   return offset + length, value
 end
 
--- Indices
+-- ***********************************************************************
+-- Indices: Benchmark value at calculation date
+
 bmv_bmvmarketdata_product21_intra_v1_1.indices = {}
 
 -- Size: Indices
@@ -1091,12 +1166,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.indices.dissect = function(buffer, offset
   local value = bmv_bmvmarketdata_product21_intra_v1_1.indices.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.indices, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.indices, range, value, display)
 
   return offset + length, value
 end
 
--- Indices 24
+-- ***********************************************************************
+-- Indices 24: Benchmark value 24 hours at calculation date
+
 bmv_bmvmarketdata_product21_intra_v1_1.indices_24 = {}
 
 -- Size: Indices 24
@@ -1123,12 +1200,16 @@ bmv_bmvmarketdata_product21_intra_v1_1.indices_24.dissect = function(buffer, off
   local value = bmv_bmvmarketdata_product21_intra_v1_1.indices_24.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.indices_24.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.indices_24, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.indices_24, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Unique code during instruments life For the sector multiples a null is sent
+-- (represented by the maximum possible value for this type of value, in this case it is
+-- 2,147,483,647)
+
 bmv_bmvmarketdata_product21_intra_v1_1.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1149,12 +1230,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.instrument_id.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.instrument_id.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Number
+-- ***********************************************************************
+-- Instrument Number: Always zero
+
 bmv_bmvmarketdata_product21_intra_v1_1.instrument_number = {}
 
 -- Size: Instrument Number
@@ -1175,12 +1258,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.instrument_number.dissect = function(buff
   local value = bmv_bmvmarketdata_product21_intra_v1_1.instrument_number.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.instrument_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.instrument_number, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.instrument_number, range, value, display)
 
   return offset + length, value
 end
 
--- Integer Amount
+-- ***********************************************************************
+-- Integer Amount: Integer amount of Circulation field
+
 bmv_bmvmarketdata_product21_intra_v1_1.integer_amount = {}
 
 -- Size: Integer Amount
@@ -1201,12 +1286,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.integer_amount.dissect = function(buffer,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.integer_amount.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.integer_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.integer_amount, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.integer_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last 12 Months 24 Hours Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_24_hours_performance = {}
 
 -- Size: Last 12 Months 24 Hours Performance
@@ -1233,12 +1320,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_24_hours_performance.disse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_24_hours_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_24_hours_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_12_months_24_hours_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_12_months_24_hours_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last 12 Months Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_performance = {}
 
 -- Size: Last 12 Months Performance
@@ -1265,12 +1354,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_performance.dissect = func
   local value = bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.last_12_months_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_12_months_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_12_months_performance, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Deal
+
 bmv_bmvmarketdata_product21_intra_v1_1.last_deal = {}
 
 -- Size: Last Deal
@@ -1297,12 +1388,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.last_deal.dissect = function(buffer, offs
   local value = bmv_bmvmarketdata_product21_intra_v1_1.last_deal.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.last_deal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_deal, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.last_deal, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Packet length, including header and all attached messages
+
 bmv_bmvmarketdata_product21_intra_v1_1.length = {}
 
 -- Size: Length
@@ -1323,12 +1416,15 @@ bmv_bmvmarketdata_product21_intra_v1_1.length.dissect = function(buffer, offset,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.length.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.length, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: See the table of Markets Catalog (only used when there is an official recess) on the
+-- Connections and Appendix document
+
 bmv_bmvmarketdata_product21_intra_v1_1.market = {}
 
 -- Size: Market
@@ -1392,12 +1488,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.market.dissect = function(buffer, offset,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.market.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.market, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: See Market Data Groups Catalog
+
 bmv_bmvmarketdata_product21_intra_v1_1.market_data_group = {}
 
 -- Size: Market Data Group
@@ -1457,12 +1555,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.market_data_group.dissect = function(buff
   local value = bmv_bmvmarketdata_product21_intra_v1_1.market_data_group.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Indicates message length contained in this message block
+
 bmv_bmvmarketdata_product21_intra_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -1483,12 +1583,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_length.dissect = function(buffer,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.message_length.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying the message
+
 bmv_bmvmarketdata_product21_intra_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -1525,12 +1627,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_type.dissect = function(buffer, o
   local value = bmv_bmvmarketdata_product21_intra_v1_1.message_type.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Monthly Performance
+
 bmv_bmvmarketdata_product21_intra_v1_1.monthly_performance = {}
 
 -- Size: Monthly Performance
@@ -1557,12 +1661,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.monthly_performance.dissect = function(bu
   local value = bmv_bmvmarketdata_product21_intra_v1_1.monthly_performance.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.monthly_performance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.monthly_performance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.monthly_performance, range, value, display)
 
   return offset + length, value
 end
 
--- Multiple Type
+-- ***********************************************************************
+-- Multiple Type: "E"=Multiple of market by transmitter, "S"=Multiple of market by sector
+
 bmv_bmvmarketdata_product21_intra_v1_1.multiple_type = {}
 
 -- Size: Multiple Type
@@ -1588,12 +1694,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.multiple_type.dissect = function(buffer, 
   local value = bmv_bmvmarketdata_product21_intra_v1_1.multiple_type.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.multiple_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.multiple_type, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.multiple_type, range, value, display)
 
   return offset + length, value
 end
 
--- Outstanding
+-- ***********************************************************************
+-- Outstanding: Sum of outstanding shares of all groups up to calculation date
+
 bmv_bmvmarketdata_product21_intra_v1_1.outstanding = {}
 
 -- Size: Outstanding
@@ -1614,12 +1722,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.outstanding.dissect = function(buffer, of
   local value = bmv_bmvmarketdata_product21_intra_v1_1.outstanding.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.outstanding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.outstanding, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.outstanding, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- P U
+
 bmv_bmvmarketdata_product21_intra_v1_1.p_u = {}
 
 -- Size: P U
@@ -1646,12 +1756,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.p_u.dissect = function(buffer, offset, pa
   local value = bmv_bmvmarketdata_product21_intra_v1_1.p_u.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.p_u.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.p_u, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.p_u, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- P Vl
+
 bmv_bmvmarketdata_product21_intra_v1_1.p_vl = {}
 
 -- Size: P Vl
@@ -1678,12 +1790,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.p_vl.dissect = function(buffer, offset, p
   local value = bmv_bmvmarketdata_product21_intra_v1_1.p_vl.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.p_vl.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.p_vl, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.p_vl, range, value, display)
 
   return offset + length, value
 end
 
--- Pfepa Multiple
+-- ***********************************************************************
+-- Pfepa Multiple: P/FEPA Multiple
+
 bmv_bmvmarketdata_product21_intra_v1_1.pfepa_multiple = {}
 
 -- Size: Pfepa Multiple
@@ -1710,12 +1824,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.pfepa_multiple.dissect = function(buffer,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.pfepa_multiple.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.pfepa_multiple.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.pfepa_multiple, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.pfepa_multiple, range, value, display)
 
   return offset + length, value
 end
 
--- Pflepa Multiple
+-- ***********************************************************************
+-- Pflepa Multiple: P/FLEPA Multiple
+
 bmv_bmvmarketdata_product21_intra_v1_1.pflepa_multiple = {}
 
 -- Size: Pflepa Multiple
@@ -1742,12 +1858,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.pflepa_multiple.dissect = function(buffer
   local value = bmv_bmvmarketdata_product21_intra_v1_1.pflepa_multiple.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.pflepa_multiple.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.pflepa_multiple, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.pflepa_multiple, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Posture Date
+
 bmv_bmvmarketdata_product21_intra_v1_1.posture_date = {}
 
 -- Size: Posture Date
@@ -1768,12 +1886,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.posture_date.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Balance
+
 bmv_bmvmarketdata_product21_intra_v1_1.previous_balance = {}
 
 -- Size: Previous Balance
@@ -1794,12 +1914,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.previous_balance.dissect = function(buffe
   local value = bmv_bmvmarketdata_product21_intra_v1_1.previous_balance.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.previous_balance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.previous_balance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.previous_balance, range, value, display)
 
   return offset + length, value
 end
 
--- Rebalance
+-- ***********************************************************************
+-- Rebalance: "R" if benchmark was rebalanced in this calculation date, "N" otherwise
+
 bmv_bmvmarketdata_product21_intra_v1_1.rebalance = {}
 
 -- Size: Rebalance
@@ -1825,12 +1947,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.rebalance.dissect = function(buffer, offs
   local value = bmv_bmvmarketdata_product21_intra_v1_1.rebalance.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.rebalance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.rebalance, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.rebalance, range, value, display)
 
   return offset + length, value
 end
 
--- Registry Number
+-- ***********************************************************************
+-- Registry Number: Registries sent number
+
 bmv_bmvmarketdata_product21_intra_v1_1.registry_number = {}
 
 -- Size: Registry Number
@@ -1851,12 +1975,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.registry_number.dissect = function(buffer
   local value = bmv_bmvmarketdata_product21_intra_v1_1.registry_number.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.registry_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.registry_number, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.registry_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sector
+
 bmv_bmvmarketdata_product21_intra_v1_1.sector = {}
 
 -- Size: Sector
@@ -1877,12 +2003,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.sector.dissect = function(buffer, offset,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.sector.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.sector.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sector, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sector, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sell
+
 bmv_bmvmarketdata_product21_intra_v1_1.sell = {}
 
 -- Size: Sell
@@ -1909,12 +2037,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.sell.dissect = function(buffer, offset, p
   local value = bmv_bmvmarketdata_product21_intra_v1_1.sell.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sell, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sell, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Recess’s official sending time. Only used when official recess has occurred.
+
 bmv_bmvmarketdata_product21_intra_v1_1.sending_time = {}
 
 -- Size: Sending Time
@@ -1935,12 +2065,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.sending_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message attached to header
+
 bmv_bmvmarketdata_product21_intra_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1961,12 +2093,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.sequence_number.dissect = function(buffer
   local value = bmv_bmvmarketdata_product21_intra_v1_1.sequence_number.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Current session identifier
+
 bmv_bmvmarketdata_product21_intra_v1_1.session = {}
 
 -- Size: Session
@@ -1987,12 +2121,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.session.dissect = function(buffer, offset
   local value = bmv_bmvmarketdata_product21_intra_v1_1.session.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.session, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Line
+-- ***********************************************************************
+-- Sub Line: Sub-Line
+
 bmv_bmvmarketdata_product21_intra_v1_1.sub_line = {}
 
 -- Size: Sub Line
@@ -2013,12 +2149,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.sub_line.dissect = function(buffer, offse
   local value = bmv_bmvmarketdata_product21_intra_v1_1.sub_line.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.sub_line.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sub_line, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.sub_line, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsector
+
 bmv_bmvmarketdata_product21_intra_v1_1.subsector = {}
 
 -- Size: Subsector
@@ -2039,12 +2177,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.subsector.dissect = function(buffer, offs
   local value = bmv_bmvmarketdata_product21_intra_v1_1.subsector.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.subsector.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.subsector, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.subsector, range, value, display)
 
   return offset + length, value
 end
 
--- Total Messages
+-- ***********************************************************************
+-- Total Messages: Number of messages after the header
+
 bmv_bmvmarketdata_product21_intra_v1_1.total_messages = {}
 
 -- Size: Total Messages
@@ -2065,12 +2205,14 @@ bmv_bmvmarketdata_product21_intra_v1_1.total_messages.dissect = function(buffer,
   local value = bmv_bmvmarketdata_product21_intra_v1_1.total_messages.parse(range)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.total_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.total_messages, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.total_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Ve Uaiida Multiple
+-- ***********************************************************************
+-- Ve Uaiida Multiple: VE-UAIIDA Multiple
+
 bmv_bmvmarketdata_product21_intra_v1_1.ve_uaiida_multiple = {}
 
 -- Size: Ve Uaiida Multiple
@@ -2097,7 +2239,7 @@ bmv_bmvmarketdata_product21_intra_v1_1.ve_uaiida_multiple.dissect = function(buf
   local value = bmv_bmvmarketdata_product21_intra_v1_1.ve_uaiida_multiple.translate(raw)
   local display = bmv_bmvmarketdata_product21_intra_v1_1.ve_uaiida_multiple.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.ve_uaiida_multiple, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.ve_uaiida_multiple, range, value, display)
 
   return offset + length, value
 end
@@ -2107,7 +2249,9 @@ end
 -- Dissect Bmv BmvMarketData Product21 Intra 1.1
 -----------------------------------------------------------------------
 
--- Benchmark Message
+-- ***********************************************************************
+-- Benchmark Message: Benchmark
+
 bmv_bmvmarketdata_product21_intra_v1_1.benchmark_message = {}
 
 -- Size: Benchmark Message
@@ -2193,12 +2337,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.benchmark_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.benchmark_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.benchmark_message, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.benchmark_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.benchmark_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2207,7 +2351,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.benchmark_message.dissect = function(buff
   end
 end
 
--- Capital Market Multiples Message
+-- ***********************************************************************
+-- Capital Market Multiples Message: Capital Market Multiples
+
 bmv_bmvmarketdata_product21_intra_v1_1.capital_market_multiples_message = {}
 
 -- Size: Capital Market Multiples Message
@@ -2317,12 +2463,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.capital_market_multiples_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.capital_market_multiples_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.capital_market_multiples_message, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.capital_market_multiples_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.capital_market_multiples_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2331,7 +2477,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.capital_market_multiples_message.dissect 
   end
 end
 
--- Short Sales Balances Per Instrument Message
+-- ***********************************************************************
+-- Short Sales Balances Per Instrument Message: Short sales balances per instrument
+
 bmv_bmvmarketdata_product21_intra_v1_1.short_sales_balances_per_instrument_message = {}
 
 -- Size: Short Sales Balances Per Instrument Message
@@ -2377,12 +2525,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.short_sales_balances_per_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.short_sales_balances_per_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.short_sales_balances_per_instrument_message, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.short_sales_balances_per_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.short_sales_balances_per_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2391,7 +2539,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.short_sales_balances_per_instrument_messa
   end
 end
 
--- Dollar Buy Sell Message
+-- ***********************************************************************
+-- Dollar Buy Sell Message: Dollar Buy/Sell
+
 bmv_bmvmarketdata_product21_intra_v1_1.dollar_buy_sell_message = {}
 
 -- Size: Dollar Buy Sell Message
@@ -2437,12 +2587,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.dollar_buy_sell_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.dollar_buy_sell_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.dollar_buy_sell_message, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.dollar_buy_sell_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.dollar_buy_sell_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2451,7 +2601,10 @@ bmv_bmvmarketdata_product21_intra_v1_1.dollar_buy_sell_message.dissect = functio
   end
 end
 
--- Events System Message
+-- ***********************************************************************
+-- Events System Message: The system of events message is used to inform that an event has occurred,
+-- which needs to be of public domain.
+
 bmv_bmvmarketdata_product21_intra_v1_1.events_system_message = {}
 
 -- Size: Events System Message
@@ -2493,12 +2646,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.events_system_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.events_system_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.events_system_message, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.events_system_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.events_system_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2507,7 +2660,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.events_system_message.dissect = function(
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bmv_bmvmarketdata_product21_intra_v1_1.payload = {}
 
 -- Dissect: Payload
@@ -2536,7 +2691,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Message length and message type
+
 bmv_bmvmarketdata_product21_intra_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -2566,12 +2723,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_header, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2580,7 +2737,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- Message Block
+-- ***********************************************************************
+-- Message Block: BMV INTRA Multicast message block
+
 bmv_bmvmarketdata_product21_intra_v1_1.message_block = {}
 
 -- Display: Message Block
@@ -2594,8 +2753,8 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_block.fields = function(buffer, o
 
   -- Implicit Message Block Index
   if message_block_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_block_index, message_block_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_block_index, message_block_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2619,16 +2778,16 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_block.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.message_block, buffer(offset, 0))
     local decoded, failure = pcall(bmv_bmvmarketdata_product21_intra_v1_1.message_block.fields, bounded, offset, packet, parent, size_of_message_block, message_block_index)
     if not decoded then
       undecoded(failure, parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bmv_bmvmarketdata_product21_intra_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
     end
-    parent:set_len(size_of_message_block)
+    tree.set_len(parent, size_of_message_block)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.message_block.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2644,7 +2803,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- INTRA Multicast Header
+-- ***********************************************************************
+-- INTRA Multicast Header: BMV INTRA Multicast Header
+
 bmv_bmvmarketdata_product21_intra_v1_1.intra_multicast_header = {}
 
 -- Size: INTRA Multicast Header
@@ -2690,12 +2851,12 @@ end
 bmv_bmvmarketdata_product21_intra_v1_1.intra_multicast_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.intra_multicast_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1.fields.intra_multicast_header, buffer(offset, 0))
     local index = bmv_bmvmarketdata_product21_intra_v1_1.intra_multicast_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bmv_bmvmarketdata_product21_intra_v1_1.intra_multicast_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2704,7 +2865,9 @@ bmv_bmvmarketdata_product21_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Bmv INTRA Multicast Udp Packet
+
 bmv_bmvmarketdata_product21_intra_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -2778,7 +2941,7 @@ function omi_bmv_bmvmarketdata_product21_intra_v1_1.dissector(buffer, packet, pa
   packet.cols.protocol = omi_bmv_bmvmarketdata_product21_intra_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bmv_bmvmarketdata_product21_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_product21_intra_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bmv_bmvmarketdata_product21_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_product21_intra_v1_1.description, "("..buffer:len().." Bytes)")
   return bmv_bmvmarketdata_product21_intra_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

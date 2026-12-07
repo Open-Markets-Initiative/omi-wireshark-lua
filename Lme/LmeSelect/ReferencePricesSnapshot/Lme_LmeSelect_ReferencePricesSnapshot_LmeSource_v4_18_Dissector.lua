@@ -143,6 +143,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -162,7 +176,10 @@ end
 -- Lme LmeSelect ReferencePricesSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Ask
+-- ***********************************************************************
+-- Ask: A reference ask price, in implicit six decimal place format. Represents the average ask
+-- price for a reference price categorised as such.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask = {}
 
 -- Size: Ask
@@ -189,12 +206,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.dissect = function(buf
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.ask, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.ask, range, value, display)
 
   return offset + length, value
 end
 
--- Atm
+-- ***********************************************************************
+-- Atm: Identifies the ATM strike, one, or delta point, zero.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm = {}
 
 -- Size: Atm
@@ -220,12 +239,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.dissect = function(buf
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.atm, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.atm, range, value, display)
 
   return offset + length, value
 end
 
--- Base Currency Code
+-- ***********************************************************************
+-- Base Currency Code: The currency code according to ISO 4217.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.base_currency_code = {}
 
 -- Size: Base Currency Code
@@ -243,12 +264,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.base_currency_code.dissect
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.base_currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.base_currency_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.base_currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bid
+-- ***********************************************************************
+-- Bid: A reference bid price, in implicit six decimal place format. Represents the average bid
+-- price for a reference price categorised as such.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid = {}
 
 -- Size: Bid
@@ -275,12 +299,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.dissect = function(buf
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.bid, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.bid, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: The business date on which the price was established, as YYYYMMDD.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date = {}
 
 -- Size: Business Date
@@ -304,12 +330,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.dissect = fu
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Call Premium
+-- ***********************************************************************
+-- Call Premium: Call premium, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium = {}
 
 -- Size: Call Premium
@@ -336,12 +364,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.dissect = fun
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.call_premium, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.call_premium, range, value, display)
 
   return offset + length, value
 end
 
--- Call Volatility
+-- ***********************************************************************
+-- Call Volatility: Call volatility, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility = {}
 
 -- Size: Call Volatility
@@ -368,12 +398,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.dissect = 
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.call_volatility, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.call_volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Code
+-- ***********************************************************************
+-- Contract Code: Contract code of the Option or TAPO.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.contract_code = {}
 
 -- Size: Contract Code
@@ -391,12 +423,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.contract_code.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.contract_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Rate
+-- ***********************************************************************
+-- Conversion Rate: The conversion rate between base and target currencies, in implicit six decimal
+-- place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate = {}
 
 -- Size: Conversion Rate
@@ -423,12 +458,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.dissect = 
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.conversion_rate, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.conversion_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: The currency code according to ISO 4217.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.currency_code = {}
 
 -- Size: Currency Code
@@ -446,12 +483,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.currency_code.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.currency_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: Option delta for the volatility point, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta = {}
 
 -- Size: Delta
@@ -478,12 +517,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.dissect = function(b
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.delta, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Option expiry date, as YYYYMMDD.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date = {}
 
 -- Size: Expiry Date
@@ -512,12 +553,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.dissect = func
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -538,12 +581,16 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.dissect = function(
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Fx Rate Category
+-- ***********************************************************************
+-- Fx Rate Category: FX rate category. The specification names this field Category; it is qualified
+-- here because the Reference Price message gives a Category of its own carrying a different set of
+-- values.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category = {}
 
 -- Size: Fx Rate Category
@@ -569,12 +616,16 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.dissect =
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.fx_rate_category, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.fx_rate_category, range, value, display)
 
   return offset + length, value
 end
 
--- Fx Rate Type
+-- ***********************************************************************
+-- Fx Rate Type: FX rate type. The specification names this field Type; it is qualified here because
+-- the Open Interest and Warrant Band messages give a Type of their own carrying different sets of
+-- values.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_type = {}
 
 -- Size: Fx Rate Type
@@ -598,12 +649,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_type.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.fx_rate_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.fx_rate_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Unique Instrument Identifier. Null for PriceType Index.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id = {}
 
 -- Size: Instrument Id
@@ -629,12 +682,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.dissect = fu
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -655,12 +710,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.dissect = fun
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: The business date to which the rate applies, as YYYYMMDD.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date = {}
 
 -- Size: Maturity Date
@@ -684,12 +741,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.dissect = fu
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -710,12 +769,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.dissect = functi
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -736,12 +797,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.dissect = functio
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -771,12 +834,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.dissect = functio
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -797,12 +862,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.dissect = funct
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -823,12 +890,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.dissect = functio
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: A reference price, in implicit six decimal place format. For an Average represents the
+-- mean of bid ask averages.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price = {}
 
 -- Size: Price
@@ -865,12 +935,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.dissect = function(b
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Status
+-- ***********************************************************************
+-- Price Status: The status of reference price.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price_status = {}
 
 -- Size: Price Status
@@ -895,12 +967,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price_status.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.price_status, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.price_status, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code
+-- ***********************************************************************
+-- Product Code: The product code. This identifies the metal for the instrument.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.product_code = {}
 
 -- Size: Product Code
@@ -918,12 +992,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.product_code.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.product_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date 1
+-- ***********************************************************************
+-- Prompt Date 1: The date to which the price relates, as YYYYMMDD. For a spread this is the first
+-- leg.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1 = {}
 
 -- Size: Prompt Date 1
@@ -947,12 +1024,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.dissect = fu
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_1, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_1, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date 2
+-- ***********************************************************************
+-- Prompt Date 2: The date to which the price relates, as YYYYMMDD. For a spread this is the second
+-- leg. Null if not applicable.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2 = {}
 
 -- Size: Prompt Date 2
@@ -981,12 +1061,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.dissect = fu
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_2, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_2, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date Label 1
+-- ***********************************************************************
+-- Prompt Date Label 1: The label representing date1. Not applicable for all dates.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_label_1 = {}
 
 -- Size: Prompt Date Label 1
@@ -1004,12 +1086,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_label_1.dissec
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_label_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_label_1, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_label_1, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date Label 2
+-- ***********************************************************************
+-- Prompt Date Label 2: The label representing date2. For a spread the date label associated with
+-- the second leg, if there is one. Not applicable for all dates.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_label_2 = {}
 
 -- Size: Prompt Date Label 2
@@ -1037,12 +1122,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_label_2.dissec
     display = "Prompt Date Label 2: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_label_2, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_label_2, range, value, display)
 
   return offset + length, value
 end
 
--- Put Premium
+-- ***********************************************************************
+-- Put Premium: Put premium, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium = {}
 
 -- Size: Put Premium
@@ -1069,12 +1156,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.dissect = func
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.put_premium, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.put_premium, range, value, display)
 
   return offset + length, value
 end
 
--- Put Volatility
+-- ***********************************************************************
+-- Put Volatility: Put volatility, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility = {}
 
 -- Size: Put Volatility
@@ -1101,12 +1190,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.dissect = f
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.put_volatility, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.put_volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Record Count
+-- ***********************************************************************
+-- Record Count: The number of reference prices in this message.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count = {}
 
 -- Size: Record Count
@@ -1127,12 +1218,16 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.dissect = fun
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.record_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.record_count, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Category
+-- ***********************************************************************
+-- Reference Price Category: Category of the reference price. The specification names this field
+-- Category; it is qualified here because the Reference FX Rate message gives a Category of its own
+-- carrying a different set of values.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category = {}
 
 -- Size: Reference Price Category
@@ -1158,12 +1253,16 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.d
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_category, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_category, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Type
+-- ***********************************************************************
+-- Reference Price Type: Reference price type. The specification names this field PriceType; it is
+-- qualified here because the Contract Definition message gives a PriceType of its own carrying a
+-- different set of values.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_type = {}
 
 -- Size: Reference Price Type
@@ -1188,12 +1287,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_type.disse
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Records
+-- ***********************************************************************
+-- Remaining Records: Number of remaining prices to be published for a product. When the value of
+-- RemainingRecords equals RecordCount this is the last message for the product.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records = {}
 
 -- Size: Remaining Records
@@ -1214,12 +1316,15 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.dissect 
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -1240,12 +1345,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -1266,12 +1373,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.dissect = function
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price for the volatility point, in implicit six decimal place format.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price = {}
 
 -- Size: Strike Price
@@ -1308,12 +1417,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.dissect = fun
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.strike_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Surface Domain
+-- ***********************************************************************
+-- Surface Domain: Indicates whether the reference volatility was created in Delta or Strike space.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain = {}
 
 -- Size: Surface Domain
@@ -1339,12 +1450,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.dissect = f
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.surface_domain, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.surface_domain, range, value, display)
 
   return offset + length, value
 end
 
--- Target Currency Code
+-- ***********************************************************************
+-- Target Currency Code: The currency code according to ISO 4217.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.target_currency_code = {}
 
 -- Size: Target Currency Code
@@ -1362,12 +1475,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.target_currency_code.disse
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.target_currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.target_currency_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.target_currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Time Of Event
+-- ***********************************************************************
+-- Time Of Event: The time at which the price was established.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event = {}
 
 -- Size: Time Of Event
@@ -1388,7 +1503,7 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1398,7 +1513,9 @@ end
 -- Dissect Lme LmeSelect ReferencePricesSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Refresh Complete Message
+-- ***********************************************************************
+-- Refresh Complete Message: Published to mark the end of a refresh cycle.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.refresh_complete_message = {}
 
 -- Size: Refresh Complete Message
@@ -1424,12 +1541,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.refresh_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.refresh_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.refresh_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1438,7 +1555,11 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.refresh_complete_message.d
   end
 end
 
--- Volatility Points
+-- ***********************************************************************
+-- Volatility Points: One point of the reference volatility curve. The specification's length
+-- formula names the repeat NumVolatilityRecords, a field no table of this message declares;
+-- RecordCount is the count it gives, as the number of reference volatility points in this message
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points = {}
 
 -- Size: Volatility Points
@@ -1463,8 +1584,8 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points.fields =
 
   -- Implicit Volatility Points Index
   if volatility_points_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.volatility_points_index, volatility_points_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.volatility_points_index, volatility_points_index)
+    tree.set_generated(iteration)
   end
 
   -- Surface Domain: String
@@ -1498,12 +1619,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points.dissect = function(buffer, offset, packet, parent, volatility_points_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.volatility_points, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.volatility_points, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points.fields(buffer, offset, packet, parent, volatility_points_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1512,7 +1633,13 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.volatility_points.dissect 
   end
 end
 
--- Reference Volatility Price Message
+-- ***********************************************************************
+-- Reference Volatility Price Message: Provides raw strikes. LME volatilities are quoted in Delta
+-- space, and the strikes for which LME provide volatilities correspond to plus or minus 5, 10 and
+-- 25, the 50 delta, the at the money strike and the tradable strikes for the instrument. The
+-- calculated Call Premium and Put Premium are provided for each volatility and strike price for
+-- both Traded Options and TAPOs.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_volatility_price_message = {}
 
 -- Calculate size of: Reference Volatility Price Message
@@ -1577,12 +1704,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_volatility_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_volatility_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_volatility_price_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_volatility_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_volatility_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1591,7 +1718,12 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_volatility_price
   end
 end
 
--- Reference Fx Rate Message
+-- ***********************************************************************
+-- Reference Fx Rate Message: Exchange FX rates are published for the Cash prompt. Daily and Monthly
+-- Moving Average Exchange FX rates are published each day, with the Monthly Average Exchange FX
+-- rate published on the last business day of the month. MonthlyMovingAverage and MonthlyAverage are
+-- published only for the Exchange category.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_fx_rate_message = {}
 
 -- Size: Reference Fx Rate Message
@@ -1641,12 +1773,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_fx_rate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_fx_rate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_fx_rate_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_fx_rate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_fx_rate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1655,7 +1787,11 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_fx_rate_message.
   end
 end
 
--- Curve Prices
+-- ***********************************************************************
+-- Curve Prices: One forward curve reference price and the prompt date or dates it relates to. The
+-- specification's length formula names the repeat NumPrices, a field no table of this message
+-- declares; RecordCount is the count it gives, as the number of reference prices in this message
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices = {}
 
 -- Size: Curve Prices
@@ -1677,8 +1813,8 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices.fields = func
 
   -- Implicit Curve Prices Index
   if curve_prices_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.curve_prices_index, curve_prices_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.curve_prices_index, curve_prices_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: Int64
@@ -1703,12 +1839,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices.dissect = function(buffer, offset, packet, parent, curve_prices_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.curve_prices, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.curve_prices, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices.fields(buffer, offset, packet, parent, curve_prices_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1717,7 +1853,10 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.curve_prices.dissect = fun
   end
 end
 
--- Reference Forward Curve Price Message
+-- ***********************************************************************
+-- Reference Forward Curve Price Message: Indicative and closing prices for Carries and indicative
+-- prices for the Aluminium Premiums.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_forward_curve_price_message = {}
 
 -- Calculate size of: Reference Forward Curve Price Message
@@ -1787,12 +1926,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_forward_curve_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_forward_curve_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_forward_curve_price_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_forward_curve_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_forward_curve_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1801,7 +1940,11 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_forward_curve_pr
   end
 end
 
--- Reference Price Message
+-- ***********************************************************************
+-- Reference Price Message: Reference prices are published for instruments with an InstrumentID for
+-- the Official, Settlement, Closing and Index price types. Instruments are published in the
+-- Instrument Definition message.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_message = {}
 
 -- Size: Reference Price Message
@@ -1867,12 +2010,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1881,7 +2024,12 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_message.di
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -1907,12 +2055,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1921,7 +2069,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.sequence_reset_message.dis
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -1944,7 +2094,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.payload.dissect = function
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -1974,12 +2126,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1988,7 +2140,10 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message_header.dissect = f
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -2015,8 +2170,8 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message.fields = function(
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2035,12 +2190,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2049,7 +2204,10 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.message.dissect = function
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -2091,12 +2249,12 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2105,7 +2263,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet_header.dissect = fu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet = {}
 
 -- Verify required size of Udp packet
@@ -2146,7 +2306,7 @@ function omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.dissector(buf
   packet.cols.protocol = omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
   return lme_lmeselect_referencepricessnapshot_lmesource_v4_18.packet.dissect(buffer, packet, protocol)
 end
 

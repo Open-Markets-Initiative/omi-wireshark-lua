@@ -385,6 +385,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -422,7 +436,10 @@ end
 -- Gpw Wse MarketInformation Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- Accumulated Interest
+-- ***********************************************************************
+-- Accumulated Interest: Accumulated interest on the bonds or for mortgage-backed bonds on the day
+-- of settling the transaction
+
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest = {}
 
 -- Size: Accumulated Interest
@@ -443,12 +460,14 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.dissect = function(buffe
   local value = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Interest Scale Code
+-- ***********************************************************************
+-- Accumulated Interest Scale Code: Applicable to the accumulated interest
+
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code = {}
 
 -- Size: Accumulated Interest Scale Code
@@ -469,12 +488,14 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.dissect = fun
   local value = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Action Affecting State
+-- ***********************************************************************
+-- Action Affecting State: Code indicating the event that caused a change in the instrument state
+
 gpw_wse_marketinformation_xdp_v6_8.action_affecting_state = {}
 
 -- Size: Action Affecting State
@@ -507,12 +528,14 @@ gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.action_affecting_state, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.action_affecting_state, range, value, display)
 
   return offset + length, value
 end
 
--- Algo
+-- ***********************************************************************
+-- Algo: Indicates which algorithm is used
+
 gpw_wse_marketinformation_xdp_v6_8.algo = {}
 
 -- Size: Algo
@@ -538,12 +561,14 @@ gpw_wse_marketinformation_xdp_v6_8.algo.dissect = function(buffer, offset, packe
   local value = gpw_wse_marketinformation_xdp_v6_8.algo.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.algo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.algo, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.algo, range, value, display)
 
   return offset + length, value
 end
 
--- Auth Shares
+-- ***********************************************************************
+-- Auth Shares: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.auth_shares = {}
 
 -- Size: Auth Shares
@@ -564,12 +589,14 @@ gpw_wse_marketinformation_xdp_v6_8.auth_shares.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.auth_shares.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.auth_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.auth_shares, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.auth_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Authority
+-- ***********************************************************************
+-- Authority: Indicates the authority which required the short sale change
+
 gpw_wse_marketinformation_xdp_v6_8.authority = {}
 
 -- Size: Authority
@@ -596,12 +623,15 @@ gpw_wse_marketinformation_xdp_v6_8.authority.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.authority.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.authority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.authority, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.authority, range, value, display)
 
   return offset + length, value
 end
 
--- Average Weighted Price
+-- ***********************************************************************
+-- Average Weighted Price: The average weighted by the trading volume price of concluding the
+-- transaction for a particular instrument during a particular stock exchange session
+
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price = {}
 
 -- Size: Average Weighted Price
@@ -622,12 +652,14 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Weighted Price Scale Code
+-- ***********************************************************************
+-- Average Weighted Price Scale Code: Applicable to the average weighted price
+
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code = {}
 
 -- Size: Average Weighted Price Scale Code
@@ -648,12 +680,16 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.dissect = f
   local value = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bic Depositary
+-- ***********************************************************************
+-- Bic Depositary: Identifies the depository organization for the shares of an instrument, or when
+-- the same organization manages several systems, this item identifies the relevant settlement
+-- system for settling trades on a given listed security
+
 gpw_wse_marketinformation_xdp_v6_8.bic_depositary = {}
 
 -- Size: Bic Depositary
@@ -671,12 +707,14 @@ gpw_wse_marketinformation_xdp_v6_8.bic_depositary.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.bic_depositary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.bic_depositary, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.bic_depositary, range, value, display)
 
   return offset + length, value
 end
 
--- Block Size
+-- ***********************************************************************
+-- Block Size: Size of a normal block
+
 gpw_wse_marketinformation_xdp_v6_8.block_size = {}
 
 -- Size: Block Size
@@ -697,12 +735,15 @@ gpw_wse_marketinformation_xdp_v6_8.block_size.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.block_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Trades Number
+-- ***********************************************************************
+-- Block Trades Number: The total number of block trades concluded on a particular instrument during
+-- the current trading session
+
 gpw_wse_marketinformation_xdp_v6_8.block_trades_number = {}
 
 -- Size: Block Trades Number
@@ -723,12 +764,14 @@ gpw_wse_marketinformation_xdp_v6_8.block_trades_number.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.block_trades_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.block_trades_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_trades_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_trades_number, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi
+-- ***********************************************************************
+-- Cfi: Classification code of a financial instrument defined by the ISO- 10962 standard
+
 gpw_wse_marketinformation_xdp_v6_8.cfi = {}
 
 -- Size: Cfi
@@ -746,12 +789,14 @@ gpw_wse_marketinformation_xdp_v6_8.cfi.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.cfi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.cfi, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.cfi, range, value, display)
 
   return offset + length, value
 end
 
--- Class Phase Number
+-- ***********************************************************************
+-- Class Phase Number: Indicates the number of class phases
+
 gpw_wse_marketinformation_xdp_v6_8.class_phase_number = {}
 
 -- Size: Class Phase Number
@@ -772,12 +817,15 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase_number.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.class_phase_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.class_phase_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_number, range, value, display)
 
   return offset + length, value
 end
 
--- Class State
+-- ***********************************************************************
+-- Class State: Class status representing the current trading market phase for instruments belonging
+-- to that class and whose status is inherited
+
 gpw_wse_marketinformation_xdp_v6_8.class_state = {}
 
 -- Size: Class State
@@ -835,12 +883,14 @@ gpw_wse_marketinformation_xdp_v6_8.class_state.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.class_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state, range, value, display)
 
   return offset + length, value
 end
 
--- Class State Time
+-- ***********************************************************************
+-- Class State Time: Indicates the start time of the class phase, format HHMM
+
 gpw_wse_marketinformation_xdp_v6_8.class_state_time = {}
 
 -- Size: Class State Time
@@ -869,12 +919,15 @@ gpw_wse_marketinformation_xdp_v6_8.class_state_time.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.class_state_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state_time, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Single-price quotation: Single-price determined at the last fixing during a
+-- particular session
+
 gpw_wse_marketinformation_xdp_v6_8.closing_price = {}
 
 -- Size: Closing Price
@@ -895,12 +948,14 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.closing_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Scale Code
+-- ***********************************************************************
+-- Closing Price Scale Code: Applicable to the closing price
+
 gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code = {}
 
 -- Size: Closing Price Scale Code
@@ -921,12 +976,14 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Type
+-- ***********************************************************************
+-- Collar Type: Defines the type of collars
+
 gpw_wse_marketinformation_xdp_v6_8.collar_type = {}
 
 -- Size: Collar Type
@@ -952,12 +1009,15 @@ gpw_wse_marketinformation_xdp_v6_8.collar_type.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.collar_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.collar_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.collar_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.collar_type, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Coefficient Factor 1
+-- ***********************************************************************
+-- Conversion Coefficient Factor 1: Conversion coefficient value for (1) Treasury Bonds series, a
+-- numeric value with a fixed decimal places of 6
+
 gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_1 = {}
 
 -- Size: Conversion Coefficient Factor 1
@@ -975,12 +1035,15 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_1.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_1, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_1, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Coefficient Factor 2
+-- ***********************************************************************
+-- Conversion Coefficient Factor 2: Conversion coefficient value for (2) Treasury Bonds series, a
+-- numeric value with a fixed decimal places of 6
+
 gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_2 = {}
 
 -- Size: Conversion Coefficient Factor 2
@@ -998,12 +1061,15 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_2.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_2, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_2, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Coefficient Factor 3
+-- ***********************************************************************
+-- Conversion Coefficient Factor 3: Conversion coefficient value for (3) Treasury Bonds series, a
+-- numeric value with a fixed decimal places of 6
+
 gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_3 = {}
 
 -- Size: Conversion Coefficient Factor 3
@@ -1021,12 +1087,15 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_3.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_3, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_3, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Coefficient Factor 4
+-- ***********************************************************************
+-- Conversion Coefficient Factor 4: Conversion coefficient value for (4) Treasury Bonds series, a
+-- numeric value with a fixed decimal places of 6
+
 gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_4 = {}
 
 -- Size: Conversion Coefficient Factor 4
@@ -1044,12 +1113,15 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_4.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_4, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_4, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Coefficient Factor 5
+-- ***********************************************************************
+-- Conversion Coefficient Factor 5: Conversion coefficient value for (5) Treasury Bonds series, a
+-- numeric value with a fixed decimal places of 6
+
 gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_5 = {}
 
 -- Size: Conversion Coefficient Factor 5
@@ -1067,12 +1139,19 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_5.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_5, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.conversion_coefficient_factor_5, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Coef
+-- ***********************************************************************
+-- Currency Coef: Change ratio coefficient of currency applied to instrument: Used in conjunction
+-- with one of the change rate indicators in order to apply this coefficient to a currency among two
+-- available currencies defined for the instrument: - Trading currency - Currency code of strike
+-- price for Derivative Instrument The currency to which this coefficient will be applied depends on
+-- just one of the two values set to the related indicators (defined below in the integrity
+-- constraints)
+
 gpw_wse_marketinformation_xdp_v6_8.currency_coef = {}
 
 -- Size: Currency Coef
@@ -1093,12 +1172,14 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.currency_coef.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_coef.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Coef Scale Code
+-- ***********************************************************************
+-- Currency Coef Scale Code: To be combined with CurrencyCoef Not used
+
 gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code = {}
 
 -- Size: Currency Coef Scale Code
@@ -1119,12 +1200,14 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Price
+-- ***********************************************************************
+-- Currency Price: The field contains the currency price from the Stock Exchange trading session day
+
 gpw_wse_marketinformation_xdp_v6_8.currency_price = {}
 
 -- Size: Currency Price
@@ -1145,12 +1228,14 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.currency_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Price Scale Code
+-- ***********************************************************************
+-- Currency Price Scale Code: Applicable to the currency price
+
 gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code = {}
 
 -- Size: Currency Price Scale Code
@@ -1171,12 +1256,14 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.dissect = function(
   local value = gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Stock Exchange date (YYYYMMDD)
+
 gpw_wse_marketinformation_xdp_v6_8.date = {}
 
 -- Size: Date
@@ -1200,12 +1287,14 @@ gpw_wse_marketinformation_xdp_v6_8.date.dissect = function(buffer, offset, packe
   local value = gpw_wse_marketinformation_xdp_v6_8.date.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.date, range, value, display)
 
   return offset + length, value
 end
 
--- Date Of First Quotation
+-- ***********************************************************************
+-- Date Of First Quotation: Date of first quotation of given futures indicated in field ISIN Code
+
 gpw_wse_marketinformation_xdp_v6_8.date_of_first_quotation = {}
 
 -- Size: Date Of First Quotation
@@ -1223,12 +1312,14 @@ gpw_wse_marketinformation_xdp_v6_8.date_of_first_quotation.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.date_of_first_quotation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.date_of_first_quotation, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.date_of_first_quotation, range, value, display)
 
   return offset + length, value
 end
 
--- Date Of Last Trade
+-- ***********************************************************************
+-- Date Of Last Trade: Not Available
+
 gpw_wse_marketinformation_xdp_v6_8.date_of_last_trade = {}
 
 -- Size: Date Of Last Trade
@@ -1246,12 +1337,15 @@ gpw_wse_marketinformation_xdp_v6_8.date_of_last_trade.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.date_of_last_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.date_of_last_trade, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.date_of_last_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
+-- is ZliB compressed
+
 gpw_wse_marketinformation_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -1280,12 +1374,15 @@ gpw_wse_marketinformation_xdp_v6_8.delivery_flag.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Type
+-- ***********************************************************************
+-- Delivery Type: Indicates the type of delivery for a derivatives instrument only (otherwise left
+-- blank i.e
+
 gpw_wse_marketinformation_xdp_v6_8.delivery_type = {}
 
 -- Size: Delivery Type
@@ -1321,12 +1418,14 @@ gpw_wse_marketinformation_xdp_v6_8.delivery_type.dissect = function(buffer, offs
     display = "Delivery Type: No Value"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: Value of Delta indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.delta = {}
 
 -- Size: Delta
@@ -1347,12 +1446,14 @@ gpw_wse_marketinformation_xdp_v6_8.delta.dissect = function(buffer, offset, pack
   local value = gpw_wse_marketinformation_xdp_v6_8.delta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Delta Scale Code
+-- ***********************************************************************
+-- Delta Scale Code: Applicable to the delta
+
 gpw_wse_marketinformation_xdp_v6_8.delta_scale_code = {}
 
 -- Size: Delta Scale Code
@@ -1373,12 +1474,17 @@ gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Depositary
+-- ***********************************************************************
+-- Depositary: A depository organization of the instrument, 5 characters padded with zeros. The
+-- document gives Null - Not significant for an entry that is not populated, and '00000' - No
+-- depository organization as a value of its own; its nulls are binary NULLs (page 2, All FILLERs in
+-- XDP messages are filled with binary NULLs; page 31, blank (binary null))
+
 gpw_wse_marketinformation_xdp_v6_8.depositary = {}
 
 -- Size: Depositary
@@ -1416,12 +1522,15 @@ gpw_wse_marketinformation_xdp_v6_8.depositary.dissect = function(buffer, offset,
     display = "Depositary: Not Significant"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend
+-- ***********************************************************************
+-- Dividend: This field informs that the instruments are traded the first time after determining the
+-- right to dividend
+
 gpw_wse_marketinformation_xdp_v6_8.dividend = {}
 
 -- Size: Dividend
@@ -1439,12 +1548,15 @@ gpw_wse_marketinformation_xdp_v6_8.dividend.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.dividend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Rate
+-- ***********************************************************************
+-- Dividend Rate: Dividend rate for the company is given on the basis of dividends paid by companies
+-- being the base instrument for futures and options
+
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate = {}
 
 -- Size: Dividend Rate
@@ -1465,12 +1577,14 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.dividend_rate.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.dividend_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Rate Scale Code
+-- ***********************************************************************
+-- Dividend Rate Scale Code: Applicable to the dividend rate
+
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code = {}
 
 -- Size: Dividend Rate Scale Code
@@ -1491,12 +1605,14 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Eighth Reserved 1
+-- ***********************************************************************
+-- Eighth Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1 = {}
 
 -- Size: Eighth Reserved 1
@@ -1517,12 +1633,14 @@ gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.eighth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.eighth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- End Trading
+-- ***********************************************************************
+-- End Trading: End of trading date (YYYYMMDD)
+
 gpw_wse_marketinformation_xdp_v6_8.end_trading = {}
 
 -- Size: End Trading
@@ -1546,12 +1664,15 @@ gpw_wse_marketinformation_xdp_v6_8.end_trading.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.end_trading.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.end_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.end_trading, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.end_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Event Date
+-- ***********************************************************************
+-- Event Date: Date of the last modification of the characteristics of the instrument except the
+-- following ones (which are modified every day)
+
 gpw_wse_marketinformation_xdp_v6_8.event_date = {}
 
 -- Size: Event Date
@@ -1573,12 +1694,14 @@ gpw_wse_marketinformation_xdp_v6_8.event_date.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.event_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.event_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.event_date, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Type
+-- ***********************************************************************
+-- Exercise Type: Indicates the type of exercise for an option only (otherwise left blank i.e
+
 gpw_wse_marketinformation_xdp_v6_8.exercise_type = {}
 
 -- Size: Exercise Type
@@ -1614,12 +1737,14 @@ gpw_wse_marketinformation_xdp_v6_8.exercise_type.dissect = function(buffer, offs
     display = "Exercise Type: No Value"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.exercise_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.exercise_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Instrument expiry date
+
 gpw_wse_marketinformation_xdp_v6_8.expiry_date = {}
 
 -- Size: Expiry Date
@@ -1641,12 +1766,14 @@ gpw_wse_marketinformation_xdp_v6_8.expiry_date.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fifth Reserved 1
+-- ***********************************************************************
+-- Fifth Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1 = {}
 
 -- Size: Fifth Reserved 1
@@ -1667,12 +1794,14 @@ gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fifth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.fifth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Financial Market Code
+-- ***********************************************************************
+-- Financial Market Code: Not Used
+
 gpw_wse_marketinformation_xdp_v6_8.financial_market_code = {}
 
 -- Size: Financial Market Code
@@ -1690,12 +1819,15 @@ gpw_wse_marketinformation_xdp_v6_8.financial_market_code.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.financial_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.financial_market_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.financial_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- First Settlement Date
+-- ***********************************************************************
+-- First Settlement Date: Represents the first possible settlement date for a given instrument with
+-- the instrument's depository
+
 gpw_wse_marketinformation_xdp_v6_8.first_settlement_date = {}
 
 -- Size: First Settlement Date
@@ -1713,12 +1845,14 @@ gpw_wse_marketinformation_xdp_v6_8.first_settlement_date.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.first_settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.first_settlement_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.first_settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 1
+-- ***********************************************************************
+-- Fourth Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1 = {}
 
 -- Size: Fourth Reserved 1
@@ -1739,12 +1873,14 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 4
+-- ***********************************************************************
+-- Fourth Reserved 4: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4 = {}
 
 -- Size: Fourth Reserved 4
@@ -1765,12 +1901,14 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Gamma
+-- ***********************************************************************
+-- Gamma: Value of gamma indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.gamma = {}
 
 -- Size: Gamma
@@ -1791,12 +1929,14 @@ gpw_wse_marketinformation_xdp_v6_8.gamma.dissect = function(buffer, offset, pack
   local value = gpw_wse_marketinformation_xdp_v6_8.gamma.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.gamma.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma, range, value, display)
 
   return offset + length, value
 end
 
--- Gamma Scale Code
+-- ***********************************************************************
+-- Gamma Scale Code: Applicable to the gamma
+
 gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code = {}
 
 -- Size: Gamma Scale Code
@@ -1817,12 +1957,14 @@ gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Indicates the origin of halting for an instrument
+
 gpw_wse_marketinformation_xdp_v6_8.halt_reason = {}
 
 -- Size: Halt Reason
@@ -1871,12 +2013,14 @@ gpw_wse_marketinformation_xdp_v6_8.halt_reason.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.halt_reason.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- High Collar
+-- ***********************************************************************
+-- High Collar: Higher bound of the collar price range (To be calculated with the HighScaleCode)
+
 gpw_wse_marketinformation_xdp_v6_8.high_collar = {}
 
 -- Size: High Collar
@@ -1897,12 +2041,14 @@ gpw_wse_marketinformation_xdp_v6_8.high_collar.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.high_collar.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.high_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_collar, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_collar, range, value, display)
 
   return offset + length, value
 end
 
--- High Scale Code
+-- ***********************************************************************
+-- High Scale Code: To be combined with HighCollar
+
 gpw_wse_marketinformation_xdp_v6_8.high_scale_code = {}
 
 -- Size: High Scale Code
@@ -1923,12 +2069,14 @@ gpw_wse_marketinformation_xdp_v6_8.high_scale_code.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.high_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.high_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Holding Period
+-- ***********************************************************************
+-- Holding Period: Specifies the PRIIPs recommended holding period
+
 gpw_wse_marketinformation_xdp_v6_8.holding_period = {}
 
 -- Size: Holding Period
@@ -1946,12 +2094,15 @@ gpw_wse_marketinformation_xdp_v6_8.holding_period.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.holding_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.holding_period, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.holding_period, range, value, display)
 
   return offset + length, value
 end
 
--- Icb
+-- ***********************************************************************
+-- Icb: Identifies for a listed instrument, the economic subsector of the issuing company in the ICB
+-- (Industry Classification Benchmark) classification
+
 gpw_wse_marketinformation_xdp_v6_8.icb = {}
 
 -- Size: Icb
@@ -1969,12 +2120,15 @@ gpw_wse_marketinformation_xdp_v6_8.icb.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.icb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.icb, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.icb, range, value, display)
 
   return offset + length, value
 end
 
--- Im Price
+-- ***********************************************************************
+-- Im Price: Indicative Matching Price: Price at which transaction on a security would occur if
+-- Opening occurred at this moment (To be calculated with the PriceScaleCode)
+
 gpw_wse_marketinformation_xdp_v6_8.im_price = {}
 
 -- Size: Im Price
@@ -1995,12 +2149,15 @@ gpw_wse_marketinformation_xdp_v6_8.im_price.dissect = function(buffer, offset, p
   local value = gpw_wse_marketinformation_xdp_v6_8.im_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.im_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_price, range, value, display)
 
   return offset + length, value
 end
 
--- Im Volume
+-- ***********************************************************************
+-- Im Volume: Indicative Matching Volume: Volume that would be exchanged if Auction occurred at this
+-- moment
+
 gpw_wse_marketinformation_xdp_v6_8.im_volume = {}
 
 -- Size: Im Volume
@@ -2021,12 +2178,17 @@ gpw_wse_marketinformation_xdp_v6_8.im_volume.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.im_volume.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.im_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_volume, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Implied Volatility
+-- ***********************************************************************
+-- Implied Volatility: Implied volatility of WIG 20 index calculated on the basis of the price of
+-- the last transaction at the session for options on WIG 20 index with the use of Black-Scholes
+-- option pricing model according to algorithm worked out by the WSE, which is available on the
+-- website: www.opcje.gpw.pl
+
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility = {}
 
 -- Size: Implied Volatility
@@ -2047,12 +2209,14 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.implied_volatility.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.implied_volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Implied Volatility Scale Code
+-- ***********************************************************************
+-- Implied Volatility Scale Code: Applicable to the implied volatility
+
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code = {}
 
 -- Size: Implied Volatility Scale Code
@@ -2073,12 +2237,18 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.dissect = funct
   local value = gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Set Of Var Price Tick
+-- ***********************************************************************
+-- Index Set Of Var Price Tick: When the instrument's tick is defined via a Variable Tick Table: The
+-- key for the variable price tick table consists of two data items [the index for a set of variable
+-- price ticks, the lowest value in a range of prices]. The index data item refers to a set of lines
+-- in that table which make it possible to determine the price tick for an instrument, based on the
+-- price range in which a given price for the instrument falls (i.e
+
 gpw_wse_marketinformation_xdp_v6_8.index_set_of_var_price_tick = {}
 
 -- Size: Index Set Of Var Price Tick
@@ -2096,12 +2266,14 @@ gpw_wse_marketinformation_xdp_v6_8.index_set_of_var_price_tick.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.index_set_of_var_price_tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.index_set_of_var_price_tick, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.index_set_of_var_price_tick, range, value, display)
 
   return offset + length, value
 end
 
--- Indicator
+-- ***********************************************************************
+-- Indicator: This field indicates the start of the Referential flow
+
 gpw_wse_marketinformation_xdp_v6_8.indicator = {}
 
 -- Size: Indicator
@@ -2122,12 +2294,14 @@ gpw_wse_marketinformation_xdp_v6_8.indicator.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Code
+-- ***********************************************************************
+-- Industry Code: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.industry_code = {}
 
 -- Size: Industry Code
@@ -2145,12 +2319,14 @@ gpw_wse_marketinformation_xdp_v6_8.industry_code.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.industry_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.industry_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.industry_code, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Text
+-- ***********************************************************************
+-- Industry Text: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.industry_text = {}
 
 -- Size: Industry Text
@@ -2168,12 +2344,14 @@ gpw_wse_marketinformation_xdp_v6_8.industry_text.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.industry_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.industry_text, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.industry_text, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Category
+-- ***********************************************************************
+-- Instrument Category: Indicates to which category, the security belongs
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_category = {}
 
 -- Size: Instrument Category
@@ -2204,12 +2382,15 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_category.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.instrument_category.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_category, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_category, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Code
+-- ***********************************************************************
+-- Instrument Code: ISIN Code, International Securities Identification Number, according to the
+-- ISO-6166
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_code = {}
 
 -- Size: Instrument Code
@@ -2227,12 +2408,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_code.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group Code
+-- ***********************************************************************
+-- Instrument Group Code: Class Identification
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_code = {}
 
 -- Size: Instrument Group Code
@@ -2250,12 +2433,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_group_code.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_group_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group State
+-- ***********************************************************************
+-- Instrument Group State: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_state = {}
 
 -- Size: Instrument Group State
@@ -2276,12 +2461,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_group_state, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_group_state, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: WSE: TradingCode BS: InstrumentCode 'Space' – not applicable
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_id = {}
 
 -- Size: Instrument Id
@@ -2299,12 +2486,15 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_id.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Name
+-- ***********************************************************************
+-- Instrument Name: Instrument Name For instrument others than SHARES: Contains a short instrument
+-- name (Formally known as mnemonic)
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_name = {}
 
 -- Size: Instrument Name
@@ -2322,12 +2512,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_name.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument State
+-- ***********************************************************************
+-- Instrument State: Indicates the state of the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_state = {}
 
 -- Size: Instrument State
@@ -2358,12 +2550,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.instrument_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument State Tcs
+-- ***********************************************************************
+-- Instrument State Tcs: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs = {}
 
 -- Size: Instrument State Tcs
@@ -2384,12 +2578,14 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.dissect = function(buffe
   local value = gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state_tcs, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state_tcs, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Trading Status
+-- ***********************************************************************
+-- Instrument Trading Status: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status = {}
 
 -- Size: Instrument Trading Status
@@ -2410,12 +2606,15 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.dissect = function(
   local value = gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_trading_status, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Rate
+-- ***********************************************************************
+-- Interest Rate: Interest rate is determined on the basis of WIBOR/WIBID rates for each expiration
+-- date of options and futures
+
 gpw_wse_marketinformation_xdp_v6_8.interest_rate = {}
 
 -- Size: Interest Rate
@@ -2436,12 +2635,14 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.interest_rate.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.interest_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Rate Scale Code
+-- ***********************************************************************
+-- Interest Rate Scale Code: Applicable to the interest rate
+
 gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code = {}
 
 -- Size: Interest Rate Scale Code
@@ -2462,12 +2663,15 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Interim Dividend Right
+-- ***********************************************************************
+-- Interim Dividend Right: This field informs that the shares are traded the first time after
+-- determining the interim dividend rights
+
 gpw_wse_marketinformation_xdp_v6_8.interim_dividend_right = {}
 
 -- Size: Interim Dividend Right
@@ -2485,12 +2689,14 @@ gpw_wse_marketinformation_xdp_v6_8.interim_dividend_right.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.interim_dividend_right.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.interim_dividend_right, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.interim_dividend_right, range, value, display)
 
   return offset + length, value
 end
 
--- Internal Msg Type
+-- ***********************************************************************
+-- Internal Msg Type: This field specifies the internal message type
+
 gpw_wse_marketinformation_xdp_v6_8.internal_msg_type = {}
 
 -- Size: Internal Msg Type
@@ -2516,12 +2722,14 @@ gpw_wse_marketinformation_xdp_v6_8.internal_msg_type.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.internal_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.internal_msg_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.internal_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: Treasury Bond Future ISIN Code
+
 gpw_wse_marketinformation_xdp_v6_8.isin_code = {}
 
 -- Size: Isin Code
@@ -2539,12 +2747,15 @@ gpw_wse_marketinformation_xdp_v6_8.isin_code.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Issuing Country Code
+-- ***********************************************************************
+-- Issuing Country Code: Country code of location for the corporate headquarters of the company that
+-- issued the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.issuing_country_code = {}
 
 -- Size: Issuing Country Code
@@ -2562,12 +2773,14 @@ gpw_wse_marketinformation_xdp_v6_8.issuing_country_code.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.issuing_country_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.issuing_country_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.issuing_country_code, range, value, display)
 
   return offset + length, value
 end
 
--- Kid Issue Date
+-- ***********************************************************************
+-- Kid Issue Date: Date of creation and first publication of KID for given instrument / Issue date
+
 gpw_wse_marketinformation_xdp_v6_8.kid_issue_date = {}
 
 -- Size: Kid Issue Date
@@ -2585,12 +2798,14 @@ gpw_wse_marketinformation_xdp_v6_8.kid_issue_date.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.kid_issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_issue_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_issue_date, range, value, display)
 
   return offset + length, value
 end
 
--- Kid Type Of Instrument
+-- ***********************************************************************
+-- Kid Type Of Instrument: Type of instrument / Categorization code
+
 gpw_wse_marketinformation_xdp_v6_8.kid_type_of_instrument = {}
 
 -- Size: Kid Type Of Instrument
@@ -2608,12 +2823,14 @@ gpw_wse_marketinformation_xdp_v6_8.kid_type_of_instrument.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.kid_type_of_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_type_of_instrument, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_type_of_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Kid Version
+-- ***********************************************************************
+-- Kid Version: Specifies the version of KID
+
 gpw_wse_marketinformation_xdp_v6_8.kid_version = {}
 
 -- Size: Kid Version
@@ -2631,12 +2848,14 @@ gpw_wse_marketinformation_xdp_v6_8.kid_version.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.kid_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_version, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid_version, range, value, display)
 
   return offset + length, value
 end
 
--- Language Version
+-- ***********************************************************************
+-- Language Version: Field defines the language of the contents of the message
+
 gpw_wse_marketinformation_xdp_v6_8.language_version = {}
 
 -- Size: Language Version
@@ -2667,12 +2886,15 @@ gpw_wse_marketinformation_xdp_v6_8.language_version.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.language_version.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.language_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.language_version, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.language_version, range, value, display)
 
   return offset + length, value
 end
 
--- Last Adj Price
+-- ***********************************************************************
+-- Last Adj Price: Last traded price of the previous trading day after application of the adjustment
+-- coefficient (To be calculated with the LastAdjPriceScaleCode)
+
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price = {}
 
 -- Size: Last Adj Price
@@ -2693,12 +2915,14 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.last_adj_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_adj_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Adj Price Scale Code
+-- ***********************************************************************
+-- Last Adj Price Scale Code: To be combined with LastAdjPrice
+
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code = {}
 
 -- Size: Last Adj Price Scale Code
@@ -2719,12 +2943,14 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.dissect = function(
   local value = gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Date
+-- ***********************************************************************
+-- Last Trade Date: The date of execution of the last trade for the given instrument (YYYYMMDD)
+
 gpw_wse_marketinformation_xdp_v6_8.last_trade_date = {}
 
 -- Size: Last Trade Date
@@ -2748,12 +2974,14 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_date.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_date.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: The price of the last trade for given instrument
+
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -2774,12 +3002,14 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price Scale Code
+-- ***********************************************************************
+-- Last Trade Price Scale Code: Applicable to the last trade price
+
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code = {}
 
 -- Size: Last Trade Price Scale Code
@@ -2800,12 +3030,14 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Support Pge
+-- ***********************************************************************
+-- Liquidity Support Pge: The field informs if the company entered to Liquidity Support Programme
+
 gpw_wse_marketinformation_xdp_v6_8.liquidity_support_pge = {}
 
 -- Size: Liquidity Support Pge
@@ -2823,12 +3055,14 @@ gpw_wse_marketinformation_xdp_v6_8.liquidity_support_pge.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.liquidity_support_pge.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.liquidity_support_pge, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.liquidity_support_pge, range, value, display)
 
   return offset + length, value
 end
 
--- Local Name
+-- ***********************************************************************
+-- Local Name: Issuing company short name
+
 gpw_wse_marketinformation_xdp_v6_8.local_name = {}
 
 -- Size: Local Name
@@ -2846,12 +3080,15 @@ gpw_wse_marketinformation_xdp_v6_8.local_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.local_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.local_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.local_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Expressed in number of shares or in an amount or a volume of the capital, of the lot
+-- size
+
 gpw_wse_marketinformation_xdp_v6_8.lot_size = {}
 
 -- Size: Lot Size
@@ -2872,12 +3109,14 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size.dissect = function(buffer, offset, p
   local value = gpw_wse_marketinformation_xdp_v6_8.lot_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Scale Code
+-- ***********************************************************************
+-- Lot Size Scale Code: To be combined with LotSize
+
 gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code = {}
 
 -- Size: Lot Size Scale Code
@@ -2898,12 +3137,14 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Low Collar
+-- ***********************************************************************
+-- Low Collar: Lower bound of the collar price range (To be calculated with the LowScaleCode)
+
 gpw_wse_marketinformation_xdp_v6_8.low_collar = {}
 
 -- Size: Low Collar
@@ -2924,12 +3165,14 @@ gpw_wse_marketinformation_xdp_v6_8.low_collar.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.low_collar.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.low_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_collar, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Low Scale Code
+-- ***********************************************************************
+-- Low Scale Code: To be combined with LowCollar
+
 gpw_wse_marketinformation_xdp_v6_8.low_scale_code = {}
 
 -- Size: Low Scale Code
@@ -2950,12 +3193,14 @@ gpw_wse_marketinformation_xdp_v6_8.low_scale_code.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.low_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.low_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Liquidity
+-- ***********************************************************************
+-- Lower Liquidity: The field informs if the company was qualified to Lower Liquidity Space
+
 gpw_wse_marketinformation_xdp_v6_8.lower_liquidity = {}
 
 -- Size: Lower Liquidity
@@ -2976,12 +3221,14 @@ gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lower_liquidity, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.lower_liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Mail Text
+-- ***********************************************************************
+-- Mail Text: Text
+
 gpw_wse_marketinformation_xdp_v6_8.mail_text = {}
 
 -- Size: Mail Text
@@ -2999,12 +3246,15 @@ gpw_wse_marketinformation_xdp_v6_8.mail_text.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.mail_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.mail_text, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.mail_text, range, value, display)
 
   return offset + length, value
 end
 
--- Main Depositary
+-- ***********************************************************************
+-- Main Depositary: Identifies the default (or main) depository organisation of the instrument used
+-- by priority for the settlement (e.g.: multi-listed instruments which have several depositories)
+
 gpw_wse_marketinformation_xdp_v6_8.main_depositary = {}
 
 -- Size: Main Depositary
@@ -3027,12 +3277,15 @@ gpw_wse_marketinformation_xdp_v6_8.main_depositary.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.main_depositary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.main_depositary, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.main_depositary, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Pct Change Price
+-- ***********************************************************************
+-- Marker Pct Change Price: The field contains the market of the percentage change of the instrument
+-- closing price from the current session in relation to the reference price
+
 gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price = {}
 
 -- Size: Marker Pct Change Price
@@ -3063,12 +3316,14 @@ gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.dissect = function(bu
   local value = gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.marker_pct_change_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.marker_pct_change_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Defines the market the instrument belongs to
+
 gpw_wse_marketinformation_xdp_v6_8.market = {}
 
 -- Size: Market
@@ -3098,12 +3353,15 @@ gpw_wse_marketinformation_xdp_v6_8.market.dissect = function(buffer, offset, pac
   local value = gpw_wse_marketinformation_xdp_v6_8.market.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Conditions Number
+-- ***********************************************************************
+-- Market Conditions Number: Unique numeric and increasing identifier of Market Conditions during a
+-- day
+
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_number = {}
 
 -- Size: Market Conditions Number
@@ -3121,12 +3379,14 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions_number.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.market_conditions_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions_number, range, value, display)
 
   return offset + length, value
 end
 
--- Market Conditions State
+-- ***********************************************************************
+-- Market Conditions State: Indicates the state of market conditions
+
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_state = {}
 
 -- Size: Market Conditions State
@@ -3147,12 +3407,14 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.dissect = function(bu
   local value = gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions_state, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions_state, range, value, display)
 
   return offset + length, value
 end
 
--- Market Feed Code
+-- ***********************************************************************
+-- Market Feed Code: Not Available
+
 gpw_wse_marketinformation_xdp_v6_8.market_feed_code = {}
 
 -- Size: Market Feed Code
@@ -3170,12 +3432,15 @@ gpw_wse_marketinformation_xdp_v6_8.market_feed_code.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.market_feed_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_feed_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_feed_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Indicator
+-- ***********************************************************************
+-- Market Indicator: Indicates the market regulations governing the market on which the security is
+-- traded
+
 gpw_wse_marketinformation_xdp_v6_8.market_indicator = {}
 
 -- Size: Market Indicator
@@ -3200,12 +3465,14 @@ gpw_wse_marketinformation_xdp_v6_8.market_indicator.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.market_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment
+
 gpw_wse_marketinformation_xdp_v6_8.market_segment = {}
 
 -- Size: Market Segment
@@ -3239,12 +3506,14 @@ gpw_wse_marketinformation_xdp_v6_8.market_segment.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.market_segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_segment, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_segment, range, value, display)
 
   return offset + length, value
 end
 
--- Max Quantity
+-- ***********************************************************************
+-- Max Quantity: Maximum quantity allowed for orders on that instrument
+
 gpw_wse_marketinformation_xdp_v6_8.max_quantity = {}
 
 -- Size: Max Quantity
@@ -3265,12 +3534,14 @@ gpw_wse_marketinformation_xdp_v6_8.max_quantity.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.max_quantity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.max_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Max Value
+-- ***********************************************************************
+-- Max Value: Maximum order value allowed for orders on that instrument
+
 gpw_wse_marketinformation_xdp_v6_8.max_value = {}
 
 -- Size: Max Value
@@ -3291,12 +3562,15 @@ gpw_wse_marketinformation_xdp_v6_8.max_value.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.max_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.max_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_value, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Block Price
+-- ***********************************************************************
+-- Maximum Block Price: Maximum price of block trades in the instrument during the current trading
+-- session
+
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price = {}
 
 -- Size: Maximum Block Price
@@ -3317,12 +3591,14 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Block Price Scale Code
+-- ***********************************************************************
+-- Maximum Block Price Scale Code: Applicable to the maximum block price
+
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code = {}
 
 -- Size: Maximum Block Price Scale Code
@@ -3343,12 +3619,15 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.dissect = func
   local value = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Price
+-- ***********************************************************************
+-- Maximum Price: Single-price quotation: The maximum single-price during the current stock exchange
+-- session
+
 gpw_wse_marketinformation_xdp_v6_8.maximum_price = {}
 
 -- Size: Maximum Price
@@ -3369,12 +3648,14 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.maximum_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Price Scale Code
+-- ***********************************************************************
+-- Maximum Price Scale Code: Applicable to the maximum price
+
 gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code = {}
 
 -- Size: Maximum Price Scale Code
@@ -3395,12 +3676,14 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of the message body, excluding the 2 byte MsgSize field
+
 gpw_wse_marketinformation_xdp_v6_8.message_size = {}
 
 -- Size: Message Size
@@ -3421,12 +3704,14 @@ gpw_wse_marketinformation_xdp_v6_8.message_size.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.message_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 gpw_wse_marketinformation_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -3463,12 +3748,15 @@ gpw_wse_marketinformation_xdp_v6_8.message_type.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.message_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Identifies the market to which an instrument belongs to by its MIC (Market Identification
+-- code), according to ISO 10383
+
 gpw_wse_marketinformation_xdp_v6_8.mic = {}
 
 -- Size: Mic
@@ -3503,12 +3791,14 @@ gpw_wse_marketinformation_xdp_v6_8.mic.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.mic, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Mic List
+-- ***********************************************************************
+-- Mic List: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.mic_list = {}
 
 -- Size: Mic List
@@ -3526,12 +3816,14 @@ gpw_wse_marketinformation_xdp_v6_8.mic_list.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.mic_list.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.mic_list, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.mic_list, range, value, display)
 
   return offset + length, value
 end
 
--- Min Quantity
+-- ***********************************************************************
+-- Min Quantity: Minimum quantity allowed for orders on that instrument
+
 gpw_wse_marketinformation_xdp_v6_8.min_quantity = {}
 
 -- Size: Min Quantity
@@ -3552,12 +3844,15 @@ gpw_wse_marketinformation_xdp_v6_8.min_quantity.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.min_quantity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.min_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.min_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.min_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Block Price
+-- ***********************************************************************
+-- Minimum Block Price: Minimum price of block trades in the instrument during the current trading
+-- session
+
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price = {}
 
 -- Size: Minimum Block Price
@@ -3578,12 +3873,14 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Block Price Scale Code
+-- ***********************************************************************
+-- Minimum Block Price Scale Code: Applicable to the minimum block price
+
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code = {}
 
 -- Size: Minimum Block Price Scale Code
@@ -3604,12 +3901,14 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.dissect = func
   local value = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Price
+-- ***********************************************************************
+-- Minimum Price: Single-price quotation: The minimum single-price during the current session
+
 gpw_wse_marketinformation_xdp_v6_8.minimum_price = {}
 
 -- Size: Minimum Price
@@ -3630,12 +3929,14 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.minimum_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Price Scale Code
+-- ***********************************************************************
+-- Minimum Price Scale Code: Applicable to the minimum price
+
 gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code = {}
 
 -- Size: Minimum Price Scale Code
@@ -3656,12 +3957,14 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Mnemo
+-- ***********************************************************************
+-- Mnemo: Mnemonic code of the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.mnemo = {}
 
 -- Size: Mnemo
@@ -3679,12 +3982,15 @@ gpw_wse_marketinformation_xdp_v6_8.mnemo.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.mnemo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.mnemo, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.mnemo, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Serial Num
+-- ***********************************************************************
+-- Msg Serial Num: The message serial number within the framework of the whole given message based
+-- on InternalMsgType
+
 gpw_wse_marketinformation_xdp_v6_8.msg_serial_num = {}
 
 -- Size: Msg Serial Num
@@ -3705,12 +4011,14 @@ gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_serial_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_serial_num, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type Indicator
+-- ***********************************************************************
+-- Msg Type Indicator: Field defines the character or nature of the message being sent
+
 gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator = {}
 
 -- Size: Msg Type Indicator
@@ -3741,12 +4049,14 @@ gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_type_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_type_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Multiplier
+
 gpw_wse_marketinformation_xdp_v6_8.multiplier = {}
 
 -- Size: Multiplier
@@ -3767,12 +4077,14 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.multiplier.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Multiplier Scale Code
+-- ***********************************************************************
+-- Multiplier Scale Code: To be combined with Multiplier
+
 gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code = {}
 
 -- Size: Multiplier Scale Code
@@ -3793,12 +4105,14 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.dissect = function(buff
   local value = gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ninth Reserved 1
+-- ***********************************************************************
+-- Ninth Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1 = {}
 
 -- Size: Ninth Reserved 1
@@ -3819,12 +4133,14 @@ gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ninth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.ninth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Nominal amount or notional amount
+
 gpw_wse_marketinformation_xdp_v6_8.notional_amount = {}
 
 -- Size: Notional Amount
@@ -3842,12 +4158,14 @@ gpw_wse_marketinformation_xdp_v6_8.notional_amount.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Currency
+-- ***********************************************************************
+-- Notional Currency: Currency in which the notional is denominated as defined by ISO 4217
+
 gpw_wse_marketinformation_xdp_v6_8.notional_currency = {}
 
 -- Size: Notional Currency
@@ -3865,12 +4183,14 @@ gpw_wse_marketinformation_xdp_v6_8.notional_currency.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.notional_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Number Instrument Circ
+-- ***********************************************************************
+-- Number Instrument Circ: Number of shares issued/bonds outstanding after payments
+
 gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ = {}
 
 -- Size: Number Instrument Circ
@@ -3891,12 +4211,14 @@ gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_instrument_circ, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_instrument_circ, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msg Entries
+-- ***********************************************************************
+-- Number Msg Entries: The number of messages that are contained within the packet
+
 gpw_wse_marketinformation_xdp_v6_8.number_msg_entries = {}
 
 -- Size: Number Msg Entries
@@ -3917,12 +4239,17 @@ gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_msg_entries, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_msg_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Instruments
+-- ***********************************************************************
+-- Number Of Instruments: Number of instruments admitted to trading For European type of warrants,
+-- the number of warrants in trade is equal to the number of issued warrants, while for the American
+-- type of warrants, the number of warrants in trade is equal to the number of issued warrants
+-- reduced by the number of executed warrants
+
 gpw_wse_marketinformation_xdp_v6_8.number_of_instruments = {}
 
 -- Size: Number Of Instruments
@@ -3943,12 +4270,14 @@ gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.dissect = function(buff
   local value = gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_of_instruments, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_of_instruments, range, value, display)
 
   return offset + length, value
 end
 
--- Open Position
+-- ***********************************************************************
+-- Open Position: Number of open positions
+
 gpw_wse_marketinformation_xdp_v6_8.open_position = {}
 
 -- Size: Open Position
@@ -3969,12 +4298,17 @@ gpw_wse_marketinformation_xdp_v6_8.open_position.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.open_position.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position, range, value, display)
 
   return offset + length, value
 end
 
--- Open Position Indicator
+-- ***********************************************************************
+-- Open Position Indicator: The field defines whether: -the NOP value being sent is a value
+-- calculated during the quotation based on the incoming TRANSACTION messages – and thus an
+-- estimated value -the NOP value being sent is the last on a given day -the value being sent is a
+-- verified value
+
 gpw_wse_marketinformation_xdp_v6_8.open_position_indicator = {}
 
 -- Size: Open Position Indicator
@@ -4001,12 +4335,14 @@ gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.dissect = function(bu
   local value = gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Open Positions
+-- ***********************************************************************
+-- Open Positions: Number of open positions after the end of the session
+
 gpw_wse_marketinformation_xdp_v6_8.open_positions = {}
 
 -- Size: Open Positions
@@ -4027,12 +4363,15 @@ gpw_wse_marketinformation_xdp_v6_8.open_positions.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.open_positions.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_positions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_positions, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_positions, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Single-price quotation: The first single-price defined at the fixing during a
+-- particular stock exchange session
+
 gpw_wse_marketinformation_xdp_v6_8.opening_price = {}
 
 -- Size: Opening Price
@@ -4053,12 +4392,14 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.opening_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Scale Code
+-- ***********************************************************************
+-- Opening Price Scale Code: Applicable to the opening price
+
 gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code = {}
 
 -- Size: Opening Price Scale Code
@@ -4079,12 +4420,14 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Indicates the type of an option only (otherwise left blank i.e
+
 gpw_wse_marketinformation_xdp_v6_8.option_type = {}
 
 -- Size: Option Type
@@ -4120,12 +4463,14 @@ gpw_wse_marketinformation_xdp_v6_8.option_type.dissect = function(buffer, offset
     display = "Option Type: No Value"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.option_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Entry Rejection
+-- ***********************************************************************
+-- Order Entry Rejection: Indicates whether order entry is allowed or forbidden
+
 gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection = {}
 
 -- Size: Order Entry Rejection
@@ -4166,12 +4511,14 @@ gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.dissect = function(buff
     display = "Order Entry Rejection: Not Provided"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.order_entry_rejection, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.order_entry_rejection, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet including the 16 byte packet header
+
 gpw_wse_marketinformation_xdp_v6_8.packet_length = {}
 
 -- Size: Packet Length
@@ -4192,12 +4539,17 @@ gpw_wse_marketinformation_xdp_v6_8.packet_length.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.packet_length.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_length, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
+-- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
+-- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
+-- the last market data packet or packet sequence number reset packet
+
 gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -4218,12 +4570,15 @@ gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
+-- value, 501 for Market Data messages, for every feed the document specifies
+
 gpw_wse_marketinformation_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
@@ -4248,12 +4603,15 @@ gpw_wse_marketinformation_xdp_v6_8.packet_type.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.packet_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Price
+-- ***********************************************************************
+-- Pct Change Price: Percentage change of the instrument closing price at the current session in
+-- relation to the reference price
+
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price = {}
 
 -- Size: Pct Change Price
@@ -4274,12 +4632,14 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.pct_change_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.pct_change_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Price Scale Code
+-- ***********************************************************************
+-- Pct Change Price Scale Code: Applicable to the percentage change price
+
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code = {}
 
 -- Size: Pct Change Price Scale Code
@@ -4300,12 +4660,14 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Period Indicator
+-- ***********************************************************************
+-- Period Indicator: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.period_indicator = {}
 
 -- Size: Period Indicator
@@ -4326,12 +4688,15 @@ gpw_wse_marketinformation_xdp_v6_8.period_indicator.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.period_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.period_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Period Side
+-- ***********************************************************************
+-- Period Side: Indicates the side for an instrument beginning or ending a Bid only or Offer only
+-- situation
+
 gpw_wse_marketinformation_xdp_v6_8.period_side = {}
 
 -- Size: Period Side
@@ -4358,12 +4723,14 @@ gpw_wse_marketinformation_xdp_v6_8.period_side.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.period_side.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.period_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_side, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_side, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Day Capital Traded
+-- ***********************************************************************
+-- Prev Day Capital Traded: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded = {}
 
 -- Size: Prev Day Capital Traded
@@ -4384,12 +4751,14 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.dissect = function(bu
   local value = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Day Capital Traded Scale Code
+-- ***********************************************************************
+-- Prev Day Capital Traded Scale Code: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code = {}
 
 -- Size: Prev Day Capital Traded Scale Code
@@ -4410,12 +4779,14 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.dissect = 
   local value = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Volume Traded
+-- ***********************************************************************
+-- Prev Volume Traded: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded = {}
 
 -- Size: Prev Volume Traded
@@ -4436,12 +4807,15 @@ gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_volume_traded, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_volume_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Price Notation
+-- ***********************************************************************
+-- Price Notation: Indication as to whether the price and the strike price is expressed in monetary
+-- value, in percentage or in yield Possible values: - MONE: monetary value
+
 gpw_wse_marketinformation_xdp_v6_8.price_notation = {}
 
 -- Size: Price Notation
@@ -4459,12 +4833,14 @@ gpw_wse_marketinformation_xdp_v6_8.price_notation.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.price_notation, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: To be combined with IMPrice
+
 gpw_wse_marketinformation_xdp_v6_8.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -4485,12 +4861,15 @@ gpw_wse_marketinformation_xdp_v6_8.price_scale_code.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Priip Kid Url
+-- ***********************************************************************
+-- Priip Kid Url: Specifies the URL from which the KID can be retrieved, written PRIIP KID/url in
+-- the document
+
 gpw_wse_marketinformation_xdp_v6_8.priip_kid_url = {}
 
 -- Size: Priip Kid Url
@@ -4508,12 +4887,15 @@ gpw_wse_marketinformation_xdp_v6_8.priip_kid_url.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.priip_kid_url.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.priip_kid_url, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.priip_kid_url, range, value, display)
 
   return offset + length, value
 end
 
--- Prog Opening Time
+-- ***********************************************************************
+-- Prog Opening Time: Instrument opening (unhalting) time that has been programmed by the Market
+-- Operation Team
+
 gpw_wse_marketinformation_xdp_v6_8.prog_opening_time = {}
 
 -- Size: Prog Opening Time
@@ -4535,12 +4917,14 @@ gpw_wse_marketinformation_xdp_v6_8.prog_opening_time.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.prog_opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prog_opening_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.prog_opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Quotation System
+-- ***********************************************************************
+-- Quotation System: The field informing about the system of listing the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.quotation_system = {}
 
 -- Size: Quotation System
@@ -4564,12 +4948,14 @@ gpw_wse_marketinformation_xdp_v6_8.quotation_system.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.quotation_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.quotation_system, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.quotation_system, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: The reference price valid for the current session
+
 gpw_wse_marketinformation_xdp_v6_8.reference_price = {}
 
 -- Size: Reference Price
@@ -4590,12 +4976,14 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.reference_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price Scale Code
+-- ***********************************************************************
+-- Reference Price Scale Code: Applicable to the reference price
+
 gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code = {}
 
 -- Size: Reference Price Scale Code
@@ -4616,12 +5004,14 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.dissect = function
   local value = gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Indicator
+-- ***********************************************************************
+-- Repo Indicator: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.repo_indicator = {}
 
 -- Size: Repo Indicator
@@ -4642,12 +5032,14 @@ gpw_wse_marketinformation_xdp_v6_8.repo_indicator.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.repo_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.repo_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.repo_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.repo_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4668,12 +5060,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_1.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4694,12 +5088,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_2.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 203
+-- ***********************************************************************
+-- Reserved 203: Filler
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_203 = {}
 
 -- Size: Reserved 203
@@ -4720,12 +5116,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_203.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_203.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_203.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_203, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_203, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -4746,12 +5144,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_3.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_3.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4772,12 +5172,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_4.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 59
+-- ***********************************************************************
+-- Reserved 59: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.reserved_59 = {}
 
 -- Size: Reserved 59
@@ -4798,12 +5200,14 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_59.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.reserved_59.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_59.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_59, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_59, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rho
+-- ***********************************************************************
+-- Rho: Value of rho indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.rho = {}
 
 -- Size: Rho
@@ -4824,12 +5228,14 @@ gpw_wse_marketinformation_xdp_v6_8.rho.dissect = function(buffer, offset, packet
   local value = gpw_wse_marketinformation_xdp_v6_8.rho.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.rho.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho, range, value, display)
 
   return offset + length, value
 end
 
--- Rho Scale Code
+-- ***********************************************************************
+-- Rho Scale Code: Applicable to the rho
+
 gpw_wse_marketinformation_xdp_v6_8.rho_scale_code = {}
 
 -- Size: Rho Scale Code
@@ -4850,12 +5256,14 @@ gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho_scale_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scope
+
 gpw_wse_marketinformation_xdp_v6_8.scope = {}
 
 -- Size: Scope
@@ -4876,12 +5284,14 @@ gpw_wse_marketinformation_xdp_v6_8.scope.dissect = function(buffer, offset, pack
   local value = gpw_wse_marketinformation_xdp_v6_8.scope.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.scope, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -4902,12 +5312,14 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 2
+-- ***********************************************************************
+-- Second Reserved 2: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_2 = {}
 
 -- Size: Second Reserved 2
@@ -4928,12 +5340,14 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -4954,12 +5368,14 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sector
+-- ***********************************************************************
+-- Sector: Defines the sector of the economy that the company belongs to
+
 gpw_wse_marketinformation_xdp_v6_8.sector = {}
 
 -- Size: Sector
@@ -5342,12 +5758,14 @@ gpw_wse_marketinformation_xdp_v6_8.sector.dissect = function(buffer, offset, pac
     display = "Sector: No Value"
   end
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.sector, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.sector, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Informs in which segment the instrument is traded
+
 gpw_wse_marketinformation_xdp_v6_8.segment = {}
 
 -- Size: Segment
@@ -5372,12 +5790,17 @@ gpw_wse_marketinformation_xdp_v6_8.segment.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.segment, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
+-- trait represents, so the field carries no epoch and a reader resolves the absolute time against
+-- the Sunday preceding the capture
+
 gpw_wse_marketinformation_xdp_v6_8.send_time = {}
 
 -- Size: Send Time
@@ -5398,12 +5821,16 @@ gpw_wse_marketinformation_xdp_v6_8.send_time.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.send_time.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.send_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Service Id
+-- ***********************************************************************
+-- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
+-- values are described in the XDP CDE Configuration document, a companion this specification does
+-- not reproduce, so no value set is declared here
+
 gpw_wse_marketinformation_xdp_v6_8.service_id = {}
 
 -- Size: Service Id
@@ -5424,12 +5851,14 @@ gpw_wse_marketinformation_xdp_v6_8.service_id.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.service_id.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.service_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.service_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Type
+-- ***********************************************************************
+-- Session Type: Market Session
+
 gpw_wse_marketinformation_xdp_v6_8.session_type = {}
 
 -- Size: Session Type
@@ -5456,12 +5885,14 @@ gpw_wse_marketinformation_xdp_v6_8.session_type.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.session_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.session_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_type, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Delay
+-- ***********************************************************************
+-- Settlement Delay: Settlement delay for the trades
+
 gpw_wse_marketinformation_xdp_v6_8.settlement_delay = {}
 
 -- Size: Settlement Delay
@@ -5479,12 +5910,15 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_delay.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_delay, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_delay, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price
+-- ***********************************************************************
+-- Settlement Price: The price defined according to the trading conditions depending on the type of
+-- instrument
+
 gpw_wse_marketinformation_xdp_v6_8.settlement_price = {}
 
 -- Size: Settlement Price
@@ -5505,12 +5939,14 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.settlement_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price Scale Code
+-- ***********************************************************************
+-- Settlement Price Scale Code: Applicable to the settlement price
+
 gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code = {}
 
 -- Size: Settlement Price Scale Code
@@ -5531,12 +5967,14 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Value
+-- ***********************************************************************
+-- Settlement Value: The price defined depending on the type of instrument
+
 gpw_wse_marketinformation_xdp_v6_8.settlement_value = {}
 
 -- Size: Settlement Value
@@ -5557,12 +5995,14 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.settlement_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Value Scale Code
+-- ***********************************************************************
+-- Settlement Value Scale Code: Applicable to the settlement value
+
 gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code = {}
 
 -- Size: Settlement Value Scale Code
@@ -5583,12 +6023,14 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Seventh Reserved 1
+-- ***********************************************************************
+-- Seventh Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1 = {}
 
 -- Size: Seventh Reserved 1
@@ -5609,12 +6051,14 @@ gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.seventh_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.seventh_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Shares Out
+-- ***********************************************************************
+-- Shares Out: For BondSpot ONLY: Number of quoted instrument For WSE: filled with zero
+
 gpw_wse_marketinformation_xdp_v6_8.shares_out = {}
 
 -- Size: Shares Out
@@ -5635,12 +6079,14 @@ gpw_wse_marketinformation_xdp_v6_8.shares_out.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.shares_out.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.shares_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.shares_out, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.shares_out, range, value, display)
 
   return offset + length, value
 end
 
--- Short Name
+-- ***********************************************************************
+-- Short Name: Treasury Bond Future short name
+
 gpw_wse_marketinformation_xdp_v6_8.short_name = {}
 
 -- Size: Short Name
@@ -5658,12 +6104,14 @@ gpw_wse_marketinformation_xdp_v6_8.short_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.short_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_name, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale
+-- ***********************************************************************
+-- Short Sale: Field should be ignored
+
 gpw_wse_marketinformation_xdp_v6_8.short_sale = {}
 
 -- Size: Short Sale
@@ -5684,12 +6132,14 @@ gpw_wse_marketinformation_xdp_v6_8.short_sale.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.short_sale.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.short_sale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_sale, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling Trades Number
+-- ***********************************************************************
+-- Short Selling Trades Number: Field should be ignored
+
 gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number = {}
 
 -- Size: Short Selling Trades Number
@@ -5710,12 +6160,14 @@ gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_selling_trades_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_selling_trades_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sixth Reserved 1
+-- ***********************************************************************
+-- Sixth Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1 = {}
 
 -- Size: Sixth Reserved 1
@@ -5736,12 +6188,15 @@ gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.sixth_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.sixth_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Source Data
+-- ***********************************************************************
+-- Source Data: Source of Data: '1' - UTP Cash '2' - UTP Derivatives '3' - Indexator '4' -BondSpot
+-- '5' – other 'space' - not applicable
+
 gpw_wse_marketinformation_xdp_v6_8.source_data = {}
 
 -- Size: Source Data
@@ -5762,12 +6217,15 @@ gpw_wse_marketinformation_xdp_v6_8.source_data.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.source_data.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_data, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_data, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: This field specifies the sequence number assigned by the source system to this
+-- message
+
 gpw_wse_marketinformation_xdp_v6_8.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -5788,12 +6246,14 @@ gpw_wse_marketinformation_xdp_v6_8.source_seq_num.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the message generation time
+
 gpw_wse_marketinformation_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
@@ -5838,12 +6298,14 @@ gpw_wse_marketinformation_xdp_v6_8.source_time.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.source_time.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: Number of micro seconds
+
 gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -5864,12 +6326,15 @@ gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Split
+-- ***********************************************************************
+-- Split: This field informs that the securities are traded the first time after the change of the
+-- nominal value of shares
+
 gpw_wse_marketinformation_xdp_v6_8.split = {}
 
 -- Size: Split
@@ -5892,12 +6357,14 @@ gpw_wse_marketinformation_xdp_v6_8.split.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.split.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.split, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.split, range, value, display)
 
   return offset + length, value
 end
 
--- Ss Market Maker
+-- ***********************************************************************
+-- Ss Market Maker: Field should be ignored Short sale eligibility for a capacity of a market maker
+
 gpw_wse_marketinformation_xdp_v6_8.ss_market_maker = {}
 
 -- Size: Ss Market Maker
@@ -5928,12 +6395,15 @@ gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_market_maker, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Ss Non Market Maker
+-- ***********************************************************************
+-- Ss Non Market Maker: Field should be ignored Short sale eligibility for a capacity different from
+-- market maker
+
 gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker = {}
 
 -- Size: Ss Non Market Maker
@@ -5964,12 +6434,14 @@ gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_non_market_maker, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_non_market_maker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Date
+
 gpw_wse_marketinformation_xdp_v6_8.start_date = {}
 
 -- Size: Start Date
@@ -5991,12 +6463,14 @@ gpw_wse_marketinformation_xdp_v6_8.start_date.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Start Date Halting
+-- ***********************************************************************
+-- Start Date Halting: Date when suspension of trading started for an instrument
+
 gpw_wse_marketinformation_xdp_v6_8.start_date_halting = {}
 
 -- Size: Start Date Halting
@@ -6018,12 +6492,14 @@ gpw_wse_marketinformation_xdp_v6_8.start_date_halting.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.start_date_halting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_date_halting, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_date_halting, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time Halting
+-- ***********************************************************************
+-- Start Time Halting: Time when suspension of trading started for an instrument
+
 gpw_wse_marketinformation_xdp_v6_8.start_time_halting = {}
 
 -- Size: Start Time Halting
@@ -6045,12 +6521,14 @@ gpw_wse_marketinformation_xdp_v6_8.start_time_halting.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.start_time_halting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_time_halting, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_time_halting, range, value, display)
 
   return offset + length, value
 end
 
--- Status Indicator
+-- ***********************************************************************
+-- Status Indicator: Defines the status of the instrument at the end of the stock exchange session
+
 gpw_wse_marketinformation_xdp_v6_8.status_indicator = {}
 
 -- Size: Status Indicator
@@ -6078,12 +6556,14 @@ gpw_wse_marketinformation_xdp_v6_8.status_indicator.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.status_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.status_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Exchange Code
+-- ***********************************************************************
+-- Stock Exchange Code: Indicates the Market Place
+
 gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code = {}
 
 -- Size: Stock Exchange Code
@@ -6111,12 +6591,14 @@ gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.stock_exchange_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.stock_exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Currency
+-- ***********************************************************************
+-- Strike Currency: This field contains the currency in which the Warrant Strike Price is expressed
+
 gpw_wse_marketinformation_xdp_v6_8.strike_currency = {}
 
 -- Size: Strike Currency
@@ -6134,12 +6616,15 @@ gpw_wse_marketinformation_xdp_v6_8.strike_currency.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Currency Indicator
+-- ***********************************************************************
+-- Strike Currency Indicator: Change rate indicator for currency of the strike price Indicates if
+-- the change rate will be applied to the currency defined for strike prices of the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator = {}
 
 -- Size: Strike Currency Indicator
@@ -6160,12 +6645,15 @@ gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.dissect = function(
   local value = gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_currency_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: The specified price of an option contract at which the contract may be exercised,
+-- whereby a call option buyer can buy the underlying or a put option buyer can sell the underlying
+
 gpw_wse_marketinformation_xdp_v6_8.strike_price = {}
 
 -- Size: Strike Price
@@ -6186,12 +6674,14 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.strike_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Scale Code
+-- ***********************************************************************
+-- Strike Price Scale Code: Applicable to the strike price
+
 gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code = {}
 
 -- Size: Strike Price Scale Code
@@ -6212,12 +6702,14 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.dissect = function(bu
   local value = gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Scale Code
+-- ***********************************************************************
+-- Strike Scale Code: To be combined with StrikePrice
+
 gpw_wse_marketinformation_xdp_v6_8.strike_scale_code = {}
 
 -- Size: Strike Scale Code
@@ -6238,12 +6730,15 @@ gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.dissect = function(buffer, 
   local value = gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Right
+-- ***********************************************************************
+-- Subscription Right: This field informs that the securities are traded the first time after
+-- determining the subscription right
+
 gpw_wse_marketinformation_xdp_v6_8.subscription_right = {}
 
 -- Size: Subscription Right
@@ -6261,12 +6756,14 @@ gpw_wse_marketinformation_xdp_v6_8.subscription_right.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.subscription_right.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.subscription_right, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.subscription_right, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Delta
+-- ***********************************************************************
+-- Symbol Delta: The field contains a symbol of Delta indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_delta = {}
 
 -- Size: Symbol Delta
@@ -6297,12 +6794,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_delta.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_delta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_delta, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Gamma
+-- ***********************************************************************
+-- Symbol Gamma: The field contains a symbol of Gamma indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_gamma = {}
 
 -- Size: Symbol Gamma
@@ -6333,12 +6832,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_gamma, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_gamma, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: UTP-MD proprietary identification of the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_index = {}
 
 -- Size: Symbol Index
@@ -6359,12 +6860,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_index.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Rho
+-- ***********************************************************************
+-- Symbol Rho: The field contains a symbol of Rho indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_rho = {}
 
 -- Size: Symbol Rho
@@ -6395,12 +6898,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_rho.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_rho.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_rho.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_rho, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_rho, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Theta
+-- ***********************************************************************
+-- Symbol Theta: The field contains a symbol of Theta indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_theta = {}
 
 -- Size: Symbol Theta
@@ -6431,12 +6936,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_theta.dissect = function(buffer, offse
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_theta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_theta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_theta, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_theta, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Vega
+-- ***********************************************************************
+-- Symbol Vega: The field contains a symbol of Vega indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.symbol_vega = {}
 
 -- Size: Symbol Vega
@@ -6467,12 +6974,14 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_vega.dissect = function(buffer, offset
   local value = gpw_wse_marketinformation_xdp_v6_8.symbol_vega.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_vega.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_vega, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_vega, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: The ID of the originating Exchange/System of the message
+
 gpw_wse_marketinformation_xdp_v6_8.system_id = {}
 
 -- Size: System Id
@@ -6499,12 +7008,14 @@ gpw_wse_marketinformation_xdp_v6_8.system_id.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.system_id.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.system_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tax Code
+-- ***********************************************************************
+-- Tax Code: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.tax_code = {}
 
 -- Size: Tax Code
@@ -6525,12 +7036,14 @@ gpw_wse_marketinformation_xdp_v6_8.tax_code.dissect = function(buffer, offset, p
   local value = gpw_wse_marketinformation_xdp_v6_8.tax_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.tax_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.tax_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.tax_code, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free text
+
 gpw_wse_marketinformation_xdp_v6_8.text = {}
 
 -- Size: Text
@@ -6548,12 +7061,14 @@ gpw_wse_marketinformation_xdp_v6_8.text.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.text, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Theta
+-- ***********************************************************************
+-- Theta: Value of theta indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.theta = {}
 
 -- Size: Theta
@@ -6574,12 +7089,14 @@ gpw_wse_marketinformation_xdp_v6_8.theta.dissect = function(buffer, offset, pack
   local value = gpw_wse_marketinformation_xdp_v6_8.theta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.theta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta, range, value, display)
 
   return offset + length, value
 end
 
--- Theta Scale Code
+-- ***********************************************************************
+-- Theta Scale Code: Applicable to the theta
+
 gpw_wse_marketinformation_xdp_v6_8.theta_scale_code = {}
 
 -- Size: Theta Scale Code
@@ -6600,12 +7117,14 @@ gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -6626,12 +7145,14 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 4
+-- ***********************************************************************
+-- Third Reserved 4: For future use
+
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_4 = {}
 
 -- Size: Third Reserved 4
@@ -6652,12 +7173,14 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.dissect = function(buffer, o
   local value = gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Time Lag Euronext Utc
+-- ***********************************************************************
+-- Time Lag Euronext Utc: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.time_lag_euronext_utc = {}
 
 -- Size: Time Lag Euronext Utc
@@ -6675,12 +7198,14 @@ gpw_wse_marketinformation_xdp_v6_8.time_lag_euronext_utc.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.time_lag_euronext_utc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.time_lag_euronext_utc, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.time_lag_euronext_utc, range, value, display)
 
   return offset + length, value
 end
 
--- Time Lag Mi Fid Reg Utc
+-- ***********************************************************************
+-- Time Lag Mi Fid Reg Utc: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.time_lag_mi_fid_reg_utc = {}
 
 -- Size: Time Lag Mi Fid Reg Utc
@@ -6698,12 +7223,14 @@ gpw_wse_marketinformation_xdp_v6_8.time_lag_mi_fid_reg_utc.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.time_lag_mi_fid_reg_utc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.time_lag_mi_fid_reg_utc, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.time_lag_mi_fid_reg_utc, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Title
+
 gpw_wse_marketinformation_xdp_v6_8.title = {}
 
 -- Size: Title
@@ -6721,12 +7248,14 @@ gpw_wse_marketinformation_xdp_v6_8.title.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.title.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.title, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.title, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Code
+-- ***********************************************************************
+-- Trading Code: For WSE: Trading code of the instrument
+
 gpw_wse_marketinformation_xdp_v6_8.trading_code = {}
 
 -- Size: Trading Code
@@ -6744,12 +7273,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_code.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: Code of the currency in which the instrument is traded
+
 gpw_wse_marketinformation_xdp_v6_8.trading_currency = {}
 
 -- Size: Trading Currency
@@ -6767,12 +7298,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_currency.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency Indicator
+-- ***********************************************************************
+-- Trading Currency Indicator: Change rate indicator for currency of Instrument Traded Price
+
 gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator = {}
 
 -- Size: Trading Currency Indicator
@@ -6793,12 +7326,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.dissect = function
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_currency_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date
+-- ***********************************************************************
+-- Trading Date: Date of trading day (YYYYMMDD)
+
 gpw_wse_marketinformation_xdp_v6_8.trading_date = {}
 
 -- Size: Trading Date
@@ -6820,12 +7355,15 @@ gpw_wse_marketinformation_xdp_v6_8.trading_date.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value
+-- ***********************************************************************
+-- Trading Value: Accumulated value of all transactions concluded on a particular instrument during
+-- the current stock exchange session
+
 gpw_wse_marketinformation_xdp_v6_8.trading_value = {}
 
 -- Size: Trading Value
@@ -6846,12 +7384,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value Currency
+-- ***********************************************************************
+-- Trading Value Currency: The field comprises the trading value expressed in trading currency
+
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency = {}
 
 -- Size: Trading Value Currency
@@ -6872,12 +7412,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.dissect = function(buf
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value Currency Scale Code
+-- ***********************************************************************
+-- Trading Value Currency Scale Code: Applicable to the trading value
+
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code = {}
 
 -- Size: Trading Value Currency Scale Code
@@ -6898,12 +7440,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.dissect = f
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value Scale Code
+-- ***********************************************************************
+-- Trading Value Scale Code: Applicable to the trading value
+
 gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code = {}
 
 -- Size: Trading Value Scale Code
@@ -6924,12 +7468,15 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume
+-- ***********************************************************************
+-- Trading Volume: Accumulated trading volume of all transactions concluded on a particular
+-- instrument during the current session
+
 gpw_wse_marketinformation_xdp_v6_8.trading_volume = {}
 
 -- Size: Trading Volume
@@ -6950,12 +7497,14 @@ gpw_wse_marketinformation_xdp_v6_8.trading_volume.dissect = function(buffer, off
   local value = gpw_wse_marketinformation_xdp_v6_8.trading_volume.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_volume, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Number
+-- ***********************************************************************
+-- Transaction Number: Number of transactions when OpenPositionIndicator = 0
+
 gpw_wse_marketinformation_xdp_v6_8.transaction_number = {}
 
 -- Size: Transaction Number
@@ -6976,12 +7525,15 @@ gpw_wse_marketinformation_xdp_v6_8.transaction_number.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.transaction_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.transaction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.transaction_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.transaction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Transactions Number
+-- ***********************************************************************
+-- Transactions Number: The total number of transactions concluded on a particular instrument during
+-- the current market session
+
 gpw_wse_marketinformation_xdp_v6_8.transactions_number = {}
 
 -- Size: Transactions Number
@@ -7002,12 +7554,14 @@ gpw_wse_marketinformation_xdp_v6_8.transactions_number.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.transactions_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.transactions_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.transactions_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.transactions_number, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Bond 1 Isin Code
+-- ***********************************************************************
+-- Treasury Bond 1 Isin Code: ISIN Code of (1) Treasury Bond series included in the bond basket
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_1_isin_code = {}
 
 -- Size: Treasury Bond 1 Isin Code
@@ -7025,12 +7579,14 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_1_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_1_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_1_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_1_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Bond 2 Isin Code
+-- ***********************************************************************
+-- Treasury Bond 2 Isin Code: ISIN Code of (2) Treasury Bond series included in the bond basket
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_2_isin_code = {}
 
 -- Size: Treasury Bond 2 Isin Code
@@ -7048,12 +7604,14 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_2_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_2_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_2_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_2_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Bond 3 Isin Code
+-- ***********************************************************************
+-- Treasury Bond 3 Isin Code: ISIN Code of (3) Treasury Bond series included in the bond basket
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_3_isin_code = {}
 
 -- Size: Treasury Bond 3 Isin Code
@@ -7071,12 +7629,14 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_3_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_3_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_3_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_3_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Bond 4 Isin Code
+-- ***********************************************************************
+-- Treasury Bond 4 Isin Code: ISIN Code of (4) Treasury Bond series included in the bond basket
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_4_isin_code = {}
 
 -- Size: Treasury Bond 4 Isin Code
@@ -7094,12 +7654,14 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_4_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_4_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_4_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_4_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Bond 5 Isin Code
+-- ***********************************************************************
+-- Treasury Bond 5 Isin Code: ISIN Code of (5) Treasury Bond series included in the bond basket
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_5_isin_code = {}
 
 -- Size: Treasury Bond 5 Isin Code
@@ -7117,12 +7679,15 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_5_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_5_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_5_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_5_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Corporate Event
+-- ***********************************************************************
+-- Type Of Corporate Event: Indicates the last type of corporate event that has occurred on an
+-- instrument, such as detachment of rights, or of coupons
+
 gpw_wse_marketinformation_xdp_v6_8.type_of_corporate_event = {}
 
 -- Size: Type Of Corporate Event
@@ -7156,12 +7721,14 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_corporate_event.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_corporate_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_corporate_event, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_corporate_event, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Derivatives
+-- ***********************************************************************
+-- Type Of Derivatives: Type of derivative instrument associated to the security
+
 gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives = {}
 
 -- Size: Type Of Derivatives
@@ -7189,12 +7756,14 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_derivatives, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_derivatives, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Instrument
+
 gpw_wse_marketinformation_xdp_v6_8.type_of_instrument = {}
 
 -- Size: Type Of Instrument
@@ -7257,12 +7826,14 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_instrument, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Market Admission
+-- ***********************************************************************
+-- Type Of Market Admission: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission = {}
 
 -- Size: Type Of Market Admission
@@ -7283,12 +7854,16 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.dissect = function(b
   local value = gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_market_admission, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_market_admission, range, value, display)
 
   return offset + length, value
 end
 
--- Type Off Recipient
+-- ***********************************************************************
+-- Type Off Recipient: This field defines the class of the recipient of a message being sent This
+-- field assumes one of the below specified values: 'D' – distributors of information 'M' – exchange
+-- members
+
 gpw_wse_marketinformation_xdp_v6_8.type_off_recipient = {}
 
 -- Size: Type Off Recipient
@@ -7309,12 +7884,14 @@ gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_off_recipient, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_off_recipient, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Isin Code
+-- ***********************************************************************
+-- Underlying Isin Code: Gives the ISIN Code of a warrant or a derivatives instrument
+
 gpw_wse_marketinformation_xdp_v6_8.underlying_isin_code = {}
 
 -- Size: Underlying Isin Code
@@ -7332,12 +7909,15 @@ gpw_wse_marketinformation_xdp_v6_8.underlying_isin_code.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.underlying_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.underlying_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.underlying_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Repo Isin Code
+-- ***********************************************************************
+-- Underlying Repo Isin Code: Underlying security (security used in the loan quotation system) for
+-- loan contracts at given value on centralized lending market
+
 gpw_wse_marketinformation_xdp_v6_8.underlying_repo_isin_code = {}
 
 -- Size: Underlying Repo Isin Code
@@ -7355,12 +7935,14 @@ gpw_wse_marketinformation_xdp_v6_8.underlying_repo_isin_code.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.underlying_repo_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.underlying_repo_isin_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.underlying_repo_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Us Indicators
+-- ***********************************************************************
+-- Us Indicators: Not used
+
 gpw_wse_marketinformation_xdp_v6_8.us_indicators = {}
 
 -- Size: Us Indicators
@@ -7378,12 +7960,14 @@ gpw_wse_marketinformation_xdp_v6_8.us_indicators.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.us_indicators.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.us_indicators, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.us_indicators, range, value, display)
 
   return offset + length, value
 end
 
--- Value At Risk
+-- ***********************************************************************
+-- Value At Risk: Value included in this field depends on the information delivered
+
 gpw_wse_marketinformation_xdp_v6_8.value_at_risk = {}
 
 -- Size: Value At Risk
@@ -7404,12 +7988,15 @@ gpw_wse_marketinformation_xdp_v6_8.value_at_risk.dissect = function(buffer, offs
   local value = gpw_wse_marketinformation_xdp_v6_8.value_at_risk.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_at_risk.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_at_risk, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_at_risk, range, value, display)
 
   return offset + length, value
 end
 
--- Value Block Trades
+-- ***********************************************************************
+-- Value Block Trades: The total turnover value of block trades concluded on a particular instrument
+-- during the current trading session
+
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades = {}
 
 -- Size: Value Block Trades
@@ -7430,12 +8017,14 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades.dissect = function(buffer,
   local value = gpw_wse_marketinformation_xdp_v6_8.value_block_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_block_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Value Block Trades Scale Code
+-- ***********************************************************************
+-- Value Block Trades Scale Code: Applicable to the value of the block trades
+
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code = {}
 
 -- Size: Value Block Trades Scale Code
@@ -7456,12 +8045,14 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.dissect = funct
   local value = gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Value Short Selling Trades
+-- ***********************************************************************
+-- Value Short Selling Trades: Field should be ignored
+
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades = {}
 
 -- Size: Value Short Selling Trades
@@ -7482,12 +8073,14 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.dissect = function
   local value = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Value Short Selling Trades Scale Code
+-- ***********************************************************************
+-- Value Short Selling Trades Scale Code: Field should be ignored
+
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code = {}
 
 -- Size: Value Short Selling Trades Scale Code
@@ -7508,12 +8101,16 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.dissect
   local value = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Variation
+-- ***********************************************************************
+-- Variation: Percentage variation of the last IMP against the previous day's reference price for
+-- the stock concerned, ie the last known (signed) price can be the last adjusted closing price or
+-- the last price indication (valuation trade).(To be calculated with the VariationScaleCode)
+
 gpw_wse_marketinformation_xdp_v6_8.variation = {}
 
 -- Size: Variation
@@ -7534,12 +8131,14 @@ gpw_wse_marketinformation_xdp_v6_8.variation.dissect = function(buffer, offset, 
   local value = gpw_wse_marketinformation_xdp_v6_8.variation.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.variation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation, range, value, display)
 
   return offset + length, value
 end
 
--- Variation Scale Code
+-- ***********************************************************************
+-- Variation Scale Code: To be combined with Variation
+
 gpw_wse_marketinformation_xdp_v6_8.variation_scale_code = {}
 
 -- Size: Variation Scale Code
@@ -7560,12 +8159,14 @@ gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.dissect = function(buffe
   local value = gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Vega
+-- ***********************************************************************
+-- Vega: Value of vega indicator from the current session
+
 gpw_wse_marketinformation_xdp_v6_8.vega = {}
 
 -- Size: Vega
@@ -7586,12 +8187,14 @@ gpw_wse_marketinformation_xdp_v6_8.vega.dissect = function(buffer, offset, packe
   local value = gpw_wse_marketinformation_xdp_v6_8.vega.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vega.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega, range, value, display)
 
   return offset + length, value
 end
 
--- Vega Scale Code
+-- ***********************************************************************
+-- Vega Scale Code: Applicable to the vega
+
 gpw_wse_marketinformation_xdp_v6_8.vega_scale_code = {}
 
 -- Size: Vega Scale Code
@@ -7612,12 +8215,16 @@ gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Volatility to be calculated is based on the implied volatility (provided in field
+-- ImpliedVolatility) according to algorithm worked out by the WSE, which is available on the
+-- website: www.opcje.gpw.pl
+
 gpw_wse_marketinformation_xdp_v6_8.volatility = {}
 
 -- Size: Volatility
@@ -7638,12 +8245,14 @@ gpw_wse_marketinformation_xdp_v6_8.volatility.dissect = function(buffer, offset,
   local value = gpw_wse_marketinformation_xdp_v6_8.volatility.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility Scale Code
+-- ***********************************************************************
+-- Volatility Scale Code: Applicable to the volatility
+
 gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code = {}
 
 -- Size: Volatility Scale Code
@@ -7664,12 +8273,15 @@ gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.dissect = function(buff
   local value = gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Block Trades
+-- ***********************************************************************
+-- Volume Block Trades: The total turnover volume of block trades concluded on a particular
+-- instrument during the current trading session
+
 gpw_wse_marketinformation_xdp_v6_8.volume_block_trades = {}
 
 -- Size: Volume Block Trades
@@ -7690,12 +8302,14 @@ gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.dissect = function(buffer
   local value = gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_block_trades, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_block_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Short Selling Trades
+-- ***********************************************************************
+-- Volume Short Selling Trades: Field should be ignored
+
 gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades = {}
 
 -- Size: Volume Short Selling Trades
@@ -7716,12 +8330,17 @@ gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.dissect = functio
   local value = gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_short_selling_trades, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_short_selling_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap Blocktrade
+-- ***********************************************************************
+-- Vwap Blocktrade: Volume weighted average price of block trades for a particular instrument during
+-- a particular trading session, calculated according the following algorithm: ( TCS trade price *
+-- TCS trade volume ) /  (TCS trade volume) If no block trades were concluded during the trading
+-- session, the field is completed with zeros
+
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade = {}
 
 -- Size: Vwap Blocktrade
@@ -7742,12 +8361,14 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.dissect = function(buffer, of
   local value = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap Blocktrade Scale Code
+-- ***********************************************************************
+-- Vwap Blocktrade Scale Code: Applicable to the VWAP block trade
+
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code = {}
 
 -- Size: Vwap Blocktrade Scale Code
@@ -7768,12 +8389,14 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.dissect = function
   local value = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Warrant Threshold Max
+-- ***********************************************************************
+-- Warrant Threshold Max: Maximum threshold for the warrant underlying
+
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max = {}
 
 -- Size: Warrant Threshold Max
@@ -7794,12 +8417,14 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.dissect = function(buff
   local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max, range, value, display)
 
   return offset + length, value
 end
 
--- Warrant Threshold Max Scale Code
+-- ***********************************************************************
+-- Warrant Threshold Max Scale Code: To be combined with WarrantThresholdMax
+
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code = {}
 
 -- Size: Warrant Threshold Max Scale Code
@@ -7820,12 +8445,14 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.dissect = fu
   local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Warrant Threshold Min
+-- ***********************************************************************
+-- Warrant Threshold Min: Minimum threshold for the warrant underlying
+
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min = {}
 
 -- Size: Warrant Threshold Min
@@ -7846,12 +8473,14 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.dissect = function(buff
   local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min, range, value, display)
 
   return offset + length, value
 end
 
--- Warrant Threshold Min Scale Code
+-- ***********************************************************************
+-- Warrant Threshold Min Scale Code: To be combined with WarrantThresholdMin
+
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code = {}
 
 -- Size: Warrant Threshold Min Scale Code
@@ -7872,7 +8501,7 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.dissect = fu
   local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min_scale_code, range, value, display)
 
   return offset + length, value
 end
@@ -7882,7 +8511,10 @@ end
 -- Dissect Gpw Wse MarketInformation Xdp 6.8
 -----------------------------------------------------------------------
 
--- Open Position Message
+-- ***********************************************************************
+-- Open Position Message: The Open Position message indicates the current number of open positions
+-- for a particular instrument
+
 gpw_wse_marketinformation_xdp_v6_8.open_position_message = {}
 
 -- Size: Open Position Message
@@ -7948,12 +8580,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.open_position_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.open_position_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.open_position_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7962,7 +8594,11 @@ gpw_wse_marketinformation_xdp_v6_8.open_position_message.dissect = function(buff
   end
 end
 
--- Market Conditions
+-- ***********************************************************************
+-- Market Conditions: Body Message for InternalMsgType field = 04, 05, which informs about the
+-- beginning or the end of a Stressed or an Exceptional Market Conditions State for a given
+-- instrument
+
 gpw_wse_marketinformation_xdp_v6_8.market_conditions = {}
 
 -- Size: Market Conditions
@@ -8004,12 +8640,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.market_conditions.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.market_conditions.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.market_conditions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8018,7 +8654,10 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions.dissect = function(buffer, 
   end
 end
 
--- Kid
+-- ***********************************************************************
+-- Kid: Body Message for InternalMsgType field = 03, which informs about the selected values for
+-- PRIIPs key information for the given trading day and includes the link to the issuer's website
+
 gpw_wse_marketinformation_xdp_v6_8.kid = {}
 
 -- Size: Kid
@@ -8068,12 +8707,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.kid.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.kid, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.kid.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.kid.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8082,7 +8721,10 @@ gpw_wse_marketinformation_xdp_v6_8.kid.dissect = function(buffer, offset, packet
   end
 end
 
--- Treasury Bond Futures Data
+-- ***********************************************************************
+-- Treasury Bond Futures Data: Body Message for InternalMsgType = 02, which informs about the
+-- structure of the basket of treasury bonds for a given bond future for the next trading day
+
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data = {}
 
 -- Size: Treasury Bond Futures Data
@@ -8172,12 +8814,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_futures_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.treasury_bond_futures_data, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8186,7 +8828,9 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data.dissect = function
   end
 end
 
--- Body Message
+-- ***********************************************************************
+-- Body Message: Branch
+
 gpw_wse_marketinformation_xdp_v6_8.body_message = {}
 
 -- Dispatch: Body Message
@@ -8207,7 +8851,9 @@ gpw_wse_marketinformation_xdp_v6_8.body_message.dissect = function(buffer, offse
   return offset
 end
 
--- Generic Wse Message
+-- ***********************************************************************
+-- Generic Wse Message: This message is a free format message with a container of 250 bytes
+
 gpw_wse_marketinformation_xdp_v6_8.generic_wse_message = {}
 
 -- Calculate size of: Generic Wse Message
@@ -8306,12 +8952,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.generic_wse_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.generic_wse_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.generic_wse_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.generic_wse_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.generic_wse_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8320,7 +8966,10 @@ gpw_wse_marketinformation_xdp_v6_8.generic_wse_message.dissect = function(buffer
   end
 end
 
--- Short Sale Change Message
+-- ***********************************************************************
+-- Short Sale Change Message: The Short Sale Change message indicates whether an instrument short
+-- sale is suspended or re-authorized
+
 gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message = {}
 
 -- Size: Short Sale Change Message
@@ -8386,12 +9035,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_sale_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_sale_change_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8400,7 +9049,11 @@ gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message.dissect = function(
   end
 end
 
--- Indicative Matching Price Message
+-- ***********************************************************************
+-- Indicative Matching Price Message: The Indicative matching price message indicates an
+-- instrument's theoretical opening price (also known as an indicative opening price):  An
+-- IMP-message is sent if the indicative matching price or – volume varies
+
 gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message = {}
 
 -- Size: Indicative Matching Price Message
@@ -8462,12 +9115,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.indicative_matching_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.indicative_matching_price_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8476,7 +9129,10 @@ gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message.dissect = f
   end
 end
 
--- Instrument State Change Message
+-- ***********************************************************************
+-- Instrument State Change Message: An 'Instrument State Change' message is generated by the trading
+-- engines to announce a change in the state of an instrument
+
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message = {}
 
 -- Size: Instrument State Change Message
@@ -8574,12 +9230,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state_change_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8588,7 +9244,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message.dissect = fun
   end
 end
 
--- Session Summary Message
+-- ***********************************************************************
+-- Session Summary Message: This message contains statistical data
+
 gpw_wse_marketinformation_xdp_v6_8.session_summary_message = {}
 
 -- Size: Session Summary Message
@@ -9066,12 +9724,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.session_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_summary_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.session_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.session_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9080,7 +9738,12 @@ gpw_wse_marketinformation_xdp_v6_8.session_summary_message.dissect = function(bu
   end
 end
 
--- Depositary List
+-- ***********************************************************************
+-- Depositary List: The possible main depository organizations of an instrument. Section 1.2.10.3
+-- gives the entry width, max 5 characters padded with zeros, and the field width, 25 bytes, so the
+-- run is five entries; the document does not state the count in words. Used by the clearing house
+-- to determine the relevant system for settling trades
+
 gpw_wse_marketinformation_xdp_v6_8.depositary_list = {}
 
 -- Size: Depositary List
@@ -9098,8 +9761,8 @@ gpw_wse_marketinformation_xdp_v6_8.depositary_list.fields = function(buffer, off
 
   -- Implicit Depositary List Index
   if depositary_list_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list_index, depositary_list_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list_index, depositary_list_index)
+    tree.set_generated(iteration)
   end
 
   -- Depositary: ASCII Str.
@@ -9112,12 +9775,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.depositary_list.dissect = function(buffer, offset, packet, parent, depositary_list_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.depositary_list.fields(buffer, offset, packet, parent, depositary_list_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.depositary_list.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9126,7 +9789,11 @@ gpw_wse_marketinformation_xdp_v6_8.depositary_list.dissect = function(buffer, of
   end
 end
 
--- Referential Message
+-- ***********************************************************************
+-- Referential Message: The referential message indicates the main characteristics of a listed
+-- instrument:  Characteristics of the instrument itself  Trading characteristics of the
+-- instrument  Previous trading day price
+
 gpw_wse_marketinformation_xdp_v6_8.referential_message = {}
 
 -- Size: Referential Message
@@ -9542,12 +10209,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.referential_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9556,7 +10223,10 @@ gpw_wse_marketinformation_xdp_v6_8.referential_message.dissect = function(buffer
   end
 end
 
--- End Referential Message
+-- ***********************************************************************
+-- End Referential Message: The End referential message is sent to signal the end of transmission of
+-- the Instrument Reference Data Flow
+
 gpw_wse_marketinformation_xdp_v6_8.end_referential_message = {}
 
 -- Size: End Referential Message
@@ -9590,12 +10260,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.end_referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.end_referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.end_referential_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.end_referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.end_referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9604,7 +10274,10 @@ gpw_wse_marketinformation_xdp_v6_8.end_referential_message.dissect = function(bu
   end
 end
 
--- Start Referential Message
+-- ***********************************************************************
+-- Start Referential Message: The Start referential message is sent to signal the start of
+-- transmission of the Instrument Reference Data Flow
+
 gpw_wse_marketinformation_xdp_v6_8.start_referential_message = {}
 
 -- Size: Start Referential Message
@@ -9638,12 +10311,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.start_referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.start_referential_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.start_referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.start_referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9652,7 +10325,10 @@ gpw_wse_marketinformation_xdp_v6_8.start_referential_message.dissect = function(
   end
 end
 
--- Class Phase
+-- ***********************************************************************
+-- Class Phase: A class phase of the session timetable, the start time of the phase and the phase
+-- itself, repeated 15 times
+
 gpw_wse_marketinformation_xdp_v6_8.class_phase = {}
 
 -- Size: Class Phase
@@ -9671,8 +10347,8 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase.fields = function(buffer, offset,
 
   -- Implicit Class Phase Index
   if class_phase_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_index, class_phase_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_index, class_phase_index)
+    tree.set_generated(iteration)
   end
 
   -- Class State Time: ASCII Str.
@@ -9688,12 +10364,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.class_phase.dissect = function(buffer, offset, packet, parent, class_phase_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.class_phase.fields(buffer, offset, packet, parent, class_phase_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.class_phase.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9702,7 +10378,10 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase.dissect = function(buffer, offset
   end
 end
 
--- Session Timetable Message
+-- ***********************************************************************
+-- Session Timetable Message: The session timetable message indicates the timetable listing all the
+-- states changes of a Class for the current trading day
+
 gpw_wse_marketinformation_xdp_v6_8.session_timetable_message = {}
 
 -- Size: Session Timetable Message
@@ -9762,12 +10441,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.session_timetable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_timetable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_timetable_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.session_timetable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.session_timetable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9776,7 +10455,10 @@ gpw_wse_marketinformation_xdp_v6_8.session_timetable_message.dissect = function(
   end
 end
 
--- Collars Message
+-- ***********************************************************************
+-- Collars Message: A Collars message informs Clients of modifications in authorized price
+-- fluctuations for an instrument
+
 gpw_wse_marketinformation_xdp_v6_8.collars_message = {}
 
 -- Size: Collars Message
@@ -9846,12 +10528,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.collars_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.collars_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.collars_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.collars_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.collars_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9860,7 +10542,11 @@ gpw_wse_marketinformation_xdp_v6_8.collars_message.dissect = function(buffer, of
   end
 end
 
--- Mail Message
+-- ***********************************************************************
+-- Mail Message: This message supplies a part or a complete electronic message (E-mail), in order to
+-- inform members and rebroadcasting members about quotation conditions on a given listed instrument
+-- or a set of listed instruments or otherwise about a technical problem
+
 gpw_wse_marketinformation_xdp_v6_8.mail_message = {}
 
 -- Size: Mail Message
@@ -9918,12 +10604,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.mail_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.mail_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.mail_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.mail_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.mail_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9932,7 +10618,10 @@ gpw_wse_marketinformation_xdp_v6_8.mail_message.dissect = function(buffer, offse
   end
 end
 
--- Class State Change Message
+-- ***********************************************************************
+-- Class State Change Message: The Class State Change message indicates a change in the state of a
+-- class
+
 gpw_wse_marketinformation_xdp_v6_8.class_state_change_message = {}
 
 -- Size: Class State Change Message
@@ -9994,12 +10683,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.class_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_state_change_message, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.class_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.class_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10008,7 +10697,9 @@ gpw_wse_marketinformation_xdp_v6_8.class_state_change_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_wse_marketinformation_xdp_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -10038,7 +10729,9 @@ gpw_wse_marketinformation_xdp_v6_8.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 gpw_wse_marketinformation_xdp_v6_8.message_header = {}
 
 -- Size: Message Header
@@ -10068,12 +10761,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_header, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10082,7 +10775,9 @@ gpw_wse_marketinformation_xdp_v6_8.message_header.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_wse_marketinformation_xdp_v6_8.message = {}
 
 -- Display: Message
@@ -10096,8 +10791,8 @@ gpw_wse_marketinformation_xdp_v6_8.message.fields = function(buffer, offset, pac
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -10121,16 +10816,16 @@ gpw_wse_marketinformation_xdp_v6_8.message.dissect = function(buffer, offset, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(gpw_wse_marketinformation_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = gpw_wse_marketinformation_xdp_v6_8.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10146,7 +10841,9 @@ gpw_wse_marketinformation_xdp_v6_8.message.dissect = function(buffer, offset, pa
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 gpw_wse_marketinformation_xdp_v6_8.message_buffer = {}
 
 -- Size: Message Buffer
@@ -10211,12 +10908,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.message_buffer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10225,7 +10922,10 @@ gpw_wse_marketinformation_xdp_v6_8.message_buffer.dissect = function(buffer, off
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: All messages are preceded by a common packet header format, which section 1.1
+-- states for every Market Information message
+
 gpw_wse_marketinformation_xdp_v6_8.packet_header = {}
 
 -- Size: Packet Header
@@ -10275,12 +10975,12 @@ end
 gpw_wse_marketinformation_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_header, buffer(offset, 0))
     local index = gpw_wse_marketinformation_xdp_v6_8.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_marketinformation_xdp_v6_8.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10289,7 +10989,9 @@ gpw_wse_marketinformation_xdp_v6_8.packet_header.dissect = function(buffer, offs
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Xdp Udp Packet
+
 gpw_wse_marketinformation_xdp_v6_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -10343,7 +11045,7 @@ function omi_gpw_wse_marketinformation_xdp_v6_8.dissector(buffer, packet, parent
   packet.cols.protocol = omi_gpw_wse_marketinformation_xdp_v6_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8, buffer(), omi_gpw_wse_marketinformation_xdp_v6_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_wse_marketinformation_xdp_v6_8, buffer(), omi_gpw_wse_marketinformation_xdp_v6_8.description, "("..buffer:len().." Bytes)")
   return gpw_wse_marketinformation_xdp_v6_8.packet.dissect(buffer, packet, protocol)
 end
 

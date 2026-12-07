@@ -233,6 +233,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -325,7 +339,10 @@ end
 -- Aix AixMarket GeniumInet Itch 3.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 aix_aixmarket_geniuminet_itch_v3_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -345,25 +362,27 @@ aix_aixmarket_geniuminet_itch_v3_0.accepted_sequence_number.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_aix_aixmarket_geniuminet_itch_v3_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = aix_aixmarket_geniuminet_itch_v3_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 aix_aixmarket_geniuminet_itch_v3_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -381,12 +400,14 @@ aix_aixmarket_geniuminet_itch_v3_0.accepted_session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = aix_aixmarket_geniuminet_itch_v3_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Available Ask Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side.
+
 aix_aixmarket_geniuminet_itch_v3_0.available_ask_quantity_at_equilibrium_price = {}
 
 -- Size: Available Ask Quantity At Equilibrium Price
@@ -407,12 +428,14 @@ aix_aixmarket_geniuminet_itch_v3_0.available_ask_quantity_at_equilibrium_price.d
   local value = aix_aixmarket_geniuminet_itch_v3_0.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Available Bid Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side.
+
 aix_aixmarket_geniuminet_itch_v3_0.available_bid_quantity_at_equilibrium_price = {}
 
 -- Size: Available Bid Quantity At Equilibrium Price
@@ -433,12 +456,14 @@ aix_aixmarket_geniuminet_itch_v3_0.available_bid_quantity_at_equilibrium_price.d
   local value = aix_aixmarket_geniuminet_itch_v3_0.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Price
+-- ***********************************************************************
+-- Best Ask Price: Best Ask Price.
+
 aix_aixmarket_geniuminet_itch_v3_0.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -464,12 +489,14 @@ aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.dissect = function(buffer, off
   local value = aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Quantity
+-- ***********************************************************************
+-- Best Ask Quantity: Best Ask Quantity.
+
 aix_aixmarket_geniuminet_itch_v3_0.best_ask_quantity = {}
 
 -- Size: Best Ask Quantity
@@ -490,12 +517,14 @@ aix_aixmarket_geniuminet_itch_v3_0.best_ask_quantity.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.best_ask_quantity.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_quantity, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Price
+-- ***********************************************************************
+-- Best Bid Price: Best Bid Price.
+
 aix_aixmarket_geniuminet_itch_v3_0.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -521,12 +550,14 @@ aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.dissect = function(buffer, off
   local value = aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Quantity
+-- ***********************************************************************
+-- Best Bid Quantity: Best Bid Quantity.
+
 aix_aixmarket_geniuminet_itch_v3_0.best_bid_quantity = {}
 
 -- Size: Best Bid Quantity
@@ -547,12 +578,14 @@ aix_aixmarket_geniuminet_itch_v3_0.best_bid_quantity.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.best_bid_quantity.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_quantity, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book.
+
 aix_aixmarket_geniuminet_itch_v3_0.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -573,12 +606,14 @@ aix_aixmarket_geniuminet_itch_v3_0.block_lot_size.dissect = function(buffer, off
   local value = aix_aixmarket_geniuminet_itch_v3_0.block_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 aix_aixmarket_geniuminet_itch_v3_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -607,12 +642,15 @@ aix_aixmarket_geniuminet_itch_v3_0.client_packet_type.dissect = function(buffer,
   local value = aix_aixmarket_geniuminet_itch_v3_0.client_packet_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Used to group combination order book executions and the trades in the constituent
+-- order books together.
+
 aix_aixmarket_geniuminet_itch_v3_0.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -633,12 +671,14 @@ aix_aixmarket_geniuminet_itch_v3_0.combo_group_id.dissect = function(buffer, off
   local value = aix_aixmarket_geniuminet_itch_v3_0.combo_group_id.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 aix_aixmarket_geniuminet_itch_v3_0.debug_text = {}
 
 -- Display: Debug Text
@@ -652,12 +692,14 @@ aix_aixmarket_geniuminet_itch_v3_0.debug_text.dissect = function(buffer, offset,
   local value = range:string()
   local display = aix_aixmarket_geniuminet_itch_v3_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: Equilibrium Price.
+
 aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -683,12 +725,14 @@ aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system supports the following event codes on a daily basis.
+
 aix_aixmarket_geniuminet_itch_v3_0.event_code = {}
 
 -- Size: Event Code
@@ -714,12 +758,14 @@ aix_aixmarket_geniuminet_itch_v3_0.event_code.dissect = function(buffer, offset,
   local value = aix_aixmarket_geniuminet_itch_v3_0.event_code.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_itch_v3_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The quantity being executed.
+
 aix_aixmarket_geniuminet_itch_v3_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -740,12 +786,14 @@ aix_aixmarket_geniuminet_itch_v3_0.executed_quantity.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.executed_quantity.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date of order expiration.
+
 aix_aixmarket_geniuminet_itch_v3_0.expiration_date = {}
 
 -- Size: Expiration Date
@@ -769,12 +817,14 @@ aix_aixmarket_geniuminet_itch_v3_0.expiration_date.dissect = function(buffer, of
   local value = aix_aixmarket_geniuminet_itch_v3_0.expiration_date.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Financial product type.
+
 aix_aixmarket_geniuminet_itch_v3_0.financial_product = {}
 
 -- Size: Financial Product
@@ -814,12 +864,14 @@ aix_aixmarket_geniuminet_itch_v3_0.financial_product.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.financial_product.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.financial_product, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security.
+
 aix_aixmarket_geniuminet_itch_v3_0.isin = {}
 
 -- Size: Isin
@@ -837,12 +889,14 @@ aix_aixmarket_geniuminet_itch_v3_0.isin.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = aix_aixmarket_geniuminet_itch_v3_0.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.isin, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security.
+
 aix_aixmarket_geniuminet_itch_v3_0.long_name = {}
 
 -- Size: Long Name
@@ -860,12 +914,14 @@ aix_aixmarket_geniuminet_itch_v3_0.long_name.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = aix_aixmarket_geniuminet_itch_v3_0.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.long_name, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Lot type.
+
 aix_aixmarket_geniuminet_itch_v3_0.lot_type = {}
 
 -- Size: Lot Type
@@ -890,12 +946,14 @@ aix_aixmarket_geniuminet_itch_v3_0.lot_type.dissect = function(buffer, offset, p
   local value = aix_aixmarket_geniuminet_itch_v3_0.lot_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.lot_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned by the system to each match executed.
+
 aix_aixmarket_geniuminet_itch_v3_0.match_id = {}
 
 -- Size: Match Id
@@ -916,12 +974,14 @@ aix_aixmarket_geniuminet_itch_v3_0.match_id.dissect = function(buffer, offset, p
   local value = aix_aixmarket_geniuminet_itch_v3_0.match_id.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp.
+
 aix_aixmarket_geniuminet_itch_v3_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -942,12 +1002,14 @@ aix_aixmarket_geniuminet_itch_v3_0.nanoseconds.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.nanoseconds.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Nominal value.
+
 aix_aixmarket_geniuminet_itch_v3_0.nominal_value = {}
 
 -- Size: Nominal Value
@@ -968,12 +1030,14 @@ aix_aixmarket_geniuminet_itch_v3_0.nominal_value.dissect = function(buffer, offs
   local value = aix_aixmarket_geniuminet_itch_v3_0.nominal_value.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Nominal Value
+-- ***********************************************************************
+-- Number Of Decimals In Nominal Value: Number of decimals in Nominal Value.
+
 aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -1007,12 +1071,14 @@ aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_nominal_value.dissect =
   local value = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_nominal_value.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: Number of decimals used in price for this order book.
+
 aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -1033,12 +1099,14 @@ aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_price.dissect = functio
   local value = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Strike Price
+-- ***********************************************************************
+-- Number Of Decimals In Strike Price: Number of decimals used in Strike Price for this order book.
+
 aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_strike_price = {}
 
 -- Size: Number Of Decimals In Strike Price
@@ -1072,12 +1140,14 @@ aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_strike_price.dissect = 
   local value = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_strike_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_strike_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred At Cross
+-- ***********************************************************************
+-- Occurred At Cross: Indicates whether the trade occurred at the cross.
+
 aix_aixmarket_geniuminet_itch_v3_0.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
@@ -1103,12 +1173,14 @@ aix_aixmarket_geniuminet_itch_v3_0.occurred_at_cross.dissect = function(buffer, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_itch_v3_0.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.occurred_at_cross, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.occurred_at_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represents an odd lot for the order book.
+
 aix_aixmarket_geniuminet_itch_v3_0.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -1129,12 +1201,14 @@ aix_aixmarket_geniuminet_itch_v3_0.odd_lot_size.dissect = function(buffer, offse
   local value = aix_aixmarket_geniuminet_itch_v3_0.odd_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Order attributes.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_attributes = {}
 
 -- Size: Order Attributes
@@ -1159,12 +1233,14 @@ aix_aixmarket_geniuminet_itch_v3_0.order_attributes.dissect = function(buffer, o
   local value = aix_aixmarket_geniuminet_itch_v3_0.order_attributes.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.order_attributes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_attributes, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_attributes, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1182,7 +1258,7 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_id.lookup = function(buffer, offse
 
   if not show.records then
     aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.current = nil
-    parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
+    tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
 
     return offset + length, value
   end
@@ -1198,12 +1274,12 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_id.lookup = function(buffer, offse
   -- A key with no record clears the last one, so nothing reads another key's values
   aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.current = record
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
 
   if record ~= nil then
     if record.number_of_decimals_in_price ~= nil then
-      local entry_number_of_decimals_in_price = field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
-      entry_number_of_decimals_in_price:set_generated()
+      local entry_number_of_decimals_in_price = tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
+      tree.set_generated(entry_number_of_decimals_in_price)
     end
   end
 
@@ -1222,12 +1298,14 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_id.dissect = function(buffer, offs
   local value = aix_aixmarket_geniuminet_itch_v3_0.order_book_id.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the new order.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_id = {}
 
 -- Size: Order Id
@@ -1248,12 +1326,14 @@ aix_aixmarket_geniuminet_itch_v3_0.order_id.dissect = function(buffer, offset, p
   local value = aix_aixmarket_geniuminet_itch_v3_0.order_id.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 aix_aixmarket_geniuminet_itch_v3_0.packet_length = {}
 
 -- Size: Packet Length
@@ -1274,12 +1354,14 @@ aix_aixmarket_geniuminet_itch_v3_0.packet_length.dissect = function(buffer, offs
   local value = aix_aixmarket_geniuminet_itch_v3_0.packet_length.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 aix_aixmarket_geniuminet_itch_v3_0.password = {}
 
 -- Size: Password
@@ -1297,12 +1379,14 @@ aix_aixmarket_geniuminet_itch_v3_0.password.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = aix_aixmarket_geniuminet_itch_v3_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.password, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order.
+
 aix_aixmarket_geniuminet_itch_v3_0.price = {}
 
 -- Size: Price
@@ -1328,12 +1412,14 @@ aix_aixmarket_geniuminet_itch_v3_0.price.dissect = function(buffer, offset, pack
   local value = aix_aixmarket_geniuminet_itch_v3_0.price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry.
+
 aix_aixmarket_geniuminet_itch_v3_0.price_from = {}
 
 -- Size: Price From
@@ -1359,12 +1445,14 @@ aix_aixmarket_geniuminet_itch_v3_0.price_from.dissect = function(buffer, offset,
   local value = aix_aixmarket_geniuminet_itch_v3_0.price_from.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry.
+
 aix_aixmarket_geniuminet_itch_v3_0.price_to = {}
 
 -- Size: Price To
@@ -1393,12 +1481,14 @@ aix_aixmarket_geniuminet_itch_v3_0.price_to.dissect = function(buffer, offset, p
   local value = aix_aixmarket_geniuminet_itch_v3_0.price_to.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the trade should be included in trade tickers and volume calculations.
+
 aix_aixmarket_geniuminet_itch_v3_0.printable = {}
 
 -- Size: Printable
@@ -1424,12 +1514,14 @@ aix_aixmarket_geniuminet_itch_v3_0.printable.dissect = function(buffer, offset, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.printable.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_itch_v3_0.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.printable, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Option type.
+
 aix_aixmarket_geniuminet_itch_v3_0.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1456,12 +1548,14 @@ aix_aixmarket_geniuminet_itch_v3_0.put_or_call.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.put_or_call.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The visible quantity of the order.
+
 aix_aixmarket_geniuminet_itch_v3_0.quantity = {}
 
 -- Size: Quantity
@@ -1482,12 +1576,14 @@ aix_aixmarket_geniuminet_itch_v3_0.quantity.dissect = function(buffer, offset, p
   local value = aix_aixmarket_geniuminet_itch_v3_0.quantity.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Ranking Sequence Number
+-- ***********************************************************************
+-- Ranking Sequence Number: Transaction-based and sequential number starting from 1.
+
 aix_aixmarket_geniuminet_itch_v3_0.ranking_sequence_number = {}
 
 -- Size: Ranking Sequence Number
@@ -1508,12 +1604,14 @@ aix_aixmarket_geniuminet_itch_v3_0.ranking_sequence_number.dissect = function(bu
   local value = aix_aixmarket_geniuminet_itch_v3_0.ranking_sequence_number.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.ranking_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.ranking_sequence_number, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.ranking_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ranking Time
+-- ***********************************************************************
+-- Ranking Time: Ranking timestamp - Nanosecond
+
 aix_aixmarket_geniuminet_itch_v3_0.ranking_time = {}
 
 -- Size: Ranking Time
@@ -1534,12 +1632,14 @@ aix_aixmarket_geniuminet_itch_v3_0.ranking_time.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ranking Type
+-- ***********************************************************************
+-- Ranking Type: Specify what ranking type should be used.
+
 aix_aixmarket_geniuminet_itch_v3_0.ranking_type = {}
 
 -- Size: Ranking Type
@@ -1564,12 +1664,14 @@ aix_aixmarket_geniuminet_itch_v3_0.ranking_type.dissect = function(buffer, offse
   local value = aix_aixmarket_geniuminet_itch_v3_0.ranking_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.ranking_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.ranking_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.ranking_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 aix_aixmarket_geniuminet_itch_v3_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1595,12 +1697,15 @@ aix_aixmarket_geniuminet_itch_v3_0.reject_reason_code.dissect = function(buffer,
   local value = aix_aixmarket_geniuminet_itch_v3_0.reject_reason_code.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 aix_aixmarket_geniuminet_itch_v3_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1620,25 +1725,28 @@ aix_aixmarket_geniuminet_itch_v3_0.requested_sequence_number.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_aix_aixmarket_geniuminet_itch_v3_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = aix_aixmarket_geniuminet_itch_v3_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 aix_aixmarket_geniuminet_itch_v3_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1656,12 +1764,14 @@ aix_aixmarket_geniuminet_itch_v3_0.requested_session.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = aix_aixmarket_geniuminet_itch_v3_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 aix_aixmarket_geniuminet_itch_v3_0.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1682,12 +1792,14 @@ aix_aixmarket_geniuminet_itch_v3_0.reserved_1.dissect = function(buffer, offset,
   local value = aix_aixmarket_geniuminet_itch_v3_0.reserved_1.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 13
+-- ***********************************************************************
+-- Reserved 13: Reserved
+
 aix_aixmarket_geniuminet_itch_v3_0.reserved_13 = {}
 
 -- Size: Reserved 13
@@ -1708,12 +1820,14 @@ aix_aixmarket_geniuminet_itch_v3_0.reserved_13.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.reserved_13.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.reserved_13.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_13, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_13, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 14
+-- ***********************************************************************
+-- Reserved 14: Reserved
+
 aix_aixmarket_geniuminet_itch_v3_0.reserved_14 = {}
 
 -- Size: Reserved 14
@@ -1734,12 +1848,14 @@ aix_aixmarket_geniuminet_itch_v3_0.reserved_14.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.reserved_14.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.reserved_14.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_14, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_14, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 18
+-- ***********************************************************************
+-- Reserved 18: Reserved
+
 aix_aixmarket_geniuminet_itch_v3_0.reserved_18 = {}
 
 -- Size: Reserved 18
@@ -1760,12 +1876,14 @@ aix_aixmarket_geniuminet_itch_v3_0.reserved_18.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.reserved_18.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.reserved_18.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_18, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_18, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved
+
 aix_aixmarket_geniuminet_itch_v3_0.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1786,12 +1904,14 @@ aix_aixmarket_geniuminet_itch_v3_0.reserved_4.dissect = function(buffer, offset,
   local value = aix_aixmarket_geniuminet_itch_v3_0.reserved_4.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represents a round lot for the issue
+
 aix_aixmarket_geniuminet_itch_v3_0.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1812,12 +1932,14 @@ aix_aixmarket_geniuminet_itch_v3_0.round_lot_size.dissect = function(buffer, off
   local value = aix_aixmarket_geniuminet_itch_v3_0.round_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
+
 aix_aixmarket_geniuminet_itch_v3_0.second = {}
 
 -- Size: Second
@@ -1834,8 +1956,8 @@ aix_aixmarket_geniuminet_itch_v3_0.second.generated = function(value, range, pac
   -- The preference picks the field declared in its time base
   local field = omi_aix_aixmarket_geniuminet_itch_v3_0.fields.second
   if aix_aixmarket_geniuminet_itch_v3_0.timestamp_format == 3 then field = omi_aix_aixmarket_geniuminet_itch_v3_0.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1850,12 +1972,14 @@ aix_aixmarket_geniuminet_itch_v3_0.second.dissect = function(buffer, offset, pac
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 aix_aixmarket_geniuminet_itch_v3_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1892,12 +2016,14 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_message_type.dissect = function(buf
   local value = aix_aixmarket_geniuminet_itch_v3_0.sequenced_message_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 aix_aixmarket_geniuminet_itch_v3_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1927,12 +2053,15 @@ aix_aixmarket_geniuminet_itch_v3_0.server_packet_type.dissect = function(buffer,
   local value = aix_aixmarket_geniuminet_itch_v3_0.server_packet_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction
+-- ***********************************************************************
+-- Short Sale Restriction: Specify Short Sell status and what Short Sell validation rule that should
+-- be used.
+
 aix_aixmarket_geniuminet_itch_v3_0.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
@@ -1959,12 +2088,14 @@ aix_aixmarket_geniuminet_itch_v3_0.short_sale_restriction.dissect = function(buf
   local value = aix_aixmarket_geniuminet_itch_v3_0.short_sale_restriction.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.short_sale_restriction, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.short_sale_restriction, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: "B" = buy order. "S" = sell order.
+
 aix_aixmarket_geniuminet_itch_v3_0.side = {}
 
 -- Size: Side
@@ -1995,12 +2126,14 @@ aix_aixmarket_geniuminet_itch_v3_0.side.dissect = function(buffer, offset, packe
   local value = aix_aixmarket_geniuminet_itch_v3_0.side.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_itch_v3_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.side, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order Book State
+
 aix_aixmarket_geniuminet_itch_v3_0.state_name = {}
 
 -- Size: State Name
@@ -2018,12 +2151,14 @@ aix_aixmarket_geniuminet_itch_v3_0.state_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = aix_aixmarket_geniuminet_itch_v3_0.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.state_name, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 aix_aixmarket_geniuminet_itch_v3_0.strike_price = {}
 
 -- Size: Strike Price
@@ -2049,12 +2184,14 @@ aix_aixmarket_geniuminet_itch_v3_0.strike_price.dissect = function(buffer, offse
   local value = aix_aixmarket_geniuminet_itch_v3_0.strike_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name.
+
 aix_aixmarket_geniuminet_itch_v3_0.symbol = {}
 
 -- Size: Symbol
@@ -2072,12 +2209,14 @@ aix_aixmarket_geniuminet_itch_v3_0.symbol.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = aix_aixmarket_geniuminet_itch_v3_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the given price range.
+
 aix_aixmarket_geniuminet_itch_v3_0.tick_size = {}
 
 -- Size: Tick Size
@@ -2098,12 +2237,14 @@ aix_aixmarket_geniuminet_itch_v3_0.tick_size.dissect = function(buffer, offset, 
   local value = aix_aixmarket_geniuminet_itch_v3_0.tick_size.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 aix_aixmarket_geniuminet_itch_v3_0.trade_price = {}
 
 -- Size: Trade Price
@@ -2129,12 +2270,14 @@ aix_aixmarket_geniuminet_itch_v3_0.trade_price.dissect = function(buffer, offset
   local value = aix_aixmarket_geniuminet_itch_v3_0.trade_price.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Report
+-- ***********************************************************************
+-- Trade Report: Indicates whether the trade is a matched Trade Report.
+
 aix_aixmarket_geniuminet_itch_v3_0.trade_report = {}
 
 -- Size: Trade Report
@@ -2160,12 +2303,14 @@ aix_aixmarket_geniuminet_itch_v3_0.trade_report.dissect = function(buffer, offse
   local value = aix_aixmarket_geniuminet_itch_v3_0.trade_report.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_itch_v3_0.trade_report.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_report, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_report, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: Trading currency.
+
 aix_aixmarket_geniuminet_itch_v3_0.trading_currency = {}
 
 -- Size: Trading Currency
@@ -2183,12 +2328,14 @@ aix_aixmarket_geniuminet_itch_v3_0.trading_currency.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = aix_aixmarket_geniuminet_itch_v3_0.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Order Book Id
+-- ***********************************************************************
+-- Underlying Order Book Id: Order book ID of underlying instrument.
+
 aix_aixmarket_geniuminet_itch_v3_0.underlying_order_book_id = {}
 
 -- Size: Underlying Order Book Id
@@ -2209,12 +2356,15 @@ aix_aixmarket_geniuminet_itch_v3_0.underlying_order_book_id.dissect = function(b
   local value = aix_aixmarket_geniuminet_itch_v3_0.underlying_order_book_id.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.underlying_order_book_id, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.underlying_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2228,12 +2378,14 @@ aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message.dissect = function(buffer
   local value = range:bytes():tohex(false, " ")
   local display = aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2254,12 +2406,14 @@ aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message_type.dissect = function(b
   local value = aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message_type.parse(range)
   local display = aix_aixmarket_geniuminet_itch_v3_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 aix_aixmarket_geniuminet_itch_v3_0.username = {}
 
 -- Size: Username
@@ -2277,12 +2431,14 @@ aix_aixmarket_geniuminet_itch_v3_0.username.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = aix_aixmarket_geniuminet_itch_v3_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.username, range, value, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Best Ask Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_best_ask_price = {}
 
 -- Display: Scaled Best Ask Price in fractions
@@ -2305,10 +2461,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_ask_price.composite = function(bu
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_ask_price, range, 0/0, "Scaled Best Ask Price: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_ask_price, range, 0/0, "Scaled Best Ask Price: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2324,13 +2480,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_ask_price.composite = function(bu
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_best_ask_price.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_ask_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_ask_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_ask_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2347,7 +2503,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_ask_price.dissect = function(buff
   return aix_aixmarket_geniuminet_itch_v3_0.best_ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Bid Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_best_bid_price = {}
 
 -- Display: Scaled Best Bid Price in fractions
@@ -2370,10 +2528,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_bid_price.composite = function(bu
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_bid_price, range, 0/0, "Scaled Best Bid Price: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_bid_price, range, 0/0, "Scaled Best Bid Price: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2389,13 +2547,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_bid_price.composite = function(bu
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_best_bid_price.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_bid_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_bid_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.best_bid_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2412,7 +2570,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_best_bid_price.dissect = function(buff
   return aix_aixmarket_geniuminet_itch_v3_0.best_bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Equilibrium Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_equilibrium_price = {}
 
 -- Display: Scaled Equilibrium Price in fractions
@@ -2435,10 +2595,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_equilibrium_price.composite = function
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2454,13 +2614,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_equilibrium_price.composite = function
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_equilibrium_price.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_equilibrium_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_equilibrium_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2477,7 +2637,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_equilibrium_price.dissect = function(b
   return aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 aix_aixmarket_geniuminet_itch_v3_0.timestamp = {}
 
 -- Translate: Timestamp
@@ -2502,12 +2664,12 @@ aix_aixmarket_geniuminet_itch_v3_0.timestamp.composite = function(buffer, offset
   local nanoseconds = range:uint()
   local value = aix_aixmarket_geniuminet_itch_v3_0.timestamp.translate(nanoseconds, stored_second)
   local display = aix_aixmarket_geniuminet_itch_v3_0.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.timestamp, range, value, display)
 
   aix_aixmarket_geniuminet_itch_v3_0.second.generated(stored_second, range, packet, parent)
 
   display = aix_aixmarket_geniuminet_itch_v3_0.nanoseconds.display(nanoseconds)
-  parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2525,7 +2687,9 @@ aix_aixmarket_geniuminet_itch_v3_0.timestamp.dissect = function(buffer, offset, 
   return aix_aixmarket_geniuminet_itch_v3_0.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Nominal Value
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_nominal_value = {}
 
 -- Display: Scaled Nominal Value
@@ -2581,18 +2745,20 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_nominal_value.dissect = function(buffe
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_nominal_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_nominal_value, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_nominal_value, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.nominal_value.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nominal_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.nominal_value, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_nominal_value_entry = field_tree:add("Number Of Decimals In Nominal Value: " .. tostring(number_of_decimals_in_nominal_value))
-  number_of_decimals_in_nominal_value_entry:set_generated()
+  local number_of_decimals_in_nominal_value_entry = tree.add(field_tree, "Number Of Decimals In Nominal Value: " .. tostring(number_of_decimals_in_nominal_value))
+  tree.set_generated(number_of_decimals_in_nominal_value_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_price = {}
 
 -- Display: Scaled Price in fractions
@@ -2615,10 +2781,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price.composite = function(buffer, off
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2634,13 +2800,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price.composite = function(buffer, off
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_price.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2657,7 +2823,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price.dissect = function(buffer, offse
   return aix_aixmarket_geniuminet_itch_v3_0.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price From
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_price_from = {}
 
 -- Display: Scaled Price From in fractions
@@ -2680,10 +2848,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_from.composite = function(buffer
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price_from.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2699,13 +2867,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_from.composite = function(buffer
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_price_from.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_from, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_from, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price_from.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_from, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2722,7 +2890,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_from.dissect = function(buffer, 
   return aix_aixmarket_geniuminet_itch_v3_0.price_from.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price To
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_price_to = {}
 
 -- Display: Scaled Price To in fractions
@@ -2745,17 +2915,17 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_to.composite = function(buffer, 
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price_to.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   if mantissa == 0 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, 0/0, "Scaled Price To: Infinity")
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, aix_aixmarket_geniuminet_itch_v3_0.price_to.display(mantissa))
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, 0/0, "Scaled Price To: Infinity")
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, aix_aixmarket_geniuminet_itch_v3_0.price_to.display(mantissa))
 
     return offset + length, 0/0
   end
@@ -2771,13 +2941,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_to.composite = function(buffer, 
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_price_to.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_to, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.price_to.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.price_to, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2794,7 +2964,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_price_to.dissect = function(buffer, of
   return aix_aixmarket_geniuminet_itch_v3_0.price_to.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -2815,8 +2987,8 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_strike_price.dissect = function(buffer
   local number_of_decimals_in_strike_price = buffer(offset + length + aix_aixmarket_geniuminet_itch_v3_0.expiration_date.size, aix_aixmarket_geniuminet_itch_v3_0.number_of_decimals_in_strike_price.size):uint()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, mantissa, aix_aixmarket_geniuminet_itch_v3_0.strike_price.display(mantissa))
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, mantissa, aix_aixmarket_geniuminet_itch_v3_0.strike_price.display(mantissa))
 
     return offset + length, 0/0
   end
@@ -2858,18 +3030,20 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_strike_price.dissect = function(buffer
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_strike_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_strike_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.strike_price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.strike_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_strike_price_entry = field_tree:add("Number Of Decimals In Strike Price: " .. tostring(number_of_decimals_in_strike_price))
-  number_of_decimals_in_strike_price_entry:set_generated()
+  local number_of_decimals_in_strike_price_entry = tree.add(field_tree, "Number Of Decimals In Strike Price: " .. tostring(number_of_decimals_in_strike_price))
+  tree.set_generated(number_of_decimals_in_strike_price_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Size
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_tick_size = {}
 
 -- Display: Scaled Tick Size in fractions
@@ -2901,13 +3075,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_tick_size.composite = function(buffer,
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_tick_size.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_tick_size, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_tick_size, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.tick_size.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2924,7 +3098,9 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_tick_size.dissect = function(buffer, o
   return aix_aixmarket_geniuminet_itch_v3_0.tick_size.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 aix_aixmarket_geniuminet_itch_v3_0.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price in fractions
@@ -2947,10 +3123,10 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_trade_price.composite = function(buffe
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
+    local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
     local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.trade_price.display(mantissa)
 
-    field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2966,13 +3142,13 @@ aix_aixmarket_geniuminet_itch_v3_0.scaled_trade_price.composite = function(buffe
     display = aix_aixmarket_geniuminet_itch_v3_0.scaled_trade_price.display(value)
   end
 
-  local field_tree = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_trade_price, range, value, display)
   local mantissa_display = aix_aixmarket_geniuminet_itch_v3_0.trade_price.display(mantissa)
 
-  field_tree:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2994,7 +3170,10 @@ end
 -- Dissect Aix AixMarket GeniumInet Itch 3.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 aix_aixmarket_geniuminet_itch_v3_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -3011,7 +3190,10 @@ aix_aixmarket_geniuminet_itch_v3_0.end_of_session.dissect = function(buffer, off
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 aix_aixmarket_geniuminet_itch_v3_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3028,7 +3210,9 @@ aix_aixmarket_geniuminet_itch_v3_0.server_heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Equilibrium Price Update Message
+-- ***********************************************************************
+-- Equilibrium Price Update Message: This message is used when auctions occur.
+
 aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price_update_message = {}
 
 -- Size: Equilibrium Price Update Message
@@ -3086,12 +3270,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.equilibrium_price_update_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3100,7 +3284,10 @@ aix_aixmarket_geniuminet_itch_v3_0.equilibrium_price_update_message.dissect = fu
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: The Trade Message is designed to provide execution details for normal match events
+-- involving non-displayable order types.
+
 aix_aixmarket_geniuminet_itch_v3_0.trade_message = {}
 
 -- Size: Trade Message
@@ -3170,12 +3357,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.trade_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3184,7 +3371,9 @@ aix_aixmarket_geniuminet_itch_v3_0.trade_message.dissect = function(buffer, offs
   end
 end
 
--- Order Book Flush Message
+-- ***********************************************************************
+-- Order Book Flush Message: This message is sent whenever an order book is flushed.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_book_flush_message = {}
 
 -- Size: Order Book Flush Message
@@ -3214,12 +3403,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_book_flush_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_flush_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_flush_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_book_flush_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_book_flush_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3228,7 +3417,9 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_flush_message.dissect = function(b
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: This message is sent whenever an order on the book is being deleted.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -3266,12 +3457,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_delete_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3280,7 +3471,10 @@ aix_aixmarket_geniuminet_itch_v3_0.order_delete_message.dissect = function(buffe
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: This message is sent that an order on the book is executed in
+-- whole or in part with a price different than the initial display price.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -3346,12 +3540,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3360,7 +3554,10 @@ aix_aixmarket_geniuminet_itch_v3_0.order_executed_with_price_message.dissect = f
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: This message is sent whenever an order on the book is executed in whole
+-- or in part.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -3422,12 +3619,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_executed_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3436,7 +3633,10 @@ aix_aixmarket_geniuminet_itch_v3_0.order_executed_message.dissect = function(buf
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: An Add Order Message indicates that a new order has been accepted by the AIX
+-- Trading system and was added to the displayable book.
+
 aix_aixmarket_geniuminet_itch_v3_0.add_order_message = {}
 
 -- Size: Add Order Message
@@ -3498,12 +3698,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.add_order_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3512,7 +3712,9 @@ aix_aixmarket_geniuminet_itch_v3_0.add_order_message.dissect = function(buffer, 
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: The Order book state message relays information on state changes.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -3546,12 +3748,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_state_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3560,7 +3762,10 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_state_message.dissect = function(b
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 aix_aixmarket_geniuminet_itch_v3_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -3590,12 +3795,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.system_event_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3604,7 +3809,10 @@ aix_aixmarket_geniuminet_itch_v3_0.system_event_message.dissect = function(buffe
   end
 end
 
--- Short Sell Status Message
+-- ***********************************************************************
+-- Short Sell Status Message: A Short Sell Status Message indicates the short sell rules of an order
+-- book.
+
 aix_aixmarket_geniuminet_itch_v3_0.short_sell_status_message = {}
 
 -- Size: Short Sell Status Message
@@ -3638,12 +3846,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.short_sell_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.short_sell_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.short_sell_status_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.short_sell_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.short_sell_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3652,7 +3860,10 @@ aix_aixmarket_geniuminet_itch_v3_0.short_sell_status_message.dissect = function(
   end
 end
 
--- Tick Size Table Entry Message
+-- ***********************************************************************
+-- Tick Size Table Entry Message: This message contains information on a tick size for a price
+-- range.
+
 aix_aixmarket_geniuminet_itch_v3_0.tick_size_table_entry_message = {}
 
 -- Size: Tick Size Table Entry Message
@@ -3694,12 +3905,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.tick_size_table_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size_table_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.tick_size_table_entry_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.tick_size_table_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.tick_size_table_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3708,7 +3919,10 @@ aix_aixmarket_geniuminet_itch_v3_0.tick_size_table_entry_message.dissect = funct
   end
 end
 
--- Order Book Directory Message
+-- ***********************************************************************
+-- Order Book Directory Message: At the start of each trading day, Order book directory messages are
+-- disseminated for all active securities, including halted securities, in the AIX Trading system.
+
 aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message = {}
 
 -- Size: Order Book Directory Message
@@ -3824,12 +4038,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.order_book_directory_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3838,7 +4052,10 @@ aix_aixmarket_geniuminet_itch_v3_0.order_book_directory_message.dissect = functi
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: This message is sent every second for which at least one ITCH message is being
+-- generated.
+
 aix_aixmarket_geniuminet_itch_v3_0.seconds_message = {}
 
 -- Size: Seconds Message
@@ -3871,12 +4088,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.seconds_message, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3885,7 +4102,10 @@ aix_aixmarket_geniuminet_itch_v3_0.seconds_message.dissect = function(buffer, of
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 aix_aixmarket_geniuminet_itch_v3_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -3915,7 +4135,11 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3954,8 +4178,8 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.fields = function(buffe
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -3967,8 +4191,8 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.fields = function(buffe
         aix_aixmarket_geniuminet_itch_v3_0.stream_occurrence = aix_aixmarket_geniuminet_itch_v3_0.stream_occurrence + 1
         local value = memo[aix_aixmarket_geniuminet_itch_v3_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -3990,11 +4214,11 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4005,7 +4229,10 @@ aix_aixmarket_geniuminet_itch_v3_0.sequenced_data_packet.dissect = function(buff
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 aix_aixmarket_geniuminet_itch_v3_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -4031,12 +4258,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4045,7 +4272,10 @@ aix_aixmarket_geniuminet_itch_v3_0.login_rejected_packet.dissect = function(buff
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -4082,12 +4312,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4096,7 +4326,10 @@ aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet.dissect = function(buff
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 aix_aixmarket_geniuminet_itch_v3_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -4135,12 +4368,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.debug_packet, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4149,7 +4382,9 @@ aix_aixmarket_geniuminet_itch_v3_0.debug_packet.dissect = function(buffer, offse
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 aix_aixmarket_geniuminet_itch_v3_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -4172,7 +4407,9 @@ aix_aixmarket_geniuminet_itch_v3_0.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 aix_aixmarket_geniuminet_itch_v3_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -4202,12 +4439,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_packet_header, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4216,7 +4453,9 @@ aix_aixmarket_geniuminet_itch_v3_0.server_packet_header.dissect = function(buffe
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 aix_aixmarket_geniuminet_itch_v3_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -4249,16 +4488,16 @@ aix_aixmarket_geniuminet_itch_v3_0.server_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(aix_aixmarket_geniuminet_itch_v3_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_aix_aixmarket_geniuminet_itch_v3_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aix_aixmarket_geniuminet_itch_v3_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = aix_aixmarket_geniuminet_itch_v3_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4295,7 +4534,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 aix_aixmarket_geniuminet_itch_v3_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4349,7 +4590,10 @@ aix_aixmarket_geniuminet_itch_v3_0.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 aix_aixmarket_geniuminet_itch_v3_0.logout_request = {}
 
 -- Display: Logout Request
@@ -4366,7 +4610,10 @@ aix_aixmarket_geniuminet_itch_v3_0.logout_request.dissect = function(buffer, off
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 aix_aixmarket_geniuminet_itch_v3_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -4383,7 +4630,10 @@ aix_aixmarket_geniuminet_itch_v3_0.client_heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 aix_aixmarket_geniuminet_itch_v3_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4427,11 +4677,11 @@ aix_aixmarket_geniuminet_itch_v3_0.unsequenced_data_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = aix_aixmarket_geniuminet_itch_v3_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = aix_aixmarket_geniuminet_itch_v3_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4442,7 +4692,10 @@ aix_aixmarket_geniuminet_itch_v3_0.unsequenced_data_packet.dissect = function(bu
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 aix_aixmarket_geniuminet_itch_v3_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -4480,12 +4733,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.login_request_packet, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4494,7 +4747,9 @@ aix_aixmarket_geniuminet_itch_v3_0.login_request_packet.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 aix_aixmarket_geniuminet_itch_v3_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -4516,7 +4771,9 @@ aix_aixmarket_geniuminet_itch_v3_0.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 aix_aixmarket_geniuminet_itch_v3_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -4546,12 +4803,12 @@ end
 aix_aixmarket_geniuminet_itch_v3_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_packet_header, buffer(offset, 0))
     local index = aix_aixmarket_geniuminet_itch_v3_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aix_aixmarket_geniuminet_itch_v3_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4560,7 +4817,9 @@ aix_aixmarket_geniuminet_itch_v3_0.client_packet_header.dissect = function(buffe
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 aix_aixmarket_geniuminet_itch_v3_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -4593,16 +4852,16 @@ aix_aixmarket_geniuminet_itch_v3_0.client_soup_bin_tcp_packet.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(aix_aixmarket_geniuminet_itch_v3_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_aix_aixmarket_geniuminet_itch_v3_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aix_aixmarket_geniuminet_itch_v3_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = aix_aixmarket_geniuminet_itch_v3_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4639,7 +4898,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 aix_aixmarket_geniuminet_itch_v3_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4788,12 +5049,12 @@ function omi_aix_aixmarket_geniuminet_itch_v3_0.dissector(buffer, packet, parent
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0, buffer(), omi_aix_aixmarket_geniuminet_itch_v3_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0, buffer(), omi_aix_aixmarket_geniuminet_itch_v3_0.description, "("..buffer:len().." Bytes)")
     return aix_aixmarket_geniuminet_itch_v3_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0, buffer(), omi_aix_aixmarket_geniuminet_itch_v3_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_aix_aixmarket_geniuminet_itch_v3_0, buffer(), omi_aix_aixmarket_geniuminet_itch_v3_0.description, "("..buffer:len().." Bytes)")
   return aix_aixmarket_geniuminet_itch_v3_0.server_packet.dissect(buffer, packet, protocol)
 end
 

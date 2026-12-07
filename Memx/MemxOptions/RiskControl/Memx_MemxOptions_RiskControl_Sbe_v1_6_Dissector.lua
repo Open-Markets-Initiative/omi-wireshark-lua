@@ -220,10 +220,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Memx MemxOptions RiskControl Sbe 1.6 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Allow Iso Orders
+
 memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders = {}
 
 -- Size: Allow Iso Orders
@@ -249,12 +265,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders.dissect = function(buffer
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.allow_iso_orders, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.allow_iso_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Allow Orders
+
 memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders = {}
 
 -- Size: Allow Orders
@@ -280,12 +298,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders.dissect = function(buffer, of
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.allow_orders, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.allow_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Memx Udp Message Type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.block_length = {}
 
 -- Size: Block Length
@@ -306,12 +326,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.block_length.dissect = function(buffer, of
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.block_length.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.block_length, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Breach Id
+
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_id = {}
 
 -- Size: Breach Id
@@ -332,12 +354,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_id.dissect = function(buffer, offse
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.breach_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.breach_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_id, range, value, display)
 
   return offset + length, value
 end
 
--- Breach Id Optional
+-- ***********************************************************************
+-- Breach Id Optional: BreachID
+
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional = {}
 
 -- Size: Breach Id Optional
@@ -363,12 +387,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional.dissect = function(buff
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_id_optional, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- ClOrdId
+
 memx_memxoptions_riskcontrol_sbe_v1_6.clordid = {}
 
 -- Size: ClOrdId
@@ -402,12 +428,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.clordid.dissect = function(buffer, offset,
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.clordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.clordid, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.clordid, range, value, display)
 
   return offset + length, value
 end
 
--- ClOrdId Optional
+-- ***********************************************************************
+-- ClOrdId Optional: ClOrdID
+
 memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional = {}
 
 -- Size: ClOrdId Optional
@@ -446,12 +474,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional.dissect = function(buffer
     display = "ClOrdId Optional: No Value"
   end
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.clordid_optional, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.clordid_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Count
+
 memx_memxoptions_riskcontrol_sbe_v1_6.count = {}
 
 -- Size: Count
@@ -472,12 +502,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.count.dissect = function(buffer, offset, p
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.count.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.count, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efid
+
 memx_memxoptions_riskcontrol_sbe_v1_6.efid = {}
 
 -- Size: Efid
@@ -511,12 +543,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.efid.dissect = function(buffer, offset, pa
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.efid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.efid, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.efid, range, value, display)
 
   return offset + length, value
 end
 
--- Efid Optional
+-- ***********************************************************************
+-- Efid Optional: EFID
+
 memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional = {}
 
 -- Size: Efid Optional
@@ -555,12 +589,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional.dissect = function(buffer, o
     display = "Efid Optional: No Value"
   end
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.efid_optional, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.efid_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 memx_memxoptions_riskcontrol_sbe_v1_6.last_px = {}
 
 -- Size: Last Px
@@ -587,12 +623,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.last_px.dissect = function(buffer, offset,
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.last_px.translate(raw)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.last_px, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 memx_memxoptions_riskcontrol_sbe_v1_6.last_qty = {}
 
 -- Size: Last Qty
@@ -613,12 +651,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.last_qty.dissect = function(buffer, offset
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.last_qty.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.last_qty, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Latest Percentage
+
 memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage = {}
 
 -- Size: Latest Percentage
@@ -639,12 +679,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage.dissect = function(buffe
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.latest_percentage, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.latest_percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Login Reject Code
+-- ***********************************************************************
+-- Login Reject Code: The code for the rejection type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code = {}
 
 -- Size: Login Reject Code
@@ -672,12 +714,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code.dissect = function(buffe
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Contracts
+
 memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts = {}
 
 -- Size: Max Contracts
@@ -698,12 +742,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts.dissect = function(buffer, o
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_contracts, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_contracts, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Dup Orders
+
 memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders = {}
 
 -- Size: Max Dup Orders
@@ -724,12 +770,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders.dissect = function(buffer, 
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_dup_orders, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_dup_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Notional In Dollars
+
 memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars = {}
 
 -- Size: Max Notional In Dollars
@@ -750,12 +798,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars.dissect = function
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_notional_in_dollars, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_notional_in_dollars, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Order Msgs
+
 memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs = {}
 
 -- Size: Max Order Msgs
@@ -776,12 +826,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs.dissect = function(buffer, 
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_order_msgs, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_order_msgs, range, value, display)
 
   return offset + length, value
 end
 
--- Max Sequence Number
+-- ***********************************************************************
+-- Max Sequence Number: The maximum sequence number currently published on this stream
+
 memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number = {}
 
 -- Size: Max Sequence Number
@@ -802,12 +854,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number.dissect = function(buf
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_sequence_number, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.max_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages which were sent in the replay
+
 memx_memxoptions_riskcontrol_sbe_v1_6.message_count = {}
 
 -- Size: Message Count
@@ -828,12 +882,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_count.dissect = function(buffer, o
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.message_count.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_count, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total bytes following the header (does not include this header)
+
 memx_memxoptions_riskcontrol_sbe_v1_6.message_length = {}
 
 -- Size: Message Length
@@ -854,12 +910,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_length.dissect = function(buffer, 
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.message_length.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -900,12 +958,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_type.dissect = function(buffer, of
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.message_type.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: The first requested sequence number
+
 memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -926,12 +986,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number.dissect = function(bu
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Msgs Sent
+
 memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent = {}
 
 -- Size: Number Msgs Sent
@@ -952,12 +1014,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent.dissect = function(buffer
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.number_msgs_sent, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.number_msgs_sent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Security Id
+
 memx_memxoptions_riskcontrol_sbe_v1_6.option_security_id = {}
 
 -- Size: Option Security Id
@@ -991,12 +1055,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.option_security_id.dissect = function(buff
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.option_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.option_security_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.option_security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 memx_memxoptions_riskcontrol_sbe_v1_6.order_id = {}
 
 -- Size: Order Id
@@ -1017,12 +1083,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.order_id.dissect = function(buffer, offset
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.order_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.order_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Message Count
+-- ***********************************************************************
+-- Pending Message Count: The number of messages to be delivered in this replay
+
 memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count = {}
 
 -- Size: Pending Message Count
@@ -1043,12 +1111,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count.dissect = function(b
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.pending_message_count, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.pending_message_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Percent
+
 memx_memxoptions_riskcontrol_sbe_v1_6.percent = {}
 
 -- Size: Percent
@@ -1069,12 +1139,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.percent.dissect = function(buffer, offset,
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.percent.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.percent, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.percent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Period In Milli Seconds
+
 memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds = {}
 
 -- Size: Period In Milli Seconds
@@ -1095,12 +1167,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds.dissect = function
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.period_in_milli_seconds, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.period_in_milli_seconds, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price In Dollars
+
 memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars = {}
 
 -- Size: Price In Dollars
@@ -1121,12 +1195,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars.dissect = function(buffer
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.price_in_dollars, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.price_in_dollars, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 memx_memxoptions_riskcontrol_sbe_v1_6.quantity = {}
 
 -- Size: Quantity
@@ -1147,12 +1223,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.quantity.dissect = function(buffer, offset
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.quantity.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.quantity, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reject Reason
+
 memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason = {}
 
 -- Size: Reject Reason
@@ -1226,12 +1304,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason.dissect = function(buffer, o
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Reject Code
+-- ***********************************************************************
+-- Replay Reject Code: The code for the rejection type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code = {}
 
 -- Size: Replay Reject Code
@@ -1259,12 +1339,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code.dissect = function(buff
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Group Id
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id = {}
 
 -- Size: Risk Group Id
@@ -1290,12 +1372,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id.dissect = function(buffer, o
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_group_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_group_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_type = {}
 
 -- Size: Risk Type
@@ -1335,12 +1419,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_type.dissect = function(buffer, offse
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.risk_type.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_type, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rule Type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.rule_type = {}
 
 -- Size: Rule Type
@@ -1380,12 +1466,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.rule_type.dissect = function(buffer, offse
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.rule_type.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.rule_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.rule_type, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.rule_type, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: The identifier of a message schema
+
 memx_memxoptions_riskcontrol_sbe_v1_6.schema_id = {}
 
 -- Size: Schema Id
@@ -1410,12 +1498,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.schema_id.dissect = function(buffer, offse
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.schema_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.schema_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Send Cancels
+
 memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels = {}
 
 -- Size: Send Cancels
@@ -1446,12 +1536,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels.dissect = function(buffer, of
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.send_cancels, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.send_cancels, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 memx_memxoptions_riskcontrol_sbe_v1_6.sending_time = {}
 
 -- Size: Sending Time
@@ -1472,12 +1564,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sending_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The identifier for the session for which data is desired
+
 memx_memxoptions_riskcontrol_sbe_v1_6.session_id = {}
 
 -- Size: Session Id
@@ -1498,12 +1592,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.session_id.dissect = function(buffer, offs
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.session_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.session_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 memx_memxoptions_riskcontrol_sbe_v1_6.side = {}
 
 -- Size: Side
@@ -1541,12 +1637,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.side.dissect = function(buffer, offset, pa
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.side, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Reject Code
+-- ***********************************************************************
+-- Stream Reject Code: The code for the rejection type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code = {}
 
 -- Size: Stream Reject Code
@@ -1573,12 +1671,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code.dissect = function(buff
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Supported Request Mode
+-- ***********************************************************************
+-- Supported Request Mode: The request mode that this connection supports
+
 memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode = {}
 
 -- Size: Supported Request Mode
@@ -1605,12 +1705,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode.dissect = function(
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.supported_request_mode, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.supported_request_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: T8 Identifier of the message template
+
 memx_memxoptions_riskcontrol_sbe_v1_6.template_id = {}
 
 -- Size: Template Id
@@ -1683,12 +1785,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.template_id.dissect = function(buffer, off
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.template_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.template_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Quantity
+
 memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity = {}
 
 -- Size: Threshold Quantity
@@ -1709,12 +1813,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity.dissect = function(buff
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.threshold_quantity, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.threshold_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Login Token
+
 memx_memxoptions_riskcontrol_sbe_v1_6.token = {}
 
 -- Size: Token
@@ -1735,12 +1841,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.token.dissect = function(buffer, offset, p
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.token.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.token, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Token Type
+-- ***********************************************************************
+-- Token Type: Login Token type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.token_type = {}
 
 -- Size: Token Type
@@ -1761,12 +1869,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.token_type.dissect = function(buffer, offs
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.token_type.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.token_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.token_type, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.token_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Affected Orders
+
 memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders = {}
 
 -- Size: Total Affected Orders
@@ -1787,12 +1897,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders.dissect = function(b
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_affected_orders, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Executions
+
 memx_memxoptions_riskcontrol_sbe_v1_6.total_executions = {}
 
 -- Size: Total Executions
@@ -1813,12 +1925,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_executions.dissect = function(buffer
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.total_executions.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.total_executions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_executions, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_executions, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sequence Count
+-- ***********************************************************************
+-- Total Sequence Count: The count of messages that were sent on this stream
+
 memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count = {}
 
 -- Size: Total Sequence Count
@@ -1839,12 +1953,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count.dissect = function(bu
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_sequence_count, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.total_sequence_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 memx_memxoptions_riskcontrol_sbe_v1_6.transact_time = {}
 
 -- Size: Transact Time
@@ -1865,12 +1981,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.transact_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Match Id
+
 memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -1891,12 +2009,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id.dissect = function(buffer, of
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Unacked Quantity
+
 memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity = {}
 
 -- Size: Unacked Quantity
@@ -1917,12 +2037,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity.dissect = function(buffer
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.unacked_quantity, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.unacked_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlier
+
 memx_memxoptions_riskcontrol_sbe_v1_6.underlier = {}
 
 -- Size: Underlier
@@ -1956,12 +2078,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.underlier.dissect = function(buffer, offse
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.underlier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.underlier, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.underlier, range, value, display)
 
   return offset + length, value
 end
 
--- Underlier Optional
+-- ***********************************************************************
+-- Underlier Optional: Underlier
+
 memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional = {}
 
 -- Size: Underlier Optional
@@ -2000,12 +2124,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional.dissect = function(buff
     display = "Underlier Optional: No Value"
   end
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.underlier_optional, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.underlier_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Use Order Price In Dup Check
+
 memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check = {}
 
 -- Size: Use Order Price In Dup Check
@@ -2031,12 +2157,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check.dissect = fun
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.use_order_price_in_dup_check, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.use_order_price_in_dup_check, range, value, display)
 
   return offset + length, value
 end
 
--- Use Order Price In Dup Check Optional
+-- ***********************************************************************
+-- Use Order Price In Dup Check Optional: UseOrderPriceInDupCheck
+
 memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional = {}
 
 -- Size: Use Order Price In Dup Check Optional
@@ -2067,12 +2195,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional.diss
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.use_order_price_in_dup_check_optional, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.use_order_price_in_dup_check_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The version number of the message schema that was used to encode a message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.version = {}
 
 -- Size: Version
@@ -2097,12 +2227,14 @@ memx_memxoptions_riskcontrol_sbe_v1_6.version.dissect = function(buffer, offset,
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.version.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.version, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Volume
+
 memx_memxoptions_riskcontrol_sbe_v1_6.volume = {}
 
 -- Size: Volume
@@ -2123,7 +2255,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.volume.dissect = function(buffer, offset, 
   local value = memx_memxoptions_riskcontrol_sbe_v1_6.volume.parse(range)
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.volume, range, value, display)
+  tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -2133,7 +2265,9 @@ end
 -- Dissect Memx MemxOptions RiskControl Sbe 1.6
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Cp Order Rate Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message = {}
 
 -- Size: Cp Order Rate Threshold State Message
@@ -2179,12 +2313,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_order_rate_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_order_rate_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2193,7 +2327,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Cp Duplicate Order Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message = {}
 
 -- Size: Cp Duplicate Order Threshold State Message
@@ -2243,12 +2379,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_duplicate_order_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_duplicate_order_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2257,7 +2393,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message
   end
 end
 
+-- ***********************************************************************
 -- Cp Market Order Net Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_state_message = {}
 
 -- Size: Cp Market Order Net Notional Threshold State Message
@@ -2299,12 +2437,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_net_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_net_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2313,7 +2451,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_sta
   end
 end
 
+-- ***********************************************************************
 -- Cp Net Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message = {}
 
 -- Size: Cp Net Notional Threshold State Message
@@ -2355,12 +2495,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_net_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_net_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2369,7 +2509,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message.di
   end
 end
 
+-- ***********************************************************************
 -- Cp Market Order Gross Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_state_message = {}
 
 -- Size: Cp Market Order Gross Notional Threshold State Message
@@ -2411,12 +2553,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_gross_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_gross_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2567,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_s
   end
 end
 
+-- ***********************************************************************
 -- Cp Gross Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message = {}
 
 -- Size: Cp Gross Notional Threshold State Message
@@ -2467,12 +2611,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_gross_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_gross_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2481,7 +2625,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message.
   end
 end
 
+-- ***********************************************************************
 -- Breach Cleared Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message = {}
 
 -- Size: Breach Cleared Message
@@ -2511,12 +2657,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_cleared_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_cleared_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2525,7 +2671,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Breach Clear Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message = {}
 
 -- Size: Breach Clear Rej Message
@@ -2559,12 +2707,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_clear_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.breach_clear_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2573,7 +2721,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Manual Cp Breach Trigger Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message = {}
 
 -- Size: Manual Cp Breach Trigger Rej Message
@@ -2615,12 +2765,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2629,7 +2779,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Risk Settings Query Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message = {}
 
 -- Size: Risk Settings Query Rej Message
@@ -2659,12 +2811,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2673,7 +2825,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Risk Settings Query Done Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message = {}
 
 -- Size: Risk Settings Query Done Message
@@ -2703,12 +2857,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_done_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_done_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2717,7 +2871,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Single Order Max Contracts Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state_message = {}
 
 -- Size: Single Order Max Contracts Threshold State Message
@@ -2759,12 +2915,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_contracts_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_contracts_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2773,7 +2929,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state
   end
 end
 
+-- ***********************************************************************
 -- Single Order Max Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_message = {}
 
 -- Size: Single Order Max Notional Threshold State Message
@@ -2815,12 +2973,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2829,7 +2987,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_
   end
 end
 
+-- ***********************************************************************
 -- Single Order Allow Orders In Crossed Market State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_state_message = {}
 
 -- Size: Single Order Allow Orders In Crossed Market State Message
@@ -2871,12 +3031,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_orders_in_crossed_market_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_orders_in_crossed_market_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2885,7 +3045,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_marke
   end
 end
 
+-- ***********************************************************************
 -- Single Order Allow Iso Orders State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_message = {}
 
 -- Size: Single Order Allow Iso Orders State Message
@@ -2927,12 +3089,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_iso_orders_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_iso_orders_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2941,7 +3103,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_messag
   end
 end
 
+-- ***********************************************************************
 -- Passive Risk Threshold Notification Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_message = {}
 
 -- Size: Passive Risk Threshold Notification Message
@@ -2991,12 +3155,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.passive_risk_threshold_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.passive_risk_threshold_notification_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3005,7 +3169,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_messag
   end
 end
 
+-- ***********************************************************************
 -- Risk Threshold Update Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message = {}
 
 -- Size: Risk Threshold Update Rej Message
@@ -3039,12 +3205,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_threshold_update_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_threshold_update_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3053,7 +3219,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Manual Cp Breach Trigger Done Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message = {}
 
 -- Size: Manual Cp Breach Trigger Done Message
@@ -3099,12 +3267,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_done_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_done_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3113,7 +3281,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Manual Cp Breach Trigger Pending Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message = {}
 
 -- Size: Manual Cp Breach Trigger Pending Message
@@ -3155,12 +3325,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_pending_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_pending_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3169,7 +3339,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message.d
   end
 end
 
+-- ***********************************************************************
 -- Cp Breach Count Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message = {}
 
 -- Size: Cp Breach Count Threshold State Message
@@ -3215,12 +3387,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_breach_count_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_breach_count_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3229,7 +3401,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message.di
   end
 end
 
+-- ***********************************************************************
 -- Cp Percent Outstanding Contracts Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_state_message = {}
 
 -- Size: Cp Percent Outstanding Contracts Threshold State Message
@@ -3271,12 +3445,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_percent_outstanding_contracts_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_percent_outstanding_contracts_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3285,7 +3459,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold
   end
 end
 
+-- ***********************************************************************
 -- Cp Total Executions Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_message = {}
 
 -- Size: Cp Total Executions Threshold State Message
@@ -3331,12 +3507,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_total_executions_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_total_executions_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3345,7 +3521,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_messag
   end
 end
 
+-- ***********************************************************************
 -- Cp Executed Notional Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_message = {}
 
 -- Size: Cp Executed Notional Threshold State Message
@@ -3391,12 +3569,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_executed_notional_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_executed_notional_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3405,7 +3583,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_messa
   end
 end
 
+-- ***********************************************************************
 -- Cp Volume Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message = {}
 
 -- Size: Cp Volume Threshold State Message
@@ -3451,12 +3631,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_volume_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_volume_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3465,7 +3645,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Quantity Update Notification Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_message = {}
 
 -- Size: Active Risk Quantity Update Notification Message
@@ -3531,12 +3713,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_quantity_update_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_quantity_update_notification_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3545,7 +3727,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_m
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Acknowledge Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message = {}
 
 -- Size: Active Risk Acknowledge Rej Message
@@ -3587,12 +3771,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledge_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledge_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3601,7 +3785,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Acknowledged Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message = {}
 
 -- Size: Active Risk Acknowledged Message
@@ -3643,12 +3829,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledged_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledged_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3657,7 +3843,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Threshold Change Rej Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message = {}
 
 -- Size: Active Risk Threshold Change Rej Message
@@ -3699,12 +3887,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_change_rej_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_change_rej_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3713,7 +3901,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message.d
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Threshold State Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message = {}
 
 -- Size: Active Risk Threshold State Message
@@ -3755,12 +3945,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_state_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3769,7 +3959,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message.dissec
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Message body sent by Memx to the firm
+
 memx_memxoptions_riskcontrol_sbe_v1_6.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -3815,7 +4007,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_payload.dissect = function(buffer, 
   return offset
 end
 
+-- ***********************************************************************
 -- Sbe Header
+
 memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header = {}
 
 -- Size: Sbe Header
@@ -3853,12 +4047,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sbe_header, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3867,7 +4061,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: Sbe message sent by Memx to the firm
+
 memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message = {}
 
 -- Calculate size of: Server Sbe Message
@@ -3909,12 +4105,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.server_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.server_sbe_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3923,7 +4119,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message.dissect = function(buff
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Memx Tcp sequenced message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -3954,12 +4152,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sequenced_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3968,7 +4166,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message.dissect = function(buffe
   end
 end
 
--- Stream Complete Message
+-- ***********************************************************************
+-- Stream Complete Message: Memx Tcp Stream Complete Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message = {}
 
 -- Size: Stream Complete Message
@@ -3994,12 +4194,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_complete_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4008,7 +4208,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message.dissect = function
   end
 end
 
--- Stream Rejected Message
+-- ***********************************************************************
+-- Stream Rejected Message: Memx Tcp Stream Rejected Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message = {}
 
 -- Size: Stream Rejected Message
@@ -4034,12 +4236,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4048,7 +4250,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message.dissect = function
   end
 end
 
--- Stream Begin Message
+-- ***********************************************************************
+-- Stream Begin Message: Memx Tcp Stream Begin Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message = {}
 
 -- Size: Stream Begin Message
@@ -4078,12 +4282,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_begin_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4092,7 +4296,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message.dissect = function(bu
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: Memx Tcp Replay Complete Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message = {}
 
 -- Size: Replay Complete Message
@@ -4118,12 +4324,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_complete_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4132,7 +4338,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message.dissect = function
   end
 end
 
--- Replay Rejected Message
+-- ***********************************************************************
+-- Replay Rejected Message: Memx Tcp Replay Rejected Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message = {}
 
 -- Size: Replay Rejected Message
@@ -4158,12 +4366,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4172,7 +4380,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message.dissect = function
   end
 end
 
--- Replay Begin Message
+-- ***********************************************************************
+-- Replay Begin Message: Memx Tcp Replay Begin Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message = {}
 
 -- Size: Replay Begin Message
@@ -4202,12 +4412,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_begin_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4216,7 +4426,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message.dissect = function(bu
   end
 end
 
--- Start Of Session Message
+-- ***********************************************************************
+-- Start Of Session Message: Memx Tcp Start of Session Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message = {}
 
 -- Size: Start Of Session Message
@@ -4242,12 +4454,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.start_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.start_of_session_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4256,7 +4468,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message.dissect = functio
   end
 end
 
--- Login Rejected Message
+-- ***********************************************************************
+-- Login Rejected Message: Memx Tcp Login Rejected Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message = {}
 
 -- Size: Login Rejected Message
@@ -4282,12 +4496,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4296,7 +4510,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message.dissect = function(
   end
 end
 
--- Login Accepted Message
+-- ***********************************************************************
+-- Login Accepted Message: Memx Tcp Login Accepted Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message = {}
 
 -- Size: Login Accepted Message
@@ -4322,12 +4538,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_accepted_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4336,7 +4552,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message.dissect = function(
   end
 end
 
--- Server Data
+-- ***********************************************************************
+-- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.server_data = {}
 
 -- Dispatch: Server Data
@@ -4363,7 +4581,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_data.dissect = function(buffer, off
   return offset
 end
 
--- Common Header
+-- ***********************************************************************
+-- Common Header: Tcp Common Header
+
 memx_memxoptions_riskcontrol_sbe_v1_6.common_header = {}
 
 -- Size: Common Header
@@ -4393,12 +4613,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.common_header, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4407,7 +4627,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.common_header.dissect = function(buffer, o
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Memx Tcp packet sent by Memx to the firm
+
 memx_memxoptions_riskcontrol_sbe_v1_6.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4431,7 +4653,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_packet.dissect = function(buffer, p
   return index
 end
 
+-- ***********************************************************************
 -- Cp Order Rate Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message = {}
 
 -- Size: Cp Order Rate Threshold Change Req Message
@@ -4477,12 +4701,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_order_rate_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_order_rate_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4491,7 +4715,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message
   end
 end
 
+-- ***********************************************************************
 -- Cp Duplicate Order Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_message = {}
 
 -- Size: Cp Duplicate Order Threshold Change Req Message
@@ -4541,12 +4767,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_duplicate_order_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_duplicate_order_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4555,7 +4781,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_me
   end
 end
 
+-- ***********************************************************************
 -- Cp Market Order Net Notional Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_change_req_message = {}
 
 -- Size: Cp Market Order Net Notional Threshold Change Req Message
@@ -4597,12 +4825,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_net_notional_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_net_notional_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4611,7 +4839,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_cha
   end
 end
 
+-- ***********************************************************************
 -- Cp Net Notional Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_message = {}
 
 -- Size: Cp Net Notional Threshold Change Req Message
@@ -4653,12 +4883,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_net_notional_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_net_notional_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4667,7 +4897,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_messa
   end
 end
 
+-- ***********************************************************************
 -- Cp Market Order Gross Notional Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_change_req_message = {}
 
 -- Size: Cp Market Order Gross Notional Threshold Change Req Message
@@ -4709,12 +4941,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_gross_notional_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_market_order_gross_notional_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4723,7 +4955,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_c
   end
 end
 
+-- ***********************************************************************
 -- Cp Gross Notional Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_message = {}
 
 -- Size: Cp Gross Notional Threshold Change Req Message
@@ -4765,12 +4999,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_gross_notional_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_gross_notional_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4779,7 +5013,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_mes
   end
 end
 
+-- ***********************************************************************
 -- Single Order Max Contracts Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_message = {}
 
 -- Size: Single Order Max Contracts Change Req Message
@@ -4821,12 +5057,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_contracts_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_contracts_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4835,7 +5071,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_mess
   end
 end
 
+-- ***********************************************************************
 -- Single Order Max Notional Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_message = {}
 
 -- Size: Single Order Max Notional Change Req Message
@@ -4877,12 +5115,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_notional_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_max_notional_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4891,7 +5129,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_messa
   end
 end
 
+-- ***********************************************************************
 -- Single Order Allow Orders In Crossed Market Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_change_req_message = {}
 
 -- Size: Single Order Allow Orders In Crossed Market Change Req Message
@@ -4933,12 +5173,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_orders_in_crossed_market_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_orders_in_crossed_market_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4947,7 +5187,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_marke
   end
 end
 
+-- ***********************************************************************
 -- Single Order Allow Iso Orders Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_message = {}
 
 -- Size: Single Order Allow Iso Orders Change Req Message
@@ -4989,12 +5231,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_iso_orders_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.single_order_allow_iso_orders_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5003,7 +5245,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_m
   end
 end
 
+-- ***********************************************************************
 -- Cp Clear Breach Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message = {}
 
 -- Size: Cp Clear Breach Req Message
@@ -5033,12 +5277,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_clear_breach_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_clear_breach_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5047,7 +5291,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Manual Cp Breach Trigger Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message = {}
 
 -- Size: Manual Cp Breach Trigger Req Message
@@ -5089,12 +5335,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.manual_cp_breach_trigger_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5103,7 +5349,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Cp Breach Count Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_message = {}
 
 -- Size: Cp Breach Count Threshold Change Req Message
@@ -5149,12 +5397,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_breach_count_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_breach_count_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5163,7 +5411,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_messa
   end
 end
 
+-- ***********************************************************************
 -- Cp Percent Outstanding Contracts Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_change_req_message = {}
 
 -- Size: Cp Percent Outstanding Contracts Threshold Change Req Message
@@ -5205,12 +5455,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_percent_outstanding_contracts_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_percent_outstanding_contracts_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5219,7 +5469,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold
   end
 end
 
+-- ***********************************************************************
 -- Cp Total Executions Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_message = {}
 
 -- Size: Cp Total Executions Threshold Change Req Message
@@ -5265,12 +5517,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_total_executions_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_total_executions_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5279,7 +5531,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_m
   end
 end
 
+-- ***********************************************************************
 -- Cp Executed Notional Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_message = {}
 
 -- Size: Cp Executed Notional Threshold Change Req Message
@@ -5325,12 +5579,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_executed_notional_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_executed_notional_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5339,7 +5593,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_
   end
 end
 
+-- ***********************************************************************
 -- Cp Volume Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message = {}
 
 -- Size: Cp Volume Threshold Change Req Message
@@ -5385,12 +5641,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_volume_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.cp_volume_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5399,7 +5655,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Acknowledgement Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message = {}
 
 -- Size: Active Risk Acknowledgement Req Message
@@ -5437,12 +5695,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledgement_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_acknowledgement_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5451,7 +5709,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message.di
   end
 end
 
+-- ***********************************************************************
 -- Active Risk Threshold Change Req Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message = {}
 
 -- Size: Active Risk Threshold Change Req Message
@@ -5489,12 +5749,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_change_req_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.active_risk_threshold_change_req_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5503,7 +5763,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message.d
   end
 end
 
+-- ***********************************************************************
 -- Risk Settings Query Message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message = {}
 
 -- Size: Risk Settings Query Message
@@ -5529,12 +5791,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.risk_settings_query_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5543,7 +5805,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message.dissect = func
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Message body sent by the firm to Memx
+
 memx_memxoptions_riskcontrol_sbe_v1_6.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -5580,7 +5844,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: Sbe message sent by the firm to Memx
+
 memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message = {}
 
 -- Calculate size of: Client Sbe Message
@@ -5622,12 +5888,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.client_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.client_sbe_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5636,7 +5902,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message.dissect = function(buff
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Memx Tcp unsequenced message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message = {}
 
 -- Calculate size of: Unsequenced Message
@@ -5667,12 +5935,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.unsequenced_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5681,7 +5949,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message.dissect = function(buf
   end
 end
 
--- Stream Request Message
+-- ***********************************************************************
+-- Stream Request Message: Memx Tcp Stream Request message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message = {}
 
 -- Size: Stream Request Message
@@ -5711,12 +5981,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_request_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5725,7 +5995,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message.dissect = function(
   end
 end
 
--- Replay All Request Message
+-- ***********************************************************************
+-- Replay All Request Message: Memx Tcp Replay All Request message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message = {}
 
 -- Size: Replay All Request Message
@@ -5751,12 +6023,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_all_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_all_request_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5765,7 +6037,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message.dissect = funct
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: Memx Tcp Replay Request message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -5799,12 +6073,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.replay_request_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5813,7 +6087,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message.dissect = function(
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Memx Tcp Login message
+
 memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message = {}
 
 -- Size: Login Request Message
@@ -5843,12 +6119,12 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.login_request_message, buffer(offset, 0))
     local index = memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5857,7 +6133,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message.dissect = function(b
   end
 end
 
--- Client Data
+-- ***********************************************************************
+-- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
+
 memx_memxoptions_riskcontrol_sbe_v1_6.client_data = {}
 
 -- Dispatch: Client Data
@@ -5879,7 +6157,9 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_data.dissect = function(buffer, off
   return offset
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Memx Tcp packet sent by the firm to Memx
+
 memx_memxoptions_riskcontrol_sbe_v1_6.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6026,9 +6306,9 @@ function omi_memx_memxoptions_riskcontrol_sbe_v1_6.dissector(buffer, packet, par
         return length
       end
 
-      local protocol = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6, buffer(index, size), omi_memx_memxoptions_riskcontrol_sbe_v1_6.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6, buffer(index, size), omi_memx_memxoptions_riskcontrol_sbe_v1_6.description, "("..size.." Bytes)")
       memx_memxoptions_riskcontrol_sbe_v1_6.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -6058,9 +6338,9 @@ function omi_memx_memxoptions_riskcontrol_sbe_v1_6.dissector(buffer, packet, par
       return length
     end
 
-    local protocol = parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6, buffer(index, size), omi_memx_memxoptions_riskcontrol_sbe_v1_6.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_6, buffer(index, size), omi_memx_memxoptions_riskcontrol_sbe_v1_6.description, "("..size.." Bytes)")
     memx_memxoptions_riskcontrol_sbe_v1_6.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

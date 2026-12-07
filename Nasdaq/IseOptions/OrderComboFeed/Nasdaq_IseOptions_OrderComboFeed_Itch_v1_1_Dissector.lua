@@ -157,6 +157,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -176,7 +190,9 @@ end
 -- Nasdaq IseOptions OrderComboFeed Itch 1.1 Fields
 -----------------------------------------------------------------------
 
--- Auction Event
+-- ***********************************************************************
+-- Auction Event: ‘S’ = Start ‘U’ = Auction Update ‘E’ = End of Auction
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_event = {}
 
 -- Size: Auction Event
@@ -203,12 +219,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_event.dissect = function(buff
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_event.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_event, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_event, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Integer which uniquely identifies the auction.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_id = {}
 
 -- Size: Auction Id
@@ -229,12 +247,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_id.dissect = function(buffer,
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_id.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: ‘E’ = Exposure ‘C’ = Facilitation ‘S’ = Solicitation ‘P’ = PIM
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_type = {}
 
 -- Size: Auction Type
@@ -262,12 +282,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_type.dissect = function(buffe
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_type.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta
+-- ***********************************************************************
+-- Cmta: Spaces when not set
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.cmta = {}
 
 -- Size: Cmta
@@ -295,12 +317,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.cmta.dissect = function(buffer, offse
     display = "Cmta: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.cmta, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Current Day
+-- ***********************************************************************
+-- Current Day: The current calendar day, with values 1 to 31 inclusive.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_day = {}
 
 -- Size: Current Day
@@ -321,12 +345,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_day.dissect = function(buffer
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_day.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_day, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_day, range, value, display)
 
   return offset + length, value
 end
 
--- Current Month
+-- ***********************************************************************
+-- Current Month: The current calendar month, with values 1 to 12 inclusive, January=1, etc.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_month = {}
 
 -- Size: Current Month
@@ -347,12 +373,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_month.dissect = function(buff
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_month.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_month, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_month, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the strategy on the ISE market.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -378,12 +406,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_trading_state.dissect = funct
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_trading_state.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Current Year
+-- ***********************************************************************
+-- Current Year: The current calendar year (example: 2016).
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_year = {}
 
 -- Size: Current Year
@@ -404,12 +434,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_year.dissect = function(buffe
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_year.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.current_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_year, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.current_year, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes below
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.event_code = {}
 
 -- Size: Event Code
@@ -441,12 +473,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.event_code.dissect = function(buffer,
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.event_code.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Flag
+-- ***********************************************************************
+-- Exec Flag: ‘N’ = None ‘A’ = AON
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.exec_flag = {}
 
 -- Size: Exec Flag
@@ -472,12 +506,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.exec_flag.dissect = function(buffer, 
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.exec_flag.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.exec_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.exec_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.exec_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Day
+-- ***********************************************************************
+-- Expiration Day: Day of the Month of expiration (1-31)
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_day = {}
 
 -- Size: Expiration Day
@@ -498,12 +534,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_day.dissect = function(buf
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_day.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_day, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month of the option (1-12)
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_month = {}
 
 -- Size: Expiration Month
@@ -524,12 +562,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_month.dissect = function(b
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_month.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Last two digits of the year of the option expiration
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_year = {}
 
 -- Size: Expiration Year
@@ -550,12 +590,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_year.dissect = function(bu
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_year.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Explicit Strike Price
+-- ***********************************************************************
+-- Explicit Strike Price: Denotes the explicit strike price of the option. Refer to Data Types for
+-- field processing notes.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
@@ -582,12 +625,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.explicit_strike_price.dissect = funct
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.explicit_strike_price.translate(raw)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.explicit_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.explicit_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Giveup
+-- ***********************************************************************
+-- Giveup: Spaces when not set
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.giveup = {}
 
 -- Size: Giveup
@@ -615,12 +660,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.giveup.dissect = function(buffer, off
     display = "Giveup: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.giveup, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.giveup, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Id
+-- ***********************************************************************
+-- Leg Id: Leg identifier within this strategy. This is an exchange-assigned 0-based index. E.g. Nth
+-- leg has LegId=N-1.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_id = {}
 
 -- Size: Leg Id
@@ -641,12 +689,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_id.dissect = function(buffer, off
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_id.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -667,12 +717,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_ratio.dissect = function(buffer, 
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_ratio.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Indicates the side of the leg
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_side = {}
 
 -- Size: Leg Side
@@ -698,12 +750,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_side.dissect = function(buffer, o
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_side.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_count = {}
 
 -- Size: Message Count
@@ -724,12 +778,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_count.dissect = function(buff
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_count.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -750,12 +806,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_length.dissect = function(buf
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_length.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_type = {}
 
 -- Size: Message Type
@@ -785,12 +843,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_type.dissect = function(buffe
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_type.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs in the strategy NOTE: Leg field offsets below are an equation,
+-- where “n” is the zero based leg number (0, 1, …)
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -811,12 +872,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_legs.dissect = function(buf
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_legs.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Responses
+-- ***********************************************************************
+-- Number Of Responses: Number of auction Responses. Next two fields repeat that number of times.
+-- Allowable values for this field are 0 or 1.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_responses = {}
 
 -- Size: Number Of Responses
@@ -837,12 +901,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_responses.dissect = functio
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_responses.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.number_of_responses.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.number_of_responses, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.number_of_responses, range, value, display)
 
   return offset + length, value
 end
 
--- Open State
+-- ***********************************************************************
+-- Open State: Reflects the current eligibility for auto execution of the options security in the
+-- options market.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.open_state = {}
 
 -- Size: Open State
@@ -868,12 +935,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.open_state.dissect = function(buffer,
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.open_state.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.open_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.open_state, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.open_state, range, value, display)
 
   return offset + length, value
 end
 
--- Option Id
+-- ***********************************************************************
+-- Option Id: ISE’s Option ID for this leg, valid for the trading day. The same ID as the
+-- corresponding Option in the Options Directory Message. Zero (0) for Stock Leg.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_id = {}
 
 -- Size: Option Id
@@ -894,12 +964,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_id.dissect = function(buffer, 
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_id.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Option Type:
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_type = {}
 
 -- Size: Option Type
@@ -930,12 +1002,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_type.dissect = function(buffer
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_type.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Order Capacity value
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_capacity = {}
 
 -- Size: Order Capacity
@@ -967,12 +1041,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_capacity.dissect = function(buf
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_capacity.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_type = {}
 
 -- Size: Order Type
@@ -998,12 +1074,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_type.dissect = function(buffer,
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_type.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.order_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Owner Id
+-- ***********************************************************************
+-- Owner Id: Spaces when not set
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.owner_id = {}
 
 -- Size: Owner Id
@@ -1031,12 +1109,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.owner_id.dissect = function(buffer, o
     display = "Owner Id: No Value"
   end
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.owner_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.owner_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order in fixed point format with 6 whole number places followed by 4 decimal
+-- digits.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.price = {}
 
 -- Size: Price
@@ -1063,12 +1144,16 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.price.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.price.translate(raw)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Response Price
+-- ***********************************************************************
+-- Response Price: Price of the auction response in fixed point format with 6 whole number places
+-- followed by 4 decimal digits. The response, if shown (zero if not shown) is the best response on
+-- the contra side.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_price = {}
 
 -- Size: Response Price
@@ -1095,12 +1180,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_price.dissect = function(buf
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_price.translate(raw)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.response_price, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.response_price, range, value, display)
 
   return offset + length, value
 end
 
--- Response Size
+-- ***********************************************************************
+-- Response Size: Size of the auction response (zero if not shown).
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_size = {}
 
 -- Size: Response Size
@@ -1121,12 +1208,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_size.dissect = function(buff
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_size.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.response_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.response_size, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.response_size, range, value, display)
 
   return offset + length, value
 end
 
--- Scope
+-- ***********************************************************************
+-- Scope: Scope value
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.scope = {}
 
 -- Size: Scope
@@ -1152,12 +1241,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.scope.dissect = function(buffer, offs
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.scope.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.scope, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Denotes the option root symbol (security symbol)
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1175,12 +1266,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.security_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1201,12 +1294,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.sequence_number.dissect = function(bu
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.sequence_number.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.session = {}
 
 -- Size: Session
@@ -1240,12 +1335,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.session.dissect = function(buffer, of
 
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: ‘B’ = Bid ‘A’ = Offer (Ask) ‘ ’ (blank) = not set (hidden)
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.side = {}
 
 -- Size: Side
@@ -1276,12 +1373,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.side.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.side.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Size of the order
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.size = {}
 
 -- Size: Size
@@ -1302,12 +1401,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.size.dissect = function(buffer, offse
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.size.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.size, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Identifies the source of the Strategy, valid for the trading day
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.source = {}
 
 -- Size: Source
@@ -1328,12 +1429,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.source.dissect = function(buffer, off
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.source.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.source, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: ISE’s Strategy ID assigned daily, valid while there are any open complex orders for
+-- the day
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_id = {}
 
 -- Size: Strategy Id
@@ -1354,12 +1458,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_id.dissect = function(buffer
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_id.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Type
+-- ***********************************************************************
+-- Strategy Type: StrategyType value
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_type = {}
 
 -- Size: Strategy Type
@@ -1392,12 +1498,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_type.dissect = function(buff
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_type.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_type, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Version
+-- ***********************************************************************
+-- Sub Version: Sub-version of this interface. Currently set to 0.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.sub_version = {}
 
 -- Size: Sub Version
@@ -1418,12 +1526,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.sub_version.dissect = function(buffer
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.sub_version.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.sub_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.sub_version, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.sub_version, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: The time, expressed as the number of nanoseconds after midnight.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.timestamp = {}
 
 -- Size: Timestamp
@@ -1475,12 +1585,15 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.timestamp.dissect = function(buffer, 
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.timestamp.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
+-- Underlying
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1498,12 +1611,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.underlying_symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of this interface. Currently set to 1.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.version = {}
 
 -- Size: Version
@@ -1524,7 +1639,7 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.version.dissect = function(buffer, of
   local value = nasdaq_iseoptions_ordercombofeed_itch_v1_1.version.parse(range)
   local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.version, range, value, display)
+  tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1534,7 +1649,9 @@ end
 -- Dissect Nasdaq IseOptions OrderComboFeed Itch 1.1
 -----------------------------------------------------------------------
 
--- Auction Response
+-- ***********************************************************************
+-- Auction Response: Auction Response information
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response = {}
 
 -- Size: Auction Response
@@ -1553,8 +1670,8 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response.fields = function(bu
 
   -- Implicit Auction Response Index
   if auction_response_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_response_index, auction_response_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_response_index, auction_response_index)
+    tree.set_generated(iteration)
   end
 
   -- Response Price: Integer
@@ -1570,12 +1687,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response.dissect = function(buffer, offset, packet, parent, auction_response_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.auction_response, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response.fields(buffer, offset, packet, parent, auction_response_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1584,7 +1701,11 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.auction_response.dissect = function(b
   end
 end
 
--- Complex Strategy Auction Message
+-- ***********************************************************************
+-- Complex Strategy Auction Message: This message is used to announce strategy auctions. The start
+-- of auction is announced, followed by possible updates on the auction, and announcing the end of
+-- the auction.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_auction_message = {}
 
 -- Calculate size of: Complex Strategy Auction Message
@@ -1699,12 +1820,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_auction_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1713,7 +1834,12 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_auction_message.diss
   end
 end
 
--- Complex Strategy Order On Book Message
+-- ***********************************************************************
+-- Complex Strategy Order On Book Message: An Order on Book message is generated for all the
+-- following situations whenever an order free from any display restrictions is reported by the
+-- matching engine. In all such cases the order size to be displayed is as reported by the matching
+-- engine
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_order_on_book_message = {}
 
 -- Size: Complex Strategy Order On Book Message
@@ -1783,12 +1909,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_order_on_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_order_on_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_order_on_book_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_order_on_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_order_on_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1797,7 +1923,11 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_order_on_book_messag
   end
 end
 
--- Strategy Open Closed Message
+-- ***********************************************************************
+-- Strategy Open Closed Message: The options system uses this administrative message to indicate
+-- when an strategy has completed the opening process and is now available for auto execution or
+-- when the option has closed and is no longer available for auto execution.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_open_closed_message = {}
 
 -- Size: Strategy Open Closed Message
@@ -1831,12 +1961,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_open_closed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_open_closed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_open_closed_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_open_closed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_open_closed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1845,7 +1975,10 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_open_closed_message.dissect 
   end
 end
 
--- Strategy Trading Action Message
+-- ***********************************************************************
+-- Strategy Trading Action Message: ISE uses this administrative message to indicate the current
+-- trading status of a strategy within the ISE Options Market.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_trading_action_message = {}
 
 -- Size: Strategy Trading Action Message
@@ -1879,12 +2012,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.strategy_trading_action_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1893,7 +2026,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.strategy_trading_action_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Leg Information
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information = {}
 
 -- Size: Leg Information
@@ -1920,8 +2055,8 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information.fields = function(buf
 
   -- Implicit Leg Information Index
   if leg_information_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_information_index, leg_information_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_information_index, leg_information_index)
+    tree.set_generated(iteration)
   end
 
   -- Option Id: Integer
@@ -1961,12 +2096,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information.dissect = function(buffer, offset, packet, parent, leg_information_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.leg_information, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information.fields(buffer, offset, packet, parent, leg_information_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1975,7 +2110,12 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.leg_information.dissect = function(bu
   end
 end
 
--- Complex Strategy Directory Message
+-- ***********************************************************************
+-- Complex Strategy Directory Message: Whenever a complex order is added in the system for an
+-- underlying, the order is normalized and results in either the creation of a new complex strategy
+-- or is added to an existing strategy. A Complex Strategy Message containing the strategy
+-- definition will be sent.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_directory_message = {}
 
 -- Calculate size of: Complex Strategy Directory Message
@@ -2040,12 +2180,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.complex_strategy_directory_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2054,7 +2194,10 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.complex_strategy_directory_message.di
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.system_event_message = {}
 
 -- Size: System Event Message
@@ -2104,12 +2247,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2118,7 +2261,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.system_event_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -2141,7 +2286,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -2171,12 +2318,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2185,7 +2332,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message_header.dissect = function(buf
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.message = {}
 
 -- Read runtime size of: Message
@@ -2209,14 +2358,14 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_sequence_number, UInt64.new(nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message_sequence_number, UInt64.new(nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2238,11 +2387,11 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.message, buffer(offset, 0))
     local current = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2253,7 +2402,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.message.dissect = function(buffer, of
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.end_of_session = {}
 
 -- Display: End Of Session
@@ -2270,7 +2421,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.end_of_session.dissect = function(buf
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2287,7 +2440,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.messages = {}
 
 -- Dispatch: Messages
@@ -2317,7 +2472,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.messages.dissect = function(buffer, o
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_header = {}
 
 -- Size: Packet Header
@@ -2354,12 +2511,12 @@ end
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2368,7 +2525,9 @@ nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -2407,7 +2566,7 @@ function omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.dissector(buffer, packet
   packet.cols.protocol = omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1, buffer(), omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1, buffer(), omi_nasdaq_iseoptions_ordercombofeed_itch_v1_1.description, "("..buffer:len().." Bytes)")
   return nasdaq_iseoptions_ordercombofeed_itch_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

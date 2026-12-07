@@ -227,10 +227,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- BlueOceanAts BlueEquities Memo Sbe 1.13 Fields
 -----------------------------------------------------------------------
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Blue Ocean Udp Block length
+
 blueoceanats_blueequities_memo_sbe_v1_13.block_length = {}
 
 -- Size: Block Length
@@ -251,12 +267,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.block_length.dissect = function(buffer,
   local value = blueoceanats_blueequities_memo_sbe_v1_13.block_length.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.block_length, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: The total space reserved for a single repeating group entry
+
 blueoceanats_blueequities_memo_sbe_v1_13.block_length_short = {}
 
 -- Size: Block Length Short
@@ -277,12 +295,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.block_length_short.dissect = function(b
   local value = blueoceanats_blueequities_memo_sbe_v1_13.block_length_short.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Group Id
+-- ***********************************************************************
+-- Cancel Group Id: Unique identifier of a custom cancel group
+
 blueoceanats_blueequities_memo_sbe_v1_13.cancel_group_id = {}
 
 -- Size: Cancel Group Id
@@ -308,12 +328,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.cancel_group_id.dissect = function(buff
   local value = blueoceanats_blueequities_memo_sbe_v1_13.cancel_group_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cancel_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cancel_group_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cancel_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reason
+-- ***********************************************************************
+-- Cancel Reason: Reason code for the order cancellation
+
 blueoceanats_blueequities_memo_sbe_v1_13.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -398,12 +420,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.cancel_reason.dissect = function(buffer
   local value = blueoceanats_blueequities_memo_sbe_v1_13.cancel_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- ClOrdId
+-- ***********************************************************************
+-- ClOrdId: Unique identifier of the order as assigned by the client, unique within a single trading
+-- day
+
 blueoceanats_blueequities_memo_sbe_v1_13.clordid = {}
 
 -- Size: ClOrdId
@@ -437,12 +462,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.clordid.dissect = function(buffer, offs
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.clordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.clordid, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.clordid, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Total number of messages to include in the replay
+
 blueoceanats_blueequities_memo_sbe_v1_13.count = {}
 
 -- Size: Count
@@ -463,12 +490,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.count.dissect = function(buffer, offset
   local value = blueoceanats_blueequities_memo_sbe_v1_13.count.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.count, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Total quantity filled
+
 blueoceanats_blueequities_memo_sbe_v1_13.cum_qty = {}
 
 -- Size: Cum Qty
@@ -489,12 +518,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.cum_qty.dissect = function(buffer, offs
   local value = blueoceanats_blueequities_memo_sbe_v1_13.cum_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Cust Order Capacity
+-- ***********************************************************************
+-- Cust Order Capacity: Capacity of the customer placing the order; defaults to
+-- MemberTradingOnTheirOwnAccount when unspecified
+
 blueoceanats_blueequities_memo_sbe_v1_13.cust_order_capacity = {}
 
 -- Size: Cust Order Capacity
@@ -521,12 +553,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.cust_order_capacity.dissect = function(
   local value = blueoceanats_blueequities_memo_sbe_v1_13.cust_order_capacity.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cust_order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cust_order_capacity, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cust_order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Rej Reason
+-- ***********************************************************************
+-- Cxl Rej Reason: Code identifying the reason a cancel request was rejected
+
 blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
@@ -589,12 +623,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_reason.dissect = function(buffe
   local value = blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cxl_rej_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cxl_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cxl Rej Response To
+-- ***********************************************************************
+-- Cxl Rej Response To: Identifies the request type the cancel reject was issued for
+
 blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_response_to = {}
 
 -- Size: Cxl Rej Response To
@@ -632,12 +668,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_response_to.dissect = function(
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.cxl_rej_response_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cxl_rej_response_to, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.cxl_rej_response_to, range, value, display)
 
   return offset + length, value
 end
 
--- Display Method
+-- ***********************************************************************
+-- Display Method: The method used when refreshing displayed quantity of a reserve order; null for a
+-- fully displayed order
+
 blueoceanats_blueequities_memo_sbe_v1_13.display_method = {}
 
 -- Size: Display Method
@@ -686,12 +725,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.display_method.dissect = function(buffe
     display = "Display Method: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_method, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_method, range, value, display)
 
   return offset + length, value
 end
 
--- Display Min Incr
+-- ***********************************************************************
+-- Display Min Incr: The minimum increment used when calculating a random refresh of the display
+-- quantity
+
 blueoceanats_blueequities_memo_sbe_v1_13.display_min_incr = {}
 
 -- Size: Display Min Incr
@@ -717,12 +759,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.display_min_incr.dissect = function(buf
   local value = blueoceanats_blueequities_memo_sbe_v1_13.display_min_incr.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.display_min_incr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_min_incr, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_min_incr, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Quantity of the order to be displayed
+
 blueoceanats_blueequities_memo_sbe_v1_13.display_qty = {}
 
 -- Size: Display Qty
@@ -748,12 +792,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.display_qty.dissect = function(buffer, 
   local value = blueoceanats_blueequities_memo_sbe_v1_13.display_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Unique identifier of the execution message as assigned by the exchange, unique within a
+-- single trading day
+
 blueoceanats_blueequities_memo_sbe_v1_13.exec_id = {}
 
 -- Size: Exec Id
@@ -774,12 +821,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.exec_id.dissect = function(buffer, offs
   local value = blueoceanats_blueequities_memo_sbe_v1_13.exec_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ref Id
+-- ***********************************************************************
+-- Exec Ref Id: The Exec Id of the execution being corrected or broken
+
 blueoceanats_blueequities_memo_sbe_v1_13.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -800,12 +849,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.exec_ref_id.dissect = function(buffer, 
   local value = blueoceanats_blueequities_memo_sbe_v1_13.exec_ref_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Restatement Reason
+-- ***********************************************************************
+-- Exec Restatement Reason: Defines the reason for a restatement
+
 blueoceanats_blueequities_memo_sbe_v1_13.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -833,12 +884,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.exec_restatement_reason.dissect = funct
   local value = blueoceanats_blueequities_memo_sbe_v1_13.exec_restatement_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: Expiration time of a GoodForTime order, at least one millisecond in the future;
+-- defaults to the end of the post market session, nanoseconds since the unix epoch
+
 blueoceanats_blueequities_memo_sbe_v1_13.expire_time = {}
 
 -- Size: Expire Time
@@ -864,12 +918,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.expire_time.dissect = function(buffer, 
   local value = blueoceanats_blueequities_memo_sbe_v1_13.expire_time.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.expire_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time, range, value, display)
 
   return offset + length, value
 end
 
--- Extended Restatement Reason
+-- ***********************************************************************
+-- Extended Restatement Reason: Defines the extended reason for a restatement
+
 blueoceanats_blueequities_memo_sbe_v1_13.extended_restatement_reason = {}
 
 -- Size: Extended Restatement Reason
@@ -921,12 +977,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.extended_restatement_reason.dissect = f
   local value = blueoceanats_blueequities_memo_sbe_v1_13.extended_restatement_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.extended_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.extended_restatement_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.extended_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Higher Than Price
+-- ***********************************************************************
+-- Higher Than Price: Mass cancel filter including any order with a higher or equal limit price;
+-- usable only with a specific symbol
+
 blueoceanats_blueequities_memo_sbe_v1_13.higher_than_price = {}
 
 -- Size: Higher Than Price
@@ -963,12 +1022,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.higher_than_price.dissect = function(bu
   local value = blueoceanats_blueequities_memo_sbe_v1_13.higher_than_price.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.higher_than_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.higher_than_price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.higher_than_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Liquidity Ind
+-- ***********************************************************************
+-- Last Liquidity Ind: Indicator denoting whether the referenced order removed liquidity from or
+-- added liquidity to the book
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_liquidity_ind = {}
 
 -- Size: Last Liquidity Ind
@@ -1016,12 +1078,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_liquidity_ind.dissect = function(b
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_liquidity_ind.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_liquidity_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_liquidity_ind, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_liquidity_ind, range, value, display)
 
   return offset + length, value
 end
 
--- Last Mkt
+-- ***********************************************************************
+-- Last Mkt: Market of execution for the last fill, or the market an order was routed to, as an Iso
+-- 10383 Mic
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_mkt = {}
 
 -- Size: Last Mkt
@@ -1055,12 +1120,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_mkt.dissect = function(buffer, off
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_mkt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_mkt, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_mkt, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of this last fill, a signed mantissa scaled by a constant exponent of -6
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_px = {}
 
 -- Size: Last Px
@@ -1087,12 +1154,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_px.dissect = function(buffer, offs
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_px.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_px, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px Optional
+-- ***********************************************************************
+-- Last Px Optional: Price of this last fill, a signed mantissa scaled by a constant exponent of -6
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_px_optional = {}
 
 -- Size: Last Px Optional
@@ -1129,12 +1198,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_px_optional.dissect = function(buf
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_px_optional.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_px_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_px_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_px_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Quantity bought or sold on this last fill
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_qty = {}
 
 -- Size: Last Qty
@@ -1155,12 +1226,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_qty.dissect = function(buffer, off
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty Optional
+-- ***********************************************************************
+-- Last Qty Optional: Quantity bought or sold on this last fill
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_qty_optional = {}
 
 -- Size: Last Qty Optional
@@ -1186,12 +1259,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_qty_optional.dissect = function(bu
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_qty_optional.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_qty_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_qty_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_qty_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Last Shares
+-- ***********************************************************************
+-- Last Shares: Quantity bought or sold on this last fill
+
 blueoceanats_blueequities_memo_sbe_v1_13.last_shares = {}
 
 -- Size: Last Shares
@@ -1217,12 +1292,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.last_shares.dissect = function(buffer, 
   local value = blueoceanats_blueequities_memo_sbe_v1_13.last_shares.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_shares, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Quantity open for further execution
+
 blueoceanats_blueequities_memo_sbe_v1_13.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1243,12 +1320,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.leaves_qty.dissect = function(buffer, o
   local value = blueoceanats_blueequities_memo_sbe_v1_13.leaves_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id Optional
+-- ***********************************************************************
+-- Link Id Optional: A link identifier clients assign for their own order tracking
+
 blueoceanats_blueequities_memo_sbe_v1_13.link_id_optional = {}
 
 -- Size: Link Id Optional
@@ -1287,12 +1366,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.link_id_optional.dissect = function(buf
     display = "Link Id Optional: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.link_id_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.link_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Broker Optional
+-- ***********************************************************************
+-- Locate Broker Optional: For a short sell order, the broker Mpid the member borrows shares from; a
+-- port may be configured to require it
+
 blueoceanats_blueequities_memo_sbe_v1_13.locate_broker_optional = {}
 
 -- Size: Locate Broker Optional
@@ -1331,12 +1413,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.locate_broker_optional.dissect = functi
     display = "Locate Broker Optional: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.locate_broker_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.locate_broker_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Reqd
+-- ***********************************************************************
+-- Locate Reqd: Required on Short Sell and Short Sell Exempt orders; the only acceptable value N
+-- indicates the member has secured the required locate
+
 blueoceanats_blueequities_memo_sbe_v1_13.locate_reqd = {}
 
 -- Size: Locate Reqd
@@ -1372,12 +1457,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.locate_reqd.dissect = function(buffer, 
     display = "Locate Reqd: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.locate_reqd, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.locate_reqd, range, value, display)
 
   return offset + length, value
 end
 
--- Login Reject Code
+-- ***********************************************************************
+-- Login Reject Code: The code for the rejection type
+
 blueoceanats_blueequities_memo_sbe_v1_13.login_reject_code = {}
 
 -- Size: Login Reject Code
@@ -1405,12 +1492,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.login_reject_code.dissect = function(bu
   local value = blueoceanats_blueequities_memo_sbe_v1_13.login_reject_code.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.login_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_reject_code, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Than Price
+-- ***********************************************************************
+-- Lower Than Price: Mass cancel filter including any order with a lower or equal limit price;
+-- usable only with a specific symbol
+
 blueoceanats_blueequities_memo_sbe_v1_13.lower_than_price = {}
 
 -- Size: Lower Than Price
@@ -1447,12 +1537,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.lower_than_price.dissect = function(buf
   local value = blueoceanats_blueequities_memo_sbe_v1_13.lower_than_price.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.lower_than_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.lower_than_price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.lower_than_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Reject Reason
+-- ***********************************************************************
+-- Mass Cancel Reject Reason: Code identifying the reason a mass cancellation request was rejected
+
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
@@ -1489,12 +1581,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_reason.dissect = fun
   local value = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Max Sequence Number
+-- ***********************************************************************
+-- Max Sequence Number: The maximum sequence number currently published on this stream
+
 blueoceanats_blueequities_memo_sbe_v1_13.max_sequence_number = {}
 
 -- Size: Max Sequence Number
@@ -1515,12 +1609,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.max_sequence_number.dissect = function(
   local value = blueoceanats_blueequities_memo_sbe_v1_13.max_sequence_number.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.max_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.max_sequence_number, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.max_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages which were sent in the replay
+
 blueoceanats_blueequities_memo_sbe_v1_13.message_count = {}
 
 -- Size: Message Count
@@ -1541,12 +1637,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.message_count.dissect = function(buffer
   local value = blueoceanats_blueequities_memo_sbe_v1_13.message_count.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_count, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total bytes following the header (does not include this header)
+
 blueoceanats_blueequities_memo_sbe_v1_13.message_length = {}
 
 -- Size: Message Length
@@ -1567,12 +1665,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.message_length.dissect = function(buffe
   local value = blueoceanats_blueequities_memo_sbe_v1_13.message_length.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_length, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 blueoceanats_blueequities_memo_sbe_v1_13.message_type = {}
 
 -- Size: Message Type
@@ -1613,12 +1713,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.message_type.dissect = function(buffer,
   local value = blueoceanats_blueequities_memo_sbe_v1_13.message_type.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_type, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum quantity of an order to be executed
+
 blueoceanats_blueequities_memo_sbe_v1_13.min_qty = {}
 
 -- Size: Min Qty
@@ -1644,12 +1746,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.min_qty.dissect = function(buffer, offs
   local value = blueoceanats_blueequities_memo_sbe_v1_13.min_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.min_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: The first requested sequence number
+
 blueoceanats_blueequities_memo_sbe_v1_13.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -1670,12 +1774,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.next_sequence_number.dissect = function
   local value = blueoceanats_blueequities_memo_sbe_v1_13.next_sequence_number.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Num Groups
+-- ***********************************************************************
+-- Num Groups: A count of repeating groups at the root level of the message
+
 blueoceanats_blueequities_memo_sbe_v1_13.num_groups = {}
 
 -- Size: Num Groups
@@ -1696,12 +1802,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.num_groups.dissect = function(buffer, o
   local value = blueoceanats_blueequities_memo_sbe_v1_13.num_groups.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.num_groups.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.num_groups, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.num_groups, range, value, display)
 
   return offset + length, value
 end
 
--- Num In Group
+-- ***********************************************************************
+-- Num In Group: A counter representing the number of entries in the repeating group
+
 blueoceanats_blueequities_memo_sbe_v1_13.num_in_group = {}
 
 -- Size: Num In Group
@@ -1722,12 +1830,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.num_in_group.dissect = function(buffer,
   local value = blueoceanats_blueequities_memo_sbe_v1_13.num_in_group.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Status
+-- ***********************************************************************
+-- Ord Status: The status of the order
+
 blueoceanats_blueequities_memo_sbe_v1_13.ord_status = {}
 
 -- Size: Ord Status
@@ -1786,12 +1896,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.ord_status.dissect = function(buffer, o
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.ord_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.ord_status, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.ord_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Type of the order
+
 blueoceanats_blueequities_memo_sbe_v1_13.ord_type = {}
 
 -- Size: Ord Type
@@ -1832,12 +1944,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.ord_type.dissect = function(buffer, off
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.ord_type, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Designates the capacity of the firm placing the order
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_capacity = {}
 
 -- Size: Order Capacity
@@ -1878,12 +1992,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_capacity.dissect = function(buffe
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Order Id as assigned by the exchange
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_id = {}
 
 -- Size: Order Id
@@ -1904,12 +2020,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_id.dissect = function(buffer, off
   local value = blueoceanats_blueequities_memo_sbe_v1_13.order_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: Order Id as assigned by the exchange
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -1935,12 +2053,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_id_optional.dissect = function(bu
   local value = blueoceanats_blueequities_memo_sbe_v1_13.order_id_optional.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: Quantity ordered, the number of shares; may not exceed 1MM shares or 30MM notional
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_qty = {}
 
 -- Size: Order Qty
@@ -1961,12 +2081,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_qty.dissect = function(buffer, of
   local value = blueoceanats_blueequities_memo_sbe_v1_13.order_qty.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_qty, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Reason
+-- ***********************************************************************
+-- Order Reject Reason: Code identifying the reason an order was rejected
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_reject_reason = {}
 
 -- Size: Order Reject Reason
@@ -2085,12 +2207,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_reject_reason.dissect = function(
   local value = blueoceanats_blueequities_memo_sbe_v1_13.order_reject_reason.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.order_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_reject_reason, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- OrigClOrdId
+-- ***********************************************************************
+-- OrigClOrdId: The ClOrdID of the previous order, not the initial order of the day
+
 blueoceanats_blueequities_memo_sbe_v1_13.origclordid = {}
 
 -- Size: OrigClOrdId
@@ -2124,12 +2248,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.origclordid.dissect = function(buffer, 
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.origclordid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.origclordid, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.origclordid, range, value, display)
 
   return offset + length, value
 end
 
--- OrigClOrdId Optional
+-- ***********************************************************************
+-- OrigClOrdId Optional: The ClOrdID of the previous order, not the initial order of the day
+
 blueoceanats_blueequities_memo_sbe_v1_13.origclordid_optional = {}
 
 -- Size: OrigClOrdId Optional
@@ -2168,12 +2294,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.origclordid_optional.dissect = function
     display = "OrigClOrdId Optional: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.origclordid_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.origclordid_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id New Order Single Party Id
+-- ***********************************************************************
+-- Party Id New Order Single Party Id: The Mpid as stated in the order, or the default Mpid for the
+-- account when the order did not specify one
+
 blueoceanats_blueequities_memo_sbe_v1_13.party_id_new_order_single_party_id = {}
 
 -- Size: Party Id New Order Single Party Id
@@ -2207,12 +2336,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.party_id_new_order_single_party_id.diss
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.party_id_new_order_single_party_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_id_new_order_single_party_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_id_new_order_single_party_id, range, value, display)
 
   return offset + length, value
 end
 
--- Party Id Source
+-- ***********************************************************************
+-- Party Id Source: Identifies the class or source of the Party Id; the exchange currently accepts C
+-- for a generally accepted Mpid
+
 blueoceanats_blueequities_memo_sbe_v1_13.party_id_source = {}
 
 -- Size: Party Id Source
@@ -2243,12 +2375,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.party_id_source.dissect = function(buff
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.party_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_id_source, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Party Role
+-- ***********************************************************************
+-- Party Role: Identifies the type or role of the Party Id specified
+
 blueoceanats_blueequities_memo_sbe_v1_13.party_role = {}
 
 -- Size: Party Role
@@ -2273,12 +2407,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.party_role.dissect = function(buffer, o
   local value = blueoceanats_blueequities_memo_sbe_v1_13.party_role.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.party_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_role, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.party_role, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Offset Value
+-- ***********************************************************************
+-- Peg Offset Value: Signed amount added to the peg for a pegged order
+
 blueoceanats_blueequities_memo_sbe_v1_13.peg_offset_value = {}
 
 -- Size: Peg Offset Value
@@ -2315,12 +2451,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.peg_offset_value.dissect = function(buf
   local value = blueoceanats_blueequities_memo_sbe_v1_13.peg_offset_value.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.peg_offset_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.peg_offset_value, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.peg_offset_value, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Price Type
+-- ***********************************************************************
+-- Peg Price Type: Defines the type of peg used in a peg order
+
 blueoceanats_blueequities_memo_sbe_v1_13.peg_price_type = {}
 
 -- Size: Peg Price Type
@@ -2354,12 +2492,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.peg_price_type.dissect = function(buffe
   local value = blueoceanats_blueequities_memo_sbe_v1_13.peg_price_type.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.peg_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.peg_price_type, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.peg_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Message Count
+-- ***********************************************************************
+-- Pending Message Count: The number of messages to be delivered in this replay
+
 blueoceanats_blueequities_memo_sbe_v1_13.pending_message_count = {}
 
 -- Size: Pending Message Count
@@ -2380,12 +2520,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.pending_message_count.dissect = functio
   local value = blueoceanats_blueequities_memo_sbe_v1_13.pending_message_count.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.pending_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.pending_message_count, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.pending_message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price per unit of quantity, per share, a signed mantissa scaled by a constant exponent of
+-- -6
+
 blueoceanats_blueequities_memo_sbe_v1_13.price = {}
 
 -- Size: Price
@@ -2422,12 +2565,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.price.dissect = function(buffer, offset
   local value = blueoceanats_blueequities_memo_sbe_v1_13.price.translate(raw)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.price, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Reject Code
+-- ***********************************************************************
+-- Replay Reject Code: The code for the rejection type
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_reject_code = {}
 
 -- Size: Replay Reject Code
@@ -2455,12 +2600,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_reject_code.dissect = function(b
   local value = blueoceanats_blueequities_memo_sbe_v1_13.replay_reject_code.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_reject_code, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reprice Behavior
+-- ***********************************************************************
+-- Reprice Behavior: Defines the reprice behavior when the market is locked or crossed
+
 blueoceanats_blueequities_memo_sbe_v1_13.reprice_behavior = {}
 
 -- Size: Reprice Behavior
@@ -2494,12 +2641,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.reprice_behavior.dissect = function(buf
   local value = blueoceanats_blueequities_memo_sbe_v1_13.reprice_behavior.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.reprice_behavior.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reprice_behavior, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reprice_behavior, range, value, display)
 
   return offset + length, value
 end
 
--- Reprice Frequency
+-- ***********************************************************************
+-- Reprice Frequency: Defines the frequency of a reprice; an order is not repriced when this is
+-- absent
+
 blueoceanats_blueequities_memo_sbe_v1_13.reprice_frequency = {}
 
 -- Size: Reprice Frequency
@@ -2536,12 +2686,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.reprice_frequency.dissect = function(bu
   local value = blueoceanats_blueequities_memo_sbe_v1_13.reprice_frequency.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.reprice_frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reprice_frequency, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reprice_frequency, range, value, display)
 
   return offset + length, value
 end
 
--- Reserve Replenish Timing
+-- ***********************************************************************
+-- Reserve Replenish Timing: Defines the replenishment timing behavior for a reserve order
+
 blueoceanats_blueequities_memo_sbe_v1_13.reserve_replenish_timing = {}
 
 -- Size: Reserve Replenish Timing
@@ -2575,12 +2727,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.reserve_replenish_timing.dissect = func
   local value = blueoceanats_blueequities_memo_sbe_v1_13.reserve_replenish_timing.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.reserve_replenish_timing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reserve_replenish_timing, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reserve_replenish_timing, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Group Id
+-- ***********************************************************************
+-- Risk Group Id: Unique identifier of a custom risk control set applied to this order; the null
+-- value disables custom risk controls
+
 blueoceanats_blueequities_memo_sbe_v1_13.risk_group_id = {}
 
 -- Size: Risk Group Id
@@ -2606,12 +2761,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.risk_group_id.dissect = function(buffer
   local value = blueoceanats_blueequities_memo_sbe_v1_13.risk_group_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.risk_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.risk_group_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.risk_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: The identifier of a message schema
+
 blueoceanats_blueequities_memo_sbe_v1_13.schema_id = {}
 
 -- Size: Schema Id
@@ -2636,12 +2793,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.schema_id.dissect = function(buffer, of
   local value = blueoceanats_blueequities_memo_sbe_v1_13.schema_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.schema_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Group
+-- ***********************************************************************
+-- Security Group: Security listing tape indicator, A, B or C
+
 blueoceanats_blueequities_memo_sbe_v1_13.security_group = {}
 
 -- Size: Security Group
@@ -2672,12 +2831,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.security_group.dissect = function(buffe
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.security_group, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Prevention
+-- ***********************************************************************
+-- Self Trade Prevention: The desired behavior in the event of a wash; the null value disables self
+-- trade prevention
+
 blueoceanats_blueequities_memo_sbe_v1_13.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
@@ -2720,12 +2882,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.self_trade_prevention.dissect = functio
   local value = blueoceanats_blueequities_memo_sbe_v1_13.self_trade_prevention.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.self_trade_prevention, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.self_trade_prevention, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: The time the message was sent, nanoseconds since the unix epoch
+
 blueoceanats_blueequities_memo_sbe_v1_13.sending_time = {}
 
 -- Size: Sending Time
@@ -2746,12 +2910,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.sending_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The identifier for the session for which data is desired
+
 blueoceanats_blueequities_memo_sbe_v1_13.session_id = {}
 
 -- Size: Session Id
@@ -2772,12 +2938,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.session_id.dissect = function(buffer, o
   local value = blueoceanats_blueequities_memo_sbe_v1_13.session_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.session_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of order
+
 blueoceanats_blueequities_memo_sbe_v1_13.side = {}
 
 -- Size: Side
@@ -2821,12 +2989,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.side.dissect = function(buffer, offset,
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.side, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Optional
+-- ***********************************************************************
+-- Side Optional: Side of order; null when side is not used as a cancel filter
+
 blueoceanats_blueequities_memo_sbe_v1_13.side_optional = {}
 
 -- Size: Side Optional
@@ -2878,12 +3048,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.side_optional.dissect = function(buffer
     display = "Side Optional: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.side_optional, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.side_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Stp Group Id
+-- ***********************************************************************
+-- Stp Group Id: Unique identifier of a custom self trade prevention group
+
 blueoceanats_blueequities_memo_sbe_v1_13.stp_group_id = {}
 
 -- Size: Stp Group Id
@@ -2909,12 +3081,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.stp_group_id.dissect = function(buffer,
   local value = blueoceanats_blueequities_memo_sbe_v1_13.stp_group_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.stp_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stp_group_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stp_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Reject Code
+-- ***********************************************************************
+-- Stream Reject Code: The code for the rejection type
+
 blueoceanats_blueequities_memo_sbe_v1_13.stream_reject_code = {}
 
 -- Size: Stream Reject Code
@@ -2941,12 +3115,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.stream_reject_code.dissect = function(b
   local value = blueoceanats_blueequities_memo_sbe_v1_13.stream_reject_code.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.stream_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_reject_code, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Supported Request Mode
+-- ***********************************************************************
+-- Supported Request Mode: The request mode that this connection supports
+
 blueoceanats_blueequities_memo_sbe_v1_13.supported_request_mode = {}
 
 -- Size: Supported Request Mode
@@ -2973,12 +3149,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.supported_request_mode.dissect = functi
   local value = blueoceanats_blueequities_memo_sbe_v1_13.supported_request_mode.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.supported_request_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.supported_request_mode, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.supported_request_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Cms symbol tradable instrument
+
 blueoceanats_blueequities_memo_sbe_v1_13.symbol = {}
 
 -- Size: Symbol
@@ -3012,12 +3190,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.symbol.dissect = function(buffer, offse
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.symbol, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Sfx
+-- ***********************************************************************
+-- Symbol Sfx: Cms symbol suffix, additional information about the security such as preferred or
+-- warrants
+
 blueoceanats_blueequities_memo_sbe_v1_13.symbol_sfx = {}
 
 -- Size: Symbol Sfx
@@ -3056,12 +3237,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.symbol_sfx.dissect = function(buffer, o
     display = "Symbol Sfx: No Value"
   end
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.symbol_sfx, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.symbol_sfx, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: T8 Identifier of the message template
+
 blueoceanats_blueequities_memo_sbe_v1_13.template_id = {}
 
 -- Size: Template Id
@@ -3104,12 +3287,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.template_id.dissect = function(buffer, 
   local value = blueoceanats_blueequities_memo_sbe_v1_13.template_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.template_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Defines the time during which an order is eligible for execution
+
 blueoceanats_blueequities_memo_sbe_v1_13.time_in_force = {}
 
 -- Size: Time In Force
@@ -3156,12 +3341,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.time_in_force.dissect = function(buffer
 
   local display = blueoceanats_blueequities_memo_sbe_v1_13.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Login Token
+
 blueoceanats_blueequities_memo_sbe_v1_13.token = {}
 
 -- Size: Token
@@ -3182,12 +3369,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.token.dissect = function(buffer, offset
   local value = blueoceanats_blueequities_memo_sbe_v1_13.token.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Token Type
+-- ***********************************************************************
+-- Token Type: Login Token type
+
 blueoceanats_blueequities_memo_sbe_v1_13.token_type = {}
 
 -- Size: Token Type
@@ -3208,12 +3397,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.token_type.dissect = function(buffer, o
   local value = blueoceanats_blueequities_memo_sbe_v1_13.token_type.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.token_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token_type, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token_type, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sequence Count
+-- ***********************************************************************
+-- Total Sequence Count: The count of messages that were sent on this stream
+
 blueoceanats_blueequities_memo_sbe_v1_13.total_sequence_count = {}
 
 -- Size: Total Sequence Count
@@ -3234,12 +3425,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.total_sequence_count.dissect = function
   local value = blueoceanats_blueequities_memo_sbe_v1_13.total_sequence_count.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.total_sequence_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.total_sequence_count, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.total_sequence_count, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: The time at which the transaction occurred, nanoseconds since the unix epoch
+
 blueoceanats_blueequities_memo_sbe_v1_13.transact_time = {}
 
 -- Size: Transact Time
@@ -3260,12 +3453,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.transact_time.dissect = function(buffer
   local value = blueoceanats_blueequities_memo_sbe_v1_13.transact_time.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.transact_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Match Id
+-- ***********************************************************************
+-- Trd Match Id: Identifier assigned to the trade by the matching system; filled on a best effort
+-- basis for executions routed to another exchange
+
 blueoceanats_blueequities_memo_sbe_v1_13.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -3286,12 +3482,15 @@ blueoceanats_blueequities_memo_sbe_v1_13.trd_match_id.dissect = function(buffer,
   local value = blueoceanats_blueequities_memo_sbe_v1_13.trd_match_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Matching Id
+-- ***********************************************************************
+-- Trd Matching Id: Identifier assigned to the trade by the matching system; filled on a best effort
+-- basis for executions routed to another exchange
+
 blueoceanats_blueequities_memo_sbe_v1_13.trd_matching_id = {}
 
 -- Size: Trd Matching Id
@@ -3312,12 +3511,14 @@ blueoceanats_blueequities_memo_sbe_v1_13.trd_matching_id.dissect = function(buff
   local value = blueoceanats_blueequities_memo_sbe_v1_13.trd_matching_id.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.trd_matching_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_matching_id, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_matching_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The version number of the message schema that was used to encode a message
+
 blueoceanats_blueequities_memo_sbe_v1_13.version = {}
 
 -- Size: Version
@@ -3342,7 +3543,7 @@ blueoceanats_blueequities_memo_sbe_v1_13.version.dissect = function(buffer, offs
   local value = blueoceanats_blueequities_memo_sbe_v1_13.version.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.version, range, value, display)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3352,7 +3553,9 @@ end
 -- Dissect BlueOceanAts BlueEquities Memo Sbe 1.13
 -----------------------------------------------------------------------
 
--- Mass Cancel Reject Message
+-- ***********************************************************************
+-- Mass Cancel Reject Message: A mass cancel request cannot be honored as sent
+
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_message = {}
 
 -- Size: Mass Cancel Reject Message
@@ -3410,12 +3613,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_reject_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3424,7 +3627,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_reject_message.dissect = fu
   end
 end
 
--- Order Cancel Reject Message
+-- ***********************************************************************
+-- Order Cancel Reject Message: A cancel request or cancel replace request cannot be honored; Fix
+-- message type 9
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_reject_message = {}
 
 -- Size: Order Cancel Reject Message
@@ -3466,12 +3672,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_reject_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3480,7 +3686,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_reject_message.dissect = f
   end
 end
 
--- Parties Group
+-- ***********************************************************************
+-- Parties Group: One party identifier associated with the order
+
 blueoceanats_blueequities_memo_sbe_v1_13.parties_group = {}
 
 -- Size: Parties Group
@@ -3500,8 +3708,8 @@ blueoceanats_blueequities_memo_sbe_v1_13.parties_group.fields = function(buffer,
 
   -- Implicit Parties Group Index
   if parties_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_group_index, parties_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_group_index, parties_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Party Id New Order Single Party Id: NewOrderSinglePartyID
@@ -3520,12 +3728,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.parties_group.dissect = function(buffer, offset, packet, parent, parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_group, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.parties_group.fields(buffer, offset, packet, parent, parties_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.parties_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3534,7 +3742,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.parties_group.dissect = function(buffer
   end
 end
 
--- Repeating Group Dimensions
+-- ***********************************************************************
+-- Repeating Group Dimensions: Block preceding each repeating group, the space reserved for a single
+-- entry and the number of entries
+
 blueoceanats_blueequities_memo_sbe_v1_13.repeating_group_dimensions = {}
 
 -- Size: Repeating Group Dimensions
@@ -3564,12 +3775,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.repeating_group_dimensions.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.repeating_group_dimensions, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.repeating_group_dimensions, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.repeating_group_dimensions.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.repeating_group_dimensions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3578,7 +3789,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.repeating_group_dimensions.dissect = fu
   end
 end
 
--- Parties Groups
+-- ***********************************************************************
+-- Parties Groups: The parties associated with the order, a repeating group of party identifiers
+
 blueoceanats_blueequities_memo_sbe_v1_13.parties_groups = {}
 
 -- Calculate size of: Parties Groups
@@ -3621,12 +3834,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.parties_groups, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.parties_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3635,7 +3848,11 @@ blueoceanats_blueequities_memo_sbe_v1_13.parties_groups.dissect = function(buffe
   end
 end
 
--- Execution Report Restatement Message
+-- ***********************************************************************
+-- Execution Report Restatement Message: Unsolicited event notifying that an open order was updated
+-- by the exchange, through automatic repricing or a self trade prevention reduction; never sent for
+-- pegged orders
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_restatement_message = {}
 
 -- Calculate size of: Execution Report Restatement Message
@@ -3731,12 +3948,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_restatement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_restatement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_restatement_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_restatement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_restatement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3745,7 +3962,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_restatement_message.di
   end
 end
 
--- Execution Report Trade Break Message
+-- ***********************************************************************
+-- Execution Report Trade Break Message: Unsolicited event notifying of the cancellation of a
+-- previously reported trade
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_break_message = {}
 
 -- Calculate size of: Execution Report Trade Break Message
@@ -3831,12 +4051,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_break_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3845,7 +4065,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_break_message.di
   end
 end
 
--- Execution Report Trade Correction Message
+-- ***********************************************************************
+-- Execution Report Trade Correction Message: Unsolicited event notifying of a change to the price
+-- or quantity of a previously reported trade
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_correction_message = {}
 
 -- Calculate size of: Execution Report Trade Correction Message
@@ -3941,12 +4164,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_correction_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3955,7 +4178,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_correction_messa
   end
 end
 
--- Execution Report Replaced Message
+-- ***********************************************************************
+-- Execution Report Replaced Message: Unsolicited event on an order successfully replaced; the
+-- original order is fully cancelled and replaced by the stated replacement on receipt
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_replaced_message = {}
 
 -- Calculate size of: Execution Report Replaced Message
@@ -4081,12 +4307,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_replaced_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4095,7 +4321,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_replaced_message.disse
   end
 end
 
--- Execution Report Pending Replace Message
+-- ***********************************************************************
+-- Execution Report Pending Replace Message: Response to Order Cancel Replace Request saying the
+-- request reached the exchange and is being handled
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_replace_message = {}
 
 -- Calculate size of: Execution Report Pending Replace Message
@@ -4216,12 +4445,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_replace_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4230,7 +4459,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_replace_messag
   end
 end
 
--- Mass Cancel Done Message
+-- ***********************************************************************
+-- Mass Cancel Done Message: Every order named by the Mass Cancel Request has been processed
+
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_done_message = {}
 
 -- Size: Mass Cancel Done Message
@@ -4260,12 +4491,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_done_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_done_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_done_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_done_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_done_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4274,7 +4505,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_done_message.dissect = func
   end
 end
 
--- Execution Report Canceled Message
+-- ***********************************************************************
+-- Execution Report Canceled Message: Unsolicited event on an order cancelled by a cancel or mass
+-- cancel request; an order cancelled by its time in force reports Expired rather than Canceled
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_canceled_message = {}
 
 -- Calculate size of: Execution Report Canceled Message
@@ -4360,12 +4594,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_canceled_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4374,7 +4608,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_canceled_message.disse
   end
 end
 
--- Pending Mass Cancel Message
+-- ***********************************************************************
+-- Pending Mass Cancel Message: Response to Mass Cancel Request saying the request reached the
+-- exchange and is being handled
+
 blueoceanats_blueequities_memo_sbe_v1_13.pending_mass_cancel_message = {}
 
 -- Size: Pending Mass Cancel Message
@@ -4428,12 +4665,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.pending_mass_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.pending_mass_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.pending_mass_cancel_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.pending_mass_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.pending_mass_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4442,7 +4679,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.pending_mass_cancel_message.dissect = f
   end
 end
 
--- Execution Report Pending Cancel Message
+-- ***********************************************************************
+-- Execution Report Pending Cancel Message: Response to Order Cancel Request saying the request
+-- reached the exchange and is being handled
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_cancel_message = {}
 
 -- Calculate size of: Execution Report Pending Cancel Message
@@ -4528,12 +4768,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_cancel_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4542,7 +4782,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_cancel_message
   end
 end
 
--- Execution Report Trade Message
+-- ***********************************************************************
+-- Execution Report Trade Message: Unsolicited report of a trade, carrying all the data describing
+-- it
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_message = {}
 
 -- Calculate size of: Execution Report Trade Message
@@ -4648,12 +4891,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_trade_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4662,7 +4905,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_trade_message.dissect 
   end
 end
 
--- Execution Report Rejected Message
+-- ***********************************************************************
+-- Execution Report Rejected Message: Response to New Order Single saying the order was rejected,
+-- echoing the request fields with the reject reason
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_rejected_message = {}
 
 -- Calculate size of: Execution Report Rejected Message
@@ -4743,12 +4989,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_rejected_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4757,7 +5003,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_rejected_message.disse
   end
 end
 
--- Exec Inst
+-- ***********************************************************************
+-- Exec Inst: Instructions for order handling on exchange; a bit set where setting a bit enables its
+-- instruction and bit 0 is the least significant
+
 blueoceanats_blueequities_memo_sbe_v1_13.exec_inst = {}
 
 -- Size: Exec Inst
@@ -4790,16 +5039,16 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.bits = function(range, value, packet, parent)
 
   -- Participate Do Not Initiate: 1 Bit
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.participate_do_not_initiate, range, value)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.participate_do_not_initiate, range, value)
 
   -- Intermarket Sweep: 1 Bit
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.intermarket_sweep, range, value)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.intermarket_sweep, range, value)
 
   -- External Routing Not Allowed: 1 Bit
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.external_routing_not_allowed, range, value)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.external_routing_not_allowed, range, value)
 
   -- Reserved 4 To 16: 13 Bit
-  parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reserved_4_to_16, range, value)
+  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.reserved_4_to_16, range, value)
 end
 
 -- Dissect: Exec Inst
@@ -4808,7 +5057,7 @@ blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.parse(range)
   local display = blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.display(range, value, packet, parent)
-  local element = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_inst, range, display)
+  local element = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_inst, range, display)
 
   if show.structs then
     blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.bits(range, value, packet, element)
@@ -4817,7 +5066,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.exec_inst.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Execution Report New Message
+-- ***********************************************************************
+-- Execution Report New Message: Response to New Order Single saying the order was accepted, echoing
+-- the request fields with the state of the order
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_new_message = {}
 
 -- Calculate size of: Execution Report New Message
@@ -5023,12 +5275,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_new_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_new_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_new_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_new_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_new_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5037,7 +5289,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_new_message.dissect = 
   end
 end
 
--- Execution Report Pending New Message
+-- ***********************************************************************
+-- Execution Report Pending New Message: Response to New Order Single saying the request reached the
+-- exchange and is being handled; sent by default and disabled on request
+
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_new_message = {}
 
 -- Calculate size of: Execution Report Pending New Message
@@ -5238,12 +5493,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_new_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_new_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.execution_report_pending_new_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_new_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_new_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5252,7 +5507,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.execution_report_pending_new_message.di
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Memo message body sent by BlueOceanAts to the firm
+
 blueoceanats_blueequities_memo_sbe_v1_13.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -5284,7 +5541,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.server_payload.dissect = function(buffe
   return offset
 end
 
+-- ***********************************************************************
 -- Sbe Header
+
 blueoceanats_blueequities_memo_sbe_v1_13.sbe_header = {}
 
 -- Size: Sbe Header
@@ -5326,12 +5585,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.sbe_header, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5340,7 +5599,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.sbe_header.dissect = function(buffer, o
   end
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: Sbe message sent by BlueOceanAts to the firm
+
 blueoceanats_blueequities_memo_sbe_v1_13.server_sbe_message = {}
 
 -- Calculate size of: Server Sbe Message
@@ -5382,12 +5643,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.server_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.server_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.server_sbe_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.server_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.server_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5396,7 +5657,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.server_sbe_message.dissect = function(b
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: BlueOceanAts Tcp sequenced message
+
 blueoceanats_blueequities_memo_sbe_v1_13.sequenced_message = {}
 
 -- Calculate size of: Sequenced Message
@@ -5427,12 +5690,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.sequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.sequenced_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.sequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.sequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5441,7 +5704,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.sequenced_message.dissect = function(bu
   end
 end
 
--- Stream Complete Message
+-- ***********************************************************************
+-- Stream Complete Message: BlueOceanAts Tcp Stream Complete Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.stream_complete_message = {}
 
 -- Size: Stream Complete Message
@@ -5467,12 +5732,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.stream_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_complete_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.stream_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.stream_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5481,7 +5746,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.stream_complete_message.dissect = funct
   end
 end
 
--- Stream Rejected Message
+-- ***********************************************************************
+-- Stream Rejected Message: BlueOceanAts Tcp Stream Rejected Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.stream_rejected_message = {}
 
 -- Size: Stream Rejected Message
@@ -5507,12 +5774,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.stream_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_rejected_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.stream_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.stream_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5521,7 +5788,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.stream_rejected_message.dissect = funct
   end
 end
 
--- Stream Begin Message
+-- ***********************************************************************
+-- Stream Begin Message: BlueOceanAts Tcp Stream Begin Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.stream_begin_message = {}
 
 -- Size: Stream Begin Message
@@ -5551,12 +5820,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.stream_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_begin_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.stream_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.stream_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5565,7 +5834,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.stream_begin_message.dissect = function
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: BlueOceanAts Tcp Replay Complete Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_complete_message = {}
 
 -- Size: Replay Complete Message
@@ -5591,12 +5862,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.replay_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_complete_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.replay_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5605,7 +5876,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_complete_message.dissect = funct
   end
 end
 
--- Replay Rejected Message
+-- ***********************************************************************
+-- Replay Rejected Message: BlueOceanAts Tcp Replay Rejected Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_rejected_message = {}
 
 -- Size: Replay Rejected Message
@@ -5631,12 +5904,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.replay_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_rejected_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.replay_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5645,7 +5918,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_rejected_message.dissect = funct
   end
 end
 
--- Replay Begin Message
+-- ***********************************************************************
+-- Replay Begin Message: BlueOceanAts Tcp Replay Begin Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_begin_message = {}
 
 -- Size: Replay Begin Message
@@ -5675,12 +5950,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.replay_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_begin_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.replay_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5689,7 +5964,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_begin_message.dissect = function
   end
 end
 
--- Start Of Session Message
+-- ***********************************************************************
+-- Start Of Session Message: BlueOceanAts Tcp Start of Session Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.start_of_session_message = {}
 
 -- Size: Start Of Session Message
@@ -5715,12 +5992,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.start_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.start_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.start_of_session_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.start_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.start_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5729,7 +6006,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.start_of_session_message.dissect = func
   end
 end
 
--- Login Rejected Message
+-- ***********************************************************************
+-- Login Rejected Message: BlueOceanAts Tcp Login Rejected Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.login_rejected_message = {}
 
 -- Size: Login Rejected Message
@@ -5755,12 +6034,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.login_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_rejected_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.login_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.login_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5769,7 +6048,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.login_rejected_message.dissect = functi
   end
 end
 
--- Login Accepted Message
+-- ***********************************************************************
+-- Login Accepted Message: BlueOceanAts Tcp Login Accepted Message
+
 blueoceanats_blueequities_memo_sbe_v1_13.login_accepted_message = {}
 
 -- Size: Login Accepted Message
@@ -5795,12 +6076,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.login_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_accepted_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.login_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.login_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5809,7 +6090,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.login_accepted_message.dissect = functi
   end
 end
 
--- Server Data
+-- ***********************************************************************
+-- Server Data: Session message body sent by BlueOceanAts to the firm, dispatched on the message
+-- type
+
 blueoceanats_blueequities_memo_sbe_v1_13.server_data = {}
 
 -- Dispatch: Server Data
@@ -5836,7 +6120,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.server_data.dissect = function(buffer, 
   return offset
 end
 
--- Common Header
+-- ***********************************************************************
+-- Common Header: Tcp Common Header
+
 blueoceanats_blueequities_memo_sbe_v1_13.common_header = {}
 
 -- Size: Common Header
@@ -5866,12 +6152,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.common_header, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5880,7 +6166,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.common_header.dissect = function(buffer
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: BlueOceanAts Tcp packet sent by BlueOceanAts to the firm
+
 blueoceanats_blueequities_memo_sbe_v1_13.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5904,7 +6192,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.server_packet.dissect = function(buffer
   return index
 end
 
--- Mass Cancel Request Message
+-- ***********************************************************************
+-- Mass Cancel Request Message: Cancels all remaining size on every existing order matching the
+-- given criteria, across accounts and across the Memo and Memo Fix protocols
+
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_request_message = {}
 
 -- Size: Mass Cancel Request Message
@@ -5954,12 +6245,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.mass_cancel_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5968,7 +6259,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.mass_cancel_request_message.dissect = f
   end
 end
 
--- Order Cancel Request Message
+-- ***********************************************************************
+-- Order Cancel Request Message: Cancels all remaining size on an order; naming the exchange Order
+-- Id cancels an order entered on another account or through the Memo Fix ports; Fix message type F
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -6010,12 +6304,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6024,7 +6318,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_request_message.dissect = 
   end
 end
 
--- Order Cancel Replace Request Message
+-- ***********************************************************************
+-- Order Cancel Replace Request Message: Changes the parameters of an existing order; Fix message
+-- type G
+
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_replace_request_message = {}
 
 -- Size: Order Cancel Replace Request Message
@@ -6094,12 +6391,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.order_cancel_replace_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6108,7 +6405,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.order_cancel_replace_request_message.di
   end
 end
 
--- New Order Single Message
+-- ***********************************************************************
+-- New Order Single Message: Submits a securities order to the exchange for execution; Fix message
+-- type D
+
 blueoceanats_blueequities_memo_sbe_v1_13.new_order_single_message = {}
 
 -- Calculate size of: New Order Single Message
@@ -6279,12 +6579,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.new_order_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.new_order_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.new_order_single_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.new_order_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.new_order_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6293,7 +6593,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.new_order_single_message.dissect = func
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Memo message body sent by the firm to BlueOceanAts
+
 blueoceanats_blueequities_memo_sbe_v1_13.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -6314,7 +6616,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.client_payload.dissect = function(buffe
   return offset
 end
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: Sbe message sent by the firm to BlueOceanAts
+
 blueoceanats_blueequities_memo_sbe_v1_13.client_sbe_message = {}
 
 -- Calculate size of: Client Sbe Message
@@ -6356,12 +6660,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.client_sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.client_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.client_sbe_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.client_sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.client_sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6370,7 +6674,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.client_sbe_message.dissect = function(b
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: BlueOceanAts Tcp unsequenced message
+
 blueoceanats_blueequities_memo_sbe_v1_13.unsequenced_message = {}
 
 -- Calculate size of: Unsequenced Message
@@ -6401,12 +6707,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.unsequenced_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.unsequenced_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.unsequenced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.unsequenced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6415,7 +6721,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.unsequenced_message.dissect = function(
   end
 end
 
--- Stream Request Message
+-- ***********************************************************************
+-- Stream Request Message: BlueOceanAts Tcp Stream Request message
+
 blueoceanats_blueequities_memo_sbe_v1_13.stream_request_message = {}
 
 -- Size: Stream Request Message
@@ -6445,12 +6753,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.stream_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.stream_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.stream_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.stream_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6459,7 +6767,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.stream_request_message.dissect = functi
   end
 end
 
--- Replay All Request Message
+-- ***********************************************************************
+-- Replay All Request Message: BlueOceanAts Tcp Replay All Request message
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_all_request_message = {}
 
 -- Size: Replay All Request Message
@@ -6485,12 +6795,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.replay_all_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_all_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_all_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.replay_all_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_all_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6499,7 +6809,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_all_request_message.dissect = fu
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: BlueOceanAts Tcp Replay Request message
+
 blueoceanats_blueequities_memo_sbe_v1_13.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -6533,12 +6845,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.replay_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6547,7 +6859,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.replay_request_message.dissect = functi
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: BlueOceanAts Tcp Login message
+
 blueoceanats_blueequities_memo_sbe_v1_13.login_request_message = {}
 
 -- Size: Login Request Message
@@ -6577,12 +6891,12 @@ end
 blueoceanats_blueequities_memo_sbe_v1_13.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.login_request_message, buffer(offset, 0))
     local index = blueoceanats_blueequities_memo_sbe_v1_13.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = blueoceanats_blueequities_memo_sbe_v1_13.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6591,7 +6905,10 @@ blueoceanats_blueequities_memo_sbe_v1_13.login_request_message.dissect = functio
   end
 end
 
--- Client Data
+-- ***********************************************************************
+-- Client Data: Session message body sent by the firm to BlueOceanAts, dispatched on the message
+-- type
+
 blueoceanats_blueequities_memo_sbe_v1_13.client_data = {}
 
 -- Dispatch: Client Data
@@ -6613,7 +6930,9 @@ blueoceanats_blueequities_memo_sbe_v1_13.client_data.dissect = function(buffer, 
   return offset
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: BlueOceanAts Tcp packet sent by the firm to BlueOceanAts
+
 blueoceanats_blueequities_memo_sbe_v1_13.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6760,9 +7079,9 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_13.dissector(buffer, packet, 
         return length
       end
 
-      local protocol = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
       blueoceanats_blueequities_memo_sbe_v1_13.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -6792,9 +7111,9 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_13.dissector(buffer, packet, 
       return length
     end
 
-    local protocol = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_13, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_13.description, "("..size.." Bytes)")
     blueoceanats_blueequities_memo_sbe_v1_13.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

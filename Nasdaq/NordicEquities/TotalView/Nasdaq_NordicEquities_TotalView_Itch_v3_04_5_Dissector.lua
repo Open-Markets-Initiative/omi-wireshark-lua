@@ -220,6 +220,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -239,7 +253,9 @@ end
 -- Nasdaq NordicEquities TotalView Itch 3.04.5 Fields
 -----------------------------------------------------------------------
 
--- Add Quantity
+-- ***********************************************************************
+-- Add Quantity: Lit volume of the aggressive order added to the book
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity = {}
 
 -- Size: Add Quantity
@@ -260,12 +276,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.dissect = function(buf
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Aggressing Side
+-- ***********************************************************************
+-- Aggressing Side: Side of the incoming aggressive order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side = {}
 
 -- Size: Aggressing Side
@@ -296,12 +314,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.aggressing_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.aggressing_side, range, value, display)
 
   return offset + length, value
 end
 
--- Aod Mic
+-- ***********************************************************************
+-- Aod Mic: Venue Mic if an auction on demand order book applies
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.aod_mic = {}
 
 -- Size: Aod Mic
@@ -319,12 +339,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.aod_mic.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.aod_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.aod_mic, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.aod_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Market participant identifier of the order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.attribution = {}
 
 -- Size: Attribution
@@ -342,12 +364,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.attribution.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.attribution, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Price
+-- ***********************************************************************
+-- Best Ask Price: Best ask price, or zero if the book is crossed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -374,12 +398,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.dissect = function(b
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Quantity
+-- ***********************************************************************
+-- Best Ask Quantity: Ask volume at top of book
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity = {}
 
 -- Size: Best Ask Quantity
@@ -400,12 +426,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_ask_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Price
+-- ***********************************************************************
+-- Best Bid Price: Best bid price, or zero if the book is crossed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -432,12 +460,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.dissect = function(b
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Quantity
+-- ***********************************************************************
+-- Best Bid Quantity: Bid volume at top of book
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity = {}
 
 -- Size: Best Bid Quantity
@@ -458,12 +488,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_bid_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: The type of order being added
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -489,12 +521,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.dissect = functi
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Quantity
+-- ***********************************************************************
+-- Canceled Quantity: Number of shares removed from the display size
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity = {}
 
 -- Size: Canceled Quantity
@@ -515,12 +549,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.canceled_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.canceled_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Level
+-- ***********************************************************************
+-- Cross Level: The level the cross is being generated for
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level = {}
 
 -- Size: Cross Level
@@ -548,12 +584,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.dissect = function(buff
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_level, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_level, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Price
+-- ***********************************************************************
+-- Cross Price: The price at which the cross occurred
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price = {}
 
 -- Size: Cross Price
@@ -580,12 +618,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.dissect = function(buff
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_price, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The cross session the message is generated for
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type = {}
 
 -- Size: Cross Type
@@ -614,12 +654,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.dissect = function(buffe
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency of the notional amount
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.currency = {}
 
 -- Size: Currency
@@ -637,12 +679,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.currency.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: Equilibrium price if the order book is crossed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -669,12 +713,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System event code
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.event_code = {}
 
 -- Size: Event Code
@@ -700,12 +746,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.dissect = function(buffe
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The number of shares executed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -726,12 +774,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Extension
+-- ***********************************************************************
+-- Extension: Whether the cross has been extended
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.extension = {}
 
 -- Size: Extension
@@ -756,12 +806,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.extension.dissect = function(buffer
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.extension.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.extension.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.extension, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.extension, range, value, display)
 
   return offset + length, value
 end
 
--- Far Price
+-- ***********************************************************************
+-- Far Price: Highest or lowest price of the match
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.far_price = {}
 
 -- Size: Far Price
@@ -788,12 +840,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.dissect = function(buffer
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.far_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.far_price, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Type of financial product
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product = {}
 
 -- Size: Financial Product
@@ -826,12 +880,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.financial_product, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Hidden Quantity
+-- ***********************************************************************
+-- Hidden Quantity: Total hidden quantity matched
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity = {}
 
 -- Size: Hidden Quantity
@@ -852,12 +908,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.hidden_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.hidden_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: The market side of the order imbalance
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -885,12 +943,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.dissect = funct
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Shares not paired at the reference price
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -911,12 +971,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.dissect = functi
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: Isin code identifying security
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.isin = {}
 
 -- Size: Isin
@@ -934,12 +996,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.isin.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.isin, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Market segment this order book belongs to
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -960,12 +1024,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.dissect = functio
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Day unique match number of this execution
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.match_number = {}
 
 -- Size: Match Number
@@ -986,12 +1052,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.dissect = function(buf
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_count = {}
 
 -- Size: Message Count
@@ -1012,12 +1080,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.dissect = function(bu
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_length = {}
 
 -- Size: Message Length
@@ -1038,12 +1108,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.dissect = function(b
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_type = {}
 
 -- Size: Message Type
@@ -1084,12 +1156,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.dissect = function(buf
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Market identifier code
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.mic = {}
 
 -- Size: Mic
@@ -1107,12 +1181,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.mic.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mic, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: The Mpid of the order, if public
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.mpid = {}
 
 -- Size: Mpid
@@ -1130,12 +1206,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.mpid.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Counterparty
+-- ***********************************************************************
+-- Mpid Counterparty: The Mpid of the counterparty, if public
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_counterparty = {}
 
 -- Size: Mpid Counterparty
@@ -1153,12 +1231,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_counterparty.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_counterparty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid_counterparty, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid_counterparty, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Owner
+-- ***********************************************************************
+-- Mpid Owner: The Mpid of the order, if public
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_owner = {}
 
 -- Size: Mpid Owner
@@ -1176,12 +1256,15 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_owner.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.mpid_owner.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid_owner, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.mpid_owner, range, value, display)
 
   return offset + length, value
 end
 
--- Multiplier For Calculating Quantity In Measurement Unit
+-- ***********************************************************************
+-- Multiplier For Calculating Quantity In Measurement Unit: Multiplier to calculate quantity in
+-- measurement units
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit = {}
 
 -- Size: Multiplier For Calculating Quantity In Measurement Unit
@@ -1208,12 +1291,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.multiplier_for_calculating_quantity_in_measurement_unit, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.multiplier_for_calculating_quantity_in_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Reference Number
+-- ***********************************************************************
+-- New Order Reference Number: New reference number for this order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number = {}
 
 -- Size: New Order Reference Number
@@ -1234,12 +1319,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.dissect 
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.new_order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.new_order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Nordic Mid Mic
+-- ***********************************************************************
+-- Nordic Mid Mic: Venue Mic if a Nordic At Mid order book applies
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.nordic_mid_mic = {}
 
 -- Size: Nordic Mid Mic
@@ -1257,12 +1344,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.nordic_mid_mic.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.nordic_mid_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.nordic_mid_mic, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.nordic_mid_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Notation Of Qty
+-- ***********************************************************************
+-- Notation Of Qty: Measurement units the quantity is expressed in
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.notation_of_qty = {}
 
 -- Size: Notation Of Qty
@@ -1280,12 +1369,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.notation_of_qty.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.notation_of_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.notation_of_qty, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.notation_of_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Notional amount if specified
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount = {}
 
 -- Size: Notional Amount
@@ -1312,12 +1403,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Lit Executions
+-- ***********************************************************************
+-- Number Of Lit Executions: Total number of partial lit executions
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions = {}
 
 -- Size: Number Of Lit Executions
@@ -1338,12 +1431,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.dissect = 
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_lit_executions, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_lit_executions, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Number of trades in the cross
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -1364,12 +1459,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.dissect = function
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book
+-- ***********************************************************************
+-- Order Book: Order book id
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book = {}
 
 -- Size: Order Book
@@ -1390,12 +1487,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.dissect = function(buffe
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: Unique reference number assigned to the new order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -1416,12 +1515,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.dissect = fu
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Reference Number
+-- ***********************************************************************
+-- Original Order Reference Number: Reference number of the order being replaced
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number = {}
 
 -- Size: Original Order Reference Number
@@ -1442,12 +1543,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.dis
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.original_order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.original_order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Quantity
+-- ***********************************************************************
+-- Paired Quantity: Shares eligible to match at the reference price
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity = {}
 
 -- Size: Paired Quantity
@@ -1468,12 +1571,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.paired_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.paired_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id Buyer
+-- ***********************************************************************
+-- Participant Id Buyer: The Mpid of the buyer, if public
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_buyer = {}
 
 -- Size: Participant Id Buyer
@@ -1491,12 +1596,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_buyer.dissect = func
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_buyer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.participant_id_buyer, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.participant_id_buyer, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id Seller
+-- ***********************************************************************
+-- Participant Id Seller: The Mpid of the seller, if public
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_seller = {}
 
 -- Size: Participant Id Seller
@@ -1514,12 +1621,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_seller.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.participant_id_seller.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.participant_id_seller, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.participant_id_seller, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Display price of the new order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.price = {}
 
 -- Size: Price
@@ -1546,12 +1655,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.price.dissect = function(buffer, of
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Notation
+-- ***********************************************************************
+-- Price Notation: Populated with M if price is monetary value
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation = {}
 
 -- Size: Price Notation
@@ -1576,12 +1687,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.dissect = function(b
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.price_notation, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Whether the execution should be reflected in statistics
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.printable = {}
 
 -- Size: Printable
@@ -1607,12 +1720,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.printable.dissect = function(buffer
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.printable.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.printable, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares in the order
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.quantity = {}
 
 -- Size: Quantity
@@ -1633,12 +1748,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.dissect = function(buffer,
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Halt reason code
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.reason = {}
 
 -- Size: Reason
@@ -1693,12 +1810,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.reason.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares representing a round lot
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1719,12 +1838,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.dissect = function(b
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1745,12 +1866,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.session = {}
 
 -- Size: Session
@@ -1784,12 +1907,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.session.dissect = function(buffer, 
 
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Stp Cancel Quantity
+-- ***********************************************************************
+-- Stp Cancel Quantity: Quantity deleted due to self trade prevention
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity = {}
 
 -- Size: Stp Cancel Quantity
@@ -1810,12 +1935,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.dissect = funct
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.stp_cancel_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.stp_cancel_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Human readable name of the security
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.symbol = {}
 
 -- Size: Symbol
@@ -1833,12 +1960,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol State
+-- ***********************************************************************
+-- Symbol State: Trading state of the order book
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state = {}
 
 -- Size: Symbol State
@@ -1872,12 +2001,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.dissect = function(buf
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.symbol_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.symbol_state, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since midnight
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp = {}
 
 -- Size: Timestamp
@@ -1922,12 +2053,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.dissect = function(buffer
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Number
+-- ***********************************************************************
+-- Tracking Number: Nasdaq Nordic internal tracking number
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number = {}
 
 -- Size: Tracking Number
@@ -1948,12 +2081,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.dissect = function(
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.tracking_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.tracking_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: The price at which the order execution occurred
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price = {}
 
 -- Size: Trade Price
@@ -1980,12 +2115,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.dissect = function(buff
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Where a non displayed order has been executed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type = {}
 
 -- Size: Trade Type
@@ -2011,12 +2148,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.dissect = function(buffe
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.trading_currency = {}
 
 -- Size: Trading Currency
@@ -2034,7 +2173,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trading_currency.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
@@ -2044,7 +2183,9 @@ end
 -- Dissect Nasdaq NordicEquities TotalView Itch 3.04.5
 -----------------------------------------------------------------------
 
--- Execution Summary Message
+-- ***********************************************************************
+-- Execution Summary Message: Summary information disseminated before the individual trades
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.execution_summary_message = {}
 
 -- Size: Execution Summary Message
@@ -2106,12 +2247,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.execution_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.execution_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.execution_summary_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.execution_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.execution_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2120,7 +2261,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.execution_summary_message.dissect =
   end
 end
 
--- Moii Message
+-- ***********************************************************************
+-- Moii Message: Auction on demand order imbalance indicator
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.moii_message = {}
 
 -- Size: Moii Message
@@ -2170,12 +2313,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.moii_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.moii_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.moii_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.moii_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.moii_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2184,7 +2327,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.moii_message.dissect = function(buf
   end
 end
 
--- Noii Message
+-- ***********************************************************************
+-- Noii Message: Net order imbalance indicator disseminated during a cross auction
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.noii_message = {}
 
 -- Size: Noii Message
@@ -2254,12 +2399,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.noii_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.noii_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.noii_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.noii_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.noii_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2268,7 +2413,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.noii_message.dissect = function(buf
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: An execution has been broken and cannot be reinstated
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2302,12 +2449,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2316,7 +2463,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.broken_trade_message.dissect = func
   end
 end
 
--- Cross Trade Message
+-- ***********************************************************************
+-- Cross Trade Message: The cross process has completed for a specific security
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_trade_message = {}
 
 -- Size: Cross Trade Message
@@ -2370,12 +2519,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_trade_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2384,7 +2533,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_trade_message.dissect = funct
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Execution details for a match involving non displayable order types
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_message = {}
 
 -- Size: Trade Message
@@ -2446,12 +2597,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2460,7 +2611,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trade_message.dissect = function(bu
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: An order on the book has been cancel replaced
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2506,12 +2659,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_replace_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2520,7 +2673,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_replace_message.dissect = fun
   end
 end
 
--- Order Book Flush Message
+-- ***********************************************************************
+-- Order Book Flush Message: An order book is flushed and all orders removed
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_flush_message = {}
 
 -- Size: Order Book Flush Message
@@ -2554,12 +2709,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_flush_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_flush_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_flush_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_flush_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_flush_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2568,7 +2723,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_flush_message.dissect = 
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: An order on the book being cancelled in full
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2602,12 +2759,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_delete_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2616,7 +2773,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_delete_message.dissect = func
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: An order on the book modified by a partial cancellation
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2654,12 +2813,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_cancel_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2668,7 +2827,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_cancel_message.dissect = func
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: An order executed at a price different to its display price
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2726,12 +2887,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2740,7 +2901,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_with_price_message.d
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent whenever an order on the book is executed in whole or in part
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2790,12 +2953,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_executed_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2804,7 +2967,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_executed_message.dissect = fu
   end
 end
 
--- Add Order Mpid Attribution Message
+-- ***********************************************************************
+-- Add Order Mpid Attribution Message: An order added to the book with Mpid attribution
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_mpid_attribution_message = {}
 
 -- Size: Add Order Mpid Attribution Message
@@ -2858,12 +3023,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_mpid_attribution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_order_mpid_attribution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_order_mpid_attribution_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_mpid_attribution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_mpid_attribution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2872,7 +3037,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_mpid_attribution_message.
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: An order added to the book without Mpid attribution
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2922,12 +3089,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_order_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2936,7 +3103,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.add_order_message.dissect = functio
   end
 end
 
--- Note Codes Bit Field 8
+-- ***********************************************************************
+-- Note Codes Bit Field 8: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8 = {}
 
 -- Size: Note Codes Bit Field 8
@@ -2957,7 +3126,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.bits = function(range, value, packet, parent)
 
   -- Reserved 18: 8 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 8
@@ -2966,7 +3135,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_8, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_8, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.bits(range, value, packet, element)
@@ -2975,7 +3144,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 7
+-- ***********************************************************************
+-- Note Codes Bit Field 7: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7 = {}
 
 -- Size: Note Codes Bit Field 7
@@ -2996,7 +3167,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.bits = function(range, value, packet, parent)
 
   -- Reserved 18: 8 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 7
@@ -3005,7 +3176,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_7, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_7, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.bits(range, value, packet, element)
@@ -3014,7 +3185,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 6
+-- ***********************************************************************
+-- Note Codes Bit Field 6: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6 = {}
 
 -- Size: Note Codes Bit Field 6
@@ -3035,7 +3208,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.bits = function(range, value, packet, parent)
 
   -- Reserved 18: 8 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_18, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 6
@@ -3044,7 +3217,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_6, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_6, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.bits(range, value, packet, element)
@@ -3053,7 +3226,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 5
+-- ***********************************************************************
+-- Note Codes Bit Field 5: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5 = {}
 
 -- Size: Note Codes Bit Field 5
@@ -3090,19 +3265,19 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.bits = function(range, value, packet, parent)
 
   -- Em Exceptional Circumstances Related To Market Maker: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.em_exceptional_circumstances_related_to_market_maker, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.em_exceptional_circumstances_related_to_market_maker, range, value)
 
   -- Un Underlying Not Quoted: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.un_underlying_not_quoted, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.un_underlying_not_quoted, range, value)
 
   -- Da Digital Asset: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.da_digital_asset, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.da_digital_asset, range, value)
 
   -- Kn Knock Out Buy Back Into Next Trading Day: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.kn_knock_out_buy_back_into_next_trading_day, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.kn_knock_out_buy_back_into_next_trading_day, range, value)
 
   -- Reserved 58: 4 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_58, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_58, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 5
@@ -3111,7 +3286,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_5, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_5, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.bits(range, value, packet, element)
@@ -3120,7 +3295,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 4
+-- ***********************************************************************
+-- Note Codes Bit Field 4: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4 = {}
 
 -- Size: Note Codes Bit Field 4
@@ -3161,25 +3338,25 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.bits = function(range, value, packet, parent)
 
   -- Bb Buy Back: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.bb_buy_back, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.bb_buy_back, range, value)
 
   -- Reserved 23: 2 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_23, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_23, range, value)
 
   -- Ce Capped By Esma: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ce_capped_by_esma, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ce_capped_by_esma, range, value)
 
   -- Reserved 5: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_5, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.reserved_5, range, value)
 
   -- Pd Price Discrepancy Historical Average Share Classes: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.pd_price_discrepancy_historical_average_share_classes, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.pd_price_discrepancy_historical_average_share_classes, range, value)
 
   -- Sm Stressed Market: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sm_stressed_market, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sm_stressed_market, range, value)
 
   -- Ew Market Wide Exceptional Circumstance: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ew_market_wide_exceptional_circumstance, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ew_market_wide_exceptional_circumstance, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 4
@@ -3188,7 +3365,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_4, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_4, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.bits(range, value, packet, element)
@@ -3197,7 +3374,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 3
+-- ***********************************************************************
+-- Note Codes Bit Field 3: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3 = {}
 
 -- Size: Note Codes Bit Field 3
@@ -3250,28 +3429,28 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.bits = function(range, value, packet, parent)
 
   -- Ss Excluding Comb Split Redemption Share: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ss_excluding_comb_split_redemption_share, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ss_excluding_comb_split_redemption_share, range, value)
 
   -- Fn First North Company: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.fn_first_north_company, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.fn_first_north_company, range, value)
 
   -- Ob Observation Status: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ob_observation_status, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ob_observation_status, range, value)
 
   -- Xd Excluding Dividend: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.xd_excluding_dividend, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.xd_excluding_dividend, range, value)
 
   -- Fe Foreign Non Eueea Entity: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.fe_foreign_non_eueea_entity, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.fe_foreign_non_eueea_entity, range, value)
 
   -- So Sold Out Buy Back: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.so_sold_out_buy_back, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.so_sold_out_buy_back, range, value)
 
   -- Sk Soft Knock: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sk_soft_knock, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sk_soft_knock, range, value)
 
   -- Kb Knock Out Buy Back: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.kb_knock_out_buy_back, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.kb_knock_out_buy_back, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 3
@@ -3280,7 +3459,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_3, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_3, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.bits(range, value, packet, element)
@@ -3289,7 +3468,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 2
+-- ***********************************************************************
+-- Note Codes Bit Field 2: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2 = {}
 
 -- Size: Note Codes Bit Field 2
@@ -3342,28 +3523,28 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.bits = function(range, value, packet, parent)
 
   -- Br Company Bankruptcy: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.br_company_bankruptcy, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.br_company_bankruptcy, range, value)
 
   -- Su Suspension: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.su_suspension, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.su_suspension, range, value)
 
   -- Rl Removal From Listing In Process: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.rl_removal_from_listing_in_process, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.rl_removal_from_listing_in_process, range, value)
 
   -- Sl Other Surveillance List Reason: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sl_other_surveillance_list_reason, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sl_other_surveillance_list_reason, range, value)
 
   -- To A Significant Reverse Takeover Pending: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.to_a_significant_reverse_takeover_pending, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.to_a_significant_reverse_takeover_pending, range, value)
 
   -- Cs Cent Shares: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cs_cent_shares, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cs_cent_shares, range, value)
 
   -- Rs Reversed Split: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.rs_reversed_split, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.rs_reversed_split, range, value)
 
   -- Bs Excluding Comb Bonus Split: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.bs_excluding_comb_bonus_split, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.bs_excluding_comb_bonus_split, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 2
@@ -3372,7 +3553,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_2, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_2, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.bits(range, value, packet, element)
@@ -3381,7 +3562,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.dissect = fu
   return offset + size, value
 end
 
--- Note Codes Bit Field 1
+-- ***********************************************************************
+-- Note Codes Bit Field 1: Note codes, logical Or is used to identify multiple note codes
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1 = {}
 
 -- Size: Note Codes Bit Field 1
@@ -3434,28 +3617,28 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.bits = function(range, value, packet, parent)
 
   -- Nm New Market Company: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.nm_new_market_company, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.nm_new_market_company, range, value)
 
   -- Xr Excluding Participating In Rights: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.xr_excluding_participating_in_rights, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.xr_excluding_participating_in_rights, range, value)
 
   -- Sp Excluding Participating In Split: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sp_excluding_participating_in_split, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sp_excluding_participating_in_split, range, value)
 
   -- Po Company Subject To Public Offer: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.po_company_subject_to_public_offer, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.po_company_subject_to_public_offer, range, value)
 
   -- Ud Under Drawing: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ud_under_drawing, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ud_under_drawing, range, value)
 
   -- Sr Excluding Comb Split And Issue Rights: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sr_excluding_comb_split_and_issue_rights, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sr_excluding_comb_split_and_issue_rights, range, value)
 
   -- Ul Un Listed: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ul_un_listed, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.ul_un_listed, range, value)
 
   -- Wi When Issued: 1 Bit
-  parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.wi_when_issued, range, value)
+  tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.wi_when_issued, range, value)
 end
 
 -- Dissect: Note Codes Bit Field 1
@@ -3464,7 +3647,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.dissect = fu
   local range = buffer(offset, size)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_1, range, display)
+  local element = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_1, range, display)
 
   if show.structs then
     nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.bits(range, value, packet, element)
@@ -3473,7 +3656,10 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.dissect = fu
   return offset + size, value
 end
 
--- Order Book Directory Message
+-- ***********************************************************************
+-- Order Book Directory Message: Disseminated for all active order books at the start of each
+-- trading day
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_directory_message = {}
 
 -- Size: Order Book Directory Message
@@ -3595,12 +3781,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_directory_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3609,7 +3795,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_directory_message.dissec
   end
 end
 
--- Order Book Trading Action Message
+-- ***********************************************************************
+-- Order Book Trading Action Message: Indicates the current trading status of a security
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_trading_action_message = {}
 
 -- Size: Order Book Trading Action Message
@@ -3655,12 +3843,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3669,7 +3857,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_book_trading_action_message.d
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signals a market or data feed handler event
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.system_event_message = {}
 
 -- Size: System Event Message
@@ -3703,12 +3893,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3717,7 +3907,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.system_event_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.payload = {}
 
 -- Dispatch: Payload
@@ -3751,7 +3943,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.payload.dissect = function(buffer, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_header = {}
 
 -- Size: Message Header
@@ -3781,12 +3975,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3795,7 +3989,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_header.dissect = function(b
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.message = {}
 
 -- Read runtime size of: Message
@@ -3819,14 +4015,14 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message.fields = function(buffer, o
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nordicequities_totalview_itch_v3_04_5.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_sequence_number, UInt64.new(nasdaq_nordicequities_totalview_itch_v3_04_5.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_sequence_number, UInt64.new(nasdaq_nordicequities_totalview_itch_v3_04_5.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3848,11 +4044,11 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message, buffer(offset, 0))
     local current = nasdaq_nordicequities_totalview_itch_v3_04_5.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3863,7 +4059,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message.dissect = function(buffer, 
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.end_of_session = {}
 
 -- Display: End Of Session
@@ -3880,7 +4078,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.end_of_session.dissect = function(b
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3897,7 +4097,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.heartbeat.dissect = function(buffer
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.messages = {}
 
 -- Dispatch: Messages
@@ -3927,7 +4129,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.messages.dissect = function(buffer,
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.packet_header = {}
 
 -- Size: Packet Header
@@ -3964,12 +4168,12 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nordicequities_totalview_itch_v3_04_5.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nordicequities_totalview_itch_v3_04_5.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3978,7 +4182,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.packet_header.dissect = function(bu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nordicequities_totalview_itch_v3_04_5.packet = {}
 
 -- Verify required size of Udp packet
@@ -4017,7 +4223,7 @@ function omi_nasdaq_nordicequities_totalview_itch_v3_04_5.dissector(buffer, pack
   packet.cols.protocol = omi_nasdaq_nordicequities_totalview_itch_v3_04_5.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5, buffer(), omi_nasdaq_nordicequities_totalview_itch_v3_04_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nordicequities_totalview_itch_v3_04_5, buffer(), omi_nasdaq_nordicequities_totalview_itch_v3_04_5.description, "("..buffer:len().." Bytes)")
   return nasdaq_nordicequities_totalview_itch_v3_04_5.packet.dissect(buffer, packet, protocol)
 end
 

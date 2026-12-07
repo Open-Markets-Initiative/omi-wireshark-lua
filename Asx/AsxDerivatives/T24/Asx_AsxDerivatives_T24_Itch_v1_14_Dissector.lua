@@ -264,6 +264,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -313,7 +327,10 @@ end
 -- Asx AsxDerivatives T24 Itch 1.14 Fields
 -----------------------------------------------------------------------
 
--- Activated
+-- ***********************************************************************
+-- Activated: For single session options only, “Y” indicates strike is active or is activated, “N”
+-- indicates strike is inactive or is deactivated.
+
 asx_asxderivatives_t24_itch_v1_14.activated = {}
 
 -- Size: Activated
@@ -339,12 +356,14 @@ asx_asxderivatives_t24_itch_v1_14.activated.dissect = function(buffer, offset, p
   local value = asx_asxderivatives_t24_itch_v1_14.activated.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.activated.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.activated, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.activated, range, value, display)
 
   return offset + length, value
 end
 
--- Aot Lower Price
+-- ***********************************************************************
+-- Aot Lower Price: Lower range of the AOT.
+
 asx_asxderivatives_t24_itch_v1_14.aot_lower_price = {}
 
 -- Size: Aot Lower Price
@@ -365,12 +384,14 @@ asx_asxderivatives_t24_itch_v1_14.aot_lower_price.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.aot_lower_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.aot_lower_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_lower_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_lower_price, range, value, display)
 
   return offset + length, value
 end
 
--- Aot Price
+-- ***********************************************************************
+-- Aot Price: Anomalous Order Threshold price (AOT).
+
 asx_asxderivatives_t24_itch_v1_14.aot_price = {}
 
 -- Size: Aot Price
@@ -391,12 +412,14 @@ asx_asxderivatives_t24_itch_v1_14.aot_price.dissect = function(buffer, offset, p
   local value = asx_asxderivatives_t24_itch_v1_14.aot_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.aot_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_price, range, value, display)
 
   return offset + length, value
 end
 
--- Aot Upper Price
+-- ***********************************************************************
+-- Aot Upper Price: Upper range of the AOT.
+
 asx_asxderivatives_t24_itch_v1_14.aot_upper_price = {}
 
 -- Size: Aot Upper Price
@@ -417,12 +440,14 @@ asx_asxderivatives_t24_itch_v1_14.aot_upper_price.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.aot_upper_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.aot_upper_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_upper_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_upper_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Price
+-- ***********************************************************************
+-- Best Ask Price: Best Ask Price.
+
 asx_asxderivatives_t24_itch_v1_14.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -443,12 +468,14 @@ asx_asxderivatives_t24_itch_v1_14.best_ask_price.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.best_ask_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Quantity
+-- ***********************************************************************
+-- Best Ask Quantity: Best Ask Volume.
+
 asx_asxderivatives_t24_itch_v1_14.best_ask_quantity = {}
 
 -- Size: Best Ask Quantity
@@ -469,12 +496,14 @@ asx_asxderivatives_t24_itch_v1_14.best_ask_quantity.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.best_ask_quantity.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Price
+-- ***********************************************************************
+-- Best Bid Price: Best Bid Price.
+
 asx_asxderivatives_t24_itch_v1_14.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -495,12 +524,14 @@ asx_asxderivatives_t24_itch_v1_14.best_bid_price.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.best_bid_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Quantity
+-- ***********************************************************************
+-- Best Bid Quantity: Best Bid Volume.
+
 asx_asxderivatives_t24_itch_v1_14.best_bid_quantity = {}
 
 -- Size: Best Bid Quantity
@@ -521,12 +552,14 @@ asx_asxderivatives_t24_itch_v1_14.best_bid_quantity.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.best_bid_quantity.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buyer Contract Number
+-- ***********************************************************************
+-- Buyer Contract Number: Buyer Contract Number Field Element Identifier.
+
 asx_asxderivatives_t24_itch_v1_14.buyer_contract_number = {}
 
 -- Size: Buyer Contract Number
@@ -547,12 +580,14 @@ asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.dissect = function(buffe
   local value = asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buyer Order Number
+-- ***********************************************************************
+-- Buyer Order Number: Buyer’s Reference number of order.
+
 asx_asxderivatives_t24_itch_v1_14.buyer_order_number = {}
 
 -- Size: Buyer Order Number
@@ -573,12 +608,15 @@ asx_asxderivatives_t24_itch_v1_14.buyer_order_number.dissect = function(buffer, 
   local value = asx_asxderivatives_t24_itch_v1_14.buyer_order_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.buyer_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_order_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buyer Quantity Remaining
+-- ***********************************************************************
+-- Buyer Quantity Remaining: Volume remaining on Order after matching, if 0 order has traded out and
+-- should be deleted.
+
 asx_asxderivatives_t24_itch_v1_14.buyer_quantity_remaining = {}
 
 -- Size: Buyer Quantity Remaining
@@ -599,12 +637,14 @@ asx_asxderivatives_t24_itch_v1_14.buyer_quantity_remaining.dissect = function(bu
   local value = asx_asxderivatives_t24_itch_v1_14.buyer_quantity_remaining.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.buyer_quantity_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_quantity_remaining, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_quantity_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Order Number
+-- ***********************************************************************
+-- Buying Order Number: Buyer’s Reference number of order.
+
 asx_asxderivatives_t24_itch_v1_14.buying_order_number = {}
 
 -- Size: Buying Order Number
@@ -625,12 +665,14 @@ asx_asxderivatives_t24_itch_v1_14.buying_order_number.dissect = function(buffer,
   local value = asx_asxderivatives_t24_itch_v1_14.buying_order_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.buying_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buying_order_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.buying_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Number
+-- ***********************************************************************
+-- Contract Number: Contract Number Field Element Identifier
+
 asx_asxderivatives_t24_itch_v1_14.contract_number = {}
 
 -- Size: Contract Number
@@ -648,7 +690,7 @@ asx_asxderivatives_t24_itch_v1_14.contract_number.lookup = function(buffer, offs
 
   if not show.records then
     asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.current = nil
-    parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
+    tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
 
     return offset + length, value
   end
@@ -664,12 +706,12 @@ asx_asxderivatives_t24_itch_v1_14.contract_number.lookup = function(buffer, offs
   -- A key with no record clears the last one, so nothing reads another key's values
   asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.current = record
 
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
 
   if record ~= nil then
     if record.price_decimal_position ~= nil then
-      local entry_price_decimal_position = field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price_decimal_position, record.price_decimal_position)
-      entry_price_decimal_position:set_generated()
+      local entry_price_decimal_position = tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.price_decimal_position, record.price_decimal_position)
+      tree.set_generated(entry_price_decimal_position)
     end
   end
 
@@ -688,12 +730,14 @@ asx_asxderivatives_t24_itch_v1_14.contract_number.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Type
+-- ***********************************************************************
+-- Contract Type: Indicates the type of contract.
+
 asx_asxderivatives_t24_itch_v1_14.contract_type = {}
 
 -- Size: Contract Type
@@ -724,12 +768,15 @@ asx_asxderivatives_t24_itch_v1_14.contract_type.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.contract_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.contract_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_type, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Rate
+-- ***********************************************************************
+-- Coupon Rate: Implied 2 decimal value indicating the coupon rate for bonds, e.g. 1234=12.34%,
+-- Financial Type is “X” only
+
 asx_asxderivatives_t24_itch_v1_14.coupon_rate = {}
 
 -- Size: Coupon Rate
@@ -756,12 +803,14 @@ asx_asxderivatives_t24_itch_v1_14.coupon_rate.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.coupon_rate.translate(raw)
   local display = asx_asxderivatives_t24_itch_v1_14.coupon_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.coupon_rate, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.coupon_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Volume
+-- ***********************************************************************
+-- Cumulative Volume: Volume traded or cleared for the specified VOI trade date.
+
 asx_asxderivatives_t24_itch_v1_14.cumulative_volume = {}
 
 -- Size: Cumulative Volume
@@ -782,12 +831,14 @@ asx_asxderivatives_t24_itch_v1_14.cumulative_volume.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.cumulative_volume.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.cumulative_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.cumulative_volume, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.cumulative_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency of contract
+
 asx_asxderivatives_t24_itch_v1_14.currency = {}
 
 -- Size: Currency
@@ -805,12 +856,14 @@ asx_asxderivatives_t24_itch_v1_14.currency.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_t24_itch_v1_14.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.currency, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Custom Market Order Number
+-- ***********************************************************************
+-- Custom Market Order Number: Custom Market Order Reference number of order.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_number = {}
 
 -- Size: Custom Market Order Number
@@ -831,12 +884,15 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_order_number.dissect = function(
   local value = asx_asxderivatives_t24_itch_v1_14.custom_market_order_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.custom_market_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Custom Market Quantity Remaining
+-- ***********************************************************************
+-- Custom Market Quantity Remaining: Volume remaining on custom market order after matching. If
+-- zero, custom market order has traded out and should be deleted.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_quantity_remaining = {}
 
 -- Size: Custom Market Quantity Remaining
@@ -857,12 +913,14 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_quantity_remaining.dissect = fun
   local value = asx_asxderivatives_t24_itch_v1_14.custom_market_quantity_remaining.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.custom_market_quantity_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_quantity_remaining, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_quantity_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: Price at which matching will occur.
+
 asx_asxderivatives_t24_itch_v1_14.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -883,12 +941,14 @@ asx_asxderivatives_t24_itch_v1_14.equilibrium_price.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.equilibrium_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Etr Lower Price
+-- ***********************************************************************
+-- Etr Lower Price: Lower range of the ETR.
+
 asx_asxderivatives_t24_itch_v1_14.etr_lower_price = {}
 
 -- Size: Etr Lower Price
@@ -909,12 +969,14 @@ asx_asxderivatives_t24_itch_v1_14.etr_lower_price.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.etr_lower_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.etr_lower_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_lower_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_lower_price, range, value, display)
 
   return offset + length, value
 end
 
--- Etr Price
+-- ***********************************************************************
+-- Etr Price: Extreme Trade Range price (ETR); if zero, MIR is not enforced.
+
 asx_asxderivatives_t24_itch_v1_14.etr_price = {}
 
 -- Size: Etr Price
@@ -935,12 +997,14 @@ asx_asxderivatives_t24_itch_v1_14.etr_price.dissect = function(buffer, offset, p
   local value = asx_asxderivatives_t24_itch_v1_14.etr_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.etr_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_price, range, value, display)
 
   return offset + length, value
 end
 
--- Etr Upper Price
+-- ***********************************************************************
+-- Etr Upper Price: Upper range of the ETR.
+
 asx_asxderivatives_t24_itch_v1_14.etr_upper_price = {}
 
 -- Size: Etr Upper Price
@@ -961,12 +1025,14 @@ asx_asxderivatives_t24_itch_v1_14.etr_upper_price.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.etr_upper_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.etr_upper_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_upper_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_upper_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Code Explanation below
+
 asx_asxderivatives_t24_itch_v1_14.event_code = {}
 
 -- Size: Event Code
@@ -995,12 +1061,14 @@ asx_asxderivatives_t24_itch_v1_14.event_code.dissect = function(buffer, offset, 
   local value = asx_asxderivatives_t24_itch_v1_14.event_code.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.event_code, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange
+-- ***********************************************************************
+-- Exchange: Denotes the exchange identifier of the contract
+
 asx_asxderivatives_t24_itch_v1_14.exchange = {}
 
 -- Size: Exchange
@@ -1018,12 +1086,14 @@ asx_asxderivatives_t24_itch_v1_14.exchange.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_t24_itch_v1_14.exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.exchange, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Volume traded.
+
 asx_asxderivatives_t24_itch_v1_14.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -1044,12 +1114,14 @@ asx_asxderivatives_t24_itch_v1_14.executed_quantity.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.executed_quantity.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Month
+-- ***********************************************************************
+-- Expiry Month: Month of expiry for Contract Types, zero otherwise
+
 asx_asxderivatives_t24_itch_v1_14.expiry_month = {}
 
 -- Size: Expiry Month
@@ -1070,12 +1142,14 @@ asx_asxderivatives_t24_itch_v1_14.expiry_month.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.expiry_month.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.expiry_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.expiry_month, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.expiry_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Year
+-- ***********************************************************************
+-- Expiry Year: Year of expiry (YYYY) for Contract Type “F”, zero otherwise
+
 asx_asxderivatives_t24_itch_v1_14.expiry_year = {}
 
 -- Size: Expiry Year
@@ -1096,12 +1170,14 @@ asx_asxderivatives_t24_itch_v1_14.expiry_year.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.expiry_year.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.expiry_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.expiry_year, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.expiry_year, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Type
+-- ***********************************************************************
+-- Financial Type: Indicates the how to valuate a contract.
+
 asx_asxderivatives_t24_itch_v1_14.financial_type = {}
 
 -- Size: Financial Type
@@ -1130,12 +1206,15 @@ asx_asxderivatives_t24_itch_v1_14.financial_type.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.financial_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.financial_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.financial_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.financial_type, range, value, display)
 
   return offset + length, value
 end
 
--- First Leg Contract Number
+-- ***********************************************************************
+-- First Leg Contract Number: Underlying Contract Number Field Element Identifier of the first
+-- contract leg.
+
 asx_asxderivatives_t24_itch_v1_14.first_leg_contract_number = {}
 
 -- Size: First Leg Contract Number
@@ -1156,12 +1235,14 @@ asx_asxderivatives_t24_itch_v1_14.first_leg_contract_number.dissect = function(b
   local value = asx_asxderivatives_t24_itch_v1_14.first_leg_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.first_leg_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.first_leg_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.first_leg_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Trade
+-- ***********************************************************************
+-- Highest Trade: Highest Traded Price.
+
 asx_asxderivatives_t24_itch_v1_14.highest_trade = {}
 
 -- Size: Highest Trade
@@ -1182,12 +1263,14 @@ asx_asxderivatives_t24_itch_v1_14.highest_trade.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.highest_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.highest_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_trade, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: Denotes the instrument identifier of the contract
+
 asx_asxderivatives_t24_itch_v1_14.instrument = {}
 
 -- Size: Instrument
@@ -1205,12 +1288,14 @@ asx_asxderivatives_t24_itch_v1_14.instrument.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_t24_itch_v1_14.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.instrument, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade
+-- ***********************************************************************
+-- Last Trade: Last Traded Price.
+
 asx_asxderivatives_t24_itch_v1_14.last_trade = {}
 
 -- Size: Last Trade
@@ -1231,12 +1316,16 @@ asx_asxderivatives_t24_itch_v1_14.last_trade.dissect = function(buffer, offset, 
   local value = asx_asxderivatives_t24_itch_v1_14.last_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.last_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trade, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trading Date
+-- ***********************************************************************
+-- Last Trading Date: Last Trading Date and Time. Applicable to Contract Types “F” only, zero
+-- otherwise. Note where the time is defined, it is local time AEST or ADST depending if the expiry
+-- date is during AEST or ADST.
+
 asx_asxderivatives_t24_itch_v1_14.last_trading_date = {}
 
 -- Size: Last Trading Date
@@ -1260,12 +1349,14 @@ asx_asxderivatives_t24_itch_v1_14.last_trading_date.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.last_trading_date.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.last_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trading_date, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Volume
+-- ***********************************************************************
+-- Last Volume: Last Traded Volume.
+
 asx_asxderivatives_t24_itch_v1_14.last_volume = {}
 
 -- Size: Last Volume
@@ -1286,12 +1377,14 @@ asx_asxderivatives_t24_itch_v1_14.last_volume.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.last_volume.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.last_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_volume, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Legs
+-- ***********************************************************************
+-- Legs: Number of legs.
+
 asx_asxderivatives_t24_itch_v1_14.legs = {}
 
 -- Size: Legs
@@ -1312,12 +1405,14 @@ asx_asxderivatives_t24_itch_v1_14.legs.dissect = function(buffer, offset, packet
   local value = asx_asxderivatives_t24_itch_v1_14.legs.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.legs, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.legs, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Or Face Value
+-- ***********************************************************************
+-- Lot Size Or Face Value: Size of each lot or face value of each lot
+
 asx_asxderivatives_t24_itch_v1_14.lot_size_or_face_value = {}
 
 -- Size: Lot Size Or Face Value
@@ -1338,12 +1433,14 @@ asx_asxderivatives_t24_itch_v1_14.lot_size_or_face_value.dissect = function(buff
   local value = asx_asxderivatives_t24_itch_v1_14.lot_size_or_face_value.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.lot_size_or_face_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.lot_size_or_face_value, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.lot_size_or_face_value, range, value, display)
 
   return offset + length, value
 end
 
--- Lowest Trade
+-- ***********************************************************************
+-- Lowest Trade: Lowest Traded Price.
+
 asx_asxderivatives_t24_itch_v1_14.lowest_trade = {}
 
 -- Size: Lowest Trade
@@ -1364,12 +1461,14 @@ asx_asxderivatives_t24_itch_v1_14.lowest_trade.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.lowest_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.lowest_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_trade, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Deal Number.
+
 asx_asxderivatives_t24_itch_v1_14.match_number = {}
 
 -- Size: Match Number
@@ -1390,12 +1489,15 @@ asx_asxderivatives_t24_itch_v1_14.match_number.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.match_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.match_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Value
+-- ***********************************************************************
+-- Maturity Value: Number of days or years to maturity for bills or bonds, Financial Type is “X” or
+-- “B”
+
 asx_asxderivatives_t24_itch_v1_14.maturity_value = {}
 
 -- Size: Maturity Value
@@ -1416,12 +1518,14 @@ asx_asxderivatives_t24_itch_v1_14.maturity_value.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.maturity_value.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.maturity_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.maturity_value, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.maturity_value, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 asx_asxderivatives_t24_itch_v1_14.message_count = {}
 
 -- Size: Message Count
@@ -1442,12 +1546,14 @@ asx_asxderivatives_t24_itch_v1_14.message_count.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.message_count.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_count, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 asx_asxderivatives_t24_itch_v1_14.message_length = {}
 
 -- Size: Message Length
@@ -1468,12 +1574,14 @@ asx_asxderivatives_t24_itch_v1_14.message_length.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.message_length.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_length, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 asx_asxderivatives_t24_itch_v1_14.message_type = {}
 
 -- Size: Message Type
@@ -1527,12 +1635,14 @@ asx_asxderivatives_t24_itch_v1_14.message_type.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.message_type.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp.
+
 asx_asxderivatives_t24_itch_v1_14.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1553,12 +1663,14 @@ asx_asxderivatives_t24_itch_v1_14.nanoseconds.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.nanoseconds.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Number of open contracts at end of day for the specified VOI trade date.
+
 asx_asxderivatives_t24_itch_v1_14.open_interest = {}
 
 -- Size: Open Interest
@@ -1579,12 +1691,14 @@ asx_asxderivatives_t24_itch_v1_14.open_interest.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.open_interest.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.open_interest, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Trade
+-- ***********************************************************************
+-- Opening Trade: Opening Traded Price.
+
 asx_asxderivatives_t24_itch_v1_14.opening_trade = {}
 
 -- Size: Opening Trade
@@ -1605,12 +1719,14 @@ asx_asxderivatives_t24_itch_v1_14.opening_trade.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.opening_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.opening_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Indicates the type of option “P” – Put Option or “C” – Call Option.
+
 asx_asxderivatives_t24_itch_v1_14.option_type = {}
 
 -- Size: Option Type
@@ -1636,12 +1752,14 @@ asx_asxderivatives_t24_itch_v1_14.option_type.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.option_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.option_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Priority
+-- ***********************************************************************
+-- Order Book Priority: Time priority within the order book.
+
 asx_asxderivatives_t24_itch_v1_14.order_book_priority = {}
 
 -- Size: Order Book Priority
@@ -1662,12 +1780,14 @@ asx_asxderivatives_t24_itch_v1_14.order_book_priority.dissect = function(buffer,
   local value = asx_asxderivatives_t24_itch_v1_14.order_book_priority.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.order_book_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_book_priority, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_book_priority, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Order number assigned by Matching Engine.
+
 asx_asxderivatives_t24_itch_v1_14.order_number = {}
 
 -- Size: Order Number
@@ -1688,12 +1808,14 @@ asx_asxderivatives_t24_itch_v1_14.order_number.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.order_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Payments Per Year
+-- ***********************************************************************
+-- Payments Per Year: Number payments per year for bonds, Financial Type is “X” only
+
 asx_asxderivatives_t24_itch_v1_14.payments_per_year = {}
 
 -- Size: Payments Per Year
@@ -1714,12 +1836,14 @@ asx_asxderivatives_t24_itch_v1_14.payments_per_year.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.payments_per_year.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.payments_per_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.payments_per_year, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.payments_per_year, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order.
+
 asx_asxderivatives_t24_itch_v1_14.price = {}
 
 -- Size: Price
@@ -1740,12 +1864,14 @@ asx_asxderivatives_t24_itch_v1_14.price.dissect = function(buffer, offset, packe
   local value = asx_asxderivatives_t24_itch_v1_14.price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimal Position
+-- ***********************************************************************
+-- Price Decimal Position: Position of the decimal point in the price
+
 asx_asxderivatives_t24_itch_v1_14.price_decimal_position = {}
 
 -- Size: Price Decimal Position
@@ -1777,12 +1903,14 @@ asx_asxderivatives_t24_itch_v1_14.price_decimal_position.dissect = function(buff
   local value = asx_asxderivatives_t24_itch_v1_14.price_decimal_position.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.price_decimal_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price_decimal_position, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.price_decimal_position, range, value, display)
 
   return offset + length, value
 end
 
--- Price Fractional Denominator
+-- ***********************************************************************
+-- Price Fractional Denominator: Denominator of the fractional part
+
 asx_asxderivatives_t24_itch_v1_14.price_fractional_denominator = {}
 
 -- Size: Price Fractional Denominator
@@ -1803,12 +1931,14 @@ asx_asxderivatives_t24_itch_v1_14.price_fractional_denominator.dissect = functio
   local value = asx_asxderivatives_t24_itch_v1_14.price_fractional_denominator.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.price_fractional_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price_fractional_denominator, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.price_fractional_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Price Minimum Tick
+-- ***********************************************************************
+-- Price Minimum Tick: Minimum tick size
+
 asx_asxderivatives_t24_itch_v1_14.price_minimum_tick = {}
 
 -- Size: Price Minimum Tick
@@ -1829,12 +1959,14 @@ asx_asxderivatives_t24_itch_v1_14.price_minimum_tick.dissect = function(buffer, 
   local value = asx_asxderivatives_t24_itch_v1_14.price_minimum_tick.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.price_minimum_tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price_minimum_tick, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.price_minimum_tick, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Ratio
+-- ***********************************************************************
+-- Primary Ratio: Ratio of the first contract leg.
+
 asx_asxderivatives_t24_itch_v1_14.primary_ratio = {}
 
 -- Size: Primary Ratio
@@ -1855,12 +1987,15 @@ asx_asxderivatives_t24_itch_v1_14.primary_ratio.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.primary_ratio.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.primary_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.primary_ratio, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.primary_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected on time and sale displays: “N” =
+-- non-printable or “Y” = printable.
+
 asx_asxderivatives_t24_itch_v1_14.printable = {}
 
 -- Size: Printable
@@ -1886,12 +2021,14 @@ asx_asxderivatives_t24_itch_v1_14.printable.dissect = function(buffer, offset, p
   local value = asx_asxderivatives_t24_itch_v1_14.printable.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.printable, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Prior Day Settlement
+-- ***********************************************************************
+-- Prior Day Settlement: Prior Day Settlement price
+
 asx_asxderivatives_t24_itch_v1_14.prior_day_settlement = {}
 
 -- Size: Prior Day Settlement
@@ -1912,12 +2049,14 @@ asx_asxderivatives_t24_itch_v1_14.prior_day_settlement.dissect = function(buffer
   local value = asx_asxderivatives_t24_itch_v1_14.prior_day_settlement.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.prior_day_settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.prior_day_settlement, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.prior_day_settlement, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: T24 identifies the ASX Trade24 Trading System
+
 asx_asxderivatives_t24_itch_v1_14.protocol_version = {}
 
 -- Size: Protocol Version
@@ -1938,12 +2077,14 @@ asx_asxderivatives_t24_itch_v1_14.protocol_version.dissect = function(buffer, of
   local value = asx_asxderivatives_t24_itch_v1_14.protocol_version.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of lots added to the book (all volume is visible).
+
 asx_asxderivatives_t24_itch_v1_14.quantity = {}
 
 -- Size: Quantity
@@ -1964,12 +2105,15 @@ asx_asxderivatives_t24_itch_v1_14.quantity.dissect = function(buffer, offset, pa
   local value = asx_asxderivatives_t24_itch_v1_14.quantity.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.quantity, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Remaining
+-- ***********************************************************************
+-- Quantity Remaining: Volume remaining on Order after matching, if 0, order has traded out and
+-- should be deleted.
+
 asx_asxderivatives_t24_itch_v1_14.quantity_remaining = {}
 
 -- Size: Quantity Remaining
@@ -1990,12 +2134,14 @@ asx_asxderivatives_t24_itch_v1_14.quantity_remaining.dissect = function(buffer, 
   local value = asx_asxderivatives_t24_itch_v1_14.quantity_remaining.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.quantity_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.quantity_remaining, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.quantity_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Ratio
+-- ***********************************************************************
+-- Ratio: Volume Ratio of this leg.
+
 asx_asxderivatives_t24_itch_v1_14.ratio = {}
 
 -- Size: Ratio
@@ -2016,12 +2162,15 @@ asx_asxderivatives_t24_itch_v1_14.ratio.dissect = function(buffer, offset, packe
   local value = asx_asxderivatives_t24_itch_v1_14.ratio.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.ratio, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Second message will be disseminated for every second change where there is at least one
+-- payload message
+
 asx_asxderivatives_t24_itch_v1_14.second = {}
 
 -- Size: Second
@@ -2038,8 +2187,8 @@ asx_asxderivatives_t24_itch_v1_14.second.generated = function(value, range, pack
   -- The preference picks the field declared in its time base
   local field = omi_asx_asxderivatives_t24_itch_v1_14.fields.second
   if asx_asxderivatives_t24_itch_v1_14.timestamp_format == 3 then field = omi_asx_asxderivatives_t24_itch_v1_14.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -2054,12 +2203,15 @@ asx_asxderivatives_t24_itch_v1_14.second.dissect = function(buffer, offset, pack
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Second Leg Contract Number
+-- ***********************************************************************
+-- Second Leg Contract Number: Underlying Contract Number Field Element Identifier of the second
+-- contract leg.
+
 asx_asxderivatives_t24_itch_v1_14.second_leg_contract_number = {}
 
 -- Size: Second Leg Contract Number
@@ -2080,12 +2232,14 @@ asx_asxderivatives_t24_itch_v1_14.second_leg_contract_number.dissect = function(
   local value = asx_asxderivatives_t24_itch_v1_14.second_leg_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.second_leg_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.second_leg_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.second_leg_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Ratio
+-- ***********************************************************************
+-- Secondary Ratio: Ratio of the second contract leg.
+
 asx_asxderivatives_t24_itch_v1_14.secondary_ratio = {}
 
 -- Size: Secondary Ratio
@@ -2106,12 +2260,14 @@ asx_asxderivatives_t24_itch_v1_14.secondary_ratio.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.secondary_ratio.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.secondary_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.secondary_ratio, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.secondary_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Seller Contract Number
+-- ***********************************************************************
+-- Seller Contract Number: Seller’s Contract Number Field Element Identifier.
+
 asx_asxderivatives_t24_itch_v1_14.seller_contract_number = {}
 
 -- Size: Seller Contract Number
@@ -2132,12 +2288,15 @@ asx_asxderivatives_t24_itch_v1_14.seller_contract_number.dissect = function(buff
   local value = asx_asxderivatives_t24_itch_v1_14.seller_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.seller_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.seller_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.seller_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Seller Quantity Remaining
+-- ***********************************************************************
+-- Seller Quantity Remaining: Volume remaining on Order after matching, if 0 order has traded out
+-- and should be deleted.
+
 asx_asxderivatives_t24_itch_v1_14.seller_quantity_remaining = {}
 
 -- Size: Seller Quantity Remaining
@@ -2158,12 +2317,14 @@ asx_asxderivatives_t24_itch_v1_14.seller_quantity_remaining.dissect = function(b
   local value = asx_asxderivatives_t24_itch_v1_14.seller_quantity_remaining.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.seller_quantity_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.seller_quantity_remaining, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.seller_quantity_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Selling Order Number
+-- ***********************************************************************
+-- Selling Order Number: Seller's Reference number of order.
+
 asx_asxderivatives_t24_itch_v1_14.selling_order_number = {}
 
 -- Size: Selling Order Number
@@ -2184,12 +2345,14 @@ asx_asxderivatives_t24_itch_v1_14.selling_order_number.dissect = function(buffer
   local value = asx_asxderivatives_t24_itch_v1_14.selling_order_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.selling_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.selling_order_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.selling_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 asx_asxderivatives_t24_itch_v1_14.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2210,12 +2373,14 @@ asx_asxderivatives_t24_itch_v1_14.sequence_number.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.sequence_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Week
+-- ***********************************************************************
+-- Session Week: WW is the week of the year (week of 1st of January is week 1)
+
 asx_asxderivatives_t24_itch_v1_14.session_week = {}
 
 -- Size: Session Week
@@ -2236,12 +2401,14 @@ asx_asxderivatives_t24_itch_v1_14.session_week.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.session_week.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.session_week.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.session_week, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.session_week, range, value, display)
 
   return offset + length, value
 end
 
--- Session Year
+-- ***********************************************************************
+-- Session Year: Year in format YY
+
 asx_asxderivatives_t24_itch_v1_14.session_year = {}
 
 -- Size: Session Year
@@ -2262,12 +2429,14 @@ asx_asxderivatives_t24_itch_v1_14.session_year.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.session_year.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.session_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.session_year, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.session_year, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price
+-- ***********************************************************************
+-- Settlement Price: Settlement Price as indicated by Settlement Type.
+
 asx_asxderivatives_t24_itch_v1_14.settlement_price = {}
 
 -- Size: Settlement Price
@@ -2288,12 +2457,14 @@ asx_asxderivatives_t24_itch_v1_14.settlement_price.dissect = function(buffer, of
   local value = asx_asxderivatives_t24_itch_v1_14.settlement_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Settlement Type.
+
 asx_asxderivatives_t24_itch_v1_14.settlement_type = {}
 
 -- Size: Settlement Type
@@ -2314,12 +2485,14 @@ asx_asxderivatives_t24_itch_v1_14.settlement_type.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.settlement_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Type of order: “B” – Buy Order, “S” – Sell Order.
+
 asx_asxderivatives_t24_itch_v1_14.side = {}
 
 -- Size: Side
@@ -2355,12 +2528,14 @@ asx_asxderivatives_t24_itch_v1_14.side.dissect = function(buffer, offset, packet
     display = "Side: No Value"
   end
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.side, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Of Buyer
+-- ***********************************************************************
+-- Side Of Buyer: Side of order: “B” – Buy Order, “S” – Sell Order.
+
 asx_asxderivatives_t24_itch_v1_14.side_of_buyer = {}
 
 -- Size: Side Of Buyer
@@ -2381,12 +2556,14 @@ asx_asxderivatives_t24_itch_v1_14.side_of_buyer.dissect = function(buffer, offse
   local value = asx_asxderivatives_t24_itch_v1_14.side_of_buyer.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.side_of_buyer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.side_of_buyer, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.side_of_buyer, range, value, display)
 
   return offset + length, value
 end
 
--- Side Of Seller
+-- ***********************************************************************
+-- Side Of Seller: Side of order: “B” – Buy Order, “S” – Sell Order.
+
 asx_asxderivatives_t24_itch_v1_14.side_of_seller = {}
 
 -- Size: Side Of Seller
@@ -2407,12 +2584,14 @@ asx_asxderivatives_t24_itch_v1_14.side_of_seller.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.side_of_seller.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.side_of_seller.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.side_of_seller, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.side_of_seller, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: Indicates source of message.
+
 asx_asxderivatives_t24_itch_v1_14.source_id = {}
 
 -- Size: Source Id
@@ -2430,12 +2609,14 @@ asx_asxderivatives_t24_itch_v1_14.source_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_t24_itch_v1_14.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.source_id, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
--- Spread Trade Price
+-- ***********************************************************************
+-- Spread Trade Price: If a spread-to-spread trade, this will be set to the spread price.
+
 asx_asxderivatives_t24_itch_v1_14.spread_trade_price = {}
 
 -- Size: Spread Trade Price
@@ -2456,12 +2637,14 @@ asx_asxderivatives_t24_itch_v1_14.spread_trade_price.dissect = function(buffer, 
   local value = asx_asxderivatives_t24_itch_v1_14.spread_trade_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.spread_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_trade_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike
+-- ***********************************************************************
+-- Strike: Strike price of contract.
+
 asx_asxderivatives_t24_itch_v1_14.strike = {}
 
 -- Size: Strike
@@ -2482,12 +2665,14 @@ asx_asxderivatives_t24_itch_v1_14.strike.dissect = function(buffer, offset, pack
   local value = asx_asxderivatives_t24_itch_v1_14.strike.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.strike.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.strike, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.strike, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Decimal Position
+-- ***********************************************************************
+-- Strike Price Decimal Position: Position of the decimal point in the price.
+
 asx_asxderivatives_t24_itch_v1_14.strike_price_decimal_position = {}
 
 -- Size: Strike Price Decimal Position
@@ -2519,12 +2704,14 @@ asx_asxderivatives_t24_itch_v1_14.strike_price_decimal_position.dissect = functi
   local value = asx_asxderivatives_t24_itch_v1_14.strike_price_decimal_position.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.strike_price_decimal_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_decimal_position, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_decimal_position, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Fractional Denominator
+-- ***********************************************************************
+-- Strike Price Fractional Denominator: Denominator of the fractional part.
+
 asx_asxderivatives_t24_itch_v1_14.strike_price_fractional_denominator = {}
 
 -- Size: Strike Price Fractional Denominator
@@ -2545,12 +2732,14 @@ asx_asxderivatives_t24_itch_v1_14.strike_price_fractional_denominator.dissect = 
   local value = asx_asxderivatives_t24_itch_v1_14.strike_price_fractional_denominator.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.strike_price_fractional_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_fractional_denominator, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_fractional_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Minimum Tick
+-- ***********************************************************************
+-- Strike Price Minimum Tick: Minimum tick size for the Strike Price.
+
 asx_asxderivatives_t24_itch_v1_14.strike_price_minimum_tick = {}
 
 -- Size: Strike Price Minimum Tick
@@ -2571,12 +2760,14 @@ asx_asxderivatives_t24_itch_v1_14.strike_price_minimum_tick.dissect = function(b
   local value = asx_asxderivatives_t24_itch_v1_14.strike_price_minimum_tick.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.strike_price_minimum_tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_minimum_tick, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.strike_price_minimum_tick, range, value, display)
 
   return offset + length, value
 end
 
--- Text Message
+-- ***********************************************************************
+-- Text Message: Text message.
+
 asx_asxderivatives_t24_itch_v1_14.text_message = {}
 
 -- Size: Text Message
@@ -2594,12 +2785,14 @@ asx_asxderivatives_t24_itch_v1_14.text_message.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_t24_itch_v1_14.text_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.text_message, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.text_message, range, value, display)
 
   return offset + length, value
 end
 
--- Total Traded Volume
+-- ***********************************************************************
+-- Total Traded Volume: Total Traded Volume.
+
 asx_asxderivatives_t24_itch_v1_14.total_traded_volume = {}
 
 -- Size: Total Traded Volume
@@ -2620,12 +2813,14 @@ asx_asxderivatives_t24_itch_v1_14.total_traded_volume.dissect = function(buffer,
   local value = asx_asxderivatives_t24_itch_v1_14.total_traded_volume.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.total_traded_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.total_traded_volume, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.total_traded_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Trades
+-- ***********************************************************************
+-- Total Trades: Total Number of Trades.
+
 asx_asxderivatives_t24_itch_v1_14.total_trades = {}
 
 -- Size: Total Trades
@@ -2646,12 +2841,15 @@ asx_asxderivatives_t24_itch_v1_14.total_trades.dissect = function(buffer, offset
   local value = asx_asxderivatives_t24_itch_v1_14.total_trades.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.total_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.total_trades, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.total_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Trade Date of event as applicable, if Event Code is “P” or “R”, applies to all active
+-- trade dates.
+
 asx_asxderivatives_t24_itch_v1_14.trade_date = {}
 
 -- Size: Trade Date
@@ -2672,12 +2870,14 @@ asx_asxderivatives_t24_itch_v1_14.trade_date.dissect = function(buffer, offset, 
   local value = asx_asxderivatives_t24_itch_v1_14.trade_date.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_date, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price of Trade.
+
 asx_asxderivatives_t24_itch_v1_14.trade_price = {}
 
 -- Size: Trade Price
@@ -2698,12 +2898,14 @@ asx_asxderivatives_t24_itch_v1_14.trade_price.dissect = function(buffer, offset,
   local value = asx_asxderivatives_t24_itch_v1_14.trade_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_price, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Side Of Leg
+-- ***********************************************************************
+-- Trade Side Of Leg: ‘B’ – Order Leg is Buyer, ‘S’ – Order Leg is Seller.
+
 asx_asxderivatives_t24_itch_v1_14.trade_side_of_leg = {}
 
 -- Size: Trade Side Of Leg
@@ -2724,12 +2926,15 @@ asx_asxderivatives_t24_itch_v1_14.trade_side_of_leg.dissect = function(buffer, o
   local value = asx_asxderivatives_t24_itch_v1_14.trade_side_of_leg.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.trade_side_of_leg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_side_of_leg, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_side_of_leg, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Side Of Non Custom Order
+-- ***********************************************************************
+-- Trade Side Of Non Custom Order: Side of non-custom order: “B” – is the Buyer, “S” – is the
+-- Seller.
+
 asx_asxderivatives_t24_itch_v1_14.trade_side_of_non_custom_order = {}
 
 -- Size: Trade Side Of Non Custom Order
@@ -2750,12 +2955,14 @@ asx_asxderivatives_t24_itch_v1_14.trade_side_of_non_custom_order.dissect = funct
   local value = asx_asxderivatives_t24_itch_v1_14.trade_side_of_non_custom_order.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.trade_side_of_non_custom_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_side_of_non_custom_order, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_side_of_non_custom_order, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Trade Type Explanation.
+
 asx_asxderivatives_t24_itch_v1_14.trade_type = {}
 
 -- Size: Trade Type
@@ -2793,12 +3000,15 @@ asx_asxderivatives_t24_itch_v1_14.trade_type.dissect = function(buffer, offset, 
   local value = asx_asxderivatives_t24_itch_v1_14.trade_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_type, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Contract Number
+-- ***********************************************************************
+-- Traded Contract Number: Contract Number Field Element Identifier of the underlying Order Book
+-- Traded.
+
 asx_asxderivatives_t24_itch_v1_14.traded_contract_number = {}
 
 -- Size: Traded Contract Number
@@ -2819,12 +3029,14 @@ asx_asxderivatives_t24_itch_v1_14.traded_contract_number.dissect = function(buff
   local value = asx_asxderivatives_t24_itch_v1_14.traded_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.traded_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.traded_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.traded_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Service
+-- ***********************************************************************
+-- Trading Service: A Trading Service session number from 001-999
+
 asx_asxderivatives_t24_itch_v1_14.trading_service = {}
 
 -- Size: Trading Service
@@ -2845,12 +3057,14 @@ asx_asxderivatives_t24_itch_v1_14.trading_service.dissect = function(buffer, off
   local value = asx_asxderivatives_t24_itch_v1_14.trading_service.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.trading_service.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trading_service, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trading_service, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Indicates the current session state for the contract.
+
 asx_asxderivatives_t24_itch_v1_14.trading_status = {}
 
 -- Size: Trading Status
@@ -2887,12 +3101,14 @@ asx_asxderivatives_t24_itch_v1_14.trading_status.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.trading_status.parse(range, ENC_ISO_8859_1)
   local display = asx_asxderivatives_t24_itch_v1_14.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trading_status, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Contract Number
+-- ***********************************************************************
+-- Underlying Contract Number: Underlying Future Contract Number (zero if Contract Type “E”).
+
 asx_asxderivatives_t24_itch_v1_14.underlying_contract_number = {}
 
 -- Size: Underlying Contract Number
@@ -2913,12 +3129,14 @@ asx_asxderivatives_t24_itch_v1_14.underlying_contract_number.dissect = function(
   local value = asx_asxderivatives_t24_itch_v1_14.underlying_contract_number.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.underlying_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.underlying_contract_number, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.underlying_contract_number, range, value, display)
 
   return offset + length, value
 end
 
--- Voi Trade Date
+-- ***********************************************************************
+-- Voi Trade Date: Trade date to which the VOI information applies.
+
 asx_asxderivatives_t24_itch_v1_14.voi_trade_date = {}
 
 -- Size: Voi Trade Date
@@ -2939,12 +3157,14 @@ asx_asxderivatives_t24_itch_v1_14.voi_trade_date.dissect = function(buffer, offs
   local value = asx_asxderivatives_t24_itch_v1_14.voi_trade_date.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.voi_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.voi_trade_date, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.voi_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.
+
 asx_asxderivatives_t24_itch_v1_14.volatility = {}
 
 -- Size: Volatility
@@ -2971,12 +3191,14 @@ asx_asxderivatives_t24_itch_v1_14.volatility.dissect = function(buffer, offset, 
   local value = asx_asxderivatives_t24_itch_v1_14.volatility.translate(raw)
   local display = asx_asxderivatives_t24_itch_v1_14.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.volatility, range, value, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Aot Lower Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_aot_lower_price = {}
 
 -- Display: Scaled Aot Lower Price
@@ -2991,13 +3213,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_lower_price.composite = function(bu
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_aot_lower_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_lower_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_lower_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.aot_lower_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_lower_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_lower_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3014,7 +3236,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_lower_price.dissect = function(buff
   return asx_asxderivatives_t24_itch_v1_14.aot_lower_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Aot Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_aot_price = {}
 
 -- Display: Scaled Aot Price
@@ -3029,13 +3253,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_price.composite = function(buffer, 
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_aot_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.aot_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3052,7 +3276,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_price.dissect = function(buffer, of
   return asx_asxderivatives_t24_itch_v1_14.aot_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Aot Upper Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_aot_upper_price = {}
 
 -- Display: Scaled Aot Upper Price
@@ -3067,13 +3293,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_upper_price.composite = function(bu
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_aot_upper_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_upper_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_aot_upper_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.aot_upper_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_upper_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.aot_upper_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3090,7 +3316,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_aot_upper_price.dissect = function(buff
   return asx_asxderivatives_t24_itch_v1_14.aot_upper_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Ask Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_best_ask_price = {}
 
 -- Display: Scaled Best Ask Price
@@ -3105,13 +3333,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_best_ask_price.composite = function(buf
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_best_ask_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_best_ask_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_best_ask_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.best_ask_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3128,7 +3356,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_best_ask_price.dissect = function(buffe
   return asx_asxderivatives_t24_itch_v1_14.best_ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Bid Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_best_bid_price = {}
 
 -- Display: Scaled Best Bid Price
@@ -3143,13 +3373,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_best_bid_price.composite = function(buf
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_best_bid_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_best_bid_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_best_bid_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.best_bid_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3166,7 +3396,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_best_bid_price.dissect = function(buffe
   return asx_asxderivatives_t24_itch_v1_14.best_bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Equilibrium Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_equilibrium_price = {}
 
 -- Display: Scaled Equilibrium Price
@@ -3181,13 +3413,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_equilibrium_price.composite = function(
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_equilibrium_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_equilibrium_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_equilibrium_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.equilibrium_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3204,7 +3436,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_equilibrium_price.dissect = function(bu
   return asx_asxderivatives_t24_itch_v1_14.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Etr Lower Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_etr_lower_price = {}
 
 -- Display: Scaled Etr Lower Price
@@ -3219,13 +3453,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_lower_price.composite = function(bu
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_etr_lower_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_lower_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_lower_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.etr_lower_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_lower_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_lower_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3242,7 +3476,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_lower_price.dissect = function(buff
   return asx_asxderivatives_t24_itch_v1_14.etr_lower_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Etr Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_etr_price = {}
 
 -- Display: Scaled Etr Price
@@ -3257,13 +3493,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_price.composite = function(buffer, 
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_etr_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.etr_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3280,7 +3516,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_price.dissect = function(buffer, of
   return asx_asxderivatives_t24_itch_v1_14.etr_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Etr Upper Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_etr_upper_price = {}
 
 -- Display: Scaled Etr Upper Price
@@ -3295,13 +3533,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_upper_price.composite = function(bu
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_etr_upper_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_upper_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_etr_upper_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.etr_upper_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_upper_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.etr_upper_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3318,7 +3556,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_etr_upper_price.dissect = function(buff
   return asx_asxderivatives_t24_itch_v1_14.etr_upper_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Highest Trade
+
 asx_asxderivatives_t24_itch_v1_14.scaled_highest_trade = {}
 
 -- Display: Scaled Highest Trade
@@ -3333,13 +3573,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_highest_trade.composite = function(buff
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_highest_trade.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_highest_trade, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_highest_trade, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.highest_trade.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_trade, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_trade, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3356,7 +3596,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_highest_trade.dissect = function(buffer
   return asx_asxderivatives_t24_itch_v1_14.highest_trade.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Last Trade
+
 asx_asxderivatives_t24_itch_v1_14.scaled_last_trade = {}
 
 -- Display: Scaled Last Trade
@@ -3371,13 +3613,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_last_trade.composite = function(buffer,
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_last_trade.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_last_trade, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_last_trade, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.last_trade.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trade, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_trade, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3394,7 +3636,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_last_trade.dissect = function(buffer, o
   return asx_asxderivatives_t24_itch_v1_14.last_trade.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Lowest Trade
+
 asx_asxderivatives_t24_itch_v1_14.scaled_lowest_trade = {}
 
 -- Display: Scaled Lowest Trade
@@ -3409,13 +3653,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_lowest_trade.composite = function(buffe
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_lowest_trade.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_lowest_trade, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_lowest_trade, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.lowest_trade.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_trade, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_trade, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3432,7 +3676,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_lowest_trade.dissect = function(buffer,
   return asx_asxderivatives_t24_itch_v1_14.lowest_trade.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 asx_asxderivatives_t24_itch_v1_14.timestamp = {}
 
 -- Translate: Timestamp
@@ -3457,12 +3703,12 @@ asx_asxderivatives_t24_itch_v1_14.timestamp.composite = function(buffer, offset,
   local nanoseconds = range:uint()
   local value = asx_asxderivatives_t24_itch_v1_14.timestamp.translate(nanoseconds, stored_second)
   local display = asx_asxderivatives_t24_itch_v1_14.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.timestamp, range, value, display)
 
   asx_asxderivatives_t24_itch_v1_14.second.generated(stored_second, range, packet, parent)
 
   display = asx_asxderivatives_t24_itch_v1_14.nanoseconds.display(nanoseconds)
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -3480,7 +3726,9 @@ asx_asxderivatives_t24_itch_v1_14.timestamp.dissect = function(buffer, offset, p
   return asx_asxderivatives_t24_itch_v1_14.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Opening Trade
+
 asx_asxderivatives_t24_itch_v1_14.scaled_opening_trade = {}
 
 -- Display: Scaled Opening Trade
@@ -3495,13 +3743,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_opening_trade.composite = function(buff
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_opening_trade.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_opening_trade, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_opening_trade, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.opening_trade.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3518,7 +3766,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_opening_trade.dissect = function(buffer
   return asx_asxderivatives_t24_itch_v1_14.opening_trade.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_price = {}
 
 -- Display: Scaled Price
@@ -3533,13 +3783,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_price.composite = function(buffer, offs
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3556,7 +3806,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_price.dissect = function(buffer, offset
   return asx_asxderivatives_t24_itch_v1_14.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Prior Day Settlement
+
 asx_asxderivatives_t24_itch_v1_14.scaled_prior_day_settlement = {}
 
 -- Display: Scaled Prior Day Settlement
@@ -3606,18 +3858,20 @@ asx_asxderivatives_t24_itch_v1_14.scaled_prior_day_settlement.dissect = function
     display = asx_asxderivatives_t24_itch_v1_14.scaled_prior_day_settlement.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_prior_day_settlement, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_prior_day_settlement, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.prior_day_settlement.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.prior_day_settlement, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.prior_day_settlement, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Settlement Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_settlement_price = {}
 
 -- Display: Scaled Settlement Price
@@ -3632,13 +3886,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_settlement_price.composite = function(b
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_settlement_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_settlement_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_settlement_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.settlement_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.settlement_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3655,7 +3909,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_settlement_price.dissect = function(buf
   return asx_asxderivatives_t24_itch_v1_14.settlement_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Spread Trade Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_spread_trade_price = {}
 
 -- Display: Scaled Spread Trade Price
@@ -3670,13 +3926,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_spread_trade_price.composite = function
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_spread_trade_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_spread_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_spread_trade_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.spread_trade_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_trade_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3693,7 +3949,9 @@ asx_asxderivatives_t24_itch_v1_14.scaled_spread_trade_price.dissect = function(b
   return asx_asxderivatives_t24_itch_v1_14.spread_trade_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Strike
+
 asx_asxderivatives_t24_itch_v1_14.scaled_strike = {}
 
 -- Display: Scaled Strike
@@ -3744,18 +4002,20 @@ asx_asxderivatives_t24_itch_v1_14.scaled_strike.dissect = function(buffer, offse
     display = asx_asxderivatives_t24_itch_v1_14.scaled_strike.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_strike, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_strike, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.strike.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.strike, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.strike, range, mantissa, mantissa_display)
 
-  local strike_price_decimal_position_entry = field_tree:add("Strike Price Decimal Position: " .. tostring(strike_price_decimal_position))
-  strike_price_decimal_position_entry:set_generated()
+  local strike_price_decimal_position_entry = tree.add(field_tree, "Strike Price Decimal Position: " .. tostring(strike_price_decimal_position))
+  tree.set_generated(strike_price_decimal_position_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 asx_asxderivatives_t24_itch_v1_14.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price
@@ -3770,13 +4030,13 @@ asx_asxderivatives_t24_itch_v1_14.scaled_trade_price.composite = function(buffer
   local mantissa = range:int()
   local value = mantissa / (10 ^ record.price_decimal_position)
   local display = asx_asxderivatives_t24_itch_v1_14.scaled_trade_price.display(value)
-  local field_tree = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.scaled_trade_price, range, value, display)
   local mantissa_display = asx_asxderivatives_t24_itch_v1_14.trade_price.display(mantissa)
 
-  field_tree:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_price, range, mantissa, mantissa_display)
 
-  local price_decimal_position_entry = field_tree:add("Price Decimal Position: " .. tostring(record.price_decimal_position))
-  price_decimal_position_entry:set_generated()
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
 
   return offset + length, value
 end
@@ -3798,7 +4058,11 @@ end
 -- Dissect Asx AsxDerivatives T24 Itch 1.14
 -----------------------------------------------------------------------
 
--- Volume And Open Interest Message
+-- ***********************************************************************
+-- Volume And Open Interest Message: ASX Trade24 disseminates volume and open interest information
+-- for each trade date. The VOI Trade Date indicates the trade date to which the information
+-- applies.
+
 asx_asxderivatives_t24_itch_v1_14.volume_and_open_interest_message = {}
 
 -- Size: Volume And Open Interest Message
@@ -3844,12 +4108,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.volume_and_open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.volume_and_open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.volume_and_open_interest_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.volume_and_open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.volume_and_open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3858,7 +4122,12 @@ asx_asxderivatives_t24_itch_v1_14.volume_and_open_interest_message.dissect = fun
   end
 end
 
--- Anomalous Order Threshold Publish Message
+-- ***********************************************************************
+-- Anomalous Order Threshold Publish Message: ASX Trade24 reports this message to inform the market
+-- of setting, zeroing or adjusting the Extreme Trade Range price (ETR), the Anomalous Order
+-- Threshold price (AOT) and the associated ranges for a contract that requires Market Integrity
+-- Rules enforcement.
+
 asx_asxderivatives_t24_itch_v1_14.anomalous_order_threshold_publish_message = {}
 
 -- Size: Anomalous Order Threshold Publish Message
@@ -3916,12 +4185,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.anomalous_order_threshold_publish_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.anomalous_order_threshold_publish_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.anomalous_order_threshold_publish_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.anomalous_order_threshold_publish_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.anomalous_order_threshold_publish_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3930,7 +4199,9 @@ asx_asxderivatives_t24_itch_v1_14.anomalous_order_threshold_publish_message.diss
   end
 end
 
--- Request For Quote Message
+-- ***********************************************************************
+-- Request For Quote Message: ASX Trade24 disseminates anonymous non-custom RFQs from the market.
+
 asx_asxderivatives_t24_itch_v1_14.request_for_quote_message = {}
 
 -- Size: Request For Quote Message
@@ -3972,12 +4243,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.request_for_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.request_for_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.request_for_quote_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.request_for_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.request_for_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3986,7 +4257,10 @@ asx_asxderivatives_t24_itch_v1_14.request_for_quote_message.dissect = function(b
   end
 end
 
--- Ad Hoc Text Message
+-- ***********************************************************************
+-- Ad Hoc Text Message: ASX Trade24 disseminates text messages to inform the market of ad hoc
+-- events.
+
 asx_asxderivatives_t24_itch_v1_14.ad_hoc_text_message = {}
 
 -- Size: Ad Hoc Text Message
@@ -4024,12 +4298,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.ad_hoc_text_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.ad_hoc_text_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.ad_hoc_text_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.ad_hoc_text_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.ad_hoc_text_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4038,7 +4312,12 @@ asx_asxderivatives_t24_itch_v1_14.ad_hoc_text_message.dissect = function(buffer,
   end
 end
 
--- Market Settlement Message
+-- ***********************************************************************
+-- Market Settlement Message: ASX Trade24 disseminates settlement prices for all future and option
+-- contracts in two instalments, an interim and then a final. When the contract moves to the next
+-- trade date, the Future Symbol Directory or Option Symbol Directory message will reflect the final
+-- settlement price reported from the previous trade date in the prior day settlement field.
+
 asx_asxderivatives_t24_itch_v1_14.market_settlement_message = {}
 
 -- Size: Market Settlement Message
@@ -4084,12 +4363,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.market_settlement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.market_settlement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.market_settlement_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.market_settlement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.market_settlement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4098,7 +4377,9 @@ asx_asxderivatives_t24_itch_v1_14.market_settlement_message.dissect = function(b
   end
 end
 
--- Market Updates
+-- ***********************************************************************
+-- Market Updates: Bitwise flags indicating which fields have been adjusted
+
 asx_asxderivatives_t24_itch_v1_14.market_updates = {}
 
 -- Size: Market Updates
@@ -4143,25 +4424,25 @@ end
 asx_asxderivatives_t24_itch_v1_14.market_updates.bits = function(range, value, packet, parent)
 
   -- Opening Trade Price: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade_price, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.opening_trade_price, range, value)
 
   -- Highest Traded Price: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_traded_price, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.highest_traded_price, range, value)
 
   -- Lowest Traded Price: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_traded_price, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.lowest_traded_price, range, value)
 
   -- Total Traded Volume and Total Trades: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.total_traded_volume_and_total_trades, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.total_traded_volume_and_total_trades, range, value)
 
   -- Last Traded Price: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_traded_price, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_traded_price, range, value)
 
   -- Last Traded Volume: 1 Bit
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.last_traded_volume, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.last_traded_volume, range, value)
 
   -- All Fields: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.all_fields, range, value)
+  tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.all_fields, range, value)
 end
 
 -- Dissect: Market Updates
@@ -4170,7 +4451,7 @@ asx_asxderivatives_t24_itch_v1_14.market_updates.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local value = asx_asxderivatives_t24_itch_v1_14.market_updates.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_14.market_updates.display(range, value, packet, parent)
-  local element = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.market_updates, range, display)
+  local element = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.market_updates, range, display)
 
   if show.structs then
     asx_asxderivatives_t24_itch_v1_14.market_updates.bits(range, value, packet, element)
@@ -4179,7 +4460,16 @@ asx_asxderivatives_t24_itch_v1_14.market_updates.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- Open High Low Last Trade Adjustment Message
+-- ***********************************************************************
+-- Open High Low Last Trade Adjustment Message: ASX Trade24 disseminates market trade price
+-- adjustments where the exchange operator modifies the open, high, low, last, last volume, total
+-- traded volume or total number of trades (usually due to a trade cancellation) or the product
+-- resets the open, high, low, last, last volume when it moves to the next session within the trade
+-- date. Each price is re-distributed with the Market Updates bitwise flags indicating which fields
+-- have been adjusted. This message is also issued during a snapshot download to enable the
+-- requestor to generate an up-to-date market image without having to regenerate from previous
+-- trades and market trade adjustment messages.
+
 asx_asxderivatives_t24_itch_v1_14.open_high_low_last_trade_adjustment_message = {}
 
 -- Size: Open High Low Last Trade Adjustment Message
@@ -4245,12 +4535,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.open_high_low_last_trade_adjustment_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.open_high_low_last_trade_adjustment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.open_high_low_last_trade_adjustment_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.open_high_low_last_trade_adjustment_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.open_high_low_last_trade_adjustment_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4259,7 +4549,11 @@ asx_asxderivatives_t24_itch_v1_14.open_high_low_last_trade_adjustment_message.di
   end
 end
 
--- Equilibrium Price Auction Info Message
+-- ***********************************************************************
+-- Equilibrium Price Auction Info Message: ASX Trade24 disseminates equilibrium prices during a
+-- price discovery period. As orders are added, modified, cancelled or deleted a message will be
+-- reported informing the market the potential opening price.
+
 asx_asxderivatives_t24_itch_v1_14.equilibrium_price_auction_info_message = {}
 
 -- Size: Equilibrium Price Auction Info Message
@@ -4313,12 +4607,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.equilibrium_price_auction_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price_auction_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.equilibrium_price_auction_info_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.equilibrium_price_auction_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.equilibrium_price_auction_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4327,7 +4621,12 @@ asx_asxderivatives_t24_itch_v1_14.equilibrium_price_auction_info_message.dissect
   end
 end
 
--- Trade Cancellation Message
+-- ***********************************************************************
+-- Trade Cancellation Message: This message is sent whenever a trade is cancelled by exchange
+-- operations. This message does not affect any resting orders and is more for Information purposes.
+-- Adjustments to the Open, High, Low, Last will be performed as separate action using the Open,
+-- High, Low, Last Trade Adjustment message.
+
 asx_asxderivatives_t24_itch_v1_14.trade_cancellation_message = {}
 
 -- Size: Trade Cancellation Message
@@ -4361,12 +4660,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_cancellation_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4375,7 +4674,13 @@ asx_asxderivatives_t24_itch_v1_14.trade_cancellation_message.dissect = function(
   end
 end
 
--- Custom Market Trade Message
+-- ***********************************************************************
+-- Custom Market Trade Message: This message is sent whenever a resting custom market order is
+-- matched with a resting non-custom market order executed in whole or in part at a price that could
+-- be different from the initial display price(s) such as spreading orders. Since the execution
+-- price could be different than the display price of the original Order Added, a trade price field
+-- is included within the execution message.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_trade_message = {}
 
 -- Size: Custom Market Trade Message
@@ -4457,12 +4762,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.custom_market_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_trade_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.custom_market_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.custom_market_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4471,7 +4776,10 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_trade_message.dissect = function
   end
 end
 
--- Custom Market Executed Message
+-- ***********************************************************************
+-- Custom Market Executed Message: This message is sent whenever the open leg of a resting custom
+-- market order is traded in whole or in part.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_executed_message = {}
 
 -- Size: Custom Market Executed Message
@@ -4537,12 +4845,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.custom_market_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_executed_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.custom_market_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.custom_market_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4551,7 +4859,13 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_executed_message.dissect = funct
   end
 end
 
--- Trade Spread Execution Chain Message
+-- ***********************************************************************
+-- Trade Spread Execution Chain Message: This message is sent whenever two resting orders of
+-- different contracts are executed in whole or in part at a price different from the initial
+-- display price(s) such as sweeping or spreading orders. Since the execution price is different
+-- than the display price of the original Add Order, a trade price field is included within the
+-- execution message.
+
 asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message = {}
 
 -- Size: Trade Spread Execution Chain Message
@@ -4641,12 +4955,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_spread_execution_chain_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.trade_spread_execution_chain_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4655,7 +4969,12 @@ asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.dissect =
   end
 end
 
--- Spread Executed Message
+-- ***********************************************************************
+-- Spread Executed Message: This message is sent whenever the open leg of a resting spread order is
+-- traded in whole or in part where the price and the contract number will be different than the
+-- traded contract number. It is possible to receive several Spread Executed messages for the same
+-- order number if that order is executed in several parts.
+
 asx_asxderivatives_t24_itch_v1_14.spread_executed_message = {}
 
 -- Size: Spread Executed Message
@@ -4733,12 +5052,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.spread_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_executed_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.spread_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.spread_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4747,7 +5066,11 @@ asx_asxderivatives_t24_itch_v1_14.spread_executed_message.dissect = function(buf
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: This message is sent whenever two resting orders of the same
+-- contract are executed. This can occur in two circumstances: During levelling in whole or in part
+-- at a price that could be different from one or both resting order prices.
+
 asx_asxderivatives_t24_itch_v1_14.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -4813,12 +5136,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4827,7 +5150,12 @@ asx_asxderivatives_t24_itch_v1_14.order_executed_with_price_message.dissect = fu
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: This message is sent whenever a resting order of the book is executed in
+-- whole or in part where the price and contract number of the order and trade are the same. It is
+-- possible to receive several Order Executed messages for the same order reference number if that
+-- order is executed in several parts.
+
 asx_asxderivatives_t24_itch_v1_14.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -4889,12 +5217,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_executed_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4903,7 +5231,12 @@ asx_asxderivatives_t24_itch_v1_14.order_executed_message.dissect = function(buff
   end
 end
 
--- Custom Market Order Deleted Message
+-- ***********************************************************************
+-- Custom Market Order Deleted Message: This message is sent whenever an order in the custom market
+-- book is cancelled by the owner, expired, cancelled by the exchange or purged. All remaining
+-- volume is no longer accessible so the order must be removed from the book. A Custom Market Order
+-- Deleted message is not sent when an order has traded out.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_deleted_message = {}
 
 -- Size: Custom Market Order Deleted Message
@@ -4937,12 +5270,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_deleted_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.custom_market_order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.custom_market_order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4951,7 +5284,14 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_order_deleted_message.dissect = 
   end
 end
 
--- Custom Market Order Replaced Message
+-- ***********************************************************************
+-- Custom Market Order Replaced Message: This message is sent whenever an order in the custom market
+-- book has been modified for volume. Custom market order modification messages always include the
+-- Order Number of the Custom Market Order Added to which the update applies. To determine the
+-- current display volume for an order, subscribers must replace the original volume stated in the
+-- Custom Market Order Added message with the quantity stated in the Custom Market Order Replaced
+-- message of the same order number.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_replaced_message = {}
 
 -- Size: Custom Market Order Replaced Message
@@ -4993,12 +5333,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_replaced_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.custom_market_order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.custom_market_order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5007,7 +5347,9 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_order_replaced_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Contract Legs
+
 asx_asxderivatives_t24_itch_v1_14.contract_legs = {}
 
 -- Size: Contract Legs
@@ -5028,8 +5370,8 @@ asx_asxderivatives_t24_itch_v1_14.contract_legs.fields = function(buffer, offset
 
   -- Implicit Contract Legs Index
   if contract_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_legs_index, contract_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_legs_index, contract_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Contract Number: Numeric (record lookup)
@@ -5051,12 +5393,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.contract_legs.dissect = function(buffer, offset, packet, parent, contract_legs_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.contract_legs, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.contract_legs.fields(buffer, offset, packet, parent, contract_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.contract_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5065,7 +5407,10 @@ asx_asxderivatives_t24_itch_v1_14.contract_legs.dissect = function(buffer, offse
   end
 end
 
--- Custom Market Order Added Message
+-- ***********************************************************************
+-- Custom Market Order Added Message: Any resting Custom Market Order that trades will be reported
+-- using the Custom Market Executed or Custom Market Trade message.
+
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_added_message = {}
 
 -- Size: Custom Market Order Added Message
@@ -5117,12 +5462,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.custom_market_order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.custom_market_order_added_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.custom_market_order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.custom_market_order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5131,7 +5476,11 @@ asx_asxderivatives_t24_itch_v1_14.custom_market_order_added_message.dissect = fu
   end
 end
 
--- Implied Order Deleted Message
+-- ***********************************************************************
+-- Implied Order Deleted Message: This message is the same format as the Order Deleted message,
+-- except this deletion refers to an implied order. When received, any implied volume is no longer
+-- accessible so the “implied” order of the indicated side must be removed from the book.
+
 asx_asxderivatives_t24_itch_v1_14.implied_order_deleted_message = {}
 
 -- Size: Implied Order Deleted Message
@@ -5173,12 +5522,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.implied_order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_deleted_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.implied_order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.implied_order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5187,7 +5536,12 @@ asx_asxderivatives_t24_itch_v1_14.implied_order_deleted_message.dissect = functi
   end
 end
 
--- Implied Order Replaced Message
+-- ***********************************************************************
+-- Implied Order Replaced Message: This message is the same format as the Order Replaced message,
+-- except this replacement refers to an implied order and is sent whenever the implied pricing or
+-- volume has changed due to a price or volume movement of “real” orders for a side of a single
+-- contract number.
+
 asx_asxderivatives_t24_itch_v1_14.implied_order_replaced_message = {}
 
 -- Size: Implied Order Replaced Message
@@ -5241,12 +5595,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.implied_order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_replaced_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.implied_order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.implied_order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5255,7 +5609,11 @@ asx_asxderivatives_t24_itch_v1_14.implied_order_replaced_message.dissect = funct
   end
 end
 
--- Implied Order Added Message
+-- ***********************************************************************
+-- Implied Order Added Message: This message is the same format as the Order Added message, except
+-- the nature of this order is it has an implied price, implied volume and a priority that is
+-- derived from two or more spreadable “real” orders.
+
 asx_asxderivatives_t24_itch_v1_14.implied_order_added_message = {}
 
 -- Size: Implied Order Added Message
@@ -5309,12 +5667,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.implied_order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.implied_order_added_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.implied_order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.implied_order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5323,7 +5681,11 @@ asx_asxderivatives_t24_itch_v1_14.implied_order_added_message.dissect = function
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: This message is sent whenever an order in the book is cancelled by the
+-- owner, expired, cancelled by the exchange, purged or volume cancelled. All remaining volume is no
+-- longer accessible so the order must be removed from the book.
+
 asx_asxderivatives_t24_itch_v1_14.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -5365,12 +5727,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_deleted_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5379,7 +5741,13 @@ asx_asxderivatives_t24_itch_v1_14.order_deleted_message.dissect = function(buffe
   end
 end
 
--- Order Volume Cancelled Message
+-- ***********************************************************************
+-- Order Volume Cancelled Message: This message is sent whenever an order in the book is modified as
+-- a result of a partial cancellation of volume. The difference between this message and the Order
+-- Replaced is an Order Replaced will always show a change of order book priority in regards to the
+-- order’s position in the queue. An Order Volume Cancelled message is not sent when an order has
+-- partially traded.
+
 asx_asxderivatives_t24_itch_v1_14.order_volume_cancelled_message = {}
 
 -- Size: Order Volume Cancelled Message
@@ -5425,12 +5793,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_volume_cancelled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_volume_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_volume_cancelled_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_volume_cancelled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_volume_cancelled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5439,7 +5807,11 @@ asx_asxderivatives_t24_itch_v1_14.order_volume_cancelled_message.dissect = funct
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: This message is sent whenever an order in the book has been modified for
+-- price or volume where the priority changes. Even though the side and contract number cannot be
+-- changed, these fields are included in the message to provide fast look-up.
+
 asx_asxderivatives_t24_itch_v1_14.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -5493,12 +5865,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_replaced_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5507,7 +5879,12 @@ asx_asxderivatives_t24_itch_v1_14.order_replaced_message.dissect = function(buff
   end
 end
 
--- Order Added Message
+-- ***********************************************************************
+-- Order Added Message: An Order Added message indicates a new order has been accepted by the ASX
+-- Trade24 system and was added to the order book. All orders in ASX Trade24 are anonymous and one
+-- “Add” type is supported for “real” orders that are not custom market orders. The message is
+-- referenced by an Order Number assigned by ASX Trade24 and is unique for the life of the order.
+
 asx_asxderivatives_t24_itch_v1_14.order_added_message = {}
 
 -- Size: Order Added Message
@@ -5561,12 +5938,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_added_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_added_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_added_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_added_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_added_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5575,7 +5952,10 @@ asx_asxderivatives_t24_itch_v1_14.order_added_message.dissect = function(buffer,
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: ASX Trade24 uses this message to indicate the current session state of
+-- a contract to the market.
+
 asx_asxderivatives_t24_itch_v1_14.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -5613,12 +5993,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.order_book_state_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5627,7 +6007,16 @@ asx_asxderivatives_t24_itch_v1_14.order_book_state_message.dissect = function(bu
   end
 end
 
--- Option Symbol Directory Message
+-- ***********************************************************************
+-- Option Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
+-- disseminate the option symbol messages defining all the available options contracts. For Single
+-- Session Options only, the exchange can activate or de-activate option symbols during the course
+-- of trading by issuing Order Book State messages for affected option contracts. If an option
+-- symbol is not active (Activated field is ‘N’) or is de-activated (Trading Status is “I”),
+-- reference to that option contract should be removed from the list of actively traded contracts.
+-- If an option symbol is active (Activated field is ‘Y’) or is activated (Trading Status is “A”),
+-- reference to that option contract should be added to the list of actively traded contracts.
+
 asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message = {}
 
 -- Size: Option Symbol Directory Message
@@ -5767,12 +6156,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.option_symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.option_symbol_directory_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5781,7 +6170,11 @@ asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.dissect = func
   end
 end
 
--- Spread Symbol Directory Message
+-- ***********************************************************************
+-- Spread Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
+-- disseminate the spread symbol messages defining the available calendar spread and inter-spread
+-- contracts. For contracts that are inter-spreads, the underlying legs are in the same Trade Date.
+
 asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message = {}
 
 -- Size: Spread Symbol Directory Message
@@ -5861,12 +6254,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.spread_symbol_directory_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5875,7 +6268,12 @@ asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.dissect = func
   end
 end
 
--- Future Symbol Directory Message
+-- ***********************************************************************
+-- Future Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
+-- disseminate the future symbol messages defining the available futures, CFDs and Share Future
+-- contracts for each instrument. The action of disseminating this message will automatically imply
+-- the contract is in a “Pending” session state.
+
 asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message = {}
 
 -- Size: Future Symbol Directory Message
@@ -5983,12 +6381,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.future_symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.future_symbol_directory_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5997,7 +6395,10 @@ asx_asxderivatives_t24_itch_v1_14.future_symbol_directory_message.dissect = func
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message is used to signal a market or trading period
+-- event.
+
 asx_asxderivatives_t24_itch_v1_14.system_event_message = {}
 
 -- Size: System Event Message
@@ -6031,12 +6432,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.system_event_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6045,7 +6446,10 @@ asx_asxderivatives_t24_itch_v1_14.system_event_message.dissect = function(buffer
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: The server will, on each packet multicast, transmit this message for every second
+-- for which at least one application message is generated
+
 asx_asxderivatives_t24_itch_v1_14.time_message = {}
 
 -- Size: Time Message
@@ -6078,12 +6482,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.time_message, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6092,7 +6496,9 @@ asx_asxderivatives_t24_itch_v1_14.time_message.dissect = function(buffer, offset
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 asx_asxderivatives_t24_itch_v1_14.payload = {}
 
 -- Dispatch: Payload
@@ -6139,7 +6545,9 @@ asx_asxderivatives_t24_itch_v1_14.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 asx_asxderivatives_t24_itch_v1_14.message_header = {}
 
 -- Size: Message Header
@@ -6169,12 +6577,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_header, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6183,7 +6591,9 @@ asx_asxderivatives_t24_itch_v1_14.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 asx_asxderivatives_t24_itch_v1_14.message = {}
 
 -- Read runtime size of: Message
@@ -6207,14 +6617,14 @@ asx_asxderivatives_t24_itch_v1_14.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and asx_asxderivatives_t24_itch_v1_14.packet_sequence ~= nil then
-    local sequence = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message_sequence_number, UInt64.new(asx_asxderivatives_t24_itch_v1_14.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message_sequence_number, UInt64.new(asx_asxderivatives_t24_itch_v1_14.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -6236,11 +6646,11 @@ asx_asxderivatives_t24_itch_v1_14.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.message, buffer(offset, 0))
     local current = asx_asxderivatives_t24_itch_v1_14.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = asx_asxderivatives_t24_itch_v1_14.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6251,7 +6661,9 @@ asx_asxderivatives_t24_itch_v1_14.message.dissect = function(buffer, offset, pac
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 asx_asxderivatives_t24_itch_v1_14.end_of_session = {}
 
 -- Display: End Of Session
@@ -6268,7 +6680,9 @@ asx_asxderivatives_t24_itch_v1_14.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 asx_asxderivatives_t24_itch_v1_14.heartbeat = {}
 
 -- Display: Heartbeat
@@ -6285,7 +6699,9 @@ asx_asxderivatives_t24_itch_v1_14.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 asx_asxderivatives_t24_itch_v1_14.messages = {}
 
 -- Dispatch: Messages
@@ -6315,7 +6731,9 @@ asx_asxderivatives_t24_itch_v1_14.messages.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Session
+
 asx_asxderivatives_t24_itch_v1_14.session = {}
 
 -- Size: Session
@@ -6370,12 +6788,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.session.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.session, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.session, buffer(offset, 0))
     local index, value = asx_asxderivatives_t24_itch_v1_14.session.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.session.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6384,7 +6802,9 @@ asx_asxderivatives_t24_itch_v1_14.session.dissect = function(buffer, offset, pac
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 asx_asxderivatives_t24_itch_v1_14.packet_header = {}
 
 -- Size: Packet Header
@@ -6421,12 +6841,12 @@ end
 asx_asxderivatives_t24_itch_v1_14.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14.fields.packet_header, buffer(offset, 0))
     local index = asx_asxderivatives_t24_itch_v1_14.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxderivatives_t24_itch_v1_14.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6435,7 +6855,9 @@ asx_asxderivatives_t24_itch_v1_14.packet_header.dissect = function(buffer, offse
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 asx_asxderivatives_t24_itch_v1_14.packet = {}
 
 -- Verify required size of Udp packet
@@ -6485,7 +6907,7 @@ function omi_asx_asxderivatives_t24_itch_v1_14.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_asx_asxderivatives_t24_itch_v1_14.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_asx_asxderivatives_t24_itch_v1_14, buffer(), omi_asx_asxderivatives_t24_itch_v1_14.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_14, buffer(), omi_asx_asxderivatives_t24_itch_v1_14.description, "("..buffer:len().." Bytes)")
   return asx_asxderivatives_t24_itch_v1_14.packet.dissect(buffer, packet, protocol)
 end
 

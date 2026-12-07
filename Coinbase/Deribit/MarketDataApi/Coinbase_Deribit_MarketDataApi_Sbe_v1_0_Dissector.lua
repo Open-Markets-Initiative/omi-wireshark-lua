@@ -217,10 +217,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Coinbase Deribit MarketDataApi Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Active Instrument Count
+
 coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count = {}
 
 -- Size: Active Instrument Count
@@ -241,12 +257,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.dissect = functi
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.active_instrument_count, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.active_instrument_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Begin Seq Num
+
 coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -267,12 +285,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 coinbase_deribit_marketdataapi_sbe_v1_0.block_length = {}
 
 -- Size: Block Length
@@ -293,12 +313,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_length.dissect = function(buffer, 
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_length.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Rfq Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id = {}
 
 -- Size: Block Rfq Id
@@ -324,12 +346,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.dissect = function(buffer, 
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_rfq_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_rfq_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Trade Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id = {}
 
 -- Size: Block Trade Id
@@ -350,12 +374,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_trade_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Channel identifier for the product / instrument set
+
 coinbase_deribit_marketdataapi_sbe_v1_0.channel_id = {}
 
 -- Size: Channel Id
@@ -376,12 +402,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.dissect = function(buffer, of
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.channel_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Current Funding
+
 coinbase_deribit_marketdataapi_sbe_v1_0.current_funding = {}
 
 -- Size: Current Funding
@@ -402,12 +430,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.dissect = function(buffe
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.current_funding, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.current_funding, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Deepest Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price = {}
 
 -- Size: Deepest Price
@@ -434,12 +464,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.deepest_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.deepest_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delivery Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price = {}
 
 -- Size: Delivery Price
@@ -476,12 +508,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.delivery_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.delivery_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Details
+
 coinbase_deribit_marketdataapi_sbe_v1_0.details = {}
 
 -- Size: Details
@@ -515,12 +549,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.details.dissect = function(buffer, offse
 
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.details.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.details, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.details, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Estimated Delivery Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price = {}
 
 -- Size: Estimated Delivery Price
@@ -557,12 +593,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.dissect = funct
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.estimated_delivery_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.estimated_delivery_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Timestamp
+
 coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp = {}
 
 -- Size: Execution Timestamp
@@ -583,19 +621,21 @@ coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.dissect = function(b
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Execution Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Time
+
 coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time = {}
 
 -- Size: Expiry Time
@@ -616,19 +656,21 @@ coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.dissect = function(buffer, o
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expiry Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_price = {}
 
 -- Size: Fill Price
@@ -655,12 +697,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.dissect = function(buffer, of
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.fill_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.fill_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Qty Mantissa
+
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa = {}
 
 -- Size: Fill Qty Mantissa
@@ -681,12 +725,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.fill_qty_mantissa, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.fill_qty_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Funding 8h
+
 coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h = {}
 
 -- Size: Funding 8h
@@ -707,12 +753,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.dissect = function(buffer, of
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.funding_8h, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.funding_8h, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Implied Volatility
+
 coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility = {}
 
 -- Size: Implied Volatility
@@ -733,12 +781,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.dissect = function(bu
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.implied_volatility, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.implied_volatility, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Increment Seq Num
+
 coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num = {}
 
 -- Size: Increment Seq Num
@@ -759,12 +809,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.increment_seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.increment_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Incremental Seq Num
+
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num = {}
 
 -- Size: Incremental Seq Num
@@ -785,12 +837,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.dissect = function(b
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Incremental Timestamp
+
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp = {}
 
 -- Size: Incremental Timestamp
@@ -811,12 +865,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.index_id = {}
 
 -- Size: Index Id
@@ -837,12 +893,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_id.dissect = function(buffer, offs
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.index_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.index_price = {}
 
 -- Size: Index Price
@@ -869,12 +927,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_price.dissect = function(buffer, o
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id = {}
 
 -- Size: Instrument Id
@@ -895,12 +955,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Large Tick Size
+
 coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size = {}
 
 -- Size: Large Tick Size
@@ -927,12 +989,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.dissect = function(buffe
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_size, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Instrument Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -953,12 +1017,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maker Order Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id = {}
 
 -- Size: Maker Order Id
@@ -984,12 +1050,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mark Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.mark_price = {}
 
 -- Size: Mark Price
@@ -1016,12 +1084,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.dissect = function(buffer, of
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.mark_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.mark_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.match_id = {}
 
 -- Size: Match Id
@@ -1042,12 +1112,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.match_id.dissect = function(buffer, offs
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.match_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Max Buy Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price = {}
 
 -- Size: Max Buy Price
@@ -1074,12 +1146,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.max_buy_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.max_buy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Count of messages contained within the packet
+
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -1100,12 +1174,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count Short
+-- ***********************************************************************
+-- Message Count Short: messageCount
+
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short = {}
 
 -- Size: Message Count Short
@@ -1126,12 +1202,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.dissect = function(b
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count_short, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count_short, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message including this header
+
 coinbase_deribit_marketdataapi_sbe_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -1152,12 +1230,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_length.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_length.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Order Quantity
+
 coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity = {}
 
 -- Size: Min Order Quantity
@@ -1178,12 +1258,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.dissect = function(bu
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.min_order_quantity, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.min_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Sell Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price = {}
 
 -- Size: Min Sell Price
@@ -1210,12 +1292,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.min_sell_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.min_sell_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Name
+
 coinbase_deribit_marketdataapi_sbe_v1_0.name = {}
 
 -- Size: Name
@@ -1249,12 +1333,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.name.dissect = function(buffer, offset, 
 
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.name, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -1275,12 +1361,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.dissect = function(buffer, 
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Legs
+
 coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1301,12 +1389,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Interest
+
 coinbase_deribit_marketdataapi_sbe_v1_0.open_interest = {}
 
 -- Size: Open Interest
@@ -1327,12 +1417,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.open_interest, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.order_id = {}
 
 -- Size: Order Id
@@ -1353,12 +1445,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.order_id.dissect = function(buffer, offs
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Padding
+-- ***********************************************************************
+-- Padding: Alignment padding out to the message length
+
 coinbase_deribit_marketdataapi_sbe_v1_0.padding = {}
 
 -- Display: Padding
@@ -1372,12 +1466,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.padding.dissect = function(buffer, offse
   local value = range:bytes():tohex(false, " ")
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.padding.display(value, packet, parent, size)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.padding, range, range:raw(), display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.padding, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Padding 2
+
 coinbase_deribit_marketdataapi_sbe_v1_0.padding_2 = {}
 
 -- Size: Padding 2
@@ -1398,12 +1494,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.dissect = function(buffer, off
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.parse(range):tohex(false, " ")
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.padding_2, range, range:raw(), display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.padding_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.price = {}
 
 -- Size: Price
@@ -1430,12 +1528,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.price.dissect = function(buffer, offset,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Asset
+
 coinbase_deribit_marketdataapi_sbe_v1_0.price_asset = {}
 
 -- Size: Price Asset
@@ -1469,12 +1569,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.price_asset.dissect = function(buffer, o
 
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.price_asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.price_asset, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.price_asset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Asset
+
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_asset = {}
 
 -- Size: Quantity Asset
@@ -1508,12 +1610,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_asset.dissect = function(buffer
 
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_asset, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_asset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Exponent
+
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent = {}
 
 -- Size: Quantity Exponent
@@ -1534,12 +1638,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_exponent, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Mantissa
+
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa = {}
 
 -- Size: Quantity Mantissa
@@ -1560,12 +1666,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_mantissa, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ratio
+
 coinbase_deribit_marketdataapi_sbe_v1_0.ratio = {}
 
 -- Size: Ratio
@@ -1586,12 +1694,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ratio.dissect = function(buffer, offset,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.ratio.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ratio, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason
+
 coinbase_deribit_marketdataapi_sbe_v1_0.reason = {}
 
 -- Size: Reason
@@ -1619,12 +1729,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.reason.dissect = function(buffer, offset
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.reason.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Retry Delay Nanos
+
 coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos = {}
 
 -- Size: Retry Delay Nanos
@@ -1645,12 +1757,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.dissect = function(buf
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retry_delay_nanos, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retry_delay_nanos, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Version
+
 coinbase_deribit_marketdataapi_sbe_v1_0.schema_version = {}
 
 -- Size: Schema Version
@@ -1671,12 +1785,15 @@ coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.schema_version, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.schema_version, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: UTC timestamp of when the packet was sent, nanoseconds since Unix epoch (January
+-- 1st, 1970, 00:00:00 GMT)
+
 coinbase_deribit_marketdataapi_sbe_v1_0.sending_time = {}
 
 -- Size: Sending Time
@@ -1697,12 +1814,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 coinbase_deribit_marketdataapi_sbe_v1_0.seq_num = {}
 
 -- Size: Seq Num
@@ -1723,12 +1842,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.dissect = function(buffer, offse
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price = {}
 
 -- Size: Settlement Price
@@ -1765,12 +1886,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.dissect = function(buff
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sort Order Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id = {}
 
 -- Size: Sort Order Id
@@ -1791,12 +1914,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.dissect = function(buffer,
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.sort_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.sort_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 coinbase_deribit_marketdataapi_sbe_v1_0.status = {}
 
 -- Size: Status
@@ -1826,12 +1951,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.status.dissect = function(buffer, offset
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.status.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.status, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.strike_price = {}
 
 -- Size: Strike Price
@@ -1868,12 +1995,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.dissect = function(buffer, 
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Taker Order Id
+
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id = {}
 
 -- Size: Taker Order Id
@@ -1894,12 +2023,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
@@ -1943,12 +2074,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.template_id.dissect = function(buffer, o
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.template_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Price
+
 coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price = {}
 
 -- Size: Threshold Price
@@ -1975,12 +2108,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.dissect = function(buffe
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.threshold_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.threshold_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Size
+
 coinbase_deribit_marketdataapi_sbe_v1_0.tick_size = {}
 
 -- Size: Tick Size
@@ -2007,12 +2142,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.dissect = function(buffer, off
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.tick_size, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 coinbase_deribit_marketdataapi_sbe_v1_0.timestamp = {}
 
 -- Size: Timestamp
@@ -2033,12 +2170,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Filled Mantissa
+
 coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa = {}
 
 -- Size: Total Filled Mantissa
@@ -2059,12 +2198,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.dissect = function
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.total_filled_mantissa, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.total_filled_mantissa, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Count
+
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_count = {}
 
 -- Size: Trade Count
@@ -2085,12 +2226,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.dissect = function(buffer, o
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_count, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 coinbase_deribit_marketdataapi_sbe_v1_0.trading_status = {}
 
 -- Size: Trading Status
@@ -2120,12 +2263,15 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.dissect = function(buffer
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trading_status, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: UTC timestamp of when the transaction occurred, nanoseconds since Unix epoch
+-- (January 1st, 1970, 00:00:00 GMT)
+
 coinbase_deribit_marketdataapi_sbe_v1_0.transact_time = {}
 
 -- Size: Transact Time
@@ -2146,19 +2292,21 @@ coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.dissect = function(buffer,
 
   if value == Int64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type
+
 coinbase_deribit_marketdataapi_sbe_v1_0.type = {}
 
 -- Size: Type
@@ -2188,12 +2336,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.type.dissect = function(buffer, offset, 
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.type.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying
+
 coinbase_deribit_marketdataapi_sbe_v1_0.underlying = {}
 
 -- Size: Underlying
@@ -2227,7 +2377,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.underlying.dissect = function(buffer, of
 
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.underlying, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.underlying, range, value, display)
 
   return offset + length, value
 end
@@ -2237,7 +2387,9 @@ end
 -- Dissect Coinbase Deribit MarketDataApi Sbe 1.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Retransmit Reject Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message = {}
 
 -- Size: Retransmit Reject Message
@@ -2271,12 +2423,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2285,7 +2437,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Request Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message = {}
 
 -- Size: Retransmit Request Message
@@ -2315,12 +2469,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit_request_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2329,7 +2483,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- End Of Cycle Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message = {}
 
 -- Size: End Of Cycle Message
@@ -2355,12 +2511,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.end_of_cycle_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.end_of_cycle_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2369,7 +2525,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Snapshot Trailer Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message = {}
 
 -- Size: Snapshot Trailer Message
@@ -2403,12 +2561,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot_trailer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot_trailer_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2417,7 +2575,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Snapshot Header Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message = {}
 
 -- Size: Snapshot Header Message
@@ -2451,12 +2611,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot_header_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2465,7 +2625,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message.dissect = functi
   end
 end
 
--- Taker Flags
+-- ***********************************************************************
+-- Taker Flags: TradeFlags bit set
+
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags = {}
 
 -- Size: Taker Flags
@@ -2498,16 +2660,16 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.bits = function(range, value, packet, parent)
 
   -- Is Sell: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_sell, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_sell, range, value)
 
   -- Is Liquidation: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_liquidation, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_liquidation, range, value)
 
   -- Was Delayed: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.was_delayed, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.was_delayed, range, value)
 
   -- Reserved 4 To 32: 29 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_32, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_32, range, value)
 end
 
 -- Dissect: Taker Flags
@@ -2516,7 +2678,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_flags, range, display)
 
   if show.structs then
     coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.bits(range, value, packet, element)
@@ -2525,7 +2687,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Block Trade Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message = {}
 
 -- Size: Block Trade Message
@@ -2611,12 +2775,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_trade_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2625,7 +2789,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message.dissect = function(b
   end
 end
 
--- Maker Flags
+-- ***********************************************************************
+-- Maker Flags: TradeFlags bit set
+
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags = {}
 
 -- Size: Maker Flags
@@ -2658,16 +2824,16 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.bits = function(range, value, packet, parent)
 
   -- Is Sell: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_sell, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_sell, range, value)
 
   -- Is Liquidation: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_liquidation, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_liquidation, range, value)
 
   -- Was Delayed: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.was_delayed, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.was_delayed, range, value)
 
   -- Reserved 4 To 32: 29 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_32, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_32, range, value)
 end
 
 -- Dissect: Maker Flags
@@ -2676,7 +2842,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_flags, range, display)
 
   if show.structs then
     coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.bits(range, value, packet, element)
@@ -2685,7 +2851,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Trade Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_message = {}
 
 -- Size: Trade Message
@@ -2731,12 +2899,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2745,7 +2913,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_message.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Trade Summary Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message = {}
 
 -- Size: Trade Summary Message
@@ -2799,12 +2969,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_summary_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2813,7 +2983,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Ask Delete Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message = {}
 
 -- Size: Ask Delete Message
@@ -2843,12 +3015,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_delete_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2857,7 +3029,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Bid Delete Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message = {}
 
 -- Size: Bid Delete Message
@@ -2887,12 +3061,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_delete_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2901,7 +3075,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Ask Qty Reduced Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message = {}
 
 -- Size: Ask Qty Reduced Message
@@ -2935,12 +3111,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_qty_reduced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_qty_reduced_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2949,7 +3125,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Bid Qty Reduced Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message = {}
 
 -- Size: Bid Qty Reduced Message
@@ -2983,12 +3161,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_qty_reduced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_qty_reduced_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2997,7 +3175,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Ask Put Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message = {}
 
 -- Size: Ask Put Message
@@ -3039,12 +3219,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_put_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ask_put_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3053,7 +3233,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Bid Put Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message = {}
 
 -- Size: Bid Put Message
@@ -3095,12 +3277,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_put_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.bid_put_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3109,7 +3291,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Instrument Status Update Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message = {}
 
 -- Size: Instrument Status Update Message
@@ -3139,12 +3323,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_status_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_status_update_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3153,7 +3337,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Instrument Ref Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message = {}
 
 -- Size: Instrument Ref Message
@@ -3203,12 +3389,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_ref_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_ref_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3217,7 +3403,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Instrument Info Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message = {}
 
 -- Size: Instrument Info Message
@@ -3255,12 +3443,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_info_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3269,7 +3457,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Index Info Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message = {}
 
 -- Size: Index Info Message
@@ -3299,12 +3489,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_info_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3313,7 +3503,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Index Definition Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message = {}
 
 -- Size: Index Definition Message
@@ -3343,12 +3535,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_definition_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3357,7 +3549,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.dissect = funct
   end
 end
 
--- Instrument Definition Message Legs Group
+-- ***********************************************************************
+-- Instrument Definition Message Legs Group: legs
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group = {}
 
 -- Size: Instrument Definition Message Legs Group
@@ -3376,8 +3570,8 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
 
   -- Implicit Instrument Definition Message Legs Group Index
   if instrument_definition_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group_index, instrument_definition_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group_index, instrument_definition_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Instrument Id: int64
@@ -3393,12 +3587,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.dissect = function(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.fields(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3407,7 +3601,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -3437,12 +3633,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3451,7 +3647,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.dissect = function(b
   end
 end
 
--- Instrument Definition Message Legs Groups
+-- ***********************************************************************
+-- Instrument Definition Message Legs Groups: legs Block
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups = {}
 
 -- Calculate size of: Instrument Definition Message Legs Groups
@@ -3494,12 +3692,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3508,7 +3706,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   end
 end
 
--- Instrument Definition Message Large Tick Sizes Group
+-- ***********************************************************************
+-- Instrument Definition Message Large Tick Sizes Group: largeTickSizes
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group = {}
 
 -- Size: Instrument Definition Message Large Tick Sizes Group
@@ -3527,8 +3727,8 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
 
   -- Implicit Instrument Definition Message Large Tick Sizes Group Index
   if instrument_definition_message_large_tick_sizes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group_index, instrument_definition_message_large_tick_sizes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group_index, instrument_definition_message_large_tick_sizes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Large Tick Size: Price9
@@ -3544,12 +3744,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.dissect = function(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.fields(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3558,7 +3758,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   end
 end
 
--- Instrument Definition Message Large Tick Sizes Groups
+-- ***********************************************************************
+-- Instrument Definition Message Large Tick Sizes Groups: largeTickSizes Block
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups = {}
 
 -- Calculate size of: Instrument Definition Message Large Tick Sizes Groups
@@ -3601,12 +3803,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_groups, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3615,7 +3817,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: InstrumentFlags bit set
+
 coinbase_deribit_marketdataapi_sbe_v1_0.flags = {}
 
 -- Size: Flags
@@ -3648,16 +3852,16 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.flags.bits = function(range, value, packet, parent)
 
   -- Is Reversed: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_reversed, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_reversed, range, value)
 
   -- Is Put Option: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_put_option, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_put_option, range, value)
 
   -- Is Perpetual: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_perpetual, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_perpetual, range, value)
 
   -- Reserved 4 To 8: 5 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_8, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_4_to_8, range, value)
 end
 
 -- Dissect: Flags
@@ -3666,7 +3870,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.flags.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.flags, range, display)
 
   if show.structs then
     coinbase_deribit_marketdataapi_sbe_v1_0.flags.bits(range, value, packet, element)
@@ -3675,7 +3879,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Instrument Definition Message
+
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message = {}
 
 -- Calculate size of: Instrument Definition Message
@@ -3781,12 +3987,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3795,7 +4001,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.dissect = 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 coinbase_deribit_marketdataapi_sbe_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -3832,7 +4040,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- Message Flags
+-- ***********************************************************************
+-- Message Flags: Uint16 bit set carrying transaction boundary indicators
+
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags = {}
 
 -- Size: Message Flags
@@ -3861,13 +4071,13 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.bits = function(range, value, packet, parent)
 
   -- Start Of Transaction: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.start_of_transaction, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.start_of_transaction, range, value)
 
   -- End Of Transaction: 1 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.end_of_transaction, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.end_of_transaction, range, value)
 
   -- Reserved Bits: 14 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_bits, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Message Flags
@@ -3876,7 +4086,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_flags, range, display)
 
   if show.structs then
     coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.bits(range, value, packet, element)
@@ -3885,7 +4095,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- Md Message Header
+-- ***********************************************************************
+-- Md Message Header: Coinbase Deribit Market Data per-message header
+
 coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header = {}
 
 -- Size: Md Message Header
@@ -3927,12 +4139,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message_header, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3941,7 +4153,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header.dissect = function(buf
   end
 end
 
--- Md Message
+-- ***********************************************************************
+-- Md Message: Coinbase Deribit Market Data per-message wrapper — Md Message Header plus payload
+
 coinbase_deribit_marketdataapi_sbe_v1_0.md_message = {}
 
 -- Read runtime size of: Md Message
@@ -3965,8 +4179,8 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message.fields = function(buffer, off
 
   -- Implicit Md Message Index
   if md_message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message_index, md_message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message_index, md_message_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Message Header: Struct of 5 fields
@@ -4002,11 +4216,11 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message, buffer(offset, 0))
     local current = coinbase_deribit_marketdataapi_sbe_v1_0.md_message.fields(buffer, offset, packet, parent, size_of_md_message, md_message_index)
-    parent:set_len(size_of_md_message)
+    tree.set_len(parent, size_of_md_message)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.md_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4017,7 +4231,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message.dissect = function(buffer, of
   end
 end
 
--- Empty Packet
+-- ***********************************************************************
+-- Empty Packet: A packet header with no messages behind it, message count zero
+
 coinbase_deribit_marketdataapi_sbe_v1_0.empty_packet = {}
 
 -- Display: Empty Packet
@@ -4034,7 +4250,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.empty_packet.dissect = function(buffer, 
   return offset
 end
 
--- Md Messages
+-- ***********************************************************************
+-- Md Messages: Branch
+
 coinbase_deribit_marketdataapi_sbe_v1_0.md_messages = {}
 
 -- Dispatch: Md Messages
@@ -4060,7 +4278,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_messages.dissect = function(buffer, o
   end
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Uint16 bit set carrying the packet type (INCREMENTAL_UPDATE / SNAPSHOT / RETRANSMIT)
+
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -4093,16 +4313,16 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.bits = function(range, value, packet, parent)
 
   -- Incremental Update: choice
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_update, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_update, range, value)
 
   -- Snapshot: choice
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.snapshot, range, value)
 
   -- Retransmit: choice
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retransmit, range, value)
 
   -- Packet Reserved Bits: 13 Bit
-  parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_reserved_bits, range, value)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_reserved_bits, range, value)
 end
 
 -- Dissect: Packet Type
@@ -4111,7 +4331,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_type, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_type, range, display)
 
   if show.structs then
     coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.bits(range, value, packet, element)
@@ -4120,7 +4340,10 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Coinbase Deribit Market Data packet header — 24 bytes, common to all multicast
+-- channels
+
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -4162,12 +4385,12 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_header, buffer(offset, 0))
     local index = coinbase_deribit_marketdataapi_sbe_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_marketdataapi_sbe_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4176,7 +4399,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Coinbase Deribit Market Data Udp Packet
+
 coinbase_deribit_marketdataapi_sbe_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -4215,7 +4440,7 @@ function omi_coinbase_deribit_marketdataapi_sbe_v1_0.dissector(buffer, packet, p
   packet.cols.protocol = omi_coinbase_deribit_marketdataapi_sbe_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0, buffer(), omi_coinbase_deribit_marketdataapi_sbe_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0, buffer(), omi_coinbase_deribit_marketdataapi_sbe_v1_0.description, "("..buffer:len().." Bytes)")
   return coinbase_deribit_marketdataapi_sbe_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

@@ -199,6 +199,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -215,7 +229,9 @@ end
 -- Aquis AquisEquities TradingProtocol Atp 4.0 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Clearing account identifier
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.account = {}
 
 -- Size: Account
@@ -236,12 +252,15 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.account.dissect = function(buffer, 
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.account.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.account, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Atp Seq No
+-- ***********************************************************************
+-- Atp Seq No: The next sequence number that the trading Member is expecting to receive on messages
+-- from Aquis
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.atp_seq_no = {}
 
 -- Size: Atp Seq No
@@ -262,12 +281,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.atp_seq_no.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.atp_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.atp_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.atp_seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.atp_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Blotter Blacklist
+-- ***********************************************************************
+-- Blotter Blacklist: 50 byte blacklist as agreed with OptimX
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.blotter_blacklist = {}
 
 -- Size: Blotter Blacklist
@@ -301,12 +322,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.blotter_blacklist.dissect = functio
 
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.blotter_blacklist.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.blotter_blacklist, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.blotter_blacklist, range, value, display)
 
   return offset + length, value
 end
 
--- Bust Timestamp
+-- ***********************************************************************
+-- Bust Timestamp: Time that the trade was busted by Aquis
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.bust_timestamp = {}
 
 -- Size: Bust Timestamp
@@ -327,12 +350,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.bust_timestamp.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Cancellation Timestamp
+-- ***********************************************************************
+-- Cancellation Timestamp: Time that the cancellation was accepted or rejected by the Aquis system
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.cancellation_timestamp = {}
 
 -- Size: Cancellation Timestamp
@@ -353,12 +378,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.cancellation_timestamp.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ccp Code
+-- ***********************************************************************
+-- Ccp Code: Clearing CCP code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ccp_code = {}
 
 -- Size: Ccp Code
@@ -379,12 +406,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ccp_code.dissect = function(buffer,
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.ccp_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ccp_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ccp_code, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ccp_code, range, value, display)
 
   return offset + length, value
 end
 
--- Client Seq No
+-- ***********************************************************************
+-- Client Seq No: Next sequence number Aquis expects to receive
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.client_seq_no = {}
 
 -- Size: Client Seq No
@@ -405,12 +434,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.client_seq_no.dissect = function(bu
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.client_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.client_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.client_seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.client_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Designated Order Id
+-- ***********************************************************************
+-- Designated Order Id: The order ID of the contra as provided by OptimX
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.designated_order_id = {}
 
 -- Size: Designated Order Id
@@ -436,12 +467,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.designated_order_id.dissect = funct
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.designated_order_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.designated_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.designated_order_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.designated_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Display Quantity
+-- ***********************************************************************
+-- Display Quantity: Display quantity for an iceberg order
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.display_quantity = {}
 
 -- Size: Display Quantity
@@ -467,12 +500,15 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.display_quantity.dissect = function
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.display_quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.display_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.display_quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.display_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Inactivity Timeout
+-- ***********************************************************************
+-- Inactivity Timeout: Optional inactivity timeout, in seconds. If there are no messages received
+-- for this period of time then Aquis will close the session (triggering cancel on disconnect)
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.inactivity_timeout = {}
 
 -- Size: Inactivity Timeout
@@ -493,12 +529,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.inactivity_timeout.dissect = functi
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.inactivity_timeout.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.inactivity_timeout.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.inactivity_timeout, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.inactivity_timeout, range, value, display)
 
   return offset + length, value
 end
 
--- Invite Timestamp
+-- ***********************************************************************
+-- Invite Timestamp: Time the IOI Invite was sent
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.invite_timestamp = {}
 
 -- Size: Invite Timestamp
@@ -519,12 +557,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.invite_timestamp.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ioi Order Type
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_order_type = {}
 
 -- Size: Ioi Order Type
@@ -551,12 +591,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_order_type.dissect = function(b
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_order_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_order_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Liq Indicator
+-- ***********************************************************************
+-- Liq Indicator: Liquidity indicator
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.liq_indicator = {}
 
 -- Size: Liq Indicator
@@ -585,12 +627,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.liq_indicator.dissect = function(bu
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.liq_indicator.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.liq_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.liq_indicator, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.liq_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason Code
+-- ***********************************************************************
+-- Logout Reason Code: Reason code for logout
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.logout_reason_code = {}
 
 -- Size: Logout Reason Code
@@ -621,12 +665,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.logout_reason_code.dissect = functi
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.logout_reason_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.logout_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.logout_reason_code, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.logout_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Id
+-- ***********************************************************************
+-- Market Data Id: The ID of this order as seen in the Aquis market data
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.market_data_id = {}
 
 -- Size: Market Data Id
@@ -652,12 +698,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.market_data_id.dissect = function(b
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.market_data_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.market_data_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.market_data_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.market_data_id, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum quantity (shares) of an order to be executed
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.min_qty = {}
 
 -- Size: Min Qty
@@ -683,12 +731,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.min_qty.dissect = function(buffer, 
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.min_qty.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.min_qty, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modification Timestamp
+-- ***********************************************************************
+-- Modification Timestamp: Time that the modification was accepted or rejected by the Aquis system
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.modification_timestamp = {}
 
 -- Size: Modification Timestamp
@@ -709,12 +759,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.modification_timestamp.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of message including this header
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.msg_length = {}
 
 -- Size: Msg Length
@@ -735,12 +787,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.msg_length.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_length.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_length, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq No
+-- ***********************************************************************
+-- Msg Seq No: Message sequence number, from the user or Aquis
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.msg_seq_no = {}
 
 -- Size: Msg Seq No
@@ -761,12 +815,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.msg_seq_no.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Atp Message type
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.msg_type = {}
 
 -- Size: Msg Type
@@ -811,12 +867,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.msg_type.dissect = function(buffer,
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Aqx Ord Id
+-- ***********************************************************************
+-- New Aqx Ord Id: The ID of the iceberg order refresh as seen in the Aquis market data
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.new_aqx_ord_id = {}
 
 -- Size: New Aqx Ord Id
@@ -837,12 +895,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.new_aqx_ord_id.dissect = function(b
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.new_aqx_ord_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.new_aqx_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.new_aqx_ord_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.new_aqx_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Optim X Universe
+-- ***********************************************************************
+-- Optim X Universe: OptimX universe visibility
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.optim_x_universe = {}
 
 -- Size: Optim X Universe
@@ -869,12 +929,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.optim_x_universe.dissect = function
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.optim_x_universe.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.optim_x_universe.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.optim_x_universe, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.optim_x_universe, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Capacity
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_capacity = {}
 
 -- Size: Order Capacity
@@ -901,12 +963,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_capacity.dissect = function(b
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.order_capacity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Order reference number
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_ref = {}
 
 -- Size: Order Ref
@@ -927,12 +991,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_ref.dissect = function(buffer
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.order_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_type = {}
 
 -- Size: Order Type
@@ -966,12 +1032,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_type.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.order_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Aqx Ord Id
+-- ***********************************************************************
+-- Orig Aqx Ord Id: The ID of the original order as seen in the Aquis market data
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.orig_aqx_ord_id = {}
 
 -- Size: Orig Aqx Ord Id
@@ -992,12 +1060,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.orig_aqx_ord_id.dissect = function(
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.orig_aqx_ord_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.orig_aqx_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.orig_aqx_ord_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.orig_aqx_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password as agreed with Aquis to verify the user
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.password = {}
 
 -- Size: Password
@@ -1031,12 +1101,16 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.password.dissect = function(buffer,
 
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.password, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Peg Difference
+-- ***********************************************************************
+-- Peg Difference: Only applicable for AoD Near Touch Pegged orders. Value will be added to the peg
+-- calculation. Value should be < 0 for an aggressive offset on a sell order. PegDifference is
+-- rounded (down for buy, up for sell) to fit the tick size.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.peg_difference = {}
 
 -- Size: Peg Difference
@@ -1057,12 +1131,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.peg_difference.dissect = function(b
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.peg_difference.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.peg_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.peg_difference, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.peg_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order or trade
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.price = {}
 
 -- Size: Price
@@ -1099,12 +1175,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.price.dissect = function(buffer, of
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.price.translate(raw)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.price, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Version of the protocol being used
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.protocol_version = {}
 
 -- Size: Protocol Version
@@ -1125,12 +1203,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.protocol_version.dissect = function
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.protocol_version.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.quantity = {}
 
 -- Size: Quantity
@@ -1151,12 +1231,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.quantity.dissect = function(buffer,
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Text
+-- ***********************************************************************
+-- Reason Text: Text describing reason for logout
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.reason_text = {}
 
 -- Size: Reason Text
@@ -1190,12 +1272,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.reason_text.dissect = function(buff
 
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.reason_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reason_text, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reason_text, range, value, display)
 
   return offset + length, value
 end
 
--- Request Ref
+-- ***********************************************************************
+-- Request Ref: Sequence number (msgSeqNo) of the trading Member's request message
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.request_ref = {}
 
 -- Size: Request Ref
@@ -1221,12 +1305,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.request_ref.dissect = function(buff
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.request_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.request_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.request_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.request_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1247,12 +1333,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_2.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_2.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1273,12 +1361,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_8.dissect = function(buffe
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_8.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Result Code
+-- ***********************************************************************
+-- Result Code: Login result code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.result_code = {}
 
 -- Size: Result Code
@@ -1308,12 +1398,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.result_code.dissect = function(buff
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.result_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.result_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.result_code, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.result_code, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Long
+-- ***********************************************************************
+-- Security Id Long: Numeric security identifier
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_long = {}
 
 -- Size: Security Id Long
@@ -1334,12 +1426,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_long.dissect = function
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_long.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.security_id_long, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.security_id_long, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id Short
+-- ***********************************************************************
+-- Security Id Short: Numeric security identifier
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_short = {}
 
 -- Size: Security Id Short
@@ -1360,12 +1454,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_short.dissect = functio
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_short.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.security_id_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.security_id_short, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.security_id_short, range, value, display)
 
   return offset + length, value
 end
 
--- Sender Id
+-- ***********************************************************************
+-- Sender Id: Value as agreed with Aquis to identify the Member’s ATP session
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.sender_id = {}
 
 -- Size: Sender Id
@@ -1399,12 +1495,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.sender_id.dissect = function(buffer
 
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.sender_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.sender_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.sender_id, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 1
+-- ***********************************************************************
+-- Short Code 1: Short code for party 1, as qualified by tableSelect1
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_1 = {}
 
 -- Size: Short Code 1
@@ -1432,12 +1530,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_1.dissect = function(buf
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_1.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_1, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_1, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 2
+-- ***********************************************************************
+-- Short Code 2: Short code for party 2, as qualified by tableSelect2
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_2 = {}
 
 -- Size: Short Code 2
@@ -1465,12 +1565,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_2.dissect = function(buf
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_2.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_2, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_2, range, value, display)
 
   return offset + length, value
 end
 
--- Short Code 3
+-- ***********************************************************************
+-- Short Code 3: Short code for party 3, as qualified by tableSelect3
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_3 = {}
 
 -- Size: Short Code 3
@@ -1498,12 +1600,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_3.dissect = function(buf
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_3.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.short_code_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_3, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.short_code_3, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.side = {}
 
 -- Size: Side
@@ -1524,12 +1628,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.side.dissect = function(buffer, off
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.side.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.side, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1557,12 +1663,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.time_in_force.dissect = function(bu
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.time_in_force.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time that the order was accepted or rejected by the Aquis system
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1583,12 +1691,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.timestamp.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Capture Type
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_type = {}
 
 -- Size: Trade Capture Type
@@ -1618,12 +1728,15 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_type.dissect = functi
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Ref
+-- ***********************************************************************
+-- Trade Ref: Trade reference number. Corresponds to the TVTIC (RTS 24 Art.12 & RTS 22 Field 3 Table
+-- 2).
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_ref = {}
 
 -- Size: Trade Ref
@@ -1644,12 +1757,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_ref.dissect = function(buffer
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Timestamp
+-- ***********************************************************************
+-- Trade Timestamp: Time that the trade occurred on the Aquis system
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_timestamp = {}
 
 -- Size: Trade Timestamp
@@ -1670,12 +1785,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_timestamp.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Number of shares traded, if any
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1696,12 +1813,14 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.traded_quantity.dissect = function(
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.traded_quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- User Tag
+-- ***********************************************************************
+-- User Tag: Free form tag assigned by trading Member
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.user_tag = {}
 
 -- Size: User Tag
@@ -1722,7 +1841,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.user_tag.dissect = function(buffer,
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.user_tag.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.user_tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.user_tag, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.user_tag, range, value, display)
 
   return offset + length, value
 end
@@ -1732,7 +1851,9 @@ end
 -- Dissect Aquis AquisEquities TradingProtocol Atp 4.0
 -----------------------------------------------------------------------
 
--- Ioi Firmup Message
+-- ***********************************************************************
+-- Ioi Firmup Message: Firm up message to be used as a response to an invite.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_firmup_message = {}
 
 -- Size: Ioi Firmup Message
@@ -1774,12 +1895,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_firmup_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_firmup_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_firmup_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_firmup_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_firmup_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1788,7 +1909,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_firmup_message.dissect = functi
   end
 end
 
--- Ioi Invite Message
+-- ***********************************************************************
+-- Ioi Invite Message: Message from Aquis to the member indicating a firm up invite. The invite will
+-- expire 300ms after the value in the timestamp field.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_invite_message = {}
 
 -- Size: Ioi Invite Message
@@ -1834,12 +1958,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_invite_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_invite_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_invite_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_invite_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_invite_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1848,7 +1972,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_invite_message.dissect = functi
   end
 end
 
--- Ioi Extended Flags
+-- ***********************************************************************
+-- Ioi Extended Flags: IOI extended order flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags = {}
 
 -- Size: Ioi Extended Flags
@@ -1877,13 +2003,13 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.bits = function(range, value, packet, parent)
 
   -- Stp Enable: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.stp_enable, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.stp_enable, range, value)
 
   -- Lis Only: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis_only, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis_only, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
 end
 
 -- Dissect: Ioi Extended Flags
@@ -1892,7 +2018,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.dissect = functi
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_extended_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_extended_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.bits(range, value, packet, element)
@@ -1901,7 +2027,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_extended_flags.dissect = functi
   return offset + size, value
 end
 
--- Table Select 3
+-- ***********************************************************************
+-- Table Select 3: Party role qualifier and role for party 3
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3 = {}
 
 -- Size: Table Select 3
@@ -1926,10 +2054,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 3
@@ -1938,7 +2066,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.dissect = function(b
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_3, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_3, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.bits(range, value, packet, element)
@@ -1947,7 +2075,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_3.dissect = function(b
   return offset + size, value
 end
 
--- Table Select 2
+-- ***********************************************************************
+-- Table Select 2: Party role qualifier and role for party 2
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2 = {}
 
 -- Size: Table Select 2
@@ -1972,10 +2102,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 2
@@ -1984,7 +2114,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.dissect = function(b
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_2, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_2, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.bits(range, value, packet, element)
@@ -1993,7 +2123,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_2.dissect = function(b
   return offset + size, value
 end
 
--- Table Select 1
+-- ***********************************************************************
+-- Table Select 1: Party role qualifier and role for party 1
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1 = {}
 
 -- Size: Table Select 1
@@ -2018,10 +2150,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.bits = function(range, value, packet, parent)
 
   -- Party Role: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role, range, value)
 
   -- Party Role Qualifier: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.party_role_qualifier, range, value)
 end
 
 -- Dissect: Table Select 1
@@ -2030,7 +2162,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.dissect = function(b
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_1, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.table_select_1, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.bits(range, value, packet, element)
@@ -2039,7 +2171,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.table_select_1.dissect = function(b
   return offset + size, value
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Order flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.flags = {}
 
 -- Size: Flags
@@ -2072,16 +2206,16 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.flags.bits = function(range, value, packet, parent)
 
   -- Liq Prov: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.liq_prov, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.liq_prov, range, value)
 
   -- Algo Trade Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.algo_trade_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.algo_trade_flag, range, value)
 
   -- Dea Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dea_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dea_flag, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_5, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_5, range, value)
 end
 
 -- Dissect: Flags
@@ -2090,7 +2224,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.flags.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.flags.bits(range, value, packet, element)
@@ -2099,7 +2233,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Ioi Add Message
+-- ***********************************************************************
+-- Ioi Add Message: IOI to send a conditional into the AMP or AVM. Expect a response using Order Add
+-- Response Message. IOIs can be cancelled and modified using Order Modify and Order Cancel.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_add_message = {}
 
 -- Size: Ioi Add Message
@@ -2201,12 +2338,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.ioi_add_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2215,7 +2352,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.ioi_add_message.dissect = function(
   end
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If a trade is invalidated, a Trade Bust message is sent to notify the trading
+-- Member.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -2261,12 +2401,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_bust_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2275,7 +2415,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_bust_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags = {}
 
 -- Size: Trade Flags
@@ -2304,13 +2446,13 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.bits = function(range, value, packet, parent)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
 
   -- Lis: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
 
   -- Dark Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -2319,7 +2461,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.dissect = function(buff
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.bits(range, value, packet, element)
@@ -2328,7 +2470,11 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_flags.dissect = function(buff
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: The Trade message is published by Aquis when an order executes. The Trade message
+-- is also used to communicate indicative trade reports at lock time for Market at Close orders, and
+-- matched firm VWAP orders beginning their crossing duration.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_message = {}
 
 -- Size: Trade Message
@@ -2394,12 +2540,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2408,7 +2554,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_message.dissect = function(bu
   end
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of order and reject or cancel code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.status = {}
 
 -- Size: Status
@@ -2433,10 +2581,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.status.bits = function(range, value, packet, parent)
 
   -- Reason Code: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reason_code, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reason_code, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
 end
 
 -- Dissect: Status
@@ -2445,7 +2593,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.status.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.status.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.status.bits(range, value, packet, element)
@@ -2454,7 +2602,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Trade Capture Response Message
+-- ***********************************************************************
+-- Trade Capture Response Message: Aquis sends a Trade Capture Response Message to accept or reject
+-- a Trade Capture Message.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_response_message = {}
 
 -- Size: Trade Capture Response Message
@@ -2492,12 +2643,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_response_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2506,7 +2657,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_response_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Trade Capture Flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags = {}
 
 -- Size: Trade Capture Flags
@@ -2531,13 +2684,13 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_1, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_1, range, value)
 
   -- Algo Trade Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.algo_trade_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.algo_trade_flag, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Capture Flags
@@ -2546,7 +2699,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.dissect = funct
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.bits(range, value, packet, element)
@@ -2555,7 +2708,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_flags.dissect = funct
   return offset + size, value
 end
 
--- Trade Capture Message
+-- ***********************************************************************
+-- Trade Capture Message: Aquis uses a Trade Capture Report message for the purposes of allowing
+-- members to submit Large In Scale (LIS) and Benchmark Cross trades to the exchange.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_message = {}
 
 -- Size: Trade Capture Message
@@ -2605,12 +2761,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.trade_capture_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2619,7 +2775,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.trade_capture_message.dissect = fun
   end
 end
 
--- Iceberg Order Refresh Message
+-- ***********************************************************************
+-- Iceberg Order Refresh Message: Aquis sends an Iceberg Order Refresh message to notify the Member
+-- when an iceberg order is refreshed from the non-displayed reserve quantity.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.iceberg_order_refresh_message = {}
 
 -- Size: Iceberg Order Refresh Message
@@ -2657,12 +2816,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.iceberg_order_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.iceberg_order_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.iceberg_order_refresh_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.iceberg_order_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.iceberg_order_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2671,7 +2830,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.iceberg_order_refresh_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Order Modify Response Flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags = {}
 
 -- Size: Order Modify Response Flags
@@ -2700,13 +2861,13 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.bits = function(range, value, packet, parent)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
 
   -- Lis: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
 
   -- Dark Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
 end
 
 -- Dissect: Order Modify Response Flags
@@ -2715,7 +2876,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.dissect
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_response_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_response_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.bits(range, value, packet, element)
@@ -2724,7 +2885,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_flags.dissect
   return offset + size, value
 end
 
--- Status Modification Reason
+-- ***********************************************************************
+-- Status Modification Reason: Order status and reason code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason = {}
 
 -- Size: Status Modification Reason
@@ -2749,10 +2912,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.bits = function(range, value, packet, parent)
 
   -- Modification Reason: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.modification_reason, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.modification_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
 end
 
 -- Dissect: Status Modification Reason
@@ -2761,7 +2924,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.dissect 
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_modification_reason, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_modification_reason, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.bits(range, value, packet, element)
@@ -2770,7 +2933,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.dissect 
   return offset + size, value
 end
 
--- Status Reject Reason
+-- ***********************************************************************
+-- Status Reject Reason: Order status and reason code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason = {}
 
 -- Size: Status Reject Reason
@@ -2795,10 +2960,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.bits = function(range, value, packet, parent)
 
   -- Reject Reason: 5 Bit Unsigned Fixed Width Integer Enum with 27 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reject_reason, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.reject_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
 end
 
 -- Dissect: Status Reject Reason
@@ -2807,7 +2972,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.dissect = func
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_reject_reason, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_reject_reason, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.bits(range, value, packet, element)
@@ -2816,7 +2981,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_reject_reason.dissect = func
   return offset + size, value
 end
 
--- Order Modify Response Status
+-- ***********************************************************************
+-- Order Modify Response Status: Status of order and reject or cancel code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_status = {}
 
 -- Size: Order Modify Response Status
@@ -2839,7 +3006,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_status.dissec
   return aquis_aquisequities_tradingprotocol_atp_v4_0.status_modification_reason.dissect(buffer, offset, packet, parent)
 end
 
--- Order Modify Response Message
+-- ***********************************************************************
+-- Order Modify Response Message: Aquis sends an Order Modify Response to accept or reject an Order
+-- Modify or an Order Modify Extended message.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_message = {}
 
 -- Size: Order Modify Response Message
@@ -2885,12 +3055,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_response_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2899,7 +3069,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_response_message.disse
   end
 end
 
--- Status Cancel Reason
+-- ***********************************************************************
+-- Status Cancel Reason: Order status and reason code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason = {}
 
 -- Size: Status Cancel Reason
@@ -2924,10 +3096,10 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.bits = function(range, value, packet, parent)
 
   -- Cancel Reason: 5 Bit Unsigned Fixed Width Integer Enum with 17 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.cancel_reason, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.cancel_reason, range, value)
 
   -- Order Status: 3 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_status, range, value)
 end
 
 -- Dissect: Status Cancel Reason
@@ -2936,7 +3108,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.dissect = func
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_cancel_reason, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.status_cancel_reason, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.bits(range, value, packet, element)
@@ -2945,7 +3117,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.status_cancel_reason.dissect = func
   return offset + size, value
 end
 
--- Order Cancel Response Status
+-- ***********************************************************************
+-- Order Cancel Response Status: Status of order and reject or cancel code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_status = {}
 
 -- Size: Order Cancel Response Status
@@ -2969,7 +3143,11 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_status.dissec
   return aquis_aquisequities_tradingprotocol_atp_v4_0.status.dissect(buffer, offset, packet, parent)
 end
 
--- Order Cancel Response Message
+-- ***********************************************************************
+-- Order Cancel Response Message: Aquis sends an Order Cancel Response to accept or reject an Order
+-- Cancel message. The message is also used if an order is cancelled by Market Operations or due to
+-- cancel on disconnect.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_message = {}
 
 -- Size: Order Cancel Response Message
@@ -3011,12 +3189,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_cancel_response_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3025,7 +3203,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_response_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Order Add Response Flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags = {}
 
 -- Size: Order Add Response Flags
@@ -3054,13 +3234,13 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.bits = function(range, value, packet, parent)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_6, range, value)
 
   -- Lis: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis, range, value)
 
   -- Dark Flag: 1 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.dark_flag, range, value)
 end
 
 -- Dissect: Order Add Response Flags
@@ -3069,7 +3249,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.dissect = 
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_response_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_response_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.bits(range, value, packet, element)
@@ -3078,7 +3258,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_flags.dissect = 
   return offset + size, value
 end
 
--- Order Add Response Status
+-- ***********************************************************************
+-- Order Add Response Status: Status of order and reject or cancel code
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_status = {}
 
 -- Size: Order Add Response Status
@@ -3102,7 +3284,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_status.dissect =
   return aquis_aquisequities_tradingprotocol_atp_v4_0.status.dissect(buffer, offset, packet, parent)
 end
 
--- Order Add Response Message
+-- ***********************************************************************
+-- Order Add Response Message: Aquis sends an Order Add Response message to acknowledge the receipt
+-- of an Order Add or an Order Add Extended message.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_message = {}
 
 -- Size: Order Add Response Message
@@ -3152,12 +3337,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_response_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3166,7 +3351,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_response_message.dissect 
   end
 end
 
--- Order Modify Extended Message
+-- ***********************************************************************
+-- Order Modify Extended Message: The Order Modify Extended message is sent when a user wants to
+-- modify an open Order Add Extended. All values must be included, even if some are unchanged.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_extended_message = {}
 
 -- Size: Order Modify Extended Message
@@ -3252,12 +3440,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_extended_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3266,7 +3454,11 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_extended_message.disse
   end
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: The Order Modify message is sent when a user wishes to modify an open
+-- order. Order quantity and/or limit price may be modified. Both values must be included, even if
+-- one of them is unchanged.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -3336,12 +3528,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_modify_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3350,7 +3542,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_modify_message.dissect = func
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: The Order Cancel message is sent when a user wishes to cancel an open
+-- order.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -3408,12 +3603,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_cancel_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3422,7 +3617,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_cancel_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Extended Order Flags
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags = {}
 
 -- Size: Extended Order Flags
@@ -3455,19 +3652,19 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.bits = function(range, value, packet, parent)
 
   -- Stp Enable: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.stp_enable, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.stp_enable, range, value)
 
   -- Lis Only: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis_only, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.lis_only, range, value)
 
   -- Routetolit: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.routetolit, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.routetolit, range, value)
 
   -- Routing: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.routing, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.routing, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_2, range, value)
+  tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.unused_2, range, value)
 end
 
 -- Dissect: Extended Order Flags
@@ -3476,7 +3673,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.dissect = func
   local range = buffer(offset, size)
   local value = aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.extended_order_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.extended_order_flags, range, display)
 
   if show.structs then
     aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.bits(range, value, packet, element)
@@ -3485,7 +3682,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.extended_order_flags.dissect = func
   return offset + size, value
 end
 
--- Order Add Extended Message
+-- ***********************************************************************
+-- Order Add Extended Message: The Order Add Extended message is sent by the trading Member to enter
+-- an order for a particular security with additional attributes.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_extended_message = {}
 
 -- Size: Order Add Extended Message
@@ -3607,12 +3807,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_extended_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3621,7 +3821,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_extended_message.dissect 
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: The Order Add message is sent by the trading Member to enter an order for a
+-- particular security.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_message = {}
 
 -- Size: Order Add Message
@@ -3707,12 +3910,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.order_add_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3721,7 +3924,11 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.order_add_message.dissect = functio
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: The Logout message is usually sent as a response to the Logout Request. However
+-- it may also be sent by Aquis in case of a low sequence number or other protocol violation, or for
+-- other reasons. The TCP/IP connection is closed immediately after this message has been sent.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.logout_message = {}
 
 -- Size: Logout Message
@@ -3751,12 +3958,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.logout_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3765,7 +3972,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.logout_message.dissect = function(b
   end
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: The Logout Request message is used by the trading Member to request the
+-- closure of a trading session.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -3782,7 +3992,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.logout_request_message.dissect = fu
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: A Heartbeat message is simply a message header with msgType is set to 0 and msgSeqNo
+-- set to the sequence number that will be sent on the next business message.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3799,7 +4012,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.heartbeat.dissect = function(buffer
   return offset
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by Aquis to acknowledge a Login
+-- request, and either accept or reject it.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.login_response_message = {}
 
 -- Size: Login Response Message
@@ -3829,12 +4045,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.login_response_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3843,7 +4059,10 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.login_response_message.dissect = fu
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is sent by the trading Member as the initial message used to
+-- establish a trading session. It is also used to re-establish a session after a break.
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.login_message = {}
 
 -- Size: Login Message
@@ -3885,12 +4104,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.login_message, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3899,7 +4118,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.login_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.payload = {}
 
 -- Dispatch: Payload
@@ -3937,7 +4158,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.payload.dissect = function(buffer, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis Atp message header
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.message_header = {}
 
 -- Size: Message Header
@@ -3971,12 +4194,12 @@ end
 aquis_aquisequities_tradingprotocol_atp_v4_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.message_header, buffer(offset, 0))
     local index = aquis_aquisequities_tradingprotocol_atp_v4_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3985,7 +4208,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.message_header.dissect = function(b
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Atp Message
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.message = {}
 
 -- Display: Message
@@ -4018,16 +4243,16 @@ aquis_aquisequities_tradingprotocol_atp_v4_0.message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisequities_tradingprotocol_atp_v4_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aquis_aquisequities_tradingprotocol_atp_v4_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4064,7 +4289,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Atp Tcp Message Block
+
 aquis_aquisequities_tradingprotocol_atp_v4_0.packet = {}
 
 -- Verify required size of Tcp packet
@@ -4123,7 +4350,7 @@ function omi_aquis_aquisequities_tradingprotocol_atp_v4_0.dissector(buffer, pack
   packet.cols.protocol = omi_aquis_aquisequities_tradingprotocol_atp_v4_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_0, buffer(), omi_aquis_aquisequities_tradingprotocol_atp_v4_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_0, buffer(), omi_aquis_aquisequities_tradingprotocol_atp_v4_0.description, "("..buffer:len().." Bytes)")
   return aquis_aquisequities_tradingprotocol_atp_v4_0.packet.dissect(buffer, packet, protocol)
 end
 

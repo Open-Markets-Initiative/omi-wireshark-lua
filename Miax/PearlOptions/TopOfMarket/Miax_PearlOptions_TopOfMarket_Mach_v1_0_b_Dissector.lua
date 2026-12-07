@@ -169,6 +169,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -226,7 +240,9 @@ end
 -- Miax PearlOptions TopOfMarket Mach 1.0.b Fields
 -----------------------------------------------------------------------
 
--- Active On Pearl
+-- ***********************************************************************
+-- Active On Pearl: Indicates if this symbol is tradable on PEARL in the current session:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl = {}
 
 -- Size: Active On Pearl
@@ -252,12 +268,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.active_on_pearl, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.active_on_pearl, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Condition
+-- ***********************************************************************
+-- Bid Condition: Valid Values:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition = {}
 
 -- Size: Bid Condition
@@ -286,12 +304,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.dissect = function(buffe
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: PEARL best bid price at the time stated in Timestamp and side specified in Message
+-- Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_price = {}
 
 -- Size: Bid Price
@@ -318,12 +339,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.dissect = function(buffer, o
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Priority Customer Size
+-- ***********************************************************************
+-- Bid Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best Bid
+-- Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size = {}
 
 -- Size: Bid Priority Customer Size
@@ -344,12 +368,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.dissect = f
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Aggregate size at PEARL best bid Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_size = {}
 
 -- Size: Bid Size
@@ -370,12 +397,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.dissect = function(buffer, of
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put = {}
 
 -- Size: Call Or Put
@@ -401,12 +430,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
+
 miax_pearloptions_topofmarket_mach_v1_0_b.closing_time = {}
 
 -- Size: Closing Time
@@ -424,12 +455,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.closing_time.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number. 0 for New trades. Greater than or equal to 0 for
+-- trades resulting from corrections/adjustments.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.correction_number = {}
 
 -- Size: Correction Number
@@ -450,12 +484,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.dissect = function(b
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Reason
+
 miax_pearloptions_topofmarket_mach_v1_0_b.event_reason = {}
 
 -- Size: Event Reason
@@ -481,12 +517,16 @@ miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.dissect = function(buffer
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
+-- field.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part = {}
 
 -- Size: Expected Event Time Nano Seconds Part
@@ -507,12 +547,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expected_event_time_nano_seconds_part, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expected_event_time_nano_seconds_part, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
+-- in conjunction with the Nano-seconds part field.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part = {}
 
 -- Size: Expected Event Time Seconds Part
@@ -533,19 +576,21 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.disse
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_pearloptions_topofmarket_mach_v1_0_b.expiration_date = {}
 
 -- Size: Expiration Date
@@ -567,12 +612,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expiration_date.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per PEARL rules
+
 miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -599,12 +647,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicat
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Term Option
+
 miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option = {}
 
 -- Size: Long Term Option
@@ -630,12 +680,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.dissect = function(bu
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.message_type = {}
 
 -- Size: Message Type
@@ -671,12 +723,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.message_type.dissect = function(buffer
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.message_type.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on PEARL system today.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -697,12 +751,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Condition
+-- ***********************************************************************
+-- Offer Condition: Valid Values:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition = {}
 
 -- Size: Offer Condition
@@ -731,12 +787,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price
+-- ***********************************************************************
+-- Offer Price: PEARL best offer price at the time stated in Timestamp and side specified in Message
+-- Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_price = {}
 
 -- Size: Offer Price
@@ -763,12 +822,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Priority Customer Size
+-- ***********************************************************************
+-- Offer Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
+-- Offer Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size = {}
 
 -- Size: Offer Priority Customer Size
@@ -789,12 +851,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.dissect =
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size
+-- ***********************************************************************
+-- Offer Size: Aggregate size at PEARL best offer Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_size = {}
 
 -- Size: Offer Size
@@ -815,12 +880,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.dissect = function(buffer, 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_time = {}
 
 -- Size: Opening Time
@@ -838,12 +905,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.opening_time.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -884,12 +954,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.dissect
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet. This includes the header and application data
+
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_length = {}
 
 -- Size: Packet Length
@@ -910,12 +982,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.dissect = function(buffe
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_type = {}
 
 -- Size: Packet Type
@@ -943,12 +1017,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pbbo Condition
+-- ***********************************************************************
+-- Pbbo Condition: Valid Values:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition = {}
 
 -- Size: Pbbo Condition
@@ -977,12 +1053,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.dissect = function(buff
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Pbbo Price
+-- ***********************************************************************
+-- Pbbo Price: PEARL Best price at the time stated in Timestamp and side specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price = {}
 
 -- Size: Pbbo Price
@@ -1009,12 +1087,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.dissect = function(buffer, 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pbbo Priority Customer Size
+-- ***********************************************************************
+-- Pbbo Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
+-- Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size = {}
 
 -- Size: Pbbo Priority Customer Size
@@ -1035,12 +1116,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.dissect = 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Pbbo Size
+-- ***********************************************************************
+-- Pbbo Size: Aggregate size at PEARL Best Price at the time stated in Timestamp and side specified
+-- in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size = {}
 
 -- Size: Pbbo Size
@@ -1061,12 +1145,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.dissect = function(buffer, o
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_size, range, value, display)
 
   return offset + length, value
 end
 
--- Pearl Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Pearl Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by PEARL
+
 miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator = {}
 
 -- Size: Pearl Bbo Posting Increment Indicator
@@ -1093,12 +1180,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pearl_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pearl_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: PEARL Product ID mapped to a given option. It is assigned per trading session and is
+-- valid for that session.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.product_id = {}
 
 -- Size: Product Id
@@ -1119,12 +1209,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.product_id.dissect = function(buffer, 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.product_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Correction Number
+-- ***********************************************************************
+-- Reference Correction Number: Correction Number of the trade that was just corrected/adjusted. 0
+-- for new trades.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number = {}
 
 -- Size: Reference Correction Number
@@ -1145,12 +1238,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.dissect = 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Id
+-- ***********************************************************************
+-- Reference Trade Id: 0 (zero) if new trade. Trade ID of the original trade if this trade
+-- originated as a correction of the original trade.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id = {}
 
 -- Size: Reference Trade Id
@@ -1171,12 +1267,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.dissect = function(
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: ** Reserved for future use **
+
 miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1197,12 +1295,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.parse(range):tohex(false, " ")
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Restricted Option
+
 miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1228,12 +1328,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.dissect = function(b
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.seconds = {}
 
 -- Size: Seconds
@@ -1250,8 +1353,8 @@ miax_pearloptions_topofmarket_mach_v1_0_b.seconds.generated = function(value, ra
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.seconds
   if miax_pearloptions_topofmarket_mach_v1_0_b.timestamp_format == 3 then field = omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -1266,12 +1369,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.seconds.dissect = function(buffer, off
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_pearloptions_topofmarket_mach_v1_0_b.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1289,12 +1394,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.security_symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this data packet
+
 miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1315,12 +1422,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: PEARL assigned ID for the current trading session
+
 miax_pearloptions_topofmarket_mach_v1_0_b.session_id = {}
 
 -- Size: Session Id
@@ -1341,12 +1450,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_id.dissect = function(buffer, 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.session_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_pearloptions_topofmarket_mach_v1_0_b.session_number = {}
 
 -- Size: Session Number
@@ -1367,12 +1478,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_number.dissect = function(buff
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.session_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_pearloptions_topofmarket_mach_v1_0_b.strike_price = {}
 
 -- Size: Strike Price
@@ -1399,12 +1512,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.dissect = function(buffer
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status:
+
 miax_pearloptions_topofmarket_mach_v1_0_b.system_status = {}
 
 -- Size: System Status
@@ -1432,12 +1547,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_status.dissect = function(buffe
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.system_status.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- To M Version
+-- ***********************************************************************
+-- To M Version: Eg: TOM1.0
+
 miax_pearloptions_topofmarket_mach_v1_0_b.to_m_version = {}
 
 -- Size: To M Version
@@ -1455,12 +1572,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.to_m_version.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.to_m_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.to_m_version, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.to_m_version, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Valid Values: Please refer to Appendix A
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1548,12 +1667,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique Trade ID assigned to every Trade.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_id = {}
 
 -- Size: Trade Id
@@ -1574,12 +1695,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.dissect = function(buffer, of
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price at which this product traded
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_price = {}
 
 -- Size: Trade Price
@@ -1606,12 +1729,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.dissect = function(buffer,
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Size
+-- ***********************************************************************
+-- Trade Size: Number of contracts executed in this trade
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_size = {}
 
 -- Size: Trade Size
@@ -1632,12 +1757,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.dissect = function(buffer, 
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trading_status = {}
 
 -- Size: Trading Status
@@ -1658,12 +1785,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.dissect = function(buff
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1681,12 +1810,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.underlying_symbol.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Bid Price
+-- ***********************************************************************
+-- Wide Bid Price: PEARL best bid price at the time stated in Timestamp and side specified in
+-- Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price = {}
 
 -- Size: Wide Bid Price
@@ -1713,12 +1845,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.dissect = function(buff
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Bid Priority Customer Size
+-- ***********************************************************************
+-- Wide Bid Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
+-- Bid Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size = {}
 
 -- Size: Wide Bid Priority Customer Size
@@ -1739,12 +1874,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.dissec
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Bid Size
+-- ***********************************************************************
+-- Wide Bid Size: Aggregate size at PEARL best bid Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size = {}
 
 -- Size: Wide Bid Size
@@ -1765,12 +1903,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.dissect = function(buffe
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Offer Price
+-- ***********************************************************************
+-- Wide Offer Price: PEARL best offer price at the time stated in Timestamp and side specified in
+-- Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price = {}
 
 -- Size: Wide Offer Price
@@ -1797,12 +1938,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.dissect = function(bu
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Offer Priority Customer Size
+-- ***********************************************************************
+-- Wide Offer Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL
+-- Best Offer Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size = {}
 
 -- Size: Wide Offer Priority Customer Size
@@ -1823,12 +1967,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.diss
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Offer Size
+-- ***********************************************************************
+-- Wide Offer Size: Aggregate size at PEARL best offer Price at the time stated in Timestamp and
+-- side specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size = {}
 
 -- Size: Wide Offer Size
@@ -1849,12 +1996,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Pbbo Price
+-- ***********************************************************************
+-- Wide Pbbo Price: PEARL Best price at the time stated in Timestamp and side specified in Message
+-- Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price = {}
 
 -- Size: Wide Pbbo Price
@@ -1881,12 +2031,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.dissect = function(buf
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_price, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Pbbo Priority Customer Size
+-- ***********************************************************************
+-- Wide Pbbo Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
+-- Price
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size = {}
 
 -- Size: Wide Pbbo Priority Customer Size
@@ -1907,12 +2060,15 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.disse
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_priority_customer_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_priority_customer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Pbbo Size
+-- ***********************************************************************
+-- Wide Pbbo Size: Aggregate size at PEARL Best Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size = {}
 
 -- Size: Wide Pbbo Size
@@ -1933,12 +2089,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.dissect = function(buff
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_size, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_pearloptions_topofmarket_mach_v1_0_b.timestamp = {}
 
 -- Translate: Timestamp
@@ -1963,12 +2121,12 @@ miax_pearloptions_topofmarket_mach_v1_0_b.timestamp.composite = function(buffer,
   local nanoseconds = range:le_uint()
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.timestamp, range, value, display)
 
   miax_pearloptions_topofmarket_mach_v1_0_b.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1991,7 +2149,9 @@ end
 -- Dissect Miax PearlOptions TopOfMarket Mach 1.0.b
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_pearloptions_topofmarket_mach_v1_0_b.end_of_session = {}
 
 -- Display: End Of Session
@@ -2008,7 +2168,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.end_of_session.dissect = function(buff
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_pearloptions_topofmarket_mach_v1_0_b.start_of_session = {}
 
 -- Display: Start Of Session
@@ -2025,7 +2187,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.start_of_session.dissect = function(bu
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_pearloptions_topofmarket_mach_v1_0_b.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2042,7 +2206,10 @@ miax_pearloptions_topofmarket_mach_v1_0_b.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Underlying Trading Status Notification
+-- ***********************************************************************
+-- Underlying Trading Status Notification: This message format will be used to notify firms of
+-- changes to the trading status of all the options of an underlying.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification = {}
 
 -- Size: Underlying Trading Status Notification
@@ -2088,12 +2255,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.underlying_trading_status_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.underlying_trading_status_notification, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2102,7 +2269,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification
   end
 end
 
--- Trade Cancel Message
+-- ***********************************************************************
+-- Trade Cancel Message: This is the message format that will be used to disseminate canceled Trades
+-- that are resulting from Trade cancellations or corrections on PEARL during the current trading
+-- session.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message = {}
 
 -- Size: Trade Cancel Message
@@ -2152,12 +2323,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_cancel_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2166,7 +2337,10 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message.dissect = functio
   end
 end
 
--- Last Sale Message
+-- ***********************************************************************
+-- Last Sale Message: This is the message format that will be used to disseminate Trades that are
+-- resulting from executions on PEARL during the current trading session.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message = {}
 
 -- Size: Last Sale Message
@@ -2224,12 +2398,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.last_sale_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2238,7 +2412,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message.dissect = function(b
   end
 end
 
--- Wide Double Sided Top Of Market Message
+-- ***********************************************************************
+-- Wide Double Sided Top Of Market Message: This is the message format that will be used, in the
+-- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
+-- for options with high premiums or large aggregate PEARL Best Bid or Offer (PBBO) sizes.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_message = {}
 
 -- Size: Wide Double Sided Top Of Market Message
@@ -2300,12 +2478,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_double_sided_top_of_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_double_sided_top_of_market_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2314,7 +2492,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_messag
   end
 end
 
--- Compact Double Sided Top Of Market Message
+-- ***********************************************************************
+-- Compact Double Sided Top Of Market Message: This is the message format that will be used, in the
+-- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
+-- for options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_message = {}
 
 -- Size: Compact Double Sided Top Of Market Message
@@ -2376,12 +2558,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_double_sided_top_of_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_double_sided_top_of_market_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2390,7 +2572,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_mes
   end
 end
 
--- Wide Top Of Market Best Offer Message
+-- ***********************************************************************
+-- Wide Top Of Market Best Offer Message: This is the message format that will be used, in the
+-- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
+-- for options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message = {}
 
 -- Size: Wide Top Of Market Best Offer Message
@@ -2436,12 +2622,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_top_of_market_best_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_top_of_market_best_offer_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2450,7 +2636,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message.
   end
 end
 
--- Wide Top Of Market Best Bid Message
+-- ***********************************************************************
+-- Wide Top Of Market Best Bid Message: This is the message format that will be used, in the refresh
+-- service and during trading hours, to disseminate both sides of the PEARL Top of Market for
+-- options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message = {}
 
 -- Size: Wide Top Of Market Best Bid Message
@@ -2496,12 +2686,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_top_of_market_best_bid_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_top_of_market_best_bid_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2510,7 +2700,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message.di
   end
 end
 
--- Compact Top Of Market Best Offer Message
+-- ***********************************************************************
+-- Compact Top Of Market Best Offer Message: This is the message format that will be used to
+-- disseminate each side of the PEARL Top of Market for options with low premiums and small
+-- aggregate PEARL Best Bid or Offer (PBBO) size.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_message = {}
 
 -- Size: Compact Top Of Market Best Offer Message
@@ -2556,12 +2750,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_top_of_market_best_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_top_of_market_best_offer_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2570,7 +2764,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_messa
   end
 end
 
--- Compact Top Of Market Bid Message
+-- ***********************************************************************
+-- Compact Top Of Market Bid Message: This is the message format that will be used to disseminate
+-- each side of the PEARL Top of Market for options with low premiums and small aggregate PEARL Best
+-- Bid or Offer (PBBO) size.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message = {}
 
 -- Size: Compact Top Of Market Bid Message
@@ -2616,12 +2814,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_top_of_market_bid_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.compact_top_of_market_bid_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2630,7 +2828,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message.diss
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message = {}
 
 -- Size: System State Message
@@ -2668,12 +2870,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_state_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2682,7 +2884,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message.dissect = functio
   end
 end
 
--- Series Update Message
+-- ***********************************************************************
+-- Series Update Message: This is the message format that will be used to disseminate all Option
+-- series traded on PEARL for the current session. The product ID sent in this message is what will
+-- be disseminated in Top of Market BBO and Last Sale messages.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message = {}
 
 -- Size: Series Update Message
@@ -2772,12 +2978,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.series_update_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2786,7 +2992,10 @@ miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message.dissect = functi
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the “seconds”
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message = {}
 
 -- Size: System Time Message
@@ -2819,12 +3028,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_time_message, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2833,7 +3042,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message.dissect = function
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_pearloptions_topofmarket_mach_v1_0_b.data = {}
 
 -- Dispatch: Data
@@ -2862,7 +3073,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.data.dissect = function(buffer, offset
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_pearloptions_topofmarket_mach_v1_0_b.application_message = {}
 
 -- Read runtime size of: Application Message
@@ -2900,11 +3113,11 @@ miax_pearloptions_topofmarket_mach_v1_0_b.application_message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.application_message, buffer(offset, 0))
     local current = miax_pearloptions_topofmarket_mach_v1_0_b.application_message.fields(buffer, offset, packet, parent, size_of_application_message)
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2915,7 +3128,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.application_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_pearloptions_topofmarket_mach_v1_0_b.payload = {}
 
 -- Dispatch: Payload
@@ -2936,7 +3151,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.payload.dissect = function(buffer, off
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -2974,12 +3191,12 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2988,7 +3205,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_pearloptions_topofmarket_mach_v1_0_b.mach_message = {}
 
 -- Display: Mach Message
@@ -3021,16 +3240,16 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3046,7 +3265,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Packet
+
 miax_pearloptions_topofmarket_mach_v1_0_b.packet = {}
 
 -- Verify required size of Udp packet
@@ -3120,7 +3341,7 @@ function omi_miax_pearloptions_topofmarket_mach_v1_0_b.dissector(buffer, packet,
   packet.cols.protocol = omi_miax_pearloptions_topofmarket_mach_v1_0_b.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b, buffer(), omi_miax_pearloptions_topofmarket_mach_v1_0_b.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_0_b, buffer(), omi_miax_pearloptions_topofmarket_mach_v1_0_b.description, "("..buffer:len().." Bytes)")
   return miax_pearloptions_topofmarket_mach_v1_0_b.packet.dissect(buffer, packet, protocol)
 end
 

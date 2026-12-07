@@ -465,6 +465,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -650,7 +664,9 @@ end
 -- Nse NseFo Broadcast NnfBcast 9.51 Fields
 -----------------------------------------------------------------------
 
--- Action Code
+-- ***********************************************************************
+-- Action Code: Action code indicating the action taken
+
 nse_nsefo_broadcast_nnfbcast_v9_51.action_code = {}
 
 -- Size: Action Code
@@ -674,12 +690,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.action_code.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.action_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.action_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.action_code, range, value, display)
 
   return offset + length, value
 end
 
--- Alpha Char
+-- ***********************************************************************
+-- Alpha Char: First two characters of Symbol when the message carries one
+
 nse_nsefo_broadcast_nnfbcast_v9_51.alpha_char = {}
 
 -- Size: Alpha Char
@@ -707,12 +725,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.alpha_char.dissect = function(buffer, offset,
     display = "Alpha Char: No Value"
   end
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.alpha_char, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.alpha_char, range, value, display)
 
   return offset + length, value
 end
 
--- Asset Instrument
+-- ***********************************************************************
+-- Asset Instrument: Instrument of the underlying asset
+
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_instrument = {}
 
 -- Size: Asset Instrument
@@ -730,12 +750,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_instrument.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_instrument, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Asset Name
+-- ***********************************************************************
+-- Asset Name: Name of the underlying asset
+
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_name = {}
 
 -- Size: Asset Name
@@ -753,12 +775,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_name, range, value, display)
 
   return offset + length, value
 end
 
--- Asset Token
+-- ***********************************************************************
+-- Asset Token: Token of the underlying asset
+
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_token = {}
 
 -- Size: Asset Token
@@ -779,12 +803,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_token, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_token, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Number
+
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_number = {}
 
 -- Size: Auction Number
@@ -805,12 +831,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Price
+-- ***********************************************************************
+-- Auction Price: Price of the auction
+
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_price = {}
 
 -- Size: Auction Price
@@ -837,12 +865,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Quantity
+-- ***********************************************************************
+-- Auction Quantity: Quantity of the auction
+
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity = {}
 
 -- Size: Auction Quantity
@@ -863,12 +893,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Status of the auction
+
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_status = {}
 
 -- Size: Auction Status
@@ -897,12 +929,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_status, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Average Trade Price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price = {}
 
 -- Size: Average Trade Price
@@ -929,12 +963,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.dissect = function(buffer
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.average_trade_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.average_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price
+-- ***********************************************************************
+-- Base Price: Base price of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.base_price = {}
 
 -- Size: Base Price
@@ -961,12 +997,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.base_price.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.base_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bb Buy Sell Flag
+-- ***********************************************************************
+-- Bb Buy Sell Flag: Buy or sell side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag = {}
 
 -- Size: Bb Buy Sell Flag
@@ -987,12 +1025,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_buy_sell_flag, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_buy_sell_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Bb Total Buy Flag
+-- ***********************************************************************
+-- Bb Total Buy Flag: Buy side best price flag
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag = {}
 
 -- Size: Bb Total Buy Flag
@@ -1013,12 +1053,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_buy_flag, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_buy_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Bb Total Sell Flag
+-- ***********************************************************************
+-- Bb Total Sell Flag: Sell side best price flag
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag = {}
 
 -- Size: Bb Total Sell Flag
@@ -1039,12 +1081,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_sell_flag, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_sell_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Bc Seq No
+-- ***********************************************************************
+-- Bc Seq No: Broadcast sequence number, used to detect a gap in the stream
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no = {}
 
 -- Size: Bc Seq No
@@ -1065,12 +1109,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bc_seq_no, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bc_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Bcast Market Type
+-- ***********************************************************************
+-- Bcast Market Type: Market the broadcast belongs to, 2 for Futures and Options
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type = {}
 
 -- Size: Bcast Market Type
@@ -1091,12 +1137,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_market_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_market_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bcast Reserved
+-- ***********************************************************************
+-- Bcast Reserved: Ignored, the header begins at the ninth byte
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved = {}
 
 -- Size: Bcast Reserved
@@ -1117,12 +1165,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_reserved, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Board Lot Quantity
+-- ***********************************************************************
+-- Board Lot Quantity: Regular lot quantity
+
 nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity = {}
 
 -- Size: Board Lot Quantity
@@ -1143,12 +1193,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.board_lot_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.board_lot_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Book Closure End Date
+-- ***********************************************************************
+-- Book Closure End Date: End of book closure
+
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date = {}
 
 -- Size: Book Closure End Date
@@ -1172,18 +1224,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.dissect = function(buff
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Book Closure End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Book Closure Start Date
+-- ***********************************************************************
+-- Book Closure Start Date: Start of book closure
+
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date = {}
 
 -- Size: Book Closure Start Date
@@ -1207,18 +1261,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.dissect = function(bu
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Book Closure Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Book Type
+-- ***********************************************************************
+-- Book Type: Book the orders belong to
+
 nse_nsefo_broadcast_nnfbcast_v9_51.book_type = {}
 
 -- Size: Book Type
@@ -1249,12 +1305,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_type.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.book_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.book_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Branch Number
+-- ***********************************************************************
+-- Branch Number: Branch number of the trader's branch
+
 nse_nsefo_broadcast_nnfbcast_v9_51.branch_number = {}
 
 -- Size: Branch Number
@@ -1275,12 +1333,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.branch_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.branch_number, range, value, display)
 
   return offset + length, value
 end
 
--- Broadcast Message
+-- ***********************************************************************
+-- Broadcast Message: Text of the broadcast message
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message = {}
 
 -- Size: Broadcast Message
@@ -1298,12 +1358,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_message, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_message, range, value, display)
 
   return offset + length, value
 end
 
--- Broadcast Message Length
+-- ***********************************************************************
+-- Broadcast Message Length: Length of the broadcast message text
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length = {}
 
 -- Size: Broadcast Message Length
@@ -1324,12 +1386,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_message_length, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Code
+-- ***********************************************************************
+-- Broker Code: Trading member whose limit was exceeded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broker_code = {}
 
 -- Size: Broker Code
@@ -1347,12 +1411,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broker_code.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.broker_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broker_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broker_code, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Number
+-- ***********************************************************************
+-- Broker Number: Trading member Id of the broker
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broker_number = {}
 
 -- Size: Broker Number
@@ -1380,12 +1446,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broker_number.dissect = function(buffer, offs
     display = "Broker Number: No Value"
   end
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broker_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Price
+-- ***********************************************************************
+-- Buy Price: Best buy price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_price = {}
 
 -- Size: Buy Price
@@ -1412,12 +1480,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Volume Long
+-- ***********************************************************************
+-- Buy Volume Long: Quantity at the best buy price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long = {}
 
 -- Size: Buy Volume Long
@@ -1438,12 +1508,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Volume Short
+-- ***********************************************************************
+-- Buy Volume Short: Quantity at the best buy price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short = {}
 
 -- Size: Buy Volume Short
@@ -1464,12 +1536,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ca Level
+-- ***********************************************************************
+-- Ca Level: Corporate action level
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ca_level = {}
 
 -- Size: Ca Level
@@ -1490,12 +1564,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.dissect = function(buffer, offset, p
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ca_level, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ca_level, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Index
+-- ***********************************************************************
+-- Closing Index: Closing value
+
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_index = {}
 
 -- Size: Closing Index
@@ -1516,12 +1592,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.closing_index, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.closing_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_price = {}
 
 -- Size: Closing Price
@@ -1548,12 +1626,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.closing_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Competitor Period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period = {}
 
 -- Size: Competitor Period
@@ -1574,12 +1654,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.competitor_period, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.competitor_period, range, value, display)
 
   return offset + length, value
 end
 
--- Compression Length
+-- ***********************************************************************
+-- Compression Length: Length after compression, zero when the data is uncompressed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.compression_length = {}
 
 -- Size: Compression Length
@@ -1600,12 +1682,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.compression_length, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.compression_length, range, value, display)
 
   return offset + length, value
 end
 
--- Counter Broker Code
+-- ***********************************************************************
+-- Counter Broker Code: Counter party trading member
+
 nse_nsefo_broadcast_nnfbcast_v9_51.counter_broker_code = {}
 
 -- Size: Counter Broker Code
@@ -1623,12 +1707,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.counter_broker_code.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.counter_broker_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.counter_broker_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.counter_broker_code, range, value, display)
 
   return offset + length, value
 end
 
--- Credit Rating
+-- ***********************************************************************
+-- Credit Rating: Credit rating of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.credit_rating = {}
 
 -- Size: Credit Rating
@@ -1646,12 +1732,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.credit_rating.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.credit_rating.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.credit_rating, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.credit_rating, range, value, display)
 
   return offset + length, value
 end
 
--- Current Oi Long
+-- ***********************************************************************
+-- Current Oi Long: Current open interest
+
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long = {}
 
 -- Size: Current Oi Long
@@ -1672,12 +1760,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_long, range, value, display)
 
   return offset + length, value
 end
 
--- Current Oi Short
+-- ***********************************************************************
+-- Current Oi Short: Current open interest
+
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short = {}
 
 -- Size: Current Oi Short
@@ -1698,12 +1788,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_short, range, value, display)
 
   return offset + length, value
 end
 
--- Day Hi Oi Long
+-- ***********************************************************************
+-- Day Hi Oi Long: Highest open interest of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long = {}
 
 -- Size: Day Hi Oi Long
@@ -1724,12 +1816,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_long, range, value, display)
 
   return offset + length, value
 end
 
--- Day Hi Oi Short
+-- ***********************************************************************
+-- Day Hi Oi Short: Highest open interest of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short = {}
 
 -- Size: Day Hi Oi Short
@@ -1750,12 +1844,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_short, range, value, display)
 
   return offset + length, value
 end
 
--- Day High Price Diff Range
+-- ***********************************************************************
+-- Day High Price Diff Range: Day high price difference range
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range = {}
 
 -- Size: Day High Price Diff Range
@@ -1776,12 +1872,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.dissect = function(
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_high_price_diff_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_high_price_diff_range, range, value, display)
 
   return offset + length, value
 end
 
--- Day High Price Difference
+-- ***********************************************************************
+-- Day High Price Difference: Highest price difference of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference = {}
 
 -- Size: Day High Price Difference
@@ -1808,12 +1906,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.dissect = function(
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_high_price_difference, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_high_price_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Day Lo Oi Long
+-- ***********************************************************************
+-- Day Lo Oi Long: Lowest open interest of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long = {}
 
 -- Size: Day Lo Oi Long
@@ -1834,12 +1934,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_long, range, value, display)
 
   return offset + length, value
 end
 
--- Day Lo Oi Short
+-- ***********************************************************************
+-- Day Lo Oi Short: Lowest open interest of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short = {}
 
 -- Size: Day Lo Oi Short
@@ -1860,12 +1962,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_short, range, value, display)
 
   return offset + length, value
 end
 
--- Day Low Price Diff Range
+-- ***********************************************************************
+-- Day Low Price Diff Range: Day low price difference range
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range = {}
 
 -- Size: Day Low Price Diff Range
@@ -1886,12 +1990,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_low_price_diff_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_low_price_diff_range, range, value, display)
 
   return offset + length, value
 end
 
--- Day Low Price Difference
+-- ***********************************************************************
+-- Day Low Price Difference: Lowest price difference of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference = {}
 
 -- Size: Day Low Price Difference
@@ -1918,12 +2024,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_low_price_difference, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_low_price_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Default Settlement Period Auction
+-- ***********************************************************************
+-- Default Settlement Period Auction: Default settlement period for the auction market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction = {}
 
 -- Size: Default Settlement Period Auction
@@ -1944,12 +2052,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.dissect = f
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_auction, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_auction, range, value, display)
 
   return offset + length, value
 end
 
--- Default Settlement Period Normal
+-- ***********************************************************************
+-- Default Settlement Period Normal: Default settlement period for the normal market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal = {}
 
 -- Size: Default Settlement Period Normal
@@ -1970,12 +2080,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.dissect = fu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_normal, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_normal, range, value, display)
 
   return offset + length, value
 end
 
--- Default Settlement Period Spot
+-- ***********************************************************************
+-- Default Settlement Period Spot: Default settlement period for the spot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot = {}
 
 -- Size: Default Settlement Period Spot
@@ -1996,12 +2108,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.dissect = func
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_spot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_spot, range, value, display)
 
   return offset + length, value
 end
 
--- Delete Flag
+-- ***********************************************************************
+-- Delete Flag: Whether the record is deleted
+
 nse_nsefo_broadcast_nnfbcast_v9_51.delete_flag = {}
 
 -- Size: Delete Flag
@@ -2037,12 +2151,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.delete_flag.dissect = function(buffer, offset
     display = "Delete Flag: No Value"
   end
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.delete_flag, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.delete_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosed Quantity Percent Allowed
+-- ***********************************************************************
+-- Disclosed Quantity Percent Allowed: Minimum disclosed quantity percentage allowed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed = {}
 
 -- Size: Disclosed Quantity Percent Allowed
@@ -2063,12 +2179,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.dissect = 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.disclosed_quantity_percent_allowed, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.disclosed_quantity_percent_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: Zero on broadcast messages
+
 nse_nsefo_broadcast_nnfbcast_v9_51.error_code = {}
 
 -- Size: Error Code
@@ -2089,12 +2207,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.error_code.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.error_code.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.error_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Market Status Auction
+-- ***********************************************************************
+-- Ex Market Status Auction: Status of the auction market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction = {}
 
 -- Size: Ex Market Status Auction
@@ -2123,12 +2243,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_auction, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_auction, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Market Status Normal
+-- ***********************************************************************
+-- Ex Market Status Normal: Status of the normal market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal = {}
 
 -- Size: Ex Market Status Normal
@@ -2157,12 +2279,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_normal, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_normal, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Market Status Oddlot
+-- ***********************************************************************
+-- Ex Market Status Oddlot: Status of the odd lot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot = {}
 
 -- Size: Ex Market Status Oddlot
@@ -2191,12 +2315,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_oddlot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_oddlot, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Market Status Spot
+-- ***********************************************************************
+-- Ex Market Status Spot: Status of the spot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot = {}
 
 -- Size: Ex Market Status Spot
@@ -2225,12 +2351,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_spot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_spot, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise End Date
+-- ***********************************************************************
+-- Exercise End Date: End of the exercise period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date = {}
 
 -- Size: Exercise End Date
@@ -2251,12 +2379,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.dissect = function(buffer, 
 
   local seconds = value + 315532800
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Exercise Start Date
+-- ***********************************************************************
+-- Exercise Start Date: Start of the exercise period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date = {}
 
 -- Size: Exercise Start Date
@@ -2277,12 +2407,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.dissect = function(buffer
 
   local seconds = value + 315532800
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Date the contract expires
+
 nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date = {}
 
 -- Size: Expiry Date
@@ -2306,18 +2438,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.dissect = function(buffer, offset
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Expiry Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Expulsion Date
+-- ***********************************************************************
+-- Expulsion Date: Date the security was expelled
+
 nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date = {}
 
 -- Size: Expulsion Date
@@ -2341,18 +2475,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.dissect = function(buffer, off
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Expulsion Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Extrinsic Value
+
 nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value = {}
 
 -- Size: Extrinsic Value
@@ -2373,12 +2509,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.extrinsic_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.extrinsic_value, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Price
+-- ***********************************************************************
+-- Fill Price: Price the trade occurred at
+
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_price = {}
 
 -- Size: Fill Price
@@ -2405,12 +2543,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.fill_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.fill_price, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Volume
+-- ***********************************************************************
+-- Fill Volume: Quantity traded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume = {}
 
 -- Size: Fill Volume
@@ -2431,12 +2571,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.fill_volume, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.fill_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler
+
 nse_nsefo_broadcast_nnfbcast_v9_51.filler = {}
 
 -- Size: Filler
@@ -2457,12 +2599,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.filler.dissect = function(buffer, offset, pac
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.filler.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 2
+-- ***********************************************************************
+-- Filler 2: Padding, documented as Byte but eight bytes wide
+
 nse_nsefo_broadcast_nnfbcast_v9_51.filler_2 = {}
 
 -- Size: Filler 2
@@ -2483,12 +2627,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.dissect = function(buffer, offset, p
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler_2, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Final
+-- ***********************************************************************
+-- Final: Whether this is the final message
+
 nse_nsefo_broadcast_nnfbcast_v9_51.final = {}
 
 -- Size: Final
@@ -2509,12 +2655,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.final.dissect = function(buffer, offset, pack
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.final.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.final.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.final, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.final, range, value, display)
 
   return offset + length, value
 end
 
--- Freeze Quantity
+-- ***********************************************************************
+-- Freeze Quantity: Quantity above which an order freezes
+
 nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity = {}
 
 -- Size: Freeze Quantity
@@ -2535,12 +2683,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.freeze_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.freeze_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- High Exec Band
+-- ***********************************************************************
+-- High Exec Band: Upper execution band
+
 nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band = {}
 
 -- Size: High Exec Band
@@ -2567,12 +2717,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_exec_band, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_exec_band, range, value, display)
 
   return offset + length, value
 end
 
--- High Index Value
+-- ***********************************************************************
+-- High Index Value: Highest value of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value = {}
 
 -- Size: High Index Value
@@ -2593,12 +2745,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_index_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price = {}
 
 -- Size: High Price
@@ -2625,12 +2779,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_price.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- High Price Range
+-- ***********************************************************************
+-- High Price Range: Highest price allowed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range = {}
 
 -- Size: High Price Range
@@ -2657,12 +2813,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_price_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_price_range, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Qty At Iop
+-- ***********************************************************************
+-- Imbalance Qty At Iop: Imbalance quantity at the indicative open price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop = {}
 
 -- Size: Imbalance Qty At Iop
@@ -2683,12 +2841,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.dissect = function(buffe
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.imbalance_qty_at_iop, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.imbalance_qty_at_iop, range, value, display)
 
   return offset + length, value
 end
 
--- Index Name
+-- ***********************************************************************
+-- Index Name: Name of the index
+
 nse_nsefo_broadcast_nnfbcast_v9_51.index_name = {}
 
 -- Size: Index Name
@@ -2706,12 +2866,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.index_name.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.index_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.index_name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.index_name, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Current value of the index
+
 nse_nsefo_broadcast_nnfbcast_v9_51.index_value = {}
 
 -- Size: Index Value
@@ -2732,12 +2894,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.index_value.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.index_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Name
+-- ***********************************************************************
+-- Industry Name: Name of the industry
+
 nse_nsefo_broadcast_nnfbcast_v9_51.industry_name = {}
 
 -- Size: Industry Name
@@ -2755,12 +2919,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.industry_name.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.industry_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_name, range, value, display)
 
   return offset + length, value
 end
 
--- Initiator Price
+-- ***********************************************************************
+-- Initiator Price: Price offered by the initiator
+
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price = {}
 
 -- Size: Initiator Price
@@ -2787,12 +2953,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_price, range, value, display)
 
   return offset + length, value
 end
 
--- Initiator Quantity
+-- ***********************************************************************
+-- Initiator Quantity: Quantity offered by the initiator
+
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity = {}
 
 -- Size: Initiator Quantity
@@ -2813,12 +2981,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Initiator Type
+-- ***********************************************************************
+-- Initiator Type: Type of the auction initiator
+
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type = {}
 
 -- Size: Initiator Type
@@ -2839,12 +3009,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Description
+-- ***********************************************************************
+-- Instrument Description: Description of the instrument
+
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_description = {}
 
 -- Size: Instrument Description
@@ -2862,12 +3034,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_description.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_description, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_description, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Identifier of the instrument
+
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id = {}
 
 -- Size: Instrument Id
@@ -2888,12 +3062,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Name
+-- ***********************************************************************
+-- Instrument Name: Name of the instrument
+
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_name = {}
 
 -- Size: Instrument Name
@@ -2911,12 +3087,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_name.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Update Time
+-- ***********************************************************************
+-- Instrument Update Time: Time the record was last updated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time = {}
 
 -- Size: Instrument Update Time
@@ -2940,18 +3118,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.dissect = function(buf
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Instrument Update Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Interest Payment Date
+-- ***********************************************************************
+-- Interest Payment Date: Date interest is paid
+
 nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date = {}
 
 -- Size: Interest Payment Date
@@ -2975,18 +3155,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.dissect = function(buff
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Interest Payment Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Intrinsic Value
+
 nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value = {}
 
 -- Size: Intrinsic Value
@@ -3007,12 +3189,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.intrinsic_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.intrinsic_value, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Maturity Date
+-- ***********************************************************************
+-- Issue Maturity Date: Date the issue matures
+
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date = {}
 
 -- Size: Issue Maturity Date
@@ -3036,18 +3220,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.dissect = function(buffer
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Issue Maturity Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Rate
+
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate = {}
 
 -- Size: Issue Rate
@@ -3068,12 +3254,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issue_rate, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issue_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Start Date
+-- ***********************************************************************
+-- Issue Start Date: Date the issue starts
+
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date = {}
 
 -- Size: Issue Start Date
@@ -3097,18 +3285,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.dissect = function(buffer, o
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Issue Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Issued Capital
+-- ***********************************************************************
+-- Issued Capital: Issued capital of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital = {}
 
 -- Size: Issued Capital
@@ -3129,12 +3319,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issued_capital, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issued_capital, range, value, display)
 
   return offset + length, value
 end
 
--- Last Active Time
+-- ***********************************************************************
+-- Last Active Time: Time the spread was last active
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time = {}
 
 -- Size: Last Active Time
@@ -3158,18 +3350,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.dissect = function(buffer, o
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Active Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Price of the last trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -3196,12 +3390,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Quantity
+-- ***********************************************************************
+-- Last Trade Quantity: Quantity of the last trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity = {}
 
 -- Size: Last Trade Quantity
@@ -3222,12 +3418,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.dissect = function(buffer
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Time of the last trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -3251,18 +3449,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.dissect = function(buffer, of
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Trade Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Last Traded Price
+-- ***********************************************************************
+-- Last Traded Price: Price of the last trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price = {}
 
 -- Size: Last Traded Price
@@ -3289,12 +3489,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_traded_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_traded_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Traded Price Difference
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference = {}
 
 -- Size: Last Traded Price Difference
@@ -3321,12 +3523,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.dissect = functi
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_traded_price_difference, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_traded_price_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Time
+-- ***********************************************************************
+-- Last Update Time: Time the record was last updated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time = {}
 
 -- Size: Last Update Time
@@ -3350,18 +3554,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.dissect = function(buffer, o
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Update Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Listing Date
+-- ***********************************************************************
+-- Listing Date: Date the security was listed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.listing_date = {}
 
 -- Size: Listing Date
@@ -3385,18 +3591,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.dissect = function(buffer, offse
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Listing Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Local Update Date Time
+-- ***********************************************************************
+-- Local Update Date Time: Time the record was last updated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time = {}
 
 -- Size: Local Update Date Time
@@ -3420,18 +3628,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.dissect = function(buf
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Local Update Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Log Time
+-- ***********************************************************************
+-- Log Time: Time the message was generated by the trading system
+
 nse_nsefo_broadcast_nnfbcast_v9_51.log_time = {}
 
 -- Size: Log Time
@@ -3455,18 +3665,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.log_time.dissect = function(buffer, offset, p
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Log Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Low Exec Band
+-- ***********************************************************************
+-- Low Exec Band: Lower execution band
+
 nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band = {}
 
 -- Size: Low Exec Band
@@ -3493,12 +3705,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_exec_band, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_exec_band, range, value, display)
 
   return offset + length, value
 end
 
--- Low Index Value
+-- ***********************************************************************
+-- Low Index Value: Lowest value of the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value = {}
 
 -- Size: Low Index Value
@@ -3519,12 +3733,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_index_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price = {}
 
 -- Size: Low Price
@@ -3551,12 +3767,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_price.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price Range
+-- ***********************************************************************
+-- Low Price Range: Lowest price allowed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range = {}
 
 -- Size: Low Price Range
@@ -3583,12 +3801,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_price_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_price_range, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Margin Percentage
+
 nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage = {}
 
 -- Size: Margin Percentage
@@ -3609,12 +3829,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.margin_percentage, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.margin_percentage, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Capitalisation
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation = {}
 
 -- Size: Market Capitalisation
@@ -3635,12 +3857,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_capitalisation, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_capitalisation, range, value, display)
 
   return offset + length, value
 end
 
--- Market Index
+-- ***********************************************************************
+-- Market Index: Current market index
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_index = {}
 
 -- Size: Market Index
@@ -3661,12 +3885,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_index.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_index, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_index, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status Auction
+-- ***********************************************************************
+-- Market Status Auction: Status of the auction market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction = {}
 
 -- Size: Market Status Auction
@@ -3695,12 +3921,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_auction, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_auction, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status Normal
+-- ***********************************************************************
+-- Market Status Normal: Status of the normal market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal = {}
 
 -- Size: Market Status Normal
@@ -3729,12 +3957,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.dissect = function(buffe
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_normal, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_normal, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status Oddlot
+-- ***********************************************************************
+-- Market Status Oddlot: Status of the odd lot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot = {}
 
 -- Size: Market Status Oddlot
@@ -3763,12 +3993,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.dissect = function(buffe
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_oddlot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_oddlot, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status Spot
+-- ***********************************************************************
+-- Market Status Spot: Status of the spot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot = {}
 
 -- Size: Market Status Spot
@@ -3797,12 +4029,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_spot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_spot, range, value, display)
 
   return offset + length, value
 end
 
--- Market Type
+-- ***********************************************************************
+-- Market Type: Market the contract trades in
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_type = {}
 
 -- Size: Market Type
@@ -3830,12 +4064,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_type.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_type, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Gtc Days
+-- ***********************************************************************
+-- Maximum Gtc Days: Maximum number of days a Gtc order may live
+
 nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days = {}
 
 -- Size: Maximum Gtc Days
@@ -3856,12 +4092,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.maximum_gtc_days, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.maximum_gtc_days, range, value, display)
 
   return offset + length, value
 end
 
--- Mbp Buy
+-- ***********************************************************************
+-- Mbp Buy: Number of buy levels carried
+
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy = {}
 
 -- Size: Mbp Buy
@@ -3882,12 +4120,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.dissect = function(buffer, offset, pa
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buy, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Mbp Sell
+-- ***********************************************************************
+-- Mbp Sell: Number of sell levels carried
+
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell = {}
 
 -- Size: Mbp Sell
@@ -3908,12 +4148,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.dissect = function(buffer, offset, p
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sell, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the entire message including the broadcast header
+
 nse_nsefo_broadcast_nnfbcast_v9_51.message_length = {}
 
 -- Size: Message Length
@@ -3934,12 +4176,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.message_length.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.message_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.message_length, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Min Fill Qty
+-- ***********************************************************************
+-- Min Fill Qty: Minimum quantity that must be filled
+
 nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty = {}
 
 -- Size: Min Fill Qty
@@ -3960,12 +4204,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.min_fill_qty, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.min_fill_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Lot Quantity
+
 nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity = {}
 
 -- Size: Minimum Lot Quantity
@@ -3986,12 +4232,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.dissect = function(buffe
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_lot_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_lot_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of price protection records
+
 nse_nsefo_broadcast_nnfbcast_v9_51.msg_count = {}
 
 -- Size: Msg Count
@@ -4012,12 +4260,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.msg_count, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Name of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.name = {}
 
 -- Size: Name
@@ -4035,12 +4285,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.name.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Indicator
+-- ***********************************************************************
+-- Net Change Indicator: Direction of the net price change
+
 nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator = {}
 
 -- Size: Net Change Indicator
@@ -4071,12 +4323,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.dissect = function(buffe
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_change_indicator, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_change_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Net Id
+-- ***********************************************************************
+-- Net Id: Identifies the segment, 2 for Equity Derivative
+
 nse_nsefo_broadcast_nnfbcast_v9_51.net_id = {}
 
 -- Size: Net Id
@@ -4094,12 +4348,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.net_id.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.net_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_id, range, value, display)
 
   return offset + length, value
 end
 
--- Net Price Change From Closing Price
+-- ***********************************************************************
+-- Net Price Change From Closing Price: Net price change from the closing price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price = {}
 
 -- Size: Net Price Change From Closing Price
@@ -4126,12 +4382,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.dissect =
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_price_change_from_closing_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_price_change_from_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- No Delivery End Date
+-- ***********************************************************************
+-- No Delivery End Date: End of the no delivery period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date = {}
 
 -- Size: No Delivery End Date
@@ -4155,18 +4413,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.dissect = function(buffe
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("No Delivery End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- No Delivery Start Date
+-- ***********************************************************************
+-- No Delivery Start Date: Start of the no delivery period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date = {}
 
 -- Size: No Delivery Start Date
@@ -4190,18 +4450,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.dissect = function(buf
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("No Delivery Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- No Of Downmoves
+-- ***********************************************************************
+-- No Of Downmoves: Number of downward moves
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves = {}
 
 -- Size: No Of Downmoves
@@ -4222,12 +4484,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_downmoves, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_downmoves, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Orders
+-- ***********************************************************************
+-- No Of Orders: Number of orders at this price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders = {}
 
 -- Size: No Of Orders
@@ -4248,12 +4512,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_orders, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Records
+-- ***********************************************************************
+-- No Of Records: Number of contract records
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records = {}
 
 -- Size: No Of Records
@@ -4274,12 +4540,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_records, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_records, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Recs
+-- ***********************************************************************
+-- No Of Recs: Number of industry index records
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs = {}
 
 -- Size: No Of Recs
@@ -4300,12 +4568,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_recs, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_recs, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Upmoves
+-- ***********************************************************************
+-- No Of Upmoves: Number of upward moves
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves = {}
 
 -- Size: No Of Upmoves
@@ -4326,12 +4596,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_upmoves, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_upmoves, range, value, display)
 
   return offset + length, value
 end
 
--- No Orders
+-- ***********************************************************************
+-- No Orders: Number of orders at this level
+
 nse_nsefo_broadcast_nnfbcast_v9_51.no_orders = {}
 
 -- Size: No Orders
@@ -4352,12 +4624,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_orders, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Orders
+-- ***********************************************************************
+-- Number Of Orders: Number of orders at this price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -4378,12 +4652,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Packets
+-- ***********************************************************************
+-- Number Of Packets: Number of packets sequentially packed in this datagram
+
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets = {}
 
 -- Size: Number Of Packets
@@ -4404,12 +4680,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_packets, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_packets, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Records
+-- ***********************************************************************
+-- Number Of Records: Number of token and eligibility records
+
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records = {}
 
 -- Size: Number Of Records
@@ -4430,12 +4708,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_records, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_records, range, value, display)
 
   return offset + length, value
 end
 
--- Old Token
+-- ***********************************************************************
+-- Old Token: Previous token number
+
 nse_nsefo_broadcast_nnfbcast_v9_51.old_token = {}
 
 -- Size: Old Token
@@ -4456,12 +4736,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.old_token.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.old_token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.old_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.old_token, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.old_token, range, value, display)
 
   return offset + length, value
 end
 
--- Op High Price Diff Range
+-- ***********************************************************************
+-- Op High Price Diff Range: Operating high price difference range
+
 nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range = {}
 
 -- Size: Op High Price Diff Range
@@ -4482,12 +4764,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_high_price_diff_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_high_price_diff_range, range, value, display)
 
   return offset + length, value
 end
 
--- Op Low Price Diff Range
+-- ***********************************************************************
+-- Op Low Price Diff Range: Operating low price difference range
+
 nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range = {}
 
 -- Size: Op Low Price Diff Range
@@ -4508,12 +4792,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_low_price_diff_range, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_low_price_diff_range, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Long
+-- ***********************************************************************
+-- Open Interest Long: Open interest
+
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long = {}
 
 -- Size: Open Interest Long
@@ -4534,12 +4820,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_long, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Short
+-- ***********************************************************************
+-- Open Interest Short: Open interest
+
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short = {}
 
 -- Size: Open Interest Short
@@ -4560,12 +4848,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.dissect = function(buffer
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_short, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: Opening price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price = {}
 
 -- Size: Open Price
@@ -4592,12 +4882,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_price.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price Difference
+-- ***********************************************************************
+-- Open Price Difference: Opening price difference
+
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference = {}
 
 -- Size: Open Price Difference
@@ -4624,12 +4916,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_price_difference, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_price_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Index
+-- ***********************************************************************
+-- Opening Index: Opening value
+
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_index = {}
 
 -- Size: Opening Index
@@ -4650,12 +4944,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.opening_index, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.opening_index, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: Price at which the security opened
+
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_price = {}
 
 -- Size: Opening Price
@@ -4682,12 +4978,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.opening_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Whether the option is a call or a put
+
 nse_nsefo_broadcast_nnfbcast_v9_51.option_type = {}
 
 -- Size: Option Type
@@ -4711,12 +5009,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.option_type.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.option_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Identifier of the participant
+
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_id = {}
 
 -- Size: Participant Id
@@ -4734,12 +5034,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Name
+-- ***********************************************************************
+-- Participant Name: Name of the participant
+
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_name = {}
 
 -- Size: Participant Name
@@ -4757,12 +5059,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_name.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.participant_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_name, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_name, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Status
+-- ***********************************************************************
+-- Participant Status: Status of the participant
+
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_status = {}
 
 -- Size: Participant Status
@@ -4788,12 +5092,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_status, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_status, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Update Date Time
+-- ***********************************************************************
+-- Participant Update Date Time: Time the record was last updated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time = {}
 
 -- Size: Participant Update Date Time
@@ -4817,18 +5123,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.dissect = functi
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Participant Update Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Percent Change
+-- ***********************************************************************
+-- Percent Change: Percentage change
+
 nse_nsefo_broadcast_nnfbcast_v9_51.percent_change = {}
 
 -- Size: Percent Change
@@ -4849,12 +5157,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.percent_change, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.percent_change, range, value, display)
 
   return offset + length, value
 end
 
--- Permitted To Trade
+-- ***********************************************************************
+-- Permitted To Trade: Whether the security may be traded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade = {}
 
 -- Size: Permitted To Trade
@@ -4881,12 +5191,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.permitted_to_trade, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.permitted_to_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Pl Market Status Auction
+-- ***********************************************************************
+-- Pl Market Status Auction: Status of the auction market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction = {}
 
 -- Size: Pl Market Status Auction
@@ -4915,12 +5227,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_auction, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_auction, range, value, display)
 
   return offset + length, value
 end
 
--- Pl Market Status Normal
+-- ***********************************************************************
+-- Pl Market Status Normal: Status of the normal market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal = {}
 
 -- Size: Pl Market Status Normal
@@ -4949,12 +5263,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_normal, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_normal, range, value, display)
 
   return offset + length, value
 end
 
--- Pl Market Status Oddlot
+-- ***********************************************************************
+-- Pl Market Status Oddlot: Status of the odd lot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot = {}
 
 -- Size: Pl Market Status Oddlot
@@ -4983,12 +5299,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_oddlot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_oddlot, range, value, display)
 
   return offset + length, value
 end
 
--- Pl Market Status Spot
+-- ***********************************************************************
+-- Pl Market Status Spot: Status of the spot market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot = {}
 
 -- Size: Pl Market Status Spot
@@ -5017,12 +5335,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_spot, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_spot, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order
+
 nse_nsefo_broadcast_nnfbcast_v9_51.price = {}
 
 -- Size: Price
@@ -5049,12 +5369,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.price.dissect = function(buffer, offset, pack
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Qty
+-- ***********************************************************************
+-- Qty: Quantity of the order
+
 nse_nsefo_broadcast_nnfbcast_v9_51.qty = {}
 
 -- Size: Qty
@@ -5075,12 +5397,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.qty.dissect = function(buffer, offset, packet
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.qty.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.qty, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.qty, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Quantity at this price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long = {}
 
 -- Size: Quantity Long
@@ -5101,12 +5425,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.dissect = function(buffer, offs
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Quantity at this price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short = {}
 
 -- Size: Quantity Short
@@ -5127,12 +5453,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Re Admission Date
+-- ***********************************************************************
+-- Re Admission Date: Date the security was re admitted
+
 nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date = {}
 
 -- Size: Re Admission Date
@@ -5156,18 +5484,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.dissect = function(buffer, 
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Re Admission Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Record Date
+
 nse_nsefo_broadcast_nnfbcast_v9_51.record_date = {}
 
 -- Size: Record Date
@@ -5191,18 +5521,20 @@ nse_nsefo_broadcast_nnfbcast_v9_51.record_date.dissect = function(buffer, offset
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_broadcast_nnfbcast_v9_51.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Record Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_broadcast_nnfbcast_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Settlement price of the first leg, the base of the price difference ranges
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reference_price = {}
 
 -- Size: Reference Price
@@ -5229,12 +5561,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reference_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Remark
+
 nse_nsefo_broadcast_nnfbcast_v9_51.remark = {}
 
 -- Size: Remark
@@ -5252,12 +5586,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.remark.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.remark.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.remark, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.remark, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 0
+-- ***********************************************************************
+-- Reserved 0: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0 = {}
 
 -- Size: Reserved 0
@@ -5278,12 +5614,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_0, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_0, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -5304,12 +5642,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 14
+-- ***********************************************************************
+-- Reserved 14: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14 = {}
 
 -- Size: Reserved 14
@@ -5330,12 +5670,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_14, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_14, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 18
+-- ***********************************************************************
+-- Reserved 18: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18 = {}
 
 -- Size: Reserved 18
@@ -5356,12 +5698,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_18, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_18, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 19
+-- ***********************************************************************
+-- Reserved 19: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19 = {}
 
 -- Size: Reserved 19
@@ -5382,12 +5726,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_19, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_19, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -5408,12 +5754,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 26
+-- ***********************************************************************
+-- Reserved 26: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26 = {}
 
 -- Size: Reserved 26
@@ -5434,12 +5782,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_26, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_26, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Free Interest Rate
+
 nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate = {}
 
 -- Size: Risk Free Interest Rate
@@ -5460,12 +5810,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.risk_free_interest_rate, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.risk_free_interest_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved
+
 nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -5486,12 +5838,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sell Price
+-- ***********************************************************************
+-- Sell Price: Best sell price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_price = {}
 
 -- Size: Sell Price
@@ -5518,12 +5872,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Volume Long
+-- ***********************************************************************
+-- Sell Volume Long: Quantity at the best sell price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long = {}
 
 -- Size: Sell Volume Long
@@ -5544,12 +5900,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Volume Short
+-- ***********************************************************************
+-- Sell Volume Short: Quantity at the best sell price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short = {}
 
 -- Size: Sell Volume Short
@@ -5570,12 +5928,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.dissect = function(buffer, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Series
+-- ***********************************************************************
+-- Series: Series of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.series = {}
 
 -- Size: Series
@@ -5593,12 +5953,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.series.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.series.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.series, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.series, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Snap Quote Time
+
 nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time = {}
 
 -- Size: Snap Quote Time
@@ -5619,12 +5981,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.snap_quote_time, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.snap_quote_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Solicitor Period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period = {}
 
 -- Size: Solicitor Period
@@ -5645,12 +6009,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.solicitor_period, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.solicitor_period, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of the security in this market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.status = {}
 
 -- Size: Status
@@ -5680,12 +6046,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.status.dissect = function(buffer, offset, pac
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.status, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price of an option
+
 nse_nsefo_broadcast_nnfbcast_v9_51.strike_price = {}
 
 -- Size: Strike Price
@@ -5712,12 +6080,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.symbol = {}
 
 -- Size: Symbol
@@ -5735,12 +6105,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.symbol.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.symbol, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Size
+
 nse_nsefo_broadcast_nnfbcast_v9_51.tick_size = {}
 
 -- Size: Tick Size
@@ -5761,12 +6133,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp 2
+-- ***********************************************************************
+-- Time Stamp 2: Time the message reached the gateway
+
 nse_nsefo_broadcast_nnfbcast_v9_51.time_stamp_2 = {}
 
 -- Size: Time Stamp 2
@@ -5784,12 +6158,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.time_stamp_2.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.time_stamp_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.time_stamp_2, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.time_stamp_2, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Token number of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token = {}
 
 -- Size: Token
@@ -5810,12 +6186,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token.dissect = function(buffer, offset, pack
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Token 1
+-- ***********************************************************************
+-- Token 1: Token number of the first leg
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_1 = {}
 
 -- Size: Token 1
@@ -5836,12 +6214,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_1.dissect = function(buffer, offset, pa
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_1.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_1, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_1, range, value, display)
 
   return offset + length, value
 end
 
--- Token 2
+-- ***********************************************************************
+-- Token 2: Token number of the second leg
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_2 = {}
 
 -- Size: Token 2
@@ -5862,12 +6242,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_2.dissect = function(buffer, offset, pa
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_2.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_2, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_2, range, value, display)
 
   return offset + length, value
 end
 
--- Token No
+-- ***********************************************************************
+-- Token No: Token number of the asset
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_no = {}
 
 -- Size: Token No
@@ -5888,12 +6270,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_no.dissect = function(buffer, offset, p
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_no.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_no, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_no, range, value, display)
 
   return offset + length, value
 end
 
--- Token Number
+-- ***********************************************************************
+-- Token Number: Token number of the contract
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_number = {}
 
 -- Size: Token Number
@@ -5914,12 +6298,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_number.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_number, range, value, display)
 
   return offset + length, value
 end
 
--- Total Buy Quantity Double
+-- ***********************************************************************
+-- Total Buy Quantity Double: Total quantity on the buy side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double = {}
 
 -- Size: Total Buy Quantity Double
@@ -5940,12 +6326,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.dissect = function(
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_double, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_double, range, value, display)
 
   return offset + length, value
 end
 
--- Total Buy Quantity Long
+-- ***********************************************************************
+-- Total Buy Quantity Long: Total quantity on the buy side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long = {}
 
 -- Size: Total Buy Quantity Long
@@ -5966,12 +6354,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Total Order Volume Buy
+-- ***********************************************************************
+-- Total Order Volume Buy: Total quantity on the buy side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy = {}
 
 -- Size: Total Order Volume Buy
@@ -5992,12 +6382,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.dissect = function(buf
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_buy, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Order Volume Sell
+-- ***********************************************************************
+-- Total Order Volume Sell: Total quantity on the sell side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell = {}
 
 -- Size: Total Order Volume Sell
@@ -6018,12 +6410,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_sell, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sell Quantity Double
+-- ***********************************************************************
+-- Total Sell Quantity Double: Total quantity on the sell side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double = {}
 
 -- Size: Total Sell Quantity Double
@@ -6044,12 +6438,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.dissect = function
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_double, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_double, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sell Quantity Long
+-- ***********************************************************************
+-- Total Sell Quantity Long: Total quantity on the sell side
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long = {}
 
 -- Size: Total Sell Quantity Long
@@ -6070,12 +6466,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Total Traded Value
+-- ***********************************************************************
+-- Total Traded Value: Total value traded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value = {}
 
 -- Size: Total Traded Value
@@ -6096,12 +6494,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_traded_value, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_traded_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Number of the trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_number = {}
 
 -- Size: Trade Number
@@ -6122,12 +6522,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price of the trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_price = {}
 
 -- Size: Trade Price
@@ -6154,12 +6556,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume
+-- ***********************************************************************
+-- Trade Volume: Quantity of the trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume = {}
 
 -- Size: Trade Volume
@@ -6180,12 +6584,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Volume Long
+-- ***********************************************************************
+-- Traded Volume Long: Quantity traded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long = {}
 
 -- Size: Traded Volume Long
@@ -6206,12 +6612,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.dissect = function(buffer,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Volume Short
+-- ***********************************************************************
+-- Traded Volume Short: Quantity traded
+
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short = {}
 
 -- Size: Traded Volume Short
@@ -6232,12 +6640,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.dissect = function(buffer
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Id
+-- ***********************************************************************
+-- Trader Id: User Id that entered the order
+
 nse_nsefo_broadcast_nnfbcast_v9_51.trader_id = {}
 
 -- Size: Trader Id
@@ -6258,12 +6668,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.dissect = function(buffer, offset, 
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trader_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the contract
+
 nse_nsefo_broadcast_nnfbcast_v9_51.trading_status = {}
 
 -- Size: Trading Status
@@ -6292,12 +6704,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.dissect = function(buffer, off
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trading_status, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Code
+-- ***********************************************************************
+-- Transaction Code: Type of broadcast message
+
 nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code = {}
 
 -- Size: Transaction Code
@@ -6356,12 +6770,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.transaction_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.transaction_code, range, value, display)
 
   return offset + length, value
 end
 
--- Update Portfolio
+-- ***********************************************************************
+-- Update Portfolio: Whether the portfolio is to be updated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio = {}
 
 -- Size: Update Portfolio
@@ -6382,12 +6798,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.update_portfolio, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.update_portfolio, range, value, display)
 
   return offset + length, value
 end
 
--- Vol Trd Today Excd Indc
+-- ***********************************************************************
+-- Vol Trd Today Excd Indc: Whether the traded volume exceeded the field width
+
 nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc = {}
 
 -- Size: Vol Trd Today Excd Indc
@@ -6408,12 +6826,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.dissect = function(bu
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.vol_trd_today_excd_indc, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.vol_trd_today_excd_indc, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Freeze Percent
+-- ***********************************************************************
+-- Volume Freeze Percent: Volume freeze percentage
+
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent = {}
 
 -- Size: Volume Freeze Percent
@@ -6434,12 +6854,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.dissect = function(buff
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_freeze_percent, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_freeze_percent, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Long
+-- ***********************************************************************
+-- Volume Long: Quantity at this level
+
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_long = {}
 
 -- Size: Volume Long
@@ -6460,12 +6882,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_long, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Short
+-- ***********************************************************************
+-- Volume Short: Quantity at this level
+
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_short = {}
 
 -- Size: Volume Short
@@ -6486,12 +6910,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Traded Today Long
+-- ***********************************************************************
+-- Volume Traded Today Long: Quantity traded today
+
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long = {}
 
 -- Size: Volume Traded Today Long
@@ -6512,12 +6938,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.dissect = function(b
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_long, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_long, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Traded Today Short
+-- ***********************************************************************
+-- Volume Traded Today Short: Quantity traded today
+
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short = {}
 
 -- Size: Volume Traded Today Short
@@ -6538,12 +6966,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.dissect = function(
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_short, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_short, range, value, display)
 
   return offset + length, value
 end
 
--- Warning Percent
+-- ***********************************************************************
+-- Warning Percent: Warning percentage
+
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent = {}
 
 -- Size: Warning Percent
@@ -6564,12 +6994,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.dissect = function(buffer, of
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_percent, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_percent, range, value, display)
 
   return offset + length, value
 end
 
--- Warning Quantity
+-- ***********************************************************************
+-- Warning Quantity: Quantity above which a warning is raised
+
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity = {}
 
 -- Size: Warning Quantity
@@ -6590,12 +7022,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.dissect = function(buffer, o
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Warning Type
+-- ***********************************************************************
+-- Warning Type: Type of warning raised
+
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_type = {}
 
 -- Size: Warning Type
@@ -6621,12 +7055,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.dissect = function(buffer, offse
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_type, range, value, display)
 
   return offset + length, value
 end
 
--- Yearly High
+-- ***********************************************************************
+-- Yearly High: Highest value of the year
+
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high = {}
 
 -- Size: Yearly High
@@ -6647,12 +7083,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.dissect = function(buffer, offset
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_high, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_high, range, value, display)
 
   return offset + length, value
 end
 
--- Yearly Low
+-- ***********************************************************************
+-- Yearly Low: Lowest value of the year
+
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low = {}
 
 -- Size: Yearly Low
@@ -6673,7 +7111,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.dissect = function(buffer, offset,
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_low, range, value, display)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_low, range, value, display)
 
   return offset + length, value
 end
@@ -6683,7 +7121,9 @@ end
 -- Dissect Nse NseFo Broadcast NnfBcast 9.51
 -----------------------------------------------------------------------
 
--- St Stock Eligible Indicators
+-- ***********************************************************************
+-- St Stock Eligible Indicators: Order attributes the security is eligible for
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators = {}
 
 -- Size: St Stock Eligible Indicators
@@ -6716,16 +7156,16 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.bits = function(range, value, packet, parent)
 
   -- Reserved 113: 13 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_113, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_113, range, value)
 
   -- Books Merged: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.books_merged, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.books_merged, range, value)
 
   -- Minimum Fill: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_fill, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_fill, range, value)
 
   -- Eligible Aon: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligible_aon, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligible_aon, range, value)
 end
 
 -- Dissect: St Stock Eligible Indicators
@@ -6734,7 +7174,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.dissect = functi
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_stock_eligible_indicators, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_stock_eligible_indicators, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.bits(range, value, packet, element)
@@ -6743,7 +7183,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.dissect = functi
   return offset + size, value
 end
 
--- St Pl Market Status
+-- ***********************************************************************
+-- St Pl Market Status: ST_PL_MARKET_STATUS
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_pl_market_status = {}
 
 -- Size: St Pl Market Status
@@ -6781,12 +7223,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_pl_market_status.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_pl_market_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_pl_market_status, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_pl_market_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_pl_market_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6795,7 +7237,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_pl_market_status.dissect = function(buffer
   end
 end
 
--- St Ex Market Status
+-- ***********************************************************************
+-- St Ex Market Status: ST_EX_MARKET_STATUS
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_ex_market_status = {}
 
 -- Size: St Ex Market Status
@@ -6833,12 +7277,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_ex_market_status.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ex_market_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ex_market_status, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_ex_market_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_ex_market_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6847,7 +7291,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_ex_market_status.dissect = function(buffer
   end
 end
 
--- St Market Status
+-- ***********************************************************************
+-- St Market Status: ST_MARKET_STATUS
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_market_status = {}
 
 -- Size: St Market Status
@@ -6885,12 +7331,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_market_status.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_status, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_market_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_market_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6899,7 +7345,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_market_status.dissect = function(buffer, o
   end
 end
 
--- System Information Broadcast Message
+-- ***********************************************************************
+-- System Information Broadcast Message: Broadcast when a global operating parameter or the status
+-- of a market changes
+
 nse_nsefo_broadcast_nnfbcast_v9_51.system_information_broadcast_message = {}
 
 -- Size: System Information Broadcast Message
@@ -7013,12 +7462,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.system_information_broadcast_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.system_information_broadcast_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.system_information_broadcast_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.system_information_broadcast_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.system_information_broadcast_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7027,7 +7476,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.system_information_broadcast_message.dissect 
   end
 end
 
--- St Spd Eligibility
+-- ***********************************************************************
+-- St Spd Eligibility: Whether the spread combination is allowed to trade
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility = {}
 
 -- Size: St Spd Eligibility
@@ -7052,10 +7503,10 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.bits = function(range, value, packet, parent)
 
   -- Reserved 17: 7 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_17, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_17, range, value)
 
   -- Eligibility: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligibility, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligibility, range, value)
 end
 
 -- Dissect: St Spd Eligibility
@@ -7064,7 +7515,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_spd_eligibility, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_spd_eligibility, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.bits(range, value, packet, element)
@@ -7073,7 +7524,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.dissect = function(buffer,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Sec Info 2
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_2 = {}
 
 -- Size: Sec Info 2
@@ -7123,12 +7576,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_2.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info_2, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info_2, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_2.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_2.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7137,7 +7590,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_2.dissect = function(buffer, offset,
   end
 end
 
+-- ***********************************************************************
 -- Sec Info 1
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_1 = {}
 
 -- Size: Sec Info 1
@@ -7187,12 +7642,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_1.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info_1, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info_1, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_1.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_1.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7201,7 +7656,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sec_info_1.dissect = function(buffer, offset,
   end
 end
 
--- Spread Combination Master Change Message
+-- ***********************************************************************
+-- Spread Combination Master Change Message: Broadcasts a change to the spread combination master,
+-- and periodically the combinations changed during the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.spread_combination_master_change_message = {}
 
 -- Size: Spread Combination Master Change Message
@@ -7283,12 +7741,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.spread_combination_master_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.spread_combination_master_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.spread_combination_master_change_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.spread_combination_master_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.spread_combination_master_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7297,7 +7755,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.spread_combination_master_change_message.diss
   end
 end
 
--- Circuit Check Message
+-- ***********************************************************************
+-- Circuit Check Message: Pulse sent when there has been no data on the broadcast circuit for a
+-- stipulated period
+
 nse_nsefo_broadcast_nnfbcast_v9_51.circuit_check_message = {}
 
 -- Display: Circuit Check Message
@@ -7314,7 +7775,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.circuit_check_message.dissect = function(buff
   return offset
 end
 
--- St Bcast Destination
+-- ***********************************************************************
+-- St Bcast Destination: Destinations the broadcast is intended for
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination = {}
 
 -- Size: St Bcast Destination
@@ -7351,19 +7814,19 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.bits = function(range, value, packet, parent)
 
   -- Reserved 112: 12 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_112, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_112, range, value)
 
   -- Journalling Required: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.journalling_required, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.journalling_required, range, value)
 
   -- Tandem: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.tandem, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.tandem, range, value)
 
   -- Control Work Station: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.control_work_station, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.control_work_station, range, value)
 
   -- Trader Work Station: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trader_work_station, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trader_work_station, range, value)
 end
 
 -- Dissect: St Bcast Destination
@@ -7372,7 +7835,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.dissect = function(buffe
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_bcast_destination, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_bcast_destination, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.bits(range, value, packet, element)
@@ -7381,7 +7844,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.dissect = function(buffe
   return offset + size, value
 end
 
--- Sec Info
+-- ***********************************************************************
+-- Sec Info: SEC_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info = {}
 
 -- Size: Sec Info
@@ -7431,12 +7896,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sec_info.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sec_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.sec_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7445,7 +7910,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sec_info.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Market Status Body
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_body = {}
 
 -- Size: Market Status Body
@@ -7491,12 +7958,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_body.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_body, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_body.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_body.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7505,7 +7972,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_body.dissect = function(buffer,
   end
 end
 
--- Market Status Message
+-- ***********************************************************************
+-- Market Status Message: Broadcast when a market opens, closes, enters post close, pre opens or
+-- ends pre open. Transaction Code names which
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_message = {}
 
 -- Size: Market Status Message
@@ -7531,12 +8001,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7545,7 +8015,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Turnover Limit Exceeded Body
+
 nse_nsefo_broadcast_nnfbcast_v9_51.turnover_limit_exceeded_body = {}
 
 -- Size: Turnover Limit Exceeded Body
@@ -7631,12 +8103,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.turnover_limit_exceeded_body.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.turnover_limit_exceeded_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.turnover_limit_exceeded_body, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.turnover_limit_exceeded_body.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.turnover_limit_exceeded_body.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7645,7 +8117,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.turnover_limit_exceeded_body.dissect = functi
   end
 end
 
--- Turnover Exceeded Message
+-- ***********************************************************************
+-- Turnover Exceeded Message: Broadcast when a broker's turnover limit is exceeded or the broker is
+-- reactivated
+
 nse_nsefo_broadcast_nnfbcast_v9_51.turnover_exceeded_message = {}
 
 -- Size: Turnover Exceeded Message
@@ -7671,12 +8146,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.turnover_exceeded_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.turnover_exceeded_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.turnover_exceeded_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.turnover_exceeded_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.turnover_exceeded_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7685,7 +8160,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.turnover_exceeded_message.dissect = function(
   end
 end
 
--- Token And Ref Price
+-- ***********************************************************************
+-- Token And Ref Price: TOKEN_AND_REF_PRICE
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price = {}
 
 -- Size: Token And Ref Price
@@ -7705,8 +8182,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price.fields = function(buffer,
 
   -- Implicit Token And Ref Price Index
   if token_and_ref_price_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_ref_price_index, token_and_ref_price_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_ref_price_index, token_and_ref_price_index)
+    tree.set_generated(iteration)
   end
 
   -- Sec Info: Struct of 7 fields
@@ -7725,12 +8202,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price.dissect = function(buffer, offset, packet, parent, token_and_ref_price_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_ref_price, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_ref_price, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price.fields(buffer, offset, packet, parent, token_and_ref_price_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7739,7 +8216,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_and_ref_price.dissect = function(buffer
   end
 end
 
--- Cas Reference Price Message
+-- ***********************************************************************
+-- Cas Reference Price Message: Broadcasts the call auction reference price for a set of contracts
+
 nse_nsefo_broadcast_nnfbcast_v9_51.cas_reference_price_message = {}
 
 -- Size: Cas Reference Price Message
@@ -7771,12 +8250,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.cas_reference_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.cas_reference_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.cas_reference_price_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.cas_reference_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.cas_reference_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7785,7 +8264,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.cas_reference_price_message.dissect = functio
   end
 end
 
--- Limit Price Protection Range Detail
+-- ***********************************************************************
+-- Limit Price Protection Range Detail: LIMIT_PRICE_PROTECTION_RANGE_DETAIL
+
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail = {}
 
 -- Size: Limit Price Protection Range Detail
@@ -7805,8 +8286,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail.fields = 
 
   -- Implicit Limit Price Protection Range Detail Index
   if limit_price_protection_range_detail_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_detail_index, limit_price_protection_range_detail_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_detail_index, limit_price_protection_range_detail_index)
+    tree.set_generated(iteration)
   end
 
   -- Token Number: LONG
@@ -7825,12 +8306,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail.dissect = function(buffer, offset, packet, parent, limit_price_protection_range_detail_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_detail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_detail, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail.fields(buffer, offset, packet, parent, limit_price_protection_range_detail_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7839,7 +8320,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_detail.dissect =
   end
 end
 
--- Limit Price Protection Range Data
+-- ***********************************************************************
+-- Limit Price Protection Range Data: LIMIT_PRICE_PROTECTION_RANGE_DATA
+
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_data = {}
 
 -- Size: Limit Price Protection Range Data
@@ -7871,12 +8354,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7885,7 +8368,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_data.dissect = f
   end
 end
 
--- Limit Price Protection Range Message
+-- ***********************************************************************
+-- Limit Price Protection Range Message: Broadcasts the execution price bands for a set of contracts
+
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_message = {}
 
 -- Size: Limit Price Protection Range Message
@@ -7911,12 +8396,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.limit_price_protection_range_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7925,7 +8410,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.limit_price_protection_range_message.dissect 
   end
 end
 
--- Enhncd Open Interest
+-- ***********************************************************************
+-- Enhncd Open Interest: ENHNCD_OPEN_INTEREST
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest = {}
 
 -- Size: Enhncd Open Interest
@@ -7944,8 +8431,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest.fields = function(buffer
 
   -- Implicit Enhncd Open Interest Index
   if enhncd_open_interest_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_open_interest_index, enhncd_open_interest_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_open_interest_index, enhncd_open_interest_index)
+    tree.set_generated(iteration)
   end
 
   -- Token No: LONG
@@ -7961,12 +8448,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest.dissect = function(buffer, offset, packet, parent, enhncd_open_interest_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_open_interest, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_open_interest, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest.fields(buffer, offset, packet, parent, enhncd_open_interest_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7975,7 +8462,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_open_interest.dissect = function(buffe
   end
 end
 
--- Enhanced Asset Open Interest Message
+-- ***********************************************************************
+-- Enhanced Asset Open Interest Message: Broadcasts the open interest of each asset with a wider
+-- field
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_asset_open_interest_message = {}
 
 -- Size: Enhanced Asset Open Interest Message
@@ -8003,12 +8493,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_asset_open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_asset_open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_asset_open_interest_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_asset_open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_asset_open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8017,7 +8507,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_asset_open_interest_message.dissect 
   end
 end
 
--- Asset Open Interest
+-- ***********************************************************************
+-- Asset Open Interest: ASSET_OPEN_INTEREST
+
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest = {}
 
 -- Size: Asset Open Interest
@@ -8036,8 +8528,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest.fields = function(buffer,
 
   -- Implicit Asset Open Interest Index
   if asset_open_interest_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest_index, asset_open_interest_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest_index, asset_open_interest_index)
+    tree.set_generated(iteration)
   end
 
   -- Token No: LONG
@@ -8053,12 +8545,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest.dissect = function(buffer, offset, packet, parent, asset_open_interest_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest.fields(buffer, offset, packet, parent, asset_open_interest_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8067,7 +8559,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest.dissect = function(buffer
   end
 end
 
--- Asset Open Interest Message
+-- ***********************************************************************
+-- Asset Open Interest Message: Broadcasts the open interest of each asset
+
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest_message = {}
 
 -- Size: Asset Open Interest Message
@@ -8095,12 +8589,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_open_interest_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8109,7 +8603,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_open_interest_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Total Order Volume
+
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume = {}
 
 -- Size: Total Order Volume
@@ -8139,12 +8635,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8153,7 +8649,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume.dissect = function(buffer,
   end
 end
 
--- Enhncd Mbp Sells
+-- ***********************************************************************
+-- Enhncd Mbp Sells: Enhncd_MbpSells
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells = {}
 
 -- Size: Enhncd Mbp Sells
@@ -8173,8 +8671,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells.fields = function(buffer, of
 
   -- Implicit Enhncd Mbp Sells Index
   if enhncd_mbp_sells_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_sells_index, enhncd_mbp_sells_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_sells_index, enhncd_mbp_sells_index)
+    tree.set_generated(iteration)
   end
 
   -- No Orders: SHORT
@@ -8193,12 +8691,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells.dissect = function(buffer, offset, packet, parent, enhncd_mbp_sells_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_sells, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_sells, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells.fields(buffer, offset, packet, parent, enhncd_mbp_sells_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8207,7 +8705,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_sells.dissect = function(buffer, o
   end
 end
 
--- Enhncd Mbp Buys
+-- ***********************************************************************
+-- Enhncd Mbp Buys: Enhncd_MbpBuys
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys = {}
 
 -- Size: Enhncd Mbp Buys
@@ -8227,8 +8727,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys.fields = function(buffer, off
 
   -- Implicit Enhncd Mbp Buys Index
   if enhncd_mbp_buys_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_buys_index, enhncd_mbp_buys_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_buys_index, enhncd_mbp_buys_index)
+    tree.set_generated(iteration)
   end
 
   -- No Orders: SHORT
@@ -8247,12 +8747,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys.dissect = function(buffer, offset, packet, parent, enhncd_mbp_buys_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_buys, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_buys, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys.fields(buffer, offset, packet, parent, enhncd_mbp_buys_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8261,7 +8761,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_buys.dissect = function(buffer, of
   end
 end
 
--- Enhanced Spread Market By Price Delta Message
+-- ***********************************************************************
+-- Enhanced Spread Market By Price Delta Message: Broadcasts the spread book with wider volume
+-- fields
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_spread_market_by_price_delta_message = {}
 
 -- Size: Enhanced Spread Market By Price Delta Message
@@ -8347,12 +8850,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_spread_market_by_price_delta_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_spread_market_by_price_delta_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_spread_market_by_price_delta_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_spread_market_by_price_delta_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_spread_market_by_price_delta_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8361,7 +8864,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_spread_market_by_price_delta_message
   end
 end
 
+-- ***********************************************************************
 -- Mbp Sells
+
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells = {}
 
 -- Size: Mbp Sells
@@ -8381,8 +8886,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells.fields = function(buffer, offset, p
 
   -- Implicit Mbp Sells Index
   if mbp_sells_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sells_index, mbp_sells_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sells_index, mbp_sells_index)
+    tree.set_generated(iteration)
   end
 
   -- No Orders: SHORT
@@ -8401,12 +8906,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells.dissect = function(buffer, offset, packet, parent, mbp_sells_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sells, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sells, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells.fields(buffer, offset, packet, parent, mbp_sells_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8415,7 +8920,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sells.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Mbp Buys
+
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys = {}
 
 -- Size: Mbp Buys
@@ -8435,8 +8942,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys.fields = function(buffer, offset, pa
 
   -- Implicit Mbp Buys Index
   if mbp_buys_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buys_index, mbp_buys_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buys_index, mbp_buys_index)
+    tree.set_generated(iteration)
   end
 
   -- No Orders: SHORT
@@ -8455,12 +8962,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys.dissect = function(buffer, offset, packet, parent, mbp_buys_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buys, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buys, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys.fields(buffer, offset, packet, parent, mbp_buys_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8469,7 +8976,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buys.dissect = function(buffer, offset, p
   end
 end
 
--- Spread Market By Price Delta Message
+-- ***********************************************************************
+-- Spread Market By Price Delta Message: Broadcasts the price aggregated book of a spread
+-- combination
+
 nse_nsefo_broadcast_nnfbcast_v9_51.spread_market_by_price_delta_message = {}
 
 -- Size: Spread Market By Price Delta Message
@@ -8555,12 +9065,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.spread_market_by_price_delta_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.spread_market_by_price_delta_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.spread_market_by_price_delta_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.spread_market_by_price_delta_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.spread_market_by_price_delta_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8569,7 +9079,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.spread_market_by_price_delta_message.dissect 
   end
 end
 
--- Industry Indices
+-- ***********************************************************************
+-- Industry Indices: INDUSTRY_INDICES
+
 nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices = {}
 
 -- Size: Industry Indices
@@ -8588,8 +9100,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices.fields = function(buffer, of
 
   -- Implicit Industry Indices Index
   if industry_indices_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_indices_index, industry_indices_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_indices_index, industry_indices_index)
+    tree.set_generated(iteration)
   end
 
   -- Industry Name: CHAR
@@ -8605,12 +9117,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices.dissect = function(buffer, offset, packet, parent, industry_indices_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_indices, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_indices, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices.fields(buffer, offset, packet, parent, industry_indices_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8619,7 +9131,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.industry_indices.dissect = function(buffer, o
   end
 end
 
--- Industry Index Update Message
+-- ***********************************************************************
+-- Industry Index Update Message: Broadcasts the value of each industry index
+
 nse_nsefo_broadcast_nnfbcast_v9_51.industry_index_update_message = {}
 
 -- Size: Industry Index Update Message
@@ -8651,12 +9165,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.industry_index_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_index_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.industry_index_update_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.industry_index_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.industry_index_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8665,7 +9179,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.industry_index_update_message.dissect = funct
   end
 end
 
--- Ms Indices
+-- ***********************************************************************
+-- Ms Indices: MS_INDICES
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices = {}
 
 -- Size: Ms Indices
@@ -8696,8 +9212,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices.fields = function(buffer, offset, 
 
   -- Implicit Ms Indices Index
   if ms_indices_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ms_indices_index, ms_indices_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ms_indices_index, ms_indices_index)
+    tree.set_generated(iteration)
   end
 
   -- Index Name: CHAR
@@ -8753,12 +9269,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices.dissect = function(buffer, offset, packet, parent, ms_indices_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ms_indices, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ms_indices, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices.fields(buffer, offset, packet, parent, ms_indices_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8767,7 +9283,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ms_indices.dissect = function(buffer, offset,
   end
 end
 
--- Indices Message
+-- ***********************************************************************
+-- Indices Message: Broadcasts the value of each market index
+
 nse_nsefo_broadcast_nnfbcast_v9_51.indices_message = {}
 
 -- Size: Indices Message
@@ -8799,12 +9317,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.indices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.indices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.indices_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.indices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.indices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8813,7 +9331,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.indices_message.dissect = function(buffer, of
   end
 end
 
--- St Indicator
+-- ***********************************************************************
+-- St Indicator: Side and last trade direction indicators
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator = {}
 
 -- Size: St Indicator
@@ -8850,19 +9370,19 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.bits = function(range, value, packet, parent)
 
   -- Reserved 112: 12 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_112, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_112, range, value)
 
   -- Sell: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell, range, value)
 
   -- Buy: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy, range, value)
 
   -- Last Trade Less: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_less, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_less, range, value)
 
   -- Last Trade More: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_more, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_more, range, value)
 end
 
 -- Dissect: St Indicator
@@ -8871,7 +9391,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.dissect = function(buffer, offse
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_indicator, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_indicator, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.bits(range, value, packet, element)
@@ -8880,7 +9400,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- St Mkt Wise Info
+-- ***********************************************************************
+-- St Mkt Wise Info: ST_MKT_WISE_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info = {}
 
 -- Size: St Mkt Wise Info
@@ -8904,8 +9426,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info.fields = function(buffer, of
 
   -- Implicit St Mkt Wise Info Index
   if st_mkt_wise_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mkt_wise_info_index, st_mkt_wise_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mkt_wise_info_index, st_mkt_wise_info_index)
+    tree.set_generated(iteration)
   end
 
   -- St Indicator: Struct of 5 fields
@@ -8936,12 +9458,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info.dissect = function(buffer, offset, packet, parent, st_mkt_wise_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mkt_wise_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mkt_wise_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info.fields(buffer, offset, packet, parent, st_mkt_wise_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8950,7 +9472,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mkt_wise_info.dissect = function(buffer, o
   end
 end
 
--- St Enhncd Market Watch Bcast
+-- ***********************************************************************
+-- St Enhncd Market Watch Bcast: ST_ENHNCD_MARKET_WATCH_BCAST
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast = {}
 
 -- Size: St Enhncd Market Watch Bcast
@@ -8970,8 +9494,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast.fields = functio
 
   -- Implicit St Enhncd Market Watch Bcast Index
   if st_enhncd_market_watch_bcast_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_market_watch_bcast_index, st_enhncd_market_watch_bcast_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_market_watch_bcast_index, st_enhncd_market_watch_bcast_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -8992,12 +9516,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast.dissect = function(buffer, offset, packet, parent, st_enhncd_market_watch_bcast_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_market_watch_bcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_market_watch_bcast, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast.fields(buffer, offset, packet, parent, st_enhncd_market_watch_bcast_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9006,7 +9530,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_market_watch_bcast.dissect = functi
   end
 end
 
--- Enhanced Market Watch Round Robin Message
+-- ***********************************************************************
+-- Enhanced Market Watch Round Robin Message: Broadcasts the market watch for five contracts in
+-- rotation
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_market_watch_round_robin_message = {}
 
 -- Size: Enhanced Market Watch Round Robin Message
@@ -9038,12 +9565,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_market_watch_round_robin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_market_watch_round_robin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_market_watch_round_robin_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_market_watch_round_robin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_market_watch_round_robin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9052,7 +9579,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_market_watch_round_robin_message.dis
   end
 end
 
--- St Enhncd Mkt Wise Info
+-- ***********************************************************************
+-- St Enhncd Mkt Wise Info: ST_ENHNCD_MKT_WISE_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info = {}
 
 -- Size: St Enhncd Mkt Wise Info
@@ -9076,8 +9605,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info.fields = function(buf
 
   -- Implicit St Enhncd Mkt Wise Info Index
   if st_enhncd_mkt_wise_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_mkt_wise_info_index, st_enhncd_mkt_wise_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_mkt_wise_info_index, st_enhncd_mkt_wise_info_index)
+    tree.set_generated(iteration)
   end
 
   -- St Indicator: Struct of 5 fields
@@ -9108,12 +9637,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info.dissect = function(buffer, offset, packet, parent, st_enhncd_mkt_wise_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_mkt_wise_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_mkt_wise_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info.fields(buffer, offset, packet, parent, st_enhncd_mkt_wise_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9122,7 +9651,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_mkt_wise_info.dissect = function(bu
   end
 end
 
--- St Market Watch Bcast
+-- ***********************************************************************
+-- St Market Watch Bcast: ST_MARKET_WATCH_BCAST
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast = {}
 
 -- Size: St Market Watch Bcast
@@ -9142,8 +9673,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast.fields = function(buffe
 
   -- Implicit St Market Watch Bcast Index
   if st_market_watch_bcast_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_watch_bcast_index, st_market_watch_bcast_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_watch_bcast_index, st_market_watch_bcast_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9164,12 +9695,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast.dissect = function(buffer, offset, packet, parent, st_market_watch_bcast_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_watch_bcast, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_market_watch_bcast, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast.fields(buffer, offset, packet, parent, st_market_watch_bcast_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9178,7 +9709,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_market_watch_bcast.dissect = function(buff
   end
 end
 
--- Market Watch Round Robin Message
+-- ***********************************************************************
+-- Market Watch Round Robin Message: Broadcasts the market watch for four contracts in rotation
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_watch_round_robin_message = {}
 
 -- Size: Market Watch Round Robin Message
@@ -9210,12 +9743,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_watch_round_robin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_watch_round_robin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_watch_round_robin_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.market_watch_round_robin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_watch_round_robin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9224,7 +9757,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_watch_round_robin_message.dissect = fu
   end
 end
 
--- St Enhncd Ticker Index Info
+-- ***********************************************************************
+-- St Enhncd Ticker Index Info: ST_ENHNCD_TICKER_INDEX_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info = {}
 
 -- Size: St Enhncd Ticker Index Info
@@ -9248,8 +9783,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info.fields = function
 
   -- Implicit St Enhncd Ticker Index Info Index
   if st_enhncd_ticker_index_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_ticker_index_info_index, st_enhncd_ticker_index_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_ticker_index_info_index, st_enhncd_ticker_index_info_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9280,12 +9815,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info.dissect = function(buffer, offset, packet, parent, st_enhncd_ticker_index_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_ticker_index_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_enhncd_ticker_index_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info.fields(buffer, offset, packet, parent, st_enhncd_ticker_index_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9294,7 +9829,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_enhncd_ticker_index_info.dissect = functio
   end
 end
 
--- Enhanced Ticker And Market Index Message
+-- ***********************************************************************
+-- Enhanced Ticker And Market Index Message: Broadcasts the ticker with wider open interest fields
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_ticker_and_market_index_message = {}
 
 -- Size: Enhanced Ticker And Market Index Message
@@ -9326,12 +9863,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_ticker_and_market_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_ticker_and_market_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_ticker_and_market_index_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_ticker_and_market_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_ticker_and_market_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9340,7 +9877,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_ticker_and_market_index_message.diss
   end
 end
 
--- St Ticker Index Info
+-- ***********************************************************************
+-- St Ticker Index Info: ST_TICKER_INDEX_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info = {}
 
 -- Size: St Ticker Index Info
@@ -9364,8 +9903,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info.fields = function(buffer
 
   -- Implicit St Ticker Index Info Index
   if st_ticker_index_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ticker_index_info_index, st_ticker_index_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ticker_index_info_index, st_ticker_index_info_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9396,12 +9935,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info.dissect = function(buffer, offset, packet, parent, st_ticker_index_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ticker_index_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_ticker_index_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info.fields(buffer, offset, packet, parent, st_ticker_index_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9410,7 +9949,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_ticker_index_info.dissect = function(buffe
   end
 end
 
--- Ticker And Market Index Message
+-- ***********************************************************************
+-- Ticker And Market Index Message: Broadcasts the last trade of each contract as a ticker
+
 nse_nsefo_broadcast_nnfbcast_v9_51.ticker_and_market_index_message = {}
 
 -- Size: Ticker And Market Index Message
@@ -9442,12 +9983,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ticker_and_market_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ticker_and_market_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ticker_and_market_index_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.ticker_and_market_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.ticker_and_market_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9456,7 +9997,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ticker_and_market_index_message.dissect = fun
   end
 end
 
--- Enhncd Mbp Information
+-- ***********************************************************************
+-- Enhncd Mbp Information: ENHNCD_MBP_INFORMATION
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information = {}
 
 -- Size: Enhncd Mbp Information
@@ -9477,8 +10020,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information.fields = function(buff
 
   -- Implicit Enhncd Mbp Information Index
   if enhncd_mbp_information_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_information_index, enhncd_mbp_information_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_information_index, enhncd_mbp_information_index)
+    tree.set_generated(iteration)
   end
 
   -- Quantity Long: LONG LONG
@@ -9500,12 +10043,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information.dissect = function(buffer, offset, packet, parent, enhncd_mbp_information_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_mbp_information, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information.fields(buffer, offset, packet, parent, enhncd_mbp_information_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9514,7 +10057,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_mbp_information.dissect = function(buf
   end
 end
 
--- Enhncd Interactive Only Mbp Data
+-- ***********************************************************************
+-- Enhncd Interactive Only Mbp Data: ENHNCD_INTERACTIVE_ONLY_MBP_DATA
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data = {}
 
 -- Size: Enhncd Interactive Only Mbp Data
@@ -9554,8 +10099,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data.fields = fun
 
   -- Implicit Enhncd Interactive Only Mbp Data Index
   if enhncd_interactive_only_mbp_data_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_interactive_only_mbp_data_index, enhncd_interactive_only_mbp_data_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_interactive_only_mbp_data_index, enhncd_interactive_only_mbp_data_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9644,12 +10189,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data.dissect = function(buffer, offset, packet, parent, enhncd_interactive_only_mbp_data_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_interactive_only_mbp_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhncd_interactive_only_mbp_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data.fields(buffer, offset, packet, parent, enhncd_interactive_only_mbp_data_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9658,7 +10203,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhncd_interactive_only_mbp_data.dissect = fu
   end
 end
 
--- Enhanced Only Market By Price Message
+-- ***********************************************************************
+-- Enhanced Only Market By Price Message: Broadcasts the price aggregated order book for two
+-- contracts with wider quantity fields
+
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_only_market_by_price_message = {}
 
 -- Size: Enhanced Only Market By Price Message
@@ -9690,12 +10238,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_only_market_by_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_only_market_by_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.enhanced_only_market_by_price_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_only_market_by_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_only_market_by_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9704,7 +10252,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.enhanced_only_market_by_price_message.dissect
   end
 end
 
--- Mbp Information
+-- ***********************************************************************
+-- Mbp Information: MBP_INFORMATION
+
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information = {}
 
 -- Size: Mbp Information
@@ -9725,8 +10275,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information.fields = function(buffer, off
 
   -- Implicit Mbp Information Index
   if mbp_information_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_information_index, mbp_information_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_information_index, mbp_information_index)
+    tree.set_generated(iteration)
   end
 
   -- Quantity Short: LONG
@@ -9748,12 +10298,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information.dissect = function(buffer, offset, packet, parent, mbp_information_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_information, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information.fields(buffer, offset, packet, parent, mbp_information_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9762,7 +10312,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_information.dissect = function(buffer, of
   end
 end
 
--- Interactive Only Mbp Data
+-- ***********************************************************************
+-- Interactive Only Mbp Data: INTERACTIVE_ONLY_MBP_DATA
+
 nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data = {}
 
 -- Size: Interactive Only Mbp Data
@@ -9807,8 +10359,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data.fields = function(b
 
   -- Implicit Interactive Only Mbp Data Index
   if interactive_only_mbp_data_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interactive_only_mbp_data_index, interactive_only_mbp_data_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interactive_only_mbp_data_index, interactive_only_mbp_data_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9904,12 +10456,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data.dissect = function(buffer, offset, packet, parent, interactive_only_mbp_data_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interactive_only_mbp_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interactive_only_mbp_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data.fields(buffer, offset, packet, parent, interactive_only_mbp_data_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9918,7 +10470,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.interactive_only_mbp_data.dissect = function(
   end
 end
 
--- Only Market By Price Message
+-- ***********************************************************************
+-- Only Market By Price Message: Broadcasts the price aggregated order book for two contracts
+
 nse_nsefo_broadcast_nnfbcast_v9_51.only_market_by_price_message = {}
 
 -- Size: Only Market By Price Message
@@ -9950,12 +10504,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.only_market_by_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.only_market_by_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.only_market_by_price_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.only_market_by_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.only_market_by_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9964,7 +10518,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.only_market_by_price_message.dissect = functi
   end
 end
 
--- St Mbp Info
+-- ***********************************************************************
+-- St Mbp Info: ST_MBP_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info = {}
 
 -- Size: St Mbp Info
@@ -9984,8 +10540,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info.fields = function(buffer, offset,
 
   -- Implicit St Mbp Info Index
   if st_mbp_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbp_info_index, st_mbp_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbp_info_index, st_mbp_info_index)
+    tree.set_generated(iteration)
   end
 
   -- Qty: LONG
@@ -10004,12 +10560,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info.dissect = function(buffer, offset, packet, parent, st_mbp_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbp_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbp_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info.fields(buffer, offset, packet, parent, st_mbp_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10018,7 +10574,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbp_info.dissect = function(buffer, offset
   end
 end
 
--- St Mbo Mbp Terms
+-- ***********************************************************************
+-- St Mbo Mbp Terms: Terms attached to an order in the book
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms = {}
 
 -- Size: St Mbo Mbp Terms
@@ -10047,13 +10605,13 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.bits = function(range, value, packet, parent)
 
   -- Reserved 114: 14 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_114, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_114, range, value)
 
   -- Terms Aon: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.terms_aon, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.terms_aon, range, value)
 
   -- Mf: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mf, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mf, range, value)
 end
 
 -- Dissect: St Mbo Mbp Terms
@@ -10062,7 +10620,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_mbp_terms, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_mbp_terms, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.bits(range, value, packet, element)
@@ -10071,7 +10629,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.dissect = function(buffer, o
   return offset + size, value
 end
 
--- St Mbo Info
+-- ***********************************************************************
+-- St Mbo Info: ST_MBO_INFO
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info = {}
 
 -- Size: St Mbo Info
@@ -10093,8 +10653,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info.fields = function(buffer, offset,
 
   -- Implicit St Mbo Info Index
   if st_mbo_info_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_info_index, st_mbo_info_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_info_index, st_mbo_info_index)
+    tree.set_generated(iteration)
   end
 
   -- Trader Id: LONG
@@ -10119,12 +10679,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info.dissect = function(buffer, offset, packet, parent, st_mbo_info_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_info, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info.fields(buffer, offset, packet, parent, st_mbo_info_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10133,7 +10693,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_info.dissect = function(buffer, offset
   end
 end
 
--- St Interactive Mbo Data
+-- ***********************************************************************
+-- St Interactive Mbo Data: ST_INTERACTIVE_MBO_DATA
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_interactive_mbo_data = {}
 
 -- Size: St Interactive Mbo Data
@@ -10229,12 +10791,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_interactive_mbo_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_interactive_mbo_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_interactive_mbo_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_interactive_mbo_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_interactive_mbo_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10243,7 +10805,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_interactive_mbo_data.dissect = function(bu
   end
 end
 
--- Market By Order And Market By Price Message
+-- ***********************************************************************
+-- Market By Order And Market By Price Message: Broadcasts the order book of a contract, order by
+-- order and aggregated by price
+
 nse_nsefo_broadcast_nnfbcast_v9_51.market_by_order_and_market_by_price_message = {}
 
 -- Size: Market By Order And Market By Price Message
@@ -10303,12 +10868,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_by_order_and_market_by_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_by_order_and_market_by_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_by_order_and_market_by_price_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.market_by_order_and_market_by_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_by_order_and_market_by_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10317,7 +10882,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_by_order_and_market_by_price_message.d
   end
 end
 
--- St Sec Status Per Market
+-- ***********************************************************************
+-- St Sec Status Per Market: ST_SEC_STATUS_PER_MARKET
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market = {}
 
 -- Size: St Sec Status Per Market
@@ -10335,8 +10902,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market.fields = function(bu
 
   -- Implicit St Sec Status Per Market Index
   if st_sec_status_per_market_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_status_per_market_index, st_sec_status_per_market_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_status_per_market_index, st_sec_status_per_market_index)
+    tree.set_generated(iteration)
   end
 
   -- Status: SHORT
@@ -10349,12 +10916,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market.dissect = function(buffer, offset, packet, parent, st_sec_status_per_market_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_status_per_market, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_status_per_market, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market.fields(buffer, offset, packet, parent, st_sec_status_per_market_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10363,7 +10930,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_status_per_market.dissect = function(b
   end
 end
 
--- Token And Eligibility
+-- ***********************************************************************
+-- Token And Eligibility: TOKEN_AND_ELIGIBILITY
+
 nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility = {}
 
 -- Size: Token And Eligibility
@@ -10382,8 +10951,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility.fields = function(buffe
 
   -- Implicit Token And Eligibility Index
   if token_and_eligibility_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_eligibility_index, token_and_eligibility_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_eligibility_index, token_and_eligibility_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -10401,12 +10970,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility.dissect = function(buffer, offset, packet, parent, token_and_eligibility_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_eligibility, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_and_eligibility, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility.fields(buffer, offset, packet, parent, token_and_eligibility_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10415,7 +10984,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_and_eligibility.dissect = function(buff
   end
 end
 
--- Security Status Change Message
+-- ***********************************************************************
+-- Security Status Change Message: Broadcasts the status of securities across markets, and in pre
+-- open
+
 nse_nsefo_broadcast_nnfbcast_v9_51.security_status_change_message = {}
 
 -- Size: Security Status Change Message
@@ -10447,12 +11019,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.security_status_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_status_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_status_change_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.security_status_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.security_status_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10461,7 +11033,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_status_change_message.dissect = func
   end
 end
 
--- Participant Master Change Message
+-- ***********************************************************************
+-- Participant Master Change Message: Broadcasts a change to the participant master
+
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_master_change_message = {}
 
 -- Size: Participant Master Change Message
@@ -10503,12 +11077,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_master_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_master_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_master_change_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.participant_master_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.participant_master_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10517,7 +11091,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_master_change_message.dissect = f
   end
 end
 
--- Instrument Master Change Message
+-- ***********************************************************************
+-- Instrument Master Change Message: Broadcasts a change to the instrument master
+
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_master_change_message = {}
 
 -- Size: Instrument Master Change Message
@@ -10559,12 +11135,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_master_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_master_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_master_change_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_master_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_master_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10573,7 +11149,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_master_change_message.dissect = fu
   end
 end
 
--- St Purpose
+-- ***********************************************************************
+-- St Purpose: Purpose flags of the security
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose = {}
 
 -- Size: St Purpose
@@ -10642,46 +11220,46 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.bits = function(range, value, packet, parent)
 
   -- Reserved 13: 3 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_13, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_13, range, value)
 
   -- Is Corporate Adjusted: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.is_corporate_adjusted, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.is_corporate_adjusted, range, value)
 
   -- Is This Asset: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.is_this_asset, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.is_this_asset, range, value)
 
   -- Pl Allowed: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_allowed, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_allowed, range, value)
 
   -- Ex Rejection Allowed: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_rejection_allowed, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_rejection_allowed, range, value)
 
   -- Ex Allowed: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_allowed, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_allowed, range, value)
 
   -- Exercise Style: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.exercise_style, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.exercise_style, range, value)
 
   -- Reserved 10: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_10, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_10, range, value)
 
   -- Egm: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.egm, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.egm, range, value)
 
   -- Agm: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.agm, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.agm, range, value)
 
   -- Interest: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interest, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interest, range, value)
 
   -- Bonus: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bonus, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bonus, range, value)
 
   -- Rights: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.rights, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.rights, range, value)
 
   -- Dividend: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.dividend, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.dividend, range, value)
 end
 
 -- Dissect: St Purpose
@@ -10690,7 +11268,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_purpose, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_purpose, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.bits(range, value, packet, element)
@@ -10699,7 +11277,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- St Eligibility Indicators
+-- ***********************************************************************
+-- St Eligibility Indicators: Order attributes the security is eligible for
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators = {}
 
 -- Size: St Eligibility Indicators
@@ -10732,16 +11312,16 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.bits = function(range, value, packet, parent)
 
   -- Reserved 113: 13 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_113, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_113, range, value)
 
   -- Minimum Fill: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_fill, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_fill, range, value)
 
   -- Aon: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.aon, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.aon, range, value)
 
   -- Participate In Market Index: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participate_in_market_index, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participate_in_market_index, range, value)
 end
 
 -- Dissect: St Eligibility Indicators
@@ -10750,7 +11330,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.dissect = function(
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_eligibility_indicators, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_eligibility_indicators, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.bits(range, value, packet, element)
@@ -10759,7 +11339,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.dissect = function(
   return offset + size, value
 end
 
--- Security Eligibility Flags
+-- ***********************************************************************
+-- Security Eligibility Flags: Whether the security is eligible in this market
+
 nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags = {}
 
 -- Size: Security Eligibility Flags
@@ -10784,10 +11366,10 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.bits = function(range, value, packet, parent)
 
   -- Reserved 17: 7 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_17, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_17, range, value)
 
   -- Eligibility: 1 Bit
-  parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligibility, range, value)
+  tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.eligibility, range, value)
 end
 
 -- Dissect: Security Eligibility Flags
@@ -10796,7 +11378,7 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.dissect = function
   local range = buffer(offset, size)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_eligibility_flags, range, display)
+  local element = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_eligibility_flags, range, display)
 
   if show.structs then
     nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.bits(range, value, packet, element)
@@ -10805,7 +11387,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.dissect = function
   return offset + size, value
 end
 
--- St Sec Eligibility Per Mkt
+-- ***********************************************************************
+-- St Sec Eligibility Per Mkt: ST_SEC_ELIGIBILITY_PER_MKT
+
 nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt = {}
 
 -- Size: St Sec Eligibility Per Mkt
@@ -10825,8 +11409,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt.fields = function(
 
   -- Implicit St Sec Eligibility Per Mkt Index
   if st_sec_eligibility_per_mkt_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_eligibility_per_mkt_index, st_sec_eligibility_per_mkt_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_eligibility_per_mkt_index, st_sec_eligibility_per_mkt_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Eligibility Flags: Struct of 2 fields
@@ -10849,12 +11433,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt.dissect = function(buffer, offset, packet, parent, st_sec_eligibility_per_mkt_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_eligibility_per_mkt, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_sec_eligibility_per_mkt, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt.fields(buffer, offset, packet, parent, st_sec_eligibility_per_mkt_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10863,7 +11447,10 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_sec_eligibility_per_mkt.dissect = function
   end
 end
 
--- Security Master Change Message
+-- ***********************************************************************
+-- Security Master Change Message: Broadcasts a change to the security master, and periodically the
+-- securities changed during the day
+
 nse_nsefo_broadcast_nnfbcast_v9_51.security_master_change_message = {}
 
 -- Size: Security Master Change Message
@@ -11063,12 +11650,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.security_master_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_master_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_master_change_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.security_master_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.security_master_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11077,7 +11664,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_master_change_message.dissect = func
   end
 end
 
--- Security Open Price Message
+-- ***********************************************************************
+-- Security Open Price Message: Carries the open price of a security once it opens
+
 nse_nsefo_broadcast_nnfbcast_v9_51.security_open_price_message = {}
 
 -- Size: Security Open Price Message
@@ -11115,12 +11704,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.security_open_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_open_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_open_price_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.security_open_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.security_open_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11129,7 +11718,11 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_open_price_message.dissect = functio
   end
 end
 
--- Broadcast Journal Vct Message
+-- ***********************************************************************
+-- Broadcast Journal Vct Message: Carries a general message broadcast to the trading terminals;
+-- BCAST_MKT_ORD_RSTRCTN_MSG (6532) is sent in this structure when the preopen market order entry
+-- restriction period begins
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_journal_vct_message = {}
 
 -- Size: Broadcast Journal Vct Message
@@ -11183,12 +11776,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_journal_vct_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_journal_vct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_journal_vct_message, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_journal_vct_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_journal_vct_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11197,7 +11790,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_journal_vct_message.dissect = funct
   end
 end
 
--- Message Payload
+-- ***********************************************************************
+-- Message Payload: Branch
+
 nse_nsefo_broadcast_nnfbcast_v9_51.message_payload = {}
 
 -- Dispatch: Message Payload
@@ -11249,7 +11844,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.message_payload.dissect = function(buffer, of
   return offset
 end
 
--- Bcast Header
+-- ***********************************************************************
+-- Bcast Header: BCAST_HEADER
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_header = {}
 
 -- Size: Bcast Header
@@ -11339,12 +11936,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_header, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11353,7 +11950,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_header.dissect = function(buffer, offse
   end
 end
 
--- Broadcast Data
+-- ***********************************************************************
+-- Broadcast Data: Broadcast data, inflated first when it arrives compressed
+
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_data = {}
 
 -- Calculate size of: Broadcast Data
@@ -11409,12 +12008,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11423,7 +12022,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_data.dissect = function(buffer, off
   end
 end
 
--- Packed Packet
+-- ***********************************************************************
+-- Packed Packet: One sequentially packed broadcast packet
+
 nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet = {}
 
 -- Calculate size of: Packed Packet
@@ -11448,8 +12049,8 @@ nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet.fields = function(buffer, offse
 
   -- Implicit Packed Packet Index
   if packed_packet_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.packed_packet_index, packed_packet_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.packed_packet_index, packed_packet_index)
+    tree.set_generated(iteration)
   end
 
   -- Compression Length: SHORT
@@ -11481,12 +12082,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet.dissect = function(buffer, offset, packet, parent, packed_packet_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.packed_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.packed_packet, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet.fields(buffer, offset, packet, parent, packed_packet_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11495,7 +12096,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.packed_packet.dissect = function(buffer, offs
   end
 end
 
--- Bcast Pack Data
+-- ***********************************************************************
+-- Bcast Pack Data: BcastPackData sequential packing envelope
+
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_pack_data = {}
 
 -- Calculate size of: Bcast Pack Data
@@ -11541,12 +12144,12 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_pack_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_pack_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_pack_data, buffer(offset, 0))
     local index = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_pack_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_pack_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11555,7 +12158,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_pack_data.dissect = function(buffer, of
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: NnfBcast Udp datagram
+
 nse_nsefo_broadcast_nnfbcast_v9_51.packet = {}
 
 -- Verify required size of Udp packet
@@ -11588,7 +12193,7 @@ function omi_nse_nsefo_broadcast_nnfbcast_v9_51.dissector(buffer, packet, parent
   packet.cols.protocol = omi_nse_nsefo_broadcast_nnfbcast_v9_51.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51, buffer(), omi_nse_nsefo_broadcast_nnfbcast_v9_51.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nse_nsefo_broadcast_nnfbcast_v9_51, buffer(), omi_nse_nsefo_broadcast_nnfbcast_v9_51.description, "("..buffer:len().." Bytes)")
   return nse_nsefo_broadcast_nnfbcast_v9_51.packet.dissect(buffer, packet, protocol)
 end
 

@@ -519,6 +519,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -535,7 +549,9 @@ end
 -- Euronext Optiq DropCopyGateway Sbe 6.69 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Access Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.access_flag = {}
 
 -- Size: Access Flag
@@ -561,12 +577,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.access_flag.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.access_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.access_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.access_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.access_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Number
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_number = {}
 
 -- Size: Account Number
@@ -605,12 +623,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_number.dissect = function(buffe
     display = "Account Number: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_type = {}
 
 -- Size: Account Type
@@ -643,12 +663,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_type.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.account_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type Cross
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_type_cross = {}
 
 -- Size: Account Type Cross
@@ -715,12 +737,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_type_cross.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_cross.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_cross, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_cross, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Account Type Internal
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal = {}
 
 -- Size: Account Type Internal
@@ -759,12 +783,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_internal, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_internal, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type Internal Optional
+-- ***********************************************************************
+-- Account Type Internal Optional: accountTypeInternal
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal_optional = {}
 
 -- Size: Account Type Internal Optional
@@ -834,12 +860,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal_optional.dissect 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_internal_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_internal_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_internal_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type Optional
+-- ***********************************************************************
+-- Account Type Optional: accountType
+
 euronext_optiq_dropcopygateway_sbe_v6_69.account_type_optional = {}
 
 -- Size: Account Type Optional
@@ -891,12 +919,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.account_type_optional.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.account_type_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.account_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ack Phase
+
 euronext_optiq_dropcopygateway_sbe_v6_69.ack_phase = {}
 
 -- Size: Ack Phase
@@ -948,12 +978,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.ack_phase.dissect = function(buffer, of
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.ack_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.ack_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_phase, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ack Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.ack_type = {}
 
 -- Size: Ack Type
@@ -1056,12 +1088,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.ack_type.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.ack_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Afq Indicator
+
 euronext_optiq_dropcopygateway_sbe_v6_69.afq_indicator = {}
 
 -- Size: Afq Indicator
@@ -1082,12 +1116,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.afq_indicator.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.afq_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.afq_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.afq_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.afq_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Afq Reason
+
 euronext_optiq_dropcopygateway_sbe_v6_69.afq_reason = {}
 
 -- Size: Afq Reason
@@ -1127,12 +1163,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.afq_reason.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.afq_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.afq_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.afq_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.afq_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Error Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_error_code = {}
 
 -- Size: Bid Error Code
@@ -1158,12 +1196,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_error_code.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Leaves Quantity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_leaves_quantity = {}
 
 -- Size: Bid Leaves Quantity
@@ -1189,12 +1229,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_leaves_quantity.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_leaves_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_leaves_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_leaves_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_leaves_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Oe Session Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_oe_session_id = {}
 
 -- Size: Bid Oe Session Id
@@ -1220,12 +1262,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_oe_session_id.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_oe_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_oe_session_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_oe_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Order Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_order_id = {}
 
 -- Size: Bid Order Id
@@ -1251,12 +1295,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_order_id.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Previous Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_px = {}
 
 -- Size: Bid Previous Px
@@ -1282,12 +1328,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_px.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_previous_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_previous_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Previous Size
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_size = {}
 
 -- Size: Bid Previous Size
@@ -1313,12 +1361,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_size.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_previous_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_previous_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_previous_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_px = {}
 
 -- Size: Bid Px
@@ -1344,12 +1394,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_px.dissect = function(buffer, offse
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Quote Priority
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_quote_priority = {}
 
 -- Size: Bid Quote Priority
@@ -1375,12 +1427,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_quote_priority.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_quote_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_quote_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_quote_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_quote_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Size
+
 euronext_optiq_dropcopygateway_sbe_v6_69.bid_size = {}
 
 -- Size: Bid Size
@@ -1406,12 +1460,15 @@ euronext_optiq_dropcopygateway_sbe_v6_69.bid_size.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.bid_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.block_length = {}
 
 -- Size: Block Length
@@ -1432,12 +1489,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.block_length.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.block_length.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.block_length, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 euronext_optiq_dropcopygateway_sbe_v6_69.block_length_short = {}
 
 -- Size: Block Length Short
@@ -1458,12 +1517,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.block_length_short.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.block_length_short.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book In
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_in = {}
 
 -- Size: Book In
@@ -1484,12 +1545,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_in.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Book In Optional
+-- ***********************************************************************
+-- Book In Optional: bookIn
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_in_optional = {}
 
 -- Size: Book In Optional
@@ -1510,19 +1573,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_in_optional.dissect = function(buf
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Book In Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book In Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_in_time = {}
 
 -- Size: Book In Time
@@ -1543,12 +1608,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_in_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Out Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_out_time = {}
 
 -- Size: Book Out Time
@@ -1569,12 +1636,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_out_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Book Out Time Optional
+-- ***********************************************************************
+-- Book Out Time Optional: bookOUTTime
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_out_time_optional = {}
 
 -- Size: Book Out Time Optional
@@ -1595,19 +1664,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_out_time_optional.dissect = functi
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Book Out Time Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book State
+
 euronext_optiq_dropcopygateway_sbe_v6_69.book_state = {}
 
 -- Size: Book State
@@ -1641,12 +1712,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.book_state.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.book_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.book_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.book_state, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.book_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Breached Collar Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.breached_collar_price = {}
 
 -- Size: Breached Collar Price
@@ -1672,12 +1745,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.breached_collar_price.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.breached_collar_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.breached_collar_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.breached_collar_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.breached_collar_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Buy Revision Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.buy_revision_flag = {}
 
 -- Size: Buy Revision Flag
@@ -1711,12 +1786,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.buy_revision_flag.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.buy_revision_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.buy_revision_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.buy_revision_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.buy_revision_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Change Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.change_type = {}
 
 -- Size: Change Type
@@ -1743,12 +1820,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.change_type.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.change_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.change_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.change_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.change_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clear Book Origin
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clear_book_origin = {}
 
 -- Size: Clear Book Origin
@@ -1779,12 +1858,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clear_book_origin.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.clear_book_origin.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.clear_book_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clear_book_origin, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clear_book_origin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Account
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clearing_account = {}
 
 -- Size: Clearing Account
@@ -1823,12 +1904,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clearing_account.dissect = function(buf
     display = "Clearing Account: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Firm Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clearing_firm_id = {}
 
 -- Size: Clearing Firm Id
@@ -1862,12 +1945,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clearing_firm_id.dissect = function(buf
 
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.clearing_firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Firm Id Optional
+-- ***********************************************************************
+-- Clearing Firm Id Optional: clearingFirmID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clearing_firm_id_optional = {}
 
 -- Size: Clearing Firm Id Optional
@@ -1906,12 +1991,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clearing_firm_id_optional.dissect = fun
     display = "Clearing Firm Id Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_firm_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_firm_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Clearing Instruction
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction = {}
 
 -- Size: Clearing Instruction
@@ -1942,12 +2029,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_instruction, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Instruction Optional
+-- ***********************************************************************
+-- Clearing Instruction Optional: clearingInstruction
+
 euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction_optional = {}
 
 -- Size: Clearing Instruction Optional
@@ -1993,12 +2082,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction_optional.dissect =
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.clearing_instruction_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_instruction_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.clearing_instruction_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.client_id = {}
 
 -- Size: Client Id
@@ -2037,12 +2128,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.client_id.dissect = function(buffer, of
     display = "Client Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Order Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id = {}
 
 -- Size: Client Order Id
@@ -2063,12 +2156,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id Optional
+-- ***********************************************************************
+-- Client Order Id Optional: clientOrderID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id_optional = {}
 
 -- Size: Client Order Id Optional
@@ -2094,12 +2189,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id_optional.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.client_order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_order_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.client_order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Rej Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.collar_rej_type = {}
 
 -- Size: Collar Rej Type
@@ -2136,12 +2233,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.collar_rej_type.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.collar_rej_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.collar_rej_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.collar_rej_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.collar_rej_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Consume Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.consume_time = {}
 
 -- Size: Consume Time
@@ -2162,12 +2261,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.consume_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Symbol Index
+
 euronext_optiq_dropcopygateway_sbe_v6_69.contract_symbol_index = {}
 
 -- Size: Contract Symbol Index
@@ -2193,12 +2294,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.contract_symbol_index.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.contract_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.contract_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.contract_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Counterpart Firm Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.counterpart_firm_id = {}
 
 -- Size: Counterpart Firm Id
@@ -2237,12 +2340,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.counterpart_firm_id.dissect = function(
     display = "Counterpart Firm Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.counterpart_firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.counterpart_firm_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Counterparty Reason Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.counterparty_reason_type = {}
 
 -- Size: Counterparty Reason Type
@@ -2288,12 +2393,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.counterparty_reason_type.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.counterparty_reason_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.counterparty_reason_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.counterparty_reason_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.counterparty_reason_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cross Order Indicator
+
 euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator = {}
 
 -- Size: Cross Order Indicator
@@ -2314,12 +2421,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.cross_order_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.cross_order_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Order Indicator Optional
+-- ***********************************************************************
+-- Cross Order Indicator Optional: crossOrderIndicator
+
 euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator_optional = {}
 
 -- Size: Cross Order Indicator Optional
@@ -2345,12 +2454,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator_optional.dissect 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.cross_order_indicator_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.cross_order_indicator_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.cross_order_indicator_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Event Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.declaration_event_type = {}
 
 -- Size: Declaration Event Type
@@ -2384,12 +2495,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.declaration_event_type.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_event_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_event_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_event_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.declaration_id = {}
 
 -- Size: Declaration Id
@@ -2410,12 +2523,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.declaration_id.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Kill Reason
+
 euronext_optiq_dropcopygateway_sbe_v6_69.declaration_kill_reason = {}
 
 -- Size: Declaration Kill Reason
@@ -2445,12 +2560,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.declaration_kill_reason.dissect = funct
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_kill_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_kill_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_kill_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_kill_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Declaration Status
+
 euronext_optiq_dropcopygateway_sbe_v6_69.declaration_status = {}
 
 -- Size: Declaration Status
@@ -2487,12 +2604,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.declaration_status.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_status.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.declaration_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_status, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.declaration_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Desk Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.desk_id = {}
 
 -- Size: Desk Id
@@ -2531,12 +2650,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.desk_id.dissect = function(buffer, offs
     display = "Desk Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.desk_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.desk_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Disclosed Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.disclosed_qty = {}
 
 -- Size: Disclosed Qty
@@ -2562,12 +2683,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.disclosed_qty.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.disclosed_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.disclosed_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Displayed Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.displayed_qty = {}
 
 -- Size: Displayed Qty
@@ -2593,12 +2716,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.displayed_qty.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.displayed_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.displayed_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.displayed_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.displayed_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Emm
+
 euronext_optiq_dropcopygateway_sbe_v6_69.emm = {}
 
 -- Size: Emm
@@ -2634,12 +2759,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.emm.dissect = function(buffer, offset, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.emm.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.emm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.emm, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.emm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Client
+
 euronext_optiq_dropcopygateway_sbe_v6_69.end_client = {}
 
 -- Size: End Client
@@ -2678,12 +2805,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.end_client.dissect = function(buffer, o
     display = "End Client: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.end_client, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.end_client, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Entering Counterparty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.entering_counterparty = {}
 
 -- Size: Entering Counterparty
@@ -2722,12 +2851,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.entering_counterparty.dissect = functio
     display = "Entering Counterparty: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.entering_counterparty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.entering_counterparty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.error_code = {}
 
 -- Size: Error Code
@@ -2748,12 +2879,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.error_code.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code Optional
+-- ***********************************************************************
+-- Error Code Optional: errorCode
+
 euronext_optiq_dropcopygateway_sbe_v6_69.error_code_optional = {}
 
 -- Size: Error Code Optional
@@ -2779,12 +2912,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.error_code_optional.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.error_code_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.error_code_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.error_code_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.error_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Escb Membership
+
 euronext_optiq_dropcopygateway_sbe_v6_69.escb_membership = {}
 
 -- Size: Escb Membership
@@ -2810,12 +2945,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.escb_membership.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.escb_membership.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.escb_membership.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.escb_membership, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.escb_membership, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Evaluated Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.evaluated_price = {}
 
 -- Size: Evaluated Price
@@ -2841,12 +2978,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.evaluated_price.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.evaluated_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.evaluated_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.evaluated_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.evaluated_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Client Id Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_client_id_short_code = {}
 
 -- Size: Event Client Id Short Code
@@ -2872,12 +3011,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_client_id_short_code.dissect = fu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.event_client_id_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.event_client_id_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_client_id_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_client_id_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Exec W Firm Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_exec_w_firm_short_code = {}
 
 -- Size: Event Exec W Firm Short Code
@@ -2903,12 +3044,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_exec_w_firm_short_code.dissect = 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.event_exec_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.event_exec_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_exec_w_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_exec_w_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_id = {}
 
 -- Size: Event Id
@@ -2929,12 +3072,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_id.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.event_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Investor Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_investor_id = {}
 
 -- Size: Event Investor Id
@@ -2973,12 +3118,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_investor_id.dissect = function(bu
     display = "Event Investor Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_investor_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_investor_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Short Code Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_short_code_type = {}
 
 -- Size: Event Short Code Type
@@ -3009,12 +3156,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_short_code_type.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.event_short_code_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.event_short_code_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_short_code_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.event_short_code_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.event_time = {}
 
 -- Size: Event Time
@@ -3035,12 +3184,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.event_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Phase
+
 euronext_optiq_dropcopygateway_sbe_v6_69.exec_phase = {}
 
 -- Size: Exec Phase
@@ -3080,12 +3231,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.exec_phase.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.exec_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.exec_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.exec_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.exec_phase, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_id = {}
 
 -- Size: Execution Id
@@ -3106,12 +3259,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_id.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id Optional
+-- ***********************************************************************
+-- Execution Id Optional: executionID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_id_optional = {}
 
 -- Size: Execution Id Optional
@@ -3137,12 +3292,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_id_optional.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Phase
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase = {}
 
 -- Size: Execution Phase
@@ -3171,12 +3328,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_phase, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Phase Optional
+-- ***********************************************************************
+-- Execution Phase Optional: executionPhase
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase_optional = {}
 
 -- Size: Execution Phase Optional
@@ -3216,12 +3375,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase_optional.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_phase_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_phase_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_phase_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiration Delay
+
 euronext_optiq_dropcopygateway_sbe_v6_69.expiration_delay = {}
 
 -- Size: Expiration Delay
@@ -3247,12 +3408,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.expiration_delay.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.expiration_delay.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.expiration_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.expiration_delay, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.expiration_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Final Execution Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.final_execution_id = {}
 
 -- Size: Final Execution Id
@@ -3278,12 +3441,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.final_execution_id.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.final_execution_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.final_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.final_execution_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.final_execution_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Final Symbol Index
+
 euronext_optiq_dropcopygateway_sbe_v6_69.final_symbol_index = {}
 
 -- Size: Final Symbol Index
@@ -3309,12 +3474,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.final_symbol_index.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.final_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.final_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.final_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.final_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Firm Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.firm_id = {}
 
 -- Size: Firm Id
@@ -3348,12 +3515,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.firm_id.dissect = function(buffer, offs
 
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.firm_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Firm Id Publication
+
 euronext_optiq_dropcopygateway_sbe_v6_69.firm_id_publication = {}
 
 -- Size: Firm Id Publication
@@ -3374,12 +3543,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.firm_id_publication.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.firm_id_publication.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.firm_id_publication.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.firm_id_publication, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.firm_id_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Total bytes of packet including this header
+
 euronext_optiq_dropcopygateway_sbe_v6_69.frame = {}
 
 -- Size: Frame
@@ -3400,12 +3571,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.frame.dissect = function(buffer, offset
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.frame.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frame, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frame, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Free Text
+
 euronext_optiq_dropcopygateway_sbe_v6_69.free_text = {}
 
 -- Size: Free Text
@@ -3444,12 +3617,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.free_text.dissect = function(buffer, of
     display = "Free Text: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.free_text, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.free_text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Guarantee Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag = {}
 
 -- Size: Guarantee Flag
@@ -3475,12 +3650,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.guarantee_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.guarantee_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Guarantee Flag Optional
+-- ***********************************************************************
+-- Guarantee Flag Optional: guaranteeFlag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag_optional = {}
 
 -- Size: Guarantee Flag Optional
@@ -3511,12 +3688,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag_optional.dissect = funct
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.guarantee_flag_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.guarantee_flag_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.guarantee_flag_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Imbalance Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty = {}
 
 -- Size: Imbalance Qty
@@ -3542,12 +3721,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.imbalance_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Imbalance Qty Side
+
 euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty_side = {}
 
 -- Size: Imbalance Qty Side
@@ -3581,12 +3762,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty_side.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.imbalance_qty_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.imbalance_qty_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.imbalance_qty_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Indicative Auction Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_price = {}
 
 -- Size: Indicative Auction Price
@@ -3612,12 +3795,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_price.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.indicative_auction_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.indicative_auction_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Indicative Auction Volume
+
 euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_volume = {}
 
 -- Size: Indicative Auction Volume
@@ -3643,12 +3828,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_volume.dissect = fun
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_volume.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.indicative_auction_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.indicative_auction_volume, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.indicative_auction_volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Order Entry Qualifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.instrument_order_entry_qualifier = {}
 
 -- Size: Instrument Order Entry Qualifier
@@ -3685,12 +3872,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.instrument_order_entry_qualifier.dissec
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.instrument_order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.instrument_order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.instrument_order_entry_qualifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.instrument_order_entry_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument State
+
 euronext_optiq_dropcopygateway_sbe_v6_69.instrument_state = {}
 
 -- Size: Instrument State
@@ -3741,12 +3930,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.instrument_state.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.instrument_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.instrument_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.instrument_state, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.instrument_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investor Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.investor_id = {}
 
 -- Size: Investor Id
@@ -3785,12 +3976,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.investor_id.dissect = function(buffer, 
     display = "Investor Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investor_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investor_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kill Reason
+
 euronext_optiq_dropcopygateway_sbe_v6_69.kill_reason = {}
 
 -- Size: Kill Reason
@@ -3947,12 +4140,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.kill_reason.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.kill_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.kill_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.kill_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.kill_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Shares
+
 euronext_optiq_dropcopygateway_sbe_v6_69.last_shares = {}
 
 -- Size: Last Shares
@@ -3973,12 +4168,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.last_shares.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.last_shares.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.last_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_shares, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Last Shares Optional
+-- ***********************************************************************
+-- Last Shares Optional: lastShares
+
 euronext_optiq_dropcopygateway_sbe_v6_69.last_shares_optional = {}
 
 -- Size: Last Shares Optional
@@ -4004,12 +4201,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.last_shares_optional.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.last_shares_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.last_shares_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_shares_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_shares_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Traded Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px = {}
 
 -- Size: Last Traded Px
@@ -4030,12 +4229,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_traded_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_traded_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Traded Px Optional
+-- ***********************************************************************
+-- Last Traded Px Optional: lastTradedPx
+
 euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px_optional = {}
 
 -- Size: Last Traded Px Optional
@@ -4061,12 +4262,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px_optional.dissect = funct
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.last_traded_px_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_traded_px_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.last_traded_px_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leaves Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -4087,12 +4290,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.leaves_qty.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.leaves_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Instrument Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -4118,12 +4323,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.leg_instrument_id.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.leg_instrument_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_px = {}
 
 -- Size: Leg Last Px
@@ -4149,12 +4356,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_px.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_last_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Last Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_qty = {}
 
 -- Size: Leg Last Qty
@@ -4180,12 +4389,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_qty.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.leg_last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_last_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Side
+
 euronext_optiq_dropcopygateway_sbe_v6_69.leg_side = {}
 
 -- Size: Leg Side
@@ -4216,12 +4427,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.leg_side.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.leg_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Limit Matching Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.limit_matching_price = {}
 
 -- Size: Limit Matching Price
@@ -4247,12 +4460,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.limit_matching_price.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.limit_matching_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.limit_matching_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.limit_matching_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.limit_matching_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lis Transaction Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.lis_transaction_id = {}
 
 -- Size: Lis Transaction Id
@@ -4278,12 +4493,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.lis_transaction_id.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.lis_transaction_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.lis_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lis_transaction_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lis_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logical Access Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id = {}
 
 -- Size: Logical Access Id
@@ -4304,12 +4521,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.logical_access_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.logical_access_id, range, value, display)
 
   return offset + length, value
 end
 
--- Logical Access Id Optional
+-- ***********************************************************************
+-- Logical Access Id Optional: logicalAccessID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id_optional = {}
 
 -- Size: Logical Access Id Optional
@@ -4335,12 +4554,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id_optional.dissect = fu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.logical_access_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.logical_access_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.logical_access_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Client Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_client_id = {}
 
 -- Size: Long Client Id
@@ -4379,12 +4600,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_client_id.dissect = function(buffe
     display = "Long Client Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_client_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lp Role
+
 euronext_optiq_dropcopygateway_sbe_v6_69.lp_role = {}
 
 -- Size: Lp Role
@@ -4411,12 +4634,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.lp_role.dissect = function(buffer, offs
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.lp_role.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.lp_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lp_role, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lp_role, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Role Optional
+-- ***********************************************************************
+-- Lp Role Optional: lPRole
+
 euronext_optiq_dropcopygateway_sbe_v6_69.lp_role_optional = {}
 
 -- Size: Lp Role Optional
@@ -4450,12 +4675,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.lp_role_optional.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.lp_role_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.lp_role_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lp_role_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.lp_role_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Margin Trading Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.margin_trading_flag = {}
 
 -- Size: Margin Trading Flag
@@ -4486,12 +4713,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.margin_trading_flag.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.margin_trading_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.margin_trading_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.margin_trading_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.margin_trading_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Phase Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.market_phase_flag = {}
 
 -- Size: Market Phase Flag
@@ -4525,12 +4754,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.market_phase_flag.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.market_phase_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.market_phase_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.market_phase_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.market_phase_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Price Notation
+
 euronext_optiq_dropcopygateway_sbe_v6_69.message_price_notation = {}
 
 -- Size: Message Price Notation
@@ -4564,12 +4795,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.message_price_notation.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.message_price_notation.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.message_price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_price_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Sending Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.message_sending_time = {}
 
 -- Size: Message Sending Time
@@ -4590,12 +4823,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.message_sending_time.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.message_sending_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.message_sending_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_sending_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_sending_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Order Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.min_order_qty = {}
 
 -- Size: Min Order Qty
@@ -4621,12 +4856,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.min_order_qty.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.min_order_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.min_order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.min_order_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.min_order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Number Of L Ps
+
 euronext_optiq_dropcopygateway_sbe_v6_69.minimum_number_of_l_ps = {}
 
 -- Size: Minimum Number Of L Ps
@@ -4652,12 +4889,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.minimum_number_of_l_ps.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.minimum_number_of_l_ps.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.minimum_number_of_l_ps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_number_of_l_ps, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_number_of_l_ps, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Order Quantity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.minimum_order_quantity = {}
 
 -- Size: Minimum Order Quantity
@@ -4683,12 +4922,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.minimum_order_quantity.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.minimum_order_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.minimum_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_order_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 euronext_optiq_dropcopygateway_sbe_v6_69.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -4709,12 +4950,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.msg_seq_num.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.msg_seq_num.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 euronext_optiq_dropcopygateway_sbe_v6_69.num_in_group = {}
 
 -- Size: Num In Group
@@ -4735,12 +4978,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.num_in_group.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.num_in_group.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oe Partition Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id = {}
 
 -- Size: Oe Partition Id
@@ -4761,12 +5006,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_partition_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Oe Partition Id Optional
+-- ***********************************************************************
+-- Oe Partition Id Optional: oEPartitionID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id_optional = {}
 
 -- Size: Oe Partition Id Optional
@@ -4792,12 +5039,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id_optional.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.oe_partition_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_partition_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_partition_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oe Session Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id = {}
 
 -- Size: Oe Session Id
@@ -4818,12 +5067,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_session_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Oe Session Id Optional
+-- ***********************************************************************
+-- Oe Session Id Optional: oESessionID
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id_optional = {}
 
 -- Size: Oe Session Id Optional
@@ -4849,12 +5100,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id_optional.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.oe_session_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_session_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.oe_session_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oegin From Member
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oegin_from_member = {}
 
 -- Size: Oegin From Member
@@ -4875,12 +5128,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oegin_from_member.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Oegin From Member Optional
+-- ***********************************************************************
+-- Oegin From Member Optional: oEGINFromMember
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oegin_from_member_optional = {}
 
 -- Size: Oegin From Member Optional
@@ -4901,19 +5156,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oegin_from_member_optional.dissect = fu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Oegin From Member Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oegout Time To Me
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oegout_time_to_me = {}
 
 -- Size: Oegout Time To Me
@@ -4934,12 +5191,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oegout_time_to_me.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Oegout Time To Me Optional
+-- ***********************************************************************
+-- Oegout Time To Me Optional: oEGOUTTimeToME
+
 euronext_optiq_dropcopygateway_sbe_v6_69.oegout_time_to_me_optional = {}
 
 -- Size: Oegout Time To Me Optional
@@ -4960,19 +5219,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.oegout_time_to_me_optional.dissect = fu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Oegout Time To Me Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Error Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_error_code = {}
 
 -- Size: Offer Error Code
@@ -4998,12 +5259,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_error_code.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_error_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Leaves Quantity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_leaves_quantity = {}
 
 -- Size: Offer Leaves Quantity
@@ -5029,12 +5292,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_leaves_quantity.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_leaves_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_leaves_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_leaves_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_leaves_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Oe Session Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_oe_session_id = {}
 
 -- Size: Offer Oe Session Id
@@ -5060,12 +5325,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_oe_session_id.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_oe_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_oe_session_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_oe_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Order Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_order_id = {}
 
 -- Size: Offer Order Id
@@ -5091,12 +5358,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_order_id.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Previous Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_px = {}
 
 -- Size: Offer Previous Px
@@ -5122,12 +5391,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_px.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_previous_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_previous_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Previous Size
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_size = {}
 
 -- Size: Offer Previous Size
@@ -5153,12 +5424,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_size.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_previous_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_previous_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_previous_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_px = {}
 
 -- Size: Offer Px
@@ -5184,12 +5457,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_px.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Quote Priority
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_quote_priority = {}
 
 -- Size: Offer Quote Priority
@@ -5215,12 +5490,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_quote_priority.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_quote_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_quote_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_quote_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_quote_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Size
+
 euronext_optiq_dropcopygateway_sbe_v6_69.offer_size = {}
 
 -- Size: Offer Size
@@ -5246,12 +5523,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.offer_size.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.offer_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Operation Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.operation_type = {}
 
 -- Size: Operation Type
@@ -5280,12 +5559,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.operation_type.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.operation_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.operation_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.operation_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.operation_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Entry Qualifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_entry_qualifier = {}
 
 -- Size: Order Entry Qualifier
@@ -5322,12 +5603,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_entry_qualifier.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_entry_qualifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_entry_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Event Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_event_type = {}
 
 -- Size: Order Event Type
@@ -5373,12 +5656,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_event_type.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_event_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_event_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_event_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Expiration Date
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_date = {}
 
 -- Size: Order Expiration Date
@@ -5404,12 +5689,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_date.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_date.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_expiration_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_expiration_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Expiration Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_time = {}
 
 -- Size: Order Expiration Time
@@ -5435,12 +5722,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_time.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_expiration_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_expiration_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_expiration_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_id = {}
 
 -- Size: Order Id
@@ -5461,12 +5750,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_id.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Priority
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_priority = {}
 
 -- Size: Order Priority
@@ -5492,12 +5783,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_priority.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_px = {}
 
 -- Size: Order Px
@@ -5523,12 +5816,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_px.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_qty = {}
 
 -- Size: Order Qty
@@ -5549,12 +5844,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_qty.dissect = function(buffer, of
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Side
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_side = {}
 
 -- Size: Order Side
@@ -5581,12 +5878,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_side.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side Optional
+-- ***********************************************************************
+-- Order Side Optional: orderSide
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_side_optional = {}
 
 -- Size: Order Side Optional
@@ -5620,12 +5919,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_side_optional.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_side_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_side_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_side_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_side_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Sweep Reason
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_sweep_reason = {}
 
 -- Size: Order Sweep Reason
@@ -5659,12 +5960,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_sweep_reason.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_sweep_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_sweep_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_sweep_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_sweep_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Tolerable Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_tolerable_price = {}
 
 -- Size: Order Tolerable Price
@@ -5690,12 +5993,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_tolerable_price.dissect = functio
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_tolerable_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_tolerable_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_tolerable_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_tolerable_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.order_type = {}
 
 -- Size: Order Type
@@ -5732,12 +6037,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.order_type.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.order_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Orig Client Order Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.orig_client_order_id = {}
 
 -- Size: Orig Client Order Id
@@ -5758,12 +6065,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.orig_client_order_id.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.orig_client_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.orig_client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.orig_client_order_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.orig_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Client Id Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_client_id_short_code = {}
 
 -- Size: Original Client Id Short Code
@@ -5789,12 +6098,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_client_id_short_code.dissect =
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.original_client_id_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.original_client_id_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_client_id_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_client_id_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Exec W Firm Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_exec_w_firm_short_code = {}
 
 -- Size: Original Exec W Firm Short Code
@@ -5820,12 +6131,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_exec_w_firm_short_code.dissect
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.original_exec_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.original_exec_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_exec_w_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_exec_w_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Invest Decis W Firm Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_invest_decis_w_firm_short_code = {}
 
 -- Size: Original Invest Decis W Firm Short Code
@@ -5851,12 +6164,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_invest_decis_w_firm_short_code
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.original_invest_decis_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.original_invest_decis_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_invest_decis_w_firm_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_invest_decis_w_firm_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Investor Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_investor_id = {}
 
 -- Size: Original Investor Id
@@ -5895,12 +6210,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_investor_id.dissect = function
     display = "Original Investor Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_investor_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_investor_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Non Exec Broker Short Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_non_exec_broker_short_code = {}
 
 -- Size: Original Non Exec Broker Short Code
@@ -5926,12 +6243,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_non_exec_broker_short_code.dis
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.original_non_exec_broker_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.original_non_exec_broker_short_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_non_exec_broker_short_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_non_exec_broker_short_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Short Code Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.original_short_code_type = {}
 
 -- Size: Original Short Code Type
@@ -5968,12 +6287,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.original_short_code_type.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.original_short_code_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.original_short_code_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_short_code_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.original_short_code_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Parent Exec Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.parent_exec_id = {}
 
 -- Size: Parent Exec Id
@@ -5999,12 +6320,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.parent_exec_id.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.parent_exec_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.parent_exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_exec_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Parent Symbol Index
+
 euronext_optiq_dropcopygateway_sbe_v6_69.parent_symbol_index = {}
 
 -- Size: Parent Symbol Index
@@ -6030,12 +6353,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.parent_symbol_index.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.parent_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.parent_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Parent Trade Unique Identifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.parent_trade_unique_identifier = {}
 
 -- Size: Parent Trade Unique Identifier
@@ -6074,12 +6399,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.parent_trade_unique_identifier.dissect 
     display = "Parent Trade Unique Identifier: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_trade_unique_identifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.parent_trade_unique_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Peg Offset
+
 euronext_optiq_dropcopygateway_sbe_v6_69.peg_offset = {}
 
 -- Size: Peg Offset
@@ -6105,12 +6432,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.peg_offset.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.peg_offset.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.peg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.peg_offset, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.peg_offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Phase Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.phase_id = {}
 
 -- Size: Phase Id
@@ -6140,12 +6469,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.phase_id.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.phase_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.phase_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Phase Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.phase_time = {}
 
 -- Size: Phase Time
@@ -6176,12 +6507,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.phase_time.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.phase_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.phase_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.price = {}
 
 -- Size: Price
@@ -6202,12 +6535,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.price.dissect = function(buffer, offset
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Limit Style
+
 euronext_optiq_dropcopygateway_sbe_v6_69.price_limit_style = {}
 
 -- Size: Price Limit Style
@@ -6244,12 +6579,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.price_limit_style.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.price_limit_style.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.price_limit_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_limit_style, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_limit_style, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Limits
+
 euronext_optiq_dropcopygateway_sbe_v6_69.price_limits = {}
 
 -- Size: Price Limits
@@ -6286,12 +6623,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.price_limits.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.price_limits.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.price_limits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_limits, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_limits, range, value, display)
 
   return offset + length, value
 end
 
--- Price Optional
+-- ***********************************************************************
+-- Price Optional: price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.price_optional = {}
 
 -- Size: Price Optional
@@ -6317,12 +6656,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.price_optional.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.price_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.price_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.price_type = {}
 
 -- Size: Price Type
@@ -6377,12 +6718,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.price_type.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.price_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Principal Code
+
 euronext_optiq_dropcopygateway_sbe_v6_69.principal_code = {}
 
 -- Size: Principal Code
@@ -6421,12 +6764,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.principal_code.dissect = function(buffe
     display = "Principal Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.principal_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.principal_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Produce Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.produce_time = {}
 
 -- Size: Produce Time
@@ -6447,12 +6792,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.produce_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Publication Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.publication_time = {}
 
 -- Size: Publication Time
@@ -6478,12 +6825,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.publication_time.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.publication_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.publication_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.publication_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.publication_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.quantity = {}
 
 -- Size: Quantity
@@ -6504,12 +6853,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.quantity.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Optional
+-- ***********************************************************************
+-- Quantity Optional: quantity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.quantity_optional = {}
 
 -- Size: Quantity Optional
@@ -6535,12 +6886,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.quantity_optional.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.quantity_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.quantity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quantity_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quantity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Indicator
+
 euronext_optiq_dropcopygateway_sbe_v6_69.quote_indicator = {}
 
 -- Size: Quote Indicator
@@ -6561,12 +6914,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.quote_indicator.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.quote_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.quote_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quote_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quote_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Spread Multiplier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.quote_spread_multiplier = {}
 
 -- Size: Quote Spread Multiplier
@@ -6600,12 +6955,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.quote_spread_multiplier.dissect = funct
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.quote_spread_multiplier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.quote_spread_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quote_spread_multiplier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quote_spread_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rejected Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message = {}
 
 -- Size: Rejected Message
@@ -6631,12 +6988,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rejected_message, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rejected_message, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rejected Message Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message_id = {}
 
 -- Size: Rejected Message Id
@@ -6657,12 +7016,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message_id.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rejected_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rejected_message_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rejected_message_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfe Answer
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer = {}
 
 -- Size: Rfe Answer
@@ -6683,12 +7044,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfe_answer, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfe_answer, range, value, display)
 
   return offset + length, value
 end
 
--- Rfe Answer Optional
+-- ***********************************************************************
+-- Rfe Answer Optional: rFEAnswer
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer_optional = {}
 
 -- Size: Rfe Answer Optional
@@ -6714,12 +7077,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer_optional.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rfe_answer_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfe_answer_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfe_answer_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfq Status
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rfq_status = {}
 
 -- Size: Rfq Status
@@ -6748,12 +7113,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rfq_status.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rfq_status.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rfq_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_status, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rfq Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.rfq_type = {}
 
 -- Size: Rfq Type
@@ -6784,12 +7151,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.rfq_type.dissect = function(buffer, off
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.rfq_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.rfq_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scheduled Event
+
 euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event = {}
 
 -- Size: Scheduled Event
@@ -6877,12 +7246,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.scheduled_event, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.scheduled_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scheduled Event Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event_time = {}
 
 -- Size: Scheduled Event Time
@@ -6903,19 +7274,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.scheduled_event_time.dissect = function
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Event Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.schema_id = {}
 
 -- Size: Schema Id
@@ -6940,12 +7313,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.schema_id.dissect = function(buffer, of
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.schema_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.schema_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sell Revision Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.sell_revision_flag = {}
 
 -- Size: Sell Revision Flag
@@ -6979,12 +7354,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.sell_revision_flag.dissect = function(b
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.sell_revision_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.sell_revision_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sell_revision_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sell_revision_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sender Location Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.sender_location_id = {}
 
 -- Size: Sender Location Id
@@ -7023,12 +7400,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.sender_location_id.dissect = function(b
     display = "Sender Location Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sender_location_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sender_location_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.sequence_time = {}
 
 -- Size: Sequence Time
@@ -7054,12 +7433,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.sequence_time.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.sequence_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.sequence_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sequence_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sequence_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session
+
 euronext_optiq_dropcopygateway_sbe_v6_69.session = {}
 
 -- Size: Session
@@ -7093,12 +7474,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.session.dissect = function(buffer, offs
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.session.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Session Optional
+-- ***********************************************************************
+-- Session Optional: session
+
 euronext_optiq_dropcopygateway_sbe_v6_69.session_optional = {}
 
 -- Size: Session Optional
@@ -7153,12 +7536,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.session_optional.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.session_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.session_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Flag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag = {}
 
 -- Size: Settlement Flag
@@ -7179,12 +7564,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Flag Optional
+-- ***********************************************************************
+-- Settlement Flag Optional: settlementFlag
+
 euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag_optional = {}
 
 -- Size: Settlement Flag Optional
@@ -7210,12 +7597,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag_optional.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_flag_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_flag_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_flag_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Period
+
 euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period = {}
 
 -- Size: Settlement Period
@@ -7236,12 +7625,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_period, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Period Optional
+-- ***********************************************************************
+-- Settlement Period Optional: settlementPeriod
+
 euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period_optional = {}
 
 -- Size: Settlement Period Optional
@@ -7267,12 +7658,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period_optional.dissect = fu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.settlement_period_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_period_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.settlement_period_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Short Code Role
+
 euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role = {}
 
 -- Size: Short Code Role
@@ -7315,12 +7708,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role.dissect = function(buff
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.short_code_role, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.short_code_role, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Short Code Role Qualifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role_qualifier = {}
 
 -- Size: Short Code Role Qualifier
@@ -7354,12 +7749,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role_qualifier.dissect = fun
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.short_code_role_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.short_code_role_qualifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.short_code_role_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 euronext_optiq_dropcopygateway_sbe_v6_69.side = {}
 
 -- Size: Side
@@ -7386,12 +7783,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.side.dissect = function(buffer, offset,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status Reason
+
 euronext_optiq_dropcopygateway_sbe_v6_69.status_reason = {}
 
 -- Size: Status Reason
@@ -7430,12 +7829,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.status_reason.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.status_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.status_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.status_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.status_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Px
+
 euronext_optiq_dropcopygateway_sbe_v6_69.stop_px = {}
 
 -- Size: Stop Px
@@ -7461,12 +7862,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.stop_px.dissect = function(buffer, offs
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.stop_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.stop_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Queue Priority
+
 euronext_optiq_dropcopygateway_sbe_v6_69.stop_queue_priority = {}
 
 -- Size: Stop Queue Priority
@@ -7492,12 +7895,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.stop_queue_priority.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.stop_queue_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.stop_queue_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_queue_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_queue_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stop Triggered Time In Force
+
 euronext_optiq_dropcopygateway_sbe_v6_69.stop_triggered_time_in_force = {}
 
 -- Size: Stop Triggered Time In Force
@@ -7537,12 +7942,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.stop_triggered_time_in_force.dissect = 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.stop_triggered_time_in_force.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.stop_triggered_time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_triggered_time_in_force, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stop_triggered_time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stpid
+
 euronext_optiq_dropcopygateway_sbe_v6_69.stpid = {}
 
 -- Size: Stpid
@@ -7568,12 +7975,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.stpid.dissect = function(buffer, offset
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.stpid.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.stpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stpid, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stpid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Index
+
 euronext_optiq_dropcopygateway_sbe_v6_69.symbol_index = {}
 
 -- Size: Symbol Index
@@ -7594,12 +8003,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.symbol_index.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Technical Origin
+
 euronext_optiq_dropcopygateway_sbe_v6_69.technical_origin = {}
 
 -- Size: Technical Origin
@@ -7639,12 +8050,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.technical_origin.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.technical_origin.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.technical_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.technical_origin, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.technical_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.template_id = {}
 
 -- Size: Template Id
@@ -7687,12 +8100,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.template_id.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.template_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.template_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force = {}
 
 -- Size: Time In Force
@@ -7726,12 +8141,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force.dissect = function(buffer
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force Optional
+-- ***********************************************************************
+-- Time In Force Optional: timeInForce
+
 euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force_optional = {}
 
 -- Size: Time In Force Optional
@@ -7786,12 +8203,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force_optional.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.time_in_force_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.time_in_force_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.time_in_force_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Time
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_time = {}
 
 -- Size: Trade Time
@@ -7812,19 +8231,21 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_time.dissect = function(buffer, o
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trade Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_type = {}
 
 -- Size: Trade Type
@@ -8014,12 +8435,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_type.dissect = function(buffer, o
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trade_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Unique Identifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_unique_identifier = {}
 
 -- Size: Trade Unique Identifier
@@ -8058,12 +8481,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_unique_identifier.dissect = funct
     display = "Trade Unique Identifier: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_unique_identifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_unique_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trader Id
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trader_id = {}
 
 -- Size: Trader Id
@@ -8102,12 +8527,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trader_id.dissect = function(buffer, of
     display = "Trader Id: No Value"
   end
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trader_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trader_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Capacity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity = {}
 
 -- Size: Trading Capacity
@@ -8134,12 +8561,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity.dissect = function(buf
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_capacity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Capacity Optional
+-- ***********************************************************************
+-- Trading Capacity Optional: tradingCapacity
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity_optional = {}
 
 -- Size: Trading Capacity Optional
@@ -8173,12 +8602,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity_optional.dissect = fun
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_capacity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_capacity_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_capacity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Group Order Entry Qualifier
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_order_entry_qualifier = {}
 
 -- Size: Trading Group Order Entry Qualifier
@@ -8215,12 +8646,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_order_entry_qualifier.dis
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_group_order_entry_qualifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_group_order_entry_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Group State
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_state = {}
 
 -- Size: Trading Group State
@@ -8246,12 +8679,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_state.dissect = function(
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_group_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_group_state, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_group_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Period
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_period = {}
 
 -- Size: Trading Period
@@ -8285,12 +8720,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_period.dissect = function(buffe
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_period.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_period, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_period, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Side
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_side = {}
 
 -- Size: Trading Side
@@ -8327,12 +8764,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_side.dissect = function(buffer,
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Price Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.transaction_price_type = {}
 
 -- Size: Transaction Price Type
@@ -8369,12 +8808,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.transaction_price_type.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.transaction_price_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.transaction_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.transaction_price_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.transaction_price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transparency Indicator
+
 euronext_optiq_dropcopygateway_sbe_v6_69.transparency_indicator = {}
 
 -- Size: Transparency Indicator
@@ -8408,12 +8849,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.transparency_indicator.dissect = functi
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.transparency_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.transparency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.transparency_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.transparency_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Undisclosed Iceberg Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_iceberg_type = {}
 
 -- Size: Undisclosed Iceberg Type
@@ -8450,12 +8893,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_iceberg_type.dissect = func
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_iceberg_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_iceberg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.undisclosed_iceberg_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.undisclosed_iceberg_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Undisclosed Price
+
 euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_price = {}
 
 -- Size: Undisclosed Price
@@ -8481,12 +8926,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_price.dissect = function(bu
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.undisclosed_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.undisclosed_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.undisclosed_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Update Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.update_type = {}
 
 -- Size: Update Type
@@ -8614,12 +9061,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.update_type.dissect = function(buffer, 
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.update_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.update_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.update_type, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 euronext_optiq_dropcopygateway_sbe_v6_69.version = {}
 
 -- Size: Version
@@ -8644,12 +9093,14 @@ euronext_optiq_dropcopygateway_sbe_v6_69.version.dissect = function(buffer, offs
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.version.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.version, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Wholesale Trade Type
+
 euronext_optiq_dropcopygateway_sbe_v6_69.wholesale_trade_type = {}
 
 -- Size: Wholesale Trade Type
@@ -8692,7 +9143,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.wholesale_trade_type.dissect = function
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.wholesale_trade_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.wholesale_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.wholesale_trade_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.wholesale_trade_type, range, value, display)
 
   return offset + length, value
 end
@@ -8702,7 +9153,9 @@ end
 -- Dissect Euronext Optiq DropCopyGateway Sbe 6.69
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Dc Clear Book Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_clear_book_message = {}
 
 -- Size: Dc Clear Book Message
@@ -8752,12 +9205,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_clear_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_clear_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_clear_book_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_clear_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_clear_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8766,7 +9219,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_clear_book_message.dissect = functio
   end
 end
 
--- D C Quote Request Message Rf Q Optional Fields Group
+-- ***********************************************************************
+-- D C Quote Request Message Rf Q Optional Fields Group: RFQOptionalFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_group = {}
 
 -- Size: D C Quote Request Message Rf Q Optional Fields Group
@@ -8786,8 +9241,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional
 
   -- Implicit D C Quote Request Message Rf Q Optional Fields Group Index
   if d_c_quote_request_message_rf_q_optional_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_group_index, d_c_quote_request_message_rf_q_optional_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_group_index, d_c_quote_request_message_rf_q_optional_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Limit Matching Price: int64_t
@@ -8806,12 +9261,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_group.dissect = function(buffer, offset, packet, parent, d_c_quote_request_message_rf_q_optional_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_rf_q_optional_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8820,7 +9275,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 euronext_optiq_dropcopygateway_sbe_v6_69.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -8850,12 +9307,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.group_size_encoding, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8864,7 +9321,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.group_size_encoding.dissect = function(
   end
 end
 
--- D C Quote Request Message Rf Q Optional Fields Groups
+-- ***********************************************************************
+-- D C Quote Request Message Rf Q Optional Fields Groups: RFQOptionalFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_groups = {}
 
 -- Calculate size of: D C Quote Request Message Rf Q Optional Fields Groups
@@ -8907,12 +9366,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_rf_q_optional_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8921,7 +9380,10 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_rf_q_optional
   end
 end
 
--- D C Quote Request Message Short Codes Details Non Modifiable Group
+-- ***********************************************************************
+-- D C Quote Request Message Short Codes Details Non Modifiable Group:
+-- ShortCodesDetailsNonModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_group = {}
 
 -- Size: D C Quote Request Message Short Codes Details Non Modifiable Group
@@ -8941,8 +9403,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_d
 
   -- Implicit D C Quote Request Message Short Codes Details Non Modifiable Group Index
   if d_c_quote_request_message_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group_index, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group_index, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Short Code Type: OriginalShortCodeType_enum
@@ -8961,12 +9423,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8975,7 +9437,10 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_d
   end
 end
 
--- D C Quote Request Message Short Codes Details Non Modifiable Groups
+-- ***********************************************************************
+-- D C Quote Request Message Short Codes Details Non Modifiable Groups:
+-- ShortCodesDetailsNonModifiable Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_groups = {}
 
 -- Calculate size of: D C Quote Request Message Short Codes Details Non Modifiable Groups
@@ -9018,12 +9483,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_short_codes_details_non_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_details_non_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9032,7 +9497,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_short_codes_d
   end
 end
 
--- D C Quote Request Message Non Modifiable Short Codes Group
+-- ***********************************************************************
+-- D C Quote Request Message Non Modifiable Short Codes Group: NonModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_group = {}
 
 -- Size: D C Quote Request Message Non Modifiable Short Codes Group
@@ -9053,8 +9520,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiabl
 
   -- Implicit D C Quote Request Message Non Modifiable Short Codes Group Index
   if d_c_quote_request_message_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_group_index, d_c_quote_request_message_non_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_group_index, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Client Id Short Code: int32_t
@@ -9076,12 +9543,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9090,7 +9557,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiabl
   end
 end
 
--- D C Quote Request Message Non Modifiable Short Codes Groups
+-- ***********************************************************************
+-- D C Quote Request Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_groups = {}
 
 -- Calculate size of: D C Quote Request Message Non Modifiable Short Codes Groups
@@ -9133,12 +9602,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_request_message_non_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9147,7 +9616,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_request_message_non_modifiabl
   end
 end
 
--- Dark Execution Instruction
+-- ***********************************************************************
+-- Dark Execution Instruction: DarkExecutionInstruction_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction = {}
 
 -- Size: Dark Execution Instruction
@@ -9196,28 +9667,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.bits = function(range, value, packet, parent)
 
   -- Dark Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_indicator, range, value)
 
   -- Deferred Trade Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_trade_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_trade_indicator, range, value)
 
   -- Displayed Order Interaction: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.displayed_order_interaction, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.displayed_order_interaction, range, value)
 
   -- Sweep Order Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sweep_order_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.sweep_order_indicator, range, value)
 
   -- Minimum Quantity Type: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_quantity_type, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.minimum_quantity_type, range, value)
 
   -- Dark Stp Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_stp_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_stp_indicator, range, value)
 
   -- Dark Passive Order Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_passive_order_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_passive_order_indicator, range, value)
 
   -- Reserved 8: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_8, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_8, range, value)
 end
 
 -- Dissect: Dark Execution Instruction
@@ -9226,7 +9697,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.dissect = fu
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_execution_instruction, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_execution_instruction, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.bits(range, value, packet, element)
@@ -9235,7 +9706,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dark_execution_instruction.dissect = fu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Dc Quote Request Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_request_message = {}
 
 -- Calculate size of: Dc Quote Request Message
@@ -9391,12 +9864,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_quote_request_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9405,7 +9878,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_request_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Declaration Fill Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_fill_message = {}
 
 -- Size: Dc Short Declaration Fill Message
@@ -9575,12 +10050,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_fill_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_fill_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_fill_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_fill_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_fill_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9589,7 +10064,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_fill_message.disse
   end
 end
 
--- D C Trade Message Matched Declarations Group
+-- ***********************************************************************
+-- D C Trade Message Matched Declarations Group: MatchedDeclarations
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_group = {}
 
 -- Size: D C Trade Message Matched Declarations Group
@@ -9622,8 +10099,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_
 
   -- Implicit D C Trade Message Matched Declarations Group Index
   if d_c_trade_message_matched_declarations_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_group_index, d_c_trade_message_matched_declarations_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_group_index, d_c_trade_message_matched_declarations_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Declaration Id: uint64_t
@@ -9681,12 +10158,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_group.dissect = function(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9695,7 +10172,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_
   end
 end
 
--- D C Trade Message Matched Declarations Groups
+-- ***********************************************************************
+-- D C Trade Message Matched Declarations Groups: MatchedDeclarations Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_groups = {}
 
 -- Calculate size of: D C Trade Message Matched Declarations Groups
@@ -9738,12 +10217,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_declarations_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9752,7 +10231,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_declarations_
   end
 end
 
--- Trade Qualifier Optional
+-- ***********************************************************************
+-- Trade Qualifier Optional: TradeQualifier_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional = {}
 
 -- Size: Trade Qualifier Optional
@@ -9805,28 +10286,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.bits = function(range, value, packet, parent)
 
   -- Uncrossing Trade: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.uncrossing_trade, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.uncrossing_trade, range, value)
 
   -- First Trade Price: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.first_trade_price, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.first_trade_price, range, value)
 
   -- Passive Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.passive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.passive_order, range, value)
 
   -- Aggressive Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.aggressive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.aggressive_order, range, value)
 
   -- Trade Creation By Market Operations: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_creation_by_market_operations, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_creation_by_market_operations, range, value)
 
   -- Nav Trade Expressed In Bps: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_bps, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_bps, range, value)
 
   -- Nav Trade Expressed In Price Currency: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_price_currency, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_price_currency, range, value)
 
   -- Deferred Publication: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_publication, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_publication, range, value)
 end
 
 -- Dissect: Trade Qualifier Optional
@@ -9835,7 +10316,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.dissect = func
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_qualifier_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_qualifier_optional, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.bits(range, value, packet, element)
@@ -9844,7 +10325,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier_optional.dissect = func
   return offset + size, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: OpenClose_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.open_close = {}
 
 -- Size: Open Close
@@ -9905,37 +10388,37 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.open_close.bits = function(range, value, packet, parent)
 
   -- Field Actively Used: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.field_actively_used, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.field_actively_used, range, value)
 
   -- Leg 1: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_1, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_1, range, value)
 
   -- Leg 2: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_2, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_2, range, value)
 
   -- Leg 3: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_3, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_3, range, value)
 
   -- Leg 4: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_4, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_4, range, value)
 
   -- Leg 5: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_5, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_5, range, value)
 
   -- Leg 6: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_6, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_6, range, value)
 
   -- Leg 7: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_7, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_7, range, value)
 
   -- Leg 8: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_8, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_8, range, value)
 
   -- Leg 9: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_9, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.leg_9, range, value)
 
   -- Reserved 11 To 16: 6 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_11_to_16, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_11_to_16, range, value)
 end
 
 -- Dissect: Open Close
@@ -9944,7 +10427,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.open_close.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.open_close.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.open_close.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.open_close, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.open_close, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.open_close.bits(range, value, packet, element)
@@ -9953,7 +10436,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.open_close.dissect = function(buffer, o
   return offset + size, value
 end
 
--- D C Trade Message Matched Orders Group
+-- ***********************************************************************
+-- D C Trade Message Matched Orders Group: MatchedOrders
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group = {}
 
 -- Size: D C Trade Message Matched Orders Group
@@ -9993,8 +10478,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group.
 
   -- Implicit D C Trade Message Matched Orders Group Index
   if d_c_trade_message_matched_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_group_index, d_c_trade_message_matched_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_group_index, d_c_trade_message_matched_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id: uint64_t
@@ -10073,12 +10558,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group.dissect = function(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10087,7 +10572,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_group.
   end
 end
 
--- D C Trade Message Matched Orders Groups
+-- ***********************************************************************
+-- D C Trade Message Matched Orders Groups: MatchedOrders Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_groups = {}
 
 -- Calculate size of: D C Trade Message Matched Orders Groups
@@ -10130,12 +10617,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_trade_message_matched_orders_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10144,7 +10631,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_trade_message_matched_orders_groups
   end
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: TradeQualifier_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -10197,28 +10686,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.bits = function(range, value, packet, parent)
 
   -- Uncrossing Trade: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.uncrossing_trade, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.uncrossing_trade, range, value)
 
   -- First Trade Price: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.first_trade_price, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.first_trade_price, range, value)
 
   -- Passive Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.passive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.passive_order, range, value)
 
   -- Aggressive Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.aggressive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.aggressive_order, range, value)
 
   -- Trade Creation By Market Operations: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_creation_by_market_operations, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_creation_by_market_operations, range, value)
 
   -- Nav Trade Expressed In Bps: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_bps, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_bps, range, value)
 
   -- Nav Trade Expressed In Price Currency: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_price_currency, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.nav_trade_expressed_in_price_currency, range, value)
 
   -- Deferred Publication: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_publication, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferred_publication, range, value)
 end
 
 -- Dissect: Trade Qualifier
@@ -10227,7 +10716,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.dissect = function(buff
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_qualifier, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_qualifier, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.bits(range, value, packet, element)
@@ -10236,7 +10725,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_qualifier.dissect = function(buff
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Dc Trade Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_message = {}
 
 -- Calculate size of: Dc Trade Message
@@ -10372,12 +10863,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_trade_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10386,7 +10877,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Dc Trade Bust Declaration Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_bust_declaration_message = {}
 
 -- Size: Dc Trade Bust Declaration Message
@@ -10520,12 +11013,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_bust_declaration_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_trade_bust_declaration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_trade_bust_declaration_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_bust_declaration_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_bust_declaration_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10534,7 +11027,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_trade_bust_declaration_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Trade Declaration Cancellation Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_cancellation_message = {}
 
 -- Size: Dc Short Trade Declaration Cancellation Message
@@ -10596,12 +11091,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_declaration_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_declaration_cancellation_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10610,7 +11105,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_cancellation
   end
 end
 
--- D C Short Trade Declaration Message Short Trade Declarations Group
+-- ***********************************************************************
+-- D C Short Trade Declaration Message Short Trade Declarations Group: ShortTradeDeclarations
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_group = {}
 
 -- Size: D C Short Trade Declaration Message Short Trade Declarations Group
@@ -10644,8 +11141,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_sho
 
   -- Implicit D C Short Trade Declaration Message Short Trade Declarations Group Index
   if d_c_short_trade_declaration_message_short_trade_declarations_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_group_index, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_group_index, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Declaration Id: uint64_t
@@ -10706,12 +11203,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_group.dissect = function(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_group.fields(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10720,7 +11217,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_sho
   end
 end
 
--- D C Short Trade Declaration Message Short Trade Declarations Groups
+-- ***********************************************************************
+-- D C Short Trade Declaration Message Short Trade Declarations Groups: ShortTradeDeclarations Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_groups = {}
 
 -- Calculate size of: D C Short Trade Declaration Message Short Trade Declarations Groups
@@ -10763,12 +11262,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_trade_declaration_message_short_trade_declarations_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_short_trade_declarations_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10777,7 +11276,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_trade_declaration_message_sho
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Trade Declaration Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_message = {}
 
 -- Calculate size of: Dc Short Trade Declaration Message
@@ -10883,12 +11384,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_declaration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_declaration_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10897,7 +11398,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_declaration_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Declaration Cancel Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_cancel_message = {}
 
 -- Size: Dc Short Declaration Cancel Message
@@ -10987,12 +11490,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_cancel_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11001,7 +11504,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_cancel_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Declaration Reject Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_reject_message = {}
 
 -- Size: Dc Short Declaration Reject Message
@@ -11091,12 +11596,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_declaration_reject_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11105,7 +11610,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_declaration_reject_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Dc Declaration New Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_declaration_new_message = {}
 
 -- Size: Dc Declaration New Message
@@ -11263,12 +11770,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_declaration_new_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_declaration_new_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_declaration_new_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_declaration_new_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_declaration_new_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11277,7 +11784,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_declaration_new_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Dcafqrfe Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dcafqrfe_message = {}
 
 -- Size: Dcafqrfe Message
@@ -11343,12 +11852,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dcafqrfe_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dcafqrfe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dcafqrfe_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dcafqrfe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dcafqrfe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11357,7 +11866,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dcafqrfe_message.dissect = function(buf
   end
 end
 
--- D C Quote Message Modifiable Short Codes Group
+-- ***********************************************************************
+-- D C Quote Message Modifiable Short Codes Group: ModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_group = {}
 
 -- Size: D C Quote Message Modifiable Short Codes Group
@@ -11376,8 +11887,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_code
 
   -- Implicit D C Quote Message Modifiable Short Codes Group Index
   if d_c_quote_message_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_group_index, d_c_quote_message_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_group_index, d_c_quote_message_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Client Id Short Code: int32_t
@@ -11393,12 +11904,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11407,7 +11918,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_code
   end
 end
 
--- D C Quote Message Modifiable Short Codes Groups
+-- ***********************************************************************
+-- D C Quote Message Modifiable Short Codes Groups: ModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_groups = {}
 
 -- Calculate size of: D C Quote Message Modifiable Short Codes Groups
@@ -11450,12 +11963,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11464,7 +11977,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_modifiable_short_code
   end
 end
 
--- D C Quote Message Non Modifiable Short Codes Group
+-- ***********************************************************************
+-- D C Quote Message Non Modifiable Short Codes Group: NonModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_group = {}
 
 -- Size: D C Quote Message Non Modifiable Short Codes Group
@@ -11485,8 +12000,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_
 
   -- Implicit D C Quote Message Non Modifiable Short Codes Group Index
   if d_c_quote_message_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_group_index, d_c_quote_message_non_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_group_index, d_c_quote_message_non_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Client Id Short Code: int32_t
@@ -11508,12 +12023,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11522,7 +12037,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_
   end
 end
 
--- D C Quote Message Non Modifiable Short Codes Groups
+-- ***********************************************************************
+-- D C Quote Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_groups = {}
 
 -- Calculate size of: D C Quote Message Non Modifiable Short Codes Groups
@@ -11565,12 +12082,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_non_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11579,7 +12096,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_non_modifiable_short_
   end
 end
 
--- D C Quote Message Clearing Dataset Group
+-- ***********************************************************************
+-- D C Quote Message Clearing Dataset Group: ClearingDataset
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_group = {}
 
 -- Size: D C Quote Message Clearing Dataset Group
@@ -11603,8 +12122,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_grou
 
   -- Implicit D C Quote Message Clearing Dataset Group Index
   if d_c_quote_message_clearing_dataset_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_group_index, d_c_quote_message_clearing_dataset_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_group_index, d_c_quote_message_clearing_dataset_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id Optional: char8
@@ -11635,12 +12154,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_group.fields(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11649,7 +12168,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_grou
   end
 end
 
--- D C Quote Message Clearing Dataset Groups
+-- ***********************************************************************
+-- D C Quote Message Clearing Dataset Groups: ClearingDataset Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_groups = {}
 
 -- Calculate size of: D C Quote Message Clearing Dataset Groups
@@ -11692,12 +12213,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_clearing_dataset_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11706,7 +12227,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_clearing_dataset_grou
   end
 end
 
--- D C Quote Message Offer Quoterep Group
+-- ***********************************************************************
+-- D C Quote Message Offer Quoterep Group: OfferQuoterep
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group = {}
 
 -- Size: D C Quote Message Offer Quoterep Group
@@ -11734,8 +12257,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group.
 
   -- Implicit D C Quote Message Offer Quoterep Group Index
   if d_c_quote_message_offer_quoterep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_group_index, d_c_quote_message_offer_quoterep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_group_index, d_c_quote_message_offer_quoterep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Offer Size: uint64_t
@@ -11778,12 +12301,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11792,7 +12315,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_group.
   end
 end
 
--- D C Quote Message Offer Quoterep Groups
+-- ***********************************************************************
+-- D C Quote Message Offer Quoterep Groups: OfferQuoterep Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_groups = {}
 
 -- Calculate size of: D C Quote Message Offer Quoterep Groups
@@ -11835,12 +12360,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_offer_quoterep_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11849,7 +12374,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_offer_quoterep_groups
   end
 end
 
--- D C Quote Message Bid Quoterep Group
+-- ***********************************************************************
+-- D C Quote Message Bid Quoterep Group: BidQuoterep
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group = {}
 
 -- Size: D C Quote Message Bid Quoterep Group
@@ -11877,8 +12404,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group.fi
 
   -- Implicit D C Quote Message Bid Quoterep Group Index
   if d_c_quote_message_bid_quoterep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_group_index, d_c_quote_message_bid_quoterep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_group_index, d_c_quote_message_bid_quoterep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Size: uint64_t
@@ -11921,12 +12448,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11935,7 +12462,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_group.di
   end
 end
 
--- D C Quote Message Bid Quoterep Groups
+-- ***********************************************************************
+-- D C Quote Message Bid Quoterep Groups: BidQuoterep Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_groups = {}
 
 -- Calculate size of: D C Quote Message Bid Quoterep Groups
@@ -11978,12 +12507,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_quote_message_bid_quoterep_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11992,7 +12521,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_quote_message_bid_quoterep_groups.d
   end
 end
 
--- Execution Instruction Optional
+-- ***********************************************************************
+-- Execution Instruction Optional: ExecutionInstruction_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional = {}
 
 -- Size: Execution Instruction Optional
@@ -12045,28 +12576,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.bits = function(range, value, packet, parent)
 
   -- Stp Resting Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_resting_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_resting_order, range, value)
 
   -- Stp Incoming Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_incoming_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_incoming_order, range, value)
 
   -- Disclosed Quantity Randomization: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_quantity_randomization, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_quantity_randomization, range, value)
 
   -- Disabled Cancel On Disconnect Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disabled_cancel_on_disconnect_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disabled_cancel_on_disconnect_indicator, range, value)
 
   -- Rfq Answer: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_answer, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_answer, range, value)
 
   -- Rfq Confirmation: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_confirmation, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_confirmation, range, value)
 
   -- Conditional Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.conditional_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.conditional_order, range, value)
 
   -- Stp Both Orders: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_both_orders, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_both_orders, range, value)
 end
 
 -- Dissect: Execution Instruction Optional
@@ -12075,7 +12606,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.dissect 
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_instruction_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_instruction_optional, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.bits(range, value, packet, element)
@@ -12084,7 +12615,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction_optional.dissect 
   return offset + size, value
 end
 
--- Mi Fid Indicators
+-- ***********************************************************************
+-- Mi Fid Indicators: MiFIDIndicators_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators = {}
 
 -- Size: Mi Fid Indicators
@@ -12129,25 +12662,25 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.bits = function(range, value, packet, parent)
 
   -- Dea Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dea_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dea_indicator, range, value)
 
   -- Investment Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investment_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investment_algo_indicator, range, value)
 
   -- Execution Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_algo_indicator, range, value)
 
   -- Commodity Derivative Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.commodity_derivative_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.commodity_derivative_indicator, range, value)
 
   -- Deferral Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferral_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferral_indicator, range, value)
 
   -- Frmaramplp: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frmaramplp, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frmaramplp, range, value)
 
   -- Reserved 7 To 8: 2 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_7_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_7_to_8, range, value)
 end
 
 -- Dissect: Mi Fid Indicators
@@ -12156,7 +12689,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.dissect = function(bu
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.mi_fid_indicators, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.mi_fid_indicators, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.bits(range, value, packet, element)
@@ -12165,7 +12698,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators.dissect = function(bu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Dc Quote Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_message = {}
 
 -- Calculate size of: Dc Quote Message
@@ -12301,12 +12836,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_quote_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12315,7 +12850,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_quote_message.dissect = function(buf
   end
 end
 
--- Trade Bust Notification Short Codes Details Modifiable Group
+-- ***********************************************************************
+-- Trade Bust Notification Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_group = {}
 
 -- Size: Trade Bust Notification Short Codes Details Modifiable Group
@@ -12335,8 +12872,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
 
   -- Implicit Trade Bust Notification Short Codes Details Modifiable Group Index
   if trade_bust_notification_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_group_index, trade_bust_notification_short_codes_details_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_group_index, trade_bust_notification_short_codes_details_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Short Code Type: EventShortCodeType_enum
@@ -12355,12 +12892,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12369,7 +12906,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
   end
 end
 
--- Trade Bust Notification Short Codes Details Modifiable Groups
+-- ***********************************************************************
+-- Trade Bust Notification Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_groups = {}
 
 -- Calculate size of: Trade Bust Notification Short Codes Details Modifiable Groups
@@ -12412,12 +12951,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12426,7 +12965,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
   end
 end
 
--- Trade Bust Notification Short Codes Details Non Modifiable Group
+-- ***********************************************************************
+-- Trade Bust Notification Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_group = {}
 
 -- Size: Trade Bust Notification Short Codes Details Non Modifiable Group
@@ -12446,8 +12987,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
 
   -- Implicit Trade Bust Notification Short Codes Details Non Modifiable Group Index
   if trade_bust_notification_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_group_index, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_group_index, trade_bust_notification_short_codes_details_non_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Short Code Type: OriginalShortCodeType_enum
@@ -12466,12 +13007,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12480,7 +13021,10 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
   end
 end
 
--- Trade Bust Notification Short Codes Details Non Modifiable Groups
+-- ***********************************************************************
+-- Trade Bust Notification Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable
+-- Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_groups = {}
 
 -- Calculate size of: Trade Bust Notification Short Codes Details Non Modifiable Groups
@@ -12523,12 +13067,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_short_codes_details_non_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_details_non_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12537,7 +13081,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_short_codes_det
   end
 end
 
--- Trade Bust Notification Message
+-- ***********************************************************************
+-- Trade Bust Notification Message: DCTradeBustNotificationMessage
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_message = {}
 
 -- Calculate size of: Trade Bust Notification Message
@@ -12783,12 +13329,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trade_bust_notification_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12797,7 +13343,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trade_bust_notification_message.dissect
   end
 end
 
--- D C Static Collars Message Static Collarsrep Group
+-- ***********************************************************************
+-- D C Static Collars Message Static Collarsrep Group: StaticCollarsrep
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_group = {}
 
 -- Size: D C Static Collars Message Static Collarsrep Group
@@ -12816,8 +13364,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_colla
 
   -- Implicit D C Static Collars Message Static Collarsrep Group Index
   if d_c_static_collars_message_static_collarsrep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_group_index, d_c_static_collars_message_static_collarsrep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_group_index, d_c_static_collars_message_static_collarsrep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Update Type: MarketDataUpdateType_enum
@@ -12833,12 +13381,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_group.dissect = function(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_group.fields(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12847,7 +13395,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_colla
   end
 end
 
--- D C Static Collars Message Static Collarsrep Groups
+-- ***********************************************************************
+-- D C Static Collars Message Static Collarsrep Groups: StaticCollarsrep Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_groups = {}
 
 -- Calculate size of: D C Static Collars Message Static Collarsrep Groups
@@ -12890,12 +13440,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_static_collars_message_static_collarsrep_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_collarsrep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12904,7 +13454,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_static_collars_message_static_colla
   end
 end
 
+-- ***********************************************************************
 -- Dc Static Collars Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_static_collars_message = {}
 
 -- Calculate size of: Dc Static Collars Message
@@ -12960,12 +13512,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_static_collars_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_static_collars_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_static_collars_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_static_collars_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_static_collars_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12974,7 +13526,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_static_collars_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Dc Short Trade Cancellation Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_cancellation_message = {}
 
 -- Size: Dc Short Trade Cancellation Message
@@ -13040,12 +13594,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_trade_cancellation_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13054,7 +13608,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_trade_cancellation_message.dis
   end
 end
 
--- D C Short Order Reject Message Short Codes Details Modifiable Group
+-- ***********************************************************************
+-- D C Short Order Reject Message Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_group = {}
 
 -- Size: D C Short Order Reject Message Short Codes Details Modifiable Group
@@ -13074,8 +13630,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_co
 
   -- Implicit D C Short Order Reject Message Short Codes Details Modifiable Group Index
   if d_c_short_order_reject_message_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group_index, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group_index, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Short Code Type: EventShortCodeType_enum
@@ -13094,12 +13650,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13108,7 +13664,10 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_co
   end
 end
 
--- D C Short Order Reject Message Short Codes Details Modifiable Groups
+-- ***********************************************************************
+-- D C Short Order Reject Message Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable
+-- Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_groups = {}
 
 -- Calculate size of: D C Short Order Reject Message Short Codes Details Modifiable Groups
@@ -13151,12 +13710,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_short_codes_details_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_codes_details_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13165,7 +13724,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_short_co
   end
 end
 
--- D C Short Order Reject Message Modifiable Short Codes Group
+-- ***********************************************************************
+-- D C Short Order Reject Message Modifiable Short Codes Group: ModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_group = {}
 
 -- Size: D C Short Order Reject Message Modifiable Short Codes Group
@@ -13184,8 +13745,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiab
 
   -- Implicit D C Short Order Reject Message Modifiable Short Codes Group Index
   if d_c_short_order_reject_message_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_group_index, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_group_index, d_c_short_order_reject_message_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Client Id Short Code: int32_t
@@ -13201,12 +13762,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13215,7 +13776,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiab
   end
 end
 
--- D C Short Order Reject Message Modifiable Short Codes Groups
+-- ***********************************************************************
+-- D C Short Order Reject Message Modifiable Short Codes Groups: ModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_groups = {}
 
 -- Calculate size of: D C Short Order Reject Message Modifiable Short Codes Groups
@@ -13258,12 +13821,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.d_c_short_order_reject_message_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13272,7 +13835,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.d_c_short_order_reject_message_modifiab
   end
 end
 
--- Mi Fid Indicators Optional
+-- ***********************************************************************
+-- Mi Fid Indicators Optional: MiFIDIndicators_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional = {}
 
 -- Size: Mi Fid Indicators Optional
@@ -13317,25 +13882,25 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.bits = function(range, value, packet, parent)
 
   -- Dea Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dea_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dea_indicator, range, value)
 
   -- Investment Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investment_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.investment_algo_indicator, range, value)
 
   -- Execution Algo Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_algo_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_algo_indicator, range, value)
 
   -- Commodity Derivative Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.commodity_derivative_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.commodity_derivative_indicator, range, value)
 
   -- Deferral Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferral_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.deferral_indicator, range, value)
 
   -- Frmaramplp: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frmaramplp, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frmaramplp, range, value)
 
   -- Reserved 7 To 8: 2 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_7_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_7_to_8, range, value)
 end
 
 -- Dissect: Mi Fid Indicators Optional
@@ -13344,7 +13909,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.dissect = fu
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.mi_fid_indicators_optional, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.mi_fid_indicators_optional, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.bits(range, value, packet, element)
@@ -13353,7 +13918,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.mi_fid_indicators_optional.dissect = fu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Dc Short Order Reject Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_order_reject_message = {}
 
 -- Calculate size of: Dc Short Order Reject Message
@@ -13499,12 +14066,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_order_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_order_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_short_order_reject_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_order_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_order_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13513,7 +14080,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_short_order_reject_message.dissect =
   end
 end
 
--- Long Order Short Codes Details Modifiable Group
+-- ***********************************************************************
+-- Long Order Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_group = {}
 
 -- Size: Long Order Short Codes Details Modifiable Group
@@ -13533,8 +14102,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiab
 
   -- Implicit Long Order Short Codes Details Modifiable Group Index
   if long_order_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_group_index, long_order_short_codes_details_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_group_index, long_order_short_codes_details_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Short Code Type: EventShortCodeType_enum
@@ -13553,12 +14122,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13567,7 +14136,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiab
   end
 end
 
--- Long Order Short Codes Details Modifiable Groups
+-- ***********************************************************************
+-- Long Order Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_groups = {}
 
 -- Calculate size of: Long Order Short Codes Details Modifiable Groups
@@ -13610,12 +14181,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13624,7 +14195,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_modifiab
   end
 end
 
--- Long Order Short Codes Details Non Modifiable Group
+-- ***********************************************************************
+-- Long Order Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_group = {}
 
 -- Size: Long Order Short Codes Details Non Modifiable Group
@@ -13644,8 +14217,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modi
 
   -- Implicit Long Order Short Codes Details Non Modifiable Group Index
   if long_order_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_group_index, long_order_short_codes_details_non_modifiable_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_group_index, long_order_short_codes_details_non_modifiable_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Short Code Type: OriginalShortCodeType_enum
@@ -13664,12 +14237,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13678,7 +14251,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modi
   end
 end
 
--- Long Order Short Codes Details Non Modifiable Groups
+-- ***********************************************************************
+-- Long Order Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_groups = {}
 
 -- Calculate size of: Long Order Short Codes Details Non Modifiable Groups
@@ -13721,12 +14296,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_short_codes_details_non_modifiable_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modifiable_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13735,7 +14310,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_short_codes_details_non_modi
   end
 end
 
--- Long Order Additional Infos Group
+-- ***********************************************************************
+-- Long Order Additional Infos Group: AdditionalInfos
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group = {}
 
 -- Size: Long Order Additional Infos Group
@@ -13753,8 +14330,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group.field
 
   -- Implicit Long Order Additional Infos Group Index
   if long_order_additional_infos_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_group_index, long_order_additional_infos_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_group_index, long_order_additional_infos_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Long Client Id: char16
@@ -13767,12 +14344,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group.dissect = function(buffer, offset, packet, parent, long_order_additional_infos_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group.fields(buffer, offset, packet, parent, long_order_additional_infos_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13781,7 +14358,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_group.disse
   end
 end
 
--- Long Order Additional Infos Groups
+-- ***********************************************************************
+-- Long Order Additional Infos Groups: AdditionalInfos Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_groups = {}
 
 -- Calculate size of: Long Order Additional Infos Groups
@@ -13824,12 +14403,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_additional_infos_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13838,7 +14417,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_additional_infos_groups.diss
   end
 end
 
--- Long Order Optional Fields Derivatives Group
+-- ***********************************************************************
+-- Long Order Optional Fields Derivatives Group: OptionalFieldsDerivatives
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_group = {}
 
 -- Size: Long Order Optional Fields Derivatives Group
@@ -13859,8 +14440,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_
 
   -- Implicit Long Order Optional Fields Derivatives Group Index
   if long_order_optional_fields_derivatives_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_group_index, long_order_optional_fields_derivatives_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_group_index, long_order_optional_fields_derivatives_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Evaluated Price: int64_t
@@ -13882,12 +14463,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_group.dissect = function(buffer, offset, packet, parent, long_order_optional_fields_derivatives_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_group.fields(buffer, offset, packet, parent, long_order_optional_fields_derivatives_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13896,7 +14477,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_
   end
 end
 
--- Long Order Optional Fields Derivatives Groups
+-- ***********************************************************************
+-- Long Order Optional Fields Derivatives Groups: OptionalFieldsDerivatives Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_groups = {}
 
 -- Calculate size of: Long Order Optional Fields Derivatives Groups
@@ -13939,12 +14522,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_derivatives_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13953,7 +14536,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_derivatives_
   end
 end
 
--- Long Order Strategy Fields Group
+-- ***********************************************************************
+-- Long Order Strategy Fields Group: StrategyFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group = {}
 
 -- Size: Long Order Strategy Fields Group
@@ -13976,8 +14561,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group.fields
 
   -- Implicit Long Order Strategy Fields Group Index
   if long_order_strategy_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_group_index, long_order_strategy_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_group_index, long_order_strategy_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Last Px: int64_t
@@ -14005,12 +14590,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group.dissect = function(buffer, offset, packet, parent, long_order_strategy_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group.fields(buffer, offset, packet, parent, long_order_strategy_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14019,7 +14604,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_group.dissec
   end
 end
 
--- Long Order Strategy Fields Groups
+-- ***********************************************************************
+-- Long Order Strategy Fields Groups: StrategyFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_groups = {}
 
 -- Calculate size of: Long Order Strategy Fields Groups
@@ -14062,12 +14649,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_strategy_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14076,7 +14663,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_strategy_fields_groups.disse
   end
 end
 
--- Long Order Extended Clearing Account Group
+-- ***********************************************************************
+-- Long Order Extended Clearing Account Group: ExtendedClearingAccount
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_group = {}
 
 -- Size: Long Order Extended Clearing Account Group
@@ -14094,8 +14683,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_gr
 
   -- Implicit Long Order Extended Clearing Account Group Index
   if long_order_extended_clearing_account_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_group_index, long_order_extended_clearing_account_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_group_index, long_order_extended_clearing_account_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Account: char16
@@ -14108,12 +14697,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_group.dissect = function(buffer, offset, packet, parent, long_order_extended_clearing_account_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_group.fields(buffer, offset, packet, parent, long_order_extended_clearing_account_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14122,7 +14711,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_gr
   end
 end
 
--- Long Order Extended Clearing Account Groups
+-- ***********************************************************************
+-- Long Order Extended Clearing Account Groups: ExtendedClearingAccount Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_groups = {}
 
 -- Calculate size of: Long Order Extended Clearing Account Groups
@@ -14165,12 +14756,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_extended_clearing_account_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14179,7 +14770,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_extended_clearing_account_gr
   end
 end
 
--- Long Order Non Modifiable Commercial Investor Field Group
+-- ***********************************************************************
+-- Long Order Non Modifiable Commercial Investor Field Group: NonModifiableCommercialInvestorField
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_group = {}
 
 -- Size: Long Order Non Modifiable Commercial Investor Field Group
@@ -14197,8 +14790,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_in
 
   -- Implicit Long Order Non Modifiable Commercial Investor Field Group Index
   if long_order_non_modifiable_commercial_investor_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_group_index, long_order_non_modifiable_commercial_investor_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_group_index, long_order_non_modifiable_commercial_investor_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Investor Id: char16
@@ -14211,12 +14804,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_group.dissect = function(buffer, offset, packet, parent, long_order_non_modifiable_commercial_investor_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_group.fields(buffer, offset, packet, parent, long_order_non_modifiable_commercial_investor_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14225,7 +14818,10 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_in
   end
 end
 
--- Long Order Non Modifiable Commercial Investor Field Groups
+-- ***********************************************************************
+-- Long Order Non Modifiable Commercial Investor Field Groups: NonModifiableCommercialInvestorField
+-- Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_groups = {}
 
 -- Calculate size of: Long Order Non Modifiable Commercial Investor Field Groups
@@ -14268,12 +14864,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_commercial_investor_field_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_investor_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14282,7 +14878,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_commercial_in
   end
 end
 
--- Long Order Modifiable Commercial Investor Field Group
+-- ***********************************************************************
+-- Long Order Modifiable Commercial Investor Field Group: ModifiableCommercialInvestorField
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_group = {}
 
 -- Size: Long Order Modifiable Commercial Investor Field Group
@@ -14300,8 +14898,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_invest
 
   -- Implicit Long Order Modifiable Commercial Investor Field Group Index
   if long_order_modifiable_commercial_investor_field_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_group_index, long_order_modifiable_commercial_investor_field_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_group_index, long_order_modifiable_commercial_investor_field_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Investor Id: char16
@@ -14314,12 +14912,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_group.dissect = function(buffer, offset, packet, parent, long_order_modifiable_commercial_investor_field_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_group.fields(buffer, offset, packet, parent, long_order_modifiable_commercial_investor_field_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14328,7 +14926,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_invest
   end
 end
 
--- Long Order Modifiable Commercial Investor Field Groups
+-- ***********************************************************************
+-- Long Order Modifiable Commercial Investor Field Groups: ModifiableCommercialInvestorField Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_groups = {}
 
 -- Calculate size of: Long Order Modifiable Commercial Investor Field Groups
@@ -14371,12 +14971,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_commercial_investor_field_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_investor_field_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14385,7 +14985,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_commercial_invest
   end
 end
 
--- Long Order Commercial Fields Group
+-- ***********************************************************************
+-- Long Order Commercial Fields Group: CommercialFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group = {}
 
 -- Size: Long Order Commercial Fields Group
@@ -14408,8 +15010,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group.fiel
 
   -- Implicit Long Order Commercial Fields Group Index
   if long_order_commercial_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_group_index, long_order_commercial_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_group_index, long_order_commercial_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Phase Flag: MarketPhaseFlag_enum
@@ -14437,12 +15039,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group.dissect = function(buffer, offset, packet, parent, long_order_commercial_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group.fields(buffer, offset, packet, parent, long_order_commercial_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14451,7 +15053,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_group.diss
   end
 end
 
--- Long Order Commercial Fields Groups
+-- ***********************************************************************
+-- Long Order Commercial Fields Groups: CommercialFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_groups = {}
 
 -- Calculate size of: Long Order Commercial Fields Groups
@@ -14494,12 +15098,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_commercial_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14508,7 +15112,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_commercial_fields_groups.dis
   end
 end
 
--- Long Order Modifiable Short Codes Group
+-- ***********************************************************************
+-- Long Order Modifiable Short Codes Group: ModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group = {}
 
 -- Size: Long Order Modifiable Short Codes Group
@@ -14527,8 +15133,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group
 
   -- Implicit Long Order Modifiable Short Codes Group Index
   if long_order_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_group_index, long_order_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_group_index, long_order_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Client Id Short Code: int32_t
@@ -14544,12 +15150,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14558,7 +15164,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group
   end
 end
 
--- Long Order Modifiable Short Codes Groups
+-- ***********************************************************************
+-- Long Order Modifiable Short Codes Groups: ModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_groups = {}
 
 -- Calculate size of: Long Order Modifiable Short Codes Groups
@@ -14601,12 +15209,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14615,7 +15223,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_modifiable_short_codes_group
   end
 end
 
--- Long Order Non Modifiable Short Codes Group
+-- ***********************************************************************
+-- Long Order Non Modifiable Short Codes Group: NonModifiableShortCodes
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_group = {}
 
 -- Size: Long Order Non Modifiable Short Codes Group
@@ -14636,8 +15246,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_g
 
   -- Implicit Long Order Non Modifiable Short Codes Group Index
   if long_order_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_group_index, long_order_non_modifiable_short_codes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_group_index, long_order_non_modifiable_short_codes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Original Client Id Short Code: int32_t
@@ -14659,12 +15269,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14673,7 +15283,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_g
   end
 end
 
--- Long Order Non Modifiable Short Codes Groups
+-- ***********************************************************************
+-- Long Order Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_groups = {}
 
 -- Calculate size of: Long Order Non Modifiable Short Codes Groups
@@ -14716,12 +15328,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_short_codes_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14730,7 +15342,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_short_codes_g
   end
 end
 
--- Long Order Non Modifiable Opt Fields Group
+-- ***********************************************************************
+-- Long Order Non Modifiable Opt Fields Group: NonModifiableOptFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_group = {}
 
 -- Size: Long Order Non Modifiable Opt Fields Group
@@ -14750,8 +15364,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_gr
 
   -- Implicit Long Order Non Modifiable Opt Fields Group Index
   if long_order_non_modifiable_opt_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_group_index, long_order_non_modifiable_opt_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_group_index, long_order_non_modifiable_opt_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Trading Capacity Optional: TradingCapacity_enum
@@ -14770,12 +15384,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_group.dissect = function(buffer, offset, packet, parent, long_order_non_modifiable_opt_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_group.fields(buffer, offset, packet, parent, long_order_non_modifiable_opt_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14784,7 +15398,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_gr
   end
 end
 
--- Long Order Non Modifiable Opt Fields Groups
+-- ***********************************************************************
+-- Long Order Non Modifiable Opt Fields Groups: NonModifiableOptFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_groups = {}
 
 -- Calculate size of: Long Order Non Modifiable Opt Fields Groups
@@ -14827,12 +15443,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_non_modifiable_opt_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14841,7 +15457,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_non_modifiable_opt_fields_gr
   end
 end
 
--- Long Order Clearing Fields Group
+-- ***********************************************************************
+-- Long Order Clearing Fields Group: ClearingFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group = {}
 
 -- Size: Long Order Clearing Fields Group
@@ -14864,8 +15482,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group.fields
 
   -- Implicit Long Order Clearing Fields Group Index
   if long_order_clearing_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_group_index, long_order_clearing_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_group_index, long_order_clearing_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Clearing Firm Id Optional: char8
@@ -14893,12 +15511,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group.dissect = function(buffer, offset, packet, parent, long_order_clearing_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group.fields(buffer, offset, packet, parent, long_order_clearing_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14907,7 +15525,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_group.dissec
   end
 end
 
--- Long Order Clearing Fields Groups
+-- ***********************************************************************
+-- Long Order Clearing Fields Groups: ClearingFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_groups = {}
 
 -- Calculate size of: Long Order Clearing Fields Groups
@@ -14950,12 +15570,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_clearing_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14964,7 +15584,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_clearing_fields_groups.disse
   end
 end
 
--- Trading Session
+-- ***********************************************************************
+-- Trading Session: TradingSessionValidity_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_session = {}
 
 -- Size: Trading Session
@@ -15001,22 +15623,22 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.bits = function(range, value, packet, parent)
 
   -- Unused Bit 1: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.unused_bit_1, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.unused_bit_1, range, value)
 
   -- Session 1: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_1, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_1, range, value)
 
   -- Session 2: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_2, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_2, range, value)
 
   -- Session 3: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_3, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_3, range, value)
 
   -- Session 4: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_4, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.session_4, range, value)
 
   -- Reserved 6 To 8: 3 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_6_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_6_to_8, range, value)
 end
 
 -- Dissect: Trading Session
@@ -15025,7 +15647,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.dissect = function(buff
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_session, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_session, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.bits(range, value, packet, element)
@@ -15034,7 +15656,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.trading_session.dissect = function(buff
   return offset + size, value
 end
 
--- Long Order Optional Fields Group
+-- ***********************************************************************
+-- Long Order Optional Fields Group: OptionalFields
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group = {}
 
 -- Size: Long Order Optional Fields Group
@@ -15060,8 +15684,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group.fields
 
   -- Implicit Long Order Optional Fields Group Index
   if long_order_optional_fields_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_group_index, long_order_optional_fields_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_group_index, long_order_optional_fields_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Stop Px: int64_t
@@ -15098,12 +15722,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group.dissect = function(buffer, offset, packet, parent, long_order_optional_fields_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group.fields(buffer, offset, packet, parent, long_order_optional_fields_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15112,7 +15736,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_group.dissec
   end
 end
 
--- Long Order Optional Fields Groups
+-- ***********************************************************************
+-- Long Order Optional Fields Groups: OptionalFields Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_groups = {}
 
 -- Calculate size of: Long Order Optional Fields Groups
@@ -15155,12 +15781,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_optional_fields_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15169,7 +15795,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_optional_fields_groups.disse
   end
 end
 
--- Long Order Free Text Section Group
+-- ***********************************************************************
+-- Long Order Free Text Section Group: FreeTextSection
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group = {}
 
 -- Size: Long Order Free Text Section Group
@@ -15187,8 +15815,8 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group.fiel
 
   -- Implicit Long Order Free Text Section Group Index
   if long_order_free_text_section_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_group_index, long_order_free_text_section_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_group_index, long_order_free_text_section_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Free Text: char18
@@ -15201,12 +15829,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group.dissect = function(buffer, offset, packet, parent, long_order_free_text_section_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_group, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group.fields(buffer, offset, packet, parent, long_order_free_text_section_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15215,7 +15843,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_group.diss
   end
 end
 
--- Long Order Free Text Section Groups
+-- ***********************************************************************
+-- Long Order Free Text Section Groups: FreeTextSection Block
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_groups = {}
 
 -- Calculate size of: Long Order Free Text Section Groups
@@ -15258,12 +15888,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_free_text_section_groups, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15272,7 +15902,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_free_text_section_groups.dis
   end
 end
 
--- Execution Instruction
+-- ***********************************************************************
+-- Execution Instruction: ExecutionInstruction_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction = {}
 
 -- Size: Execution Instruction
@@ -15325,28 +15957,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.bits = function(range, value, packet, parent)
 
   -- Stp Resting Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_resting_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_resting_order, range, value)
 
   -- Stp Incoming Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_incoming_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_incoming_order, range, value)
 
   -- Disclosed Quantity Randomization: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_quantity_randomization, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disclosed_quantity_randomization, range, value)
 
   -- Disabled Cancel On Disconnect Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disabled_cancel_on_disconnect_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.disabled_cancel_on_disconnect_indicator, range, value)
 
   -- Rfq Answer: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_answer, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_answer, range, value)
 
   -- Rfq Confirmation: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_confirmation, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.rfq_confirmation, range, value)
 
   -- Conditional Order: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.conditional_order, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.conditional_order, range, value)
 
   -- Stp Both Orders: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_both_orders, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stp_both_orders, range, value)
 end
 
 -- Dissect: Execution Instruction
@@ -15355,7 +15987,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.dissect = functio
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_instruction, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_instruction, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.bits(range, value, packet, element)
@@ -15364,7 +15996,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.execution_instruction.dissect = functio
   return offset + size, value
 end
 
--- Ack Qualifiers
+-- ***********************************************************************
+-- Ack Qualifiers: AckQualifiers_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers = {}
 
 -- Size: Ack Qualifiers
@@ -15417,28 +16051,28 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.bits = function(range, value, packet, parent)
 
   -- Dark Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dark_indicator, range, value)
 
   -- Queue Indicator: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.queue_indicator, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.queue_indicator, range, value)
 
   -- Request With Client Order Id: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.request_with_client_order_id, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.request_with_client_order_id, range, value)
 
   -- Use Of Cross Partition: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.use_of_cross_partition, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.use_of_cross_partition, range, value)
 
   -- Internal 1: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.internal_1, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.internal_1, range, value)
 
   -- Internal 2: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.internal_2, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.internal_2, range, value)
 
   -- Execution Upon Entry Flag Enabled: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_upon_entry_flag_enabled, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_upon_entry_flag_enabled, range, value)
 
   -- Executed Upon Entry Flag: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.executed_upon_entry_flag, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.executed_upon_entry_flag, range, value)
 end
 
 -- Dissect: Ack Qualifiers
@@ -15447,7 +16081,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.dissect = function(buffe
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_qualifiers, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.ack_qualifiers, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.bits(range, value, packet, element)
@@ -15456,7 +16090,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.ack_qualifiers.dissect = function(buffe
   return offset + size, value
 end
 
--- Long Order Message
+-- ***********************************************************************
+-- Long Order Message: DCLongOrderMessage
+
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_message = {}
 
 -- Calculate size of: Long Order Message
@@ -15847,12 +16483,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.long_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.long_order_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.long_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15861,7 +16497,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.long_order_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Dc Price Update Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_price_update_message = {}
 
 -- Size: Dc Price Update Message
@@ -15931,12 +16569,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_price_update_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15945,7 +16583,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_price_update_message.dissect = funct
   end
 end
 
--- Phase Qualifier
+-- ***********************************************************************
+-- Phase Qualifier: PhaseQualifier_set bit set
+
 euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier = {}
 
 -- Size: Phase Qualifier
@@ -16010,40 +16650,40 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.bits = function(range, value, packet, parent)
 
   -- No Qualifier: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.no_qualifier, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.no_qualifier, range, value)
 
   -- Call Bbo Only: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.call_bbo_only, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.call_bbo_only, range, value)
 
   -- Trading At Last: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_at_last, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.trading_at_last, range, value)
 
   -- Random Uncrossing: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.random_uncrossing, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.random_uncrossing, range, value)
 
   -- Suspended: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.suspended, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.suspended, range, value)
 
   -- Wholesale Allowed: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.wholesale_allowed, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.wholesale_allowed, range, value)
 
   -- Stressed Market Conditions: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stressed_market_conditions, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.stressed_market_conditions, range, value)
 
   -- Exceptional Market Conditions: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.exceptional_market_conditions, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.exceptional_market_conditions, range, value)
 
   -- Price Improvement Only: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_improvement_only, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.price_improvement_only, range, value)
 
   -- Quoting Period: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quoting_period, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.quoting_period, range, value)
 
   -- Execution Prevention Across All Firms: 1 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_prevention_across_all_firms, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.execution_prevention_across_all_firms, range, value)
 
   -- Reserved 12 To 16: 5 Bit
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_12_to_16, range, value)
+  tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.reserved_12_to_16, range, value)
 end
 
 -- Dissect: Phase Qualifier
@@ -16052,7 +16692,7 @@ euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.dissect = function(buff
   local range = buffer(offset, size)
   local value = euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_qualifier, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.phase_qualifier, range, display)
 
   if show.structs then
     euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.bits(range, value, packet, element)
@@ -16061,7 +16701,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.phase_qualifier.dissect = function(buff
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Dc Market Status Change Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_market_status_change_message = {}
 
 -- Size: Dc Market Status Change Message
@@ -16191,12 +16833,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.dc_market_status_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_market_status_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.dc_market_status_change_message, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.dc_market_status_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.dc_market_status_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16205,7 +16847,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.dc_market_status_change_message.dissect
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 euronext_optiq_dropcopygateway_sbe_v6_69.payload = {}
 
 -- Dispatch: Payload
@@ -16241,7 +16885,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Optiq Sbe message header — message identifiers and length of message root
+
 euronext_optiq_dropcopygateway_sbe_v6_69.message_header = {}
 
 -- Size: Message Header
@@ -16279,12 +16925,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message_header, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16293,7 +16939,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.message_header.dissect = function(buffe
   end
 end
 
--- Frame Header
+-- ***********************************************************************
+-- Frame Header: Optiq length prefix, read before the message it frames
+
 euronext_optiq_dropcopygateway_sbe_v6_69.frame_header = {}
 
 -- Size: Frame Header
@@ -16319,12 +16967,12 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_69.frame_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frame_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.frame_header, buffer(offset, 0))
     local index = euronext_optiq_dropcopygateway_sbe_v6_69.frame_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.frame_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16333,7 +16981,9 @@ euronext_optiq_dropcopygateway_sbe_v6_69.frame_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Optiq Tcp Message
+
 euronext_optiq_dropcopygateway_sbe_v6_69.message = {}
 
 -- Display: Message
@@ -16369,16 +17019,16 @@ euronext_optiq_dropcopygateway_sbe_v6_69.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_dropcopygateway_sbe_v6_69.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_euronext_optiq_dropcopygateway_sbe_v6_69.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = euronext_optiq_dropcopygateway_sbe_v6_69.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16415,7 +17065,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Optiq Tcp Packet
+
 euronext_optiq_dropcopygateway_sbe_v6_69.packet = {}
 
 -- Verify required size of Tcp packet
@@ -16474,7 +17126,7 @@ function omi_euronext_optiq_dropcopygateway_sbe_v6_69.dissector(buffer, packet, 
   packet.cols.protocol = omi_euronext_optiq_dropcopygateway_sbe_v6_69.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_69, buffer(), omi_euronext_optiq_dropcopygateway_sbe_v6_69.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v6_69, buffer(), omi_euronext_optiq_dropcopygateway_sbe_v6_69.description, "("..buffer:len().." Bytes)")
   return euronext_optiq_dropcopygateway_sbe_v6_69.packet.dissect(buffer, packet, protocol)
 end
 

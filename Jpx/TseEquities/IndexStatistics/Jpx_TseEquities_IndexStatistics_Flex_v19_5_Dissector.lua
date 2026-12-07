@@ -222,6 +222,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -304,7 +318,10 @@ end
 -- Jpx TseEquities IndexStatistics Flex 19.5 Fields
 -----------------------------------------------------------------------
 
--- Aggregate Trading Volume
+-- ***********************************************************************
+-- Aggregate Trading Volume: Indicates the aggregate of trading volume for transactions conducted on
+-- ToSTNeT.
+
 jpx_tseequities_indexstatistics_flex_v19_5.aggregate_trading_volume = {}
 
 -- Size: Aggregate Trading Volume
@@ -322,12 +339,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.aggregate_trading_volume.dissect = fu
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.aggregate_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_trading_volume, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregate Turnover
+-- ***********************************************************************
+-- Aggregate Turnover: Indicates the aggregate of turnovers for transactions conducted on the
+-- ToSTNeT.
+
 jpx_tseequities_indexstatistics_flex_v19_5.aggregate_turnover = {}
 
 -- Size: Aggregate Turnover
@@ -345,12 +365,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.aggregate_turnover.dissect = function
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.aggregate_turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_turnover, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Basket Transaction
+-- ***********************************************************************
+-- Basket Transaction: Indicates the total of trading volumes for basket transactions.
+
 jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction = {}
 
 -- Size: Basket Transaction
@@ -368,12 +390,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction.dissect = function
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction, range, value, display)
 
   return offset + length, value
 end
 
--- Basket Transaction Count
+-- ***********************************************************************
+-- Basket Transaction Count: Indicates the number of basket transactions.
+
 jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count = {}
 
 -- Size: Basket Transaction Count
@@ -391,12 +415,16 @@ jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count.dissect = fu
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction_count, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction_count, range, value, display)
 
   return offset + length, value
 end
 
--- Blank Issue Code
+-- ***********************************************************************
+-- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
+-- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
+-- skipped.
+
 jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code = {}
 
 -- Size: Blank Issue Code
@@ -414,12 +442,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.blank_issue_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.blank_issue_code, range, value, display)
 
   return offset + length, value
 end
 
--- CB Proper Name Code
+-- ***********************************************************************
+-- CB Proper Name Code: Proper Name Code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.cb_proper_name_code = {}
 
 -- Size: CB Proper Name Code
@@ -437,12 +467,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_proper_name_code.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.cb_proper_name_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_proper_name_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_proper_name_code, range, value, display)
 
   return offset + length, value
 end
 
--- CB Reserved Code
+-- ***********************************************************************
+-- CB Reserved Code: Reserved Code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code = {}
 
 -- Size: CB Reserved Code
@@ -476,12 +508,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code.dissect = function(b
   local value = jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_reserved_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_reserved_code, range, value, display)
 
   return offset + length, value
 end
 
--- CB Space
+-- ***********************************************************************
+-- CB Space: Space.
+
 jpx_tseequities_indexstatistics_flex_v19_5.cb_space = {}
 
 -- Size: CB Space
@@ -499,12 +533,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_space.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.cb_space.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_space, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_space, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Transaction
+-- ***********************************************************************
+-- Closing Price Transaction: Indicates the total of trading volumes for closing price transactions.
+
 jpx_tseequities_indexstatistics_flex_v19_5.closing_price_transaction = {}
 
 -- Size: Closing Price Transaction
@@ -522,12 +558,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.closing_price_transaction.dissect = f
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.closing_price_transaction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.closing_price_transaction, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.closing_price_transaction, range, value, display)
 
   return offset + length, value
 end
 
--- Comparison Type
+-- ***********************************************************************
+-- Comparison Type: Indicates comparison type.
+
 jpx_tseequities_indexstatistics_flex_v19_5.comparison_type = {}
 
 -- Size: Comparison Type
@@ -555,12 +593,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.comparison_type.dissect = function(bu
   local value = jpx_tseequities_indexstatistics_flex_v19_5.comparison_type.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.comparison_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.comparison_type, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.comparison_type, range, value, display)
 
   return offset + length, value
 end
 
--- Control Medium Classification
+-- ***********************************************************************
+-- Control Medium Classification: Medium Classification of a Control Message. Indicates details and
+-- other information.
+
 jpx_tseequities_indexstatistics_flex_v19_5.control_medium_classification = {}
 
 -- Size: Control Medium Classification
@@ -590,12 +631,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.control_medium_classification.dissect
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.control_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.control_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.control_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Current Price Value
+-- ***********************************************************************
+-- Current Price Value: Indicates the current price.
+
 jpx_tseequities_indexstatistics_flex_v19_5.current_price_value = {}
 
 -- Size: Current Price Value
@@ -621,13 +664,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Current Price Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -635,12 +678,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.dissect = functio
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, display)
 
   return offset + length, value
 end
 
--- Day On Day Comparison
+-- ***********************************************************************
+-- Day On Day Comparison: Indicates the change in the total market value (after adjustment) from the
+-- previous day.
+
 jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison = {}
 
 -- Size: Day On Day Comparison
@@ -666,13 +712,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -680,12 +726,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.dissect = funct
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, display)
 
   return offset + length, value
 end
 
--- Day On Day Comparison Rate
+-- ***********************************************************************
+-- Day On Day Comparison Rate: Indicates the change in the final yield from the previous day.
+
 jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate = {}
 
 -- Size: Day On Day Comparison Rate
@@ -711,13 +759,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -725,12 +773,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.dissect = 
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Direct Yield Average Value
+-- ***********************************************************************
+-- Direct Yield Average Value: Indicates the direct yield. The unit is 1/100%.
+
 jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value = {}
 
 -- Size: Direct Yield Average Value
@@ -756,13 +806,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Direct Yield Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -770,12 +820,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.dissect = 
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Divergence Average Value
+-- ***********************************************************************
+-- Divergence Average Value: Indicates the divergence average. The unit is 1/100%.
+
 jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value = {}
 
 -- Size: Divergence Average Value
@@ -801,13 +853,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Divergence Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -815,12 +867,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.dissect = fu
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Total Trading Volume Value
+-- ***********************************************************************
+-- Estimated Total Trading Volume Value: Indicates the estimated total trading volume for each issue
+-- classification.
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_value = {}
 
 -- Size: Estimated Total Trading Volume Value
@@ -838,12 +893,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_value.
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume_value, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Total Turnover Value
+-- ***********************************************************************
+-- Estimated Total Turnover Value: Indicates the estimated total turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_value = {}
 
 -- Size: Estimated Total Turnover Value
@@ -861,12 +918,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_value.dissec
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover_value, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: Exchange the information belongs to. This section is a space in Control Message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.exchange_code = {}
 
 -- Size: Exchange Code
@@ -906,12 +965,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.exchange_code.dissect = function(buff
   local value = jpx_tseequities_indexstatistics_flex_v19_5.exchange_code.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Flag
+-- ***********************************************************************
+-- Flag: Indicates the flag of the opening price.
+
 jpx_tseequities_indexstatistics_flex_v19_5.flag = {}
 
 -- Size: Flag
@@ -942,12 +1003,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.flag.dissect = function(buffer, offse
   local value = jpx_tseequities_indexstatistics_flex_v19_5.flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.flag, range, value, display)
 
   return offset + length, value
 end
 
--- Fourth Trading Volume/Turnover Unit Flag
+-- ***********************************************************************
+-- Fourth Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_flag = {}
 
 -- Size: Fourth Trading Volume/Turnover Unit Flag
@@ -1002,12 +1065,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_fl
   local value = jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.fourth_trading_volumeturnover_unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.fourth_trading_volumeturnover_unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Index Medium Classification
+-- ***********************************************************************
+-- Index Medium Classification: Medium Classification of a Index Message. Indicates details and
+-- other information.
+
 jpx_tseequities_indexstatistics_flex_v19_5.index_medium_classification = {}
 
 -- Size: Index Medium Classification
@@ -1029,12 +1095,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_medium_classification.dissect =
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.index_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Index Type
+-- ***********************************************************************
+-- Index Type: Indicates the type of index.
+
 jpx_tseequities_indexstatistics_flex_v19_5.index_type = {}
 
 -- Size: Index Type
@@ -1151,12 +1219,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_type.dissect = function(buffer,
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.index_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_type, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_type, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Indicates the opening price of the index. Unit used for computation: 1/100 (the
+-- second decimal places will be set)
+
 jpx_tseequities_indexstatistics_flex_v19_5.index_value = {}
 
 -- Size: Index Value
@@ -1182,13 +1253,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_value.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Index Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1196,12 +1267,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_value.dissect = function(buffer
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Code
+-- ***********************************************************************
+-- Industry Code: This tag will also be sent for industries without issues.
+
 jpx_tseequities_indexstatistics_flex_v19_5.industry_code = {}
 
 -- Size: Industry Code
@@ -1256,12 +1329,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.industry_code.dissect = function(buff
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.industry_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.industry_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.industry_code, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Basic Medium Classification
+-- ***********************************************************************
+-- Issue Basic Medium Classification: Medium Classification of a Issue Basic Message. Indicates
+-- details and other information.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_basic_medium_classification = {}
 
 -- Size: Issue Basic Medium Classification
@@ -1284,12 +1360,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_basic_medium_classification.dis
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_basic_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_basic_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_basic_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification Code
+-- ***********************************************************************
+-- Issue Classification Code: Indicates the issue classification code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_code = {}
 
 -- Size: Issue Classification Code
@@ -1317,12 +1395,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_code.dissect = f
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification Large Classification
+-- ***********************************************************************
+-- Issue Classification Large Classification: Large Classification of the Issue Classification Code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification = {}
 
 -- Size: Issue Classification Large Classification
@@ -1357,12 +1437,17 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classifica
     display = "Issue Classification Large Classification: No Value"
   end
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_large_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_large_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification Medium Classification
+-- ***********************************************************************
+-- Issue Classification Medium Classification: Medium Classification of the Issue Classification
+-- Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market
+-- (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW
+-- / 14 Exchangeable Bond.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classification = {}
 
 -- Size: Issue Classification Medium Classification
@@ -1390,12 +1475,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classific
     display = "Issue Classification Medium Classification: No Value"
   end
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Realtime Medium Classification
+-- ***********************************************************************
+-- Issue Realtime Medium Classification: Medium Classification of a Issue Realtime Message.
+-- Indicates details and other information.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_realtime_medium_classification = {}
 
 -- Size: Issue Realtime Medium Classification
@@ -1419,12 +1507,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_realtime_medium_classification.
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_realtime_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_realtime_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_realtime_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total Length: Control Code (DC1 and DC2) + Service Header Section + User Data
+-- Section (including DC3). Right-align the data, suppress space in the leading space.
+
 jpx_tseequities_indexstatistics_flex_v19_5.message_length = {}
 
 -- Size: Message Length
@@ -1444,25 +1535,27 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_length.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type Large Classification
+-- ***********************************************************************
+-- Message Type Large Classification: Large Classification indicates Message Type.
+
 jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification = {}
 
 -- Size: Message Type Large Classification
@@ -1491,12 +1584,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification.dis
   local value = jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_type_large_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_type_large_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Multicast Group Number
+-- ***********************************************************************
+-- Multicast Group Number: Multicast group number, set in the first to third byte of the Message
+-- Serial No.
+
 jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number = {}
 
 -- Size: Multicast Group Number
@@ -1516,25 +1612,27 @@ jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change
+-- ***********************************************************************
+-- Net Change: Indicates the net change.
+
 jpx_tseequities_indexstatistics_flex_v19_5.net_change = {}
 
 -- Size: Net Change
@@ -1560,13 +1658,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1574,12 +1672,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change.dissect = function(buffer,
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Distinction
+-- ***********************************************************************
+-- Net Change Distinction: Indicates the distinction between net change.
+
 jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction = {}
 
 -- Size: Net Change Distinction
@@ -1605,12 +1705,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction.dissect = func
   local value = jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_distinction, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_distinction, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Rate
+-- ***********************************************************************
+-- Net Change Rate: Indicates net change rate. The unit will be 1/100%.
+
 jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate = {}
 
 -- Size: Net Change Rate
@@ -1636,13 +1738,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1650,12 +1752,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.dissect = function(bu
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Issues
+-- ***********************************************************************
+-- Number Of Issues: Unit: issue
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues = {}
 
 -- Size: Number Of Issues
@@ -1673,12 +1777,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Listed Companies
+-- ***********************************************************************
+-- Number Of Listed Companies: Indicates the number of listed companies. Unit: company
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_companies = {}
 
 -- Size: Number Of Listed Companies
@@ -1696,12 +1802,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_companies.dissect = 
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_companies.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_listed_companies, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_listed_companies, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Listed Issues
+-- ***********************************************************************
+-- Number Of Listed Issues: Indicates the number of listed issues. Unit: issue
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_issues = {}
 
 -- Size: Number Of Listed Issues
@@ -1719,12 +1827,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_issues.dissect = fun
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_issues.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_listed_issues, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_listed_issues, range, value, display)
 
   return offset + length, value
 end
 
--- Other Classification Code
+-- ***********************************************************************
+-- Other Classification Code: Identifies the classifications that are not included in the issue
+-- classification codes.
+
 jpx_tseequities_indexstatistics_flex_v19_5.other_classification_code = {}
 
 -- Size: Other Classification Code
@@ -1752,12 +1863,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_classification_code.dissect = f
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.other_classification_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Other Classification Flag
+-- ***********************************************************************
+-- Other Classification Flag: Identifies the classifications that are not included in the issue
+-- classification codes.
+
 jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag = {}
 
 -- Size: Other Classification Flag
@@ -1791,12 +1905,16 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag.dissect = f
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Other Medium Classification
+-- ***********************************************************************
+-- Other Medium Classification: Medium Classification of a Message Type whose Large Classification
+-- 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than
+-- skipped.
+
 jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification = {}
 
 -- Size: Other Medium Classification
@@ -1814,12 +1932,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification.dissect =
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Output Time
+-- ***********************************************************************
+-- Output Time: Indicates the time of computation.
+
 jpx_tseequities_indexstatistics_flex_v19_5.output_time = {}
 
 -- Size: Output Time
@@ -1848,12 +1968,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.output_time.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.output_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.output_time, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.output_time, range, value, display)
 
   return offset + length, value
 end
 
--- Parity Average Value
+-- ***********************************************************************
+-- Parity Average Value: Indicates the parity average. The unit used for the computation is 1/100
+-- points.
+
 jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value = {}
 
 -- Size: Parity Average Value
@@ -1879,13 +2002,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Parity Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1893,12 +2016,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.dissect = functi
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Rank
+-- ***********************************************************************
+-- Rank: Indicates the rank.
+
 jpx_tseequities_indexstatistics_flex_v19_5.rank = {}
 
 -- Size: Rank
@@ -1916,12 +2041,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.rank.dissect = function(buffer, offse
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.rank.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.rank, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.rank, range, value, display)
 
   return offset + length, value
 end
 
--- Ranked Issue Code
+-- ***********************************************************************
+-- Ranked Issue Code: Indicates the issue code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.ranked_issue_code = {}
 
 -- Size: Ranked Issue Code
@@ -1939,12 +2066,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranked_issue_code.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.ranked_issue_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranked_issue_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranked_issue_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ratio
+-- ***********************************************************************
+-- Ratio: Unit: 1/100%
+
 jpx_tseequities_indexstatistics_flex_v19_5.ratio = {}
 
 -- Size: Ratio
@@ -1970,13 +2099,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.ratio.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1984,12 +2113,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.ratio.dissect = function(buffer, offs
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This item is reserved for future use.
+
 jpx_tseequities_indexstatistics_flex_v19_5.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2010,12 +2141,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.reserved_1.dissect = function(buffer,
   local value = jpx_tseequities_indexstatistics_flex_v19_5.reserved_1.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: This item is reserved.
+
 jpx_tseequities_indexstatistics_flex_v19_5.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2033,12 +2166,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.reserved_2.dissect = function(buffer,
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Second Sign
+-- ***********************************************************************
+-- Second Sign: Indicates the sign of Day-on-day comparison.
+
 jpx_tseequities_indexstatistics_flex_v19_5.second_sign = {}
 
 -- Size: Second Sign
@@ -2069,12 +2204,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_sign.dissect = function(buffer
   local value = jpx_tseequities_indexstatistics_flex_v19_5.second_sign.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.second_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_sign, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Second Trading Volume/Turnover Unit Flag
+-- ***********************************************************************
+-- Second Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_flag = {}
 
 -- Size: Second Trading Volume/Turnover Unit Flag
@@ -2129,12 +2266,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_fl
   local value = jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_trading_volumeturnover_unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_trading_volumeturnover_unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Second Unit Flag
+-- ***********************************************************************
+-- Second Unit Flag: Indicates that this is the unit flag.
+
 jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag = {}
 
 -- Size: Second Unit Flag
@@ -2174,12 +2313,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag.dissect = function(b
   local value = jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.second_unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Separation Between Service Header And Data Section
+-- ***********************************************************************
+-- Separation Between Service Header And Data Section: Control Code DC2 (0x12), Separation between
+-- Service Header and Data Section
+
 jpx_tseequities_indexstatistics_flex_v19_5.separation_between_service_header_and_data_section = {}
 
 -- Size: Separation Between Service Header And Data Section
@@ -2200,12 +2342,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.separation_between_service_header_and
   local value = jpx_tseequities_indexstatistics_flex_v19_5.separation_between_service_header_and_data_section.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.separation_between_service_header_and_data_section.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.separation_between_service_header_and_data_section, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.separation_between_service_header_and_data_section, range, value, display)
 
   return offset + length, value
 end
 
--- Separation Of Tag
+-- ***********************************************************************
+-- Separation Of Tag: Control Code DC3 (0x13) between tags, or DC1 (0x11) on the tag that ends the
+-- message
+
 jpx_tseequities_indexstatistics_flex_v19_5.separation_of_tag = {}
 
 -- Size: Separation Of Tag
@@ -2231,12 +2376,16 @@ jpx_tseequities_indexstatistics_flex_v19_5.separation_of_tag.dissect = function(
   local value = jpx_tseequities_indexstatistics_flex_v19_5.separation_of_tag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.separation_of_tag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.separation_of_tag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.separation_of_tag, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Numbered in sequence, beginning with 00000001. Space is set in the case of
+-- Backup Information, All-Day Information or Issue Basic Information, and the requested serial
+-- number which was used for the UDP message is set in Retransmission.
+
 jpx_tseequities_indexstatistics_flex_v19_5.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2256,25 +2405,29 @@ jpx_tseequities_indexstatistics_flex_v19_5.sequence_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Distinction
+-- ***********************************************************************
+-- Session Distinction: Indicates the session in which the new information is generated. Set in
+-- Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message,
+-- Statistics Message and Control Message, spaces is set.
+
 jpx_tseequities_indexstatistics_flex_v19_5.session_distinction = {}
 
 -- Size: Session Distinction
@@ -2305,12 +2458,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.session_distinction.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.session_distinction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.session_distinction, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.session_distinction, range, value, display)
 
   return offset + length, value
 end
 
--- Sign
+-- ***********************************************************************
+-- Sign: Indicates the sign of Day-on-day comparison.
+
 jpx_tseequities_indexstatistics_flex_v19_5.sign = {}
 
 -- Size: Sign
@@ -2341,12 +2496,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.sign.dissect = function(buffer, offse
   local value = jpx_tseequities_indexstatistics_flex_v19_5.sign.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sign, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sign, range, value, display)
 
   return offset + length, value
 end
 
--- Simple Average Value
+-- ***********************************************************************
+-- Simple Average Value: Indicates the simple average. The unit used for the computation is 1/100
+-- yen (i.e., sen).
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value = {}
 
 -- Size: Simple Average Value
@@ -2372,13 +2530,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2386,12 +2544,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.dissect = functi
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Simple Stock Price Average Value
+-- ***********************************************************************
+-- Simple Stock Price Average Value: Indicates the simple stock price average. The unit used for the
+-- computation is 1/100 yen (i.e., sen).
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value = {}
 
 -- Size: Simple Stock Price Average Value
@@ -2417,13 +2578,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.diss
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Stock Price Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2431,12 +2592,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.diss
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Simple Yield Value
+-- ***********************************************************************
+-- Simple Yield Value: Indicates the simple yield. Unit: 1/100%
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value = {}
 
 -- Size: Simple Yield Value
@@ -2462,13 +2625,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2476,12 +2639,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.dissect = function
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, display)
 
   return offset + length, value
 end
 
--- Single Issue Transaction
+-- ***********************************************************************
+-- Single Issue Transaction: Indicates the total of trading volumes for single-issue transactions.
+
 jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction = {}
 
 -- Size: Single Issue Transaction
@@ -2499,12 +2664,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction.dissect = fu
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.single_issue_transaction, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.single_issue_transaction, range, value, display)
 
   return offset + length, value
 end
 
--- Single Issue Transaction Count
+-- ***********************************************************************
+-- Single Issue Transaction Count: Indicates the number of single-issue transactions. Unit:
+-- transaction
+
 jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction_count = {}
 
 -- Size: Single Issue Transaction Count
@@ -2522,12 +2690,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction_count.dissec
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.single_issue_transaction_count, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.single_issue_transaction_count, range, value, display)
 
   return offset + length, value
 end
 
--- Sq Type
+-- ***********************************************************************
+-- Sq Type: Indicates the type of S.Q.
+
 jpx_tseequities_indexstatistics_flex_v19_5.sq_type = {}
 
 -- Size: Sq Type
@@ -2555,12 +2725,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.sq_type.dissect = function(buffer, of
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.sq_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sq_type, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sq_type, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: Control Code DC1 (0x11), Start of a message
+
 jpx_tseequities_indexstatistics_flex_v19_5.start_of_message = {}
 
 -- Size: Start Of Message
@@ -2581,12 +2753,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.start_of_message.dissect = function(b
   local value = jpx_tseequities_indexstatistics_flex_v19_5.start_of_message.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Startend Flag
+-- ***********************************************************************
+-- Startend Flag: Indicates the flag for identifying the distinction between start and end.
+
 jpx_tseequities_indexstatistics_flex_v19_5.startend_flag = {}
 
 -- Size: Startend Flag
@@ -2617,12 +2791,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.startend_flag.dissect = function(buff
   local value = jpx_tseequities_indexstatistics_flex_v19_5.startend_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.startend_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.startend_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.startend_flag, range, value, display)
 
   return offset + length, value
 end
 
--- State Sign
+-- ***********************************************************************
+-- State Sign: Indicates the state of the current price.
+
 jpx_tseequities_indexstatistics_flex_v19_5.state_sign = {}
 
 -- Size: State Sign
@@ -2659,12 +2835,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.state_sign.dissect = function(buffer,
   local value = jpx_tseequities_indexstatistics_flex_v19_5.state_sign.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.state_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.state_sign, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.state_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Statistics Medium Classification
+-- ***********************************************************************
+-- Statistics Medium Classification: Medium Classification of a Statistics Message. Indicates
+-- details and other information.
+
 jpx_tseequities_indexstatistics_flex_v19_5.statistics_medium_classification = {}
 
 -- Size: Statistics Medium Classification
@@ -2686,12 +2865,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.statistics_medium_classification.diss
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.statistics_medium_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.statistics_medium_classification, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.statistics_medium_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Proper Name Code
+-- ***********************************************************************
+-- Stock Proper Name Code: Proper Name Code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.stock_proper_name_code = {}
 
 -- Size: Stock Proper Name Code
@@ -2709,12 +2890,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_proper_name_code.dissect = func
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.stock_proper_name_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_proper_name_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_proper_name_code, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Reserved Code
+-- ***********************************************************************
+-- Stock Reserved Code: Reserved Code. Space is set on the reserved code of a Mother Stock.
+
 jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code = {}
 
 -- Size: Stock Reserved Code
@@ -2735,12 +2918,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code.dissect = functio
   local value = jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_reserved_code, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_reserved_code, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Space
+-- ***********************************************************************
+-- Stock Space: Space.
+
 jpx_tseequities_indexstatistics_flex_v19_5.stock_space = {}
 
 -- Size: Stock Space
@@ -2758,12 +2943,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_space.dissect = function(buffer
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.stock_space.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_space, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_space, range, value, display)
 
   return offset + length, value
 end
 
--- Tag ID
+-- ***********************************************************************
+-- Tag ID: Tag ID is numbered using 1 to 9 and A to Z. Different tags are used for different
+-- information classifications.
+
 jpx_tseequities_indexstatistics_flex_v19_5.tag_id = {}
 
 -- Size: Tag ID
@@ -2803,12 +2991,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.tag_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.tag_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tag_id, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tag_id, range, value, display)
 
   return offset + length, value
 end
 
--- Test Mode Flag
+-- ***********************************************************************
+-- Test Mode Flag: Indicates the flag for identifying the distinction between real and test
+-- operation.
+
 jpx_tseequities_indexstatistics_flex_v19_5.test_mode_flag = {}
 
 -- Size: Test Mode Flag
@@ -2834,12 +3025,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.test_mode_flag.dissect = function(buf
   local value = jpx_tseequities_indexstatistics_flex_v19_5.test_mode_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.test_mode_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.test_mode_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.test_mode_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Third Trading Volume/Turnover Unit Flag
+-- ***********************************************************************
+-- Third Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_flag = {}
 
 -- Size: Third Trading Volume/Turnover Unit Flag
@@ -2894,12 +3087,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_fla
   local value = jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.third_trading_volumeturnover_unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.third_trading_volumeturnover_unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Time C 6 Hhmm
+-- ***********************************************************************
+-- Time C 6 Hhmm: Indicates the time of computation.
+
 jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm = {}
 
 -- Size: Time C 6 Hhmm
@@ -2933,12 +3128,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm.dissect = function(buff
     display = "Time C 6 Hhmm: No Value"
   end
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_c_6_hhmm, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_c_6_hhmm, range, value, display)
 
   return offset + length, value
 end
 
--- Time C 6 Hhmmss
+-- ***********************************************************************
+-- Time C 6 Hhmmss: Indicates the time at which the opening price was computed.
+
 jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmmss = {}
 
 -- Size: Time C 6 Hhmmss
@@ -2960,12 +3157,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmmss.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmmss.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_c_6_hhmmss, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_c_6_hhmmss, range, value, display)
 
   return offset + length, value
 end
 
--- Time Symbol
+-- ***********************************************************************
+-- Time Symbol: Time Symbol.
+
 jpx_tseequities_indexstatistics_flex_v19_5.time_symbol = {}
 
 -- Size: Time Symbol
@@ -2983,12 +3182,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_symbol.dissect = function(buffer
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.time_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_symbol, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Total Market Value Amount
+-- ***********************************************************************
+-- Total Market Value Amount: Indicates the total market value. The unit used for the computation is
+-- 1 million yen.
+
 jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount = {}
 
 -- Size: Total Market Value Amount
@@ -3014,13 +3216,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Total Market Value Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -3028,12 +3230,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.dissect = f
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume Turnover Unit Flag
+-- ***********************************************************************
+-- Trading Volume Turnover Unit Flag: Indicates the unit of the turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag = {}
 
 -- Size: Trading Volume Turnover Unit Flag
@@ -3088,12 +3292,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag.dis
   local value = jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume_turnover_unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume_turnover_unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume Value
+-- ***********************************************************************
+-- Trading Volume Value: Indicates the trading volume.
+
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_value = {}
 
 -- Size: Trading Volume Value
@@ -3111,12 +3317,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_value.dissect = functi
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume_value, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover Value
+-- ***********************************************************************
+-- Turnover Value: Indicates the turnover.
+
 jpx_tseequities_indexstatistics_flex_v19_5.turnover_value = {}
 
 -- Size: Turnover Value
@@ -3134,12 +3342,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.turnover_value.dissect = function(buf
   local value = trim_left_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.turnover_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.turnover_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.turnover_value, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Flag
+-- ***********************************************************************
+-- Unit Flag: Indicates that this is the unit flag.
+
 jpx_tseequities_indexstatistics_flex_v19_5.unit_flag = {}
 
 -- Size: Unit Flag
@@ -3179,12 +3389,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.unit_flag.dissect = function(buffer, 
   local value = jpx_tseequities_indexstatistics_flex_v19_5.unit_flag.parse(range)
   local display = jpx_tseequities_indexstatistics_flex_v19_5.unit_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.unit_flag, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.unit_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap By Market Value
+-- ***********************************************************************
+-- Vwap By Market Value: Indicates the VWAP by market. Unit used for computation: 1/100 yen
+
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value = {}
 
 -- Size: Vwap By Market Value
@@ -3210,13 +3422,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Vwap By Market Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -3224,12 +3436,15 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.dissect = functi
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, display)
 
   return offset + length, value
 end
 
--- Weighted Stock Price Average Value
+-- ***********************************************************************
+-- Weighted Stock Price Average Value: Indicates the weighted stock price average. The unit used for
+-- the computation is 1/100 yen (i.e., sen).
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value = {}
 
 -- Size: Weighted Stock Price Average Value
@@ -3255,13 +3470,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Stock Price Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -3269,12 +3484,14 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.di
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, display)
 
   return offset + length, value
 end
 
--- Weighted Yield Value
+-- ***********************************************************************
+-- Weighted Yield Value: Indicates the weighted yield. Unit: 1/100%
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value = {}
 
 -- Size: Weighted Yield Value
@@ -3300,13 +3517,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: No Value")
+    tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: Not Applicable")
+    local item = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: Not Applicable")
     item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -3314,7 +3531,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.dissect = functi
 
   local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, display)
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, display)
 
   return offset + length, value
 end
@@ -3324,7 +3541,11 @@ end
 -- Dissect Jpx TseEquities IndexStatistics Flex 19.5
 -----------------------------------------------------------------------
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: In this tag, the test mode flag and the start/end flag that are used in a
+-- control message will be set. This tag will be edited into a control message (communication
+-- control and health check control) for output.
+
 jpx_tseequities_indexstatistics_flex_v19_5.control_message = {}
 
 -- Size: Control Message
@@ -3362,12 +3583,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.control_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.control_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3376,7 +3597,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.control_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Index
+
 jpx_tseequities_indexstatistics_flex_v19_5.index = {}
 
 -- Size: Index
@@ -3414,12 +3637,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.index.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.index.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.index.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3428,7 +3651,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.index.dissect = function(buffer, offs
   end
 end
 
--- Special Quotation Message
+-- ***********************************************************************
+-- Special Quotation Message: In this tag, special quotation (S.Q.) information will be set. This
+-- data appears as part of index data.
+
 jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message = {}
 
 -- Size: Special Quotation Message
@@ -3466,12 +3692,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.special_quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.special_quotation_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3480,7 +3706,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message.dissect = f
   end
 end
 
--- Index Day On Day Comparison
+-- ***********************************************************************
+-- Index Day On Day Comparison: Index Day-on-day comparison
+
 jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison = {}
 
 -- Size: Index Day On Day Comparison
@@ -3522,12 +3750,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_day_on_day_comparison, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_day_on_day_comparison, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3536,7 +3764,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Current Price
+
 jpx_tseequities_indexstatistics_flex_v19_5.current_price = {}
 
 -- Size: Current Price
@@ -3578,12 +3808,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.current_price.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.current_price.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.current_price.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3592,7 +3822,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Lowest
+
 jpx_tseequities_indexstatistics_flex_v19_5.lowest = {}
 
 -- Size: Lowest
@@ -3634,12 +3866,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.lowest.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.lowest, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.lowest, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.lowest.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.lowest.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3648,7 +3880,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.lowest.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Highest
+
 jpx_tseequities_indexstatistics_flex_v19_5.highest = {}
 
 -- Size: Highest
@@ -3690,12 +3924,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.highest.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.highest, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.highest, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.highest.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.highest.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3704,7 +3938,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.highest.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Open
+
 jpx_tseequities_indexstatistics_flex_v19_5.open = {}
 
 -- Size: Open
@@ -3746,12 +3982,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.open.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.open, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.open, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.open.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.open.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3760,7 +3996,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.open.dissect = function(buffer, offse
   end
 end
 
--- Index Open High Low And Closing Prices Message
+-- ***********************************************************************
+-- Index Open High Low And Closing Prices Message: In this tag, index information will be set. This
+-- data is appeared as one of index data.
+
 jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_prices_message = {}
 
 -- Size: Index Open High Low And Closing Prices Message
@@ -3810,12 +4049,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_prices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_open_high_low_and_closing_prices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_open_high_low_and_closing_prices_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_prices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_prices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3824,7 +4063,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_price
   end
 end
 
+-- ***********************************************************************
 -- Number Of Transactions
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions = {}
 
 -- Size: Number Of Transactions
@@ -3854,12 +4095,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_transactions, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_transactions, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3868,7 +4109,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Turnover
+
 jpx_tseequities_indexstatistics_flex_v19_5.turnover = {}
 
 -- Size: Turnover
@@ -3922,12 +4165,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.turnover.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.turnover, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.turnover, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.turnover.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.turnover.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3936,7 +4179,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.turnover.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Trading Volume
+
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume = {}
 
 -- Size: Trading Volume
@@ -3990,12 +4235,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.trading_volume, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.trading_volume.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.trading_volume.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4004,7 +4249,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume.dissect = function(buf
   end
 end
 
--- ToSTNeT Statistics Message
+-- ***********************************************************************
+-- ToSTNeT Statistics Message: In this tag, the quantities traded on the ToSTNeT and other
+-- information will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message = {}
 
 -- Size: ToSTNeT Statistics Message
@@ -4050,12 +4298,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tostnet_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tostnet_statistics_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4064,7 +4312,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Top Rank By Net Change Rate
+
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate = {}
 
 -- Size: Top Rank By Net Change Rate
@@ -4090,8 +4340,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.fields = 
 
   -- Implicit Top Rank By Net Change Rate Index
   if top_rank_by_net_change_rate_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_rate_index, top_rank_by_net_change_rate_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_rate_index, top_rank_by_net_change_rate_index)
+    tree.set_generated(iteration)
   end
 
   -- Rank: C
@@ -4128,12 +4378,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.dissect = function(buffer, offset, packet, parent, top_rank_by_net_change_rate_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_rate, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_rate, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.fields(buffer, offset, packet, parent, top_rank_by_net_change_rate_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4142,7 +4392,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.dissect =
   end
 end
 
--- Ranking By Net Change Rate Message
+-- ***********************************************************************
+-- Ranking By Net Change Rate Message: In this tag, information concerning top 30 issues in net
+-- change rate for each market (issue classification) will be set. This data appears as part of a
+-- statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message = {}
 
 -- Size: Ranking By Net Change Rate Message
@@ -4186,12 +4440,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_net_change_rate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_net_change_rate_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4200,7 +4454,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message.di
   end
 end
 
+-- ***********************************************************************
 -- Top Rank By Net Change
+
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change = {}
 
 -- Size: Top Rank By Net Change
@@ -4227,8 +4483,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.fields = funct
 
   -- Implicit Top Rank By Net Change Index
   if top_rank_by_net_change_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_index, top_rank_by_net_change_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_index, top_rank_by_net_change_index)
+    tree.set_generated(iteration)
   end
 
   -- Rank: C
@@ -4268,12 +4524,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.dissect = function(buffer, offset, packet, parent, top_rank_by_net_change_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.fields(buffer, offset, packet, parent, top_rank_by_net_change_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4282,7 +4538,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.dissect = func
   end
 end
 
--- Ranking By Net Change Message
+-- ***********************************************************************
+-- Ranking By Net Change Message: In this tag, information concerning top 30 issues by net change
+-- for each market (issue classification) will be set. This data appears as part of a statistics
+-- message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message = {}
 
 -- Size: Ranking By Net Change Message
@@ -4326,12 +4586,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_net_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_net_change_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4340,7 +4600,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Top Rank By Turnover
+
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover = {}
 
 -- Size: Top Rank By Turnover
@@ -4362,8 +4624,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.fields = functio
 
   -- Implicit Top Rank By Turnover Index
   if top_rank_by_turnover_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_turnover_index, top_rank_by_turnover_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_turnover_index, top_rank_by_turnover_index)
+    tree.set_generated(iteration)
   end
 
   -- Rank: C
@@ -4388,12 +4650,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.dissect = function(buffer, offset, packet, parent, top_rank_by_turnover_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_turnover, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_turnover, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.fields(buffer, offset, packet, parent, top_rank_by_turnover_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4402,7 +4664,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.dissect = functi
   end
 end
 
--- Ranking By Turnover Message
+-- ***********************************************************************
+-- Ranking By Turnover Message: In this tag, information concerning top 30 issues by turnover for
+-- each market (issue classification) will be set. This data appears as part of a statistics
+-- message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message = {}
 
 -- Size: Ranking By Turnover Message
@@ -4442,12 +4708,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_turnover_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_turnover_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4456,7 +4722,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Top Rank By Trading Volume
+
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume = {}
 
 -- Size: Top Rank By Trading Volume
@@ -4478,8 +4746,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.fields = f
 
   -- Implicit Top Rank By Trading Volume Index
   if top_rank_by_trading_volume_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_trading_volume_index, top_rank_by_trading_volume_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_trading_volume_index, top_rank_by_trading_volume_index)
+    tree.set_generated(iteration)
   end
 
   -- Rank: C
@@ -4504,12 +4772,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.dissect = function(buffer, offset, packet, parent, top_rank_by_trading_volume_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_trading_volume, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_trading_volume, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.fields(buffer, offset, packet, parent, top_rank_by_trading_volume_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4518,7 +4786,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.dissect = 
   end
 end
 
--- Ranking By Trading Volume Message
+-- ***********************************************************************
+-- Ranking By Trading Volume Message: In this tag, information concerning top 30 issues by trading
+-- volume for each market (issue classification) will be set. This data appears as part of a
+-- statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message = {}
 
 -- Size: Ranking By Trading Volume Message
@@ -4558,12 +4830,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_trading_volume_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ranking_by_trading_volume_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4572,7 +4844,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Vwap By Market
+
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market = {}
 
 -- Size: Vwap By Market
@@ -4622,12 +4896,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4636,7 +4910,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market.dissect = function(buf
   end
 end
 
--- Vwap By Market Message
+-- ***********************************************************************
+-- Vwap By Market Message: In this tag, volume weighted average price (VWAP) information for each
+-- market (issue classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message = {}
 
 -- Size: Vwap By Market Message
@@ -4674,12 +4951,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4688,7 +4965,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Estimated Total Turnover
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover = {}
 
 -- Size: Estimated Total Turnover
@@ -4722,12 +5001,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4736,7 +5015,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover.dissect = fu
   end
 end
 
--- Estimated Total Turnover Message
+-- ***********************************************************************
+-- Estimated Total Turnover Message: In this tag, estimated total turnover information for each
+-- market (issue classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message = {}
 
 -- Size: Estimated Total Turnover Message
@@ -4778,12 +5060,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_turnover_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4792,7 +5074,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Estimated Total Trading Volume
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume = {}
 
 -- Size: Estimated Total Trading Volume
@@ -4822,12 +5106,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4836,7 +5120,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume.dissec
   end
 end
 
--- Estimated Total Trading Volume Message
+-- ***********************************************************************
+-- Estimated Total Trading Volume Message: In this tag, estimated total trading volume information
+-- for each market (issue classification) will be set. This data appears as part of a statistics
+-- message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_message = {}
 
 -- Size: Estimated Total Trading Volume Message
@@ -4878,12 +5166,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.estimated_total_trading_volume_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4892,7 +5180,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_messag
   end
 end
 
+-- ***********************************************************************
 -- Number Of Inactive Issues
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues = {}
 
 -- Size: Number Of Inactive Issues
@@ -4922,12 +5212,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_inactive_issues, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_inactive_issues, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4936,7 +5226,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Number Of Issues With No Comparison
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison = {}
 
 -- Size: Number Of Issues With No Comparison
@@ -4966,12 +5258,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues_with_no_comparison, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues_with_no_comparison, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4980,7 +5272,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison.d
   end
 end
 
+-- ***********************************************************************
 -- Number Of Issues With No Change
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change = {}
 
 -- Size: Number Of Issues With No Change
@@ -5010,12 +5304,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues_with_no_change, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_issues_with_no_change, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5024,7 +5318,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change.disse
   end
 end
 
+-- ***********************************************************************
 -- Number Of Decliners
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners = {}
 
 -- Size: Number Of Decliners
@@ -5054,12 +5350,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_decliners, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_decliners, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5068,7 +5364,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Number Of Gainers
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers = {}
 
 -- Size: Number Of Gainers
@@ -5098,12 +5396,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_gainers, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_gainers, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5112,7 +5410,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Number Of Active Issues
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues = {}
 
 -- Size: Number Of Active Issues
@@ -5142,12 +5442,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_active_issues, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_active_issues, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5156,7 +5456,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues.dissect = fun
   end
 end
 
--- Number Of Gainers Decliners Message
+-- ***********************************************************************
+-- Number Of Gainers Decliners Message: In this tag, number of listed issues and number of
+-- gainers/decliners information by market (issue classification) will be set. This data appears as
+-- part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message = {}
 
 -- Size: Number Of Gainers Decliners Message
@@ -5222,12 +5526,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_gainers_decliners_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_gainers_decliners_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5236,7 +5540,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message.d
   end
 end
 
+-- ***********************************************************************
 -- Direct Yield Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average = {}
 
 -- Size: Direct Yield Average
@@ -5266,12 +5572,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5280,7 +5586,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Parity Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.parity_average = {}
 
 -- Size: Parity Average
@@ -5314,12 +5622,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.parity_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.parity_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.parity_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5328,7 +5636,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Divergence Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.divergence_average = {}
 
 -- Size: Divergence Average
@@ -5358,12 +5668,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.divergence_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.divergence_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.divergence_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5372,7 +5682,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Simple Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_average = {}
 
 -- Size: Simple Average
@@ -5406,12 +5718,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5420,7 +5732,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Parity Less Than 100
+
 jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100 = {}
 
 -- Size: Parity Less Than 100
@@ -5458,12 +5772,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_less_than_100, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_less_than_100, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5472,7 +5786,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Parity 100 Or Higher
+
 jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher = {}
 
 -- Size: Parity 100 Or Higher
@@ -5510,12 +5826,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_100_or_higher, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_100_or_higher, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5524,7 +5840,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Overall Direct Yield Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average = {}
 
 -- Size: Overall Direct Yield Average
@@ -5562,12 +5880,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_direct_yield_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_direct_yield_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5576,7 +5894,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Overall Parity Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average = {}
 
 -- Size: Overall Parity Average
@@ -5622,12 +5942,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_parity_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_parity_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5636,7 +5956,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Overall Divergence Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average = {}
 
 -- Size: Overall Divergence Average
@@ -5674,12 +5996,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_divergence_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_divergence_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5688,7 +6010,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Overall Simple Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average = {}
 
 -- Size: Overall Simple Average
@@ -5734,12 +6058,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_simple_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall_simple_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5748,7 +6072,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Overall
+
 jpx_tseequities_indexstatistics_flex_v19_5.overall = {}
 
 -- Size: Overall
@@ -5786,12 +6112,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.overall.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.overall.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.overall.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5800,7 +6126,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall.dissect = function(buffer, of
   end
 end
 
--- Japanese Yen Cb Indicator Message
+-- ***********************************************************************
+-- Japanese Yen Cb Indicator Message: In this tag, CB indicator (overall, parity 100 or higher, and
+-- parity less than 100) information will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message = {}
 
 -- Size: Japanese Yen Cb Indicator Message
@@ -5842,12 +6171,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.japanese_yen_cb_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.japanese_yen_cb_indicator_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5856,7 +6185,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message.dis
   end
 end
 
--- Stock Price Average Day On Day Comparison
+-- ***********************************************************************
+-- Stock Price Average Day On Day Comparison: Stock price average Day-on-day comparison
+
 jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_comparison = {}
 
 -- Size: Stock Price Average Day On Day Comparison
@@ -5890,12 +6221,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_comparison.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_price_average_day_on_day_comparison, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_price_average_day_on_day_comparison, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_comparison.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_comparison.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5904,7 +6235,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_compar
   end
 end
 
+-- ***********************************************************************
 -- Simple Stock Price Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average = {}
 
 -- Size: Simple Stock Price Average
@@ -5938,12 +6271,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5952,7 +6285,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average.dissect = 
   end
 end
 
--- Simple Stock Price Average By Industry Message
+-- ***********************************************************************
+-- Simple Stock Price Average By Industry Message: In this tag, simple stock price average
+-- information by industry classification will be set. This data appears as part of a statistics
+-- message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industry_message = {}
 
 -- Size: Simple Stock Price Average By Industry Message
@@ -5994,12 +6331,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_by_industry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_by_industry_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6008,7 +6345,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industr
   end
 end
 
+-- ***********************************************************************
 -- Weighted Stock Price Average
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average = {}
 
 -- Size: Weighted Stock Price Average
@@ -6042,12 +6381,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6056,7 +6395,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average.dissect 
   end
 end
 
--- Weighted Stock Price Average Message
+-- ***********************************************************************
+-- Weighted Stock Price Average Message: In this tag, weighted stock price average information for
+-- each market (issue classification) will be set. This data appears as part of a statistics
+-- message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message = {}
 
 -- Size: Weighted Stock Price Average Message
@@ -6098,12 +6441,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6112,7 +6455,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message.
   end
 end
 
--- Simple Stock Price Average Message
+-- ***********************************************************************
+-- Simple Stock Price Average Message: In this tag, simple stock price average information for each
+-- market (issue classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message = {}
 
 -- Size: Simple Stock Price Average Message
@@ -6154,12 +6500,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6168,7 +6514,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message.di
   end
 end
 
--- Yield Day On Day Comparison
+-- ***********************************************************************
+-- Yield Day On Day Comparison: Yield Day-on-day comparison
+
 jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison = {}
 
 -- Size: Yield Day On Day Comparison
@@ -6198,12 +6546,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.yield_day_on_day_comparison, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.yield_day_on_day_comparison, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6212,7 +6560,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Weighted Yield
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield = {}
 
 -- Size: Weighted Yield
@@ -6242,12 +6592,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6256,7 +6606,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield.dissect = function(buf
   end
 end
 
--- Weighted Yield Message
+-- ***********************************************************************
+-- Weighted Yield Message: In this tag, weighted yield information for each market (issue
+-- classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message = {}
 
 -- Size: Weighted Yield Message
@@ -6298,12 +6651,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6312,7 +6665,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Simple Yield
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield = {}
 
 -- Size: Simple Yield
@@ -6342,12 +6697,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6356,7 +6711,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield.dissect = function(buffe
   end
 end
 
--- Simple Yield Message
+-- ***********************************************************************
+-- Simple Yield Message: In this tag, simple yield information for each market (issue
+-- classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message = {}
 
 -- Size: Simple Yield Message
@@ -6398,12 +6756,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6412,7 +6770,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message.dissect = functi
   end
 end
 
--- Market Value Day On Day Comparison
+-- ***********************************************************************
+-- Market Value Day On Day Comparison: Market value Day-on-day comparison
+
 jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison = {}
 
 -- Size: Market Value Day On Day Comparison
@@ -6446,12 +6806,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.market_value_day_on_day_comparison, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.market_value_day_on_day_comparison, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6460,7 +6820,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison.di
   end
 end
 
+-- ***********************************************************************
 -- Total Market Value
+
 jpx_tseequities_indexstatistics_flex_v19_5.total_market_value = {}
 
 -- Size: Total Market Value
@@ -6490,12 +6852,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.total_market_value.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.total_market_value.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.total_market_value.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6504,7 +6866,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value.dissect = function
   end
 end
 
--- Market Value Message
+-- ***********************************************************************
+-- Market Value Message: In this tag, total market value information for each market (issue
+-- classification) will be set. This data appears as part of a statistics message.
+
 jpx_tseequities_indexstatistics_flex_v19_5.market_value_message = {}
 
 -- Size: Market Value Message
@@ -6546,12 +6911,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.market_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.market_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.market_value_message, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.market_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.market_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6560,7 +6925,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.market_value_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 jpx_tseequities_indexstatistics_flex_v19_5.payload = {}
 
 -- Dispatch: Payload
@@ -6596,7 +6963,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.payload.dissect = function(buffer, of
   return offset
 end
 
--- Tag Information
+-- ***********************************************************************
+-- Tag Information: One tag: its two character Tag ID, its data, and the control code that closes it
+-- (DC3 between tags, DC1 at the end of the message)
+
 jpx_tseequities_indexstatistics_flex_v19_5.tag_information = {}
 
 -- Calculate size of: Tag Information
@@ -6640,12 +7010,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.tag_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tag_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.tag_information, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.tag_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.tag_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6654,7 +7024,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.tag_information.dissect = function(bu
   end
 end
 
--- CB Issue Code
+-- ***********************************************************************
+-- CB Issue Code: Issue Code layout used when Issue Classification Large Classification is 02
+-- CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with
+-- right-align.
+
 jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code = {}
 
 -- Size: CB Issue Code
@@ -6692,12 +7066,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_issue_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_issue_code, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6706,7 +7080,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.dissect = function(buff
   end
 end
 
--- Stock Issue Code
+-- ***********************************************************************
+-- Stock Issue Code: Issue Code layout a. Stocks, used when Issue Classification Large
+-- Classification is 01 Stock-Related. FLEX Issue Code is set with right-align.
+
 jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code = {}
 
 -- Size: Stock Issue Code
@@ -6740,12 +7117,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_issue_code, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.stock_issue_code, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6754,7 +7131,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.dissect = function(b
   end
 end
 
--- Issue Code
+-- ***********************************************************************
+-- Issue Code: Indicates the issue code.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_code = {}
 
 -- Size: Issue Code
@@ -6777,7 +7156,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_code.dissect = function(buffer,
   return jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
 end
 
--- Issue Classification
+-- ***********************************************************************
+-- Issue Classification: Set in issue realtime message and issue basic message. In the case of
+-- Control, Index and Statistics Message, space is set.
+
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification = {}
 
 -- Size: Issue Classification
@@ -6807,12 +7189,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6821,7 +7203,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.dissect = functi
   end
 end
 
--- Message Type Medium Classification
+-- ***********************************************************************
+-- Message Type Medium Classification: Branch
+
 jpx_tseequities_indexstatistics_flex_v19_5.message_type_medium_classification = {}
 
 -- Size: Message Type Medium Classification
@@ -6847,7 +7231,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type_medium_classification.di
   return jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification.dissect(buffer, offset, packet, parent)
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Large Classification indicates Message Type, and Medium Classification indicates
+-- details and other information
+
 jpx_tseequities_indexstatistics_flex_v19_5.message_type = {}
 
 -- Size: Message Type
@@ -6877,12 +7264,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.message_type.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_type, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_type, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.message_type.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.message_type.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6891,7 +7278,10 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type.dissect = function(buffe
   end
 end
 
--- Message Serial No
+-- ***********************************************************************
+-- Message Serial No: Numbered from 1 on each Multicast Group, with the multicast group number in
+-- the first to third byte
+
 jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no = {}
 
 -- Size: Message Serial No
@@ -6921,12 +7311,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_serial_no, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_serial_no, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6935,7 +7325,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no.dissect = function(
   end
 end
 
--- Service Header
+-- ***********************************************************************
+-- Service Header: Jpx Flex 39 byte service header, common to all message types
+
 jpx_tseequities_indexstatistics_flex_v19_5.service_header = {}
 
 -- Size: Service Header
@@ -6988,12 +7380,12 @@ end
 jpx_tseequities_indexstatistics_flex_v19_5.service_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.service_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.service_header, buffer(offset, 0))
     local index = jpx_tseequities_indexstatistics_flex_v19_5.service_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jpx_tseequities_indexstatistics_flex_v19_5.service_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7002,7 +7394,9 @@ jpx_tseequities_indexstatistics_flex_v19_5.service_header.dissect = function(buf
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: One Flex user message per datagram: DC1, Service Header, DC2, then the tags
+
 jpx_tseequities_indexstatistics_flex_v19_5.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -7057,7 +7451,7 @@ function omi_jpx_tseequities_indexstatistics_flex_v19_5.dissector(buffer, packet
   packet.cols.protocol = omi_jpx_tseequities_indexstatistics_flex_v19_5.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5, buffer(), omi_jpx_tseequities_indexstatistics_flex_v19_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5, buffer(), omi_jpx_tseequities_indexstatistics_flex_v19_5.description, "("..buffer:len().." Bytes)")
   return jpx_tseequities_indexstatistics_flex_v19_5.udp_packet.dissect(buffer, packet, protocol)
 end
 

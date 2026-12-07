@@ -292,6 +292,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -308,7 +322,9 @@ end
 -- Coinbase Deribit OrdersApi Sbe 1.1 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ask Order Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_order_id = {}
 
 -- Size: Ask Order Id
@@ -329,12 +345,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_order_id.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_order_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_price = {}
 
 -- Size: Ask Price
@@ -361,12 +379,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_price.dissect = function(buffer, offset,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_price.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Optional
+-- ***********************************************************************
+-- Ask Price Optional: askPrice
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_price_optional = {}
 
 -- Size: Ask Price Optional
@@ -403,12 +423,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_price_optional.dissect = function(buffer
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_price_optional.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_price_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_price_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Reject Reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_reject_reason = {}
 
 -- Size: Ask Reject Reason
@@ -462,12 +484,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_reject_reason.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Status
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_status = {}
 
 -- Size: Ask Status
@@ -500,12 +524,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_status.dissect = function(buffer, offset
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_status.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_status, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Order Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_order_id = {}
 
 -- Size: Bid Order Id
@@ -526,12 +552,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_order_id.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_order_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_price = {}
 
 -- Size: Bid Price
@@ -558,12 +586,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_price.dissect = function(buffer, offset,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_price.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Optional
+-- ***********************************************************************
+-- Bid Price Optional: bidPrice
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_price_optional = {}
 
 -- Size: Bid Price Optional
@@ -600,12 +630,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_price_optional.dissect = function(buffer
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_price_optional.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_price_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_price_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Reject Reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_reject_reason = {}
 
 -- Size: Bid Reject Reason
@@ -659,12 +691,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_reject_reason.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Status
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_status = {}
 
 -- Size: Bid Status
@@ -697,12 +731,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_status.dissect = function(buffer, offset
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_status.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_status, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 coinbase_deribit_ordersapi_sbe_v1_1.block_length = {}
 
 -- Size: Block Length
@@ -723,12 +759,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.block_length.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.block_length.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.block_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Order Reject Reason
+-- ***********************************************************************
+-- Cancel Order Reject Reason: reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_reason = {}
 
 -- Size: Cancel Order Reject Reason
@@ -759,12 +797,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_reason.dissect = functio
   local value = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -843,12 +883,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_reason.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.cancel_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.client_id = {}
 
 -- Size: Client Id
@@ -882,12 +924,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.client_id.dissect = function(buffer, offset,
 
   local display = coinbase_deribit_ordersapi_sbe_v1_1.client_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.client_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.client_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Client Order Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.client_order_id = {}
 
 -- Size: Client Order Id
@@ -908,12 +952,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.client_order_id.dissect = function(buffer, o
   local value = coinbase_deribit_ordersapi_sbe_v1_1.client_order_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Correlation Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.correlation_id = {}
 
 -- Size: Correlation Id
@@ -934,12 +980,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.correlation_id.dissect = function(buffer, of
   local value = coinbase_deribit_ordersapi_sbe_v1_1.correlation_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.correlation_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.correlation_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.correlation_id, range, value, display)
 
   return offset + length, value
 end
 
--- Correlation Id Optional
+-- ***********************************************************************
+-- Correlation Id Optional: correlationId
+
 coinbase_deribit_ordersapi_sbe_v1_1.correlation_id_optional = {}
 
 -- Size: Correlation Id Optional
@@ -965,12 +1013,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.correlation_id_optional.dissect = function(b
   local value = coinbase_deribit_ordersapi_sbe_v1_1.correlation_id_optional.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.correlation_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.correlation_id_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.correlation_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency Pair Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.currency_pair_id = {}
 
 -- Size: Currency Pair Id
@@ -991,12 +1041,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.currency_pair_id.dissect = function(buffer, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.currency_pair_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.currency_pair_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.currency_pair_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.currency_pair_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Delta Level
+
 coinbase_deribit_ordersapi_sbe_v1_1.delta_level = {}
 
 -- Size: Delta Level
@@ -1017,12 +1069,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.delta_level.dissect = function(buffer, offse
   local value = coinbase_deribit_ordersapi_sbe_v1_1.delta_level.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.delta_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.delta_level, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.delta_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Details Data
+
 coinbase_deribit_ordersapi_sbe_v1_1.details_data = {}
 
 -- Display: Details Data
@@ -1036,12 +1090,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.details_data.dissect = function(buffer, offs
   local value = range:string()
   local display = coinbase_deribit_ordersapi_sbe_v1_1.details_data.display(value, packet, parent, size)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details_data, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Details Length
+
 coinbase_deribit_ordersapi_sbe_v1_1.details_length = {}
 
 -- Size: Details Length
@@ -1062,12 +1118,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.details_length.dissect = function(buffer, of
   local value = coinbase_deribit_ordersapi_sbe_v1_1.details_length.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.details_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exec Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.exec_id = {}
 
 -- Size: Exec Id
@@ -1093,12 +1151,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.exec_id.dissect = function(buffer, offset, p
   local value = coinbase_deribit_ordersapi_sbe_v1_1.exec_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.exec_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.exec_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.exec_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exponent
+
 coinbase_deribit_ordersapi_sbe_v1_1.exponent = {}
 
 -- Size: Exponent
@@ -1119,12 +1179,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.exponent.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.exponent.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.exponent, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Id
+-- ***********************************************************************
+-- Fill Id: instrumentId
+
 coinbase_deribit_ordersapi_sbe_v1_1.fill_id = {}
 
 -- Size: Fill Id
@@ -1145,12 +1207,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.fill_id.dissect = function(buffer, offset, p
   local value = coinbase_deribit_ordersapi_sbe_v1_1.fill_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.fill_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fill Price
+
 coinbase_deribit_ordersapi_sbe_v1_1.fill_price = {}
 
 -- Size: Fill Price
@@ -1177,12 +1241,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.fill_price.dissect = function(buffer, offset
   local value = coinbase_deribit_ordersapi_sbe_v1_1.fill_price.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.fill_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- From Sequence Number
+
 coinbase_deribit_ordersapi_sbe_v1_1.from_sequence_number = {}
 
 -- Size: From Sequence Number
@@ -1203,12 +1269,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.from_sequence_number.dissect = function(buff
   local value = coinbase_deribit_ordersapi_sbe_v1_1.from_sequence_number.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.from_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.from_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.from_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Frozen Until
+
 coinbase_deribit_ordersapi_sbe_v1_1.frozen_until = {}
 
 -- Size: Frozen Until
@@ -1229,12 +1297,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.frozen_until.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Heartbeat Interval Seconds
+
 coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_interval_seconds = {}
 
 -- Size: Heartbeat Interval Seconds
@@ -1255,12 +1325,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_interval_seconds.dissect = functio
   local value = coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_interval_seconds.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_interval_seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.heartbeat_interval_seconds, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.heartbeat_interval_seconds, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1281,12 +1353,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.instrument_id.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.instrument_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Optional
+-- ***********************************************************************
+-- Instrument Id Optional: instrumentId
+
 coinbase_deribit_ordersapi_sbe_v1_1.instrument_id_optional = {}
 
 -- Size: Instrument Id Optional
@@ -1312,12 +1386,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.instrument_id_optional.dissect = function(bu
   local value = coinbase_deribit_ordersapi_sbe_v1_1.instrument_id_optional.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.instrument_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.instrument_id_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.instrument_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Last Processed Seq No
+-- ***********************************************************************
+-- Last Processed Seq No: Highest sequence number the sender has processed from the counterparty
+
 coinbase_deribit_ordersapi_sbe_v1_1.last_processed_seq_no = {}
 
 -- Size: Last Processed Seq No
@@ -1338,12 +1414,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.last_processed_seq_no.dissect = function(buf
   local value = coinbase_deribit_ordersapi_sbe_v1_1.last_processed_seq_no.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.last_processed_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.last_processed_seq_no, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.last_processed_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Side
+
 coinbase_deribit_ordersapi_sbe_v1_1.leg_side = {}
 
 -- Size: Leg Side
@@ -1370,12 +1448,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.leg_side.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.leg_side.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.leg_side, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mantissa
+
 coinbase_deribit_ordersapi_sbe_v1_1.mantissa = {}
 
 -- Size: Mantissa
@@ -1396,12 +1476,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.mantissa.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.mantissa.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mantissa, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Mantissa Optional
+-- ***********************************************************************
+-- Mantissa Optional: mantissa
+
 coinbase_deribit_ordersapi_sbe_v1_1.mantissa_optional = {}
 
 -- Size: Mantissa Optional
@@ -1427,12 +1509,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.mantissa_optional.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.mantissa_optional.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.mantissa_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mantissa_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mantissa_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Cancel Reject Reason
+-- ***********************************************************************
+-- Mass Cancel Reject Reason: reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
@@ -1460,12 +1544,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_reason.dissect = function
   local value = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mass Quote Reject Reason
+-- ***********************************************************************
+-- Mass Quote Reject Reason: reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_reason = {}
 
 -- Size: Mass Quote Reject Reason
@@ -1498,12 +1584,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_reason.dissect = function(
   local value = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.match_id = {}
 
 -- Size: Match Id
@@ -1524,12 +1612,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.match_id.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.match_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.match_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total message length in bytes including this header
+
 coinbase_deribit_ordersapi_sbe_v1_1.message_length = {}
 
 -- Size: Message Length
@@ -1550,12 +1640,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.message_length.dissect = function(buffer, of
   local value = coinbase_deribit_ordersapi_sbe_v1_1.message_length.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmp Group Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.mmp_group_id = {}
 
 -- Size: Mmp Group Id
@@ -1576,12 +1668,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.mmp_group_id.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.mmp_group_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.mmp_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp_group_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp_group_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Sequence Number
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_sequence_number = {}
 
 -- Size: New Sequence Number
@@ -1602,12 +1696,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_sequence_number.dissect = function(buffe
   local value = coinbase_deribit_ordersapi_sbe_v1_1.new_sequence_number.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.new_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 coinbase_deribit_ordersapi_sbe_v1_1.num_in_group = {}
 
 -- Size: Num In Group
@@ -1628,12 +1724,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.num_in_group.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.num_in_group.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -1654,12 +1752,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_id.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.order_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Optional
+-- ***********************************************************************
+-- Order Id Optional: orderId
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_id_optional = {}
 
 -- Size: Order Id Optional
@@ -1685,12 +1785,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_id_optional.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.order_id_optional.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.order_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_id_optional, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Reason
+-- ***********************************************************************
+-- Order Reject Reason: reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_reject_reason = {}
 
 -- Size: Order Reject Reason
@@ -1744,12 +1846,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_reject_reason.dissect = function(buffe
   local value = coinbase_deribit_ordersapi_sbe_v1_1.order_reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.order_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Padding
+-- ***********************************************************************
+-- Padding: Tcp sbe alignment padding
+
 coinbase_deribit_ordersapi_sbe_v1_1.padding = {}
 
 -- Display: Padding
@@ -1763,12 +1867,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.padding.dissect = function(buffer, offset, p
   local value = range:bytes():tohex(false, " ")
   local display = coinbase_deribit_ordersapi_sbe_v1_1.padding.display(value, packet, parent, size)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.padding, range, range:raw(), display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.padding, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Price
+
 coinbase_deribit_ordersapi_sbe_v1_1.price = {}
 
 -- Size: Price
@@ -1795,12 +1901,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.price.dissect = function(buffer, offset, pac
   local value = coinbase_deribit_ordersapi_sbe_v1_1.price.translate(raw)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Type
+
 coinbase_deribit_ordersapi_sbe_v1_1.product_type = {}
 
 -- Size: Product Type
@@ -1830,12 +1938,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.product_type.dissect = function(buffer, offs
   local value = coinbase_deribit_ordersapi_sbe_v1_1.product_type.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.product_type, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Id
+-- ***********************************************************************
+-- Protocol Id: Coinbase Deribit protocol identifier
+
 coinbase_deribit_ordersapi_sbe_v1_1.protocol_id = {}
 
 -- Size: Protocol Id
@@ -1860,12 +1970,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.protocol_id.dissect = function(buffer, offse
   local value = coinbase_deribit_ordersapi_sbe_v1_1.protocol_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.protocol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.protocol_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.protocol_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Level
+
 coinbase_deribit_ordersapi_sbe_v1_1.quantity_level = {}
 
 -- Size: Quantity Level
@@ -1886,12 +1998,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.quantity_level.dissect = function(buffer, of
   local value = coinbase_deribit_ordersapi_sbe_v1_1.quantity_level.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.quantity_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quantity_level, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quantity_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.quote_id = {}
 
 -- Size: Quote Id
@@ -1912,12 +2026,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.quote_id.dissect = function(buffer, offset, 
   local value = coinbase_deribit_ordersapi_sbe_v1_1.quote_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quote_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason Data
+
 coinbase_deribit_ordersapi_sbe_v1_1.reason_data = {}
 
 -- Display: Reason Data
@@ -1931,12 +2047,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.reason_data.dissect = function(buffer, offse
   local value = range:string()
   local display = coinbase_deribit_ordersapi_sbe_v1_1.reason_data.display(value, packet, parent, size)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason_data, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Reason Length
+
 coinbase_deribit_ordersapi_sbe_v1_1.reason_length = {}
 
 -- Size: Reason Length
@@ -1957,12 +2075,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.reason_length.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.reason_length.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.reason_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason_length, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Receive Time
+
 coinbase_deribit_ordersapi_sbe_v1_1.receive_time = {}
 
 -- Size: Receive Time
@@ -1983,12 +2103,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.receive_time.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Sequence Number
+
 coinbase_deribit_ordersapi_sbe_v1_1.ref_sequence_number = {}
 
 -- Size: Ref Sequence Number
@@ -2009,12 +2131,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.ref_sequence_number.dissect = function(buffe
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ref_sequence_number.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ref_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ref_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ref_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: reason
+
 coinbase_deribit_ordersapi_sbe_v1_1.reject_reason = {}
 
 -- Size: Reject Reason
@@ -2042,12 +2166,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.reject_reason.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.reject_reason.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reset Seq Num
+
 coinbase_deribit_ordersapi_sbe_v1_1.reset_seq_num = {}
 
 -- Size: Reset Seq Num
@@ -2073,12 +2199,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.reset_seq_num.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.reset_seq_num.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.reset_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Version
+
 coinbase_deribit_ordersapi_sbe_v1_1.schema_version = {}
 
 -- Size: Schema Version
@@ -2099,12 +2227,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.schema_version.dissect = function(buffer, of
   local value = coinbase_deribit_ordersapi_sbe_v1_1.schema_version.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.schema_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.schema_version, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.schema_version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Secret
+
 coinbase_deribit_ordersapi_sbe_v1_1.secret = {}
 
 -- Size: Secret
@@ -2138,12 +2268,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.secret.dissect = function(buffer, offset, pa
 
   local display = coinbase_deribit_ordersapi_sbe_v1_1.secret.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.secret, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.secret, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Self Match Prevention Id
+
 coinbase_deribit_ordersapi_sbe_v1_1.self_match_prevention_id = {}
 
 -- Size: Self Match Prevention Id
@@ -2169,12 +2301,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.self_match_prevention_id.dissect = function(
   local value = coinbase_deribit_ordersapi_sbe_v1_1.self_match_prevention_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.self_match_prevention_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.self_match_prevention_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.self_match_prevention_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Self Trading Mode
+
 coinbase_deribit_ordersapi_sbe_v1_1.self_trading_mode = {}
 
 -- Size: Self Trading Mode
@@ -2200,12 +2334,15 @@ coinbase_deribit_ordersapi_sbe_v1_1.self_trading_mode.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.self_trading_mode.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.self_trading_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.self_trading_mode, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.self_trading_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time Ns
+-- ***********************************************************************
+-- Send Time Ns: UTC timestamp of when the message was sent from the gateway, nanoseconds since Unix
+-- epoch (January 1st, 1970, 00:00:00 GMT)
+
 coinbase_deribit_ordersapi_sbe_v1_1.send_time_ns = {}
 
 -- Size: Send Time Ns
@@ -2226,12 +2363,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.send_time_ns.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Outbound sequence number per session
+
 coinbase_deribit_ordersapi_sbe_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2252,12 +2391,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.sequence_number.dissect = function(buffer, o
   local value = coinbase_deribit_ordersapi_sbe_v1_1.sequence_number.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 coinbase_deribit_ordersapi_sbe_v1_1.side = {}
 
 -- Size: Side
@@ -2284,12 +2425,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.side.dissect = function(buffer, offset, pack
   local value = coinbase_deribit_ordersapi_sbe_v1_1.side.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.side, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 coinbase_deribit_ordersapi_sbe_v1_1.status = {}
 
 -- Size: Status
@@ -2317,12 +2460,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.status.dissect = function(buffer, offset, pa
   local value = coinbase_deribit_ordersapi_sbe_v1_1.status.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.status, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Identifier of the message type
+
 coinbase_deribit_ordersapi_sbe_v1_1.template_id = {}
 
 -- Size: Template Id
@@ -2380,12 +2525,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.template_id.dissect = function(buffer, offse
   local value = coinbase_deribit_ordersapi_sbe_v1_1.template_id.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.template_id, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 coinbase_deribit_ordersapi_sbe_v1_1.time_in_force = {}
 
 -- Size: Time In Force
@@ -2406,12 +2553,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.time_in_force.dissect = function(buffer, off
   local value = coinbase_deribit_ordersapi_sbe_v1_1.time_in_force.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 coinbase_deribit_ordersapi_sbe_v1_1.timestamp = {}
 
 -- Size: Timestamp
@@ -2432,12 +2581,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.timestamp.dissect = function(buffer, offset,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- To Sequence Number
+
 coinbase_deribit_ordersapi_sbe_v1_1.to_sequence_number = {}
 
 -- Size: To Sequence Number
@@ -2458,12 +2609,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.to_sequence_number.dissect = function(buffer
   local value = coinbase_deribit_ordersapi_sbe_v1_1.to_sequence_number.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.to_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.to_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.to_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Order Count
+
 coinbase_deribit_ordersapi_sbe_v1_1.total_order_count = {}
 
 -- Size: Total Order Count
@@ -2484,12 +2637,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.total_order_count.dissect = function(buffer,
   local value = coinbase_deribit_ordersapi_sbe_v1_1.total_order_count.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.total_order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.total_order_count, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.total_order_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trigger
+
 coinbase_deribit_ordersapi_sbe_v1_1.trigger = {}
 
 -- Size: Trigger
@@ -2516,12 +2671,14 @@ coinbase_deribit_ordersapi_sbe_v1_1.trigger.dissect = function(buffer, offset, p
   local value = coinbase_deribit_ordersapi_sbe_v1_1.trigger.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.trigger.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.trigger, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.trigger, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Vega Level
+
 coinbase_deribit_ordersapi_sbe_v1_1.vega_level = {}
 
 -- Size: Vega Level
@@ -2542,7 +2699,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.vega_level.dissect = function(buffer, offset
   local value = coinbase_deribit_ordersapi_sbe_v1_1.vega_level.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.vega_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.vega_level, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.vega_level, range, value, display)
 
   return offset + length, value
 end
@@ -2552,7 +2709,9 @@ end
 -- Dissect Coinbase Deribit OrdersApi Sbe 1.1
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Orders Mmp Unfrozen Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_unfrozen_message = {}
 
 -- Size: Orders Mmp Unfrozen Message
@@ -2590,12 +2749,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_unfrozen_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_mmp_unfrozen_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_mmp_unfrozen_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_unfrozen_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_unfrozen_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2604,7 +2763,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_unfrozen_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Mmp Unfrozen Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_unfrozen_message = {}
 
 -- Size: Mass Quote Mmp Unfrozen Message
@@ -2642,12 +2803,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_unfrozen_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_mmp_unfrozen_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_mmp_unfrozen_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_unfrozen_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_unfrozen_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2656,7 +2817,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_unfrozen_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Orders Mmp Triggered Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_triggered_message = {}
 
 -- Size: Orders Mmp Triggered Message
@@ -2710,12 +2873,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_triggered_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_mmp_triggered_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_mmp_triggered_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_triggered_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_triggered_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2724,7 +2887,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_mmp_triggered_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Mmp Triggered Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_triggered_message = {}
 
 -- Size: Mass Quote Mmp Triggered Message
@@ -2778,12 +2943,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_triggered_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_mmp_triggered_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_mmp_triggered_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_triggered_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_triggered_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2792,7 +2957,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_mmp_triggered_message.dissect = f
   end
 end
 
--- Fill Qty
+-- ***********************************************************************
+-- Fill Qty: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.fill_qty = {}
 
 -- Size: Fill Qty
@@ -2829,12 +2996,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.fill_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.fill_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.fill_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.fill_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2843,7 +3010,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.fill_qty.dissect = function(buffer, offset, 
   end
 end
 
--- Mass Quote Orders Placed Message Legs Group
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group = {}
 
 -- Size: Mass Quote Orders Placed Message Legs Group
@@ -2865,8 +3034,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group.
 
   -- Implicit Mass Quote Orders Placed Message Legs Group Index
   if mass_quote_orders_placed_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_group_index, mass_quote_orders_placed_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_group_index, mass_quote_orders_placed_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -2891,12 +3060,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2905,7 +3074,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_group.
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 coinbase_deribit_ordersapi_sbe_v1_1.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -2935,12 +3106,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.group_size_encoding, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2949,7 +3120,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.group_size_encoding.dissect = function(buffe
   end
 end
 
--- Mass Quote Orders Placed Message Legs Groups
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_groups = {}
 
 -- Calculate size of: Mass Quote Orders Placed Message Legs Groups
@@ -2992,12 +3165,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3006,7 +3179,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_legs_groups
   end
 end
 
--- Mass Quote Orders Placed Message Fills Group
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Fills Group: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group = {}
 
 -- Size: Mass Quote Orders Placed Message Fills Group
@@ -3027,8 +3202,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group
 
   -- Implicit Mass Quote Orders Placed Message Fills Group Index
   if mass_quote_orders_placed_message_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_group_index, mass_quote_orders_placed_message_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_group_index, mass_quote_orders_placed_message_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -3050,12 +3225,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3064,7 +3239,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group
   end
 end
 
--- Mass Quote Orders Placed Message Fills Groups
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Fills Groups: fills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_groups = {}
 
 -- Calculate size of: Mass Quote Orders Placed Message Fills Groups
@@ -3107,12 +3284,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3121,7 +3298,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_fills_group
   end
 end
 
--- Visible Qty
+-- ***********************************************************************
+-- Visible Qty: NewOrderResponseMessage
+
 coinbase_deribit_ordersapi_sbe_v1_1.visible_qty = {}
 
 -- Size: Visible Qty
@@ -3158,12 +3337,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.visible_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.visible_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.visible_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.visible_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.visible_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3172,7 +3351,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.visible_qty.dissect = function(buffer, offse
   end
 end
 
--- Total Filled
+-- ***********************************************************************
+-- Total Filled: NewOrderResponseMessage
+
 coinbase_deribit_ordersapi_sbe_v1_1.total_filled = {}
 
 -- Size: Total Filled
@@ -3209,12 +3390,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.total_filled.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.total_filled, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.total_filled, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.total_filled.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.total_filled.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3223,7 +3404,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.total_filled.dissect = function(buffer, offs
   end
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: NewOrderRequestMessage
+
 coinbase_deribit_ordersapi_sbe_v1_1.quantity = {}
 
 -- Size: Quantity
@@ -3260,12 +3443,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.quantity.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quantity, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.quantity, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.quantity.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.quantity.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3274,7 +3457,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.quantity.dissect = function(buffer, offset, 
   end
 end
 
--- Mass Quote Orders Placed Message Orders Group
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Orders Group: orders
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_group = {}
 
 -- Size: Mass Quote Orders Placed Message Orders Group
@@ -3301,8 +3486,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_grou
 
   -- Implicit Mass Quote Orders Placed Message Orders Group Index
   if mass_quote_orders_placed_message_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_group_index, mass_quote_orders_placed_message_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_group_index, mass_quote_orders_placed_message_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Client Order Id: ClientOrderId
@@ -3342,12 +3527,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3356,7 +3541,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_grou
   end
 end
 
--- Mass Quote Orders Placed Message Orders Groups
+-- ***********************************************************************
+-- Mass Quote Orders Placed Message Orders Groups: orders Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_groups = {}
 
 -- Calculate size of: Mass Quote Orders Placed Message Orders Groups
@@ -3399,12 +3586,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message_orders_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3413,7 +3600,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message_orders_grou
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Orders Placed Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message = {}
 
 -- Calculate size of: Mass Quote Orders Placed Message
@@ -3469,12 +3658,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_orders_placed_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3483,7 +3672,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_orders_placed_message.dissect = f
   end
 end
 
--- Order Placed Message Legs Group
+-- ***********************************************************************
+-- Order Placed Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group = {}
 
 -- Size: Order Placed Message Legs Group
@@ -3505,8 +3696,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group.fields = fun
 
   -- Implicit Order Placed Message Legs Group Index
   if order_placed_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_group_index, order_placed_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_group_index, order_placed_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -3531,12 +3722,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group.dissect = function(buffer, offset, packet, parent, order_placed_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group.fields(buffer, offset, packet, parent, order_placed_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3545,7 +3736,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_group.dissect = fu
   end
 end
 
--- Order Placed Message Legs Groups
+-- ***********************************************************************
+-- Order Placed Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_groups = {}
 
 -- Calculate size of: Order Placed Message Legs Groups
@@ -3588,12 +3781,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3602,7 +3795,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_legs_groups.dissect = f
   end
 end
 
--- Order Placed Message Fills Group
+-- ***********************************************************************
+-- Order Placed Message Fills Group: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group = {}
 
 -- Size: Order Placed Message Fills Group
@@ -3622,8 +3817,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group.fields = fu
 
   -- Implicit Order Placed Message Fills Group Index
   if order_placed_message_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_group_index, order_placed_message_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_group_index, order_placed_message_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -3642,12 +3837,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group.dissect = function(buffer, offset, packet, parent, order_placed_message_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group.fields(buffer, offset, packet, parent, order_placed_message_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3656,7 +3851,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_group.dissect = f
   end
 end
 
--- Order Placed Message Fills Groups
+-- ***********************************************************************
+-- Order Placed Message Fills Groups: fills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_groups = {}
 
 -- Calculate size of: Order Placed Message Fills Groups
@@ -3699,12 +3896,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3713,7 +3910,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message_fills_groups.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Order Placed Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message = {}
 
 -- Calculate size of: Order Placed Message
@@ -3804,12 +4003,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_placed_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3818,7 +4017,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_placed_message.dissect = function(buff
   end
 end
 
--- Flags Cancel Flags
+-- ***********************************************************************
+-- Flags Cancel Flags: CancelFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags = {}
 
 -- Size: Flags Cancel Flags
@@ -3843,10 +4044,10 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.bits = function(range, value, packet, parent)
 
   -- Is Quote: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_quote, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_quote, range, value)
 
   -- Reserved 2 To 8: 7 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
 end
 
 -- Dissect: Flags Cancel Flags
@@ -3855,7 +4056,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.dissect = function(buffer
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_cancel_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_cancel_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.bits(range, value, packet, element)
@@ -3864,7 +4065,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_cancel_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- Orders Canceled Message Orders Group
+-- ***********************************************************************
+-- Orders Canceled Message Orders Group: orders
+
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group = {}
 
 -- Size: Orders Canceled Message Orders Group
@@ -3887,8 +4090,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group.fields 
 
   -- Implicit Orders Canceled Message Orders Group Index
   if orders_canceled_message_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_group_index, orders_canceled_message_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_group_index, orders_canceled_message_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Client Order Id: ClientOrderId
@@ -3916,12 +4119,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group.dissect = function(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group.fields(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3930,7 +4133,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_group.dissect
   end
 end
 
--- Orders Canceled Message Orders Groups
+-- ***********************************************************************
+-- Orders Canceled Message Orders Groups: orders Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_groups = {}
 
 -- Calculate size of: Orders Canceled Message Orders Groups
@@ -3973,12 +4178,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message_orders_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3987,7 +4192,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message_orders_groups.dissec
   end
 end
 
--- Flags Multi Part Event Flags
+-- ***********************************************************************
+-- Flags Multi Part Event Flags: MultiPartEventFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags = {}
 
 -- Size: Flags Multi Part Event Flags
@@ -4012,10 +4219,10 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.bits = function(range, value, packet, parent)
 
   -- Is Last Message: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_last_message, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_last_message, range, value)
 
   -- Reserved 2 To 8: 7 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
 end
 
 -- Dissect: Flags Multi Part Event Flags
@@ -4024,7 +4231,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.dissect = funct
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_multi_part_event_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_multi_part_event_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.bits(range, value, packet, element)
@@ -4033,7 +4240,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_multi_part_event_flags.dissect = funct
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Orders Canceled Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message = {}
 
 -- Calculate size of: Orders Canceled Message
@@ -4079,12 +4288,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.orders_canceled_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4093,7 +4302,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.orders_canceled_message.dissect = function(b
   end
 end
 
--- Order Filled Message Legs Group
+-- ***********************************************************************
+-- Order Filled Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group = {}
 
 -- Size: Order Filled Message Legs Group
@@ -4115,8 +4326,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group.fields = fun
 
   -- Implicit Order Filled Message Legs Group Index
   if order_filled_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_group_index, order_filled_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_group_index, order_filled_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -4141,12 +4352,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group.dissect = function(buffer, offset, packet, parent, order_filled_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group.fields(buffer, offset, packet, parent, order_filled_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4155,7 +4366,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_group.dissect = fu
   end
 end
 
--- Order Filled Message Legs Groups
+-- ***********************************************************************
+-- Order Filled Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_groups = {}
 
 -- Calculate size of: Order Filled Message Legs Groups
@@ -4198,12 +4411,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4212,7 +4425,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_legs_groups.dissect = f
   end
 end
 
--- Flags Fill Flags
+-- ***********************************************************************
+-- Flags Fill Flags: FillFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags = {}
 
 -- Size: Flags Fill Flags
@@ -4241,13 +4456,13 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.bits = function(range, value, packet, parent)
 
   -- Is Quote: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_quote, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_quote, range, value)
 
   -- Is Fully Filled: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_fully_filled, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_fully_filled, range, value)
 
   -- Reserved 3 To 8: 6 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_3_to_8, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_3_to_8, range, value)
 end
 
 -- Dissect: Flags Fill Flags
@@ -4256,7 +4471,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_fill_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_fill_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.bits(range, value, packet, element)
@@ -4265,7 +4480,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_fill_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Order Filled Message Fills Group
+-- ***********************************************************************
+-- Order Filled Message Fills Group: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group = {}
 
 -- Size: Order Filled Message Fills Group
@@ -4291,8 +4508,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group.fields = fu
 
   -- Implicit Order Filled Message Fills Group Index
   if order_filled_message_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_group_index, order_filled_message_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_group_index, order_filled_message_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Client Order Id: ClientOrderId
@@ -4329,12 +4546,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group.dissect = function(buffer, offset, packet, parent, order_filled_message_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group.fields(buffer, offset, packet, parent, order_filled_message_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4343,7 +4560,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_group.dissect = f
   end
 end
 
--- Order Filled Message Fills Groups
+-- ***********************************************************************
+-- Order Filled Message Fills Groups: fills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_groups = {}
 
 -- Calculate size of: Order Filled Message Fills Groups
@@ -4386,12 +4605,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4400,7 +4619,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message_fills_groups.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Order Filled Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message = {}
 
 -- Calculate size of: Order Filled Message
@@ -4446,12 +4667,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.order_filled_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4460,7 +4681,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.order_filled_message.dissect = function(buff
   end
 end
 
--- Details
+-- ***********************************************************************
+-- Details: details data struct
+
 coinbase_deribit_ordersapi_sbe_v1_1.details = {}
 
 -- Calculate size of: Details
@@ -4517,12 +4740,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.details.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.details, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.details.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.details.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4531,7 +4754,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.details.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_message = {}
 
 -- Calculate size of: Mass Cancel Reject Message
@@ -4582,12 +4807,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4596,7 +4821,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_reject_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Response Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_response_message = {}
 
 -- Size: Mass Cancel Response Message
@@ -4638,12 +4865,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_response_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4652,7 +4879,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_response_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_message = {}
 
 -- Calculate size of: Mass Quote Reject Message
@@ -4713,12 +4942,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4727,7 +4956,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_reject_message.dissect = function
   end
 end
 
--- Mass Quote Response Message Legs Group
+-- ***********************************************************************
+-- Mass Quote Response Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group = {}
 
 -- Size: Mass Quote Response Message Legs Group
@@ -4749,8 +4980,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group.field
 
   -- Implicit Mass Quote Response Message Legs Group Index
   if mass_quote_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_group_index, mass_quote_response_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_group_index, mass_quote_response_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -4775,12 +5006,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4789,7 +5020,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_group.disse
   end
 end
 
--- Mass Quote Response Message Legs Groups
+-- ***********************************************************************
+-- Mass Quote Response Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_groups = {}
 
 -- Calculate size of: Mass Quote Response Message Legs Groups
@@ -4832,12 +5065,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4846,7 +5079,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_legs_groups.diss
   end
 end
 
--- Mass Quote Response Message Ask Fills Group
+-- ***********************************************************************
+-- Mass Quote Response Message Ask Fills Group: askFills
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group = {}
 
 -- Size: Mass Quote Response Message Ask Fills Group
@@ -4867,8 +5102,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group.
 
   -- Implicit Mass Quote Response Message Ask Fills Group Index
   if mass_quote_response_message_ask_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_group_index, mass_quote_response_message_ask_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_group_index, mass_quote_response_message_ask_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -4890,12 +5125,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4904,7 +5139,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_group.
   end
 end
 
--- Mass Quote Response Message Ask Fills Groups
+-- ***********************************************************************
+-- Mass Quote Response Message Ask Fills Groups: askFills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_groups = {}
 
 -- Calculate size of: Mass Quote Response Message Ask Fills Groups
@@ -4947,12 +5184,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_ask_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4961,7 +5198,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_ask_fills_groups
   end
 end
 
--- Mass Quote Response Message Bid Fills Group
+-- ***********************************************************************
+-- Mass Quote Response Message Bid Fills Group: bidFills
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group = {}
 
 -- Size: Mass Quote Response Message Bid Fills Group
@@ -4982,8 +5221,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group.
 
   -- Implicit Mass Quote Response Message Bid Fills Group Index
   if mass_quote_response_message_bid_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_group_index, mass_quote_response_message_bid_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_group_index, mass_quote_response_message_bid_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -5005,12 +5244,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5019,7 +5258,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_group.
   end
 end
 
--- Mass Quote Response Message Bid Fills Groups
+-- ***********************************************************************
+-- Mass Quote Response Message Bid Fills Groups: bidFills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_groups = {}
 
 -- Calculate size of: Mass Quote Response Message Bid Fills Groups
@@ -5062,12 +5303,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_bid_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5076,7 +5317,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_bid_fills_groups
   end
 end
 
--- Ask Filled Qty
+-- ***********************************************************************
+-- Ask Filled Qty: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_filled_qty = {}
 
 -- Size: Ask Filled Qty
@@ -5113,12 +5356,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.ask_filled_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_filled_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_filled_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.ask_filled_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_filled_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5127,7 +5370,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_filled_qty.dissect = function(buffer, of
   end
 end
 
--- Bid Filled Qty
+-- ***********************************************************************
+-- Bid Filled Qty: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_filled_qty = {}
 
 -- Size: Bid Filled Qty
@@ -5164,12 +5409,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.bid_filled_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_filled_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_filled_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.bid_filled_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_filled_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5178,7 +5423,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_filled_qty.dissect = function(buffer, of
   end
 end
 
--- Ask Qty
+-- ***********************************************************************
+-- Ask Qty: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_qty = {}
 
 -- Size: Ask Qty
@@ -5215,12 +5462,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.ask_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.ask_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5229,7 +5476,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_qty.dissect = function(buffer, offset, p
   end
 end
 
--- Bid Qty
+-- ***********************************************************************
+-- Bid Qty: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_qty = {}
 
 -- Size: Bid Qty
@@ -5266,12 +5515,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.bid_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.bid_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5280,7 +5529,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_qty.dissect = function(buffer, offset, p
   end
 end
 
--- Mass Quote Response Message Quotes Group
+-- ***********************************************************************
+-- Mass Quote Response Message Quotes Group: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group = {}
 
 -- Size: Mass Quote Response Message Quotes Group
@@ -5310,8 +5561,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group.fie
 
   -- Implicit Mass Quote Response Message Quotes Group Index
   if mass_quote_response_message_quotes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_group_index, mass_quote_response_message_quotes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_group_index, mass_quote_response_message_quotes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: InstrumentId
@@ -5360,12 +5611,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5374,7 +5625,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_group.dis
   end
 end
 
--- Mass Quote Response Message Quotes Groups
+-- ***********************************************************************
+-- Mass Quote Response Message Quotes Groups: quotes Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_groups = {}
 
 -- Calculate size of: Mass Quote Response Message Quotes Groups
@@ -5417,12 +5670,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message_quotes_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5431,7 +5684,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message_quotes_groups.di
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Response Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message = {}
 
 -- Calculate size of: Mass Quote Response Message
@@ -5507,12 +5762,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_response_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5521,7 +5776,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_response_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_message = {}
 
 -- Calculate size of: Cancel Order Reject Message
@@ -5587,12 +5844,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5601,7 +5858,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_reject_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order Response Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_response_message = {}
 
 -- Size: Cancel Order Response Message
@@ -5651,12 +5910,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_response_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5665,7 +5924,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_response_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Amend Order Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_reject_message = {}
 
 -- Calculate size of: Amend Order Reject Message
@@ -5731,12 +5992,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5745,7 +6006,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_reject_message.dissect = functio
   end
 end
 
--- Amend Order Response Message Legs Group
+-- ***********************************************************************
+-- Amend Order Response Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group = {}
 
 -- Size: Amend Order Response Message Legs Group
@@ -5767,8 +6030,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group.fiel
 
   -- Implicit Amend Order Response Message Legs Group Index
   if amend_order_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_group_index, amend_order_response_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_group_index, amend_order_response_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -5793,12 +6056,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group.dissect = function(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group.fields(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5807,7 +6070,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_group.diss
   end
 end
 
--- Amend Order Response Message Legs Groups
+-- ***********************************************************************
+-- Amend Order Response Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_groups = {}
 
 -- Calculate size of: Amend Order Response Message Legs Groups
@@ -5850,12 +6115,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5864,7 +6129,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_legs_groups.dis
   end
 end
 
--- Amend Order Response Message Fills Group
+-- ***********************************************************************
+-- Amend Order Response Message Fills Group: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group = {}
 
 -- Size: Amend Order Response Message Fills Group
@@ -5884,8 +6151,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group.fie
 
   -- Implicit Amend Order Response Message Fills Group Index
   if amend_order_response_message_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_group_index, amend_order_response_message_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_group_index, amend_order_response_message_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -5904,12 +6171,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group.dissect = function(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group.fields(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5918,7 +6185,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_group.dis
   end
 end
 
--- Amend Order Response Message Fills Groups
+-- ***********************************************************************
+-- Amend Order Response Message Fills Groups: fills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_groups = {}
 
 -- Calculate size of: Amend Order Response Message Fills Groups
@@ -5961,12 +6230,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5975,7 +6244,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message_fills_groups.di
   end
 end
 
+-- ***********************************************************************
 -- Amend Order Response Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message = {}
 
 -- Calculate size of: Amend Order Response Message
@@ -6076,12 +6347,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_response_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6090,7 +6361,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_response_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- New Order Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_reject_message = {}
 
 -- Calculate size of: New Order Reject Message
@@ -6156,12 +6429,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6170,7 +6443,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_reject_message.dissect = function(
   end
 end
 
--- New Order Response Message Legs Group
+-- ***********************************************************************
+-- New Order Response Message Legs Group: legs
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group = {}
 
 -- Size: New Order Response Message Legs Group
@@ -6192,8 +6467,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group.fields
 
   -- Implicit New Order Response Message Legs Group Index
   if new_order_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_group_index, new_order_response_message_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_group_index, new_order_response_message_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -6218,12 +6493,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group.dissect = function(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group.fields(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6232,7 +6507,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_group.dissec
   end
 end
 
--- New Order Response Message Legs Groups
+-- ***********************************************************************
+-- New Order Response Message Legs Groups: legs Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_groups = {}
 
 -- Calculate size of: New Order Response Message Legs Groups
@@ -6275,12 +6552,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_legs_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6289,7 +6566,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_legs_groups.disse
   end
 end
 
--- New Order Response Message Fills Group
+-- ***********************************************************************
+-- New Order Response Message Fills Group: fills
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group = {}
 
 -- Size: New Order Response Message Fills Group
@@ -6309,8 +6588,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group.field
 
   -- Implicit New Order Response Message Fills Group Index
   if new_order_response_message_fills_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_group_index, new_order_response_message_fills_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_group_index, new_order_response_message_fills_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Match Id: FillId
@@ -6329,12 +6608,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group.dissect = function(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group.fields(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6343,7 +6622,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_group.disse
   end
 end
 
--- New Order Response Message Fills Groups
+-- ***********************************************************************
+-- New Order Response Message Fills Groups: fills Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_groups = {}
 
 -- Calculate size of: New Order Response Message Fills Groups
@@ -6386,12 +6667,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message_fills_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6400,7 +6681,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message_fills_groups.diss
   end
 end
 
+-- ***********************************************************************
 -- New Order Response Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message = {}
 
 -- Calculate size of: New Order Response Message
@@ -6506,12 +6789,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_response_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6520,7 +6803,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_response_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Mass Quote Cancel Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_cancel_request_message = {}
 
 -- Size: Mass Quote Cancel Request Message
@@ -6554,12 +6839,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_cancel_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6568,7 +6853,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_cancel_request_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Mass Cancel Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_request_message = {}
 
 -- Size: Mass Cancel Request Message
@@ -6610,12 +6897,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_cancel_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6624,7 +6911,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_cancel_request_message.dissect = functi
   end
 end
 
--- Ask Flags
+-- ***********************************************************************
+-- Ask Flags: OrderFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.ask_flags = {}
 
 -- Size: Ask Flags
@@ -6669,25 +6958,25 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.bits = function(range, value, packet, parent)
 
   -- Cancel On Disconnect: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
 
   -- Post Only: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
 
   -- Post Only Reject: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
 
   -- Market Limit: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
 
   -- Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
 
   -- Reset Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
 
   -- Reserved 7 To 16: 10 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
 end
 
 -- Dissect: Ask Flags
@@ -6696,7 +6985,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.ask_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.bits(range, value, packet, element)
@@ -6705,7 +6994,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.ask_flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- Bid Flags
+-- ***********************************************************************
+-- Bid Flags: OrderFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.bid_flags = {}
 
 -- Size: Bid Flags
@@ -6750,25 +7041,25 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.bits = function(range, value, packet, parent)
 
   -- Cancel On Disconnect: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
 
   -- Post Only: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
 
   -- Post Only Reject: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
 
   -- Market Limit: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
 
   -- Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
 
   -- Reset Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
 
   -- Reserved 7 To 16: 10 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
 end
 
 -- Dissect: Bid Flags
@@ -6777,7 +7068,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.bid_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.bits(range, value, packet, element)
@@ -6786,7 +7077,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.bid_flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- Mass Quote Request Message Quotes Group
+-- ***********************************************************************
+-- Mass Quote Request Message Quotes Group: quotes
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group = {}
 
 -- Size: Mass Quote Request Message Quotes Group
@@ -6810,8 +7103,8 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group.fiel
 
   -- Implicit Mass Quote Request Message Quotes Group Index
   if mass_quote_request_message_quotes_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_group_index, mass_quote_request_message_quotes_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_group_index, mass_quote_request_message_quotes_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: InstrumentId
@@ -6842,12 +7135,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group.dissect = function(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_group, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6856,7 +7149,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_group.diss
   end
 end
 
--- Mass Quote Request Message Quotes Groups
+-- ***********************************************************************
+-- Mass Quote Request Message Quotes Groups: quotes Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_groups = {}
 
 -- Calculate size of: Mass Quote Request Message Quotes Groups
@@ -6899,12 +7194,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message_quotes_groups, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6913,7 +7208,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message_quotes_groups.dis
   end
 end
 
--- Flags Mass Quote Flags
+-- ***********************************************************************
+-- Flags Mass Quote Flags: MassQuoteFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags = {}
 
 -- Size: Flags Mass Quote Flags
@@ -6938,10 +7235,10 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.bits = function(range, value, packet, parent)
 
   -- Reset Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
 
   -- Reserved 2 To 8: 7 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_2_to_8, range, value)
 end
 
 -- Dissect: Flags Mass Quote Flags
@@ -6950,7 +7247,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.dissect = function(bu
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_mass_quote_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_mass_quote_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.bits(range, value, packet, element)
@@ -6959,7 +7256,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_mass_quote_flags.dissect = function(bu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Mass Quote Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message = {}
 
 -- Calculate size of: Mass Quote Request Message
@@ -7015,12 +7314,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mass_quote_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7029,7 +7328,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.mass_quote_request_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order By Id Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_by_id_request_message = {}
 
 -- Size: Cancel Order By Id Request Message
@@ -7063,12 +7364,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_by_id_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_by_id_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_by_id_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_by_id_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_by_id_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7077,7 +7378,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_by_id_request_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Cancel Order Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_request_message = {}
 
 -- Size: Cancel Order Request Message
@@ -7111,12 +7414,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_order_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7125,7 +7428,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.cancel_order_request_message.dissect = funct
   end
 end
 
--- Flags Replace Order Flags
+-- ***********************************************************************
+-- Flags Replace Order Flags: ReplaceOrderFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags = {}
 
 -- Size: Flags Replace Order Flags
@@ -7154,16 +7459,16 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.bits = function(range, value, packet, parent)
 
   -- Unused Bit 1: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.unused_bit_1, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.unused_bit_1, range, value)
 
   -- Post Only: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
 
   -- Post Only Reject: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
 
   -- Reserved 4 To 16: 13 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_4_to_16, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_4_to_16, range, value)
 end
 
 -- Dissect: Flags Replace Order Flags
@@ -7172,7 +7477,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.dissect = function
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_replace_order_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_replace_order_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.bits(range, value, packet, element)
@@ -7181,7 +7486,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_replace_order_flags.dissect = function
   return offset + size, value
 end
 
--- Show Qty
+-- ***********************************************************************
+-- Show Qty: NewOrderRequestMessage
+
 coinbase_deribit_ordersapi_sbe_v1_1.show_qty = {}
 
 -- Size: Show Qty
@@ -7221,12 +7528,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.show_qty.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.show_qty, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.show_qty, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.show_qty.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.show_qty.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7235,7 +7542,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.show_qty.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Amend Order Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_request_message = {}
 
 -- Size: Amend Order Request Message
@@ -7285,12 +7594,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.amend_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.amend_order_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.amend_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7299,7 +7608,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.amend_order_request_message.dissect = functi
   end
 end
 
--- Flags Order Flags
+-- ***********************************************************************
+-- Flags Order Flags: OrderFlags bit set
+
 coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags = {}
 
 -- Size: Flags Order Flags
@@ -7344,25 +7655,25 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.bits = function(range, value, packet, parent)
 
   -- Cancel On Disconnect: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.cancel_on_disconnect, range, value)
 
   -- Post Only: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only, range, value)
 
   -- Post Only Reject: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.post_only_reject, range, value)
 
   -- Market Limit: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.market_limit, range, value)
 
   -- Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.mmp, range, value)
 
   -- Reset Mmp: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reset_mmp, range, value)
 
   -- Reserved 7 To 16: 10 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_7_to_16, range, value)
 end
 
 -- Dissect: Flags Order Flags
@@ -7371,7 +7682,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_order_flags, range, display)
+  local element = tree.add_le(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.flags_order_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.bits(range, value, packet, element)
@@ -7380,7 +7691,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.flags_order_flags.dissect = function(buffer,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- New Order Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_request_message = {}
 
 -- Size: New Order Request Message
@@ -7446,12 +7759,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.new_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.new_order_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.new_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.new_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7460,7 +7773,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.new_order_request_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Reject Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.reject_message = {}
 
 -- Calculate size of: Reject Message
@@ -7501,12 +7816,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reject_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7515,7 +7830,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.reject_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Gap Fill Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.gap_fill_message = {}
 
 -- Size: Gap Fill Message
@@ -7541,12 +7858,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.gap_fill_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.gap_fill_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.gap_fill_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.gap_fill_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.gap_fill_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7555,7 +7872,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.gap_fill_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Resend Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.resend_request_message = {}
 
 -- Size: Resend Request Message
@@ -7585,12 +7904,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.resend_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.resend_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.resend_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.resend_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.resend_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7599,7 +7918,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.resend_request_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Test Request Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.test_request_message = {}
 
 -- Size: Test Request Message
@@ -7625,12 +7946,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.test_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.test_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.test_request_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.test_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.test_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7639,7 +7960,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.test_request_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -7665,12 +7988,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.heartbeat_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7679,7 +8002,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.heartbeat_message.dissect = function(buffer,
   end
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: reason data struct
+
 coinbase_deribit_ordersapi_sbe_v1_1.reason = {}
 
 -- Calculate size of: Reason
@@ -7736,12 +8061,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.reason.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reason, buffer(offset, 0))
     local index, value = coinbase_deribit_ordersapi_sbe_v1_1.reason.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.reason.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7750,7 +8075,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.reason.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Logged Out Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.logged_out_message = {}
 
 -- Calculate size of: Logged Out Message
@@ -7781,12 +8108,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.logged_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logged_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logged_out_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.logged_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.logged_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7795,7 +8122,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.logged_out_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Logout Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.logout_message = {}
 
 -- Calculate size of: Logout Message
@@ -7826,12 +8155,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logout_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7840,7 +8169,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.logout_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Logon Conf Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.logon_conf_message = {}
 
 -- Size: Logon Conf Message
@@ -7866,12 +8197,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.logon_conf_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logon_conf_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logon_conf_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.logon_conf_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.logon_conf_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7880,7 +8211,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.logon_conf_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Logon Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.logon_message = {}
 
 -- Size: Logon Message
@@ -7914,12 +8247,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.logon_message, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7928,7 +8261,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.logon_message.dissect = function(buffer, off
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 coinbase_deribit_ordersapi_sbe_v1_1.payload = {}
 
 -- Dispatch: Payload
@@ -7979,7 +8314,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Session Flags
+-- ***********************************************************************
+-- Session Flags: Uint8 bit set carrying the isResend indicator
+
 coinbase_deribit_ordersapi_sbe_v1_1.session_flags = {}
 
 -- Size: Session Flags
@@ -8004,10 +8341,10 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.session_flags.bits = function(range, value, packet, parent)
 
   -- Is Resend: 1 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_resend, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.is_resend, range, value)
 
   -- Reserved Bits: 7 Bit
-  parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_bits, range, value)
+  tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Session Flags
@@ -8016,7 +8353,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.session_flags.dissect = function(buffer, off
   local range = buffer(offset, size)
   local value = coinbase_deribit_ordersapi_sbe_v1_1.session_flags.parse(range)
   local display = coinbase_deribit_ordersapi_sbe_v1_1.session_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.session_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.session_flags, range, display)
 
   if show.structs then
     coinbase_deribit_ordersapi_sbe_v1_1.session_flags.bits(range, value, packet, element)
@@ -8025,7 +8362,10 @@ coinbase_deribit_ordersapi_sbe_v1_1.session_flags.dissect = function(buffer, off
   return offset + size, value
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Coinbase Deribit Orders Api Sbe message header — FIX session fields plus message
+-- type and version
+
 coinbase_deribit_ordersapi_sbe_v1_1.message_header = {}
 
 -- Size: Message Header
@@ -8079,12 +8419,12 @@ end
 coinbase_deribit_ordersapi_sbe_v1_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.message_header, buffer(offset, 0))
     local index = coinbase_deribit_ordersapi_sbe_v1_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8093,7 +8433,9 @@ coinbase_deribit_ordersapi_sbe_v1_1.message_header.dissect = function(buffer, of
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Coinbase Sbe Message
+
 coinbase_deribit_ordersapi_sbe_v1_1.sbe_message = {}
 
 -- Display: Sbe Message
@@ -8143,16 +8485,16 @@ coinbase_deribit_ordersapi_sbe_v1_1.sbe_message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(coinbase_deribit_ordersapi_sbe_v1_1.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_coinbase_deribit_ordersapi_sbe_v1_1.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_coinbase_deribit_ordersapi_sbe_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
-    parent:set_len(size_of_sbe_message)
+    tree.set_len(parent, size_of_sbe_message)
     local display = coinbase_deribit_ordersapi_sbe_v1_1.sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8189,7 +8531,9 @@ local sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Coinbase Tcp Message Block
+
 coinbase_deribit_ordersapi_sbe_v1_1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -8248,7 +8592,7 @@ function omi_coinbase_deribit_ordersapi_sbe_v1_1.dissector(buffer, packet, paren
   packet.cols.protocol = omi_coinbase_deribit_ordersapi_sbe_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_1, buffer(), omi_coinbase_deribit_ordersapi_sbe_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_1, buffer(), omi_coinbase_deribit_ordersapi_sbe_v1_1.description, "("..buffer:len().." Bytes)")
   return coinbase_deribit_ordersapi_sbe_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

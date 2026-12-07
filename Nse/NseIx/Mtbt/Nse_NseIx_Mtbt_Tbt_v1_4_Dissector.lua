@@ -137,6 +137,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -188,7 +202,9 @@ end
 -- Nse NseIx Mtbt Tbt 1.4 Fields
 -----------------------------------------------------------------------
 
--- Buy Order Id
+-- ***********************************************************************
+-- Buy Order Id: Day Unique Order Reference Number for Buy-Side Order
+
 nse_nseix_mtbt_tbt_v1_4.buy_order_id = {}
 
 -- Size: Buy Order Id
@@ -209,12 +225,15 @@ nse_nseix_mtbt_tbt_v1_4.buy_order_id.dissect = function(buffer, offset, packet, 
   local value = nse_nseix_mtbt_tbt_v1_4.buy_order_id.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.buy_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.buy_order_id, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.buy_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Identifier
+-- ***********************************************************************
+-- Identifier: Whether the open price or the close price is being determined: 'O' Indicative open
+-- price, 'C' Indicative close price
+
 nse_nseix_mtbt_tbt_v1_4.identifier = {}
 
 -- Size: Identifier
@@ -240,12 +259,15 @@ nse_nseix_mtbt_tbt_v1_4.identifier.dissect = function(buffer, offset, packet, pa
   local value = nse_nseix_mtbt_tbt_v1_4.identifier.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.identifier, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative open or close price, in multiples of the tick size; divided by 10000
+-- for converting into USD
+
 nse_nseix_mtbt_tbt_v1_4.indicative_price = {}
 
 -- Size: Indicative Price
@@ -272,12 +294,15 @@ nse_nseix_mtbt_tbt_v1_4.indicative_price.dissect = function(buffer, offset, pack
   local value = nse_nseix_mtbt_tbt_v1_4.indicative_price.translate(raw)
   local display = nse_nseix_mtbt_tbt_v1_4.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Quantity
+-- ***********************************************************************
+-- Indicative Quantity: Indicative equilibrium quantity which shall be traded at the indicative open
+-- or close price
+
 nse_nseix_mtbt_tbt_v1_4.indicative_quantity = {}
 
 -- Size: Indicative Quantity
@@ -298,12 +323,15 @@ nse_nseix_mtbt_tbt_v1_4.indicative_quantity.dissect = function(buffer, offset, p
   local value = nse_nseix_mtbt_tbt_v1_4.indicative_quantity.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.indicative_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_quantity, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: Name of the instrument for which the status change message is being sent, e.g.
+-- FUTIDX, OPTIDX
+
 nse_nseix_mtbt_tbt_v1_4.instrument = {}
 
 -- Size: Instrument
@@ -324,12 +352,14 @@ nse_nseix_mtbt_tbt_v1_4.instrument.dissect = function(buffer, offset, packet, pa
   local value = nse_nseix_mtbt_tbt_v1_4.instrument.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.instrument, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sequence No
+-- ***********************************************************************
+-- Last Sequence No: Last sent data sequence no. of the Stream
+
 nse_nseix_mtbt_tbt_v1_4.last_sequence_no = {}
 
 -- Size: Last Sequence No
@@ -350,12 +380,14 @@ nse_nseix_mtbt_tbt_v1_4.last_sequence_no.dissect = function(buffer, offset, pack
   local value = nse_nseix_mtbt_tbt_v1_4.last_sequence_no.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.last_sequence_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.last_sequence_no, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.last_sequence_no, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
+
 nse_nseix_mtbt_tbt_v1_4.message_length = {}
 
 -- Size: Message Length
@@ -376,12 +408,14 @@ nse_nseix_mtbt_tbt_v1_4.message_length.dissect = function(buffer, offset, packet
   local value = nse_nseix_mtbt_tbt_v1_4.message_length.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: cMsgType. Code identifying message type [1, Char]
+
 nse_nseix_mtbt_tbt_v1_4.message_type = {}
 
 -- Size: Message Type
@@ -416,12 +450,14 @@ nse_nseix_mtbt_tbt_v1_4.message_type.dissect = function(buffer, offset, packet, 
   local value = nse_nseix_mtbt_tbt_v1_4.message_type.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day Unique Order Reference Number
+
 nse_nseix_mtbt_tbt_v1_4.order_id = {}
 
 -- Size: Order Id
@@ -442,12 +478,14 @@ nse_nseix_mtbt_tbt_v1_4.order_id.dissect = function(buffer, offset, packet, pare
   local value = nse_nseix_mtbt_tbt_v1_4.order_id.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order side: 'B' - Buy Order, 'S' - Sell Order
+
 nse_nseix_mtbt_tbt_v1_4.order_type = {}
 
 -- Size: Order Type
@@ -473,12 +511,15 @@ nse_nseix_mtbt_tbt_v1_4.order_type.dissect = function(buffer, offset, packet, pa
   local value = nse_nseix_mtbt_tbt_v1_4.order_type.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.order_type, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order (In cents), in multiples of the tick size; divided by 10000 for
+-- converting into USD
+
 nse_nseix_mtbt_tbt_v1_4.price = {}
 
 -- Size: Price
@@ -505,12 +546,14 @@ nse_nseix_mtbt_tbt_v1_4.price.dissect = function(buffer, offset, packet, parent)
   local value = nse_nseix_mtbt_tbt_v1_4.price.translate(raw)
   local display = nse_nseix_mtbt_tbt_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quantity of the order
+
 nse_nseix_mtbt_tbt_v1_4.quantity = {}
 
 -- Size: Quantity
@@ -531,12 +574,14 @@ nse_nseix_mtbt_tbt_v1_4.quantity.dissect = function(buffer, offset, packet, pare
   local value = nse_nseix_mtbt_tbt_v1_4.quantity.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Id
+-- ***********************************************************************
+-- Sell Order Id: Day Unique Order Reference Number for Sell-Side Order
+
 nse_nseix_mtbt_tbt_v1_4.sell_order_id = {}
 
 -- Size: Sell Order Id
@@ -557,12 +602,15 @@ nse_nseix_mtbt_tbt_v1_4.sell_order_id.dissect = function(buffer, offset, packet,
   local value = nse_nseix_mtbt_tbt_v1_4.sell_order_id.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.sell_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.sell_order_id, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.sell_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the packet for this Stream Id. For Equity Derivative (FO)
+-- segment, this field is unsigned int [4, Uint]
+
 nse_nseix_mtbt_tbt_v1_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -583,12 +631,14 @@ nse_nseix_mtbt_tbt_v1_4.sequence_number.dissect = function(buffer, offset, packe
   local value = nse_nseix_mtbt_tbt_v1_4.sequence_number.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Indc
+-- ***********************************************************************
+-- Session Indc: '1' T Session, '2' T+1 Session
+
 nse_nseix_mtbt_tbt_v1_4.session_indc = {}
 
 -- Size: Session Indc
@@ -614,12 +664,14 @@ nse_nseix_mtbt_tbt_v1_4.session_indc.dissect = function(buffer, offset, packet, 
   local value = nse_nseix_mtbt_tbt_v1_4.session_indc.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.session_indc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.session_indc, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.session_indc, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: '0' Preopen, '1' Open, '2' Closed, '3' Preopen-end, '4' PreClose, '5' PreClose-end
+
 nse_nseix_mtbt_tbt_v1_4.status = {}
 
 -- Size: Status
@@ -649,12 +701,14 @@ nse_nseix_mtbt_tbt_v1_4.status.dissect = function(buffer, offset, packet, parent
   local value = nse_nseix_mtbt_tbt_v1_4.status.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.status, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Identifies a particular stream [2, Short]
+
 nse_nseix_mtbt_tbt_v1_4.stream_id = {}
 
 -- Size: Stream Id
@@ -675,12 +729,14 @@ nse_nseix_mtbt_tbt_v1_4.stream_id.dissect = function(buffer, offset, packet, par
   local value = nse_nseix_mtbt_tbt_v1_4.stream_id.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.stream_id, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
+
 nse_nseix_mtbt_tbt_v1_4.timestamp = {}
 
 -- Size: Timestamp
@@ -705,18 +761,20 @@ nse_nseix_mtbt_tbt_v1_4.timestamp.dissect = function(buffer, offset, packet, par
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nseix_mtbt_tbt_v1_4.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nseix_mtbt_tbt_v1_4.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nseix_mtbt_tbt_v1_4.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Unique Contract Identifier
+
 nse_nseix_mtbt_tbt_v1_4.token = {}
 
 -- Size: Token
@@ -737,12 +795,15 @@ nse_nseix_mtbt_tbt_v1_4.token.dissect = function(buffer, offset, packet, parent)
   local value = nse_nseix_mtbt_tbt_v1_4.token.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.token, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Trade Price (In cents), at which the trade took place, in multiples of the tick
+-- size; divided by 10000 for converting into USD
+
 nse_nseix_mtbt_tbt_v1_4.trade_price = {}
 
 -- Size: Trade Price
@@ -769,12 +830,14 @@ nse_nseix_mtbt_tbt_v1_4.trade_price.dissect = function(buffer, offset, packet, p
   local value = nse_nseix_mtbt_tbt_v1_4.trade_price.translate(raw)
   local display = nse_nseix_mtbt_tbt_v1_4.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Quantity
+
 nse_nseix_mtbt_tbt_v1_4.trade_quantity = {}
 
 -- Size: Trade Quantity
@@ -795,7 +858,7 @@ nse_nseix_mtbt_tbt_v1_4.trade_quantity.dissect = function(buffer, offset, packet
   local value = nse_nseix_mtbt_tbt_v1_4.trade_quantity.parse(range)
   local display = nse_nseix_mtbt_tbt_v1_4.trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_quantity, range, value, display)
+  tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_quantity, range, value, display)
 
   return offset + length, value
 end
@@ -805,7 +868,10 @@ end
 -- Dissect Nse NseIx Mtbt Tbt 1.4
 -----------------------------------------------------------------------
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Sent when there is no data available for a few seconds; the sequence number
+-- field in the Stream Header will have the value 0 (zero) (section 9).
+
 nse_nseix_mtbt_tbt_v1_4.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -831,12 +897,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.heartbeat_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -845,7 +911,12 @@ nse_nseix_mtbt_tbt_v1_4.heartbeat_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Indicative Price And Quantity Message
+-- ***********************************************************************
+-- Indicative Price And Quantity Message: Indicative equilibrium price and quantity, sent for
+-- contracts with pre-open and pre-close sessions, only between the preopen or preclose and the
+-- preopen end or preclose end statuses, when the indicative price and quantity are determined or
+-- updated during order collection (section 6.6).
+
 nse_nseix_mtbt_tbt_v1_4.indicative_price_and_quantity_message = {}
 
 -- Size: Indicative Price And Quantity Message
@@ -887,12 +958,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.indicative_price_and_quantity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_price_and_quantity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.indicative_price_and_quantity_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.indicative_price_and_quantity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.indicative_price_and_quantity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -901,7 +972,10 @@ nse_nseix_mtbt_tbt_v1_4.indicative_price_and_quantity_message.dissect = function
   end
 end
 
--- Market Status Message
+-- ***********************************************************************
+-- Market Status Message: Sent whenever the status of the market is changed to preopen, preopen-end,
+-- open, closed, preclose and preclose-end, for both T and T+1 sessions (section 6.5).
+
 nse_nseix_mtbt_tbt_v1_4.market_status_message = {}
 
 -- Size: Market Status Message
@@ -939,12 +1013,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.market_status_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -953,7 +1027,11 @@ nse_nseix_mtbt_tbt_v1_4.market_status_message.dissect = function(buffer, offset,
   end
 end
 
--- Spread Trade Message
+-- ***********************************************************************
+-- Spread Trade Message: Sent whenever a spread order in the order book gets executed fully or
+-- partially (section 6.4). Buy Order ID or Sell Order ID can be zero, in which case that Order ID
+-- should be ignored.
+
 nse_nseix_mtbt_tbt_v1_4.spread_trade_message = {}
 
 -- Size: Spread Trade Message
@@ -999,12 +1077,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.spread_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_trade_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.spread_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.spread_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1013,7 +1091,10 @@ nse_nseix_mtbt_tbt_v1_4.spread_trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- Spread Order Cancellation Message
+-- ***********************************************************************
+-- Spread Order Cancellation Message: Sent for every spread order cancellation request (section
+-- 6.3).
+
 nse_nseix_mtbt_tbt_v1_4.spread_order_cancellation_message = {}
 
 -- Size: Spread Order Cancellation Message
@@ -1059,12 +1140,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.spread_order_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_order_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_order_cancellation_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.spread_order_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.spread_order_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1073,7 +1154,10 @@ nse_nseix_mtbt_tbt_v1_4.spread_order_cancellation_message.dissect = function(buf
   end
 end
 
--- Spread Order Modification Message
+-- ***********************************************************************
+-- Spread Order Modification Message: Sent for every spread order modification request (section
+-- 6.3).
+
 nse_nseix_mtbt_tbt_v1_4.spread_order_modification_message = {}
 
 -- Size: Spread Order Modification Message
@@ -1119,12 +1203,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.spread_order_modification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_order_modification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.spread_order_modification_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.spread_order_modification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.spread_order_modification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1133,7 +1217,10 @@ nse_nseix_mtbt_tbt_v1_4.spread_order_modification_message.dissect = function(buf
   end
 end
 
--- New Spread Order Message
+-- ***********************************************************************
+-- New Spread Order Message: Sent for every new spread order request, including the active orders
+-- (section 6.3).
+
 nse_nseix_mtbt_tbt_v1_4.new_spread_order_message = {}
 
 -- Size: New Spread Order Message
@@ -1179,12 +1266,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.new_spread_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.new_spread_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.new_spread_order_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.new_spread_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.new_spread_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1193,7 +1280,11 @@ nse_nseix_mtbt_tbt_v1_4.new_spread_order_message.dissect = function(buffer, offs
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent whenever an order in the order book gets executed fully or partially (section
+-- 6.2). Either Buy Order ID or Sell Order ID can be zero, in which case that Order ID should be
+-- ignored; both are never zero at the same time.
+
 nse_nseix_mtbt_tbt_v1_4.trade_message = {}
 
 -- Size: Trade Message
@@ -1239,12 +1330,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.trade_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1253,7 +1344,10 @@ nse_nseix_mtbt_tbt_v1_4.trade_message.dissect = function(buffer, offset, packet,
   end
 end
 
--- Order Cancellation Message
+-- ***********************************************************************
+-- Order Cancellation Message: Sent for every order cancellation request (section 6.1). When the
+-- original Order Id is not found, the message is ignored.
+
 nse_nseix_mtbt_tbt_v1_4.order_cancellation_message = {}
 
 -- Size: Order Cancellation Message
@@ -1299,12 +1393,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.order_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.order_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.order_cancellation_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.order_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.order_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1313,7 +1407,10 @@ nse_nseix_mtbt_tbt_v1_4.order_cancellation_message.dissect = function(buffer, of
   end
 end
 
--- Order Modification Message
+-- ***********************************************************************
+-- Order Modification Message: Sent for every order modification request (section 6.1). When the
+-- original Order Id is not found, the message is treated as a new order.
+
 nse_nseix_mtbt_tbt_v1_4.order_modification_message = {}
 
 -- Size: Order Modification Message
@@ -1359,12 +1456,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.order_modification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.order_modification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.order_modification_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.order_modification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.order_modification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1373,7 +1470,9 @@ nse_nseix_mtbt_tbt_v1_4.order_modification_message.dissect = function(buffer, of
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: Sent for every new order request, including the active orders (section 6.1).
+
 nse_nseix_mtbt_tbt_v1_4.new_order_message = {}
 
 -- Size: New Order Message
@@ -1419,12 +1518,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.new_order_message, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1433,7 +1532,9 @@ nse_nseix_mtbt_tbt_v1_4.new_order_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nse_nseix_mtbt_tbt_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -1461,7 +1562,9 @@ nse_nseix_mtbt_tbt_v1_4.payload.dissect = function(buffer, offset, packet, paren
   return offset
 end
 
--- Message
+-- ***********************************************************************
+-- Message: STREAM_DATA. First field is always Message Type and must be read/interpreted first.
+
 nse_nseix_mtbt_tbt_v1_4.message = {}
 
 -- Display: Message
@@ -1507,16 +1610,16 @@ nse_nseix_mtbt_tbt_v1_4.message.dissect = function(buffer, offset, packet, paren
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nse_nseix_mtbt_tbt_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_nse_nseix_mtbt_tbt_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nse_nseix_mtbt_tbt_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nse_nseix_mtbt_tbt_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1532,7 +1635,9 @@ nse_nseix_mtbt_tbt_v1_4.message.dissect = function(buffer, offset, packet, paren
   end
 end
 
--- Stream Header
+-- ***********************************************************************
+-- Stream Header: STREAM_HEADER
+
 nse_nseix_mtbt_tbt_v1_4.stream_header = {}
 
 -- Size: Stream Header
@@ -1566,12 +1671,12 @@ end
 nse_nseix_mtbt_tbt_v1_4.stream_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nseix_mtbt_tbt_v1_4.fields.stream_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4.fields.stream_header, buffer(offset, 0))
     local index = nse_nseix_mtbt_tbt_v1_4.stream_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nseix_mtbt_tbt_v1_4.stream_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1580,7 +1685,9 @@ nse_nseix_mtbt_tbt_v1_4.stream_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mtbt Udp Packet. One STREAM_DATA message per packet.
+
 nse_nseix_mtbt_tbt_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -1622,7 +1729,7 @@ function omi_nse_nseix_mtbt_tbt_v1_4.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nse_nseix_mtbt_tbt_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nse_nseix_mtbt_tbt_v1_4, buffer(), omi_nse_nseix_mtbt_tbt_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nse_nseix_mtbt_tbt_v1_4, buffer(), omi_nse_nseix_mtbt_tbt_v1_4.description, "("..buffer:len().." Bytes)")
   return nse_nseix_mtbt_tbt_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

@@ -182,6 +182,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -274,7 +288,10 @@ end
 -- Asx AsxSecurities Trade Ouch 2.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 asx_asxsecurities_trade_ouch_v2_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -294,25 +311,27 @@ asx_asxsecurities_trade_ouch_v2_0.accepted_sequence_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_asx_asxsecurities_trade_ouch_v2_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = asx_asxsecurities_trade_ouch_v2_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 asx_asxsecurities_trade_ouch_v2_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -330,12 +349,14 @@ asx_asxsecurities_trade_ouch_v2_0.accepted_session.dissect = function(buffer, of
   local value = trim_left_spaces(range:string())
   local display = asx_asxsecurities_trade_ouch_v2_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity Of Participant
+-- ***********************************************************************
+-- Capacity Of Participant: Capacity of the participant.
+
 asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant = {}
 
 -- Size: Capacity Of Participant
@@ -362,12 +383,14 @@ asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant.dissect = function(buf
   local value = asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.capacity_of_participant, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.capacity_of_participant, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Participant
+-- ***********************************************************************
+-- Clearing Participant: Clearing participant identifier.
+
 asx_asxsecurities_trade_ouch_v2_0.clearing_participant = {}
 
 -- Size: Clearing Participant
@@ -388,12 +411,15 @@ asx_asxsecurities_trade_ouch_v2_0.clearing_participant.dissect = function(buffer
   local value = asx_asxsecurities_trade_ouch_v2_0.clearing_participant.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v2_0.clearing_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.clearing_participant, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.clearing_participant, range, value, display)
 
   return offset + length, value
 end
 
--- Client Account
+-- ***********************************************************************
+-- Client Account: Client – a free text field typically used by the customer to indicate the
+-- ultimate client making the order.
+
 asx_asxsecurities_trade_ouch_v2_0.client_account = {}
 
 -- Size: Client Account
@@ -411,12 +437,14 @@ asx_asxsecurities_trade_ouch_v2_0.client_account.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.client_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_account, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 asx_asxsecurities_trade_ouch_v2_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -445,12 +473,17 @@ asx_asxsecurities_trade_ouch_v2_0.client_packet_type.dissect = function(buffer, 
   local value = asx_asxsecurities_trade_ouch_v2_0.client_packet_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Crossing Key
+-- ***********************************************************************
+-- Crossing Key: Crossing key for Unintentional Crossing Prevention. When two orders from the same
+-- customer with the same crossing key trade out, the resulting trade is treated like a booked
+-- transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing
+-- Prevention for this order.
+
 asx_asxsecurities_trade_ouch_v2_0.crossing_key = {}
 
 -- Size: Crossing Key
@@ -471,12 +504,15 @@ asx_asxsecurities_trade_ouch_v2_0.crossing_key.dissect = function(buffer, offset
   local value = asx_asxsecurities_trade_ouch_v2_0.crossing_key.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.crossing_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.crossing_key, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.crossing_key, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Info
+-- ***********************************************************************
+-- Customer Info: Customer information – a free text field typically used by the customer to
+-- indicate the own order identifier.
+
 asx_asxsecurities_trade_ouch_v2_0.customer_info = {}
 
 -- Size: Customer Info
@@ -494,12 +530,23 @@ asx_asxsecurities_trade_ouch_v2_0.customer_info.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.customer_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.customer_info, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.customer_info, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Source
+-- ***********************************************************************
+-- Deal Source: The deal source is a numeric code that gives information about how the execution
+-- took place. The code matches the deal_source_c variable disseminated in the ASX Trade Open
+-- Interface. Applicable values for OUCH: 1 = Single series to single series auto-matched during
+-- continuous trading. 20 = Single series to single series auto-matched during an auction. 36 =
+-- Tailor made combination match. 43 = Combination order matched against outright legs. 44 = Booked
+-- transaction resulting from Unintentional Crossing Prevention. 45 = Booked transaction resulting
+-- from Unintentional Crossing Prevention during an auction. 46 = Centre Point Preference Matched
+-- trade. 47 = Centre Point trade. 48 = Centre Point booked transaction resulting from Unintentional
+-- Crossing Prevention. 49 = Reserved for future use. 50 = Block Trade. 51 = Preference Block Trade.
+-- 52 = Reserved for future use).
+
 asx_asxsecurities_trade_ouch_v2_0.deal_source = {}
 
 -- Size: Deal Source
@@ -536,12 +583,14 @@ asx_asxsecurities_trade_ouch_v2_0.deal_source.dissect = function(buffer, offset,
   local value = asx_asxsecurities_trade_ouch_v2_0.deal_source.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.deal_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.deal_source, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.deal_source, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 asx_asxsecurities_trade_ouch_v2_0.debug_text = {}
 
 -- Display: Debug Text
@@ -555,12 +604,14 @@ asx_asxsecurities_trade_ouch_v2_0.debug_text.dissect = function(buffer, offset, 
   local value = range:string()
   local display = asx_asxsecurities_trade_ouch_v2_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Directed Wholesale
+-- ***********************************************************************
+-- Directed Wholesale: Directed wholesale indicator for agency orders and transactions.
+
 asx_asxsecurities_trade_ouch_v2_0.directed_wholesale = {}
 
 -- Size: Directed Wholesale
@@ -586,12 +637,14 @@ asx_asxsecurities_trade_ouch_v2_0.directed_wholesale.dissect = function(buffer, 
   local value = asx_asxsecurities_trade_ouch_v2_0.directed_wholesale.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v2_0.directed_wholesale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.directed_wholesale, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.directed_wholesale, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Info
+-- ***********************************************************************
+-- Exchange Info: A free text field used at the customer's discretion.
+
 asx_asxsecurities_trade_ouch_v2_0.exchange_info = {}
 
 -- Size: Exchange Info
@@ -609,12 +662,14 @@ asx_asxsecurities_trade_ouch_v2_0.exchange_info.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.exchange_info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.exchange_info, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.exchange_info, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Venue
+-- ***********************************************************************
+-- Execution Venue: Execution venue.
+
 asx_asxsecurities_trade_ouch_v2_0.execution_venue = {}
 
 -- Size: Execution Venue
@@ -642,12 +697,15 @@ asx_asxsecurities_trade_ouch_v2_0.execution_venue.dissect = function(buffer, off
     display = "Execution Venue: No Value"
   end
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.execution_venue, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.execution_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Existing Order Token
+-- ***********************************************************************
+-- Existing Order Token: The original order token used when the order was entered, not from any
+-- prior amendments.
+
 asx_asxsecurities_trade_ouch_v2_0.existing_order_token = {}
 
 -- Size: Existing Order Token
@@ -665,12 +723,14 @@ asx_asxsecurities_trade_ouch_v2_0.existing_order_token.dissect = function(buffer
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.existing_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.existing_order_token, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.existing_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Ignore, not currently used.
+
 asx_asxsecurities_trade_ouch_v2_0.filler = {}
 
 -- Size: Filler
@@ -688,12 +748,14 @@ asx_asxsecurities_trade_ouch_v2_0.filler.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.filler, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Intermediary Id
+-- ***********************************************************************
+-- Intermediary Id: Intermediary identifier for agency orders and transactions.
+
 asx_asxsecurities_trade_ouch_v2_0.intermediary_id = {}
 
 -- Size: Intermediary Id
@@ -711,12 +773,14 @@ asx_asxsecurities_trade_ouch_v2_0.intermediary_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.intermediary_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.intermediary_id, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.intermediary_id, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned by ASX Trade to each match executed.
+
 asx_asxsecurities_trade_ouch_v2_0.match_id = {}
 
 -- Size: Match Id
@@ -737,12 +801,16 @@ asx_asxsecurities_trade_ouch_v2_0.match_id.dissect = function(buffer, offset, pa
   local value = asx_asxsecurities_trade_ouch_v2_0.match_id.parse(range):tohex(false, " ")
   local display = asx_asxsecurities_trade_ouch_v2_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.match_id, range, range:raw(), display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.match_id, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Minimum Acceptable Quantity
+-- ***********************************************************************
+-- Minimum Acceptable Quantity: MAQ of Centre Point Block order, Any Price Block order or Limit
+-- Sweep order when executing in Centre Point. Specifies the minimum quantity that must be traded in
+-- each execution cycle.
+
 asx_asxsecurities_trade_ouch_v2_0.minimum_acceptable_quantity = {}
 
 -- Size: Minimum Acceptable Quantity
@@ -763,12 +831,14 @@ asx_asxsecurities_trade_ouch_v2_0.minimum_acceptable_quantity.dissect = function
   local value = asx_asxsecurities_trade_ouch_v2_0.minimum_acceptable_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.minimum_acceptable_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.minimum_acceptable_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.minimum_acceptable_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Not used by ASX. Set to zero.
+
 asx_asxsecurities_trade_ouch_v2_0.open_close = {}
 
 -- Size: Open Close
@@ -789,12 +859,14 @@ asx_asxsecurities_trade_ouch_v2_0.open_close.dissect = function(buffer, offset, 
   local value = asx_asxsecurities_trade_ouch_v2_0.open_close.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.open_close, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Order book identifier (i.e. the instrument identifier).
+
 asx_asxsecurities_trade_ouch_v2_0.order_book_id = {}
 
 -- Size: Order Book Id
@@ -815,12 +887,14 @@ asx_asxsecurities_trade_ouch_v2_0.order_book_id.dissect = function(buffer, offse
   local value = asx_asxsecurities_trade_ouch_v2_0.order_book_id.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The order identifier assigned to the order by ASX Trade.
+
 asx_asxsecurities_trade_ouch_v2_0.order_id = {}
 
 -- Size: Order Id
@@ -841,12 +915,14 @@ asx_asxsecurities_trade_ouch_v2_0.order_id.dissect = function(buffer, offset, pa
   local value = asx_asxsecurities_trade_ouch_v2_0.order_id.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Origin
+-- ***********************************************************************
+-- Order Origin: Origin or order information for agency orders and transactions.
+
 asx_asxsecurities_trade_ouch_v2_0.order_origin = {}
 
 -- Size: Order Origin
@@ -864,12 +940,14 @@ asx_asxsecurities_trade_ouch_v2_0.order_origin.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.order_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_origin, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Order State
+-- ***********************************************************************
+-- Order State: Current state of the order.
+
 asx_asxsecurities_trade_ouch_v2_0.order_state = {}
 
 -- Size: Order State
@@ -896,12 +974,14 @@ asx_asxsecurities_trade_ouch_v2_0.order_state.dissect = function(buffer, offset,
   local value = asx_asxsecurities_trade_ouch_v2_0.order_state.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.order_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_state, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_state, range, value, display)
 
   return offset + length, value
 end
 
--- Order Token
+-- ***********************************************************************
+-- Order Token: Client-generated order identifier
+
 asx_asxsecurities_trade_ouch_v2_0.order_token = {}
 
 -- Size: Order Token
@@ -929,12 +1009,14 @@ asx_asxsecurities_trade_ouch_v2_0.order_token.dissect = function(buffer, offset,
     display = "Order Token: No Value"
   end
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_token, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_token, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ouch Order Type
+
 asx_asxsecurities_trade_ouch_v2_0.ouch_order_type = {}
 
 -- Size: Ouch Order Type
@@ -968,12 +1050,14 @@ asx_asxsecurities_trade_ouch_v2_0.ouch_order_type.dissect = function(buffer, off
   local value = asx_asxsecurities_trade_ouch_v2_0.ouch_order_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v2_0.ouch_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.ouch_order_type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.ouch_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 asx_asxsecurities_trade_ouch_v2_0.packet_length = {}
 
 -- Size: Packet Length
@@ -994,12 +1078,14 @@ asx_asxsecurities_trade_ouch_v2_0.packet_length.dissect = function(buffer, offse
   local value = asx_asxsecurities_trade_ouch_v2_0.packet_length.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 asx_asxsecurities_trade_ouch_v2_0.password = {}
 
 -- Size: Password
@@ -1017,12 +1103,15 @@ asx_asxsecurities_trade_ouch_v2_0.password.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = asx_asxsecurities_trade_ouch_v2_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.password, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Order Token
+-- ***********************************************************************
+-- Previous Order Token: The original order token used when the order was entered, not from any
+-- prior amendments.
+
 asx_asxsecurities_trade_ouch_v2_0.previous_order_token = {}
 
 -- Size: Previous Order Token
@@ -1040,12 +1129,14 @@ asx_asxsecurities_trade_ouch_v2_0.previous_order_token.dissect = function(buffer
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.previous_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.previous_order_token, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.previous_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order (signed integer)
+
 asx_asxsecurities_trade_ouch_v2_0.price = {}
 
 -- Size: Price
@@ -1072,12 +1163,14 @@ asx_asxsecurities_trade_ouch_v2_0.price.dissect = function(buffer, offset, packe
   local value = asx_asxsecurities_trade_ouch_v2_0.price.translate(raw)
   local display = asx_asxsecurities_trade_ouch_v2_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.price, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Order quantity
+
 asx_asxsecurities_trade_ouch_v2_0.quantity = {}
 
 -- Size: Quantity
@@ -1098,12 +1191,14 @@ asx_asxsecurities_trade_ouch_v2_0.quantity.dissect = function(buffer, offset, pa
   local value = asx_asxsecurities_trade_ouch_v2_0.quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: The reason for the cancellation.
+
 asx_asxsecurities_trade_ouch_v2_0.reason = {}
 
 -- Size: Reason
@@ -1134,12 +1229,14 @@ asx_asxsecurities_trade_ouch_v2_0.reason.dissect = function(buffer, offset, pack
   local value = asx_asxsecurities_trade_ouch_v2_0.reason.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.reason, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: ASX Trade error code.
+
 asx_asxsecurities_trade_ouch_v2_0.reject_code = {}
 
 -- Size: Reject Code
@@ -1160,12 +1257,14 @@ asx_asxsecurities_trade_ouch_v2_0.reject_code.dissect = function(buffer, offset,
   local value = asx_asxsecurities_trade_ouch_v2_0.reject_code.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.reject_code, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 asx_asxsecurities_trade_ouch_v2_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1191,12 +1290,15 @@ asx_asxsecurities_trade_ouch_v2_0.reject_reason_code.dissect = function(buffer, 
   local value = asx_asxsecurities_trade_ouch_v2_0.reject_reason_code.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Replacement Order Token
+-- ***********************************************************************
+-- Replacement Order Token: The original order token used when the order was entered, or the
+-- replacement order token from any prior amendments.
+
 asx_asxsecurities_trade_ouch_v2_0.replacement_order_token = {}
 
 -- Size: Replacement Order Token
@@ -1214,12 +1316,15 @@ asx_asxsecurities_trade_ouch_v2_0.replacement_order_token.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v2_0.replacement_order_token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.replacement_order_token, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.replacement_order_token, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 asx_asxsecurities_trade_ouch_v2_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1239,25 +1344,28 @@ asx_asxsecurities_trade_ouch_v2_0.requested_sequence_number.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_asx_asxsecurities_trade_ouch_v2_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = asx_asxsecurities_trade_ouch_v2_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 asx_asxsecurities_trade_ouch_v2_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1275,12 +1383,14 @@ asx_asxsecurities_trade_ouch_v2_0.requested_session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = asx_asxsecurities_trade_ouch_v2_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1309,12 +1419,14 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type.dissect = function(buff
   local value = asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 asx_asxsecurities_trade_ouch_v2_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1344,12 +1456,14 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet_type.dissect = function(buffer, 
   local value = asx_asxsecurities_trade_ouch_v2_0.server_packet_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sell Quantity
+-- ***********************************************************************
+-- Short Sell Quantity: For short sell orders, the portion of the quantity that is short.
+
 asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity = {}
 
 -- Size: Short Sell Quantity
@@ -1370,12 +1484,14 @@ asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity.dissect = function(buffer,
   local value = asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.short_sell_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.short_sell_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The type of order being entered.
+
 asx_asxsecurities_trade_ouch_v2_0.side = {}
 
 -- Size: Side
@@ -1403,12 +1519,14 @@ asx_asxsecurities_trade_ouch_v2_0.side.dissect = function(buffer, offset, packet
   local value = asx_asxsecurities_trade_ouch_v2_0.side.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v2_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.side, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: The time validity of the order.
+
 asx_asxsecurities_trade_ouch_v2_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1435,12 +1553,14 @@ asx_asxsecurities_trade_ouch_v2_0.time_in_force.dissect = function(buffer, offse
   local value = asx_asxsecurities_trade_ouch_v2_0.time_in_force.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp Nanoseconds
+-- ***********************************************************************
+-- Timestamp Nanoseconds: UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC).
+
 asx_asxsecurities_trade_ouch_v2_0.timestamp_nanoseconds = {}
 
 -- Size: Timestamp Nanoseconds
@@ -1461,12 +1581,17 @@ asx_asxsecurities_trade_ouch_v2_0.timestamp_nanoseconds.dissect = function(buffe
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price that the order traded at (signed integer). Note: Number of decimals is
+-- specified in the ITCH Order Book Directory message: ASX Trade ITCH and Glimpse Specification. The
+-- number of decimal places for prices in ASX Trade OUCH is universally set to two decimal places,
+-- regardless of the configured number of decimal places for the instrument in ASX Trade.
+
 asx_asxsecurities_trade_ouch_v2_0.trade_price = {}
 
 -- Size: Trade Price
@@ -1493,12 +1618,14 @@ asx_asxsecurities_trade_ouch_v2_0.trade_price.dissect = function(buffer, offset,
   local value = asx_asxsecurities_trade_ouch_v2_0.trade_price.translate(raw)
   local display = asx_asxsecurities_trade_ouch_v2_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Traded Quantity
+-- ***********************************************************************
+-- Traded Quantity: Quantity that traded.
+
 asx_asxsecurities_trade_ouch_v2_0.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1519,12 +1646,14 @@ asx_asxsecurities_trade_ouch_v2_0.traded_quantity.dissect = function(buffer, off
   local value = asx_asxsecurities_trade_ouch_v2_0.traded_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1552,12 +1681,14 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type.dissect = function(bu
   local value = asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 asx_asxsecurities_trade_ouch_v2_0.username = {}
 
 -- Size: Username
@@ -1575,7 +1706,7 @@ asx_asxsecurities_trade_ouch_v2_0.username.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = asx_asxsecurities_trade_ouch_v2_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.username, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -1585,7 +1716,10 @@ end
 -- Dissect Asx AsxSecurities Trade Ouch 2.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 asx_asxsecurities_trade_ouch_v2_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1602,7 +1736,10 @@ asx_asxsecurities_trade_ouch_v2_0.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 asx_asxsecurities_trade_ouch_v2_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1619,7 +1756,9 @@ asx_asxsecurities_trade_ouch_v2_0.server_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Match Attributes
+-- ***********************************************************************
+-- Match Attributes: Match attributes of the executed order
+
 asx_asxsecurities_trade_ouch_v2_0.match_attributes = {}
 
 -- Size: Match Attributes
@@ -1644,13 +1783,13 @@ end
 asx_asxsecurities_trade_ouch_v2_0.match_attributes.bits = function(range, value, packet, parent)
 
   -- Passive Aggressive Indicator: 1 Bit
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.passive_aggressive_indicator, range, value)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.passive_aggressive_indicator, range, value)
 
   -- Crossing Dealing Capacity: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.crossing_dealing_capacity, range, value)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.crossing_dealing_capacity, range, value)
 
   -- Reserved: 5 Bit
-  parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.reserved, range, value)
+  tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.reserved, range, value)
 end
 
 -- Dissect: Match Attributes
@@ -1659,7 +1798,7 @@ asx_asxsecurities_trade_ouch_v2_0.match_attributes.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = asx_asxsecurities_trade_ouch_v2_0.match_attributes.parse(range)
   local display = asx_asxsecurities_trade_ouch_v2_0.match_attributes.display(range, value, packet, parent)
-  local element = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.match_attributes, range, display)
+  local element = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.match_attributes, range, display)
 
   if show.structs then
     asx_asxsecurities_trade_ouch_v2_0.match_attributes.bits(range, value, packet, element)
@@ -1668,7 +1807,10 @@ asx_asxsecurities_trade_ouch_v2_0.match_attributes.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: The Order Executed message is returned when an order partially or fully
+-- trades.
+
 asx_asxsecurities_trade_ouch_v2_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1722,12 +1864,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_executed_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1736,7 +1878,11 @@ asx_asxsecurities_trade_ouch_v2_0.order_executed_message.dissect = function(buff
   end
 end
 
--- Order Cancelled Message
+-- ***********************************************************************
+-- Order Cancelled Message: The Order Cancelled message informs the ASX Trade OUCH user that an
+-- order has been cancelled. This could be to acknowledge a Cancel Order or Cancel By Order Id
+-- message, or it could be as a result of system cancellation of an order.
+
 asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message = {}
 
 -- Size: Order Cancelled Message
@@ -1782,12 +1928,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_cancelled_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1796,7 +1942,10 @@ asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message.dissect = function(buf
   end
 end
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: The Order Replaced message acknowledges the receipt and acceptance of a
+-- valid Replace Order message.
+
 asx_asxsecurities_trade_ouch_v2_0.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -1918,12 +2067,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_replaced_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1932,7 +2081,10 @@ asx_asxsecurities_trade_ouch_v2_0.order_replaced_message.dissect = function(buff
   end
 end
 
--- Order Rejected Message
+-- ***********************************************************************
+-- Order Rejected Message: This message is returned when an Enter Order, Replace Order, Cancel Order
+-- or Cancel By Order ID message is rejected
+
 asx_asxsecurities_trade_ouch_v2_0.order_rejected_message = {}
 
 -- Size: Order Rejected Message
@@ -1966,12 +2118,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.order_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_rejected_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.order_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.order_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1980,7 +2132,13 @@ asx_asxsecurities_trade_ouch_v2_0.order_rejected_message.dissect = function(buff
   end
 end
 
--- Order Accepted Message
+-- ***********************************************************************
+-- Order Accepted Message: The Order Accepted message acknowledges the receipt and acceptance of a
+-- valid Enter Order message. The data fields from the Enter Order message are echoed back in the
+-- Order Accepted message, but some of the accepted values may differ from the entered values for
+-- some fields, depending on the state of the order. If the order for example traded immediately at
+-- entry, the Order Accepted message will show the state of the order after the trade.
+
 asx_asxsecurities_trade_ouch_v2_0.order_accepted_message = {}
 
 -- Size: Order Accepted Message
@@ -2098,12 +2256,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.order_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.order_accepted_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.order_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.order_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2112,7 +2270,10 @@ asx_asxsecurities_trade_ouch_v2_0.order_accepted_message.dissect = function(buff
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 asx_asxsecurities_trade_ouch_v2_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2134,7 +2295,11 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_message.dissect = function(buffer, o
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2173,8 +2338,8 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.fields = function(buffer
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2186,8 +2351,8 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.fields = function(buffer
         asx_asxsecurities_trade_ouch_v2_0.stream_occurrence = asx_asxsecurities_trade_ouch_v2_0.stream_occurrence + 1
         local value = memo[asx_asxsecurities_trade_ouch_v2_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2209,11 +2374,11 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2224,7 +2389,10 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.dissect = function(buffe
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2250,12 +2418,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2264,7 +2432,10 @@ asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet.dissect = function(buffe
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2301,12 +2472,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2315,7 +2486,10 @@ asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet.dissect = function(buffe
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 asx_asxsecurities_trade_ouch_v2_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2354,12 +2528,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.debug_packet, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2368,7 +2542,9 @@ asx_asxsecurities_trade_ouch_v2_0.debug_packet.dissect = function(buffer, offset
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 asx_asxsecurities_trade_ouch_v2_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2391,7 +2567,9 @@ asx_asxsecurities_trade_ouch_v2_0.server_payload.dissect = function(buffer, offs
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 asx_asxsecurities_trade_ouch_v2_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2421,12 +2599,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_packet_header, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2435,7 +2613,9 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet_header.dissect = function(buffer
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 asx_asxsecurities_trade_ouch_v2_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2468,16 +2648,16 @@ asx_asxsecurities_trade_ouch_v2_0.server_soup_bin_tcp_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v2_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_asx_asxsecurities_trade_ouch_v2_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_asx_asxsecurities_trade_ouch_v2_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = asx_asxsecurities_trade_ouch_v2_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2514,7 +2694,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 asx_asxsecurities_trade_ouch_v2_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2566,7 +2748,10 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 asx_asxsecurities_trade_ouch_v2_0.logout_request = {}
 
 -- Display: Logout Request
@@ -2583,7 +2768,10 @@ asx_asxsecurities_trade_ouch_v2_0.logout_request.dissect = function(buffer, offs
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 asx_asxsecurities_trade_ouch_v2_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2600,7 +2788,13 @@ asx_asxsecurities_trade_ouch_v2_0.client_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Cancel By Order Id Message
+-- ***********************************************************************
+-- Cancel By Order Id Message: The Cancel By Order ID message is used to cancel an existing own
+-- customer order that was entered with ASX Trade OUCH or another protocol (for example the OMNet
+-- API), using the order ID to identify the order being cancelled. The response to a successful
+-- Cancel By Order ID message is an Order Cancelled message. If the cancellation is rejected, the
+-- Order Rejected message will be returned.
+
 asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message = {}
 
 -- Size: Cancel By Order Id Message
@@ -2634,12 +2828,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.cancel_by_order_id_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.cancel_by_order_id_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2648,7 +2842,12 @@ asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message.dissect = function(
   end
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: The Cancel Order message is used to cancel an existing order that was
+-- entered with ASX Trade OUCH, using the order token to identify the order being cancelled. The
+-- response to a successful Cancel Order message is an Order Cancelled message. If the cancellation
+-- is rejected, the Order Rejected message will be returned.
+
 asx_asxsecurities_trade_ouch_v2_0.cancel_order_message = {}
 
 -- Size: Cancel Order Message
@@ -2674,12 +2873,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.cancel_order_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2688,7 +2887,11 @@ asx_asxsecurities_trade_ouch_v2_0.cancel_order_message.dissect = function(buffer
   end
 end
 
--- Replace Order Message
+-- ***********************************************************************
+-- Replace Order Message: The Replace Order message is used to amend an existing order that was
+-- entered with ASX Trade OUCH. The response to a successful Replace Order message is an Order
+-- Replaced message. If the amendment is rejected, the Order Rejected message will be returned.
+
 asx_asxsecurities_trade_ouch_v2_0.replace_order_message = {}
 
 -- Size: Replace Order Message
@@ -2774,12 +2977,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.replace_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.replace_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.replace_order_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.replace_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.replace_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2788,7 +2991,11 @@ asx_asxsecurities_trade_ouch_v2_0.replace_order_message.dissect = function(buffe
   end
 end
 
--- Enter Order Message
+-- ***********************************************************************
+-- Enter Order Message: The Enter Order message is used to enter a new order into the market. The
+-- response to a successful Enter Order message is an Order Accepted message. If the order is
+-- rejected, the Order Rejected message will be returned.
+
 asx_asxsecurities_trade_ouch_v2_0.enter_order_message = {}
 
 -- Size: Enter Order Message
@@ -2894,12 +3101,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.enter_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.enter_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.enter_order_message, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.enter_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.enter_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2908,7 +3115,10 @@ asx_asxsecurities_trade_ouch_v2_0.enter_order_message.dissect = function(buffer,
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 asx_asxsecurities_trade_ouch_v2_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -2929,7 +3139,10 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_message.dissect = function(buffer,
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2967,11 +3180,11 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2982,7 +3195,10 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet.dissect = function(buf
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 asx_asxsecurities_trade_ouch_v2_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3020,12 +3236,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.login_request_packet, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3034,7 +3250,9 @@ asx_asxsecurities_trade_ouch_v2_0.login_request_packet.dissect = function(buffer
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 asx_asxsecurities_trade_ouch_v2_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3056,7 +3274,9 @@ asx_asxsecurities_trade_ouch_v2_0.client_payload.dissect = function(buffer, offs
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 asx_asxsecurities_trade_ouch_v2_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3086,12 +3306,12 @@ end
 asx_asxsecurities_trade_ouch_v2_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_packet_header, buffer(offset, 0))
     local index = asx_asxsecurities_trade_ouch_v2_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asx_asxsecurities_trade_ouch_v2_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3100,7 +3320,9 @@ asx_asxsecurities_trade_ouch_v2_0.client_packet_header.dissect = function(buffer
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 asx_asxsecurities_trade_ouch_v2_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3133,16 +3355,16 @@ asx_asxsecurities_trade_ouch_v2_0.client_soup_bin_tcp_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v2_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_asx_asxsecurities_trade_ouch_v2_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_asx_asxsecurities_trade_ouch_v2_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = asx_asxsecurities_trade_ouch_v2_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3179,7 +3401,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 asx_asxsecurities_trade_ouch_v2_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3327,12 +3551,12 @@ function omi_asx_asxsecurities_trade_ouch_v2_0.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0, buffer(), omi_asx_asxsecurities_trade_ouch_v2_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0, buffer(), omi_asx_asxsecurities_trade_ouch_v2_0.description, "("..buffer:len().." Bytes)")
     return asx_asxsecurities_trade_ouch_v2_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v2_0, buffer(), omi_asx_asxsecurities_trade_ouch_v2_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_asx_asxsecurities_trade_ouch_v2_0, buffer(), omi_asx_asxsecurities_trade_ouch_v2_0.description, "("..buffer:len().." Bytes)")
   return asx_asxsecurities_trade_ouch_v2_0.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -252,6 +252,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -279,7 +293,9 @@ end
 -- Tmx Tsx QuantumFeedLevel2Recovery Xmt 3.6 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ack Required Poss Dup
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack_required_poss_dup = {}
 
 -- Size: Ack Required Poss Dup
@@ -305,12 +321,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack_required_poss_dup.dissect = funct
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack_required_poss_dup.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack_required_poss_dup.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.ack_required_poss_dup, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.ack_required_poss_dup, range, value, display)
 
   return offset + length, value
 end
 
--- Admin Id
+-- ***********************************************************************
+-- Admin Id: Admin ID for short window (1 to 255). Note: 0 is not allowed as a value.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_id = {}
 
 -- Size: Admin Id
@@ -331,12 +349,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_id.dissect = function(buffer, o
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_id, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot
+-- ***********************************************************************
+-- Board Lot: Contains The Board Lot Size
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.board_lot = {}
 
 -- Size: Board Lot
@@ -362,12 +382,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.board_lot.dissect = function(buffer, 
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.board_lot.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.board_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.board_lot, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.board_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Number
+-- ***********************************************************************
+-- Broker Number: An Exchange Assigned Public Number Uniquely Identifying A Partici Pating
+-- Organization
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.broker_number = {}
 
 -- Size: Broker Number
@@ -393,12 +416,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.broker_number.dissect = function(buff
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.broker_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.broker_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.broker_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Broker Number
+-- ***********************************************************************
+-- Buy Broker Number: An Exchange Assigned Public Number Uniquely Identifying A Partici Pating
+-- Organization Associated With A Buy Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_broker_number = {}
 
 -- Size: Buy Broker Number
@@ -424,12 +450,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_broker_number.dissect = function(
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_broker_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_broker_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_broker_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Display Volume
+-- ***********************************************************************
+-- Buy Display Volume: Public Remaining Display Volume For The Buy Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_display_volume = {}
 
 -- Size: Buy Display Volume
@@ -455,12 +483,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_display_volume.dissect = function
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_display_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_display_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_display_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_display_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Maximum Quantity
+-- ***********************************************************************
+-- Buy Maximum Quantity: The Maximum Quantity Of A Mutual Fund Allowed To Purchase
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_maximum_quantity = {}
 
 -- Size: Buy Maximum Quantity
@@ -486,12 +516,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_maximum_quantity.dissect = functi
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_maximum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_maximum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_maximum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_maximum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Minimum Quantity
+-- ***********************************************************************
+-- Buy Minimum Quantity: The Minimum Quantity Of A Mutual Fund Required To Purchase
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_minimum_quantity = {}
 
 -- Size: Buy Minimum Quantity
@@ -517,12 +549,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_minimum_quantity.dissect = functi
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_minimum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_minimum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Id
+-- ***********************************************************************
+-- Buy Order Id: Public Numeric Identifier Assigned To The Buy Order By The Trading System
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_order_id = {}
 
 -- Size: Buy Order Id
@@ -548,12 +582,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_order_id.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_order_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.buy_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_order_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.buy_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bypass
+-- ***********************************************************************
+-- Bypass: An Indicator For Bypass Crosses Which Can Be Printed Outside Of The Protected Nbbo And
+-- Are Not Subject To Cross Interference
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.bypass = {}
 
 -- Size: Bypass
@@ -579,12 +616,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.bypass.dissect = function(buffer, off
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.bypass.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.bypass.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.bypass, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.bypass, range, value, display)
 
   return offset + length, value
 end
 
--- Calculated Opening Price
+-- ***********************************************************************
+-- Calculated Opening Price: The Price At Which Orders Will Trade At The Open
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.calculated_opening_price = {}
 
 -- Size: Calculated Opening Price
@@ -621,12 +660,17 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.calculated_opening_price.dissect = fu
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.calculated_opening_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.calculated_opening_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.calculated_opening_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.calculated_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Comment
+-- ***********************************************************************
+-- Comment: A Text Field Corresponding To A Reason Code Entered When A Stock Is Halted Or The
+-- Initiator Of A Delayed Opening On A Stock Or When There Is A Change To The Rt Oddlot Trader On A
+-- Stock As Well This Is A System Produced Text Field To Describe The Disabling Of The Moc Session
+-- By Tsx Trading Services
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.comment = {}
 
 -- Size: Comment
@@ -644,12 +688,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.comment.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.comment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.comment, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.comment, range, value, display)
 
   return offset + length, value
 end
 
--- Credits
+-- ***********************************************************************
+-- Credits: Reserved for future use. Value is 0.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.credits = {}
 
 -- Size: Credits
@@ -674,12 +720,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.credits.dissect = function(buffer, of
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.credits.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.credits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.credits, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.credits, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Type Of Crosses Originating From A Participating Organization Between Managed
+-- Accounts That Have The Same Manager
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cross_type = {}
 
 -- Size: Cross Type
@@ -725,12 +774,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cross_type.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cross_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cross_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The Currency Associated With A Reported Price
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.currency = {}
 
 -- Size: Currency
@@ -756,12 +807,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.currency.dissect = function(buffer, o
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.currency.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.currency, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip
+-- ***********************************************************************
+-- Cusip: Clearing And Settlement Registration Number
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cusip = {}
 
 -- Size: Cusip
@@ -779,12 +832,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cusip.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cusip.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cusip, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cusip, range, value, display)
 
   return offset + length, value
 end
 
--- Face Value
+-- ***********************************************************************
+-- Face Value: The Face Value Of A Debenture
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.face_value = {}
 
 -- Size: Face Value
@@ -821,12 +876,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.face_value.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.face_value.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.face_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.face_value, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.face_value, range, value, display)
 
   return offset + length, value
 end
 
--- Far Indicative Closing Price
+-- ***********************************************************************
+-- Far Indicative Closing Price: The Calculated Closing Price That Will Maximize The Number Of
+-- Shares Matched Based On Closing Interest Only Moc Loc This Calculation Excludes Continuous Market
+-- Orders
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.far_indicative_closing_price = {}
 
 -- Size: Far Indicative Closing Price
@@ -863,12 +922,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.far_indicative_closing_price.dissect 
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.far_indicative_closing_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.far_indicative_closing_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.far_indicative_closing_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.far_indicative_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Hb Interval
+-- ***********************************************************************
+-- Hb Interval: Heartbeat interval in milliseconds (1 to 65536).
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.hb_interval = {}
 
 -- Size: Hb Interval
@@ -889,12 +950,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.hb_interval.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.hb_interval.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.hb_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.hb_interval, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.hb_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Reference Price
+-- ***********************************************************************
+-- Imbalance Reference Price: The Price That Determines If A Given Limit Priced Market On Close Loc
+-- Order Can Contribute To The Moc Imbalance All Loc Orders That Are Priced Equal To Or More
+-- Aggressively Than This Price Will Contribute To The Moc Imbalance
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_reference_price = {}
 
 -- Size: Imbalance Reference Price
@@ -931,12 +996,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_reference_price.dissect = f
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_reference_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_reference_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_reference_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: Marker To Indicate Which Side Has An Imbalance Volume For Market On Close
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -967,12 +1034,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_side.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_side.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Volume
+-- ***********************************************************************
+-- Imbalance Volume: Identifies The Volume Of Shares Of The Imbalance Side For Market On Close
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_volume = {}
 
 -- Size: Imbalance Volume
@@ -998,12 +1067,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_volume.dissect = function(b
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Initiated By
+-- ***********************************************************************
+-- Initiated By: Indicates Which Side Began The Trade Correction
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.initiated_by = {}
 
 -- Size: Initiated By
@@ -1030,12 +1101,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.initiated_by.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.initiated_by.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.initiated_by.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.initiated_by, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.initiated_by, range, value, display)
 
   return offset + length, value
 end
 
--- Is Conditional
+-- ***********************************************************************
+-- Is Conditional: Indicates A Firm Up Conditional To Firm Up Conditional Execution
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_conditional = {}
 
 -- Size: Is Conditional
@@ -1061,12 +1134,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_conditional.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_conditional.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_conditional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_conditional, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_conditional, range, value, display)
 
   return offset + length, value
 end
 
--- Is Dark
+-- ***********************************************************************
+-- Is Dark: Indicates The Passive Side Of The Trade Is Dark
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_dark = {}
 
 -- Size: Is Dark
@@ -1092,12 +1167,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_dark.dissect = function(buffer, of
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_dark.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_dark.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_dark, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_dark, range, value, display)
 
   return offset + length, value
 end
 
--- Is Mid Only
+-- ***********************************************************************
+-- Is Mid Only: Indicates A Dark Contra Midpoint Only Plus To Contra Midpoint Only Plus Execution
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_mid_only = {}
 
 -- Size: Is Mid Only
@@ -1123,12 +1200,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_mid_only.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_mid_only.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.is_mid_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_mid_only, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.is_mid_only, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale
+-- ***********************************************************************
+-- Last Sale: Last Sale Price Of A Stock
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.last_sale = {}
 
 -- Size: Last Sale
@@ -1165,12 +1244,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.last_sale.dissect = function(buffer, 
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.last_sale.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.last_sale.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.last_sale, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.last_sale, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: The Market On Which A Security Is Listed
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.listing_market = {}
 
 -- Size: Listing Market
@@ -1201,12 +1282,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.listing_market.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.listing_market.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.listing_market, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Imbalance Side
+-- ***********************************************************************
+-- Market Order Imbalance Side: Side Buy Or Sell Of The Market Order Imbalance Volume
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_side = {}
 
 -- Size: Market Order Imbalance Side
@@ -1237,12 +1320,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_side.dissect =
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_side.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_order_imbalance_side, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_order_imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Imbalance Volume
+-- ***********************************************************************
+-- Market Order Imbalance Volume: Indicates The Share Imbalance When Considering Moc Orders Only
+-- Note This Will Not Change From Freeze Period As Moc Orders Are Not Allowed After This Time
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_volume = {}
 
 -- Size: Market Order Imbalance Volume
@@ -1268,12 +1354,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_volume.dissect
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_order_imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_order_imbalance_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_order_imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: Indicates The Current Market State
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state = {}
 
 -- Size: Market State
@@ -1315,12 +1403,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_state, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message from Header to Body inclusive
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.message_length = {}
 
 -- Size: Message Length
@@ -1341,12 +1431,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.message_length.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.message_length.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Eligible
+-- ***********************************************************************
+-- Moc Eligible: Identifies Whether The Stock Is Eligible To Trade In The Market On Close Session
+-- Each Trading Day
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_eligible = {}
 
 -- Size: Moc Eligible
@@ -1372,12 +1465,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_eligible.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_eligible.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.moc_eligible, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.moc_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of this message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_length = {}
 
 -- Size: Msg Length
@@ -1398,12 +1493,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_length.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_length.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_length, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Type
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_type = {}
 
 -- Size: Msg Type
@@ -1456,12 +1553,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_type.dissect = function(buffer, o
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Version
+-- ***********************************************************************
+-- Msg Version: Message version number
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_version = {}
 
 -- Size: Msg Version
@@ -1482,12 +1581,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_version.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_version.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.msg_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_version, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.msg_version, range, value, display)
 
   return offset + length, value
 end
 
--- Near Indicative Closing Price
+-- ***********************************************************************
+-- Near Indicative Closing Price: The Calculated Closing Price That Will Maximize The Number Of
+-- Shares Matched Based On On Close Orders Moc Loc And Visible Continuous Market Orders Effectively
+-- This Is The Price At Which The Closing Print Would Occur At The Time Of Publication
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.near_indicative_closing_price = {}
 
 -- Size: Near Indicative Closing Price
@@ -1524,12 +1627,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.near_indicative_closing_price.dissect
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.near_indicative_closing_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.near_indicative_closing_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.near_indicative_closing_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.near_indicative_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Non Resident
+-- ***********************************************************************
+-- Non Resident: A Terms Marker Indicating That Trade Participant Is Not A Canadian Resident
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.non_resident = {}
 
 -- Size: Non Resident
@@ -1555,12 +1660,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.non_resident.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.non_resident.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.non_resident.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.non_resident, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.non_resident, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num Body
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.num_body = {}
 
 -- Size: Num Body
@@ -1581,12 +1688,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.num_body.dissect = function(buffer, o
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.num_body.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.num_body.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.num_body, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.num_body, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Public Numeric Identifier Assigned To An Order By The Trading System
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_id = {}
 
 -- Size: Order Id
@@ -1612,12 +1721,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_id.dissect = function(buffer, o
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price
+-- ***********************************************************************
+-- Order Price: The Price In A Valid Currency
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price = {}
 
 -- Size: Order Price
@@ -1644,12 +1755,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side
+-- ***********************************************************************
+-- Order Side: Market Side Of An Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_side = {}
 
 -- Size: Order Side
@@ -1675,12 +1788,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_side.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_side.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_side, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Trade Number
+-- ***********************************************************************
+-- Orig Trade Number: Used With Trade Corrections To Reference Previously Reported Executions
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.orig_trade_number = {}
 
 -- Size: Orig Trade Number
@@ -1706,12 +1821,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.orig_trade_number.dissect = function(
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.orig_trade_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.orig_trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.orig_trade_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.orig_trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Volume
+-- ***********************************************************************
+-- Paired Volume: The Number Of Moc And Loc Shares That Are Able Be Matched At The Reference Price
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.paired_volume = {}
 
 -- Size: Paired Volume
@@ -1737,12 +1854,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.paired_volume.dissect = function(buff
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.paired_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.paired_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.paired_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.paired_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The Price In A Valid Currency
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price = {}
 
 -- Size: Price
@@ -1779,12 +1898,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price.dissect = function(buffer, offs
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.price, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Variation
+-- ***********************************************************************
+-- Price Variation: This Field Indicates The Absolute Value Of The Percentage Of Deviation Of The
+-- Near Indicative Closing Price From The Reference Price
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price_variation = {}
 
 -- Size: Price Variation
@@ -1821,12 +1943,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price_variation.dissect = function(bu
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price_variation.translate(raw)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.price_variation.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.price_variation, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.price_variation, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Time Stamp
+-- ***********************************************************************
+-- Priority Time Stamp: Time Stamp Assigned By The Trading Engine To Specify Time Priority Of An
+-- Order Orders Are Sequenced In The Order Book Based On Symbol Price And Priority Time Stamp
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.priority_time_stamp = {}
 
 -- Size: Priority Time Stamp
@@ -1847,19 +1972,21 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.priority_time_stamp.dissect = functio
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Priority Time Stamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Product Type
+-- ***********************************************************************
+-- Product Type: The Product Type For A Symbol
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.product_type = {}
 
 -- Size: Product Type
@@ -1889,12 +2016,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.product_type.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.product_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.product_type, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.product_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Protocol Name
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_name = {}
 
 -- Size: Protocol Name
@@ -1919,12 +2048,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_name.dissect = function(buff
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_name.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_name, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_name, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Protocol major version number
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_version = {}
 
 -- Size: Protocol Version
@@ -1944,25 +2075,27 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_version.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, "Protocol Version: No Value")
+    tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, "Protocol Version: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, "Protocol Version: Not Applicable")
+    local item = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, "Protocol Version: Not Applicable")
     item:add_proto_expert_info(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.not_a_number, "Protocol Version is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Reason code for the jump.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reason_code = {}
 
 -- Size: Reason Code
@@ -1989,12 +2122,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reason_code.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reason_code.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reason_code, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: Code for rejection.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_code = {}
 
 -- Size: Reject Code
@@ -2022,12 +2157,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_code.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_code.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_code, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Alphanumeric descriptive message.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_message = {}
 
 -- Size: Reject Message
@@ -2045,12 +2182,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_message.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_message, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_message, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Subcode
+-- ***********************************************************************
+-- Reject Subcode: Reason for rejection.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_subcode = {}
 
 -- Size: Reject Subcode
@@ -2083,12 +2222,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_subcode.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_subcode.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject_subcode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_subcode, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject_subcode, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Msg Length
+-- ***********************************************************************
+-- Rejected Msg Length: Length of this message (BusHdr) in bytes including this field.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_msg_length = {}
 
 -- Size: Rejected Msg Length
@@ -2109,12 +2250,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_msg_length.dissect = functio
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_msg_length.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_msg_length, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Rejected Sequence 1
+-- ***********************************************************************
+-- Rejected Sequence 1: Starting sequence per stream ID of the Business message that results in the
+-- rejection.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_sequence_1 = {}
 
 -- Size: Rejected Sequence 1
@@ -2135,12 +2279,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_sequence_1.dissect = functio
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_sequence_1.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_sequence_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_sequence_1, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_sequence_1, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Session Id
+-- ***********************************************************************
+-- Replay Session Id: Session ID of the source to replay the message.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_session_id = {}
 
 -- Size: Replay Session Id
@@ -2161,12 +2307,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_session_id.dissect = function(
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_session_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_session_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Win
+-- ***********************************************************************
+-- Replay Win: Replay window in seconds.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win = {}
 
 -- Size: Replay Win
@@ -2187,12 +2335,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Win Num
+-- ***********************************************************************
+-- Replay Win Num: Maximum number of replay requests allowed in the window.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_num = {}
 
 -- Size: Replay Win Num
@@ -2213,12 +2363,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_num.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_num.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win_num, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win_num, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Win Size
+-- ***********************************************************************
+-- Replay Win Size: Maximum number of messages, in thousands, allowed in the replay window.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_size = {}
 
 -- Size: Replay Win Size
@@ -2239,12 +2391,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_size.dissect = function(bu
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_size.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_win_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win_size, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_win_size, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Broker Number
+-- ***********************************************************************
+-- Sell Broker Number: An Exchange Assigned Number Uniquely Identifying A Partici Pating
+-- Organization Associated With A Sell Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_broker_number = {}
 
 -- Size: Sell Broker Number
@@ -2270,12 +2425,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_broker_number.dissect = function
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_broker_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_broker_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_broker_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Display Volume
+-- ***********************************************************************
+-- Sell Display Volume: Public Remaining Volume For The Sell Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_display_volume = {}
 
 -- Size: Sell Display Volume
@@ -2301,12 +2458,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_display_volume.dissect = functio
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_display_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_display_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_display_volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_display_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Maximum Quantity
+-- ***********************************************************************
+-- Sell Maximum Quantity: The Maximum Quantity Of A Mutual Fund Allowed To Sell
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_maximum_quantity = {}
 
 -- Size: Sell Maximum Quantity
@@ -2332,12 +2491,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_maximum_quantity.dissect = funct
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_maximum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_maximum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_maximum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_maximum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Minimum Quantity
+-- ***********************************************************************
+-- Sell Minimum Quantity: The Minimum Quantity Of A Mutual Fund Required To Sell
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_minimum_quantity = {}
 
 -- Size: Sell Minimum Quantity
@@ -2363,12 +2524,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_minimum_quantity.dissect = funct
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_minimum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_minimum_quantity, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Id
+-- ***********************************************************************
+-- Sell Order Id: Public Numeric Identifier Assigned To A Sell Order By The Trading System
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_order_id = {}
 
 -- Size: Sell Order Id
@@ -2394,12 +2557,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_order_id.dissect = function(buff
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_order_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sell_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_order_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sell_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 0
+-- ***********************************************************************
+-- Sequence 0: Reserved for future expansion, Value is 0
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_0 = {}
 
 -- Size: Sequence 0
@@ -2424,12 +2589,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_0.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_0.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_0.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_0, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_0, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 1
+-- ***********************************************************************
+-- Sequence 1: Sequence per Stream Id of the Business message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1 = {}
 
 -- Size: Sequence 1
@@ -2450,12 +2617,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 1 Current
+-- ***********************************************************************
+-- Sequence 1 Current: Current next sequence per stream ID.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_current = {}
 
 -- Size: Sequence 1 Current
@@ -2476,12 +2645,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_current.dissect = function
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_current.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_current.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_current, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_current, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 1 End
+-- ***********************************************************************
+-- Sequence 1 End: Ending sequence per stream ID.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_end = {}
 
 -- Size: Sequence 1 End
@@ -2502,12 +2673,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_end.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_end.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_end, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_end, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 1 New
+-- ***********************************************************************
+-- Sequence 1 New: New next sequence per stream ID.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_new = {}
 
 -- Size: Sequence 1 New
@@ -2528,12 +2701,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_new.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_new.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_new.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_new, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_new, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence 1 Start
+-- ***********************************************************************
+-- Sequence 1 Start: Starting sequence per stream ID.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_start = {}
 
 -- Size: Sequence 1 Start
@@ -2554,12 +2729,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_start.dissect = function(b
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_start.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_1_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_start, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_1_start, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Constant Session Id
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.session_id = {}
 
 -- Size: Session Id
@@ -2580,12 +2757,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.session_id.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.session_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.session_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Date
+-- ***********************************************************************
+-- Settlement Date: Settlement Date Associated With The Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_date = {}
 
 -- Size: Settlement Date
@@ -2611,12 +2790,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_date.dissect = function(bu
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_date.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Terms
+-- ***********************************************************************
+-- Settlement Terms: Settlement Terms Associated With The Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_terms = {}
 
 -- Size: Settlement Terms
@@ -2656,12 +2837,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_terms.dissect = function(b
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_terms.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_terms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.settlement_terms, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.settlement_terms, range, value, display)
 
   return offset + length, value
 end
 
--- Source Id
+-- ***********************************************************************
+-- Source Id: Source Id of the Business message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.source_id = {}
 
 -- Size: Source Id
@@ -2689,12 +2872,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.source_id.dissect = function(buffer, 
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.source_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.source_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.source_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.source_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Of Frame
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.start_of_frame = {}
 
 -- Size: Start Of Frame
@@ -2719,12 +2904,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.start_of_frame.dissect = function(buf
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.start_of_frame.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.start_of_frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.start_of_frame, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.start_of_frame, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Group
+-- ***********************************************************************
+-- Stock Group: An Identifier Of The Stock Group
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_group = {}
 
 -- Size: Stock Group
@@ -2750,12 +2937,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_group.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_group.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_group, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_group, range, value, display)
 
   return offset + length, value
 end
 
--- Stock State
+-- ***********************************************************************
+-- Stock State: The State Of The Stock
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_state = {}
 
 -- Size: Stock State
@@ -2784,12 +2973,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_state.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_state, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_state, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Stream Id per Source Id of the Business message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stream_id = {}
 
 -- Size: Stream Id
@@ -2810,12 +3001,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stream_id.dissect = function(buffer, 
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stream_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stream_id, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: A Unique Alphanumeric Identifier For A Security
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol = {}
 
 -- Size: Symbol
@@ -2833,12 +3026,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Test Symbol
+-- ***********************************************************************
+-- Test Symbol: Indicates The Symbol Is A Test Symbol
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.test_symbol = {}
 
 -- Size: Test Symbol
@@ -2864,12 +3059,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.test_symbol.dissect = function(buffer
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.test_symbol.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.test_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.test_symbol, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.test_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Effective Date Of The Trade Will Only Be Filled When The Effective Date Is Different
+-- From The Current Date
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_date = {}
 
 -- Size: Trade Date
@@ -2898,12 +3096,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_date.dissect = function(buffer,
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_date.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_date, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Unique Identifier Assigned To Each Trade On A Per Stock Basis
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_number = {}
 
 -- Size: Trade Number
@@ -2929,12 +3129,14 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_number.dissect = function(buffe
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_number, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time Stamp
+-- ***********************************************************************
+-- Trade Time Stamp: The Time At Which The Trade Occurred Manually Set When A Trade Is Added
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_time_stamp = {}
 
 -- Size: Trade Time Stamp
@@ -2964,12 +3166,15 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_time_stamp.dissect = function(b
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_time_stamp.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_time_stamp, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_time_stamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading System Time Stamp
+-- ***********************************************************************
+-- Trading System Time Stamp: The Time At Which The Event Being Reported Occurred In The Trading
+-- Engine
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trading_system_time_stamp = {}
 
 -- Size: Trading System Time Stamp
@@ -2990,19 +3195,21 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trading_system_time_stamp.dissect = f
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trading System Time Stamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The Quantity Of Shares For An Order Or Fill
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.volume = {}
 
 -- Size: Volume
@@ -3028,7 +3235,7 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.volume.dissect = function(buffer, off
   local value = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.volume, range, value, display)
+  tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -3038,7 +3245,9 @@ end
 -- Dissect Tmx Tsx QuantumFeedLevel2Recovery Xmt 3.6
 -----------------------------------------------------------------------
 
--- Rejected Business Header
+-- ***********************************************************************
+-- Rejected Business Header: Business header reference without a business payload.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header = {}
 
 -- Size: Rejected Business Header
@@ -3062,8 +3271,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header.fields = fun
 
   -- Implicit Rejected Business Header Index
   if rejected_business_header_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_business_header_index, rejected_business_header_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_business_header_index, rejected_business_header_index)
+    tree.set_generated(iteration)
   end
 
   -- Rejected Msg Length: B
@@ -3094,12 +3303,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header.dissect = function(buffer, offset, packet, parent, rejected_business_header_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_business_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.rejected_business_header, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header.fields(buffer, offset, packet, parent, rejected_business_header_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3108,7 +3317,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.rejected_business_header.dissect = fu
   end
 end
 
--- Body Header
+-- ***********************************************************************
+-- Body Header: Xmt Body Header
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_header = {}
 
 -- Size: Body Header
@@ -3138,12 +3349,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_header, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3152,7 +3363,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_header.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Reject
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject = {}
 
 -- Read runtime size of: Reject
@@ -3207,11 +3420,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.reject, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject.fields(buffer, offset, packet, parent, size_of_reject)
-    parent:set_len(size_of_reject)
+    tree.set_len(parent, size_of_reject)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3222,7 +3435,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.reject.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Sequence Jump Record
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record = {}
 
 -- Size: Sequence Jump Record
@@ -3244,8 +3459,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record.fields = functio
 
   -- Implicit Sequence Jump Record Index
   if sequence_jump_record_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump_record_index, sequence_jump_record_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump_record_index, sequence_jump_record_index)
+    tree.set_generated(iteration)
   end
 
   -- Source Id: A
@@ -3270,12 +3485,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record.dissect = function(buffer, offset, packet, parent, sequence_jump_record_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump_record, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump_record, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record.fields(buffer, offset, packet, parent, sequence_jump_record_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3284,7 +3499,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump_record.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Sequence Jump
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump = {}
 
 -- Read runtime size of: Sequence Jump
@@ -3333,11 +3550,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.sequence_jump, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump.fields(buffer, offset, packet, parent, size_of_sequence_jump)
-    parent:set_len(size_of_sequence_jump)
+    tree.set_len(parent, size_of_sequence_jump)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3348,7 +3565,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.sequence_jump.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Trade Correction Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_terms_message = {}
 
 -- Size: Trade Correction Terms Message
@@ -3426,12 +3645,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_correction_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_correction_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3440,7 +3659,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_terms_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Trade Correction Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3534,12 +3755,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_correction_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3548,7 +3769,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_correction_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Trade Cancelled Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_terms_message = {}
 
 -- Size: Trade Cancelled Terms Message
@@ -3582,12 +3805,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_cancelled_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_cancelled_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3596,7 +3819,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_terms_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Trade Cancelled Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_message = {}
 
 -- Size: Trade Cancelled Message
@@ -3642,12 +3867,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_cancelled_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3656,7 +3881,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_cancelled_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Trade Report Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_terms_message = {}
 
 -- Size: Trade Report Terms Message
@@ -3742,12 +3969,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_report_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_report_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3756,7 +3983,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_terms_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Trade Report Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -3858,12 +4087,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.trade_report_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3872,7 +4101,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.trade_report_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Stock Status Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_status_message = {}
 
 -- Size: Stock Status Message
@@ -3918,12 +4149,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.stock_status_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3932,7 +4163,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.stock_status_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Order Price Time Assigned Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_terms_message = {}
 
 -- Size: Order Price Time Assigned Terms Message
@@ -3986,12 +4219,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price_time_assigned_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price_time_assigned_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4000,7 +4233,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_terms_messa
   end
 end
 
+-- ***********************************************************************
 -- Order Price Time Assigned Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_message = {}
 
 -- Size: Order Price Time Assigned Message
@@ -4054,12 +4289,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price_time_assigned_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_price_time_assigned_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4068,7 +4303,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_price_time_assigned_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Order Cancelled Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_terms_message = {}
 
 -- Size: Order Cancelled Terms Message
@@ -4110,12 +4347,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_cancelled_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_cancelled_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4124,7 +4361,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_terms_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Order Cancelled Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_message = {}
 
 -- Size: Order Cancelled Message
@@ -4166,12 +4405,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_cancelled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_cancelled_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4180,7 +4419,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_cancelled_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Order Booked Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_terms_message = {}
 
 -- Size: Order Booked Terms Message
@@ -4246,12 +4487,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_booked_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_booked_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4260,7 +4501,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_terms_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Order Booked Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_message = {}
 
 -- Size: Order Booked Message
@@ -4314,12 +4557,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_booked_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_booked_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4328,7 +4571,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_booked_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Moc Imbalance Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_imbalance_message = {}
 
 -- Size: Moc Imbalance Message
@@ -4394,12 +4639,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.moc_imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.moc_imbalance_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4408,7 +4653,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.moc_imbalance_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Market State Update Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state_update_message = {}
 
 -- Size: Market State Update Message
@@ -4442,12 +4689,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_state_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.market_state_update_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4456,7 +4703,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.market_state_update_message.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Cop Limit
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit = {}
 
 -- Size: Cop Limit
@@ -4476,8 +4725,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit.fields = function(buffer, o
 
   -- Implicit Cop Limit Index
   if cop_limit_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_limit_index, cop_limit_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_limit_index, cop_limit_index)
+    tree.set_generated(iteration)
   end
 
   -- Broker Number: 2 Byte Unsigned Fixed Width Integer Nullable
@@ -4496,12 +4745,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit.dissect = function(buffer, offset, packet, parent, cop_limit_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_limit, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_limit, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit.fields(buffer, offset, packet, parent, cop_limit_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4510,7 +4759,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_limit.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Assign Limit Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_limit_message = {}
 
 -- Size: Assign Limit Message
@@ -4554,12 +4805,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_limit_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_limit_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_limit_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_limit_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_limit_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4568,7 +4819,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_limit_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Assign Cop No Orders Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_no_orders_message = {}
 
 -- Size: Assign Cop No Orders Message
@@ -4602,12 +4855,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_no_orders_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_cop_no_orders_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_cop_no_orders_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_no_orders_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_no_orders_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4616,7 +4869,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_no_orders_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Cop Order
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order = {}
 
 -- Size: Cop Order
@@ -4635,8 +4890,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order.fields = function(buffer, o
 
   -- Implicit Cop Order Index
   if cop_order_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_order_index, cop_order_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_order_index, cop_order_index)
+    tree.set_generated(iteration)
   end
 
   -- Broker Number: 2 Byte Unsigned Fixed Width Integer Nullable
@@ -4652,12 +4907,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order.dissect = function(buffer, offset, packet, parent, cop_order_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_order, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.cop_order, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order.fields(buffer, offset, packet, parent, cop_order_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4666,7 +4921,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.cop_order.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Assign Cop Orders Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_orders_message = {}
 
 -- Size: Assign Cop Orders Message
@@ -4710,12 +4967,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_orders_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_cop_orders_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.assign_cop_orders_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_orders_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_orders_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4724,7 +4981,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.assign_cop_orders_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Order Book Terms Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_terms_message = {}
 
 -- Size: Order Book Terms Message
@@ -4786,12 +5045,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_terms_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_book_terms_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_book_terms_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_terms_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_terms_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4800,7 +5059,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_terms_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Order Book Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_message = {}
 
 -- Size: Order Book Message
@@ -4850,12 +5111,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.order_book_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4864,7 +5125,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.order_book_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Symbol Status Message
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol_status_message = {}
 
 -- Size: Symbol Status Message
@@ -4950,12 +5213,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.symbol_status_message, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4964,7 +5227,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.symbol_status_message.dissect = funct
   end
 end
 
--- Business Message
+-- ***********************************************************************
+-- Business Message: Branch
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_message = {}
 
 -- Dispatch: Business Message
@@ -5002,7 +5267,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_message.dissect = function(b
   return offset
 end
 
--- Business Header
+-- ***********************************************************************
+-- Business Header: Xmt Business Header
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_header = {}
 
 -- Size: Business Header
@@ -5044,12 +5311,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.business_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.business_header, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5058,7 +5325,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.business_header.dissect = function(bu
   end
 end
 
--- Body Message
+-- ***********************************************************************
+-- Body Message: Xmt Body Header
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_message = {}
 
 -- Display: Body Message
@@ -5091,16 +5360,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_message, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
-    parent:set_len(size_of_body_message)
+    tree.set_len(parent, size_of_body_message)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5116,7 +5385,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body_message.dissect = function(buffe
   end
 end
 
--- Body
+-- ***********************************************************************
+-- Body: Xmt Body
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body = {}
 
 -- Display: Body
@@ -5130,8 +5401,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body.fields = function(buffer, offset
 
   -- Implicit Body Index
   if body_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_index, body_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body_index, body_index)
+    tree.set_generated(iteration)
   end
 
   -- Body Header: Struct of 2 fields
@@ -5158,16 +5429,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.body, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
-    parent:set_len(size_of_body)
+    tree.set_len(parent, size_of_body)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5183,7 +5454,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.body.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Ack
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack = {}
 
 -- Read runtime size of: Ack
@@ -5234,11 +5507,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.ack, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack.fields(buffer, offset, packet, parent, size_of_ack)
-    parent:set_len(size_of_ack)
+    tree.set_len(parent, size_of_ack)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5249,7 +5522,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.ack.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Login Response
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_response = {}
 
 -- Read runtime size of: Login Response
@@ -5302,11 +5577,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_response.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.login_response, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_response.fields(buffer, offset, packet, parent, size_of_login_response)
-    parent:set_len(size_of_login_response)
+    tree.set_len(parent, size_of_login_response)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5317,7 +5592,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_response.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Admin Body
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body = {}
 
 -- Size: Admin Body
@@ -5338,8 +5615,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body.fields = function(buffer, 
 
   -- Implicit Admin Body Index
   if admin_body_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_body_index, admin_body_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_body_index, admin_body_index)
+    tree.set_generated(iteration)
   end
 
   -- Source Id: A
@@ -5361,12 +5638,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body.dissect = function(buffer, offset, packet, parent, admin_body_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.admin_body, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body.fields(buffer, offset, packet, parent, admin_body_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5375,7 +5652,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.admin_body.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Body
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.heartbeat_body = {}
 
 -- Read runtime size of: Heartbeat Body
@@ -5424,11 +5703,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.heartbeat_body.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.heartbeat_body, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.heartbeat_body, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.heartbeat_body.fields(buffer, offset, packet, parent, size_of_heartbeat_body)
-    parent:set_len(size_of_heartbeat_body)
+    tree.set_len(parent, size_of_heartbeat_body)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.heartbeat_body.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5439,7 +5718,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.heartbeat_body.dissect = function(buf
   end
 end
 
--- Server Body
+-- ***********************************************************************
+-- Server Body: Branch
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_body = {}
 
 -- Dissect: Server Body
@@ -5469,7 +5750,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_body.dissect = function(buffer
   return offset
 end
 
--- Frame Header
+-- ***********************************************************************
+-- Frame Header: XMT frame prefix and outer header.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.frame_header = {}
 
 -- Size: Frame Header
@@ -5519,12 +5802,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.frame_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.frame_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.frame_header, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.frame_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.frame_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5533,7 +5816,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.frame_header.dissect = function(buffe
   end
 end
 
--- Server Frame
+-- ***********************************************************************
+-- Server Frame: One XMT frame with no trailer.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_frame = {}
 
 -- Display: Server Frame
@@ -5574,16 +5859,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_frame.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.server_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
-    parent:set_len(size_of_server_frame)
+    tree.set_len(parent, size_of_server_frame)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5620,7 +5905,9 @@ local server_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
+-- ***********************************************************************
 -- Server Packet
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5664,7 +5951,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_packet.dissect = function(buff
   return index
 end
 
+-- ***********************************************************************
 -- Replay Range
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range = {}
 
 -- Size: Replay Range
@@ -5686,8 +5975,8 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range.fields = function(buffer
 
   -- Implicit Replay Range Index
   if replay_range_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_range_index, replay_range_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_range_index, replay_range_index)
+    tree.set_generated(iteration)
   end
 
   -- Source Id: A
@@ -5712,12 +6001,12 @@ end
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range.dissect = function(buffer, offset, packet, parent, replay_range_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_range, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_range, buffer(offset, 0))
     local index = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range.fields(buffer, offset, packet, parent, replay_range_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5726,7 +6015,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_range.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Replay Request
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_request = {}
 
 -- Read runtime size of: Replay Request
@@ -5775,11 +6066,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_request.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.replay_request, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_request.fields(buffer, offset, packet, parent, size_of_replay_request)
-    parent:set_len(size_of_replay_request)
+    tree.set_len(parent, size_of_replay_request)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5790,7 +6081,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.replay_request.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Logout
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.logout = {}
 
 -- Read runtime size of: Logout
@@ -5828,11 +6121,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.logout.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.logout, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.logout, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.logout.fields(buffer, offset, packet, parent, size_of_logout)
-    parent:set_len(size_of_logout)
+    tree.set_len(parent, size_of_logout)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.logout.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5843,7 +6136,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.logout.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Login Request
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_request = {}
 
 -- Read runtime size of: Login Request
@@ -5893,11 +6188,11 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_request.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.login_request, buffer(offset, 0))
     local current = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_request.fields(buffer, offset, packet, parent, size_of_login_request)
-    parent:set_len(size_of_login_request)
+    tree.set_len(parent, size_of_login_request)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_request.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5908,7 +6203,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.login_request.dissect = function(buff
   end
 end
 
--- Client Body
+-- ***********************************************************************
+-- Client Body: Branch
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_body = {}
 
 -- Dissect: Client Body
@@ -5934,7 +6231,9 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_body.dissect = function(buffer
   return offset
 end
 
--- Client Frame
+-- ***********************************************************************
+-- Client Frame: One XMT frame with no trailer.
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_frame = {}
 
 -- Display: Client Frame
@@ -5975,16 +6274,16 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_frame.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.client_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
-    parent:set_len(size_of_client_frame)
+    tree.set_len(parent, size_of_client_frame)
     local display = tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6021,7 +6320,9 @@ local client_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
+-- ***********************************************************************
 -- Client Packet
+
 tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -6166,12 +6467,12 @@ function omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.dissector(buffer, packet
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6, buffer(), omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6, buffer(), omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.description, "("..buffer:len().." Bytes)")
     return tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6, buffer(), omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6, buffer(), omi_tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.description, "("..buffer:len().." Bytes)")
   return tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.server_packet.dissect(buffer, packet, protocol)
 end
 

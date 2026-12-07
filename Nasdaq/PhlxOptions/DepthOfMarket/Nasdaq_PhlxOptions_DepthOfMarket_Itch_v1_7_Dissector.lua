@@ -243,6 +243,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -335,7 +349,10 @@ end
 -- Nasdaq PhlxOptions DepthOfMarket Itch 1.7 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -355,25 +372,27 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_session = {}
 
 -- Size: Accepted Session
@@ -391,12 +410,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_session.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: NOTE: When converted to a decimal format, this price is in fixed point format with 6
+-- whole number places followed by 4 decimal digits. The display ask price of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_price = {}
 
 -- Size: Ask Price
@@ -423,12 +445,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_price.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Reference Number Delta
+-- ***********************************************************************
+-- Ask Reference Number Delta: The ask reference number delta associated with the new quote
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_reference_number_delta = {}
 
 -- Size: Ask Reference Number Delta
@@ -449,12 +473,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_reference_number_delta.dissect = 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: The ask contracts of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_size = {}
 
 -- Size: Ask Size
@@ -475,12 +501,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_size.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_size.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Uniquely identifies the Auction for the trading day.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_id = {}
 
 -- Size: Auction Id
@@ -501,12 +529,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_id.dissect = function(buffer,
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Type
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_type = {}
 
 -- Size: Auction Type
@@ -533,12 +563,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_type.dissect = function(buffe
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Base Reference Number
+-- ***********************************************************************
+-- Base Reference Number: The base reference number
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_number = {}
 
 -- Size: Base Reference Number
@@ -559,12 +591,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_number.dissect = funct
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.base_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.base_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The display bid price of the new quote. NOTE: When converted to a decimal format, this
+-- price is in fixed point format with 6 whole number places followed by 4 decimal digits.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_price = {}
 
 -- Size: Bid Price
@@ -591,12 +626,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_price.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Reference Number Delta
+-- ***********************************************************************
+-- Bid Reference Number Delta: The bid reference number delta associated with the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_reference_number_delta = {}
 
 -- Size: Bid Reference Number Delta
@@ -617,12 +654,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_reference_number_delta.dissect = 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: The bid contracts of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_size = {}
 
 -- Size: Bid Size
@@ -643,12 +682,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_size.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_size.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Contracts
+-- ***********************************************************************
+-- Cancelled Contracts: The number of contracts to be removed from the display size of the
+-- order/quote as the result of a cancellation.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.cancelled_contracts = {}
 
 -- Size: Cancelled Contracts
@@ -669,12 +711,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.cancelled_contracts.dissect = functio
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cancelled_contracts.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cancelled_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cancelled_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cancelled_contracts, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Change Reason
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.change_reason = {}
 
 -- Size: Change Reason
@@ -702,12 +746,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.change_reason.dissect = function(buff
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.change_reason.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.change_reason, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -736,12 +782,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_type.dissect = function
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Number
+-- ***********************************************************************
+-- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
+-- matching engine.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_number = {}
 
 -- Size: Cross Number
@@ -762,12 +811,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_number.dissect = function(buffe
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cross_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cross_number, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The PHLX® auction session for which the message is being generated.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_type = {}
 
 -- Size: Cross Type
@@ -792,12 +843,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_type.dissect = function(buffer,
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the options security in the Options
+-- Market.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -825,12 +879,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.current_trading_state.dissect = funct
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.current_trading_state.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Indicator
+-- ***********************************************************************
+-- Customer Indicator: For Order Exposure only.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.customer_indicator = {}
 
 -- Size: Customer Indicator
@@ -859,12 +915,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.customer_indicator.dissect = function
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.customer_indicator.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.customer_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.customer_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.customer_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_text = {}
 
 -- Display: Debug Text
@@ -878,12 +936,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_text.dissect = function(buffer,
   local value = range:string()
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- End Of Replay Sequence Number
+-- ***********************************************************************
+-- End Of Replay Sequence Number: Use this sequence number to resume on the real time Mold Channel.
+-- ASCII representation of the sequence number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_number = {}
 
 -- Size: End Of Replay Sequence Number
@@ -901,12 +962,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_number.dissect
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.end_of_replay_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.end_of_replay_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System Event Code
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.event_code = {}
 
 -- Size: Event Code
@@ -938,12 +1001,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.event_code.dissect = function(buffer,
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.event_code.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Contracts
+-- ***********************************************************************
+-- Executed Contracts: The number of contracts executed.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.executed_contracts = {}
 
 -- Size: Executed Contracts
@@ -964,12 +1029,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.executed_contracts.dissect = function
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.executed_contracts.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.executed_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.executed_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.executed_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Day of the Month of expiration (1- 31)
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_date = {}
 
 -- Size: Expiration Date
@@ -990,12 +1057,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_date.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_date.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month (1-12)
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_month = {}
 
 -- Size: Expiration Month
@@ -1016,12 +1085,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_month.dissect = function(b
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_month.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Last two digits of the year of the option expiration
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_year = {}
 
 -- Size: Expiration Year
@@ -1042,12 +1113,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_year.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_year.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Explicit Strike Price
+-- ***********************************************************************
+-- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
@@ -1074,12 +1147,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.explicit_strike_price.dissect = funct
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.explicit_strike_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.explicit_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.explicit_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Indicates the market side of the imbalance
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -1105,12 +1180,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_direction.dissect = functio
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_direction.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Price
+-- ***********************************************************************
+-- Imbalance Price: The imbalance price.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_price = {}
 
 -- Size: Imbalance Price
@@ -1137,12 +1214,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_price.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Volume
+-- ***********************************************************************
+-- Imbalance Volume: The imbalance contracts.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_volume = {}
 
 -- Size: Imbalance Volume
@@ -1163,12 +1242,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_volume.dissect = function(b
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Market Side
+-- ***********************************************************************
+-- Market Side: The type of order being added. Note: AON order is not posted on the option’s book.
+-- Hence it should not be used to calculate the best bid/ask.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.market_side = {}
 
 -- Size: Market Side
@@ -1198,12 +1280,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.market_side.dissect = function(buffer
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.market_side.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.market_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.market_side, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.market_side, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day. The
+-- match number is also referenced in the Trade Break Message.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.match_number = {}
 
 -- Size: Match Number
@@ -1224,12 +1309,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.match_number.dissect = function(buffe
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.match_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_count = {}
 
 -- Size: Message Count
@@ -1250,12 +1337,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_count.dissect = function(buff
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_count.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_length = {}
 
 -- Size: Message Length
@@ -1276,12 +1365,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_length.dissect = function(buf
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_length.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_type = {}
 
 -- Size: Message Type
@@ -1332,12 +1423,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_type.dissect = function(buffe
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: Minimum Price Variation for this option.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.mpv = {}
 
 -- Size: Mpv
@@ -1364,12 +1457,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.mpv.dissect = function(buffer, offset
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.mpv.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1390,12 +1485,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.nanoseconds.dissect = function(buffer
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.nanoseconds.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Reference Number Delta
+-- ***********************************************************************
+-- New Reference Number Delta: The new reference number delta associated with the new order.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.new_reference_number_delta = {}
 
 -- Size: New Reference Number Delta
@@ -1416,12 +1513,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.new_reference_number_delta.dissect = 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.new_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.new_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.new_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.new_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Reference Number Deltas
+-- ***********************************************************************
+-- Number Of Reference Number Deltas: The number of single side deletes in this block. Max possible
+-- value = 360
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.number_of_reference_number_deltas = {}
 
 -- Size: Number Of Reference Number Deltas
@@ -1442,12 +1542,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.number_of_reference_number_deltas.dis
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.number_of_reference_number_deltas.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.number_of_reference_number_deltas.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.number_of_reference_number_deltas, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.number_of_reference_number_deltas, range, value, display)
 
   return offset + length, value
 end
 
--- Open State
+-- ***********************************************************************
+-- Open State: Open State value
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.open_state = {}
 
 -- Size: Open State
@@ -1473,12 +1575,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.open_state.dissect = function(buffer,
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.open_state.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.open_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.open_state, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.open_state, range, value, display)
 
   return offset + length, value
 end
 
--- Option Id
+-- ***********************************************************************
+-- Option Id: Option ID assigned daily, valid for trading day.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_id = {}
 
 -- Size: Option Id
@@ -1499,12 +1603,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_id.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Option Type value
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_type = {}
 
 -- Size: Option Type
@@ -1530,12 +1636,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_type.dissect = function(buffer
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Options Closing Type
+-- ***********************************************************************
+-- Options Closing Type: Denotes which System Event is used to trigger the option closing process.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_closing_type = {}
 
 -- Size: Options Closing Type
@@ -1562,12 +1670,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_closing_type.dissect = functi
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_closing_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.options_closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.options_closing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: PHLX assigned order ID.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_id = {}
 
 -- Size: Order Id
@@ -1588,12 +1698,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_id.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number Delta
+-- ***********************************************************************
+-- Order Reference Number Delta: The unique reference number delta assigned to the new order. The
+-- order reference number is Increasing, but not necessarily sequential.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_reference_number_delta = {}
 
 -- Size: Order Reference Number Delta
@@ -1614,12 +1727,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_reference_number_delta.dissect 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Ask Reference Number Delta
+-- ***********************************************************************
+-- Original Ask Reference Number Delta: The original ask reference number delta associated with the
+-- order being replaced.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_ask_reference_number_delta = {}
 
 -- Size: Original Ask Reference Number Delta
@@ -1640,12 +1756,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_ask_reference_number_delta.d
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_ask_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_ask_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_ask_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_ask_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Bid Reference Number Delta
+-- ***********************************************************************
+-- Original Bid Reference Number Delta: The original bid reference number delta associated with the
+-- order being replaced.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_bid_reference_number_delta = {}
 
 -- Size: Original Bid Reference Number Delta
@@ -1666,12 +1785,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_bid_reference_number_delta.d
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_bid_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_bid_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_bid_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_bid_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Original Reference Number Delta
+-- ***********************************************************************
+-- Original Reference Number Delta: The original reference number delta associated with the order
+-- being replaced.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_reference_number_delta = {}
 
 -- Size: Original Reference Number Delta
@@ -1692,12 +1814,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_reference_number_delta.disse
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.original_reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.original_reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_length = {}
 
 -- Size: Packet Length
@@ -1718,12 +1842,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_length.dissect = function(buff
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_length.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Contracts
+-- ***********************************************************************
+-- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
+-- Reference Price. Zero for Order Exposure notifications.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.paired_contracts = {}
 
 -- Size: Paired Contracts
@@ -1744,12 +1871,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.paired_contracts.dissect = function(b
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.paired_contracts.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.paired_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.paired_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.paired_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.password = {}
 
 -- Size: Password
@@ -1767,12 +1896,16 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.password.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: NOTE: When converted to a decimal format, this price is in fixed point format with 6 whole
+-- number places followed by 4 decimal digits. The display price of the new order being added to the
+-- book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.price = {}
 
 -- Size: Price
@@ -1799,12 +1932,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.price.dissect = function(buffer, offs
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected on time and sale displays and volume
+-- calculations.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.printable = {}
 
 -- Size: Printable
@@ -1830,12 +1966,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.printable.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.printable.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.printable, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Number Delta
+-- ***********************************************************************
+-- Reference Number Delta: The order/quote reference number delta associated with the executed
+-- order.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.reference_number_delta = {}
 
 -- Size: Reference Number Delta
@@ -1856,12 +1995,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.reference_number_delta.dissect = func
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reference_number_delta.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reference_number_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reference_number_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reference_number_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1887,12 +2028,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.reject_reason_code.dissect = function
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reject_reason_code.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1912,25 +2056,28 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_session = {}
 
 -- Size: Requested Session
@@ -1948,12 +2095,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_session.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1974,12 +2123,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.reserved_3.dissect = function(buffer,
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reserved_3.parse(range):tohex(false, " ")
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.second = {}
 
 -- Size: Second
@@ -1994,8 +2145,8 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.current = nil
 -- Generated: Second
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.generated = function(value, range, packet, parent)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.display(value)
-  local second = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -2010,12 +2161,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.dissect = function(buffer, off
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.second, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Denotes the security symbol.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2033,12 +2186,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2059,12 +2214,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequence_number.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequence_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2116,12 +2273,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message_type.dissect = func
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -2151,12 +2310,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_type.dissect = function
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.session = {}
 
 -- Size: Session
@@ -2190,12 +2351,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.session.dissect = function(buffer, of
 
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Short Ask Price
+-- ***********************************************************************
+-- Short Ask Price: The display ask price of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_price = {}
 
 -- Size: Short Ask Price
@@ -2222,12 +2385,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_price.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Short Ask Size
+-- ***********************************************************************
+-- Short Ask Size: The ask contracts of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_size = {}
 
 -- Size: Short Ask Size
@@ -2248,12 +2413,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_size.dissect = function(buf
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_size.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Short Bid Price
+-- ***********************************************************************
+-- Short Bid Price: NOTE: When converted to a decimal format, this price is in fixed point format
+-- with 3 whole number places followed by 2 decimal digits. The display bid price of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_price = {}
 
 -- Size: Short Bid Price
@@ -2280,12 +2448,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_price.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Short Bid Size
+-- ***********************************************************************
+-- Short Bid Size: The bid contracts of the new quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_size = {}
 
 -- Size: Short Bid Size
@@ -2306,12 +2476,16 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_size.dissect = function(buf
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_size.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Short Price
+-- ***********************************************************************
+-- Short Price: The display price of the new order being added to the book. NOTE: When converted to
+-- a decimal format, this price is in fixed point format with 3 whole number places followed by 2
+-- decimal digits.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_price = {}
 
 -- Size: Short Price
@@ -2338,12 +2512,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_price.dissect = function(buffer
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_price, range, value, display)
 
   return offset + length, value
 end
 
--- Short Volume
+-- ***********************************************************************
+-- Short Volume: The total number of contracts of the new order being added to the book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_volume = {}
 
 -- Size: Short Volume
@@ -2364,12 +2540,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_volume.dissect = function(buffe
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.short_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.short_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Identifies the source of the Option, valid for the trading day
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.source = {}
 
 -- Size: Source
@@ -2390,12 +2568,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.source.dissect = function(buffer, off
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.source.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.source, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Denotes whether or not this option is tradable at the exchange.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.tradable = {}
 
 -- Size: Tradable
@@ -2421,12 +2601,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.tradable.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.tradable.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Indicator
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.trade_indicator = {}
 
 -- Size: Trade Indicator
@@ -2452,12 +2634,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.trade_indicator.dissect = function(bu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.trade_indicator.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.trade_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within exchange.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2475,12 +2659,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.underlying_symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2494,12 +2681,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message.dissect = functio
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2520,12 +2709,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message_type.dissect = fu
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.username = {}
 
 -- Size: Username
@@ -2543,12 +2734,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The total number of contracts of the new order being added to the book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.volume = {}
 
 -- Size: Volume
@@ -2569,12 +2762,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.volume.dissect = function(buffer, off
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.volume, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.timestamp = {}
 
 -- Translate: Timestamp
@@ -2618,12 +2813,12 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.timestamp.composite = function(buffer
   local nanoseconds = range:uint()
   local value = nasdaq_phlxoptions_depthofmarket_itch_v1_7.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.timestamp, range, value, display)
 
   nasdaq_phlxoptions_depthofmarket_itch_v1_7.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2646,7 +2841,10 @@ end
 -- Dissect Nasdaq PhlxOptions DepthOfMarket Itch 1.7
 -----------------------------------------------------------------------
 
--- Auction Notification Message
+-- ***********************************************************************
+-- Auction Notification Message: This message is also sent as notification that there is an exposed
+-- buy (sell) order available for execution at the National Best Offer (Bid).
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_notification_message = {}
 
 -- Size: Auction Notification Message
@@ -2708,12 +2906,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.auction_notification_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2722,7 +2920,12 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.auction_notification_message.dissect 
   end
 end
 
--- Broken Trade Order Executed Message
+-- ***********************************************************************
+-- Broken Trade Order Executed Message: The Broken Trade Message is sent whenever an execution on
+-- PHLX ® is broken. An execution may be broken if it is found to be “clearly erroneous” pursuant to
+-- PHLX ® Clearly Erroneous Policy. A trade break is final; once a trade is broken, it cannot be
+-- reinstated.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.broken_trade_order_executed_message = {}
 
 -- Size: Broken Trade Order Executed Message
@@ -2756,12 +2959,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.broken_trade_order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.broken_trade_order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.broken_trade_order_executed_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.broken_trade_order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.broken_trade_order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2770,7 +2973,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.broken_trade_order_executed_message.d
   end
 end
 
--- Options Cross Trade Message
+-- ***********************************************************************
+-- Options Cross Trade Message: Options Auction Trade message is sent for every option when an
+-- auction in that option is completed. The message indicates the bulk volume associated with the
+-- auction event.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_cross_trade_message = {}
 
 -- Size: Options Cross Trade Message
@@ -2820,12 +3027,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.options_cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.options_cross_trade_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2834,7 +3041,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.options_cross_trade_message.dissect =
   end
 end
 
--- Non Auction Options Trade Message
+-- ***********************************************************************
+-- Non Auction Options Trade Message: This Options Trade Message is designed to provide execution
+-- details for match events involving non-displayable order types and Complex orders. (Note: There
+-- is a separate message for Option auction events.)
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.non_auction_options_trade_message = {}
 
 -- Size: Non Auction Options Trade Message
@@ -2884,12 +3095,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.non_auction_options_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.non_auction_options_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.non_auction_options_trade_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.non_auction_options_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.non_auction_options_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2898,7 +3109,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.non_auction_options_trade_message.dis
   end
 end
 
--- Block Delete Message
+-- ***********************************************************************
+-- Block Delete Message: This message contains a block of Single Side Deletes. Each reference number
+-- inside the block represents an order or a side of a quote that is being cancelled. All remaining
+-- contracts are no longer accessible so the side should be removed from the book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.block_delete_message = {}
 
 -- Size: Block Delete Message
@@ -2932,12 +3147,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.block_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.block_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.block_delete_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.block_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.block_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2946,7 +3161,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.block_delete_message.dissect = functi
   end
 end
 
--- Quote Delete Message
+-- ***********************************************************************
+-- Quote Delete Message: The message is sent when a single quote is being cancelled. All remaining
+-- contracts are no longer accessible so the quote should be removed from the book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_delete_message = {}
 
 -- Size: Quote Delete Message
@@ -2980,12 +3198,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_delete_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2994,7 +3212,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_delete_message.dissect = functi
   end
 end
 
--- Quote Replace Long Message
+-- ***********************************************************************
+-- Quote Replace Long Message: This message is sent whenever a quote on the book is replaced. The
+-- replaced quote has new reference numbers on both sides.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_long_message = {}
 
 -- Size: Quote Replace Long Message
@@ -3052,12 +3273,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_replace_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_replace_long_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3066,7 +3287,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_long_message.dissect = 
   end
 end
 
--- Quote Replace Short Message
+-- ***********************************************************************
+-- Quote Replace Short Message: This message is sent whenever a quote on the book is replaced. The
+-- replaced quote has new reference numbers on both sides.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_short_message = {}
 
 -- Size: Quote Replace Short Message
@@ -3124,12 +3348,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_replace_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.quote_replace_short_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3138,7 +3362,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.quote_replace_short_message.dissect =
   end
 end
 
--- Single Side Update Message
+-- ***********************************************************************
+-- Single Side Update Message: This message is sent whenever an order or a side of a quote is being
+-- updated for price and (or) contracts. The reference number associated with the order quote is
+-- unchanged.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_update_message = {}
 
 -- Size: Single Side Update Message
@@ -3180,12 +3408,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3194,7 +3422,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_update_message.dissect = 
   end
 end
 
--- Single Side Delete Message
+-- ***********************************************************************
+-- Single Side Delete Message: The message is sent when an order or a side of a quote is being
+-- cancelled. All remaining contracts are no longer accessible so the side should be removed from
+-- the book.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_delete_message = {}
 
 -- Size: Single Side Delete Message
@@ -3224,12 +3456,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_delete_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3238,7 +3470,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_delete_message.dissect = 
   end
 end
 
--- Order Replace Long Message
+-- ***********************************************************************
+-- Order Replace Long Message: This message is sent whenever an order on the book is replaced. The
+-- replacement has a new reference number and replaces the prior reference number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_long_message = {}
 
 -- Size: Order Replace Long Message
@@ -3284,12 +3519,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_replace_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_replace_long_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3298,7 +3533,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_long_message.dissect = 
   end
 end
 
--- Order Replace Short Message
+-- ***********************************************************************
+-- Order Replace Short Message: This message is sent whenever an order on the book is replaced. The
+-- replacement has a new reference number and replaces the prior reference number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_short_message = {}
 
 -- Size: Order Replace Short Message
@@ -3344,12 +3582,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_replace_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.order_replace_short_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3358,7 +3596,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.order_replace_short_message.dissect =
   end
 end
 
--- Single Side Replace Long Message
+-- ***********************************************************************
+-- Single Side Replace Long Message: This message is sent whenever one side of a quote on the book
+-- is replaced. The replacement has a new reference number and replaces the prior reference number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_long_message = {}
 
 -- Size: Single Side Replace Long Message
@@ -3400,12 +3641,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_replace_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_replace_long_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3414,7 +3655,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_long_message.diss
   end
 end
 
--- Single Side Replace Short Message
+-- ***********************************************************************
+-- Single Side Replace Short Message: This message is sent whenever one side of a quote on the book
+-- is replaced. The replacement has a new reference number and replaces the prior reference number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_short_message = {}
 
 -- Size: Single Side Replace Short Message
@@ -3456,12 +3700,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_replace_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_replace_short_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3470,7 +3714,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_replace_short_message.dis
   end
 end
 
--- Single Side Cancel Message
+-- ***********************************************************************
+-- Single Side Cancel Message: This message is sent whenever an order or a side of a quote on the
+-- book is modified as a result of a partial cancellation.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_cancel_message = {}
 
 -- Size: Single Side Cancel Message
@@ -3504,12 +3751,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_cancel_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3518,7 +3765,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_cancel_message.dissect = 
   end
 end
 
--- Single Side Executed With Price Message
+-- ***********************************************************************
+-- Single Side Executed With Price Message: This message is sent whenever an incoming Side order is
+-- executed against the book in whole or in part at a price different from the initial display
+-- price. Since the execution price is different than the display price of the original Add/Replace,
+-- the options system includes a price field within this execution message. It is possible to
+-- receive multiple Single Side Executed and Single Side Executed with Price messages for the same
+-- Side order if that Side order is executed in several parts. The multiple Single Side Executed
+-- messages on the same Side order are cumulative.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_with_price_message = {}
 
 -- Size: Single Side Executed With Price Message
@@ -3568,12 +3823,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_executed_with_price_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3582,7 +3837,15 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_with_price_messa
   end
 end
 
--- Single Side Executed Message
+-- ***********************************************************************
+-- Single Side Executed Message: This message is sent whenever a Side order is executed in whole or
+-- in part. It is possible to receive several Single Side Executed Messages for the same Side order
+-- if that Side order is executed in several parts. The multiple Single Side Executed Messages on
+-- the same order are cumulative. By combining the executions received separately via two types of
+-- Single Side Executed Messages and Trade Messages, it is possible to build a complete view of all
+-- non-auction executions that happen on PHLX ®. Auction execution information is available in one
+-- bulk print via the Auction Trade Message.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_message = {}
 
 -- Size: Single Side Executed Message
@@ -3624,12 +3887,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.single_side_executed_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3638,7 +3901,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.single_side_executed_message.dissect 
   end
 end
 
--- Add Quote Long Message
+-- ***********************************************************************
+-- Add Quote Long Message: An Add Quote Message indicates that a new quote has been accepted by the
+-- PHLX ® options system and was added to the displayable book. The message includes a unique
+-- Bid/Ask Reference Numbers used by the options system to track the quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_long_message = {}
 
 -- Size: Add Quote Long Message
@@ -3692,12 +3959,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_quote_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_quote_long_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3706,7 +3973,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_long_message.dissect = func
   end
 end
 
--- Add Quote Short Message
+-- ***********************************************************************
+-- Add Quote Short Message: An Add Quote Message indicates that a new quote has been accepted by the
+-- PHLX ® options system and was added to the displayable book. The message includes a unique
+-- Bid/Ask Reference Numbers used by the options system to track the quote.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_short_message = {}
 
 -- Size: Add Quote Short Message
@@ -3760,12 +4031,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_quote_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_quote_short_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3774,7 +4045,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_quote_short_message.dissect = fun
   end
 end
 
--- Add Order Long Message
+-- ***********************************************************************
+-- Add Order Long Message: An Add Order Message indicates that a new order has been accepted by the
+-- options system and was added to the displayable book. The message includes a day-unique Order
+-- Reference Number used by options system to track the order.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_long_message = {}
 
 -- Size: Add Order Long Message
@@ -3824,12 +4099,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_order_long_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3838,7 +4113,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_long_message.dissect = func
   end
 end
 
--- Add Order Short Message
+-- ***********************************************************************
+-- Add Order Short Message: An Add Order Message indicates that a new order has been accepted by the
+-- options system and was added to the displayable book. The message includes a day-unique Order
+-- Reference Number used by options system to track the order.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_short_message = {}
 
 -- Size: Add Order Short Message
@@ -3888,12 +4167,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.add_order_short_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3902,7 +4181,13 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.add_order_short_message.dissect = fun
   end
 end
 
--- Security Open Message
+-- ***********************************************************************
+-- Security Open Message: The options system plans to disseminate the Option Open Message for each
+-- option as soon as the opening is completed. Upon receipt of the open state message, firms should
+-- be advised that the option denoted in the message is now available for auto execution within the
+-- PHLX ® Options Market System. Upon receipt of the closed state message, firms should be advised
+-- that the option is no longer eligible for auto-execution within the Options Market System.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_open_message = {}
 
 -- Size: Security Open Message
@@ -3936,12 +4221,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.security_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.security_open_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3950,7 +4235,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.security_open_message.dissect = funct
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: The options system uses this administrative message to indicate the
+-- current trading status of an index or equity option within the PHLX Options Market.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -3984,12 +4272,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.trading_action_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3998,7 +4286,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.trading_action_message.dissect = func
   end
 end
 
--- Option Directory Message
+-- ***********************************************************************
+-- Option Directory Message: At the start of each trading day, the options system disseminates
+-- option symbol directory messages for all active option symbols in the PHLX ® options system.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_directory_message = {}
 
 -- Size: Option Directory Message
@@ -4072,12 +4363,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.option_directory_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4086,7 +4377,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.option_directory_message.dissect = fu
   end
 end
 
--- Base Reference Message
+-- ***********************************************************************
+-- Base Reference Message: This message indicates the base reference number to which all the
+-- order/quote/trade reference number deltas must be added to obtain the absolute order/quote PHLX
+-- reference number.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_message = {}
 
 -- Size: Base Reference Message
@@ -4116,12 +4411,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.base_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.base_reference_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4130,7 +4425,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.base_reference_message.dissect = func
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.system_event_message = {}
 
 -- Size: System Event Message
@@ -4160,12 +4458,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4174,7 +4472,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.system_event_message.dissect = functi
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: This message is sent every second for which at least one PHLX Depth message is
+-- being generated.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.seconds_message = {}
 
 -- Size: Seconds Message
@@ -4207,12 +4508,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4221,7 +4522,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.seconds_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.payload = {}
 
 -- Dispatch: Payload
@@ -4265,7 +4568,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_header = {}
 
 -- Size: Message Header
@@ -4295,12 +4600,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4309,7 +4614,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message_header.dissect = function(buf
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.message = {}
 
 -- Read runtime size of: Message
@@ -4333,14 +4640,14 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_sequence_number, UInt64.new(nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_sequence_number, UInt64.new(nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -4362,11 +4669,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message, buffer(offset, 0))
     local current = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4377,7 +4684,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.message.dissect = function(buffer, of
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_session = {}
 
 -- Display: End Of Session
@@ -4394,7 +4703,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_session.dissect = function(buf
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4411,7 +4722,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.messages = {}
 
 -- Dispatch: Messages
@@ -4441,7 +4754,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.messages.dissect = function(buffer, o
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_header = {}
 
 -- Size: Packet Header
@@ -4478,12 +4793,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4492,7 +4807,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet = {}
 
 -- Verify required size of Udp packet
@@ -4524,7 +4841,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet.dissect = function(buffer, pac
   return index
 end
 
--- End Of Session Packet
+-- ***********************************************************************
+-- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
+-- Carries no payload
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_session_packet = {}
 
 -- Display: End Of Session Packet
@@ -4541,7 +4861,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_session_packet.dissect = funct
   return offset
 end
 
--- Server Heartbeat Packet
+-- ***********************************************************************
+-- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_heartbeat_packet = {}
 
 -- Display: Server Heartbeat Packet
@@ -4558,7 +4881,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_heartbeat_packet.dissect = fun
   return offset
 end
 
--- End Of Replay Sequence Message
+-- ***********************************************************************
+-- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
+-- at the time replay of existing messages is complete. The firms can then use this sequence number
+-- to resume on the real time Mold channel. Only for SoupBINTCP.
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_message = {}
 
 -- Size: End Of Replay Sequence Message
@@ -4584,12 +4911,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.end_of_replay_sequence_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.end_of_replay_sequence_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4598,7 +4925,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.end_of_replay_sequence_message.dissec
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -4643,7 +4973,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_message.dissect = function(
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -4682,8 +5016,8 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.fields = functi
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -4695,8 +5029,8 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.fields = functi
         nasdaq_phlxoptions_depthofmarket_itch_v1_7.stream_occurrence = nasdaq_phlxoptions_depthofmarket_itch_v1_7.stream_occurrence + 1
         local value = memo[nasdaq_phlxoptions_depthofmarket_itch_v1_7.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -4718,11 +5052,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4733,7 +5067,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.sequenced_data_packet.dissect = funct
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -4759,12 +5096,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4773,7 +5110,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_rejected_packet.dissect = funct
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -4810,12 +5150,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4824,7 +5164,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet.dissect = funct
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -4863,12 +5206,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4877,7 +5220,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.debug_packet.dissect = function(buffe
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -4900,7 +5245,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_payload.dissect = function(buf
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -4930,12 +5277,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4944,7 +5291,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet_header.dissect = functi
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -4977,16 +5326,16 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5023,7 +5372,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5077,7 +5428,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet.dissect = function(buff
   return index
 end
 
--- Logout Request Packet
+-- ***********************************************************************
+-- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.logout_request_packet = {}
 
 -- Display: Logout Request Packet
@@ -5094,7 +5448,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.logout_request_packet.dissect = funct
   return offset
 end
 
--- Client Heartbeat Packet
+-- ***********************************************************************
+-- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_heartbeat_packet = {}
 
 -- Display: Client Heartbeat Packet
@@ -5111,7 +5468,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_heartbeat_packet.dissect = fun
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -5155,11 +5515,11 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5170,7 +5530,10 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -5208,12 +5571,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5222,7 +5585,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet.dissect = functi
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -5244,7 +5609,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_payload.dissect = function(buf
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -5274,12 +5641,12 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5288,7 +5655,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet_header.dissect = functi
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -5321,16 +5690,16 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5367,7 +5736,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5512,18 +5883,18 @@ function omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.dissector(buffer, packet
 
     if role == "initiator" then
       -- Dissect protocol
-      local protocol = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
+      local protocol = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
       return nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet.dissect(buffer, packet, protocol)
     end
 
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
     return nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7, buffer(), omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.description, "("..buffer:len().." Bytes)")
     return nasdaq_phlxoptions_depthofmarket_itch_v1_7.packet.dissect(buffer, packet, protocol)
   end
 end

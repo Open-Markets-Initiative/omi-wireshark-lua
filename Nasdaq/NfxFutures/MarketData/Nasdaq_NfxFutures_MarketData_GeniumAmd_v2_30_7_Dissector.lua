@@ -177,6 +177,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -226,7 +240,12 @@ end
 -- Nasdaq NfxFutures MarketData GeniumAmd 2.30.7 Fields
 -----------------------------------------------------------------------
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represent a block lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -247,12 +266,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.dissect = function
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Combination Order Book Id
+-- ***********************************************************************
+-- Combination Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order
+-- book IDs may be reused for new instruments.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id = {}
 
 -- Size: Combination Order Book Id
@@ -273,12 +295,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.dissect
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combination_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combination_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Used to group combination order book executions and the trades in the constituent
+-- order books to- gether.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -299,12 +324,17 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.dissect = function
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system supports the following event codes on a daily basis: “O” = Start of
+-- Messages. Outside of time stamp messages, the start of day message is the first message sent in
+-- any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading
+-- day.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code = {}
 
 -- Size: Event Code
@@ -330,12 +360,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.dissect = function(buf
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date of expiration. NOTE: Only applicable for derivative instruments. NOTE: If
+-- the effective expiration date is set in the system, it is also contained in this field.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date = {}
 
 -- Size: Expiration Date
@@ -359,12 +392,16 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.dissect = functio
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Values: 0 = Not applicable 1 = Option 2 = Forward 3 = Future 4 = FRA 5 = Cash
+-- 6 = Payment 7 = Exchange Rate 8 = Interest Rate Swap 9 = REPO 10 = Synthetic Box Leg/Reference 11
+-- = Standard Combination 12 = Guarantee 13 = OTC General 14 = Equity Warrant 15 = Security Lending
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product = {}
 
 -- Size: Financial Product
@@ -404,12 +441,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.dissect = funct
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.financial_product, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.isin = {}
 
 -- Size: Isin
@@ -427,12 +466,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.isin.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.isin, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Delta
+-- ***********************************************************************
+-- Leg Delta: The leg delta as specified in the TMC for Covered Options
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta = {}
 
 -- Size: Leg Delta
@@ -453,12 +494,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.dissect = function(buff
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_delta, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Order Book Id
+-- ***********************************************************************
+-- Leg Order Book Id: Order book ID of Leg instrument
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id = {}
 
 -- Size: Leg Order Book Id
@@ -479,12 +522,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.dissect = funct
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price Future
+-- ***********************************************************************
+-- Leg Price Future: The price of the Future leg as specified in the TMC for Covered Options
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future = {}
 
 -- Size: Leg Price Future
@@ -505,12 +550,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.dissect = functi
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_price_future, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_price_future, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Quantity Future
+-- ***********************************************************************
+-- Leg Quantity Future: The quantity multiple of the Future leg in the TMC for Covered Options, as
+-- calculated by the system
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future = {}
 
 -- Size: Leg Quantity Future
@@ -531,12 +579,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.dissect = fun
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_quantity_future, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_quantity_future, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -557,12 +607,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.dissect = function(buff
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Values: B = As Defined C = Opposite
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side = {}
 
 -- Size: Leg Side
@@ -588,12 +640,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.dissect = function(buffe
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.long_name = {}
 
 -- Size: Long Name
@@ -611,12 +665,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.long_name.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.long_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Id
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id = {}
 
 -- Size: Market Id
@@ -637,12 +693,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.dissect = function(buff
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.market_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Match Id
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id = {}
 
 -- Size: Match Id
@@ -663,12 +721,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.dissect = function(buffe
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count = {}
 
 -- Size: Message Count
@@ -689,12 +749,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.dissect = function(
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length = {}
 
 -- Size: Message Length
@@ -715,12 +777,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.dissect = function
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type = {}
 
 -- Size: Message Type
@@ -741,12 +805,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.dissect = function(b
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Quantity And Multiple
+-- ***********************************************************************
+-- Minimum Quantity And Multiple: Minimum quantity and quantity multiple for Cov- ered Options
+-- calculated by the system.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple = {}
 
 -- Size: Minimum Quantity And Multiple
@@ -767,12 +834,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.dis
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.minimum_quantity_and_multiple, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.minimum_quantity_and_multiple, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Nominal value.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value = {}
 
 -- Size: Nominal Value
@@ -793,12 +862,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.dissect = function(
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Nominal Value
+-- ***********************************************************************
+-- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nom- inal
+-- Value.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -819,12 +891,16 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_val
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: This value defines the number of decimals used in price for this
+-- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
+-- is 1/256).
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -845,12 +921,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.disse
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Strike Price
+-- ***********************************************************************
+-- Number Of Decimals In Strike Price: This value defines the number of decimals used in Strike
+-- Price for this order book. NOTE: Only applicable for derivative instruments.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price = {}
 
 -- Size: Number Of Decimals In Strike Price
@@ -871,12 +950,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_pric
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs. NOTE: Only applicable for combination instruments.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -897,12 +978,17 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.dissect = function
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
+-- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -923,12 +1009,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.dissect = function(b
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Open interest.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest = {}
 
 -- Size: Open Interest
@@ -949,12 +1037,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.dissect = function(
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.open_interest, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
+-- be reused for new instruments.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id = {}
 
 -- Size: Order Book Id
@@ -972,7 +1063,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.lookup = function(b
 
   if not show.records then
     nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.current = nil
-    parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
+    tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
 
     return offset + length, value
   end
@@ -988,20 +1079,20 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.lookup = function(b
   -- A key with no record clears the last one, so nothing reads another key's values
   nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.current = record
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
 
   if record ~= nil then
     if record.number_of_decimals_in_price ~= nil then
-      local entry_number_of_decimals_in_price = field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
-      entry_number_of_decimals_in_price:set_generated()
+      local entry_number_of_decimals_in_price = tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
+      tree.set_generated(entry_number_of_decimals_in_price)
     end
     if record.number_of_decimals_in_strike_price ~= nil then
-      local entry_number_of_decimals_in_strike_price = field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_strike_price, record.number_of_decimals_in_strike_price)
-      entry_number_of_decimals_in_strike_price:set_generated()
+      local entry_number_of_decimals_in_strike_price = tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_strike_price, record.number_of_decimals_in_strike_price)
+      tree.set_generated(entry_number_of_decimals_in_strike_price)
     end
     if record.number_of_decimals_in_nominal_value ~= nil then
-      local entry_number_of_decimals_in_nominal_value = field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_nominal_value, record.number_of_decimals_in_nominal_value)
-      entry_number_of_decimals_in_nominal_value:set_generated()
+      local entry_number_of_decimals_in_nominal_value = tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_nominal_value, record.number_of_decimals_in_nominal_value)
+      tree.set_generated(entry_number_of_decimals_in_nominal_value)
     end
   end
 
@@ -1020,12 +1111,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.dissect = function(
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: If set to MIN_INT (decimal -2147483648), it means that no price is available.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price = {}
 
 -- Size: Price
@@ -1046,12 +1139,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.dissect = function(buffer, 
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from = {}
 
 -- Size: Price From
@@ -1072,12 +1167,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.dissect = function(buf
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_from, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry. Zero (0) means infinity.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to = {}
 
 -- Size: Price To
@@ -1098,12 +1195,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.dissect = function(buffe
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_to, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Type of price published. Valid values: “P” = Preliminary Settlement Price “F” = Final
+-- Settlement Price “I” = Index Price “U” = Underlying Price
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type = {}
 
 -- Size: Price Type
@@ -1131,12 +1231,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.dissect = function(buf
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Option type. Values: 1 = Call 2 = Put NOTE: A value of 0 indicates that Put or Call
+-- is un- defined for the order book.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1162,12 +1265,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.dissect = function(bu
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reserved
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reserved = {}
 
 -- Size: Reserved
@@ -1185,12 +1290,16 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reserved.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.reserved, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represent a round lot for the issue The document
+-- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
+-- Itch specification, which types Round Lot Size as Integer.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1211,12 +1320,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.dissect = function
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second = {}
 
 -- Size: Second
@@ -1237,12 +1348,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.dissect = function(buffer,
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.second, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.second, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Second Reserved
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second_reserved = {}
 
 -- Size: Second Reserved
@@ -1260,12 +1373,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second_reserved.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.second_reserved, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.second_reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1286,12 +1401,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.dissect = functio
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.session = {}
 
 -- Size: Session
@@ -1325,12 +1442,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.session.dissect = function(buffer
 
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order book State
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.state_name = {}
 
 -- Size: State Name
@@ -1348,12 +1467,16 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.state_name.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.state_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Subtype
+-- ***********************************************************************
+-- Strategy Subtype: Strategy subtype. Values: 0 = Not applicable 1 = Covered Option The document
+-- states the data type as Byte, which it does not declare. Numeric is what is written here, the two
+-- being the same at one byte.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype = {}
 
 -- Size: Strategy Subtype
@@ -1379,12 +1502,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.dissect = functi
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strategy_subtype, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strategy_subtype, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: NOTE: Only applicable for derivative instruments.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price = {}
 
 -- Size: Strike Price
@@ -1405,12 +1530,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.dissect = function(b
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.symbol = {}
 
 -- Size: Symbol
@@ -1428,12 +1555,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the give price range
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size = {}
 
 -- Size: Tick Size
@@ -1454,12 +1583,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.dissect = function(buff
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time Of Trade Agreement
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement = {}
 
 -- Size: Time Of Trade Agreement
@@ -1488,7 +1619,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.dissect =
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Agreement: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1503,12 +1634,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.dissect =
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Time Of Trade Dissemination
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination = {}
 
 -- Size: Time Of Trade Dissemination
@@ -1537,7 +1670,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.disse
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Dissemination: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1552,12 +1685,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.disse
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Time Of Trade Execution
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution = {}
 
 -- Size: Time Of Trade Execution
@@ -1586,7 +1721,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.dissect =
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Of Trade Execution: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1601,12 +1736,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.dissect =
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Timestamp Nanoseconds
+-- ***********************************************************************
+-- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds = {}
 
 -- Size: Timestamp Nanoseconds
@@ -1627,12 +1764,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.dissect = f
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.timestamp_nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.timestamp_nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price = {}
 
 -- Size: Trade Price
@@ -1653,12 +1792,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.dissect = function(bu
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Values: 1 = Block Trade 2 = Exchange for Physical 11 = Exchange for Risk 14 =
+-- Exchange for Options
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type = {}
 
 -- Size: Trade Type
@@ -1686,12 +1828,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.dissect = function(buf
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Traded Quantity
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity = {}
 
 -- Size: Traded Quantity
@@ -1712,12 +1856,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.dissect = functio
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.traded_quantity, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.traded_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: Trading currency.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trading_currency = {}
 
 -- Size: Trading Currency
@@ -1735,12 +1881,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trading_currency.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Order Book Id
+-- ***********************************************************************
+-- Underlying Order Book Id: Order book ID of underlying instrument. NOTE: Only applicable for
+-- derivative instruments except for combinations
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id = {}
 
 -- Size: Underlying Order Book Id
@@ -1761,12 +1910,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.dissect 
   local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.underlying_order_book_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.underlying_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price = {}
 
 -- Display: Scaled Price in fractions
@@ -1798,13 +1949,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price.composite = function
     display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price, range, value, display)
   local mantissa_display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -1821,7 +1972,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price.dissect = function(b
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price From
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from = {}
 
 -- Display: Scaled Price From in fractions
@@ -1853,13 +2006,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from.composite = fun
     display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price_from, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price_from, range, value, display)
   local mantissa_display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_from, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_from, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -1876,7 +2029,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from.dissect = funct
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price To
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to = {}
 
 -- Display: Scaled Price To in fractions
@@ -1908,13 +2063,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to.composite = funct
     display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price_to, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_price_to, range, value, display)
   local mantissa_display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_to, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_to, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -1931,7 +2086,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to.dissect = functio
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Tick Size
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size = {}
 
 -- Display: Scaled Tick Size in fractions
@@ -1963,13 +2120,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size.composite = func
     display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_tick_size, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_tick_size, range, value, display)
   local mantissa_display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -1986,7 +2143,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size.dissect = functi
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price in fractions
@@ -2018,13 +2177,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_trade_price.composite = fu
     display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_trade_price.display(value)
   end
 
-  local field_tree = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.scaled_trade_price, range, value, display)
   local mantissa_display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.display(mantissa)
 
-  field_tree:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_price, range, mantissa, mantissa_display)
 
-  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
-  number_of_decimals_in_price_entry:set_generated()
+  local number_of_decimals_in_price_entry = tree.add(field_tree, "Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  tree.set_generated(number_of_decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2046,7 +2205,9 @@ end
 -- Dissect Nasdaq NfxFutures MarketData GeniumAmd 2.30.7
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Price Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message = {}
 
 -- Size: Price Message
@@ -2084,12 +2245,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2098,7 +2259,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Open Interest Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message = {}
 
 -- Size: Open Interest Message
@@ -2132,12 +2295,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.open_interest_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2146,7 +2309,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Broken Trade Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2176,12 +2341,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2190,7 +2355,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Reported Trade
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade = {}
 
 -- Size: Reported Trade
@@ -2260,12 +2427,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.reported_trade, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.reported_trade, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2274,7 +2441,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Order Book State Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -2308,12 +2477,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_state_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2322,7 +2491,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- System Event Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message = {}
 
 -- Size: System Event Message
@@ -2352,12 +2523,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2366,7 +2537,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message.dissect = fu
   end
 end
 
--- Tick Size Table Entry
+-- ***********************************************************************
+-- Tick Size Table Entry: L - Tick Size Message.
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry = {}
 
 -- Size: Tick Size Table Entry
@@ -2408,12 +2581,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size_table_entry, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2422,7 +2595,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry.dissect = f
   end
 end
 
--- Combination Order Book Leg
+-- ***********************************************************************
+-- Combination Order Book Leg: Combination Order book Directory Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg = {}
 
 -- Size: Combination Order Book Leg
@@ -2476,12 +2651,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combination_order_book_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combination_order_book_leg, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2490,7 +2665,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg.dissec
   end
 end
 
+-- ***********************************************************************
 -- Order Book Directory
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory = {}
 
 -- Size: Order Book Directory
@@ -2612,12 +2789,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_directory, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2626,7 +2803,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Seconds Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2652,12 +2831,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.seconds_message, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2666,7 +2845,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.payload = {}
 
 -- Dispatch: Payload
@@ -2693,7 +2874,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.payload.dissect = function(buffer
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header = {}
 
 -- Size: Message Header
@@ -2723,12 +2906,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2737,7 +2920,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header.dissect = function
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message = {}
 
 -- Read runtime size of: Message
@@ -2761,14 +2946,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.fields = function(buffer,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_sequence_number, UInt64.new(nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_sequence_number, UInt64.new(nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2790,11 +2975,11 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message, buffer(offset, 0))
     local current = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2805,7 +2990,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.dissect = function(buffer
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.end_of_session = {}
 
 -- Display: End Of Session
@@ -2822,7 +3009,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.end_of_session.dissect = function
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2839,7 +3028,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.heartbeat.dissect = function(buff
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.messages = {}
 
 -- Dispatch: Messages
@@ -2869,7 +3060,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.messages.dissect = function(buffe
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header = {}
 
 -- Size: Packet Header
@@ -2906,12 +3099,12 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2920,7 +3113,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header.dissect = function(
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet = {}
 
 -- Verify required size of Udp packet
@@ -2965,7 +3160,7 @@ function omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.dissector(buffer, pa
   packet.cols.protocol = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7, buffer(), omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7, buffer(), omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.description, "("..buffer:len().." Bytes)")
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet.dissect(buffer, packet, protocol)
 end
 

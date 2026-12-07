@@ -206,6 +206,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -255,7 +269,10 @@ end
 -- Cboe CfeFutures MulticastTop Spin 1.2.22 Fields
 -----------------------------------------------------------------------
 
--- Accrued Day Variance
+-- ***********************************************************************
+-- Accrued Day Variance: Accrued day variance as of the start of the trading day (signed 64-bit
+-- decimal with twelve implied decimal places).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.accrued_day_variance = {}
 
 -- Size: Accrued Day Variance
@@ -282,12 +299,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.accrued_day_variance.dissect = functio
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.accrued_day_variance.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.accrued_day_variance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.accrued_day_variance, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.accrued_day_variance, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Ask price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -314,12 +333,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Ask price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -346,12 +367,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Long
+-- ***********************************************************************
+-- Ask Quantity Long: Number of contracts on the ask side of the inside book (a zero value denotes
+-- the Ask Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_long = {}
 
 -- Size: Ask Quantity Long
@@ -372,12 +396,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_long.dissect = function(b
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_long.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Short
+-- ***********************************************************************
+-- Ask Quantity Short: Number of contracts on the ask side of the inside book (a zero value denotes
+-- the Ask Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_short = {}
 
 -- Size: Ask Quantity Short
@@ -398,12 +425,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_short.dissect = function(
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_short.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ask_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Bid price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -430,12 +459,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Bid price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -462,12 +493,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Long
+-- ***********************************************************************
+-- Bid Quantity Long: Number of contracts on the bid side of the inside book (a zero value denotes
+-- the Bid Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_long = {}
 
 -- Size: Bid Quantity Long
@@ -488,12 +522,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_long.dissect = function(b
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_long.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Short
+-- ***********************************************************************
+-- Bid Quantity Short: Number of contracts on the bid side of the inside book (a zero value denotes
+-- the Bid Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_short = {}
 
 -- Size: Bid Quantity Short
@@ -514,12 +551,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_short.dissect = function(
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_short.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.bid_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Block Volume
+-- ***********************************************************************
+-- Block Volume: Total number of block contracts traded for the day.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume = {}
 
 -- Size: Block Volume
@@ -540,12 +579,16 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.block_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.block_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: The last trade on the day (in any session) will set the Close Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
+-- Close Price.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.close_price = {}
 
 -- Size: Close Price
@@ -572,12 +615,16 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.close_price.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.close_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.close_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Date
+-- ***********************************************************************
+-- Contract Date: Populated for single leg instruments only. Zero-filled for spread instruments. The
+-- date that should be used in describing the future's third party symbol and the measurement period
+-- of the contract.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.contract_date = {}
 
 -- Size: Contract Date
@@ -601,12 +648,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.contract_date.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.contract_date.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.contract_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.contract_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.contract_date, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Contract size of Instrument. Contract sizes less than 1 are represented with a 0
+-- value; refer to the product specification for the contract size.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.contract_size = {}
 
 -- Size: Contract Size
@@ -627,12 +677,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.contract_size.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.contract_size.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.contract_size, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Ecrp Volume
+-- ***********************************************************************
+-- Ecrp Volume: Total number of contracts traded for the day.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume = {}
 
 -- Size: Ecrp Volume
@@ -653,12 +705,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ecrp_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.ecrp_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Epoch Time
+-- ***********************************************************************
+-- Epoch Time: Number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.epoch_time = {}
 
 -- Size: Epoch Time
@@ -679,12 +733,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.epoch_time.dissect = function(buffer, 
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration Date of Instrument.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date = {}
 
 -- Size: Expiration Date
@@ -708,12 +764,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Symbol
+-- ***********************************************************************
+-- Feed Symbol: Six character, base 62 symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.feed_symbol = {}
 
 -- Size: Feed Symbol
@@ -731,12 +789,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.feed_symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.feed_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.feed_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.feed_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: (space filled)
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.filler = {}
 
 -- Size: Filler
@@ -754,12 +814,16 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.filler.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Futures Symbol
+-- ***********************************************************************
+-- Futures Symbol: Twelve character textual definition of the symbol where the first six characters
+-- contain the product symbol, left justified, and padded on the right with spaces, and the right
+-- most six characters are the expiration date in YYMMDD format.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_symbol = {}
 
 -- Size: Futures Symbol
@@ -777,12 +841,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP
+-- trades (Trade Condition = B or E) do not update High Price.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.high_price = {}
 
 -- Size: High Price
@@ -809,12 +876,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.high_price.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.high_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Issue
+-- ***********************************************************************
+-- Issue: Issue Values
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.issue = {}
 
 -- Size: Issue
@@ -835,12 +904,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.issue.dissect = function(buffer, offse
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.issue.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.issue, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.issue, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Condition
+-- ***********************************************************************
+-- Last Trade Condition: Last Trade Condition Values
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition = {}
 
 -- Size: Last Trade Condition
@@ -886,12 +957,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition.dissect = functio
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price Long
+-- ***********************************************************************
+-- Last Trade Price Long: Price of last execution (this can be zero or negative for some
+-- instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_long = {}
 
 -- Size: Last Trade Price Long
@@ -918,12 +992,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_long.dissect = functi
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price Short
+-- ***********************************************************************
+-- Last Trade Price Short: Price of last execution (this can be zero or negative for some
+-- instruments).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_short = {}
 
 -- Size: Last Trade Price Short
@@ -950,12 +1027,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_short.dissect = funct
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size Long
+-- ***********************************************************************
+-- Last Trade Size Long: Number of contracts traded on the last trade (if this value is 0 the Last
+-- Trade Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_long = {}
 
 -- Size: Last Trade Size Long
@@ -976,12 +1056,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_long.dissect = functio
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_long.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_size_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size Short
+-- ***********************************************************************
+-- Last Trade Size Short: Number of contracts traded on the last trade (if this value is 0 the Last
+-- Trade Price is invalid).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_short = {}
 
 -- Size: Last Trade Size Short
@@ -1002,12 +1085,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_short.dissect = functi
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_short.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_size_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.last_trade_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Count
+-- ***********************************************************************
+-- Leg Count: Values greater than 0 indicate this is a spread instrument.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count = {}
 
 -- Size: Leg Count
@@ -1028,12 +1113,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count.dissect = function(buffer, o
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Offset
+-- ***********************************************************************
+-- Leg Offset: Leg definitions, if any, begin at this offset from the beginning of the message.
+-- Possible values are 0 (no legs present) or 45 (spread instrument).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_offset = {}
 
 -- Size: Leg Offset
@@ -1054,12 +1142,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_offset.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_offset.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg ratio (positive for buy, negative for sell).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1080,12 +1170,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio.dissect = function(buffer, o
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Symbol of leg.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1103,12 +1195,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_symbol.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.length = {}
 
 -- Size: Length
@@ -1129,12 +1224,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.length.dissect = function(buffer, offs
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.length.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing State
+-- ***********************************************************************
+-- Listing State: Listing State Values
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state = {}
 
 -- Size: Listing State
@@ -1155,12 +1252,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.listing_state, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.listing_state, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted or reason for reject.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status = {}
 
 -- Size: Login Response Status
@@ -1188,12 +1287,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status.dissect = functi
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP
+-- trades (Trade Condition = B or E) do not update Low Price.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.low_price = {}
 
 -- Size: Low Price
@@ -1220,12 +1322,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.low_price.dissect = function(buffer, o
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.low_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lower Price Limit
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -1252,12 +1356,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit.dissect = function(b
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_count = {}
 
 -- Size: Message Count
@@ -1278,12 +1384,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_count.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.message_count.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_length = {}
 
 -- Size: Message Length
@@ -1304,12 +1412,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_length.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.message_length.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_type = {}
 
 -- Size: Message Type
@@ -1376,12 +1486,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_type.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.message_type.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Midnight Reference
+-- ***********************************************************************
+-- Midnight Reference: Midnight Central Time reference time for subsequent Time messages, expressed
+-- as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference = {}
 
 -- Size: Midnight Reference
@@ -1398,8 +1511,8 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.generated = functio
   -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference_utc end
-  local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
-  midnight_reference:set_generated()
+  local midnight_reference = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(midnight_reference)
 end
 
 -- Dissect: Midnight Reference
@@ -1417,17 +1530,19 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.dissect = function(
   -- Read on America/Chicago's clock: the instant moved by the offset the reader states for it
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 4 and cboe_cfefutures_multicasttop_spin_v1_2_22.zone_offset ~= 0 then
     local clock = seconds + cboe_cfefutures_multicasttop_spin_v1_2_22.zone_offset
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Midnight Reference: "..os.date("!%Y-%m-%d %H:%M:%S", clock).." America/Chicago")
     return offset + length, value
   end
 
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, value
 end
 
--- Num Elapsed Returns
+-- ***********************************************************************
+-- Num Elapsed Returns: Number of elapsed S&P 500 Index returns including the current day.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns = {}
 
 -- Size: Num Elapsed Returns
@@ -1448,12 +1563,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns.dissect = function
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.num_elapsed_returns, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.num_elapsed_returns, range, value, display)
 
   return offset + length, value
 end
 
--- Num Final Returns
+-- ***********************************************************************
+-- Num Final Returns: Number of S&P 500 Index returns used in the Final Settlement Value
+-- calculation.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.num_final_returns = {}
 
 -- Size: Num Final Returns
@@ -1474,12 +1592,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.num_final_returns.dissect = function(b
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.num_final_returns.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.num_final_returns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.num_final_returns, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.num_final_returns, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Prior Trade Date Open Interest for this symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest = {}
 
 -- Size: Open Interest
@@ -1500,12 +1620,16 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.open_interest, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: The first trade on the day (in any session) will set the Open Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
+-- Open Price.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.open_price = {}
 
 -- Size: Open Price
@@ -1532,12 +1656,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.open_price.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.open_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.open_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Always zero.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.order_count = {}
 
 -- Size: Order Count
@@ -1558,12 +1684,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.order_count.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.order_count.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.order_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.password = {}
 
 -- Size: Password
@@ -1581,12 +1709,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.password.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price Increment
+-- ***********************************************************************
+-- Price Increment: Minimum Price Increment.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment = {}
 
 -- Size: Price Increment
@@ -1613,12 +1743,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.price_increment, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Report Symbol
+-- ***********************************************************************
+-- Report Symbol: Symbol for product or underlying security.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.report_symbol = {}
 
 -- Size: Report Symbol
@@ -1636,12 +1768,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.report_symbol.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.report_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.report_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.report_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved.Value will always be zero.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1662,12 +1796,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for use in other markets.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1685,12 +1821,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_3.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_3, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Spin is available which is current through this sequence number.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.sequence = {}
 
 -- Size: Sequence
@@ -1711,12 +1849,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.sequence.dissect = function(buffer, of
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.sequence.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by Cboe.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -1734,12 +1874,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.session_sub_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price = {}
 
 -- Size: Settlement Price
@@ -1766,12 +1908,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Response Status
+-- ***********************************************************************
+-- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
+-- as a reject.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_status = {}
 
 -- Size: Spin Response Status
@@ -1798,12 +1943,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_status.dissect = functio
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_status.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Six character, base 62 symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.symbol = {}
 
 -- Size: Symbol
@@ -1821,12 +1968,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset = {}
 
 -- Size: Time Offset
@@ -1847,12 +1996,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Time Reference
+-- ***********************************************************************
+-- Time Reference: Number of whole seconds from midnight Central Time.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference = {}
 
 -- Size: Time Reference
@@ -1867,8 +2018,8 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.current = nil
 -- Generated: Time Reference
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.generated = function(value, range, packet, parent)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.display(value)
-  local time_reference = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference, range, value, display)
-  time_reference:set_generated()
+  local time_reference = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference, range, value, display)
+  tree.set_generated(time_reference)
 end
 
 -- Display: Time Reference
@@ -1883,12 +2034,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of contracts traded on the current business day.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume = {}
 
 -- Size: Total Volume
@@ -1909,12 +2062,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Current Trade Date
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date = {}
 
 -- Size: Trade Date
@@ -1938,12 +2093,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status Values
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status = {}
 
 -- Size: Trading Status
@@ -1971,12 +2128,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.unit = {}
 
 -- Size: Unit
@@ -1997,12 +2156,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.unit.dissect = function(buffer, offset
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.unit.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Timestamp
+-- ***********************************************************************
+-- Unit Timestamp: Unit timestamp expressed as number of whole seconds since the Epoch (Midnight,
+-- January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.unit_timestamp = {}
 
 -- Size: Unit Timestamp
@@ -2023,12 +2185,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.unit_timestamp.dissect = function(buff
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Upper Price Limit
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -2055,12 +2219,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit.dissect = function(b
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit.translate(raw)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.username = {}
 
 -- Size: Username
@@ -2078,12 +2244,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.username.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp = {}
 
 -- Translate: Timestamp
@@ -2108,12 +2276,12 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp.composite = function(buffer,
   local time_offset = range:le_uint()
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp.translate(time_offset, stored_midnight_reference, stored_time_reference)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp.display(time_offset, stored_midnight_reference, stored_time_reference)
-  parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.timestamp, range, value, display)
 
   cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.generated(stored_time_reference, range, packet, parent)
 
   display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset.display(time_offset)
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -2135,7 +2303,9 @@ end
 -- Dissect Cboe CfeFutures MulticastTop Spin 1.2.22
 -----------------------------------------------------------------------
 
--- Summary Flags
+-- ***********************************************************************
+-- Summary Flags: Summary Flags bitfields
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags = {}
 
 -- Size: Summary Flags
@@ -2176,22 +2346,22 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.bits = function(range, value, packet, parent)
 
   -- High Price Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price_valid, range, value)
 
   -- High Price Is Bid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price_is_bid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.high_price_is_bid, range, value)
 
   -- Low Price Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price_valid, range, value)
 
   -- Low Price Is Offer: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price_is_offer, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.low_price_is_offer, range, value)
 
   -- Offer Close Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.offer_close_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.offer_close_valid, range, value)
 
   -- Reserved Flags 3: 3 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_flags_3, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_flags_3, range, value)
 end
 
 -- Dissect: Summary Flags
@@ -2200,7 +2370,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.summary_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.summary_flags, range, display)
 
   if show.structs then
     cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.bits(range, value, packet, element)
@@ -2209,7 +2379,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- End Of Day Summary Message
+-- ***********************************************************************
+-- End Of Day Summary Message: The End of Day Summary message is sent immediately after trading ends
+-- for a symbol. No more Market Update messages will follow an End of Day Summary message for a
+-- particular symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message = {}
 
 -- Size: End Of Day Summary Message
@@ -2279,12 +2453,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.end_of_day_summary_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2293,7 +2467,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message.dissect = f
   end
 end
 
--- Settlement Message
+-- ***********************************************************************
+-- Settlement Message: Settlement messages are used to provide information concerning indicative,
+-- approved, or corrected daily and final settlement prices for CFE products.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message = {}
 
 -- Size: Settlement Message
@@ -2335,12 +2512,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.settlement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.settlement_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2349,7 +2526,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message.dissect = function(
   end
 end
 
--- Market Snapshot Long Message
+-- ***********************************************************************
+-- Market Snapshot Long Message: A Market Snapshot message provides a snapshot of the price and size
+-- for the bid and ask, last trade price, total number of contracts traded, and the current trading
+-- status of a single symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message = {}
 
 -- Size: Market Snapshot Long Message
@@ -2423,12 +2604,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.market_snapshot_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.market_snapshot_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2437,7 +2618,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message.dissect =
   end
 end
 
--- Market Snapshot Short Message
+-- ***********************************************************************
+-- Market Snapshot Short Message: A Market Snapshot message provides a snapshot of the price and
+-- size for the bid and ask, last trade price, total number of contracts traded, and the current
+-- trading status of a single symbol.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message = {}
 
 -- Size: Market Snapshot Short Message
@@ -2511,12 +2696,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.market_snapshot_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.market_snapshot_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2525,7 +2710,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message.dissect 
   end
 end
 
--- Price Limits Message
+-- ***********************************************************************
+-- Price Limits Message: The Price Limits message can be sent as a sequenced or un-sequenced
+-- message. It is sent out at the start of the session for products subject to price limits per the
+-- contract specifications.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message = {}
 
 -- Size: Price Limits Message
@@ -2563,12 +2752,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.price_limits_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.price_limits_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2577,7 +2766,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message.dissect = functio
   end
 end
 
--- Futures Variance Symbol Mapping Message
+-- ***********************************************************************
+-- Futures Variance Symbol Mapping Message: The Futures Variance Symbol Mapping message is used to
+-- disseminate symbol reference data for S&P 500 Variance Futures (VA Futures) symbols.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_message = {}
 
 -- Size: Futures Variance Symbol Mapping Message
@@ -2627,12 +2819,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_variance_symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_variance_symbol_mapping_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2641,7 +2833,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_messag
   end
 end
 
+-- ***********************************************************************
 -- Future Leg
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg = {}
 
 -- Size: Future Leg
@@ -2660,8 +2854,8 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.fields = function(buffer, o
 
   -- Implicit Future Leg Index
   if future_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.future_leg_index, future_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.future_leg_index, future_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Ratio: Signed Binary
@@ -2677,12 +2871,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.dissect = function(buffer, offset, packet, parent, future_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.future_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.future_leg, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.fields(buffer, offset, packet, parent, future_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2691,7 +2885,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.dissect = function(buffer, 
   end
 end
 
--- Futures Flags
+-- ***********************************************************************
+-- Futures Flags: Futures Flags bitfields
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags = {}
 
 -- Size: Futures Flags
@@ -2716,10 +2912,10 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.bits = function(range, value, packet, parent)
 
   -- Variance: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.variance, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.variance, range, value)
 
   -- Reserved Flags 7: 7 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_flags_7, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.reserved_flags_7, range, value)
 end
 
 -- Dissect: Futures Flags
@@ -2728,7 +2924,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.parse(range)
   local display = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_flags, range, display)
 
   if show.structs then
     cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.bits(range, value, packet, element)
@@ -2737,7 +2933,12 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- Futures Instrument Definition Message
+-- ***********************************************************************
+-- Futures Instrument Definition Message: The Futures Instrument Definition message can be sent as a
+-- sequenced message or an un-sequenced message. It is sent as a sequenced message when the system
+-- starts up at the beginning of a trading session or if an instrument is created or modified during
+-- a trading day.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message = {}
 
 -- Calculate size of: Futures Instrument Definition Message
@@ -2837,12 +3038,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.futures_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2851,7 +3052,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message.
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is immediately generated and sent when there is a TOP event for a
+-- given clock second.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_message = {}
 
 -- Size: Time Message
@@ -2888,12 +3092,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2902,7 +3106,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_message.dissect = function(buffer
   end
 end
 
--- Time Reference Message
+-- ***********************************************************************
+-- Time Reference Message: The Time Reference message is used to provide a midnight reference point
+-- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
+-- a midnight boundary.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message = {}
 
 -- Size: Time Reference Message
@@ -2954,12 +3162,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.time_reference_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2968,7 +3176,12 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message.dissect = funct
   end
 end
 
--- Spin Finished Message
+-- ***********************************************************************
+-- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
+-- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
+-- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
+-- applied to the participant's copy of the book to make it current.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message = {}
 
 -- Size: Spin Finished Message
@@ -2994,12 +3207,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_finished_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3008,7 +3221,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message.dissect = functi
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: The Spin Response message is sent in response to a participant's Spin
+-- Request message indicating whether a spin will be sent.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -3042,12 +3258,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_response_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3056,7 +3272,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message.dissect = functi
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: The Spin Request message is used by a user's process to request
+-- transmission of a spin of the unit's order book.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -3082,12 +3301,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_request_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3096,7 +3315,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message.dissect = functio
   end
 end
 
--- Spin Image Available Message
+-- ***********************************************************************
+-- Spin Image Available Message: The Spin Image Available message is sent once per second and
+-- indicates through what sequence number a spin is available.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message = {}
 
 -- Size: Spin Image Available Message
@@ -3122,12 +3344,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_image_available_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.spin_image_available_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3136,7 +3358,10 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message.dissect =
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
+-- in response to a Login message.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message = {}
 
 -- Size: Login Response Message
@@ -3162,12 +3387,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_response_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3176,7 +3401,12 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message.dissect = funct
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is the first message sent to the Spin Server by a user's process
+-- after the connection to the Spin Server is established. Failure to login before sending any other
+-- message type will result in the connection being dropped by the Spin Server. The format of the
+-- Login message for the Spin Server is identical to that of the GRP.
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_message = {}
 
 -- Size: Login Message
@@ -3214,12 +3444,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.login_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3228,7 +3458,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_message.dissect = function(buffe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.payload = {}
 
 -- Dissect: Payload
@@ -3297,7 +3529,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.payload.dissect = function(buffer, off
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_header = {}
 
 -- Size: Message Header
@@ -3327,12 +3561,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3341,7 +3575,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_header.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.message = {}
 
 -- Read runtime size of: Message
@@ -3365,8 +3601,8 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3388,11 +3624,11 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message, buffer(offset, 0))
     local current = cboe_cfefutures_multicasttop_spin_v1_2_22.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3403,7 +3639,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message.dissect = function(buffer, off
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3420,7 +3658,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.messages = {}
 
 -- Dispatch: Messages
@@ -3446,7 +3686,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.messages.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header = {}
 
 -- Size: Packet Header
@@ -3484,12 +3726,12 @@ end
 cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.packet_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3498,7 +3740,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_cfefutures_multicasttop_spin_v1_2_22.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3580,9 +3824,9 @@ function omi_cboe_cfefutures_multicasttop_spin_v1_2_22.dissector(buffer, packet,
       return length
     end
 
-    local protocol = parent:add(omi_cboe_cfefutures_multicasttop_spin_v1_2_22, buffer(index, size), omi_cboe_cfefutures_multicasttop_spin_v1_2_22.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_22, buffer(index, size), omi_cboe_cfefutures_multicasttop_spin_v1_2_22.description, "("..size.." Bytes)")
     cboe_cfefutures_multicasttop_spin_v1_2_22.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

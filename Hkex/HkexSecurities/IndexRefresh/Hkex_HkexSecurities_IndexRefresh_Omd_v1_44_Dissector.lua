@@ -128,6 +128,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -155,7 +169,9 @@ end
 -- Hkex HkexSecurities IndexRefresh Omd 1.44 Fields
 -----------------------------------------------------------------------
 
--- Closing Value
+-- ***********************************************************************
+-- Closing Value: Last value for an index. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.closing_value = {}
 
 -- Size: Closing Value
@@ -192,12 +208,15 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.closing_value.dissect = function(buff
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.closing_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.closing_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.closing_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.closing_value, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: Currency code of Index Turnover. Can be blank if not defined by third party index
+-- compilers.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.currency_code = {}
 
 -- Size: Currency Code
@@ -215,12 +234,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.currency_code.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.currency_code, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Eas Value
+-- ***********************************************************************
+-- Eas Value: Estimated Average Settlement Value. 2 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.eas_value = {}
 
 -- Size: Eas Value
@@ -257,12 +278,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.eas_value.dissect = function(buffer, 
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.eas_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.eas_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.eas_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.eas_value, range, value, display)
 
   return offset + length, value
 end
 
--- Exception
+-- ***********************************************************************
+-- Exception: Exception indicator.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.exception = {}
 
 -- Size: Exception
@@ -290,12 +313,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.exception.dissect = function(buffer, 
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.exception.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.exception.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.exception, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.exception, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Reserved filler byte (OMD does not use payload compression)
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.filler = {}
 
 -- Size: Filler
@@ -316,12 +341,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.filler.dissect = function(buffer, off
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Padding.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_1 = {}
 
 -- Size: Filler 1
@@ -342,12 +369,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_1.dissect = function(buffer, o
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 3
+-- ***********************************************************************
+-- Filler 3: Padding.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_3 = {}
 
 -- Size: Filler 3
@@ -368,12 +397,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_3.dissect = function(buffer, o
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_3.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.filler_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler_3, range, range:raw(), display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.filler_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- High Value
+-- ***********************************************************************
+-- High Value: Highest value for an index. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.high_value = {}
 
 -- Size: High Value
@@ -410,12 +441,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.high_value.dissect = function(buffer,
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.high_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.high_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.high_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.high_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Code
+-- ***********************************************************************
+-- Index Code: Upstream source's index code or market information identifier.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_code = {}
 
 -- Size: Index Code
@@ -433,12 +466,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_code.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_code, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Source
+-- ***********************************************************************
+-- Index Source: Index or market information source.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_source = {}
 
 -- Size: Index Source
@@ -465,12 +500,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_source.dissect = function(buffe
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_source.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_source, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_source, range, value, display)
 
   return offset + length, value
 end
 
--- Index Status
+-- ***********************************************************************
+-- Index Status: Index status. Can be blank if not defined by third party index compilers.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_status = {}
 
 -- Size: Index Status
@@ -511,12 +548,15 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_status.dissect = function(buffe
     display = "Index Status: No Value"
   end
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_status, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_status, range, value, display)
 
   return offset + length, value
 end
 
--- Index Time
+-- ***********************************************************************
+-- Index Time: Publisher timestamp. Nanoseconds since Unix epoch UTC, precision to the nearest
+-- second.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_time = {}
 
 -- Size: Index Time
@@ -537,19 +577,21 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_time.dissect = function(buffer,
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Index Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Index Turnover
+-- ***********************************************************************
+-- Index Turnover: Current turnover of underlying constituents. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_turnover = {}
 
 -- Size: Index Turnover
@@ -586,12 +628,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_turnover.dissect = function(buf
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_turnover.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_turnover.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_turnover, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Current value of the index. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_value = {}
 
 -- Size: Index Value
@@ -628,12 +672,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_value.dissect = function(buffer
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Volume
+-- ***********************************************************************
+-- Index Volume: Index volume of underlying constituents. Only applicable for CSI and CES.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_volume = {}
 
 -- Size: Index Volume
@@ -659,12 +705,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_volume.dissect = function(buffe
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_volume.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_volume, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number with which the refresh is synchronized.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -685,12 +733,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.last_seq_num.dissect = function(buffe
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.last_seq_num.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Low Value
+-- ***********************************************************************
+-- Low Value: Lowest value for an index. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.low_value = {}
 
 -- Size: Low Value
@@ -727,12 +777,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.low_value.dissect = function(buffer, 
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.low_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.low_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.low_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.low_value, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_count = {}
 
 -- Size: Msg Count
@@ -753,12 +805,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_count.dissect = function(buffer, 
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_count.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_count, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Length of the message including this field
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_size = {}
 
 -- Size: Msg Size
@@ -779,12 +833,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_size.dissect = function(buffer, o
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_size.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Code identifying this message type
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_type = {}
 
 -- Size: Msg Type
@@ -811,12 +867,15 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_type.dissect = function(buffer, o
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_type.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_type, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Net Chg Prev Day
+-- ***********************************************************************
+-- Net Chg Prev Day: Net change of IndexValue from the previous close, as provided in index source.
+-- 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day = {}
 
 -- Size: Net Chg Prev Day
@@ -853,12 +912,15 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day.dissect = function(b
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.net_chg_prev_day, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.net_chg_prev_day, range, value, display)
 
   return offset + length, value
 end
 
--- Net Chg Prev Day Pct
+-- ***********************************************************************
+-- Net Chg Prev Day Pct: Percentage change of IndexValue from the previous close. 4 implied decimal
+-- places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day_pct = {}
 
 -- Size: Net Chg Prev Day Pct
@@ -885,12 +947,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day_pct.dissect = functi
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day_pct.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.net_chg_prev_day_pct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.net_chg_prev_day_pct, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.net_chg_prev_day_pct, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Value
+-- ***********************************************************************
+-- Opening Value: First value for an index. 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.opening_value = {}
 
 -- Size: Opening Value
@@ -927,12 +991,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.opening_value.dissect = function(buff
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.opening_value.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.opening_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.opening_value, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.opening_value, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet including this field
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.pkt_size = {}
 
 -- Size: Pkt Size
@@ -953,12 +1019,15 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.pkt_size.dissect = function(buffer, o
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.pkt_size.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Ses Close
+-- ***********************************************************************
+-- Previous Ses Close: Previous session closing value (previous day for CSI, CES, S&P; previous
+-- session for HSI and TR). 4 implied decimal places.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.previous_ses_close = {}
 
 -- Size: Previous Ses Close
@@ -995,12 +1064,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.previous_ses_close.dissect = function
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.previous_ses_close.translate(raw)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.previous_ses_close.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.previous_ses_close, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.previous_ses_close, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time of the packet — nanoseconds since Unix epoch UTC (precision to millisecond)
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.send_time = {}
 
 -- Size: Send Time
@@ -1021,12 +1092,14 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.send_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.seq_num = {}
 
 -- Size: Seq Num
@@ -1047,7 +1120,7 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.seq_num.dissect = function(buffer, of
   local value = hkex_hkexsecurities_indexrefresh_omd_v1_44.seq_num.parse(range)
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.seq_num, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
@@ -1057,7 +1130,9 @@ end
 -- Dissect Hkex HkexSecurities IndexRefresh Omd 1.44
 -----------------------------------------------------------------------
 
--- Refresh Complete Message
+-- ***********************************************************************
+-- Refresh Complete Message: This message is published to mark the end of a refresh.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.refresh_complete_message = {}
 
 -- Size: Refresh Complete Message
@@ -1083,12 +1158,12 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_44.refresh_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.refresh_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.refresh_complete_message, buffer(offset, 0))
     local index = hkex_hkexsecurities_indexrefresh_omd_v1_44.refresh_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.refresh_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1097,7 +1172,10 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.refresh_complete_message.dissect = fu
   end
 end
 
--- Index Data Message
+-- ***********************************************************************
+-- Index Data Message: The Index Data message contains all the real-time data for a given index.
+-- Fields may be populated with null values to indicate when an update is not provided.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_data_message = {}
 
 -- Size: Index Data Message
@@ -1187,12 +1265,12 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_data_message, buffer(offset, 0))
     local index = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1201,7 +1279,11 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_data_message.dissect = function
   end
 end
 
--- Index Definition Message
+-- ***********************************************************************
+-- Index Definition Message: The Index Definition message contains the static referential data for
+-- the given index and is generated at the start of the business day. May be re-disseminated during
+-- trading hours.
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_definition_message = {}
 
 -- Size: Index Definition Message
@@ -1243,12 +1325,12 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_44.index_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.index_definition_message, buffer(offset, 0))
     local index = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.index_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1257,7 +1339,9 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.index_definition_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.payload = {}
 
 -- Dispatch: Payload
@@ -1277,7 +1361,9 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.payload.dissect = function(buffer, of
   return offset
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Omd message header
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_header = {}
 
 -- Size: Msg Header
@@ -1307,12 +1393,12 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.msg_header, buffer(offset, 0))
     local index = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1321,7 +1407,9 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.msg_header.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.message = {}
 
 -- Display: Message
@@ -1335,8 +1423,8 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Msg Header: Struct of 2 fields
@@ -1360,16 +1448,16 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_hkexsecurities_indexrefresh_omd_v1_44.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1385,7 +1473,9 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.message.dissect = function(buffer, of
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Omd packet header (no payload compression; byte 3 is Filler)
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.packet_header = {}
 
 -- Size: Packet Header
@@ -1431,12 +1521,12 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_44.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.fields.packet_header, buffer(offset, 0))
     local index = hkex_hkexsecurities_indexrefresh_omd_v1_44.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_hkexsecurities_indexrefresh_omd_v1_44.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1445,7 +1535,9 @@ hkex_hkexsecurities_indexrefresh_omd_v1_44.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Omd Udp Packet
+
 hkex_hkexsecurities_indexrefresh_omd_v1_44.packet = {}
 
 -- Verify required size of Udp packet
@@ -1491,7 +1583,7 @@ function omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.dissector(buffer, packet
   packet.cols.protocol = omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_44, buffer(), omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_hkex_hkexsecurities_indexrefresh_omd_v1_44, buffer(), omi_hkex_hkexsecurities_indexrefresh_omd_v1_44.description, "("..buffer:len().." Bytes)")
   return hkex_hkexsecurities_indexrefresh_omd_v1_44.packet.dissect(buffer, packet, protocol)
 end
 

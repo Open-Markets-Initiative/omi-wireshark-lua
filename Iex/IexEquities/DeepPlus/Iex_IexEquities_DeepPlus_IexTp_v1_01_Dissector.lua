@@ -158,6 +158,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -177,7 +191,9 @@ end
 -- Iex IexEquities DeepPlus IexTp 1.01 Fields
 -----------------------------------------------------------------------
 
--- Adjusted Poc Price
+-- ***********************************************************************
+-- Adjusted Poc Price: Corporate action adjusted previous official closing price
+
 iex_iexequities_deepplus_iextp_v1_01.adjusted_poc_price = {}
 
 -- Size: Adjusted Poc Price
@@ -204,12 +220,14 @@ iex_iexequities_deepplus_iextp_v1_01.adjusted_poc_price.dissect = function(buffe
   local value = iex_iexequities_deepplus_iextp_v1_01.adjusted_poc_price.translate(raw)
   local display = iex_iexequities_deepplus_iextp_v1_01.adjusted_poc_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.adjusted_poc_price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.adjusted_poc_price, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the stream of bytes sequenced messages
+
 iex_iexequities_deepplus_iextp_v1_01.channel_id = {}
 
 -- Size: Channel Id
@@ -230,12 +248,14 @@ iex_iexequities_deepplus_iextp_v1_01.channel_id.dissect = function(buffer, offse
   local value = iex_iexequities_deepplus_iextp_v1_01.channel_id.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.channel_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Detail
+-- ***********************************************************************
+-- Detail: Detail of the Reg. SHO short sale price test restriction status
+
 iex_iexequities_deepplus_iextp_v1_01.detail = {}
 
 -- Size: Detail
@@ -272,12 +292,14 @@ iex_iexequities_deepplus_iextp_v1_01.detail.dissect = function(buffer, offset, p
   local value = iex_iexequities_deepplus_iextp_v1_01.detail.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.detail.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.detail, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.detail, range, value, display)
 
   return offset + length, value
 end
 
--- First Message Sequence Number
+-- ***********************************************************************
+-- First Message Sequence Number: Sequence of the first message in the segment
+
 iex_iexequities_deepplus_iextp_v1_01.first_message_sequence_number = {}
 
 -- Size: First Message Sequence Number
@@ -298,12 +320,14 @@ iex_iexequities_deepplus_iextp_v1_01.first_message_sequence_number.dissect = fun
   local value = iex_iexequities_deepplus_iextp_v1_01.first_message_sequence_number.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.first_message_sequence_number, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.first_message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Tier
+-- ***********************************************************************
+-- Luld Tier: Indicates which Limit Up-Limit Down price band calculation parameter is to be used
+
 iex_iexequities_deepplus_iextp_v1_01.luld_tier = {}
 
 -- Size: Luld Tier
@@ -330,12 +354,14 @@ iex_iexequities_deepplus_iextp_v1_01.luld_tier.dissect = function(buffer, offset
   local value = iex_iexequities_deepplus_iextp_v1_01.luld_tier.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.luld_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.luld_tier, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.luld_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in the payload
+
 iex_iexequities_deepplus_iextp_v1_01.message_count = {}
 
 -- Size: Message Count
@@ -356,12 +382,14 @@ iex_iexequities_deepplus_iextp_v1_01.message_count.dissect = function(buffer, of
   local value = iex_iexequities_deepplus_iextp_v1_01.message_count.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_count, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message
+
 iex_iexequities_deepplus_iextp_v1_01.message_length = {}
 
 -- Size: Message Length
@@ -382,12 +410,14 @@ iex_iexequities_deepplus_iextp_v1_01.message_length.dissect = function(buffer, o
   local value = iex_iexequities_deepplus_iextp_v1_01.message_length.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Protocol Id
+-- ***********************************************************************
+-- Message Protocol Id: Unique identifier of the higher layer protocol
+
 iex_iexequities_deepplus_iextp_v1_01.message_protocol_id = {}
 
 -- Size: Message Protocol Id
@@ -412,12 +442,14 @@ iex_iexequities_deepplus_iextp_v1_01.message_protocol_id.dissect = function(buff
   local value = iex_iexequities_deepplus_iextp_v1_01.message_protocol_id.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.message_protocol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_protocol_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_protocol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 iex_iexequities_deepplus_iextp_v1_01.message_type = {}
 
 -- Size: Message Type
@@ -455,12 +487,14 @@ iex_iexequities_deepplus_iextp_v1_01.message_type.dissect = function(buffer, off
   local value = iex_iexequities_deepplus_iextp_v1_01.message_type.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_type, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Operational Halt Status
+-- ***********************************************************************
+-- Operational Halt Status: Operational halt status identifier
+
 iex_iexequities_deepplus_iextp_v1_01.operational_halt_status = {}
 
 -- Size: Operational Halt Status
@@ -486,12 +520,14 @@ iex_iexequities_deepplus_iextp_v1_01.operational_halt_status.dissect = function(
   local value = iex_iexequities_deepplus_iextp_v1_01.operational_halt_status.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.operational_halt_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.operational_halt_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.operational_halt_status, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Order ID of new order
+
 iex_iexequities_deepplus_iextp_v1_01.order_id = {}
 
 -- Size: Order Id
@@ -512,12 +548,14 @@ iex_iexequities_deepplus_iextp_v1_01.order_id.dissect = function(buffer, offset,
   local value = iex_iexequities_deepplus_iextp_v1_01.order_id.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Reference
+-- ***********************************************************************
+-- Order Id Reference: Order ID of the referenced order
+
 iex_iexequities_deepplus_iextp_v1_01.order_id_reference = {}
 
 -- Size: Order Id Reference
@@ -538,12 +576,14 @@ iex_iexequities_deepplus_iextp_v1_01.order_id_reference.dissect = function(buffe
   local value = iex_iexequities_deepplus_iextp_v1_01.order_id_reference.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.order_id_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_id_reference, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_id_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Payload Length
+-- ***********************************************************************
+-- Payload Length: Byte length of the payload
+
 iex_iexequities_deepplus_iextp_v1_01.payload_length = {}
 
 -- Size: Payload Length
@@ -564,12 +604,14 @@ iex_iexequities_deepplus_iextp_v1_01.payload_length.dissect = function(buffer, o
   local value = iex_iexequities_deepplus_iextp_v1_01.payload_length.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.payload_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.payload_length, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.payload_length, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Booking price on the IEX Order Book
+
 iex_iexequities_deepplus_iextp_v1_01.price = {}
 
 -- Size: Price
@@ -596,12 +638,14 @@ iex_iexequities_deepplus_iextp_v1_01.price.dissect = function(buffer, offset, pa
   local value = iex_iexequities_deepplus_iextp_v1_01.price.translate(raw)
   local display = iex_iexequities_deepplus_iextp_v1_01.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.price, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason for the trading status change
+
 iex_iexequities_deepplus_iextp_v1_01.reason = {}
 
 -- Size: Reason
@@ -619,12 +663,14 @@ iex_iexequities_deepplus_iextp_v1_01.reason.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = iex_iexequities_deepplus_iextp_v1_01.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.reason, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved byte
+
 iex_iexequities_deepplus_iextp_v1_01.reserved = {}
 
 -- Size: Reserved
@@ -645,12 +691,14 @@ iex_iexequities_deepplus_iextp_v1_01.reserved.dissect = function(buffer, offset,
   local value = iex_iexequities_deepplus_iextp_v1_01.reserved.parse(range):tohex(false, " ")
   local display = iex_iexequities_deepplus_iextp_v1_01.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 iex_iexequities_deepplus_iextp_v1_01.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -671,12 +719,14 @@ iex_iexequities_deepplus_iextp_v1_01.reserved_1.dissect = function(buffer, offse
   local value = iex_iexequities_deepplus_iextp_v1_01.reserved_1.parse(range):tohex(false, " ")
   local display = iex_iexequities_deepplus_iextp_v1_01.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retail Liquidity Indicator
+-- ***********************************************************************
+-- Retail Liquidity Indicator: Retail Liquidity Indicator identifier
+
 iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator = {}
 
 -- Size: Retail Liquidity Indicator
@@ -710,12 +760,14 @@ iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator.dissect = functi
   local value = iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.retail_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.retail_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot
+
 iex_iexequities_deepplus_iextp_v1_01.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -736,12 +788,14 @@ iex_iexequities_deepplus_iextp_v1_01.round_lot_size.dissect = function(buffer, o
   local value = iex_iexequities_deepplus_iextp_v1_01.round_lot_size.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Security Event
+-- ***********************************************************************
+-- Security Event: Security event identifier
+
 iex_iexequities_deepplus_iextp_v1_01.security_event = {}
 
 -- Size: Security Event
@@ -767,12 +821,14 @@ iex_iexequities_deepplus_iextp_v1_01.security_event.dissect = function(buffer, o
   local value = iex_iexequities_deepplus_iextp_v1_01.security_event.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.security_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_event, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_event, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Send time of segment
+
 iex_iexequities_deepplus_iextp_v1_01.send_time = {}
 
 -- Size: Send Time
@@ -793,12 +849,14 @@ iex_iexequities_deepplus_iextp_v1_01.send_time.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Identifies the session
+
 iex_iexequities_deepplus_iextp_v1_01.session_id = {}
 
 -- Size: Session Id
@@ -819,12 +877,14 @@ iex_iexequities_deepplus_iextp_v1_01.session_id.dissect = function(buffer, offse
   local value = iex_iexequities_deepplus_iextp_v1_01.session_id.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.session_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Price Test Status
+-- ***********************************************************************
+-- Short Sale Price Test Status: Reg. SHO short sale price test restriction status
+
 iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status = {}
 
 -- Size: Short Sale Price Test Status
@@ -850,12 +910,14 @@ iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status.dissect = func
   local value = iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.short_sale_price_test_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.short_sale_price_test_status, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of order
+
 iex_iexequities_deepplus_iextp_v1_01.side = {}
 
 -- Size: Side
@@ -881,12 +943,14 @@ iex_iexequities_deepplus_iextp_v1_01.side.dissect = function(buffer, offset, pac
   local value = iex_iexequities_deepplus_iextp_v1_01.side.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.side, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Quoted size
+
 iex_iexequities_deepplus_iextp_v1_01.size = {}
 
 -- Size: Size
@@ -907,12 +971,14 @@ iex_iexequities_deepplus_iextp_v1_01.size.dissect = function(buffer, offset, pac
   local value = iex_iexequities_deepplus_iextp_v1_01.size.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.size, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Offset
+-- ***********************************************************************
+-- Stream Offset: Byte offset of the data stream
+
 iex_iexequities_deepplus_iextp_v1_01.stream_offset = {}
 
 -- Size: Stream Offset
@@ -933,12 +999,14 @@ iex_iexequities_deepplus_iextp_v1_01.stream_offset.dissect = function(buffer, of
   local value = iex_iexequities_deepplus_iextp_v1_01.stream_offset.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.stream_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.stream_offset, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.stream_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security identifier
+
 iex_iexequities_deepplus_iextp_v1_01.symbol = {}
 
 -- Size: Symbol
@@ -956,12 +1024,14 @@ iex_iexequities_deepplus_iextp_v1_01.symbol.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = iex_iexequities_deepplus_iextp_v1_01.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.symbol, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: System event identifier
+
 iex_iexequities_deepplus_iextp_v1_01.system_event = {}
 
 -- Size: System Event
@@ -991,12 +1061,14 @@ iex_iexequities_deepplus_iextp_v1_01.system_event.dissect = function(buffer, off
   local value = iex_iexequities_deepplus_iextp_v1_01.system_event.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.system_event, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time stamp of the system event
+
 iex_iexequities_deepplus_iextp_v1_01.timestamp = {}
 
 -- Size: Timestamp
@@ -1017,12 +1089,14 @@ iex_iexequities_deepplus_iextp_v1_01.timestamp.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: IEX Generated Identifier
+
 iex_iexequities_deepplus_iextp_v1_01.trade_id = {}
 
 -- Size: Trade Id
@@ -1043,12 +1117,14 @@ iex_iexequities_deepplus_iextp_v1_01.trade_id.dissect = function(buffer, offset,
   local value = iex_iexequities_deepplus_iextp_v1_01.trade_id.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_id, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status identifier
+
 iex_iexequities_deepplus_iextp_v1_01.trading_status = {}
 
 -- Size: Trading Status
@@ -1076,12 +1152,14 @@ iex_iexequities_deepplus_iextp_v1_01.trading_status.dissect = function(buffer, o
   local value = iex_iexequities_deepplus_iextp_v1_01.trading_status.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trading_status, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of transport specification
+
 iex_iexequities_deepplus_iextp_v1_01.version = {}
 
 -- Size: Version
@@ -1106,7 +1184,7 @@ iex_iexequities_deepplus_iextp_v1_01.version.dissect = function(buffer, offset, 
   local value = iex_iexequities_deepplus_iextp_v1_01.version.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1116,7 +1194,10 @@ end
 -- Dissect Iex IexEquities DeepPlus IexTp 1.01
 -----------------------------------------------------------------------
 
--- Clear Book Message
+-- ***********************************************************************
+-- Clear Book Message: This message is used to indicate that the IEX Book for a symbol has been
+-- cleared of all orders
+
 iex_iexequities_deepplus_iextp_v1_01.clear_book_message = {}
 
 -- Size: Clear Book Message
@@ -1154,12 +1235,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.clear_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.clear_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.clear_book_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.clear_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.clear_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1168,7 +1249,9 @@ iex_iexequities_deepplus_iextp_v1_01.clear_book_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Sale Condition Flags
+
 iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags = {}
 
 -- Size: Sale Condition Flags
@@ -1209,22 +1292,22 @@ end
 iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.bits = function(range, value, packet, parent)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_3, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_3, range, value)
 
   -- Single Price Cross Trade: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.single_price_cross_trade, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.single_price_cross_trade, range, value)
 
   -- Trade Through Exempt: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_through_exempt, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_through_exempt, range, value)
 
   -- Odd Lot: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.odd_lot, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.odd_lot, range, value)
 
   -- Extended Hours: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.extended_hours, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.extended_hours, range, value)
 
   -- Intermarket Sweep: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.intermarket_sweep, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.intermarket_sweep, range, value)
 end
 
 -- Dissect: Sale Condition Flags
@@ -1233,7 +1316,7 @@ iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.dissect = function(buf
   local range = buffer(offset, size)
   local value = iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.sale_condition_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.sale_condition_flags, range, display)
 
   if show.structs then
     iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.bits(range, value, packet, element)
@@ -1242,7 +1325,10 @@ iex_iexequities_deepplus_iextp_v1_01.sale_condition_flags.dissect = function(buf
   return offset + size, value
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: Trade Break Messages are sent when an execution on IEX is broken on that
+-- same trading day
+
 iex_iexequities_deepplus_iextp_v1_01.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -1288,12 +1374,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_break_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1302,7 +1388,10 @@ iex_iexequities_deepplus_iextp_v1_01.trade_break_message.dissect = function(buff
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A non-displayed order on the book that executed against another non-displayed
+-- order on the book
+
 iex_iexequities_deepplus_iextp_v1_01.trade_message = {}
 
 -- Size: Trade Message
@@ -1348,12 +1437,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trade_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1362,7 +1451,9 @@ iex_iexequities_deepplus_iextp_v1_01.trade_message.dissect = function(buffer, of
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: A displayed order that was executed against
+
 iex_iexequities_deepplus_iextp_v1_01.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1412,12 +1503,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_executed_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1426,7 +1517,9 @@ iex_iexequities_deepplus_iextp_v1_01.order_executed_message.dissect = function(b
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: A displayed order that was removed from the IEX Book
+
 iex_iexequities_deepplus_iextp_v1_01.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -1468,12 +1561,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_delete_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1482,7 +1575,9 @@ iex_iexequities_deepplus_iextp_v1_01.order_delete_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Modify Flags
+
 iex_iexequities_deepplus_iextp_v1_01.modify_flags = {}
 
 -- Size: Modify Flags
@@ -1507,10 +1602,10 @@ end
 iex_iexequities_deepplus_iextp_v1_01.modify_flags.bits = function(range, value, packet, parent)
 
   -- Priority: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.priority, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.priority, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_7, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_7, range, value)
 end
 
 -- Dissect: Modify Flags
@@ -1519,7 +1614,7 @@ iex_iexequities_deepplus_iextp_v1_01.modify_flags.dissect = function(buffer, off
   local range = buffer(offset, size)
   local value = iex_iexequities_deepplus_iextp_v1_01.modify_flags.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.modify_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.modify_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.modify_flags, range, display)
 
   if show.structs then
     iex_iexequities_deepplus_iextp_v1_01.modify_flags.bits(range, value, packet, element)
@@ -1528,7 +1623,10 @@ iex_iexequities_deepplus_iextp_v1_01.modify_flags.dissect = function(buffer, off
   return offset + size, value
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: A displayed order that had its Price, Size, or Priority component changed
+-- as a result of user or system action
+
 iex_iexequities_deepplus_iextp_v1_01.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -1574,12 +1672,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.order_modify_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1588,7 +1686,9 @@ iex_iexequities_deepplus_iextp_v1_01.order_modify_message.dissect = function(buf
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: A displayed order that has been added to the IEX Book
+
 iex_iexequities_deepplus_iextp_v1_01.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1634,12 +1734,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.add_order_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1648,7 +1748,10 @@ iex_iexequities_deepplus_iextp_v1_01.add_order_message.dissect = function(buffer
   end
 end
 
--- Security Event Message
+-- ***********************************************************************
+-- Security Event Message: The Security Event Message is used to indicate events that apply to a
+-- security
+
 iex_iexequities_deepplus_iextp_v1_01.security_event_message = {}
 
 -- Size: Security Event Message
@@ -1682,12 +1785,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.security_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_event_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.security_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.security_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1696,7 +1799,10 @@ iex_iexequities_deepplus_iextp_v1_01.security_event_message.dissect = function(b
   end
 end
 
--- Short Sale Price Test Status Message
+-- ***********************************************************************
+-- Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when
+-- a short sale price test restriction is in effect for a security.
+
 iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status_message = {}
 
 -- Size: Short Sale Price Test Status Message
@@ -1734,12 +1840,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.short_sale_price_test_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.short_sale_price_test_status_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1748,7 +1854,11 @@ iex_iexequities_deepplus_iextp_v1_01.short_sale_price_test_status_message.dissec
   end
 end
 
--- Operational Halt Status Message
+-- ***********************************************************************
+-- Operational Halt Status Message: The Exchange may suspend trading of one or more securities on
+-- IEX for operational reasons and indicates such operational halt using the Operational Halt Status
+-- Message.
+
 iex_iexequities_deepplus_iextp_v1_01.operational_halt_status_message = {}
 
 -- Size: Operational Halt Status Message
@@ -1782,12 +1892,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.operational_halt_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.operational_halt_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.operational_halt_status_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.operational_halt_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.operational_halt_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1796,7 +1906,10 @@ iex_iexequities_deepplus_iextp_v1_01.operational_halt_status_message.dissect = f
   end
 end
 
--- Retail Liquidity Indicator Message
+-- ***********************************************************************
+-- Retail Liquidity Indicator Message: broadcasts a real-time Retail Liquidity Indicator Message
+-- each time there is an update to IEX's eligible retail liquidity interest during the trading day
+
 iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator_message = {}
 
 -- Size: Retail Liquidity Indicator Message
@@ -1830,12 +1943,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.retail_liquidity_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.retail_liquidity_indicator_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1844,7 +1957,10 @@ iex_iexequities_deepplus_iextp_v1_01.retail_liquidity_indicator_message.dissect 
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status Message is used to indicate the current trading status
+-- of a security.
+
 iex_iexequities_deepplus_iextp_v1_01.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1882,12 +1998,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.trading_status_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1896,7 +2012,9 @@ iex_iexequities_deepplus_iextp_v1_01.trading_status_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Security Directory Flags
+
 iex_iexequities_deepplus_iextp_v1_01.security_directory_flags = {}
 
 -- Size: Security Directory Flags
@@ -1929,16 +2047,16 @@ end
 iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.bits = function(range, value, packet, parent)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_5, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.unused_5, range, value)
 
   -- Etp: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.etp, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.etp, range, value)
 
   -- When Issued: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.when_issued, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.when_issued, range, value)
 
   -- Test Security: 1 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.test_security, range, value)
+  tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.test_security, range, value)
 end
 
 -- Dissect: Security Directory Flags
@@ -1947,7 +2065,7 @@ iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.dissect = function
   local range = buffer(offset, size)
   local value = iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.parse(range)
   local display = iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_directory_flags, range, display)
+  local element = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_directory_flags, range, display)
 
   if show.structs then
     iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.bits(range, value, packet, element)
@@ -1956,7 +2074,10 @@ iex_iexequities_deepplus_iextp_v1_01.security_directory_flags.dissect = function
   return offset + size, value
 end
 
--- Security Directory Message
+-- ***********************************************************************
+-- Security Directory Message: The System Event Message is used to indicate events that apply to the
+-- market or the data feed.
+
 iex_iexequities_deepplus_iextp_v1_01.security_directory_message = {}
 
 -- Size: Security Directory Message
@@ -2002,12 +2123,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.security_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.security_directory_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.security_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.security_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2016,7 +2137,10 @@ iex_iexequities_deepplus_iextp_v1_01.security_directory_message.dissect = functi
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The System Event Message is used to indicate events that apply to the
+-- market or the data feed.
+
 iex_iexequities_deepplus_iextp_v1_01.system_event_message = {}
 
 -- Size: System Event Message
@@ -2046,12 +2170,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.system_event_message, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2060,7 +2184,9 @@ iex_iexequities_deepplus_iextp_v1_01.system_event_message.dissect = function(buf
   end
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Branch
+
 iex_iexequities_deepplus_iextp_v1_01.message_data = {}
 
 -- Dispatch: Message Data
@@ -2091,7 +2217,9 @@ iex_iexequities_deepplus_iextp_v1_01.message_data.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: IexTp message header
+
 iex_iexequities_deepplus_iextp_v1_01.message_header = {}
 
 -- Size: Message Header
@@ -2121,12 +2249,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_header, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2135,7 +2263,9 @@ iex_iexequities_deepplus_iextp_v1_01.message_header.dissect = function(buffer, o
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: IexTp message
+
 iex_iexequities_deepplus_iextp_v1_01.message = {}
 
 -- Read runtime size of: Message
@@ -2159,14 +2289,14 @@ iex_iexequities_deepplus_iextp_v1_01.message.fields = function(buffer, offset, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and iex_iexequities_deepplus_iextp_v1_01.packet_sequence ~= nil then
-    local sequence = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_sequence_number, UInt64.new(iex_iexequities_deepplus_iextp_v1_01.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message_sequence_number, UInt64.new(iex_iexequities_deepplus_iextp_v1_01.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2188,11 +2318,11 @@ iex_iexequities_deepplus_iextp_v1_01.message.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.message, buffer(offset, 0))
     local current = iex_iexequities_deepplus_iextp_v1_01.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = iex_iexequities_deepplus_iextp_v1_01.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2203,7 +2333,9 @@ iex_iexequities_deepplus_iextp_v1_01.message.dissect = function(buffer, offset, 
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: IexTp heartbeat packet
+
 iex_iexequities_deepplus_iextp_v1_01.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2220,7 +2352,9 @@ iex_iexequities_deepplus_iextp_v1_01.heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 iex_iexequities_deepplus_iextp_v1_01.messages = {}
 
 -- Dispatch: Messages
@@ -2249,7 +2383,9 @@ iex_iexequities_deepplus_iextp_v1_01.messages.dissect = function(buffer, offset,
   end
 end
 
--- Iextp Header
+-- ***********************************************************************
+-- Iextp Header: IexTp packet header
+
 iex_iexequities_deepplus_iextp_v1_01.iextp_header = {}
 
 -- Size: Iextp Header
@@ -2318,12 +2454,12 @@ end
 iex_iexequities_deepplus_iextp_v1_01.iextp_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01.fields.iextp_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01.fields.iextp_header, buffer(offset, 0))
     local index = iex_iexequities_deepplus_iextp_v1_01.iextp_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexequities_deepplus_iextp_v1_01.iextp_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2332,7 +2468,9 @@ iex_iexequities_deepplus_iextp_v1_01.iextp_header.dissect = function(buffer, off
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: IexTp Udp Packet
+
 iex_iexequities_deepplus_iextp_v1_01.packet = {}
 
 -- Verify required size of Udp packet
@@ -2371,7 +2509,7 @@ function omi_iex_iexequities_deepplus_iextp_v1_01.dissector(buffer, packet, pare
   packet.cols.protocol = omi_iex_iexequities_deepplus_iextp_v1_01.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexequities_deepplus_iextp_v1_01, buffer(), omi_iex_iexequities_deepplus_iextp_v1_01.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_01, buffer(), omi_iex_iexequities_deepplus_iextp_v1_01.description, "("..buffer:len().." Bytes)")
   return iex_iexequities_deepplus_iextp_v1_01.packet.dissect(buffer, packet, protocol)
 end
 

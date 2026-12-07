@@ -144,6 +144,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -228,7 +242,9 @@ end
 -- Euronext Optiq StreamProRegulatory Sbe 6.69 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Aggregated Number Of Orders And Quotes
+
 euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quotes = {}
 
 -- Size: Aggregated Number Of Orders And Quotes
@@ -267,12 +283,15 @@ euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quo
     display = "Aggregated Number Of Orders And Quotes: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.aggregated_number_of_orders_and_quotes, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.aggregated_number_of_orders_and_quotes, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 euronext_optiq_streamproregulatory_sbe_v6_69.block_length = {}
 
 -- Size: Block Length
@@ -293,12 +312,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.block_length.dissect = function(buf
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.block_length.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.block_length, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the channel
+
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_id = {}
 
 -- Size: Channel Id
@@ -319,12 +340,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.dissect = function(buffe
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Channel Type
+
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type = {}
 
 -- Size: Channel Type
@@ -376,12 +399,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.dissect = function(buf
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Data Set Family
+
 euronext_optiq_streamproregulatory_sbe_v6_69.data_set_family = {}
 
 -- Size: Data Set Family
@@ -415,12 +440,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.data_set_family.dissect = function(
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.data_set_family.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.data_set_family, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.data_set_family, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Emitter Type
+
 euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type = {}
 
 -- Size: Emitter Type
@@ -451,12 +478,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.dissect = function(buf
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.emitter_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.emitter_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Environment
+
 euronext_optiq_streamproregulatory_sbe_v6_69.environment = {}
 
 -- Size: Environment
@@ -493,12 +522,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.environment.dissect = function(buff
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.environment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.environment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.environment, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.environment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Flags
+
 euronext_optiq_streamproregulatory_sbe_v6_69.flags = {}
 
 -- Size: Flags
@@ -537,12 +568,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.flags.dissect = function(buffer, of
     display = "Flags: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.flags, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.flags, range, value, display)
 
   return offset + length, value
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Total bytes of packet including this header
+
 euronext_optiq_streamproregulatory_sbe_v6_69.frame = {}
 
 -- Size: Frame
@@ -563,12 +596,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.frame.dissect = function(buffer, of
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.frame.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.frame, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.frame, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Identification Code
+
 euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code = {}
 
 -- Size: Instrument Identification Code
@@ -607,12 +642,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code.diss
     display = "Instrument Identification Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.instrument_identification_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.instrument_identification_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kafka Topic Content Label
+
 euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_content_label = {}
 
 -- Size: Kafka Topic Content Label
@@ -646,12 +683,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_content_label.dissect =
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_content_label.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.kafka_topic_content_label, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.kafka_topic_content_label, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kafka Topic Name
+
 euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_name = {}
 
 -- Size: Kafka Topic Name
@@ -685,12 +724,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_name.dissect = function
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.kafka_topic_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.kafka_topic_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Maker
+
 euronext_optiq_streamproregulatory_sbe_v6_69.market_maker = {}
 
 -- Size: Market Maker
@@ -729,12 +770,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.market_maker.dissect = function(buf
     display = "Market Maker: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.market_maker, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.market_maker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Name
+
 euronext_optiq_streamproregulatory_sbe_v6_69.message_name = {}
 
 -- Size: Message Name
@@ -768,12 +811,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.message_name.dissect = function(buf
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.message_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.message_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.message_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Missing Price
+
 euronext_optiq_streamproregulatory_sbe_v6_69.missing_price = {}
 
 -- Size: Missing Price
@@ -812,12 +857,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.missing_price.dissect = function(bu
     display = "Missing Price: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.missing_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.missing_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notation Of The Quantity In Measurement Unit
+
 euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measurement_unit = {}
 
 -- Size: Notation Of The Quantity In Measurement Unit
@@ -856,12 +903,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measure
     display = "Notation Of The Quantity In Measurement Unit: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notation_of_the_quantity_in_measurement_unit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notation_of_the_quantity_in_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notional Amount
+
 euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount = {}
 
 -- Size: Notional Amount
@@ -900,12 +949,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount.dissect = function(
     display = "Notional Amount: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notional Currency
+
 euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency = {}
 
 -- Size: Notional Currency
@@ -944,12 +995,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency.dissect = functio
     display = "Notional Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Transactions
+
 euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions = {}
 
 -- Size: Number Of Transactions
@@ -988,12 +1041,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions.dissect = fu
     display = "Number Of Transactions: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.number_of_transactions, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.number_of_transactions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Optiq Segment
+
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment = {}
 
 -- Size: Optiq Segment
@@ -1075,12 +1130,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.dissect = function(bu
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_segment, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_segment, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: Each channel has its own PSN sequence
+
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -1101,12 +1158,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.dissect = fu
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Time
+-- ***********************************************************************
+-- Packet Time: Time when the packet is pushed to the clients
+
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_time = {}
 
 -- Size: Packet Time
@@ -1127,12 +1186,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Partition Number
+
 euronext_optiq_streamproregulatory_sbe_v6_69.partition_number = {}
 
 -- Size: Partition Number
@@ -1158,12 +1219,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.dissect = function
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.partition_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.partition_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 euronext_optiq_streamproregulatory_sbe_v6_69.price = {}
 
 -- Size: Price
@@ -1202,12 +1265,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price.dissect = function(buffer, of
     display = "Price: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Currency
+
 euronext_optiq_streamproregulatory_sbe_v6_69.price_currency = {}
 
 -- Size: Price Currency
@@ -1246,12 +1311,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_currency.dissect = function(b
     display = "Price Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Notation
+
 euronext_optiq_streamproregulatory_sbe_v6_69.price_notation = {}
 
 -- Size: Price Notation
@@ -1290,12 +1357,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_notation.dissect = function(b
     display = "Price Notation: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Publication Date And Time
+
 euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time = {}
 
 -- Size: Publication Date And Time
@@ -1334,12 +1403,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time.dissect =
     display = "Publication Date And Time: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.publication_date_and_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.publication_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity = {}
 
 -- Size: Quantity
@@ -1378,12 +1449,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity.dissect = function(buffer,
     display = "Quantity: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Currency
+
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency = {}
 
 -- Size: Quantity Currency
@@ -1422,12 +1495,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency.dissect = functio
     display = "Quantity Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity In Measurement Unit
+
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit = {}
 
 -- Size: Quantity In Measurement Unit
@@ -1466,12 +1541,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit.dissec
     display = "Quantity In Measurement Unit: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_in_measurement_unit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_in_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.schema_id = {}
 
 -- Size: Schema Id
@@ -1496,12 +1573,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.dissect = function(buffer
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.schema_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Trading Day
+
 euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day = {}
 
 -- Size: Session Trading Day
@@ -1522,12 +1601,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.dissect = funct
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.session_trading_day, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.session_trading_day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 euronext_optiq_streamproregulatory_sbe_v6_69.side = {}
 
 -- Size: Side
@@ -1566,12 +1647,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.side.dissect = function(buffer, off
     display = "Side: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsegment
+
 euronext_optiq_streamproregulatory_sbe_v6_69.subsegment = {}
 
 -- Size: Subsegment
@@ -1737,12 +1820,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.dissect = function(buffe
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.subsegment, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.subsegment, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.template_id = {}
 
 -- Size: Template Id
@@ -1771,12 +1856,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.template_id.dissect = function(buff
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.template_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.template_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Third Country Trading Venue Execution
+
 euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_execution = {}
 
 -- Size: Third Country Trading Venue Execution
@@ -1815,12 +1902,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_executi
     display = "Third Country Trading Venue Execution: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.third_country_trading_venue_execution, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.third_country_trading_venue_execution, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Date And Time
+
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time = {}
 
 -- Size: Trading Date And Time
@@ -1859,12 +1948,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time.dissect = fun
     display = "Trading Date And Time: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_date_and_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Phase
+
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase = {}
 
 -- Size: Trading Phase
@@ -1903,12 +1994,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase.dissect = function(bu
     display = "Trading Phase: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_phase, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_phase, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading System
+
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_system = {}
 
 -- Size: Trading System
@@ -1947,12 +2040,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system.dissect = function(b
     display = "Trading System: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading System Type
+
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type = {}
 
 -- Size: Trading System Type
@@ -1991,12 +2086,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type.dissect = funct
     display = "Trading System Type: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Identification Code
+
 euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code = {}
 
 -- Size: Transaction Identification Code
@@ -2035,12 +2132,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code.dis
     display = "Transaction Identification Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_identification_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_identification_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction To Be Cleared
+
 euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared = {}
 
 -- Size: Transaction To Be Cleared
@@ -2079,12 +2178,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared.dissect =
     display = "Transaction To Be Cleared: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_to_be_cleared, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_to_be_cleared, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Update Date And Time
+
 euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time = {}
 
 -- Size: Update Date And Time
@@ -2123,12 +2224,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time.dissect = func
     display = "Update Date And Time: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.update_date_and_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.update_date_and_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Venue
+
 euronext_optiq_streamproregulatory_sbe_v6_69.venue = {}
 
 -- Size: Venue
@@ -2167,12 +2270,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue.dissect = function(buffer, of
     display = "Venue: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Venue Of Execution
+
 euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -2211,12 +2316,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution.dissect = functi
     display = "Venue Of Execution: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Venue Of Publication
+
 euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication = {}
 
 -- Size: Venue Of Publication
@@ -2255,12 +2362,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication.dissect = func
     display = "Venue Of Publication: No Value"
   end
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_publication, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 euronext_optiq_streamproregulatory_sbe_v6_69.version = {}
 
 -- Size: Version
@@ -2285,7 +2394,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.version.dissect = function(buffer, 
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.version.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.version, range, value, display)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2295,7 +2404,9 @@ end
 -- Dissect Euronext Optiq StreamProRegulatory Sbe 6.69
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Channels Configuration Message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message = {}
 
 -- Size: Channels Configuration Message
@@ -2361,12 +2472,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channels_configuration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channels_configuration_message, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2375,7 +2486,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Rts 2 Post Trade Transparency Message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_message = {}
 
 -- Size: Rts 2 Post Trade Transparency Message
@@ -2477,12 +2590,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_2_post_trade_transparency_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_2_post_trade_transparency_message, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2491,7 +2604,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_messa
   end
 end
 
+-- ***********************************************************************
 -- Rts 1 Post Trade Transparency Message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_message = {}
 
 -- Size: Rts 1 Post Trade Transparency Message
@@ -2569,12 +2684,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_post_trade_transparency_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_post_trade_transparency_message, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2583,7 +2698,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_messa
   end
 end
 
+-- ***********************************************************************
 -- Rts 1 Pre Trade Transparency Message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_message = {}
 
 -- Size: Rts 1 Pre Trade Transparency Message
@@ -2661,12 +2778,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_pre_trade_transparency_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_pre_trade_transparency_message, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2675,7 +2792,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_messag
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 euronext_optiq_streamproregulatory_sbe_v6_69.payload = {}
 
 -- Dispatch: Payload
@@ -2696,7 +2815,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.payload.dissect = function(buffer, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Optiq Sbe message header — message identifiers and length of message root
+
 euronext_optiq_streamproregulatory_sbe_v6_69.message_header = {}
 
 -- Size: Message Header
@@ -2734,12 +2855,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.message_header, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2748,7 +2869,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.message_header.dissect = function(b
   end
 end
 
--- Optiq Message
+-- ***********************************************************************
+-- Optiq Message: Stream Pro Message
+
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message = {}
 
 -- Display: Optiq Message
@@ -2784,16 +2907,16 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
       undecoded(failure, parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
-    parent:set_len(size_of_optiq_message)
+    tree.set_len(parent, size_of_optiq_message)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2809,7 +2932,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Packet Flags
+
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags = {}
 
 -- Size: Packet Flags
@@ -2846,25 +2971,25 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.bits = function(range, value, packet, parent)
 
   -- Compression: 1 Bit
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.compression, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.compression, range, value)
 
   -- Mdg Restart Count: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.mdg_restart_count, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.mdg_restart_count, range, value)
 
   -- Psn High Weight: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.psn_high_weight, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.psn_high_weight, range, value)
 
   -- Has Start Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_start_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_start_of_day_snapshot, range, value)
 
   -- Has End Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_end_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_end_of_day_snapshot, range, value)
 
   -- Has Status Message: 1 Bit
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_status_message, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.has_status_message, range, value)
 
   -- Reserved Bits: 6 Bit
-  parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.reserved_bits, range, value)
+  tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Packet Flags
@@ -2873,7 +2998,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.dissect = function(buf
   local range = buffer(offset, size)
   local value = euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_flags, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_flags, range, display)
 
   if show.structs then
     euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.bits(range, value, packet, element)
@@ -2882,7 +3007,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.dissect = function(buf
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: Stream Pro Market Data Packet Header
+
 euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -2920,12 +3047,12 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.market_data_packet_header, buffer(offset, 0))
     local index = euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2934,7 +3061,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header.dissect =
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Stream Pro Kafka Packet
+
 euronext_optiq_streamproregulatory_sbe_v6_69.packet = {}
 
 -- Verify required size of Kafka packet
@@ -3019,7 +3148,7 @@ function omi_euronext_optiq_streamproregulatory_sbe_v6_69.dissector(buffer, pack
   packet.cols.protocol = omi_euronext_optiq_streamproregulatory_sbe_v6_69.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69, buffer(), omi_euronext_optiq_streamproregulatory_sbe_v6_69.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69, buffer(), omi_euronext_optiq_streamproregulatory_sbe_v6_69.description, "("..buffer:len().." Bytes)")
   return euronext_optiq_streamproregulatory_sbe_v6_69.packet.dissect(buffer, packet, protocol)
 end
 

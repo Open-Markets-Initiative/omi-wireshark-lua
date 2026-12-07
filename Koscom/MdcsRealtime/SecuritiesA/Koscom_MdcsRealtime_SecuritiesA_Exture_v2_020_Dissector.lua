@@ -668,6 +668,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -753,7 +767,9 @@ end
 -- Koscom MdcsRealtime SecuritiesA Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- A Base Price To Trigger Dynamic Vi
+-- ***********************************************************************
+-- A Base Price To Trigger Dynamic Vi: A Base Price to trigger dynamic VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_dynamic_vi = {}
 
 -- Size: A Base Price To Trigger Dynamic Vi
@@ -779,19 +795,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_dynamic_vi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "A Base Price To Trigger Dynamic Vi is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_dynamic_vi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_dynamic_vi, range, value, display)
 
   return offset + length, value
 end
 
--- A Base Price To Trigger Static Vi
+-- ***********************************************************************
+-- A Base Price To Trigger Static Vi: A Base Price to trigger Static VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_static_vi = {}
 
 -- Size: A Base Price To Trigger Static Vi
@@ -817,19 +835,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_static_vi.
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_static_vi, range, value, "A Base Price To Trigger Static Vi: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_static_vi, range, value, "A Base Price To Trigger Static Vi: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "A Base Price To Trigger Static Vi is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.a_base_price_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_static_vi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_base_price_to_trigger_static_vi, range, value, display)
 
   return offset + length, value
 end
 
--- A Designated Number For An Issue
+-- ***********************************************************************
+-- A Designated Number For An Issue: A designated number for each issue on a daily basis -
+-- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
+-- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.a_designated_number_for_an_issue = {}
 
 -- Size: A Designated Number For An Issue
@@ -849,25 +871,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.a_designated_number_for_an_issue.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "A Designated Number For An Issue is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.a_designated_number_for_an_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
 
   return offset + length, value
 end
 
--- A Price Change Against The Previous Day
+-- ***********************************************************************
+-- A Price Change Against The Previous Day: A Price change against the previous day.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.a_price_change_against_the_previous_day = {}
 
 -- Size: A Price Change Against The Previous Day
@@ -893,19 +917,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.a_price_change_against_the_previou
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_price_change_against_the_previous_day, range, value, "A Price Change Against The Previous Day: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_price_change_against_the_previous_day, range, value, "A Price Change Against The Previous Day: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "A Price Change Against The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.a_price_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_price_change_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.a_price_change_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Code
+-- ***********************************************************************
+-- Abbreviated Issue Code: Abbreviated Issue Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_code = {}
 
 -- Size: Abbreviated Issue Code
@@ -923,12 +949,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_code, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Name
+-- ***********************************************************************
+-- Abbreviated Issue Name: Abbreviated issue Name.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name = {}
 
 -- Size: Abbreviated Issue Name
@@ -946,12 +974,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_name, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Name In En
+-- ***********************************************************************
+-- Abbreviated Issue Name In En: Abbreviated issue Name in EN.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name_in_en = {}
 
 -- Size: Abbreviated Issue Name In En
@@ -969,12 +999,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name_in_en.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.abbreviated_issue_name_in_en.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_name_in_en, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abbreviated_issue_name_in_en, range, value, display)
 
   return offset + length, value
 end
 
--- Abnormal Rise
+-- ***********************************************************************
+-- Abnormal Rise: Abnormal Rise.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise = {}
 
 -- Size: Abnormal Rise
@@ -995,12 +1027,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.dissect = function(b
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abnormal_rise, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abnormal_rise, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Ask Trading Value
+-- ***********************************************************************
+-- Accumulated Ask Trading Value: Accumulated Ask Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_value = {}
 
 -- Size: Accumulated Ask Trading Value
@@ -1033,19 +1067,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_value.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_value, range, value, "Accumulated Ask Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_value, range, value, "Accumulated Ask Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Ask Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Ask Trading Volume
+-- ***********************************************************************
+-- Accumulated Ask Trading Volume: Accumulated Ask Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_volume = {}
 
 -- Size: Accumulated Ask Trading Volume
@@ -1065,25 +1101,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_volume.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Ask Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_ask_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Bid Trading Value
+-- ***********************************************************************
+-- Accumulated Bid Trading Value: Accumulated Bid Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_value = {}
 
 -- Size: Accumulated Bid Trading Value
@@ -1116,19 +1154,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_value.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_value, range, value, "Accumulated Bid Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_value, range, value, "Accumulated Bid Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Bid Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Bid Trading Volume
+-- ***********************************************************************
+-- Accumulated Bid Trading Volume: Accumulated Bid Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_volume = {}
 
 -- Size: Accumulated Bid Trading Volume
@@ -1148,25 +1188,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_volume.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Bid Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_bid_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Cash
+-- ***********************************************************************
+-- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_cash = {}
 
 -- Size: Accumulated Cash
@@ -1199,19 +1241,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_cash.dissect = functio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Quantity
+-- ***********************************************************************
+-- Accumulated Trading Quantity: Accumulated trading quantity of treasury stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_quantity = {}
 
 -- Size: Accumulated Trading Quantity
@@ -1231,25 +1275,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_quantity.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Trading Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Value
+-- ***********************************************************************
+-- Accumulated Trading Value: Accumulated trading value of treasury stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_value = {}
 
 -- Size: Accumulated Trading Value
@@ -1282,19 +1328,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_value.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Accumulated Trading Volume
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_volume = {}
 
 -- Size: Accumulated Trading Volume
@@ -1314,25 +1362,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_volume.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- After Market Possibility
+-- ***********************************************************************
+-- After Market Possibility: Y/N to after-market possibility.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility = {}
 
 -- Size: After Market Possibility
@@ -1353,12 +1403,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.dissect =
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.after_market_possibility, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.after_market_possibility, range, value, display)
 
   return offset + length, value
 end
 
--- Allocation Type Code
+-- ***********************************************************************
+-- Allocation Type Code: 1: Bid_Upper Limit 2: Bid_Lower Limit 3: Ask_Upper Limit 4: Ask_Lower
+-- Limit.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code = {}
 
 -- Size: Allocation Type Code
@@ -1379,12 +1432,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.dissect = fun
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.allocation_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.allocation_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Amortization Type Code
+-- ***********************************************************************
+-- Amortization Type Code: Amortization Type Code 1: Level Payment of Principal 2: Level Payment of
+-- Principal and Interest 3: Un-level Payment.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code = {}
 
 -- Size: Amortization Type Code
@@ -1405,12 +1461,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.dissect = f
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.amortization_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.amortization_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ampm Type Code
+-- ***********************************************************************
+-- Ampm Type Code: A: A.M. P: P.M.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code = {}
 
 -- Size: Ampm Type Code
@@ -1431,12 +1489,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.dissect = function(
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ampm_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ampm_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- An Abbreviated Name Of A Market Participant In Kr
+-- ***********************************************************************
+-- An Abbreviated Name Of A Market Participant In Kr: Managing an abbreviated name of a market
+-- participant in KR.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_abbreviated_name_of_a_market_participant_in_kr = {}
 
 -- Size: An Abbreviated Name Of A Market Participant In Kr
@@ -1454,12 +1515,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.an_abbreviated_name_of_a_market_pa
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_abbreviated_name_of_a_market_participant_in_kr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_abbreviated_name_of_a_market_participant_in_kr, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_abbreviated_name_of_a_market_participant_in_kr, range, value, display)
 
   return offset + length, value
 end
 
--- An Issue Of Which Base Price Is Settled With A Todays Single Price
+-- ***********************************************************************
+-- An Issue Of Which Base Price Is Settled With A Todays Single Price: Y/N to an Issue of which base
+-- price is settled with a today's single price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price = {}
 
 -- Size: An Issue Of Which Base Price Is Settled With A Todays Single Price
@@ -1480,12 +1544,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_se
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
 
   return offset + length, value
 end
 
--- An Obligatory Time Interval To Place An Order
+-- ***********************************************************************
+-- An Obligatory Time Interval To Place An Order: A time interval that a market maker should obey
+-- between placing an bid/ask order. Unit: Sec.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_obligatory_time_interval_to_place_an_order = {}
 
 -- Size: An Obligatory Time Interval To Place An Order
@@ -1505,25 +1572,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.an_obligatory_time_interval_to_pla
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "An Obligatory Time Interval To Place An Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_obligatory_time_interval_to_place_an_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, display)
 
   return offset + length, value
 end
 
--- Announcement Of Estimated Trading Price
+-- ***********************************************************************
+-- Announcement Of Estimated Trading Price: Announcement of Estimated Trading Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price = {}
 
 -- Size: Announcement Of Estimated Trading Price
@@ -1544,12 +1613,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_of_estimated_trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_of_estimated_trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Appraisal Ratio Of Substitute Price
+-- ***********************************************************************
+-- Appraisal Ratio Of Substitute Price: Appraisal ratio of substitute price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.appraisal_ratio_of_substitute_price = {}
 
 -- Size: Appraisal Ratio Of Substitute Price
@@ -1582,19 +1653,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.appraisal_ratio_of_substitute_pric
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, "Appraisal Ratio Of Substitute Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, "Appraisal Ratio Of Substitute Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Appraisal Ratio Of Substitute Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.appraisal_ratio_of_substitute_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, display)
 
   return offset + length, value
 end
 
--- Appraised Price
+-- ***********************************************************************
+-- Appraised Price: An appraised price is a base price of an Issue of which base price is settled
+-- with today's single price, and it determines an upper/lower limit price for its opening price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.appraised_price = {}
 
 -- Size: Appraised Price
@@ -1620,19 +1694,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.appraised_price.dissect = function
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraised_price, range, value, "Appraised Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraised_price, range, value, "Appraised Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Appraised Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.appraised_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraised_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.appraised_price, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Ask Principal Trading Value
+-- ***********************************************************************
+-- Arbitrage Ask Principal Trading Value: Arbitrage Ask Principal Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_value = {}
 
 -- Size: Arbitrage Ask Principal Trading Value
@@ -1665,19 +1741,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_va
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_value, range, value, "Arbitrage Ask Principal Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_value, range, value, "Arbitrage Ask Principal Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Ask Principal Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Ask Principal Trading Volume
+-- ***********************************************************************
+-- Arbitrage Ask Principal Trading Volume: Arbitrage Ask Principal Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_volume = {}
 
 -- Size: Arbitrage Ask Principal Trading Volume
@@ -1697,25 +1775,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_vo
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Ask Principal Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_principal_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_principal_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Ask Trust Trading Value
+-- ***********************************************************************
+-- Arbitrage Ask Trust Trading Value: Arbitrage Ask Trust Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_value = {}
 
 -- Size: Arbitrage Ask Trust Trading Value
@@ -1748,19 +1828,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_value.
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_value, range, value, "Arbitrage Ask Trust Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_value, range, value, "Arbitrage Ask Trust Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Ask Trust Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Ask Trust Trading Volume
+-- ***********************************************************************
+-- Arbitrage Ask Trust Trading Volume: Arbitrage Ask Trust Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_volume = {}
 
 -- Size: Arbitrage Ask Trust Trading Volume
@@ -1780,25 +1862,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_volume
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, "Arbitrage Ask Trust Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, "Arbitrage Ask Trust Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, "Arbitrage Ask Trust Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, "Arbitrage Ask Trust Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Ask Trust Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_ask_trust_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_ask_trust_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Bid Principal Trading Value
+-- ***********************************************************************
+-- Arbitrage Bid Principal Trading Value: Arbitrage Bid Principal Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_value = {}
 
 -- Size: Arbitrage Bid Principal Trading Value
@@ -1831,19 +1915,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_va
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_value, range, value, "Arbitrage Bid Principal Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_value, range, value, "Arbitrage Bid Principal Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Bid Principal Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Bid Principal Trading Volume
+-- ***********************************************************************
+-- Arbitrage Bid Principal Trading Volume: Arbitrage Bid Principal Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_volume = {}
 
 -- Size: Arbitrage Bid Principal Trading Volume
@@ -1863,25 +1949,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_vo
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Bid Principal Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_principal_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_principal_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Bid Trust Trading Value
+-- ***********************************************************************
+-- Arbitrage Bid Trust Trading Value: Arbitrage Bid Trust Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_value = {}
 
 -- Size: Arbitrage Bid Trust Trading Value
@@ -1914,19 +2002,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_value.
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_value, range, value, "Arbitrage Bid Trust Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_value, range, value, "Arbitrage Bid Trust Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Bid Trust Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Arbitrage Bid Trust Trading Volume
+-- ***********************************************************************
+-- Arbitrage Bid Trust Trading Volume: Arbitrage Bid Trust Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_volume = {}
 
 -- Size: Arbitrage Bid Trust Trading Volume
@@ -1946,25 +2036,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_volume
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Arbitrage Bid Trust Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.arbitrage_bid_trust_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.arbitrage_bid_trust_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Bid Type Code
+-- ***********************************************************************
+-- Ask Bid Type Code: Ask/Bid Type Code 1: ASK 2: BID 3: BID + ASK
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code = {}
 
 -- Size: Ask Bid Type Code
@@ -1985,12 +2077,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_bid_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_bid_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Mid Price Total Volume
+-- ***********************************************************************
+-- Ask Mid Price Total Volume: Ask Mid Price Total Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_mid_price_total_volume = {}
 
 -- Size: Ask Mid Price Total Volume
@@ -2010,25 +2104,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_mid_price_total_volume.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, "Ask Mid Price Total Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, "Ask Mid Price Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, "Ask Mid Price Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, "Ask Mid Price Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Mid Price Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_mid_price_total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_mid_price_total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The best ask.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_price = {}
 
 -- Size: Ask Price
@@ -2054,19 +2150,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_price.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Total Volume
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_total_volume = {}
 
 -- Size: Ask Total Volume
@@ -2086,25 +2184,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_total_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, "Ask Total Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, "Ask Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, "Ask Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, "Ask Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Value 1
+-- ***********************************************************************
+-- Ask Trading Value 1: Ask-side trading value for the #1 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_1 = {}
 
 -- Size: Ask Trading Value 1
@@ -2137,19 +2237,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_1.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_1, range, value, "Ask Trading Value 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_1, range, value, "Ask Trading Value 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Value 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Value 2
+-- ***********************************************************************
+-- Ask Trading Value 2: Ask-side trading value for the #2 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_2 = {}
 
 -- Size: Ask Trading Value 2
@@ -2182,19 +2284,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_2.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_2, range, value, "Ask Trading Value 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_2, range, value, "Ask Trading Value 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Value 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Value 3
+-- ***********************************************************************
+-- Ask Trading Value 3: Ask-side trading value for the #3 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_3 = {}
 
 -- Size: Ask Trading Value 3
@@ -2227,19 +2331,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_3.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_3, range, value, "Ask Trading Value 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_3, range, value, "Ask Trading Value 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Value 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_3, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Value 4
+-- ***********************************************************************
+-- Ask Trading Value 4: Ask-side trading value for the #4 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_4 = {}
 
 -- Size: Ask Trading Value 4
@@ -2272,19 +2378,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_4.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_4, range, value, "Ask Trading Value 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_4, range, value, "Ask Trading Value 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Value 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Value 5
+-- ***********************************************************************
+-- Ask Trading Value 5: Ask-side trading value for the #5 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_5 = {}
 
 -- Size: Ask Trading Value 5
@@ -2317,19 +2425,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_5.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_5, range, value, "Ask Trading Value 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_5, range, value, "Ask Trading Value 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Value 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_value_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_value_5, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Volume 1
+-- ***********************************************************************
+-- Ask Trading Volume 1: Ask-side trading volume for the #1 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_1 = {}
 
 -- Size: Ask Trading Volume 1
@@ -2349,25 +2459,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_1.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Volume 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Volume 2
+-- ***********************************************************************
+-- Ask Trading Volume 2: Ask-side trading volume for the #2 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_2 = {}
 
 -- Size: Ask Trading Volume 2
@@ -2387,25 +2499,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_2.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Volume 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Volume 3
+-- ***********************************************************************
+-- Ask Trading Volume 3: Ask-side trading volume for the #3 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_3 = {}
 
 -- Size: Ask Trading Volume 3
@@ -2425,25 +2539,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_3.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Volume 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_3, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Volume 4
+-- ***********************************************************************
+-- Ask Trading Volume 4: Ask-side trading volume for the #4 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_4 = {}
 
 -- Size: Ask Trading Volume 4
@@ -2463,25 +2579,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_4.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Volume 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Trading Volume 5
+-- ***********************************************************************
+-- Ask Trading Volume 5: Ask-side trading volume for the #5 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_5 = {}
 
 -- Size: Ask Trading Volume 5
@@ -2501,25 +2619,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_5.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Trading Volume 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_trading_volume_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_trading_volume_5, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Treasury Stock Declaration Id
+-- ***********************************************************************
+-- Ask Treasury Stock Declaration Id: Ask_Treasury Stock Declaration ID 0: N/A N: Treasury
+-- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
+-- sequence number).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_treasury_stock_declaration_id = {}
 
 -- Size: Ask Treasury Stock Declaration Id
@@ -2537,12 +2659,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_treasury_stock_declaration_id.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_treasury_stock_declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_treasury_stock_declaration_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_treasury_stock_declaration_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Volume
+-- ***********************************************************************
+-- Ask Volume: The best ask volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_volume = {}
 
 -- Size: Ask Volume
@@ -2562,25 +2686,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_volume.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, "Ask Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, "Ask Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, "Ask Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, "Ask Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Ask Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Average Convexity
+-- ***********************************************************************
+-- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_convexity = {}
 
 -- Size: Average Convexity
@@ -2613,19 +2740,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_convexity.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Average Coupon Price
+-- ***********************************************************************
+-- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_coupon_price = {}
 
 -- Size: Average Coupon Price
@@ -2658,19 +2787,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_coupon_price.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Coupon Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_coupon_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_coupon_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_coupon_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Current Yield
+-- ***********************************************************************
+-- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_current_yield = {}
 
 -- Size: Average Current Yield
@@ -2703,19 +2834,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_current_yield.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Current Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_current_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_current_yield, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_current_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Average Duration
+-- ***********************************************************************
+-- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_duration = {}
 
 -- Size: Average Duration
@@ -2748,19 +2882,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_duration.dissect = functio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Average Forward Ytm
+-- ***********************************************************************
+-- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_forward_ytm = {}
 
 -- Size: Average Forward Ytm
@@ -2793,19 +2930,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_forward_ytm.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_forward_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_forward_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_forward_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Average Remaining Maturity Price
+-- ***********************************************************************
+-- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
+-- decimal places). Unit: year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_remaining_maturity_price = {}
 
 -- Size: Average Remaining Maturity Price
@@ -2838,19 +2978,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_remaining_maturity_price.d
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Remaining Maturity Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_remaining_maturity_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread
+-- ***********************************************************************
+-- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread = {}
 
 -- Size: Average Spread
@@ -2883,19 +3025,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Spread is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread Sign
+-- ***********************************************************************
+-- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign = {}
 
 -- Size: Average Spread Sign
@@ -2926,12 +3070,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.dissect = func
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread_sign, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Average Yld
+-- ***********************************************************************
+-- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_yld = {}
 
 -- Size: Average Yld
@@ -2964,19 +3111,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_yld.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Yld is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_yld.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_yld, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_yld, range, value, display)
 
   return offset + length, value
 end
 
--- Average Ytm
+-- ***********************************************************************
+-- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
+-- percent.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_ytm = {}
 
 -- Size: Average Ytm
@@ -3009,19 +3159,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_ytm.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Baby Bonds Type Code
+-- ***********************************************************************
+-- Baby Bonds Type Code: Baby Bonds Type Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.baby_bonds_type_code = {}
 
 -- Size: Baby Bonds Type Code
@@ -3039,12 +3191,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.baby_bonds_type_code.dissect = fun
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.baby_bonds_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.baby_bonds_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.baby_bonds_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Back Door Listing
+-- ***********************************************************************
+-- Back Door Listing: Y/N to Back-door Listing.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing = {}
 
 -- Size: Back Door Listing
@@ -3065,12 +3219,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.back_door_listing, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.back_door_listing, range, value, display)
 
   return offset + length, value
 end
 
--- Base Date
+-- ***********************************************************************
+-- Base Date: Base date for the index calculation in YYYYMMDD format.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_date = {}
 
 -- Size: Base Date
@@ -3092,12 +3248,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_date.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_date, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price
+-- ***********************************************************************
+-- Base Price: A base price of a day. A base price to calculate a upper/lower price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price = {}
 
 -- Size: Base Price
@@ -3123,19 +3281,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price.dissect = function(buff
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price, range, value, "Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price, range, value, "Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price Change
+-- ***********************************************************************
+-- Base Price Change: Y/N to change of base price due to par-value change or increase of capital.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change = {}
 
 -- Size: Base Price Change
@@ -3156,12 +3316,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_change, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_change, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price Of Underlying Asset
+-- ***********************************************************************
+-- Base Price Of Underlying Asset: A price of underlying asset which is a basis for exercise price
+-- and issue price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_of_underlying_asset = {}
 
 -- Size: Base Price Of Underlying Asset
@@ -3194,19 +3357,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_of_underlying_asset.dis
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_of_underlying_asset, range, value, "Base Price Of Underlying Asset: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_of_underlying_asset, range, value, "Base Price Of Underlying Asset: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Base Price Of Underlying Asset is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_of_underlying_asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_of_underlying_asset, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_of_underlying_asset, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price To Knock Out Elw
+-- ***********************************************************************
+-- Base Price To Knock Out Elw: Base Price to knock-out ELW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_to_knock_out_elw = {}
 
 -- Size: Base Price To Knock Out Elw
@@ -3239,19 +3404,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_to_knock_out_elw.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_to_knock_out_elw, range, value, "Base Price To Knock Out Elw: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_to_knock_out_elw, range, value, "Base Price To Knock Out Elw: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Base Price To Knock Out Elw is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_to_knock_out_elw.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_to_knock_out_elw, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_to_knock_out_elw, range, value, display)
 
   return offset + length, value
 end
 
--- Base Time
+-- ***********************************************************************
+-- Base Time: Base time for the index calculation in HHMMSS format.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time = {}
 
 -- Size: Base Time
@@ -3276,12 +3443,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.dissect = function(buffe
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_time, range, value, display)
 
   return offset + length, value
 end
 
--- Basis Price
+-- ***********************************************************************
+-- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.basis_price = {}
 
 -- Size: Basis Price
@@ -3314,19 +3483,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.basis_price.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Basket Trading In The Pre Opening Market
+-- ***********************************************************************
+-- Basket Trading In The Pre Opening Market: Basket Trading in the Pre-opening Market.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market = {}
 
 -- Size: Basket Trading In The Pre Opening Market
@@ -3347,12 +3518,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basket_trading_in_the_pre_opening_market, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basket_trading_in_the_pre_opening_market, range, value, display)
 
   return offset + length, value
 end
 
--- Best Favorable Order Permission Type Code
+-- ***********************************************************************
+-- Best Favorable Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill
+-- Or Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.best_favorable_order_permission_type_code = {}
 
 -- Size: Best Favorable Order Permission Type Code
@@ -3372,25 +3547,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.best_favorable_order_permission_ty
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Best Favorable Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.best_favorable_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Ask Spread Unit Code
+-- ***********************************************************************
+-- Bid Ask Spread Unit Code: R: Price Ratio Y: Yield Ratio T: Tick.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code = {}
 
 -- Size: Bid Ask Spread Unit Code
@@ -3411,12 +3588,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.dissect =
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_ask_spread_unit_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_ask_spread_unit_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Mid Price Total Volume
+-- ***********************************************************************
+-- Bid Mid Price Total Volume: Bid Mid Price Total Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_mid_price_total_volume = {}
 
 -- Size: Bid Mid Price Total Volume
@@ -3436,25 +3615,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_mid_price_total_volume.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, "Bid Mid Price Total Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, "Bid Mid Price Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, "Bid Mid Price Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, "Bid Mid Price Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Mid Price Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_mid_price_total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_mid_price_total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The best bid.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_price = {}
 
 -- Size: Bid Price
@@ -3480,19 +3661,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_price.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Total Volume
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_total_volume = {}
 
 -- Size: Bid Total Volume
@@ -3512,25 +3695,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_total_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, "Bid Total Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, "Bid Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, "Bid Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, "Bid Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Value 1
+-- ***********************************************************************
+-- Bid Trading Value 1: Bid-side trading value for the #1 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_1 = {}
 
 -- Size: Bid Trading Value 1
@@ -3563,19 +3748,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_1.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_1, range, value, "Bid Trading Value 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_1, range, value, "Bid Trading Value 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Value 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Value 2
+-- ***********************************************************************
+-- Bid Trading Value 2: Bid-side trading value for the #2 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_2 = {}
 
 -- Size: Bid Trading Value 2
@@ -3608,19 +3795,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_2.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_2, range, value, "Bid Trading Value 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_2, range, value, "Bid Trading Value 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Value 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Value 3
+-- ***********************************************************************
+-- Bid Trading Value 3: Bid-side trading value for the #3 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_3 = {}
 
 -- Size: Bid Trading Value 3
@@ -3653,19 +3842,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_3.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_3, range, value, "Bid Trading Value 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_3, range, value, "Bid Trading Value 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Value 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_3, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Value 4
+-- ***********************************************************************
+-- Bid Trading Value 4: Bid-side trading value for the #4 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_4 = {}
 
 -- Size: Bid Trading Value 4
@@ -3698,19 +3889,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_4.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_4, range, value, "Bid Trading Value 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_4, range, value, "Bid Trading Value 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Value 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Value 5
+-- ***********************************************************************
+-- Bid Trading Value 5: Bid-side trading value for the #5 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_5 = {}
 
 -- Size: Bid Trading Value 5
@@ -3743,19 +3936,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_5.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_5, range, value, "Bid Trading Value 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_5, range, value, "Bid Trading Value 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Value 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_value_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_value_5, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Volume 1
+-- ***********************************************************************
+-- Bid Trading Volume 1: Bid-side trading volume for the #1 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_1 = {}
 
 -- Size: Bid Trading Volume 1
@@ -3775,25 +3970,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_1.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Volume 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Volume 2
+-- ***********************************************************************
+-- Bid Trading Volume 2: Bid-side trading volume for the #2 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_2 = {}
 
 -- Size: Bid Trading Volume 2
@@ -3813,25 +4010,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_2.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Volume 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Volume 3
+-- ***********************************************************************
+-- Bid Trading Volume 3: Bid-side trading volume for the #3 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_3 = {}
 
 -- Size: Bid Trading Volume 3
@@ -3851,25 +4050,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_3.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Volume 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_3, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Volume 4
+-- ***********************************************************************
+-- Bid Trading Volume 4: Bid-side trading volume for the #4 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_4 = {}
 
 -- Size: Bid Trading Volume 4
@@ -3889,25 +4090,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_4.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Volume 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Trading Volume 5
+-- ***********************************************************************
+-- Bid Trading Volume 5: Bid-side trading volume for the #5 trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_5 = {}
 
 -- Size: Bid Trading Volume 5
@@ -3927,25 +4130,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_5.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Trading Volume 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_trading_volume_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_trading_volume_5, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Treasury Stock Declaration Id
+-- ***********************************************************************
+-- Bid Treasury Stock Declaration Id: Bid_Treasury Stock Declaration ID 0: N/A N: Treasury
+-- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
+-- sequence number).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_treasury_stock_declaration_id = {}
 
 -- Size: Bid Treasury Stock Declaration Id
@@ -3963,12 +4170,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_treasury_stock_declaration_id.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_treasury_stock_declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_treasury_stock_declaration_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_treasury_stock_declaration_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Volume
+-- ***********************************************************************
+-- Bid Volume: The best bid volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_volume = {}
 
 -- Size: Bid Volume
@@ -3988,25 +4197,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_volume.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, "Bid Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, "Bid Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, "Bid Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, "Bid Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bid Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Block Trading In The Pre Opening Market
+-- ***********************************************************************
+-- Block Trading In The Pre Opening Market: Block Trading in the Pre-opening Market.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market = {}
 
 -- Size: Block Trading In The Pre Opening Market
@@ -4027,12 +4238,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_m
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.block_trading_in_the_pre_opening_market, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.block_trading_in_the_pre_opening_market, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Group Code
+-- ***********************************************************************
+-- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
+-- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
+-- (Not a discrete-time traded issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_group_code = {}
 
 -- Size: Board Event Group Code
@@ -4052,25 +4267,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_group_code.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Board Event Group Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Id
+-- ***********************************************************************
+-- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_id = {}
 
 -- Size: Board Event Id
@@ -4088,12 +4305,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_id.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_id, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Processing Time
+-- ***********************************************************************
+-- Board Event Processing Time: Board Event Processing Time.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_processing_time = {}
 
 -- Size: Board Event Processing Time
@@ -4111,12 +4330,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_processing_time.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.board_event_processing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_processing_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_event_processing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Board Id
+-- ***********************************************************************
+-- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
+-- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
+-- schedule and with d
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.board_id = {}
 
 -- Size: Board Id
@@ -4134,12 +4357,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.board_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.board_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.board_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Category Code
+-- ***********************************************************************
+-- Bond Category Code: Category code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_category_code = {}
 
 -- Size: Bond Category Code
@@ -4157,12 +4382,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_category_code.dissect = funct
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_category_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_category_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_category_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Guaranteed Type Code
+-- ***********************************************************************
+-- Bond Guaranteed Type Code: Bond_Guaranteed Type Code 1:Guaranteed 2:Partial Guaranteed
+-- 3:Collateral-backed 4:Non-Guaranteed 5:Government Guaranteed 6:Covered Bond.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_guaranteed_type_code = {}
 
 -- Size: Bond Guaranteed Type Code
@@ -4193,12 +4421,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_guaranteed_type_code.dissect 
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_guaranteed_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_guaranteed_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_guaranteed_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Index Id
+-- ***********************************************************************
+-- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_id = {}
 
 -- Size: Bond Index Id
@@ -4216,12 +4446,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_id.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Issuance Rate
+-- ***********************************************************************
+-- Bond Issuance Rate: Issuance rate of Bond.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_issuance_rate = {}
 
 -- Size: Bond Issuance Rate
@@ -4254,19 +4486,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_issuance_rate.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_issuance_rate, range, value, "Bond Issuance Rate: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_issuance_rate, range, value, "Bond Issuance Rate: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bond Issuance Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_issuance_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_issuance_rate, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_issuance_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Listing Type Code
+-- ***********************************************************************
+-- Bond Listing Type Code: Listing type code D:Delisted E: Others I: Pre-Issue N: Not Listed
+-- Y:Listed.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code = {}
 
 -- Size: Bond Listing Type Code
@@ -4287,12 +4522,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.dissect = f
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_listing_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_listing_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Bps
+-- ***********************************************************************
+-- Bps: Book-value Per Share.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bps = {}
 
 -- Size: Bps
@@ -4325,19 +4562,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bps.dissect = function(buffer, off
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps, range, value, "Bps: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps, range, value, "Bps: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Bps is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps, range, value, display)
 
   return offset + length, value
 end
 
--- Bps Calculation
+-- ***********************************************************************
+-- Bps Calculation: BPS Calculation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation = {}
 
 -- Size: Bps Calculation
@@ -4358,12 +4597,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.dissect = function
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: Business Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.business_date = {}
 
 -- Size: Business Date
@@ -4385,12 +4626,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.business_date.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.business_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Buy In Type Code
+-- ***********************************************************************
+-- Buy In Type Code: Buy-in Type Code 1: Regular Buy-in 2: Same day Buy-in.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code = {}
 
 -- Size: Buy In Type Code
@@ -4411,12 +4654,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.dissect = functio
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Buy In Volume
+-- ***********************************************************************
+-- Buy In Volume: Buy-in Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_volume = {}
 
 -- Size: Buy In Volume
@@ -4436,25 +4681,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_volume.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy In Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Arbitrage Quantity
+-- ***********************************************************************
+-- Buy Side Arbitrage Quantity: Buy-side Arbitrage Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_quantity = {}
 
 -- Size: Buy Side Arbitrage Quantity
@@ -4474,25 +4721,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_quantity.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Arbitrage Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Arbitrage Trading Remaining Quantity
+-- ***********************************************************************
+-- Buy Side Arbitrage Trading Remaining Quantity: Buy-side Arbitrage Trading Remaining Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_trading_remaining_quantity = {}
 
 -- Size: Buy Side Arbitrage Trading Remaining Quantity
@@ -4512,25 +4761,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_trading_remaini
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, "Buy Side Arbitrage Trading Remaining Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, "Buy Side Arbitrage Trading Remaining Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, "Buy Side Arbitrage Trading Remaining Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, "Buy Side Arbitrage Trading Remaining Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Arbitrage Trading Remaining Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_trading_remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Arbitrage Value
+-- ***********************************************************************
+-- Buy Side Arbitrage Value: Buy-side Arbitrage Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_value = {}
 
 -- Size: Buy Side Arbitrage Value
@@ -4563,19 +4814,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_value.dissect =
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_value, range, value, "Buy Side Arbitrage Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_value, range, value, "Buy Side Arbitrage Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Arbitrage Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_value, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Arbitrage Volume
+-- ***********************************************************************
+-- Buy Side Arbitrage Volume: Buy-side Arbitrage Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_volume = {}
 
 -- Size: Buy Side Arbitrage Volume
@@ -4595,25 +4848,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_volume.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Arbitrage Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_arbitrage_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_arbitrage_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Non Arbitrage Quantity
+-- ***********************************************************************
+-- Buy Side Non Arbitrage Quantity: Buy-side Non-arbitrage Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_quantity = {}
 
 -- Size: Buy Side Non Arbitrage Quantity
@@ -4633,25 +4888,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_quantity.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Non Arbitrage Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Non Arbitrage Remaining Quantity
+-- ***********************************************************************
+-- Buy Side Non Arbitrage Remaining Quantity: Buy-side Non-arbitrage Remaining Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_remaining_quantity = {}
 
 -- Size: Buy Side Non Arbitrage Remaining Quantity
@@ -4671,25 +4928,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_remaining_q
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, "Buy Side Non Arbitrage Remaining Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, "Buy Side Non Arbitrage Remaining Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, "Buy Side Non Arbitrage Remaining Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, "Buy Side Non Arbitrage Remaining Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Non Arbitrage Remaining Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Non Arbitrage Value
+-- ***********************************************************************
+-- Buy Side Non Arbitrage Value: Buy-side Non-arbitrage Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_value = {}
 
 -- Size: Buy Side Non Arbitrage Value
@@ -4722,19 +4981,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_value.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_value, range, value, "Buy Side Non Arbitrage Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_value, range, value, "Buy Side Non Arbitrage Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Non Arbitrage Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_value, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Side Non Arbitrage Volume
+-- ***********************************************************************
+-- Buy Side Non Arbitrage Volume: Buy-side Non-arbitrage Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_volume = {}
 
 -- Size: Buy Side Non Arbitrage Volume
@@ -4754,25 +5015,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_volume.diss
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, "Buy Side Non Arbitrage Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, "Buy Side Non Arbitrage Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, "Buy Side Non Arbitrage Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, "Buy Side Non Arbitrage Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buy Side Non Arbitrage Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_side_non_arbitrage_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_side_non_arbitrage_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Volume Block Trading In Off Hours Session
+-- ***********************************************************************
+-- Buying Volume Block Trading In Off Hours Session: An amount of treasury stock that a company
+-- plans to buy during off-hours session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_block_trading_in_off_hours_session = {}
 
 -- Size: Buying Volume Block Trading In Off Hours Session
@@ -4792,25 +5056,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_block_trading_in_off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buying Volume Block Trading In Off Hours Session is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_block_trading_in_off_hours_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Volume Open Single Price Session
+-- ***********************************************************************
+-- Buying Volume Open Single Price Session: An amount of treasury stock that a company plans to buy
+-- during the opening single price session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_open_single_price_session = {}
 
 -- Size: Buying Volume Open Single Price Session
@@ -4830,25 +5097,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_open_single_price_se
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buying Volume Open Single Price Session is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_open_single_price_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Volume Regular Session
+-- ***********************************************************************
+-- Buying Volume Regular Session: An amount of treasury stock that a company plans to buy during the
+-- regular session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_regular_session = {}
 
 -- Size: Buying Volume Regular Session
@@ -4868,25 +5138,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_regular_session.diss
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, "Buying Volume Regular Session: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, "Buying Volume Regular Session: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, "Buying Volume Regular Session: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, "Buying Volume Regular Session: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Buying Volume Regular Session is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buying_volume_regular_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buying_volume_regular_session, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Date
+-- ***********************************************************************
+-- Calculating Date: Calculation date in YYYYMMDD format.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_date = {}
 
 -- Size: Calculating Date
@@ -4908,12 +5180,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_date.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculating_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculating_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Time
+-- ***********************************************************************
+-- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_time = {}
 
 -- Size: Calculating Time
@@ -4935,12 +5209,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_time.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculating_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculating_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculating_time, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Methods Of Appraised Price At Maturity
+-- ***********************************************************************
+-- Calculation Methods Of Appraised Price At Maturity: A method to calculate an appraised price at
+-- maturity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_methods_of_appraised_price_at_maturity = {}
 
 -- Size: Calculation Methods Of Appraised Price At Maturity
@@ -4958,12 +5235,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_methods_of_appraised_p
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_methods_of_appraised_price_at_maturity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_methods_of_appraised_price_at_maturity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_methods_of_appraised_price_at_maturity, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Of Redemption Price End Date
+-- ***********************************************************************
+-- Calculation Of Redemption Price End Date: Calculation of Redemption Price_End Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_end_date = {}
 
 -- Size: Calculation Of Redemption Price End Date
@@ -4981,12 +5260,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_en
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_of_redemption_price_end_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_of_redemption_price_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Of Redemption Price Start Date
+-- ***********************************************************************
+-- Calculation Of Redemption Price Start Date: Calculation of Redemption Price_Start Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_start_date = {}
 
 -- Size: Calculation Of Redemption Price Start Date
@@ -5004,12 +5285,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_st
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_of_redemption_price_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_of_redemption_price_start_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_of_redemption_price_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Time
+-- ***********************************************************************
+-- Calculation Time: Calculation Time (HHMMSS).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time = {}
 
 -- Size: Calculation Time
@@ -5034,12 +5317,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.dissect = functio
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_time, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re Investment Index Weight
+-- ***********************************************************************
+-- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.call_re_investment_index_weight = {}
 
 -- Size: Call Re Investment Index Weight
@@ -5072,19 +5358,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.call_re_investment_index_weight.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Call Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.call_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Krx
+-- ***********************************************************************
+-- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_krx = {}
 
 -- Size: Call Re-Investment Index Krx
@@ -5117,19 +5406,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_krx.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Ktb
+-- ***********************************************************************
+-- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_ktb = {}
 
 -- Size: Call Re-Investment Index Ktb
@@ -5162,19 +5454,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_ktb.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.call_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Capital
+-- ***********************************************************************
+-- Capital: Capital.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.capital = {}
 
 -- Size: Capital
@@ -5207,19 +5501,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.capital.dissect = function(buffer,
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital, range, value, "Capital: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital, range, value, "Capital: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Capital is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.capital.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital, range, value, display)
 
   return offset + length, value
 end
 
--- Capital Increase Type Code
+-- ***********************************************************************
+-- Capital Increase Type Code: 00:N/A 01: Paid In Capital Increase 02: Free Capital Increase 03:
+-- Paid In Capital & Free Capital Increase 99: Others.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.capital_increase_type_code = {}
 
 -- Size: Capital Increase Type Code
@@ -5237,12 +5534,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.capital_increase_type_code.dissect
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.capital_increase_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital_increase_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.capital_increase_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Inflow
+-- ***********************************************************************
+-- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
+-- places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.cash_inflow = {}
 
 -- Size: Cash Inflow
@@ -5275,19 +5575,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.cash_inflow.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Cash Inflow is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.cash_inflow.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.cash_inflow, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.cash_inflow, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price
+-- ***********************************************************************
+-- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price = {}
 
 -- Size: Clean Price
@@ -5320,19 +5622,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Clean Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Krx
+-- ***********************************************************************
+-- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_krx = {}
 
 -- Size: Clean Price Index Krx
@@ -5365,19 +5669,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_krx.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Clean Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Ktb
+-- ***********************************************************************
+-- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_ktb = {}
 
 -- Size: Clean Price Index Ktb
@@ -5410,19 +5716,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_ktb.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Clean Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Weight
+-- ***********************************************************************
+-- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_weight = {}
 
 -- Size: Clean Price Index Weight
@@ -5455,19 +5764,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_weight.dissect =
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Clean Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.clean_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.clean_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Date
+-- ***********************************************************************
+-- Closing Date: Closing date of a listed company (Dec 31, June 30, Mar 31).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_date = {}
 
 -- Size: Closing Date
@@ -5485,12 +5796,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_date.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_date, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Closing price on the day's regular session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price = {}
 
 -- Size: Closing Price
@@ -5516,19 +5829,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price, range, value, "Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price, range, value, "Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Base Price Of Buy In
+-- ***********************************************************************
+-- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_base_price_of_buy_in = {}
 
 -- Size: Closing Price Base Price Of Buy In
@@ -5554,19 +5869,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_base_price_of_buy_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Closing Price Base Price Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_base_price_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Lower Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_lower_limit_of_buy_in = {}
 
 -- Size: Closing Price Lower Limit Of Buy In
@@ -5592,19 +5909,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_lower_limit_of_buy_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Closing Price Lower Limit Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_lower_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Trading In The Pre Opening Market
+-- ***********************************************************************
+-- Closing Price Trading In The Pre Opening Market: Y/N to a Closing Price Trading in the
+-- Pre-opening Market.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market = {}
 
 -- Size: Closing Price Trading In The Pre Opening Market
@@ -5625,12 +5945,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_o
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_in_the_pre_opening_market, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_in_the_pre_opening_market, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Trading Possibility In The After Hours
+-- ***********************************************************************
+-- Closing Price Trading Possibility In The After Hours: Closing PriceTrading Possibility in the
+-- After Hours.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours = {}
 
 -- Size: Closing Price Trading Possibility In The After Hours
@@ -5651,12 +5974,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_possibility_in_the_after_hours, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_possibility_in_the_after_hours, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Type Code
+-- ***********************************************************************
+-- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
+-- which base price is settled with a today's single price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_type_code = {}
 
 -- Size: Closing Price Type Code
@@ -5687,12 +6013,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_type_code.dissect = 
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Upper Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_upper_limit_of_buy_in = {}
 
 -- Size: Closing Price Upper Limit Of Buy In
@@ -5718,19 +6046,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_upper_limit_of_buy_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Closing Price Upper Limit Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_upper_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Weighted Stock Price Average
+-- ***********************************************************************
+-- Closing Price Weighted Stock Price Average: - Weighted Average is calculated by adding up an
+-- issue's aggregated market value, which is part of a certain index or markets, and dividing it
+-- with the total shares listed. - Weighted Stock Price Aver.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_weighted_stock_price_average = {}
 
 -- Size: Closing Price Weighted Stock Price Average
@@ -5756,19 +6088,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_weighted_stock_price
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Closing Price Weighted Stock Price Average is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_weighted_stock_price_average.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, display)
 
   return offset + length, value
 end
 
--- Conditioned Order Permission Type Code
+-- ***********************************************************************
+-- Conditioned Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
+-- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.conditioned_order_permission_type_code = {}
 
 -- Size: Conditioned Order Permission Type Code
@@ -5788,25 +6124,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.conditioned_order_permission_type_
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Conditioned Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.conditioned_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Convexity
+-- ***********************************************************************
+-- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.convexity = {}
 
 -- Size: Convexity
@@ -5839,19 +6177,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.convexity.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Corporate Bonds Related To Securities Exercise Price
+-- ***********************************************************************
+-- Corporate Bonds Related To Securities Exercise Price: Equity-linked Bond Exercise Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_related_to_securities_exercise_price = {}
 
 -- Size: Corporate Bonds Related To Securities Exercise Price
@@ -5877,19 +6217,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_related_to_securit
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_related_to_securities_exercise_price, range, value, "Corporate Bonds Related To Securities Exercise Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_related_to_securities_exercise_price, range, value, "Corporate Bonds Related To Securities Exercise Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Corporate Bonds Related To Securities Exercise Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_related_to_securities_exercise_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_related_to_securities_exercise_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_related_to_securities_exercise_price, range, value, display)
 
   return offset + length, value
 end
 
--- Country Code
+-- ***********************************************************************
+-- Country Code: Country Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.country_code = {}
 
 -- Size: Country Code
@@ -5907,12 +6249,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.country_code.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.country_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.country_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.country_code, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Payment Date Type Code
+-- ***********************************************************************
+-- Coupon Payment Date Type Code: Coupon Payment Date Type Code 1: Based on the date 2: Based on the
+-- last date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_date_type_code = {}
 
 -- Size: Coupon Payment Date Type Code
@@ -5943,12 +6288,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_date_type_code.diss
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_date_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_date_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_date_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Payment Timing Code
+-- ***********************************************************************
+-- Coupon Payment Timing Code: 1: Paid in advance 2: Paid afterwards.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_timing_code = {}
 
 -- Size: Coupon Payment Timing Code
@@ -5979,12 +6326,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_timing_code.dissect
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_timing_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_timing_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_timing_code, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Payment Type Code
+-- ***********************************************************************
+-- Coupon Payment Type Code: 11: Fixed Rate_Discount Bond 12: Fixed Rate_Compounding Interest Bond
+-- 13: Fixed Rate_Coupon Bond 14: Fixed Rate_Simple Interest Bond 15: Fixed
+-- Rate_Compound(5yrs)+Simple(2yrs) 19: Fixed Rate_Others 21.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_type_code = {}
 
 -- Size: Coupon Payment Type Code
@@ -6007,12 +6358,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_type_code.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_payment_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_payment_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon Rate
+-- ***********************************************************************
+-- Coupon Rate: A coupon rate=an amount of yearly interest/A bond's face value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_rate = {}
 
 -- Size: Coupon Rate
@@ -6045,19 +6398,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_rate.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_rate, range, value, "Coupon Rate: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_rate, range, value, "Coupon Rate: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Coupon Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.coupon_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_rate, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.coupon_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Covered Short Selling Trading Value: Covered Short Selling_Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_value = {}
 
 -- Size: Covered Short Selling Trading Value
@@ -6090,19 +6445,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_valu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_value, range, value, "Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_value, range, value, "Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Covered Short Selling Trading Volume: Covered Short Selling_Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_volume = {}
 
 -- Size: Covered Short Selling Trading Volume
@@ -6122,25 +6479,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_volu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Credit Order Possibillity
+-- ***********************************************************************
+-- Credit Order Possibillity: Y/N to Credit Order Possibillity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity = {}
 
 -- Size: Credit Order Possibillity
@@ -6161,12 +6520,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.dissect 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.credit_order_possibillity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.credit_order_possibillity, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: ISO 4217 currency code of the index value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_code = {}
 
 -- Size: Currency Code
@@ -6195,12 +6556,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_code.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.currency_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Iso Code
+-- ***********************************************************************
+-- Currency Iso Code: Currency Codes (ISO 4217) AUD: Austrailian Dollar EUR: Euro GBP: Pound
+-- Sterling HKD: Hong Kong Dollar JPY: Japanese Yen KRW: Korean Won SGD: Singapore Dollar USD: US
+-- Dollar CHF: Swiss Franc CAD: Canad.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_iso_code = {}
 
 -- Size: Currency Iso Code
@@ -6218,12 +6583,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_iso_code.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.currency_iso_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.currency_iso_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.currency_iso_code, range, value, display)
 
   return offset + length, value
 end
 
--- Current Price
+-- ***********************************************************************
+-- Current Price: The last traded price at the current page.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.current_price = {}
 
 -- Size: Current Price
@@ -6249,19 +6616,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.current_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_price, range, value, "Current Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_price, range, value, "Current Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Current Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Time
+-- ***********************************************************************
+-- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time = {}
 
 -- Size: Current Time
@@ -6293,12 +6662,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.dissect = function(bu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_time, range, value, display)
 
   return offset + length, value
 end
 
--- Date To End Exercising
+-- ***********************************************************************
+-- Date To End Exercising: Date to End Exercising.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_end_exercising = {}
 
 -- Size: Date To End Exercising
@@ -6316,12 +6687,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_end_exercising.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_end_exercising.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.date_to_end_exercising, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.date_to_end_exercising, range, value, display)
 
   return offset + length, value
 end
 
--- Date To Start Exercising
+-- ***********************************************************************
+-- Date To Start Exercising: Date to Start Exercising.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_start_exercising = {}
 
 -- Size: Date To Start Exercising
@@ -6339,12 +6712,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_start_exercising.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.date_to_start_exercising.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.date_to_start_exercising, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.date_to_start_exercising, range, value, display)
 
   return offset + length, value
 end
 
--- Decimal Point Of Coupon Type Code
+-- ***********************************************************************
+-- Decimal Point Of Coupon Type Code: 0: No 1: Floor 2: Ceiling 3: Rounding up.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.decimal_point_of_coupon_type_code = {}
 
 -- Size: Decimal Point Of Coupon Type Code
@@ -6375,12 +6750,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.decimal_point_of_coupon_type_code.
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.decimal_point_of_coupon_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.decimal_point_of_coupon_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.decimal_point_of_coupon_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Date
+-- ***********************************************************************
+-- Delisting Date: Delisting date for Issues (Spot: the next of a last trading date, Derv: the last
+-- payment date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.delisting_date = {}
 
 -- Size: Delisting Date
@@ -6398,12 +6776,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.delisting_date.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.delisting_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.delisting_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.delisting_date, range, value, display)
 
   return offset + length, value
 end
 
--- Designation
+-- ***********************************************************************
+-- Designation: Information whether it is a designated issue for administration, liquidation trade,
+-- feverish issue in the short-term and issue with super low liquidity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.designation = {}
 
 -- Size: Designation
@@ -6424,12 +6805,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.dissect = function(buf
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.designation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.designation, range, value, display)
 
   return offset + length, value
 end
 
--- Details Of Rights
+-- ***********************************************************************
+-- Details Of Rights: Details of Options/Warrants Rights.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.details_of_rights = {}
 
 -- Size: Details Of Rights
@@ -6447,12 +6830,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.details_of_rights.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.details_of_rights.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.details_of_rights, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.details_of_rights, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosing Data Type Code
+-- ***********************************************************************
+-- Disclosing Data Type Code: A data type code indicating a Batch data change and imposing/lifting
+-- sanctions to/from member firm.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosing_data_type_code = {}
 
 -- Size: Disclosing Data Type Code
@@ -6470,12 +6856,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosing_data_type_code.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosing_data_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disclosing_data_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disclosing_data_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosure Time
+-- ***********************************************************************
+-- Disclosure Time: The time to disclose market operation information and market measures for trade
+-- such as corrections for the previous day's notice, and today's notice.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosure_time = {}
 
 -- Size: Disclosure Time
@@ -6493,12 +6882,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosure_time.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.disclosure_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disclosure_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disclosure_time, range, value, display)
 
   return offset + length, value
 end
 
--- Discrete Time Trading
+-- ***********************************************************************
+-- Discrete Time Trading: Y/N to discrete-time trading. (Eligibility for periodic discrete-time
+-- trading execution).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading = {}
 
 -- Size: Discrete Time Trading
@@ -6519,12 +6911,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.dissect = fu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.discrete_time_trading, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.discrete_time_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Disparate Ratio To Trigger Dynamic Vi
+-- ***********************************************************************
+-- Disparate Ratio To Trigger Dynamic Vi: A disparate ratio of a previously traded price to an
+-- expected price to trigger dynamic VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_dynamic_vi = {}
 
 -- Size: Disparate Ratio To Trigger Dynamic Vi
@@ -6557,19 +6952,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_dynamic
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, "Disparate Ratio To Trigger Dynamic Vi: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, "Disparate Ratio To Trigger Dynamic Vi: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Disparate Ratio To Trigger Dynamic Vi is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, display)
 
   return offset + length, value
 end
 
--- Disparate Ratio To Trigger Static Vi
+-- ***********************************************************************
+-- Disparate Ratio To Trigger Static Vi: A disparate ratio of a base price to an expected price to
+-- trigger static VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_static_vi = {}
 
 -- Size: Disparate Ratio To Trigger Static Vi
@@ -6602,19 +7000,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_static_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_static_vi, range, value, "Disparate Ratio To Trigger Static Vi: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_static_vi, range, value, "Disparate Ratio To Trigger Static Vi: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Disparate Ratio To Trigger Static Vi is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.disparate_ratio_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_static_vi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.disparate_ratio_to_trigger_static_vi, range, value, display)
 
   return offset + length, value
 end
 
--- Distribution Type Code
+-- ***********************************************************************
+-- Distribution Type Code: Distribution Type Code 01: Unpaid 02: Paid(indicative value is applied )
+-- 03: Paid(indicative value is not applied) 04: Paid(reinvestment) 05: Paid(others).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.distribution_type_code = {}
 
 -- Size: Distribution Type Code
@@ -6632,12 +7033,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.distribution_type_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.distribution_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.distribution_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.distribution_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Yield
+-- ***********************************************************************
+-- Dividend Yield: The dividend yield is a ratio that how much dividends an investor would receive
+-- relative to the amounts of investment.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dividend_yield = {}
 
 -- Size: Dividend Yield
@@ -6670,19 +7074,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.dividend_yield.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dividend_yield, range, value, "Dividend Yield: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dividend_yield, range, value, "Dividend Yield: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Dividend Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.dividend_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dividend_yield, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dividend_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Dps
+-- ***********************************************************************
+-- Dps: Dividend per Share.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dps = {}
 
 -- Size: Dps
@@ -6715,19 +7121,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.dps.dissect = function(buffer, off
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps, range, value, "Dps: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps, range, value, "Dps: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Dps is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps, range, value, display)
 
   return offset + length, value
 end
 
--- Dps Calculation
+-- ***********************************************************************
+-- Dps Calculation: Y/N to DPS Calculation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation = {}
 
 -- Size: Dps Calculation
@@ -6748,12 +7156,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.dissect = function
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Duration
+-- ***********************************************************************
+-- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.duration = {}
 
 -- Size: Duration
@@ -6786,19 +7196,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.duration.dissect = function(buffer
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.duration, range, value, display)
 
   return offset + length, value
 end
 
--- Early Redemption Appraisal Date
+-- ***********************************************************************
+-- Early Redemption Appraisal Date: Early Redemption Appraisal Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_appraisal_date = {}
 
 -- Size: Early Redemption Appraisal Date
@@ -6816,12 +7228,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_appraisal_date.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_appraisal_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_appraisal_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_appraisal_date, range, value, display)
 
   return offset + length, value
 end
 
--- Early Redemption Base Index 1
+-- ***********************************************************************
+-- Early Redemption Base Index 1: Early Redemption_Base Index 1.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_1 = {}
 
 -- Size: Early Redemption Base Index 1
@@ -6854,19 +7268,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_1.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_1, range, value, "Early Redemption Base Index 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_1, range, value, "Early Redemption Base Index 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Early Redemption Base Index 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_1, range, value, display)
 
   return offset + length, value
 end
 
--- Early Redemption Base Index 2
+-- ***********************************************************************
+-- Early Redemption Base Index 2: Early Redemption_Base Index 2.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_2 = {}
 
 -- Size: Early Redemption Base Index 2
@@ -6899,19 +7315,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_2.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_2, range, value, "Early Redemption Base Index 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_2, range, value, "Early Redemption Base Index 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Early Redemption Base Index 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_base_index_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_base_index_2, range, value, display)
 
   return offset + length, value
 end
 
--- Early Redemption Criteria Code
+-- ***********************************************************************
+-- Early Redemption Criteria Code: Criteria-Relation Code between Early Redemption Base Index 1 and
+-- Early Redemption Base Index 2 In case of multiple criteria, the constraint is Base Index 1 < Base
+-- Index 2 ▦▦Code Values▦▦ 1:Single Crit.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code = {}
 
 -- Size: Early Redemption Criteria Code
@@ -6932,12 +7352,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.dis
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_criteria_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_criteria_code, range, value, display)
 
   return offset + length, value
 end
 
--- Early Redemption Price
+-- ***********************************************************************
+-- Early Redemption Price: Early Redemption Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_price = {}
 
 -- Size: Early Redemption Price
@@ -6970,19 +7392,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_price.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_price, range, value, "Early Redemption Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_price, range, value, "Early Redemption Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Early Redemption Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_price, range, value, display)
 
   return offset + length, value
 end
 
--- Early Repemption Payment Date
+-- ***********************************************************************
+-- Early Repemption Payment Date: Early Repemption Payment Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_repemption_payment_date = {}
 
 -- Size: Early Repemption Payment Date
@@ -7000,12 +7424,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_repemption_payment_date.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_repemption_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_repemption_payment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_repemption_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Conversion Rate
+-- ***********************************************************************
+-- Elw Conversion Rate: A ratio of number of equities between ELW and underlying asset.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_conversion_rate = {}
 
 -- Size: Elw Conversion Rate
@@ -7038,19 +7464,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_conversion_rate.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_conversion_rate, range, value, "Elw Conversion Rate: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_conversion_rate, range, value, "Elw Conversion Rate: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Elw Conversion Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_conversion_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_conversion_rate, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_conversion_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Fixed Payment
+-- ***********************************************************************
+-- Elw Fixed Payment: An amount of payment due to an execution of ELW rights.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_fixed_payment = {}
 
 -- Size: Elw Fixed Payment
@@ -7083,19 +7511,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_fixed_payment.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_fixed_payment, range, value, "Elw Fixed Payment: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_fixed_payment, range, value, "Elw Fixed Payment: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Elw Fixed Payment is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_fixed_payment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_fixed_payment, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_fixed_payment, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Guaranteed Rate For Price Decreases
+-- ***********************************************************************
+-- Elw Guaranteed Rate For Price Decreases: A guaranteed minimum ratio of decrease for underlying
+-- asset. In case of knock-out ELW, the ratio is being used to calculate a minimum payment.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_decreases = {}
 
 -- Size: Elw Guaranteed Rate For Price Decreases
@@ -7128,19 +7559,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_decr
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_decreases, range, value, "Elw Guaranteed Rate For Price Decreases: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_decreases, range, value, "Elw Guaranteed Rate For Price Decreases: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Elw Guaranteed Rate For Price Decreases is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_decreases.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_decreases, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_decreases, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Guaranteed Rate For Price Increases
+-- ***********************************************************************
+-- Elw Guaranteed Rate For Price Increases: A guaranteed minimum ratio of increase for underlying
+-- asset.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_increases = {}
 
 -- Size: Elw Guaranteed Rate For Price Increases
@@ -7173,19 +7607,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_incr
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_increases, range, value, "Elw Guaranteed Rate For Price Increases: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_increases, range, value, "Elw Guaranteed Rate For Price Increases: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Elw Guaranteed Rate For Price Increases is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_guaranteed_rate_for_price_increases.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_increases, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_guaranteed_rate_for_price_increases, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Lp Holding Quantity
+-- ***********************************************************************
+-- Elw Lp Holding Quantity: An amount of ELW that LP accounts hold.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_lp_holding_quantity = {}
 
 -- Size: Elw Lp Holding Quantity
@@ -7205,25 +7641,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_lp_holding_quantity.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, "Elw Lp Holding Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, "Elw Lp Holding Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, "Elw Lp Holding Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, "Elw Lp Holding Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Elw Lp Holding Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_lp_holding_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Payment Agent
+-- ***********************************************************************
+-- Elw Payment Agent: The agent which makes a premium payment on a maturity date. (KB Bank, Yeoui-do
+-- Branch).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_agent = {}
 
 -- Size: Elw Payment Agent
@@ -7241,12 +7680,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_agent.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_agent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_payment_agent, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_payment_agent, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Payment Date
+-- ***********************************************************************
+-- Elw Payment Date: The date when a payment is being made due to the execution of ELW rights.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_date = {}
 
 -- Size: Elw Payment Date
@@ -7264,12 +7705,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_date.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_payment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Elw Rights Type Code
+-- ***********************************************************************
+-- Elw Rights Type Code: ELW rights type code such as standard and digital. * Digital ELW: An ELW
+-- adopting digital option that makes a payment if a price exceeds certain level rather than a
+-- profit is being made depends on und.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code = {}
 
 -- Size: Elw Rights Type Code
@@ -7290,12 +7735,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.dissect = fun
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_rights_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_rights_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- End Keyword
+-- ***********************************************************************
+-- End Keyword: End of text sentinel (0xFF).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword = {}
 
 -- Size: End Keyword
@@ -7320,12 +7767,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.dissect = function(buf
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.end_keyword, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.end_keyword, range, value, display)
 
   return offset + length, value
 end
 
--- English Name Of Issuer
+-- ***********************************************************************
+-- English Name Of Issuer: English name of issuer such as institutions, exchanges and members.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.english_name_of_issuer = {}
 
 -- Size: English Name Of Issuer
@@ -7343,12 +7792,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.english_name_of_issuer.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.english_name_of_issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.english_name_of_issuer, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.english_name_of_issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Eps
+-- ***********************************************************************
+-- Eps: EPS.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.eps = {}
 
 -- Size: Eps
@@ -7381,19 +7832,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.eps.dissect = function(buffer, off
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps, range, value, "Eps: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps, range, value, "Eps: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Eps is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps, range, value, display)
 
   return offset + length, value
 end
 
--- Eps Calculation
+-- ***********************************************************************
+-- Eps Calculation: Y/N to EPS Calculation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation = {}
 
 -- Size: Eps Calculation
@@ -7414,12 +7867,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.dissect = function
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Price
+-- ***********************************************************************
+-- Estimated Trading Price: An estimated trading price before the single price trade session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_price = {}
 
 -- Size: Estimated Trading Price
@@ -7445,19 +7900,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_price.dissect = 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Estimated Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Volume
+-- ***********************************************************************
+-- Estimated Trading Volume: An estimated trading volume before the single price trade session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_volume = {}
 
 -- Size: Estimated Trading Volume
@@ -7477,25 +7934,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_volume.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Estimated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.estimated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.estimated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Etf Replication Methods Type Code
+-- ***********************************************************************
+-- Etf Replication Methods Type Code: ETF's underlying assets replication methods type code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code = {}
 
 -- Size: Etf Replication Methods Type Code
@@ -7516,12 +7975,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_replication_methods_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_replication_methods_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Etf Tracking Difference
+-- ***********************************************************************
+-- Etf Tracking Difference: ETF Tracking Difference.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_tracking_difference = {}
 
 -- Size: Etf Tracking Difference
@@ -7554,19 +8015,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_tracking_difference.dissect = 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_tracking_difference, range, value, "Etf Tracking Difference: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_tracking_difference, range, value, "Etf Tracking Difference: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Etf Tracking Difference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_tracking_difference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_tracking_difference, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_tracking_difference, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Early Redemption Period
+-- ***********************************************************************
+-- Etn Early Redemption Period: To identify the period of early redemption for loss protection ETN
+-- Available to choose only if ETN Early Redemption Possibility is [Y] ▦▦Code Values▦▦ 01:
+-- Permanent(everyday) 02: Every three months 03.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_period = {}
 
 -- Size: Etn Early Redemption Period
@@ -7584,12 +8049,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_period.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_early_redemption_period, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_early_redemption_period, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Early Redemption Possibility
+-- ***********************************************************************
+-- Etn Early Redemption Possibility: Y/N to the possibility of early redemption.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility = {}
 
 -- Size: Etn Early Redemption Possibility
@@ -7610,12 +8077,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.d
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_early_redemption_possibility, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_early_redemption_possibility, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Lp Holding Quantity
+-- ***********************************************************************
+-- Etn Lp Holding Quantity: An amount of ETN that LP accounts hold.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_lp_holding_quantity = {}
 
 -- Size: Etn Lp Holding Quantity
@@ -7635,25 +8104,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_lp_holding_quantity.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, "Etn Lp Holding Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, "Etn Lp Holding Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, "Etn Lp Holding Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, "Etn Lp Holding Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Etn Lp Holding Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_lp_holding_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Maximum Redemption Price
+-- ***********************************************************************
+-- Etn Maximum Redemption Price: A maximum redemption price before subtracting expenses.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_maximum_redemption_price = {}
 
 -- Size: Etn Maximum Redemption Price
@@ -7679,19 +8150,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_maximum_redemption_price.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_maximum_redemption_price, range, value, "Etn Maximum Redemption Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_maximum_redemption_price, range, value, "Etn Maximum Redemption Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Etn Maximum Redemption Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_maximum_redemption_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_maximum_redemption_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_maximum_redemption_price, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Minimum Redemption Price
+-- ***********************************************************************
+-- Etn Minimum Redemption Price: A mimimum redemption price before subtracting expenses.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_minimum_redemption_price = {}
 
 -- Size: Etn Minimum Redemption Price
@@ -7717,19 +8190,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_minimum_redemption_price.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_minimum_redemption_price, range, value, "Etn Minimum Redemption Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_minimum_redemption_price, range, value, "Etn Minimum Redemption Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Etn Minimum Redemption Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_minimum_redemption_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_minimum_redemption_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_minimum_redemption_price, range, value, display)
 
   return offset + length, value
 end
 
--- Etn Payment Date
+-- ***********************************************************************
+-- Etn Payment Date: The date when a payment is being made due to the execution of ETN rights.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_payment_date = {}
 
 -- Size: Etn Payment Date
@@ -7747,12 +8222,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_payment_date.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_payment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Product Type Code
+-- ***********************************************************************
+-- Etp Product Type Code: ETP Product Type Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code = {}
 
 -- Size: Etp Product Type Code
@@ -7773,12 +8250,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.dissect = fu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etp_product_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etp_product_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Event End Date
+-- ***********************************************************************
+-- Event End Date: End date of Issue Event.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.event_end_date = {}
 
 -- Size: Event End Date
@@ -7796,12 +8275,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.event_end_date.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.event_end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_end_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason Code
+-- ***********************************************************************
+-- Event Reason Code: When Event Type Code is 01(Trading Halt), 02(Oversight Issues), 05(Backdoor
+-- Listing), please refer to the below for more details. "0000" is N/A. 01: (Designation Alert)
+-- Application for restoration pro.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.event_reason_code = {}
 
 -- Size: Event Reason Code
@@ -7819,12 +8302,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.event_reason_code.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.event_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_reason_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Event Start Date
+-- ***********************************************************************
+-- Event Start Date: Start date of Issue Event.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.event_start_date = {}
 
 -- Size: Event Start Date
@@ -7842,12 +8327,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.event_start_date.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.event_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_start_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type Code
+-- ***********************************************************************
+-- Event Type Code: Event Type Code 01: Trading Halt 02: Oversight Issues 03: Unfaithful Disclosure
+-- 04: Liquidation Trade 05: Backdoor Listing 06: Abeyance of Collateralized Security 07: Superior
+-- Corporate Governance 08:.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.event_type_code = {}
 
 -- Size: Event Type Code
@@ -7865,12 +8354,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.event_type_code.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.event_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.event_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Price Of Elw Or Bw
+-- ***********************************************************************
+-- Exercise Price Of Elw Or Bw: Exercise Price of ELW or BW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_price_of_elw_or_bw = {}
 
 -- Size: Exercise Price Of Elw Or Bw
@@ -7903,19 +8394,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_price_of_elw_or_bw.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_price_of_elw_or_bw, range, value, "Exercise Price Of Elw Or Bw: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_price_of_elw_or_bw, range, value, "Exercise Price Of Elw Or Bw: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Exercise Price Of Elw Or Bw is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_price_of_elw_or_bw.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_price_of_elw_or_bw, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_price_of_elw_or_bw, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Ratio
+-- ***********************************************************************
+-- Exercise Ratio: Exercise Ratio.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_ratio = {}
 
 -- Size: Exercise Ratio
@@ -7948,19 +8441,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_ratio.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_ratio, range, value, "Exercise Ratio: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_ratio, range, value, "Exercise Ratio: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Exercise Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.exercise_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_ratio, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercise_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Exercising Period
+-- ***********************************************************************
+-- Exercising Period: Exercising Period.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.exercising_period = {}
 
 -- Size: Exercising Period
@@ -7978,12 +8473,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.exercising_period.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.exercising_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercising_period, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.exercising_period, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Time Of Expanding Price Limit Range
+-- ***********************************************************************
+-- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.expected_time_of_expanding_price_limit_range = {}
 
 -- Size: Expected Time Of Expanding Price Limit Range
@@ -8001,12 +8498,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.expected_time_of_expanding_price_l
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.expected_time_of_expanding_price_limit_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expected_time_of_expanding_price_limit_range, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expected_time_of_expanding_price_limit_range, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date = {}
 
 -- Size: Expiration Date
@@ -8028,12 +8527,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date For Right
+-- ***********************************************************************
+-- Expiration Date For Right: Expiration Date for Right.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date_for_right = {}
 
 -- Size: Expiration Date For Right
@@ -8051,12 +8552,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date_for_right.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.expiration_date_for_right.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expiration_date_for_right, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.expiration_date_for_right, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 1
+-- ***********************************************************************
+-- Filler 1: Reserved filler. ASCII spaces.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1 = {}
 
 -- Size: Filler 1
@@ -8077,12 +8580,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_1, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 11
+-- ***********************************************************************
+-- Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11 = {}
 
 -- Size: Filler 11
@@ -8103,12 +8608,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.dissect = function(buffe
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_11, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 3
+-- ***********************************************************************
+-- Filler 3: Reserved filler. ASCII spaces.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3 = {}
 
 -- Size: Filler 3
@@ -8129,12 +8636,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_3, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 4
+-- ***********************************************************************
+-- Filler 4: Reserved filler. ASCII spaces.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4 = {}
 
 -- Size: Filler 4
@@ -8155,12 +8664,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_4, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 8
+-- ***********************************************************************
+-- Filler 8: Filler 8.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8 = {}
 
 -- Size: Filler 8
@@ -8181,12 +8692,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_8, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Final Ask Bid Type Code
+-- ***********************************************************************
+-- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2:
+-- BID.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code = {}
 
 -- Size: Final Ask Bid Type Code
@@ -8220,12 +8734,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.final_ask_bid_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.final_ask_bid_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- First Best Order Permission Type Code
+-- ***********************************************************************
+-- First Best Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
+-- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.first_best_order_permission_type_code = {}
 
 -- Size: First Best Order Permission Type Code
@@ -8245,25 +8763,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.first_best_order_permission_type_c
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "First Best Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.first_best_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.first_best_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Futures Basis Price
+-- ***********************************************************************
+-- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.futures_basis_price = {}
 
 -- Size: Futures Basis Price
@@ -8296,19 +8816,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.futures_basis_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.futures_basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.futures_basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.futures_basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Group Code
+-- ***********************************************************************
+-- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
+-- specific group.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.group_code = {}
 
 -- Size: Group Code
@@ -8326,12 +8849,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.group_code.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.group_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Group Number
+-- ***********************************************************************
+-- Group Number: Group Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.group_number = {}
 
 -- Size: Group Number
@@ -8349,12 +8874,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.group_number.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.group_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.group_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.group_number, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Order Price
+-- ***********************************************************************
+-- Highest Order Price: An upper limit price of an issue of which base price is settled with today's
+-- single price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.highest_order_price = {}
 
 -- Size: Highest Order Price
@@ -8380,19 +8908,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.highest_order_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.highest_order_price, range, value, "Highest Order Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.highest_order_price, range, value, "Highest Order Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Highest Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.highest_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.highest_order_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.highest_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Index
+-- ***********************************************************************
+-- Index: Current index value (9 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index = {}
 
 -- Size: Index
@@ -8425,19 +8955,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index.dissect = function(buffer, o
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index, range, value, display)
 
   return offset + length, value
 end
 
--- Index Accumulated Trading Value
+-- ***********************************************************************
+-- Index Accumulated Trading Value: Accumulated trading value of the index constituents (12 ASCII
+-- digits). Unit: Million KRW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_accumulated_trading_value = {}
 
 -- Size: Index Accumulated Trading Value
@@ -8457,25 +8990,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_accumulated_trading_value.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, "Index Accumulated Trading Value: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, "Index Accumulated Trading Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, "Index Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, "Index Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Index Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Asset Classification Id 1
+-- ***********************************************************************
+-- Index Asset Classification Id 1: *Level 1_classification(2 digits) + Level 2_classification(2
+-- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
+-- classification is(are) omitted. However, the valu.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_1 = {}
 
 -- Size: Index Asset Classification Id 1
@@ -8493,12 +9030,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_1.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_asset_classification_id_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_asset_classification_id_1, range, value, display)
 
   return offset + length, value
 end
 
--- Index Asset Classification Id 2
+-- ***********************************************************************
+-- Index Asset Classification Id 2: *Level 1_classification(2 digits) + Level 2_classification(2
+-- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
+-- classification is(are) omitted. However, the valu.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_2 = {}
 
 -- Size: Index Asset Classification Id 2
@@ -8516,12 +9057,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_2.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_asset_classification_id_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_asset_classification_id_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_asset_classification_id_2, range, value, display)
 
   return offset + length, value
 end
 
--- Index Calculation Institution Type Code
+-- ***********************************************************************
+-- Index Calculation Institution Type Code: Index Calculation Institution_Type Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_calculation_institution_type_code = {}
 
 -- Size: Index Calculation Institution Type Code
@@ -8539,12 +9082,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_calculation_institution_type
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_calculation_institution_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_calculation_institution_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_calculation_institution_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Against The Previous Day
+-- ***********************************************************************
+-- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
+-- ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_against_the_previous_day = {}
 
 -- Size: Index Change Against The Previous Day
@@ -8577,19 +9123,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_against_the_previous_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Index Change Against The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Sign Against The Previous Day
+-- ***********************************************************************
+-- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
+-- '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day = {}
 
 -- Size: Index Change Sign Against The Previous Day
@@ -8620,12 +9169,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_prev
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Classification Level 1
+-- ***********************************************************************
+-- Index Classification Level 1: Index Classification_Level 1(Six digits).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_1 = {}
 
 -- Size: Index Classification Level 1
@@ -8643,12 +9194,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_1.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Index Classification Level 2
+-- ***********************************************************************
+-- Index Classification Level 2: Index Classification_Level 2(Six digits).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_2 = {}
 
 -- Size: Index Classification Level 2
@@ -8666,12 +9219,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_2.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Index Classification Level 3
+-- ***********************************************************************
+-- Index Classification Level 3: Index Classification_Level 3(Six digits).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_3 = {}
 
 -- Size: Index Classification Level 3
@@ -8689,12 +9244,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_3.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_classification_level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_classification_level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Index Constituent
+-- ***********************************************************************
+-- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
+-- are included in the ETF but not in the Index; '1' securities are included in the Index.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent = {}
 
 -- Size: Index Constituent
@@ -8720,12 +9278,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_constituent, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_constituent, range, value, display)
 
   return offset + length, value
 end
 
--- Index Id
+-- ***********************************************************************
+-- Index Id: Index ID comprising of 6 digits.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_id = {}
 
 -- Size: Index Id
@@ -8743,12 +9303,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Index Leverage Inverse Type Code
+-- ***********************************************************************
+-- Index Leverage Inverse Type Code: ## Code Value ## P1: General(1) P2: 2X Leverage(2) P3: 3X
+-- Leverage(3) PA: 0.5X Leverage(0.5) PB: 1.5X Leverage(1.5) PC: 2.5X Leverage(2.5) PD: 1.3X
+-- Leverage(1.3) N1: 1X Inverse(-1) N2: 2X Inverse(-2) .
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_leverage_inverse_type_code = {}
 
 -- Size: Index Leverage Inverse Type Code
@@ -8766,12 +9330,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_leverage_inverse_type_code.d
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_leverage_inverse_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_leverage_inverse_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_leverage_inverse_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Capitalization
+-- ***********************************************************************
+-- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
+-- digits). Unit: KRW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_capitalization = {}
 
 -- Size: Index Market Capitalization
@@ -8791,25 +9358,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_capitalization.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Index Market Capitalization is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Classification Id
+-- ***********************************************************************
+-- Index Market Classification Id: *Level 1_classification(2 digits) + Level 2_classification(2
+-- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
+-- classification is(are) omitted. However, the valu.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_classification_id = {}
 
 -- Size: Index Market Classification Id
@@ -8827,12 +9398,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_classification_id.dis
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_market_classification_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_classification_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_market_classification_id, range, value, display)
 
   return offset + length, value
 end
 
--- Index Name
+-- ***********************************************************************
+-- Index Name: Index Name.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name = {}
 
 -- Size: Index Name
@@ -8850,12 +9423,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_name, range, value, display)
 
   return offset + length, value
 end
 
--- Index Name In En
+-- ***********************************************************************
+-- Index Name In En: Index Name in EN.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name_in_en = {}
 
 -- Size: Index Name In En
@@ -8873,12 +9448,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name_in_en.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_name_in_en.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_name_in_en, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_name_in_en, range, value, display)
 
   return offset + length, value
 end
 
--- Index Number Of Securities
+-- ***********************************************************************
+-- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
+-- digits).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_number_of_securities = {}
 
 -- Size: Index Number Of Securities
@@ -8898,25 +9476,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_number_of_securities.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Index Number Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_number_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_number_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Index Sequence Number
+-- ***********************************************************************
+-- Index Sequence Number: Index Sequence Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_sequence_number = {}
 
 -- Size: Index Sequence Number
@@ -8934,12 +9514,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_sequence_number.dissect = fu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_sequence_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Id
+-- ***********************************************************************
+-- Industry Id: Industry ID.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.industry_id = {}
 
 -- Size: Industry Id
@@ -8957,12 +9539,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.industry_id.dissect = function(buf
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.industry_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.industry_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.industry_id, range, value, display)
 
   return offset + length, value
 end
 
--- Installment Repayment Date
+-- ***********************************************************************
+-- Installment Repayment Date: Redemption at maturity date with level/un-leveled payment.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.installment_repayment_date = {}
 
 -- Size: Installment Repayment Date
@@ -8980,12 +9564,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.installment_repayment_date.dissect
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.installment_repayment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.installment_repayment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.installment_repayment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Institution Code 1 Appraised Price Calculation
+-- ***********************************************************************
+-- Institution Code 1 Appraised Price Calculation: Institutions calculating appraised price for ETN
+-- - Code 1 ▦▦Code Values▦▦ 01:Korea Asset Pricing(KAP) 02:NICE P&I 03:KIS Pricing 04:FnPricing.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_1_appraised_price_calculation = {}
 
 -- Size: Institution Code 1 Appraised Price Calculation
@@ -9003,12 +9590,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_1_appraised_price
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_1_appraised_price_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.institution_code_1_appraised_price_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.institution_code_1_appraised_price_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Institution Code 2 Appraised Price Calculation
+-- ***********************************************************************
+-- Institution Code 2 Appraised Price Calculation: Institutions calculating appraised price for ETN
+-- - Code 2 ▦▦Code Values▦▦ 01:Korea Asset Pricing(KAP) 02:NICE P&I 03:KIS Pricing 04:FnPricing.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_2_appraised_price_calculation = {}
 
 -- Size: Institution Code 2 Appraised Price Calculation
@@ -9026,12 +9616,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_2_appraised_price
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.institution_code_2_appraised_price_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.institution_code_2_appraised_price_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.institution_code_2_appraised_price_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Payment
+-- ***********************************************************************
+-- Interest Payment: 1: Issuing date 2: Redemption date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.interest_payment = {}
 
 -- Size: Interest Payment
@@ -9062,12 +9654,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.interest_payment.dissect = functio
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.interest_payment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.interest_payment, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.interest_payment, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Caution Bond Type Code
+-- ***********************************************************************
+-- Investment Caution Bond Type Code: Investment caution Bond Type Code 0: N/A 1: Designation Alert
+-- 2: Designation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code = {}
 
 -- Size: Investment Caution Bond Type Code
@@ -9088,12 +9683,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_bond_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_bond_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Caution Issue
+-- ***********************************************************************
+-- Investment Caution Issue: Y/N to whether an issue to be an administrative issue or delisted (only
+-- for KOSDAQ).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue = {}
 
 -- Size: Investment Caution Issue
@@ -9114,12 +9712,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.dissect =
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_issue, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_issue, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Institution Type Code
+-- ***********************************************************************
+-- Investment Institution Type Code: "0":N/A, "1": stock overhead investment org. "2": derivative
+-- overhead investment org. "3": real-estate overhead investment org. "4": spot goods overhead
+-- investment org. "5": short-term financial overh.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code = {}
 
 -- Size: Investment Institution Type Code
@@ -9140,12 +9742,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.d
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_institution_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_institution_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Precaution Issue
+-- ***********************************************************************
+-- Investment Precaution Issue: Investment Precaution Issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue = {}
 
 -- Size: Investment Precaution Issue
@@ -9166,12 +9770,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.dissec
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_precaution_issue, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_precaution_issue, range, value, display)
 
   return offset + length, value
 end
 
--- Investor Code
+-- ***********************************************************************
+-- Investor Code: Investor category code (e.g. 1000 Financial Investors, 2000 Insurance, 3000 Asset
+-- Management, etc.).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investor_code = {}
 
 -- Size: Investor Code
@@ -9189,12 +9796,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investor_code.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investor_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investor_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investor_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Underwriter Member Number
+-- ***********************************************************************
+-- Ipo Underwriter Member Number: IPO Underwriter_Member Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ipo_underwriter_member_number = {}
 
 -- Size: Ipo Underwriter Member Number
@@ -9212,12 +9821,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ipo_underwriter_member_number.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ipo_underwriter_member_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ipo_underwriter_member_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ipo_underwriter_member_number, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin = {}
 
 -- Size: Isin
@@ -9235,12 +9846,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.isin.dissect = function(buffer, of
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code = {}
 
 -- Size: Isin Code
@@ -9258,12 +9871,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code Of A Common Stock
+-- ***********************************************************************
+-- Isin Code Of A Common Stock: ISIN code of a Common Stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code_of_a_common_stock = {}
 
 -- Size: Isin Code Of A Common Stock
@@ -9281,12 +9896,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code_of_a_common_stock.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_code_of_a_common_stock, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_code_of_a_common_stock, range, value, display)
 
   return offset + length, value
 end
 
--- Isin On A Current Page
+-- ***********************************************************************
+-- Isin On A Current Page: Y/N to whether a current page is filled with only ISINs.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page = {}
 
 -- Size: Isin On A Current Page
@@ -9307,12 +9924,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.dissect = f
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_on_a_current_page, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_on_a_current_page, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Date
+-- ***********************************************************************
+-- Issue Date: Issue Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_date = {}
 
 -- Size: Issue Date
@@ -9330,12 +9949,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_date.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
--- Issue For Administration
+-- ***********************************************************************
+-- Issue For Administration: Issue for Administration.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration = {}
 
 -- Size: Issue For Administration
@@ -9356,12 +9977,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.dissect =
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_for_administration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_for_administration, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount
+-- ***********************************************************************
+-- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount = {}
 
 -- Size: Issued Amount
@@ -9381,25 +10004,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Issued Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount Weight
+-- ***********************************************************************
+-- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount_weight = {}
 
 -- Size: Issued Amount Weight
@@ -9432,19 +10057,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount_weight.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Issued Amount Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issued_amount_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issued_amount_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Issuing Amount
+-- ***********************************************************************
+-- Issuing Amount: Issuing Amount.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_amount = {}
 
 -- Size: Issuing Amount
@@ -9477,19 +10104,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_amount.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_amount, range, value, "Issuing Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_amount, range, value, "Issuing Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Issuing Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Issuing Price
+-- ***********************************************************************
+-- Issuing Price: Issuing price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_price = {}
 
 -- Size: Issuing Price
@@ -9515,19 +10144,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_price, range, value, "Issuing Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_price, range, value, "Issuing Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Issuing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issuing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issuing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Knock Out Elw Calculation Of Appraised Price
+-- ***********************************************************************
+-- Knock Out Elw Calculation Of Appraised Price: A method to calculate an appraised price of an
+-- knock-out ELW issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_calculation_of_appraised_price = {}
 
 -- Size: Knock Out Elw Calculation Of Appraised Price
@@ -9545,12 +10177,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_calculation_of_appra
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_calculation_of_appraised_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_calculation_of_appraised_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_calculation_of_appraised_price, range, value, display)
 
   return offset + length, value
 end
 
--- Knock Out Elw Rights
+-- ***********************************************************************
+-- Knock Out Elw Rights: Knock-out ELW_Rights.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_rights = {}
 
 -- Size: Knock Out Elw Rights
@@ -9568,12 +10202,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_rights.dissect = fun
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_rights.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_rights, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_rights, range, value, display)
 
   return offset + length, value
 end
 
--- Knock Out Elw Triggering Time
+-- ***********************************************************************
+-- Knock Out Elw Triggering Time: The time when Knock-out ELW reaches to the designated price
+-- HH(0-23) MM(0-59) SS(0-59).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_triggering_time = {}
 
 -- Size: Knock Out Elw Triggering Time
@@ -9591,12 +10228,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_triggering_time.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_triggering_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_triggering_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_triggering_time, range, value, display)
 
   return offset + length, value
 end
 
--- Knock Out Elw Type Code
+-- ***********************************************************************
+-- Knock Out Elw Type Code: The status of warrants "Y": Knock-out.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code = {}
 
 -- Size: Knock Out Elw Type Code
@@ -9617,12 +10256,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Korea Corporate Governance Stock Price Index Kogi
+-- ***********************************************************************
+-- Korea Corporate Governance Stock Price Index Kogi: Y/N to whether an issuer has a good governance
+-- (only for KOSDAQ).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi = {}
 
 -- Size: Korea Corporate Governance Stock Price Index Kogi
@@ -9643,12 +10285,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_p
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_corporate_governance_stock_price_index_kogi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_corporate_governance_stock_price_index_kogi, range, value, display)
 
   return offset + length, value
 end
 
--- Korea Value Up Index
+-- ***********************************************************************
+-- Korea Value Up Index: Y/N (whether an issue is a constituent of Korea Value-up Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index = {}
 
 -- Size: Korea Value Up Index
@@ -9669,12 +10313,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.dissect = fun
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_value_up_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_value_up_index, range, value, display)
 
   return offset + length, value
 end
 
--- Kosdaq
+-- ***********************************************************************
+-- Kosdaq: Y/N (whether an issue is a constituent of KOSDAQ).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq = {}
 
 -- Size: Kosdaq
@@ -9695,12 +10341,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.dissect = function(buffer, 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq, range, value, display)
 
   return offset + length, value
 end
 
--- Kosdaq 150
+-- ***********************************************************************
+-- Kosdaq 150: Y/N (whether an issue is a constituent of KOSDAQ 150).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150 = {}
 
 -- Size: Kosdaq 150
@@ -9721,12 +10369,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.dissect = function(buff
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq_150, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq_150, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi
+-- ***********************************************************************
+-- Kospi: Y/N (whether an issue is a constituent of KOSPI).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi = {}
 
 -- Size: Kospi
@@ -9747,12 +10397,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.dissect = function(buffer, o
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi 100
+-- ***********************************************************************
+-- Kospi 100: Y/N (whether an issue is a constituent of KOSPI 100).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100 = {}
 
 -- Size: Kospi 100
@@ -9773,12 +10425,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.dissect = function(buffe
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_100, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_100, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi 200 High Dividend Yield Index
+-- ***********************************************************************
+-- Kospi 200 High Dividend Yield Index: Y/N (whether an issue is a constituent of KOSPI200 High
+-- Dividend Yield Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index = {}
 
 -- Size: Kospi 200 High Dividend Yield Index
@@ -9799,12 +10454,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_inde
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_high_dividend_yield_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_high_dividend_yield_index, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi 200 Sector Code 1
+-- ***********************************************************************
+-- Kospi 200 Sector Code 1: KOSPI200 Sector Index Industry Code (ST,MF,RT,SC,IF) 0: N/A 1:
+-- Constructions 2: Heavy Industries 3: Steels & Materials 4: Energy & Chemicals 5: IT 6: Finances
+-- 7: Consumer Staples 8: Consumer Discretio.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1 = {}
 
 -- Size: Kospi 200 Sector Code 1
@@ -9825,12 +10484,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_1, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi 200 Sector Code 2
+-- ***********************************************************************
+-- Kospi 200 Sector Code 2: KOSPI200 Sector Index Industry Code (ST,MF,RT,SC,IF) 0: N/A 1:
+-- Constructions 2: Heavy Industries 3: Steels & Materials 4: Energy & Chemicals 5: IT 6: Finances
+-- 7: Consumer Staples 8: Consumer Discretio.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2 = {}
 
 -- Size: Kospi 200 Sector Code 2
@@ -9851,12 +10514,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_2, range, value, display)
 
   return offset + length, value
 end
 
--- Kospi 50
+-- ***********************************************************************
+-- Kospi 50: Y/N (whether an issue is a constituent of KOSPI 50).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50 = {}
 
 -- Size: Kospi 50
@@ -9877,12 +10542,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_50, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_50, range, value, display)
 
   return offset + length, value
 end
 
--- Krx 100
+-- ***********************************************************************
+-- Krx 100: Y/N (whether an issue is a constituent of KRX100).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100 = {}
 
 -- Size: Krx 100
@@ -9903,12 +10570,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.dissect = function(buffer,
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_100, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_100, range, value, display)
 
   return offset + length, value
 end
 
--- Krx 300
+-- ***********************************************************************
+-- Krx 300: Y/N (whether an issue is a constituent of KRX 300).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300 = {}
 
 -- Size: Krx 300
@@ -9929,12 +10598,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.dissect = function(buffer,
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_300, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_300, range, value, display)
 
   return offset + length, value
 end
 
--- Krx Bbig Index
+-- ***********************************************************************
+-- Krx Bbig Index: Y/N (whether an issue is a constituent of KRX BBIG Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index = {}
 
 -- Size: Krx Bbig Index
@@ -9955,12 +10626,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.dissect = function(
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bbig_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bbig_index, range, value, display)
 
   return offset + length, value
 end
 
--- Krx Bio Top 10 Index
+-- ***********************************************************************
+-- Krx Bio Top 10 Index: Y/N (whether an issue is a constituent of KRX Bio TOP 10 Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index = {}
 
 -- Size: Krx Bio Top 10 Index
@@ -9981,12 +10654,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.dissect = fun
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bio_top_10_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bio_top_10_index, range, value, display)
 
   return offset + length, value
 end
 
--- Krx Secondary Battery Top 10 Index
+-- ***********************************************************************
+-- Krx Secondary Battery Top 10 Index: Y/N (whether an issue is a constituent of KRX Secondary
+-- Battery TOP 10 Index).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index = {}
 
 -- Size: Krx Secondary Battery Top 10 Index
@@ -10007,12 +10683,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_secondary_battery_top_10_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_secondary_battery_top_10_index, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trading Date
+-- ***********************************************************************
+-- Last Trading Date: Last Trading Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.last_trading_date = {}
 
 -- Size: Last Trading Date
@@ -10034,12 +10712,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.last_trading_date.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.last_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.last_trading_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Order Permission Type Code
+-- ***********************************************************************
+-- Limit Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or Kill)
+-- 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD (Good
+-- Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.limit_order_permission_type_code = {}
 
 -- Size: Limit Order Permission Type Code
@@ -10059,25 +10741,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.limit_order_permission_type_code.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Limit Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.limit_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.limit_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidation Trade
+-- ***********************************************************************
+-- Liquidation Trade: Liquidation Trade.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade = {}
 
 -- Size: Liquidation Trade
@@ -10098,12 +10782,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.liquidation_trade, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.liquidation_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Listed Amount
+-- ***********************************************************************
+-- Listed Amount: Listed Amount.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.listed_amount = {}
 
 -- Size: Listed Amount
@@ -10136,19 +10822,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.listed_amount.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listed_amount, range, value, "Listed Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listed_amount, range, value, "Listed Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Listed Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.listed_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listed_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listed_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Date
+-- ***********************************************************************
+-- Listing Date: Listing Date of derivatives(CLASS) or issues.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.listing_date = {}
 
 -- Size: Listing Date
@@ -10166,12 +10854,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.listing_date.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.listing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listing_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.listing_date, range, value, display)
 
   return offset + length, value
 end
 
--- Loss Category
+-- ***********************************************************************
+-- Loss Category: Y/N to Loss(whether a value of EPS is positive or negative).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category = {}
 
 -- Size: Loss Category
@@ -10192,12 +10882,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.dissect = function(b
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.loss_category, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.loss_category, range, value, display)
 
   return offset + length, value
 end
 
--- Loss Protection Etn Profit Structure Code
+-- ***********************************************************************
+-- Loss Protection Etn Profit Structure Code: An ETN product that its profit is based on differences
+-- of underlying asset and limits loss at certain level to minimizes a sudden increase/decrease of a
+-- price. 01: Call 02: Put 03: Call spread 04: Put.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_protection_etn_profit_structure_code = {}
 
 -- Size: Loss Protection Etn Profit Structure Code
@@ -10215,12 +10909,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_protection_etn_profit_structu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_protection_etn_profit_structure_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.loss_protection_etn_profit_structure_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.loss_protection_etn_profit_structure_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size After Hours Trading
+-- ***********************************************************************
+-- Lot Size After Hours Trading: Lot Size(After-hours Trading).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_size_after_hours_trading = {}
 
 -- Size: Lot Size After Hours Trading
@@ -10240,25 +10936,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_size_after_hours_trading.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lot Size After Hours Trading is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_size_after_hours_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_size_after_hours_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Sizes
+-- ***********************************************************************
+-- Lot Sizes: A lot size is an unit of a quote for a financial issue traded on an exchange. The
+-- quotes should be submitted with integer multiples.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_sizes = {}
 
 -- Size: Lot Sizes
@@ -10278,25 +10977,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_sizes.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, "Lot Sizes: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, "Lot Sizes: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, "Lot Sizes: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, "Lot Sizes: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lot Sizes is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lot_sizes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lot_sizes, range, value, display)
 
   return offset + length, value
 end
 
--- Low Liquidity
+-- ***********************************************************************
+-- Low Liquidity: Low Liquidity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity = {}
 
 -- Size: Low Liquidity
@@ -10317,12 +11018,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.dissect = function(b
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.low_liquidity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.low_liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Of Base Price
+-- ***********************************************************************
+-- Lower Limit Of Base Price: Lower Price of Base Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_of_base_price = {}
 
 -- Size: Lower Limit Of Base Price
@@ -10348,19 +11051,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_of_base_price.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_of_base_price, range, value, "Lower Limit Of Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_of_base_price, range, value, "Lower Limit Of Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lower Limit Of Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_of_base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_of_base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_of_base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Price
+-- ***********************************************************************
+-- Lower Limit Price: A price subtracting the price limit from the base price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_price = {}
 
 -- Size: Lower Limit Price
@@ -10386,19 +11091,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lower Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lower_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lower_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lowest Order Price
+-- ***********************************************************************
+-- Lowest Order Price: An lower limit price of an issue of which base price is settled with today's
+-- single price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lowest_order_price = {}
 
 -- Size: Lowest Order Price
@@ -10424,19 +11132,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lowest_order_price.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lowest_order_price, range, value, "Lowest Order Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lowest_order_price, range, value, "Lowest Order Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lowest Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lowest_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lowest_order_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lowest_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- LP Ask Volume
+-- ***********************************************************************
+-- LP Ask Volume: LP_The best ask volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_ask_volume = {}
 
 -- Size: LP Ask Volume
@@ -10456,25 +11166,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_ask_volume.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, "LP Ask Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, "LP Ask Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, "LP Ask Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, "LP Ask Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "LP Ask Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- LP Bid Volume
+-- ***********************************************************************
+-- LP Bid Volume: LP_The best bid volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_bid_volume = {}
 
 -- Size: LP Bid Volume
@@ -10494,25 +11206,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_bid_volume.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, "LP Bid Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, "LP Bid Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, "LP Bid Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, "LP Bid Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "LP Bid Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp End Date
+-- ***********************************************************************
+-- Lp End Date: End date of Liquidity Provide.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_end_date = {}
 
 -- Size: Lp End Date
@@ -10530,12 +11244,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_end_date.dissect = function(buf
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_end_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Holding Quantity
+-- ***********************************************************************
+-- Lp Holding Quantity: LP holding quantity per each account.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_holding_quantity = {}
 
 -- Size: Lp Holding Quantity
@@ -10555,25 +11271,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_holding_quantity.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Lp Holding Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_holding_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Order
+-- ***********************************************************************
+-- Lp Order: Y/N to LP Order.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order = {}
 
 -- Size: Lp Order
@@ -10594,12 +11312,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.dissect = function(buffer
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_order, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_order, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Start Date
+-- ***********************************************************************
+-- Lp Start Date: Start date of Liquidity Provide.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_start_date = {}
 
 -- Size: Lp Start Date
@@ -10617,12 +11337,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_start_date.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_start_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Market Alert
+-- ***********************************************************************
+-- Market Alert: Market Alert.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert = {}
 
 -- Size: Market Alert
@@ -10643,12 +11365,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.dissect = function(bu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_alert, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_alert, range, value, display)
 
   return offset + length, value
 end
 
--- Market Alert Type Code
+-- ***********************************************************************
+-- Market Alert Type Code: Market Alert_Type Code 00: N/A (None of items chosen for those may
+-- notified market warning) 01: Investment Warning 02: Investment Alert 03: Investment Danger.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert_type_code = {}
 
 -- Size: Market Alert Type Code
@@ -10666,12 +11391,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert_type_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_alert_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_alert_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization Type Code
+-- ***********************************************************************
+-- Market Capitalization Type Code: Market Capitalization Type Code KOSPI(0: N/A, 1: Large, 2:
+-- Medium, 3: Small) KOSDAQ(0: N/A, 1: Large, 2: Medium, 3: Small).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code = {}
 
 -- Size: Market Capitalization Type Code
@@ -10692,12 +11420,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.di
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization Weight
+-- ***********************************************************************
+-- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_weight = {}
 
 -- Size: Market Capitalization Weight
@@ -10730,19 +11461,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_weight.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Capitalization Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives
+-- etc.).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id = {}
 
 -- Size: Market Id
@@ -10760,12 +11494,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id 1 For Underlying Assets Indices
+-- ***********************************************************************
+-- Market Id 1 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
+-- Derivatives, Equities Derivatives and Bond Derivatives).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_1_for_underlying_assets_indices = {}
 
 -- Size: Market Id 1 For Underlying Assets Indices
@@ -10783,12 +11520,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_1_for_underlying_assets_
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_1_for_underlying_assets_indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_1_for_underlying_assets_indices, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_1_for_underlying_assets_indices, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id 2 For Underlying Assets Indices
+-- ***********************************************************************
+-- Market Id 2 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
+-- Derivatives, Equities Derivatives and Bond Derivatives).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_2_for_underlying_assets_indices = {}
 
 -- Size: Market Id 2 For Underlying Assets Indices
@@ -10806,12 +11546,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_2_for_underlying_assets_
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_2_for_underlying_assets_indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_2_for_underlying_assets_indices, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_2_for_underlying_assets_indices, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id 3 For Underlying Assets Indices
+-- ***********************************************************************
+-- Market Id 3 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
+-- Derivatives, Equities Derivatives and Bond Derivatives).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_3_for_underlying_assets_indices = {}
 
 -- Size: Market Id 3 For Underlying Assets Indices
@@ -10829,12 +11572,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_3_for_underlying_assets_
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_3_for_underlying_assets_indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_3_for_underlying_assets_indices, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_3_for_underlying_assets_indices, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id 4 For Underlying Assets Indices
+-- ***********************************************************************
+-- Market Id 4 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
+-- Derivatives, Equities Derivatives and Bond Derivatives).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_4_for_underlying_assets_indices = {}
 
 -- Size: Market Id 4 For Underlying Assets Indices
@@ -10852,12 +11598,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_4_for_underlying_assets_
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_4_for_underlying_assets_indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_4_for_underlying_assets_indices, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_4_for_underlying_assets_indices, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id 5 For Underlying Assets Indices
+-- ***********************************************************************
+-- Market Id 5 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
+-- Derivatives, Equities Derivatives and Bond Derivatives).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_5_for_underlying_assets_indices = {}
 
 -- Size: Market Id 5 For Underlying Assets Indices
@@ -10875,12 +11624,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_5_for_underlying_assets_
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_id_5_for_underlying_assets_indices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_5_for_underlying_assets_indices, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_id_5_for_underlying_assets_indices, range, value, display)
 
   return offset + length, value
 end
 
--- Market Making Lp Type Code
+-- ***********************************************************************
+-- Market Making Lp Type Code: Whether the contract is classified as market making or liquidity
+-- provision M: Market making L: Liquidity provision
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code = {}
 
 -- Size: Market Making Lp Type Code
@@ -10901,12 +11653,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.dissect
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_lp_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_lp_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Making Possibility
+-- ***********************************************************************
+-- Market Making Possibility: Market Making Possibility.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility = {}
 
 -- Size: Market Making Possibility
@@ -10927,12 +11681,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.dissect 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_possibility, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_possibility, range, value, display)
 
   return offset + length, value
 end
 
--- Market Operation Product Id
+-- ***********************************************************************
+-- Market Operation Product Id: The ID refers to a group of products that are traded with the same
+-- trading schedule control.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_operation_product_id = {}
 
 -- Size: Market Operation Product Id
@@ -10950,12 +11707,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_operation_product_id.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_operation_product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_operation_product_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_operation_product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Number
+-- ***********************************************************************
+-- Market Participant Number: A number given to each market participants. If a participant is a
+-- member of more than two exchanges, different numbers to be given by exchanges.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_participant_number = {}
 
 -- Size: Market Participant Number
@@ -10973,12 +11733,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_participant_number.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_participant_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_participant_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_participant_number, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Krx
+-- ***********************************************************************
+-- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_krx = {}
 
 -- Size: Market Price Index Krx
@@ -11011,19 +11773,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_krx.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Ktb
+-- ***********************************************************************
+-- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_ktb = {}
 
 -- Size: Market Price Index Ktb
@@ -11056,19 +11820,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_ktb.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Weight
+-- ***********************************************************************
+-- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_weight = {}
 
 -- Size: Market Price Index Weight
@@ -11101,19 +11868,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_weight.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Order Permission Type Code
+-- ***********************************************************************
+-- Market Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
+-- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_order_permission_type_code = {}
 
 -- Size: Market Price Order Permission Type Code
@@ -11133,25 +11904,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_order_permission_type
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Price Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_price_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Value
+-- ***********************************************************************
+-- Market Value: Market Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_value = {}
 
 -- Size: Market Value
@@ -11177,19 +11950,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_value.dissect = function(bu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_value, range, value, "Market Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_value, range, value, "Market Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Market Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_value, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Code
+-- ***********************************************************************
+-- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
+-- the specific maturity bucket.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_code = {}
 
 -- Size: Maturity Code
@@ -11207,12 +11983,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_code.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maturity_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maturity_code, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Maturity date of Mutual Fund, REITs, Shipbuilding Company.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_date = {}
 
 -- Size: Maturity Date
@@ -11230,12 +12008,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_date.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Bid Price
+-- ***********************************************************************
+-- Maximum Bid Price: LP_Maximum bid price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_bid_price = {}
 
 -- Size: Maximum Bid Price
@@ -11268,19 +12048,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_bid_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_bid_price, range, value, "Maximum Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_bid_price, range, value, "Maximum Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Maximum Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_bid_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Order Price
+-- ***********************************************************************
+-- Maximum Order Price: Maximum Order Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_order_price = {}
 
 -- Size: Maximum Order Price
@@ -11313,19 +12095,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_order_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_order_price, range, value, "Maximum Order Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_order_price, range, value, "Maximum Order Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Maximum Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_order_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Volume Of Multiple Order
+-- ***********************************************************************
+-- Maximum Volume Of Multiple Order: Maximum number of trading unit for LP/MM placing an order.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_volume_of_multiple_order = {}
 
 -- Size: Maximum Volume Of Multiple Order
@@ -11345,25 +12129,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_volume_of_multiple_order.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Maximum Volume Of Multiple Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.maximum_volume_of_multiple_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, display)
 
   return offset + length, value
 end
 
--- Me Group Number
+-- ***********************************************************************
+-- Me Group Number: Matching Engine Group Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.me_group_number = {}
 
 -- Size: Me Group Number
@@ -11381,12 +12167,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.me_group_number.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.me_group_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.me_group_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.me_group_number, range, value, display)
 
   return offset + length, value
 end
 
--- Member Firm Trust Principal Type Code
+-- ***********************************************************************
+-- Member Firm Trust Principal Type Code: Allowance or sanctions for member's trading. Bitwise
+-- operation. 1: Ask Trust 2: Ask Principal 4: Bid Trust 8: Bid Principal.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_firm_trust_principal_type_code = {}
 
 -- Size: Member Firm Trust Principal Type Code
@@ -11406,25 +12195,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_firm_trust_principal_type_c
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Member Firm Trust Principal Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_firm_trust_principal_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number
+-- ***********************************************************************
+-- Member Number: A designated number for each member firm.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number = {}
 
 -- Size: Member Number
@@ -11442,12 +12233,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 1 For Ask
+-- ***********************************************************************
+-- Member Number 1 For Ask: Member firm identifier for the #1 ask-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_ask = {}
 
 -- Size: Member Number 1 For Ask
@@ -11465,12 +12258,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_ask.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_1_for_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_1_for_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 1 For Bid
+-- ***********************************************************************
+-- Member Number 1 For Bid: Member firm identifier for the #1 bid-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_bid = {}
 
 -- Size: Member Number 1 For Bid
@@ -11488,12 +12283,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_bid.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_1_for_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_1_for_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_1_for_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 2 For Ask
+-- ***********************************************************************
+-- Member Number 2 For Ask: Member firm identifier for the #2 ask-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_ask = {}
 
 -- Size: Member Number 2 For Ask
@@ -11511,12 +12308,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_ask.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_2_for_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_2_for_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 2 For Bid
+-- ***********************************************************************
+-- Member Number 2 For Bid: Member firm identifier for the #2 bid-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_bid = {}
 
 -- Size: Member Number 2 For Bid
@@ -11534,12 +12333,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_bid.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_2_for_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_2_for_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_2_for_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 3 For Ask
+-- ***********************************************************************
+-- Member Number 3 For Ask: Member firm identifier for the #3 ask-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_ask = {}
 
 -- Size: Member Number 3 For Ask
@@ -11557,12 +12358,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_ask.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_3_for_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_3_for_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 3 For Bid
+-- ***********************************************************************
+-- Member Number 3 For Bid: Member firm identifier for the #3 bid-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_bid = {}
 
 -- Size: Member Number 3 For Bid
@@ -11580,12 +12383,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_bid.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_3_for_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_3_for_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_3_for_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 4 For Ask
+-- ***********************************************************************
+-- Member Number 4 For Ask: Member firm identifier for the #4 ask-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_ask = {}
 
 -- Size: Member Number 4 For Ask
@@ -11603,12 +12408,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_ask.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_4_for_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_4_for_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 4 For Bid
+-- ***********************************************************************
+-- Member Number 4 For Bid: Member firm identifier for the #4 bid-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_bid = {}
 
 -- Size: Member Number 4 For Bid
@@ -11626,12 +12433,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_bid.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_4_for_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_4_for_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_4_for_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 5 For Ask
+-- ***********************************************************************
+-- Member Number 5 For Ask: Member firm identifier for the #5 ask-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_ask = {}
 
 -- Size: Member Number 5 For Ask
@@ -11649,12 +12458,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_ask.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_5_for_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_5_for_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number 5 For Bid
+-- ***********************************************************************
+-- Member Number 5 For Bid: Member firm identifier for the #5 bid-side trader.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_bid = {}
 
 -- Size: Member Number 5 For Bid
@@ -11672,12 +12483,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_bid.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.member_number_5_for_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_5_for_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.member_number_5_for_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
+-- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
+-- number is given by Information Ca.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -11705,12 +12520,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.message_sequence_number.dissect = 
     display = "Message Sequence Number: No Value"
   end
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Price Order Permission Type Code
+-- ***********************************************************************
+-- Mid Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
+-- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.mid_price_order_permission_type_code = {}
 
 -- Size: Mid Price Order Permission Type Code
@@ -11730,25 +12549,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.mid_price_order_permission_type_co
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Mid Price Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.mid_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Midpoint
+-- ***********************************************************************
+-- Midpoint: The mid-point between the quoted Bid Price and Ask Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.midpoint = {}
 
 -- Size: Midpoint
@@ -11774,19 +12595,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.midpoint.dissect = function(buffer
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.midpoint, range, value, "Midpoint: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.midpoint, range, value, "Midpoint: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Midpoint is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.midpoint.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.midpoint, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.midpoint, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Ask Price
+-- ***********************************************************************
+-- Minimum Ask Price: LP_Minimum ask price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_ask_price = {}
 
 -- Size: Minimum Ask Price
@@ -11819,19 +12642,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_ask_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_ask_price, range, value, "Minimum Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_ask_price, range, value, "Minimum Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Minimum Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_ask_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Order Price
+-- ***********************************************************************
+-- Minimum Order Price: A minimum order price for Block/Basket Trading. (Block: 100 million KRW,
+-- Basket: more than 1 billion KRW).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_price = {}
 
 -- Size: Minimum Order Price
@@ -11864,19 +12690,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_price, range, value, "Minimum Order Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_price, range, value, "Minimum Order Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Minimum Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Order Volume
+-- ***********************************************************************
+-- Minimum Order Volume: Minimum number of trading unit for LP/MM placing an order Eg) If the value
+-- is 10 and trading_x000D_ unit is 10 shares, LP/MM Quote should be_x000D_ more than 100 shares
+-- (Contract).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_volume = {}
 
 -- Size: Minimum Order Volume
@@ -11896,25 +12726,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_volume.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Minimum Order Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.minimum_order_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.minimum_order_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Monthly Cycle Of Coupon Payment
+-- ***********************************************************************
+-- Monthly Cycle Of Coupon Payment: 0: Irregular 0: Coupon Bond, Compound Interest Bond and others
+-- are not transmitted.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.monthly_cycle_of_coupon_payment = {}
 
 -- Size: Monthly Cycle Of Coupon Payment
@@ -11934,25 +12767,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.monthly_cycle_of_coupon_payment.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Monthly Cycle Of Coupon Payment is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.monthly_cycle_of_coupon_payment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, display)
 
   return offset + length, value
 end
 
--- Name Of A Market Participant In En
+-- ***********************************************************************
+-- Name Of A Market Participant In En: Name of a Market Participant in EN.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_en = {}
 
 -- Size: Name Of A Market Participant In En
@@ -11970,12 +12805,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_en
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_en.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_a_market_participant_in_en, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_a_market_participant_in_en, range, value, display)
 
   return offset + length, value
 end
 
--- Name Of A Market Participant In Kr
+-- ***********************************************************************
+-- Name Of A Market Participant In Kr: Name of a Market Participant in KR.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_kr = {}
 
 -- Size: Name Of A Market Participant In Kr
@@ -11993,12 +12830,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_kr
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_a_market_participant_in_kr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_a_market_participant_in_kr, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_a_market_participant_in_kr, range, value, display)
 
   return offset + length, value
 end
 
--- Name Of Issuer
+-- ***********************************************************************
+-- Name Of Issuer: Name of issuer such as institutions, exchanges and members.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_issuer = {}
 
 -- Size: Name Of Issuer
@@ -12016,12 +12855,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_issuer.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.name_of_issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_issuer, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.name_of_issuer, range, value, display)
 
   return offset + length, value
 end
 
--- National Stock
+-- ***********************************************************************
+-- National Stock: National Stock (only for KOSPI).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock = {}
 
 -- Size: National Stock
@@ -12042,12 +12883,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.dissect = function(
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.national_stock, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.national_stock, range, value, display)
 
   return offset + length, value
 end
 
--- Next Coupon Payment Date
+-- ***********************************************************************
+-- Next Coupon Payment Date: Next Coupon Payment Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.next_coupon_payment_date = {}
 
 -- Size: Next Coupon Payment Date
@@ -12065,12 +12908,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.next_coupon_payment_date.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.next_coupon_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.next_coupon_payment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.next_coupon_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Ask Principal Trading Value
+-- ***********************************************************************
+-- Non Arbitrage Ask Principal Trading Value: Non-Arbitrage Ask Principal Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_trading_value = {}
 
 -- Size: Non Arbitrage Ask Principal Trading Value
@@ -12103,19 +12948,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_tradin
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_value, range, value, "Non Arbitrage Ask Principal Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_value, range, value, "Non Arbitrage Ask Principal Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Ask Principal Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Ask Principal Trading Volume
+-- ***********************************************************************
+-- Non Arbitrage Ask Principal Trading Volume: Non-Arbitrage Ask Principal Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_trading_volume = {}
 
 -- Size: Non Arbitrage Ask Principal Trading Volume
@@ -12135,25 +12982,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_tradin
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Ask Principal Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_principal_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_principal_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Ask Trust Trading Value
+-- ***********************************************************************
+-- Non Arbitrage Ask Trust Trading Value: Non-Arbitrage Ask Trust Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_value = {}
 
 -- Size: Non Arbitrage Ask Trust Trading Value
@@ -12186,19 +13035,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_va
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_value, range, value, "Non Arbitrage Ask Trust Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_value, range, value, "Non Arbitrage Ask Trust Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Ask Trust Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Ask Trust Trading Volume
+-- ***********************************************************************
+-- Non Arbitrage Ask Trust Trading Volume: Non-Arbitrage Ask Trust Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_volume = {}
 
 -- Size: Non Arbitrage Ask Trust Trading Volume
@@ -12218,25 +13069,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_vo
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, "Non Arbitrage Ask Trust Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, "Non Arbitrage Ask Trust Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, "Non Arbitrage Ask Trust Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, "Non Arbitrage Ask Trust Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Ask Trust Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_ask_trust_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_ask_trust_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Bid Principal Trading Value
+-- ***********************************************************************
+-- Non Arbitrage Bid Principal Trading Value: Non-Arbitrage Bid Principal Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_trading_value = {}
 
 -- Size: Non Arbitrage Bid Principal Trading Value
@@ -12269,19 +13122,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_tradin
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_value, range, value, "Non Arbitrage Bid Principal Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_value, range, value, "Non Arbitrage Bid Principal Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Bid Principal Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Bid Principal Trading Volume
+-- ***********************************************************************
+-- Non Arbitrage Bid Principal Trading Volume: Non-Arbitrage Bid Principal Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_trading_volume = {}
 
 -- Size: Non Arbitrage Bid Principal Trading Volume
@@ -12301,25 +13156,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_tradin
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Bid Principal Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_principal_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_principal_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Bid Trust Trading Value
+-- ***********************************************************************
+-- Non Arbitrage Bid Trust Trading Value: Non-Arbitrage Bid Trust Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_value = {}
 
 -- Size: Non Arbitrage Bid Trust Trading Value
@@ -12352,19 +13209,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_va
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_value, range, value, "Non Arbitrage Bid Trust Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_value, range, value, "Non Arbitrage Bid Trust Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Bid Trust Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Non Arbitrage Bid Trust Trading Volume
+-- ***********************************************************************
+-- Non Arbitrage Bid Trust Trading Volume: Non-Arbitrage Bid Trust Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_volume = {}
 
 -- Size: Non Arbitrage Bid Trust Trading Volume
@@ -12384,25 +13243,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_vo
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Non Arbitrage Bid Trust Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.non_arbitrage_bid_trust_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.non_arbitrage_bid_trust_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Amortization
+-- ***********************************************************************
+-- Number Of Amortization: Number of Amortization.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_amortization = {}
 
 -- Size: Number Of Amortization
@@ -12422,25 +13283,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_amortization.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Amortization is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_amortization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_amortization, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Instuments On A Page
+-- ***********************************************************************
+-- Number Of Instuments On A Page: Number of ISINs written on a page (A maximum of 83 ISINs can
+-- appear in 1000 Bytes : 83*12=966 Bytes).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_instuments_on_a_page = {}
 
 -- Size: Number Of Instuments On A Page
@@ -12460,25 +13324,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_instuments_on_a_page.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, "Number Of Instuments On A Page: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, "Number Of Instuments On A Page: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, "Number Of Instuments On A Page: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, "Number Of Instuments On A Page: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Instuments On A Page is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_instuments_on_a_page.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_instuments_on_a_page, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues For Movement Calculation
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_for_movement_calculation = {}
 
 -- Size: Number Of Issues For Movement Calculation
@@ -12498,25 +13364,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_for_movement_calc
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, "Number Of Issues For Movement Calculation: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, "Number Of Issues For Movement Calculation: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, "Number Of Issues For Movement Calculation: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, "Number Of Issues For Movement Calculation: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues For Movement Calculation is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_for_movement_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_for_movement_calculation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Having Quotes
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_having_quotes = {}
 
 -- Size: Number Of Issues Having Quotes
@@ -12536,25 +13404,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_having_quotes.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Having Quotes is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_having_quotes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_having_quotes, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Going Down
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_down = {}
 
 -- Size: Number Of Issues Of Going Down
@@ -12574,25 +13444,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_down.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, "Number Of Issues Of Going Down: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, "Number Of Issues Of Going Down: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, "Number Of Issues Of Going Down: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, "Number Of Issues Of Going Down: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Going Down is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_down.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_down, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Going Up
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_up = {}
 
 -- Size: Number Of Issues Of Going Up
@@ -12612,25 +13484,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_up.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Going Up is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_going_up.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_going_up, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Lower Limit
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_lower_limit = {}
 
 -- Size: Number Of Issues Of Lower Limit
@@ -12650,25 +13524,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_lower_limit.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, "Number Of Issues Of Lower Limit: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, "Number Of Issues Of Lower Limit: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, "Number Of Issues Of Lower Limit: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, "Number Of Issues Of Lower Limit: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Lower Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_lower_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_lower_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Steadiness
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_steadiness = {}
 
 -- Size: Number Of Issues Of Steadiness
@@ -12688,25 +13564,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_steadiness.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Steadiness is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_steadiness.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_steadiness, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Upper Limit
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_upper_limit = {}
 
 -- Size: Number Of Issues Of Upper Limit
@@ -12726,25 +13604,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_upper_limit.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, "Number Of Issues Of Upper Limit: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, "Number Of Issues Of Upper Limit: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, "Number Of Issues Of Upper Limit: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, "Number Of Issues Of Upper Limit: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Upper Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_upper_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_upper_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Which Quotes Are Decreasing
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_are_decreasing = {}
 
 -- Size: Number Of Issues Of Which Quotes Are Decreasing
@@ -12764,25 +13644,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_a
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Which Quotes Are Decreasing is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_are_decreasing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Issues Of Which Quotes Are Increasing
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_are_increasing = {}
 
 -- Size: Number Of Issues Of Which Quotes Are Increasing
@@ -12802,25 +13684,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_a
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Issues Of Which Quotes Are Increasing is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_issues_of_which_quotes_are_increasing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_issues_of_which_quotes_are_increasing, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Listed Shares
+-- ***********************************************************************
+-- Number Of Listed Shares: Number of listed shares.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_listed_shares = {}
 
 -- Size: Number Of Listed Shares
@@ -12840,25 +13724,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_listed_shares.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Listed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_listed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_listed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Months For Grace
+-- ***********************************************************************
+-- Number Of Months For Grace: Number of Months for Grace.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_months_for_grace = {}
 
 -- Size: Number Of Months For Grace
@@ -12878,25 +13764,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_months_for_grace.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Months For Grace is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_months_for_grace.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_months_for_grace, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Repo Trade Periods
+-- ***********************************************************************
+-- Number Of Repo Trade Periods: Acutal number of Repo trade periods in Spec.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_repo_trade_periods = {}
 
 -- Size: Number Of Repo Trade Periods
@@ -12916,25 +13804,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_repo_trade_periods.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Number Of Repo Trade Periods is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.number_of_repo_trade_periods.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.number_of_repo_trade_periods, range, value, display)
 
   return offset + length, value
 end
 
--- Numbers Of Issuer
+-- ***********************************************************************
+-- Numbers Of Issuer: Numbers of issuer such as institutions, exchanges and members.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.numbers_of_issuer = {}
 
 -- Size: Numbers Of Issuer
@@ -12952,12 +13842,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.numbers_of_issuer.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.numbers_of_issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.numbers_of_issuer, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.numbers_of_issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: The first price that a security traded upon the opening of the regular session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.opening_price = {}
 
 -- Size: Opening Price
@@ -12983,19 +13875,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.opening_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.opening_price, range, value, "Opening Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.opening_price, range, value, "Opening Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.opening_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Rights Type Code
+-- ***********************************************************************
+-- Option Rights Type Code: (Option) Rights_Type Code C: Call P: Put.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code = {}
 
 -- Size: Option Rights Type Code
@@ -13016,12 +13910,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.option_rights_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.option_rights_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Other Stock Type Code
+-- ***********************************************************************
+-- Other Stock Type Code: 0: N/A(Common Stock) 1: Old Preferred Stock 2: New Preferred Stock 9:
+-- Other types of Stocks.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code = {}
 
 -- Size: Other Stock Type Code
@@ -13042,12 +13939,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.dissect = fu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.other_stock_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.other_stock_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Par Value
+-- ***********************************************************************
+-- Par Value: Par Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value = {}
 
 -- Size: Par Value
@@ -13080,19 +13979,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value, range, value, "Par Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value, range, value, "Par Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Par Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value, range, value, display)
 
   return offset + length, value
 end
 
--- Par Value Type Code
+-- ***********************************************************************
+-- Par Value Type Code: 00: N/A 01: Split at par value 02: Consolidation at par value 03: Stock
+-- split 04: Reverse stock split 99: Others.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value_type_code = {}
 
 -- Size: Par Value Type Code
@@ -13110,12 +14012,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value_type_code.dissect = func
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.par_value_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.par_value_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Payment Methods
+-- ***********************************************************************
+-- Payment Methods: Payment methods C: Cash D: Spot A: Cash + Spot O: N/A.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods = {}
 
 -- Size: Payment Methods
@@ -13136,12 +14040,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.dissect = function
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.payment_methods, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.payment_methods, range, value, display)
 
   return offset + length, value
 end
 
--- Pbr
+-- ***********************************************************************
+-- Pbr: Price-to-book Ratio.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pbr = {}
 
 -- Size: Pbr
@@ -13174,19 +14080,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pbr.dissect = function(buffer, off
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pbr, range, value, "Pbr: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pbr, range, value, "Pbr: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Pbr is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pbr.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pbr, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pbr, range, value, display)
 
   return offset + length, value
 end
 
--- Per
+-- ***********************************************************************
+-- Per: PER.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.per = {}
 
 -- Size: Per
@@ -13219,19 +14127,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.per.dissect = function(buffer, off
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.per, range, value, "Per: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.per, range, value, "Per: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Per is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.per.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.per, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.per, range, value, display)
 
   return offset + length, value
 end
 
--- Perpetual Bond Maturity Structure Status
+-- ***********************************************************************
+-- Perpetual Bond Maturity Structure Status: Perpetual Bond_Maturity Structure Status Y: Applicable
+-- N: Not Applicable.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status = {}
 
 -- Size: Perpetual Bond Maturity Structure Status
@@ -13252,12 +14163,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.perpetual_bond_maturity_structure_status, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.perpetual_bond_maturity_structure_status, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Issue Sale Coupon Payment Type Code
+-- ***********************************************************************
+-- Pre Issue Sale Coupon Payment Type Code: A method of paying an interest during the period from
+-- sale date to issue date when pre-sale occurs before issue date. 1: At sales 2: At 1st coupon
+-- payment 3. At maturity 4. At sales (KTB Types).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_issue_sale_coupon_payment_type_code = {}
 
 -- Size: Pre Issue Sale Coupon Payment Type Code
@@ -13288,12 +14203,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_issue_sale_coupon_payment_type
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_issue_sale_coupon_payment_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_issue_sale_coupon_payment_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_issue_sale_coupon_payment_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Market Possibility
+-- ***********************************************************************
+-- Pre Market Possibility: Y/N to pre-market possibility.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility = {}
 
 -- Size: Pre Market Possibility
@@ -13314,12 +14231,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.dissect = f
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_possibility, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_possibility, range, value, display)
 
   return offset + length, value
 end
 
--- Preferred Stocks With Lesser Shares
+-- ***********************************************************************
+-- Preferred Stocks With Lesser Shares: Y/N to possibility of lack of listed shares on a certain
+-- time compared to the standard.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares = {}
 
 -- Size: Preferred Stocks With Lesser Shares
@@ -13340,12 +14260,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_share
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.preferred_stocks_with_lesser_shares, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.preferred_stocks_with_lesser_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Price Change Against Previous Day
+-- ***********************************************************************
+-- Price Change Against Previous Day: 0: Mark Impossible 1:high limit 2:ascended 3:unchanged 4:low
+-- limit 5:declined.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day = {}
 
 -- Size: Price Change Against Previous Day
@@ -13366,12 +14289,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_change_against_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_change_against_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Price Limit Range Expansion For Base Issue Type Code
+-- ***********************************************************************
+-- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
+-- Issue D: descending U: Up X: N/A.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code = {}
 
 -- Size: Price Limit Range Expansion For Base Issue Type Code
@@ -13392,12 +14318,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_ba
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prior Coupon Payment Date
+-- ***********************************************************************
+-- Prior Coupon Payment Date: Prior Coupon Payment Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.prior_coupon_payment_date = {}
 
 -- Size: Prior Coupon Payment Date
@@ -13415,12 +14343,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.prior_coupon_payment_date.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.prior_coupon_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.prior_coupon_payment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.prior_coupon_payment_date, range, value, display)
 
   return offset + length, value
 end
 
--- Processing Time Of Trading System
+-- ***********************************************************************
+-- Processing Time Of Trading System: HHMMSSuuuuuu
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system = {}
 
 -- Size: Processing Time Of Trading System
@@ -13445,12 +14375,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.processing_time_of_trading_system, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.processing_time_of_trading_system, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Product ID.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.product_id = {}
 
 -- Size: Product Id
@@ -13468,12 +14400,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.product_id.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.product_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Content
+-- ***********************************************************************
+-- Public Announcement Content: Content of Public Announcement (HTML).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_content = {}
 
 -- Size: Public Announcement Content
@@ -13491,12 +14425,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_content.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_content.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_content, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_content, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Current Page Number
+-- ***********************************************************************
+-- Public Announcement Current Page Number: Public Announcement_Current Page Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_current_page_number = {}
 
 -- Size: Public Announcement Current Page Number
@@ -13516,25 +14452,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_current_page_n
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, "Public Announcement Current Page Number: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, "Public Announcement Current Page Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, "Public Announcement Current Page Number: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, "Public Announcement Current Page Number: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Public Announcement Current Page Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_current_page_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_current_page_number, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Including Isin
+-- ***********************************************************************
+-- Public Announcement Including Isin: Y/N to whether ISIN is included in public announcement.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin = {}
 
 -- Size: Public Announcement Including Isin
@@ -13555,12 +14493,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_including_isin, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_including_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Language Type Code
+-- ***********************************************************************
+-- Public Announcement Language Type Code: 1: Korean 2: English.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code = {}
 
 -- Size: Public Announcement Language Type Code
@@ -13586,12 +14526,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_language_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_language_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Market Code
+-- ***********************************************************************
+-- Public Announcement Market Code: 1: KOSPI 2: KOSDAQ 3: Derivatives 4: Bonds 6: KONEX 7:
+-- Commodities 8: Others (non-listed company, ABS·asset backed securities) 9: Common E: Emission G:
+-- Gold Spot.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code = {}
 
 -- Size: Public Announcement Market Code
@@ -13620,12 +14564,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.di
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_market_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Process Code
+-- ***********************************************************************
+-- Public Announcement Process Code: Public Announcement_Process Code 1: Normal 2: Revision 3:
+-- Deleted.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code = {}
 
 -- Size: Public Announcement Process Code
@@ -13651,12 +14598,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.d
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_process_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_process_code, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Publishing Date
+-- ***********************************************************************
+-- Public Announcement Publishing Date: Public Announcement_Publishing Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_publishing_date = {}
 
 -- Size: Public Announcement Publishing Date
@@ -13674,12 +14623,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_publishing_dat
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_publishing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_publishing_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_publishing_date, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Reason Code
+-- ***********************************************************************
+-- Public Announcement Reason Code: Public Announcement_Reason Code (Refer to the Code table) 01008:
+-- KOSPI/KOSDAQ/Bonds 12001: Futures Options market (futures market).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_reason_code = {}
 
 -- Size: Public Announcement Reason Code
@@ -13697,12 +14649,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_reason_code.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_reason_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Sequence Number
+-- ***********************************************************************
+-- Public Announcement Sequence Number: A sequece number for yearly published public announcement.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_sequence_number = {}
 
 -- Size: Public Announcement Sequence Number
@@ -13722,25 +14676,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_sequence_numbe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, "Public Announcement Sequence Number: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, "Public Announcement Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, "Public Announcement Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, "Public Announcement Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Public Announcement Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Title
+-- ***********************************************************************
+-- Public Announcement Title: Public Announcement Title (Text).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_title = {}
 
 -- Size: Public Announcement Title
@@ -13758,12 +14714,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_title.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_title.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_title, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_title, range, value, display)
 
   return offset + length, value
 end
 
--- Public Announcement Total Page Number
+-- ***********************************************************************
+-- Public Announcement Total Page Number: Public Announcement_Total Page Number.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_total_page_number = {}
 
 -- Size: Public Announcement Total Page Number
@@ -13783,25 +14741,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_total_page_num
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, "Public Announcement Total Page Number: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, "Public Announcement Total Page Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, "Public Announcement Total Page Number: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, "Public Announcement Total Page Number: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Public Announcement Total Page Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_total_page_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_total_page_number, range, value, display)
 
   return offset + length, value
 end
 
--- Random End Trigger Code
+-- ***********************************************************************
+-- Random End Trigger Code: In case of trigger and conditional trigger(2) of random end in single
+-- price session, random end will be triggered if price requirements defined in the random end rules
+-- are met. ##Code Values## 0: No t.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code = {}
 
 -- Size: Random End Trigger Code
@@ -13822,12 +14784,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.random_end_trigger_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.random_end_trigger_code, range, value, display)
 
   return offset + length, value
 end
 
--- Record Date Of Dividend Payout
+-- ***********************************************************************
+-- Record Date Of Dividend Payout: Record date of dividend payout 1: Exercise day 2: Last day of
+-- previous year 3: Last day of current year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout = {}
 
 -- Size: Record Date Of Dividend Payout
@@ -13848,12 +14813,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.dis
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.record_date_of_dividend_payout, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.record_date_of_dividend_payout, range, value, display)
 
   return offset + length, value
 end
 
--- Redemption Date
+-- ***********************************************************************
+-- Redemption Date: Redemption Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_date = {}
 
 -- Size: Redemption Date
@@ -13871,12 +14838,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_date.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_date, range, value, display)
 
   return offset + length, value
 end
 
--- Redemption Ratio At Maturity
+-- ***********************************************************************
+-- Redemption Ratio At Maturity: Redemption Ratio at Maturity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_ratio_at_maturity = {}
 
 -- Size: Redemption Ratio At Maturity
@@ -13909,19 +14878,23 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_ratio_at_maturity.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_ratio_at_maturity, range, value, "Redemption Ratio At Maturity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_ratio_at_maturity, range, value, "Redemption Ratio At Maturity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Redemption Ratio At Maturity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.redemption_ratio_at_maturity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_ratio_at_maturity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.redemption_ratio_at_maturity, range, value, display)
 
   return offset + length, value
 end
 
--- Reevaluation Reason Code
+-- ***********************************************************************
+-- Reevaluation Reason Code: Re-evaluation Reason Code 00: N/A 01: Split-off 02: Reduction of
+-- capital 03: Long term-Business stop 04: Excessive dividends 05: Large-scale dividends 06:
+-- Split-merger 07: Consolidation or Split-up of.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.reevaluation_reason_code = {}
 
 -- Size: Reevaluation Reason Code
@@ -13939,12 +14912,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.reevaluation_reason_code.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.reevaluation_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reevaluation_reason_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reevaluation_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Index Leverage Inverse Type Code
+-- ***********************************************************************
+-- Reference Index Leverage Inverse Type Code: Reference Index Leverage/Inverse Type Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.reference_index_leverage_inverse_type_code = {}
 
 -- Size: Reference Index Leverage Inverse Type Code
@@ -13962,12 +14937,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.reference_index_leverage_inverse_t
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.reference_index_leverage_inverse_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reference_index_leverage_inverse_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reference_index_leverage_inverse_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Regs
+-- ***********************************************************************
+-- Regs: Y/N to REGS.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regs = {}
 
 -- Size: Regs
@@ -13988,12 +14965,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.dissect = function(buffer, of
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.regs, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.regs, range, value, display)
 
   return offset + length, value
 end
 
--- Rei Ts Type Code
+-- ***********************************************************************
+-- Rei Ts Type Code: 1: General REITs 2: CRV REITs.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code = {}
 
 -- Size: Rei Ts Type Code
@@ -14014,12 +14993,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.dissect = functio
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rei_ts_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rei_ts_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reinvest Call Cash
+-- ***********************************************************************
+-- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.reinvest_call_cash = {}
 
 -- Size: Reinvest Call Cash
@@ -14052,19 +15034,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.reinvest_call_cash.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Reinvest Call Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.reinvest_call_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reinvest_call_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.reinvest_call_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Classification Code
+-- ***********************************************************************
+-- Repo Classification Code: REPO Classification Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_code = {}
 
 -- Size: Repo Classification Code
@@ -14082,12 +15066,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_code.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Classification Name
+-- ***********************************************************************
+-- Repo Classification Name: REPO Classification Name.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_name = {}
 
 -- Size: Repo Classification Name
@@ -14105,12 +15091,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_name.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_name, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 1
+-- ***********************************************************************
+-- Repo Trade Period 1: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_1 = {}
 
 -- Size: Repo Trade Period 1
@@ -14130,25 +15118,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_1.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_1, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 10
+-- ***********************************************************************
+-- Repo Trade Period 10: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_10 = {}
 
 -- Size: Repo Trade Period 10
@@ -14168,25 +15158,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_10.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 10 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_10, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 2
+-- ***********************************************************************
+-- Repo Trade Period 2: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_2 = {}
 
 -- Size: Repo Trade Period 2
@@ -14206,25 +15198,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_2.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_2, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 3
+-- ***********************************************************************
+-- Repo Trade Period 3: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_3 = {}
 
 -- Size: Repo Trade Period 3
@@ -14244,25 +15238,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_3.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_3, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 4
+-- ***********************************************************************
+-- Repo Trade Period 4: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_4 = {}
 
 -- Size: Repo Trade Period 4
@@ -14282,25 +15278,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_4.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_4, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 5
+-- ***********************************************************************
+-- Repo Trade Period 5: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_5 = {}
 
 -- Size: Repo Trade Period 5
@@ -14320,25 +15318,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_5.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_5, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 6
+-- ***********************************************************************
+-- Repo Trade Period 6: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_6 = {}
 
 -- Size: Repo Trade Period 6
@@ -14358,25 +15358,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_6.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 6 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_6, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 7
+-- ***********************************************************************
+-- Repo Trade Period 7: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_7 = {}
 
 -- Size: Repo Trade Period 7
@@ -14396,25 +15398,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_7.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 7 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_7, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 8
+-- ***********************************************************************
+-- Repo Trade Period 8: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_8 = {}
 
 -- Size: Repo Trade Period 8
@@ -14434,25 +15438,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_8.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 8 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_8, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Trade Period 9
+-- ***********************************************************************
+-- Repo Trade Period 9: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_9 = {}
 
 -- Size: Repo Trade Period 9
@@ -14472,25 +15478,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_9.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Repo Trade Period 9 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_period_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_period_9, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Bond Category Name
+-- ***********************************************************************
+-- Retail Bond Category Name: Retail Bond_Category Name.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name = {}
 
 -- Size: Retail Bond Category Name
@@ -14508,12 +15516,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name.dissect 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_category_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_category_name, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Bond Category Name In En
+-- ***********************************************************************
+-- Retail Bond Category Name In En: Retail Bond_Category Name in EN.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name_in_en = {}
 
 -- Size: Retail Bond Category Name In En
@@ -14531,12 +15541,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name_in_en.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_category_name_in_en.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_category_name_in_en, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_category_name_in_en, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Bond Generated Quotes
+-- ***********************************************************************
+-- Retail Bond Generated Quotes: Y/N to Generated Quotes.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes = {}
 
 -- Size: Retail Bond Generated Quotes
@@ -14557,12 +15569,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.disse
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_generated_quotes, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_generated_quotes, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Bond Type Code
+-- ***********************************************************************
+-- Retail Bond Type Code: BA: Financial Bonds CA: Corporate Bonds ET: Municipal Bonds EC: Others GA:
+-- KTB MA: MSB.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_type_code = {}
 
 -- Size: Retail Bond Type Code
@@ -14580,12 +15595,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_type_code.dissect = fu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Rights Execution Type Code
+-- ***********************************************************************
+-- Rights Execution Type Code: Rights Execution_Type Code A: American E: European Z: Others.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code = {}
 
 -- Size: Rights Execution Type Code
@@ -14606,12 +15623,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.dissect
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rights_execution_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rights_execution_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Rights Type Code
+-- ***********************************************************************
+-- Rights Type Code: Rights Type Code (spot) is the same as adjustment code (derivatives) 00: N/A
+-- 01: Ex-rights 02: Ex-dividends 03: Ex-distribution 04: Ex-rights and Ex-dividends 05:
+-- Interim(quarterly) ex-dividend 06: In.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_type_code = {}
 
 -- Size: Rights Type Code
@@ -14634,12 +15655,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_type_code.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rights_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rights_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Date
+-- ***********************************************************************
+-- Sale Date: Sale Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sale_date = {}
 
 -- Size: Sale Date
@@ -14657,12 +15680,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sale_date.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sale_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sale_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sale_date, range, value, display)
 
   return offset + length, value
 end
 
--- Second Filler 11
+-- ***********************************************************************
+-- Second Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11 = {}
 
 -- Size: Second Filler 11
@@ -14683,12 +15708,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.dissect = functio
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.second_filler_11, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.second_filler_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Section Type Code
+-- ***********************************************************************
+-- Section Type Code: 1: KOSDAQ Prime 2: KOSDAQ Venture 3: KOSDAQ Standard 4: KOSDAQ Growth A:
+-- Foreign Company(No Section Type) B: Investment Company(No Section Type) C: SPAC(No Section Type)
+-- D: ETF(No Section Type) E: Adm.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code = {}
 
 -- Size: Section Type Code
@@ -14709,12 +15738,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.section_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.section_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Security Group Id
+-- ***********************************************************************
+-- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
+-- etc.).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.security_group_id = {}
 
 -- Size: Security Group Id
@@ -14732,12 +15764,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.security_group_id.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.security_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.security_group_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.security_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Segment Type Code
+-- ***********************************************************************
+-- Segment Type Code: KOSDAQ Market Segment type code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code = {}
 
 -- Size: Segment Type Code
@@ -14758,12 +15792,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.segment_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.segment_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Arbitrage Quantity
+-- ***********************************************************************
+-- Sell Side Arbitrage Quantity: Sell-side Arbitrage Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_quantity = {}
 
 -- Size: Sell Side Arbitrage Quantity
@@ -14783,25 +15819,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_quantity.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Arbitrage Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Arbitrage Trading Remaining Quantity
+-- ***********************************************************************
+-- Sell Side Arbitrage Trading Remaining Quantity: Sell-side Arbitrage Trading Remaining Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_trading_remaining_quantity = {}
 
 -- Size: Sell Side Arbitrage Trading Remaining Quantity
@@ -14821,25 +15859,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_trading_remain
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, "Sell Side Arbitrage Trading Remaining Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, "Sell Side Arbitrage Trading Remaining Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, "Sell Side Arbitrage Trading Remaining Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, "Sell Side Arbitrage Trading Remaining Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Arbitrage Trading Remaining Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_trading_remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Arbitrage Value
+-- ***********************************************************************
+-- Sell Side Arbitrage Value: Sell-side Arbitrage Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_value = {}
 
 -- Size: Sell Side Arbitrage Value
@@ -14872,19 +15912,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_value.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_value, range, value, "Sell Side Arbitrage Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_value, range, value, "Sell Side Arbitrage Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Arbitrage Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_value, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Arbitrage Volume
+-- ***********************************************************************
+-- Sell Side Arbitrage Volume: Sell-side Arbitrage Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_volume = {}
 
 -- Size: Sell Side Arbitrage Volume
@@ -14904,25 +15946,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_volume.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Arbitrage Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_arbitrage_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_arbitrage_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Non Arbitrage Quantity
+-- ***********************************************************************
+-- Sell Side Non Arbitrage Quantity: Sell-side Non-arbitrage Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_quantity = {}
 
 -- Size: Sell Side Non Arbitrage Quantity
@@ -14942,25 +15986,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_quantity.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Non Arbitrage Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Non Arbitrage Remaining Quantity
+-- ***********************************************************************
+-- Sell Side Non Arbitrage Remaining Quantity: Sell-side Non-arbitrage Remaining Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_remaining_quantity = {}
 
 -- Size: Sell Side Non Arbitrage Remaining Quantity
@@ -14980,25 +16026,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_remaining_
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, "Sell Side Non Arbitrage Remaining Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, "Sell Side Non Arbitrage Remaining Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, "Sell Side Non Arbitrage Remaining Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, "Sell Side Non Arbitrage Remaining Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Non Arbitrage Remaining Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Non Arbitrage Value
+-- ***********************************************************************
+-- Sell Side Non Arbitrage Value: Sell-side Non-arbitrage Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_value = {}
 
 -- Size: Sell Side Non Arbitrage Value
@@ -15031,19 +16079,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_value.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_value, range, value, "Sell Side Non Arbitrage Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_value, range, value, "Sell Side Non Arbitrage Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Non Arbitrage Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_value, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Side Non Arbitrage Volume
+-- ***********************************************************************
+-- Sell Side Non Arbitrage Volume: Sell-side Non-arbitrage Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_volume = {}
 
 -- Size: Sell Side Non Arbitrage Volume
@@ -15063,25 +16113,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_volume.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, "Sell Side Non Arbitrage Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, "Sell Side Non Arbitrage Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, "Sell Side Non Arbitrage Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, "Sell Side Non Arbitrage Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Sell Side Non Arbitrage Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.sell_side_non_arbitrage_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.sell_side_non_arbitrage_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: A Session is a subordinate concept of a Board and each session follows different
+-- trading methods and rules.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.session_id = {}
 
 -- Size: Session Id
@@ -15099,12 +16152,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.session_id.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.session_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Start End Code
+-- ***********************************************************************
+-- Session Start End Code: A code refers to the start/end of session. Board will end when the last
+-- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
+-- SR: Session Resumption.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.session_start_end_code = {}
 
 -- Size: Session Start End Code
@@ -15122,12 +16179,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.session_start_end_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.session_start_end_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.session_start_end_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.session_start_end_code, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling
+-- ***********************************************************************
+-- Short Selling: Y/N to Short Selling.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling = {}
 
 -- Size: Short Selling
@@ -15148,12 +16207,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.dissect = function(b
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_selling, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_selling, range, value, display)
 
   return offset + length, value
 end
 
--- Short Term Overheat Issue Type Code
+-- ***********************************************************************
+-- Short Term Overheat Issue Type Code: 0: N/A 1: Designation Alert 2: Designation 3: Extension of
+-- Designation(Delay in lifting).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code = {}
 
 -- Size: Short Term Overheat Issue Type Code
@@ -15174,12 +16236,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_cod
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_term_overheat_issue_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_term_overheat_issue_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Small Medium Sized Business
+-- ***********************************************************************
+-- Small Medium Sized Business: Small & Medium Sized Business (only for KOSDAQ).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business = {}
 
 -- Size: Small Medium Sized Business
@@ -15200,12 +16264,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.dissec
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.small_medium_sized_business, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.small_medium_sized_business, range, value, display)
 
   return offset + length, value
 end
 
--- Spac
+-- ***********************************************************************
+-- Spac: Y/N to SPAC (Special Purpose Acquisition Company).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac = {}
 
 -- Size: Spac
@@ -15226,12 +16292,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.dissect = function(buffer, of
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac, range, value, display)
 
   return offset + length, value
 end
 
--- Spac Merger
+-- ***********************************************************************
+-- Spac Merger: Y/N.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger = {}
 
 -- Size: Spac Merger
@@ -15252,12 +16320,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.dissect = function(buf
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac_merger, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac_merger, range, value, display)
 
   return offset + length, value
 end
 
--- Spread Multiple For Market Holidays
+-- ***********************************************************************
+-- Spread Multiple For Market Holidays: In case the underlying assets for Derivatives, ELW, ETF are
+-- indices or issues of foreign market, when the present value of tracking assets is unable to be
+-- judged because of the holiday, pre-hours sess.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spread_multiple_for_market_holidays = {}
 
 -- Size: Spread Multiple For Market Holidays
@@ -15277,25 +16349,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.spread_multiple_for_market_holiday
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Spread Multiple For Market Holidays is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.spread_multiple_for_market_holidays.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, display)
 
   return offset + length, value
 end
 
--- Start End Of Allocation
+-- ***********************************************************************
+-- Start End Of Allocation: 1: Start of Allocation 2: End of Allocation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation = {}
 
 -- Size: Start End Of Allocation
@@ -15316,12 +16390,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.dissect = 
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.start_end_of_allocation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.start_end_of_allocation, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time Of A Board Event
+-- ***********************************************************************
+-- Start Time Of A Board Event: The time when a Board Event occurs.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.start_time_of_a_board_event = {}
 
 -- Size: Start Time Of A Board Event
@@ -15339,12 +16415,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.start_time_of_a_board_event.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_time_of_a_board_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.start_time_of_a_board_event, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.start_time_of_a_board_event, range, value, display)
 
   return offset + length, value
 end
 
--- Step Applied
+-- ***********************************************************************
+-- Step Applied: Managing steps to be applied.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.step_applied = {}
 
 -- Size: Step Applied
@@ -15364,25 +16442,29 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.step_applied.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, "Step Applied: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, "Step Applied: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, "Step Applied: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, "Step Applied: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Step Applied is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.step_applied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.step_applied, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Limit Price Order Permission Type Code
+-- ***********************************************************************
+-- Stop Limit Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill
+-- Or Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
+-- (Good Till Date).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.stop_limit_price_order_permission_type_code = {}
 
 -- Size: Stop Limit Price Order Permission Type Code
@@ -15402,25 +16484,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.stop_limit_price_order_permission_
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Stop Limit Price Order Permission Type Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.stop_limit_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strip Bond Type Code
+-- ***********************************************************************
+-- Strip Bond Type Code: Strip Bond Type Code 1: General bond 2: Separation of Principal 3:
+-- Separation of Interest.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.strip_bond_type_code = {}
 
 -- Size: Strip Bond Type Code
@@ -15451,12 +16536,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.strip_bond_type_code.dissect = fun
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.strip_bond_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.strip_bond_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.strip_bond_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Substitute Price Of Securities
+-- ***********************************************************************
+-- Substitute Price Of Securities: Substitute price of securities as a consignment guarantee money.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.substitute_price_of_securities = {}
 
 -- Size: Substitute Price Of Securities
@@ -15482,19 +16569,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.substitute_price_of_securities.dis
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Substitute Price Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.substitute_price_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.substitute_price_of_securities, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.substitute_price_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Target Stock Isin Code
+-- ***********************************************************************
+-- Target Stock Isin Code: Target Stock_ISIN Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.target_stock_isin_code = {}
 
 -- Size: Target Stock Isin Code
@@ -15512,12 +16601,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.target_stock_isin_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.target_stock_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.target_stock_isin_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.target_stock_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Tax Type Code
+-- ***********************************************************************
+-- Tax Type Code: Dividend Income Tax, Securities Transaction Tax, etc.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code = {}
 
 -- Size: Tax Type Code
@@ -15538,12 +16629,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.dissect = function(b
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tax_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tax_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- The Best Ask
+-- ***********************************************************************
+-- The Best Ask: The lowest offer price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_ask = {}
 
 -- Size: The Best Ask
@@ -15569,19 +16662,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_ask.dissect = function(bu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_ask, range, value, "The Best Ask: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_ask, range, value, "The Best Ask: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "The Best Ask is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_ask, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_ask, range, value, display)
 
   return offset + length, value
 end
 
--- The Best Bid
+-- ***********************************************************************
+-- The Best Bid: The highest quoted bid.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_bid = {}
 
 -- Size: The Best Bid
@@ -15607,19 +16702,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_bid.dissect = function(bu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_bid, range, value, "The Best Bid: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_bid, range, value, "The Best Bid: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "The Best Bid is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.the_best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_bid, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- The Date Knock Out Occurred
+-- ***********************************************************************
+-- The Date Knock Out Occurred: The Date Knock-out occurred.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.the_date_knock_out_occurred = {}
 
 -- Size: The Date Knock Out Occurred
@@ -15637,12 +16734,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.the_date_knock_out_occurred.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.the_date_knock_out_occurred.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_date_knock_out_occurred, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_date_knock_out_occurred, range, value, display)
 
   return offset + length, value
 end
 
--- The Establishment Date
+-- ***********************************************************************
+-- The Establishment Date: The establishment date of an investment company, REITs, the ship
+-- investment corporation.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.the_establishment_date = {}
 
 -- Size: The Establishment Date
@@ -15660,12 +16760,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.the_establishment_date.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.the_establishment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_establishment_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_establishment_date, range, value, display)
 
   return offset + length, value
 end
 
--- The Time Ending Vi
+-- ***********************************************************************
+-- The Time Ending Vi: The time ending VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.the_time_ending_vi = {}
 
 -- Size: The Time Ending Vi
@@ -15683,12 +16785,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.the_time_ending_vi.dissect = funct
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.the_time_ending_vi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_time_ending_vi, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.the_time_ending_vi, range, value, display)
 
   return offset + length, value
 end
 
--- Time When Allocation Ended
+-- ***********************************************************************
+-- Time When Allocation Ended: Time when Allocation ended.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.time_when_allocation_ended = {}
 
 -- Size: Time When Allocation Ended
@@ -15706,12 +16810,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.time_when_allocation_ended.dissect
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.time_when_allocation_ended.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.time_when_allocation_ended, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.time_when_allocation_ended, range, value, display)
 
   return offset + length, value
 end
 
--- Todays High
+-- ***********************************************************************
+-- Todays High: The highest price at which an issue traded during the course of the trading day.
+-- Also, the record high of a year refers to the highest price of a year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_high = {}
 
 -- Size: Todays High
@@ -15737,19 +16844,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_high.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_high, range, value, "Todays High: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_high, range, value, "Todays High: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Todays High is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_high, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_high, range, value, display)
 
   return offset + length, value
 end
 
--- Todays Low
+-- ***********************************************************************
+-- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
+-- month or year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_low = {}
 
 -- Size: Todays Low
@@ -15775,19 +16885,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_low.dissect = function(buff
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_low, range, value, "Todays Low: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_low, range, value, "Todays Low: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Todays Low is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.todays_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_low, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.todays_low, range, value, display)
 
   return offset + length, value
 end
 
--- Total Ask Volume
+-- ***********************************************************************
+-- Total Ask Volume: Total ask volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_ask_volume = {}
 
 -- Size: Total Ask Volume
@@ -15807,25 +16919,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_ask_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Ask Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Bid Volume
+-- ***********************************************************************
+-- Total Bid Volume: Total bid volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_bid_volume = {}
 
 -- Size: Total Bid Volume
@@ -15845,25 +16959,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_bid_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Bid Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index
+-- ***********************************************************************
+-- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index = {}
 
 -- Size: Total Earnings Index
@@ -15896,19 +17012,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Earnings Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index Weight
+-- ***********************************************************************
+-- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index_weight = {}
 
 -- Size: Total Earnings Index Weight
@@ -15941,19 +17060,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index_weight.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Earnings Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_earnings_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Instruments Of The Contract
+-- ***********************************************************************
+-- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
+-- Category.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_instruments_of_the_contract = {}
 
 -- Size: Total Number Of Instruments Of The Contract
@@ -15973,25 +17095,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_instruments_of_the
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Number Of Instruments Of The Contract is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_instruments_of_the_contract.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Issues
+-- ***********************************************************************
+-- Total Number Of Issues: A number of issues subjec to calculation of movement
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_issues = {}
 
 -- Size: Total Number Of Issues
@@ -16011,25 +17135,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_issues.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, "Total Number Of Issues: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, "Total Number Of Issues: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, "Total Number Of Issues: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, "Total Number Of Issues: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Number Of Issues is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_number_of_issues.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_number_of_issues, range, value, display)
 
   return offset + length, value
 end
 
--- Total Profit Index
+-- ***********************************************************************
+-- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.total_profit_index = {}
 
 -- Size: Total Profit Index
@@ -16062,19 +17188,25 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.total_profit_index.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.total_profit_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_profit_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.total_profit_index, range, value, display)
 
   return offset + length, value
 end
 
--- Tr Code
+-- ***********************************************************************
+-- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
+-- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
+-- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
+-- (market/product variant, typically 2-digit information code plus 1-character market code, e.g.
+-- "01S" = Equities/KOSPI, "01F" = Derivatives, "000" = All Market).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tr_code = {}
 
 -- Size: Tr Code
@@ -16396,12 +17528,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.tr_code.dissect = function(buffer,
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.tr_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tr_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tr_code, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Index Leverage Inverse Type Code
+-- ***********************************************************************
+-- Tracking Index Leverage Inverse Type Code: Tracking Index Leverage/Inverse Type Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tracking_index_leverage_inverse_type_code = {}
 
 -- Size: Tracking Index Leverage Inverse Type Code
@@ -16419,12 +17553,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.tracking_index_leverage_inverse_ty
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.tracking_index_leverage_inverse_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tracking_index_leverage_inverse_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tracking_index_leverage_inverse_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date Of Underlying Asset
+-- ***********************************************************************
+-- Trading Date Of Underlying Asset: Trading Date of Underlying Asset.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_date_of_underlying_asset = {}
 
 -- Size: Trading Date Of Underlying Asset
@@ -16442,12 +17578,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_date_of_underlying_asset.d
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_date_of_underlying_asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_date_of_underlying_asset, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_date_of_underlying_asset, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt
+-- ***********************************************************************
+-- Trading Halt: Y/N to Trading Halt.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt = {}
 
 -- Size: Trading Halt
@@ -16468,12 +17606,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.dissect = function(bu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt Reason Code
+-- ***********************************************************************
+-- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
+-- BXX: Bond RXX: REPO.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_reason_code = {}
 
 -- Size: Trading Halt Reason Code
@@ -16491,12 +17632,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_reason_code.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt_reason_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt Type Code
+-- ***********************************************************************
+-- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
+-- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
+-- Issue (New securities).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code = {}
 
 -- Size: Trading Halt Type Code
@@ -16517,12 +17662,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.dissect = f
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Price
+-- ***********************************************************************
+-- Trading Price: The price at which a security is currently selling in the market.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_price = {}
 
 -- Size: Trading Price
@@ -16548,19 +17695,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume
+-- ***********************************************************************
+-- Trading Volume: Trading volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_volume = {}
 
 -- Size: Trading Volume
@@ -16580,25 +17729,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_volume.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Transmission Date
+-- ***********************************************************************
+-- Transmission Date: Transmission Date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_date = {}
 
 -- Size: Transmission Date
@@ -16616,12 +17767,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_date.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.transmission_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.transmission_date, range, value, display)
 
   return offset + length, value
 end
 
--- Transmission Time
+-- ***********************************************************************
+-- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time = {}
 
 -- Size: Transmission Time
@@ -16646,12 +17799,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.dissect = functi
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.transmission_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.transmission_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trearsury Stock Trading Method Type Code
+-- ***********************************************************************
+-- Trearsury Stock Trading Method Type Code: Trading Method Type Code 0: N/A 1: Treasury Stocks in
+-- General 2: Treasury Stocks including Bank of Korea 3.Treasury Stocks including Government *2,3:
+-- The trade is only available with block trading in .
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code = {}
 
 -- Size: Trearsury Stock Trading Method Type Code
@@ -16672,12 +17829,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_typ
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trearsury_stock_trading_method_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trearsury_stock_trading_method_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Stock Application Date
+-- ***********************************************************************
+-- Treasury Stock Application Date: A date to submit a bid price for treasury stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_application_date = {}
 
 -- Size: Treasury Stock Application Date
@@ -16695,12 +17854,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_application_date.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_application_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_application_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_application_date, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Stock Ask Bid Type Code
+-- ***********************************************************************
+-- Treasury Stock Ask Bid Type Code: Ask/Bid_Type Code 1. Ask 2. Bid 3. Ask + Bid.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code = {}
 
 -- Size: Treasury Stock Ask Bid Type Code
@@ -16721,12 +17882,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.d
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_ask_bid_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_ask_bid_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Stock Report Id
+-- ***********************************************************************
+-- Treasury Stock Report Id: 0: N/A N: Treasury Stock_direct_general S: Treasury Stock_direct_stock
+-- options 1 - 99999 Treasury Stock_Trust(report sequence number).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_report_id = {}
 
 -- Size: Treasury Stock Report Id
@@ -16744,12 +17908,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_report_id.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_report_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_report_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Stock Trading End Date
+-- ***********************************************************************
+-- Treasury Stock Trading End Date: End date of buying treasury stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_end_date = {}
 
 -- Size: Treasury Stock Trading End Date
@@ -16767,12 +17933,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_end_date.di
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_trading_end_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_trading_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Treasury Stock Trading Start Date
+-- ***********************************************************************
+-- Treasury Stock Trading Start Date: Start date of buying treasury stock.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_start_date = {}
 
 -- Size: Treasury Stock Trading Start Date
@@ -16790,12 +17958,16 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_start_date.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_trading_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_trading_start_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_trading_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price
+-- ***********************************************************************
+-- Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price: When a company
+-- implements a right/bonus issue or an issue is suspended in the long-term, such issue will use an
+-- opening price as a base price instead of closing price. Y/N refers to yes/no to this dec.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price = {}
 
 -- Size: Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price
@@ -16816,12 +17988,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_ba
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Composition Ratio 1
+-- ***********************************************************************
+-- Underlying Asset Composition Ratio 1: Underlying Asset Composition Ratio 1.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_1 = {}
 
 -- Size: Underlying Asset Composition Ratio 1
@@ -16854,19 +18028,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_1, range, value, "Underlying Asset Composition Ratio 1: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_1, range, value, "Underlying Asset Composition Ratio 1: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Asset Composition Ratio 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_1, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Composition Ratio 2
+-- ***********************************************************************
+-- Underlying Asset Composition Ratio 2: Underlying Asset Composition Ratio 2.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_2 = {}
 
 -- Size: Underlying Asset Composition Ratio 2
@@ -16899,19 +18075,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_2, range, value, "Underlying Asset Composition Ratio 2: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_2, range, value, "Underlying Asset Composition Ratio 2: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Asset Composition Ratio 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_2, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Composition Ratio 3
+-- ***********************************************************************
+-- Underlying Asset Composition Ratio 3: Underlying Asset Composition Ratio 3.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_3 = {}
 
 -- Size: Underlying Asset Composition Ratio 3
@@ -16944,19 +18122,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_3, range, value, "Underlying Asset Composition Ratio 3: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_3, range, value, "Underlying Asset Composition Ratio 3: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Asset Composition Ratio 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_3, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Composition Ratio 4
+-- ***********************************************************************
+-- Underlying Asset Composition Ratio 4: Underlying Asset Composition Ratio 4.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_4 = {}
 
 -- Size: Underlying Asset Composition Ratio 4
@@ -16989,19 +18169,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_4, range, value, "Underlying Asset Composition Ratio 4: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_4, range, value, "Underlying Asset Composition Ratio 4: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Asset Composition Ratio 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_4, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Composition Ratio 5
+-- ***********************************************************************
+-- Underlying Asset Composition Ratio 5: Underlying Asset Composition Ratio 5.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_5 = {}
 
 -- Size: Underlying Asset Composition Ratio 5
@@ -17034,19 +18216,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_5, range, value, "Underlying Asset Composition Ratio 5: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_5, range, value, "Underlying Asset Composition Ratio 5: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Asset Composition Ratio 5 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_composition_ratio_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_composition_ratio_5, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type Code 1
+-- ***********************************************************************
+-- Underlying Asset Type Code 1: Underlying Asset Type Code 1.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_1 = {}
 
 -- Size: Underlying Asset Type Code 1
@@ -17064,12 +18248,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_1.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_1, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_1, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type Code 2
+-- ***********************************************************************
+-- Underlying Asset Type Code 2: Underlying Asset Type Code 2.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_2 = {}
 
 -- Size: Underlying Asset Type Code 2
@@ -17087,12 +18273,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_2.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_2, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_2, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type Code 3
+-- ***********************************************************************
+-- Underlying Asset Type Code 3: Underlying Asset Type Code 3.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_3 = {}
 
 -- Size: Underlying Asset Type Code 3
@@ -17110,12 +18298,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_3.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_3, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_3, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type Code 4
+-- ***********************************************************************
+-- Underlying Asset Type Code 4: Underlying Asset Type Code 4.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_4 = {}
 
 -- Size: Underlying Asset Type Code 4
@@ -17133,12 +18323,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_4.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_4, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_4, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Asset Type Code 5
+-- ***********************************************************************
+-- Underlying Asset Type Code 5: Underlying Asset Type Code 5.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_5 = {}
 
 -- Size: Underlying Asset Type Code 5
@@ -17156,12 +18348,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_5.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_asset_type_code_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_5, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_asset_type_code_5, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying ISIN Code
+-- ***********************************************************************
+-- Underlying ISIN Code: ISIN Code.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_isin_code = {}
 
 -- Size: Underlying ISIN Code
@@ -17179,12 +18373,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_isin_code.dissect = fun
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_isin_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Today's High
+-- ***********************************************************************
+-- Underlying Today's High: The highest price at which an issue traded during the course of the
+-- trading day. Also, the record high of a year refers to the highest price of a year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_high = {}
 
 -- Size: Underlying Today's High
@@ -17217,19 +18414,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_high.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_high, range, value, "Underlying Today's High: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_high, range, value, "Underlying Today's High: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Today's High is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_high, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_high, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Today's Low
+-- ***********************************************************************
+-- Underlying Today's Low: The lowest price or index at which an issue traded during the course of a
+-- day, week, month or year.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_low = {}
 
 -- Size: Underlying Today's Low
@@ -17262,19 +18462,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_low.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_low, range, value, "Underlying Today's Low: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_low, range, value, "Underlying Today's Low: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Underlying Today's Low is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.underlying_todays_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_low, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.underlying_todays_low, range, value, display)
 
   return offset + length, value
 end
 
--- Unfaithful Disclosure
+-- ***********************************************************************
+-- Unfaithful Disclosure: Y/N to Unfaithful Disclosure.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure = {}
 
 -- Size: Unfaithful Disclosure
@@ -17295,12 +18497,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.dissect = fu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unfaithful_disclosure, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unfaithful_disclosure, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Volume In Main Board
+-- ***********************************************************************
+-- Unit Of Volume In Main Board: Unit of Volume in Main Board.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.unit_of_volume_in_main_board = {}
 
 -- Size: Unit Of Volume In Main Board
@@ -17320,25 +18524,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.unit_of_volume_in_main_board.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Unit Of Volume In Main Board is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.unit_of_volume_in_main_board.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Of Base Price
+-- ***********************************************************************
+-- Upper Limit Of Base Price: Upper Price of Base Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_base_price = {}
 
 -- Size: Upper Limit Of Base Price
@@ -17364,19 +18570,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_base_price.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_base_price, range, value, "Upper Limit Of Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_base_price, range, value, "Upper Limit Of Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Upper Limit Of Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Of Bid Ask Spread
+-- ***********************************************************************
+-- Upper Limit Of Bid Ask Spread: Upper limit of bid-ask spread. A trade can be made within a fixed
+-- upper limit of bid-ask spread.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_bid_ask_spread = {}
 
 -- Size: Upper Limit Of Bid Ask Spread
@@ -17409,19 +18618,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_bid_ask_spread.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_bid_ask_spread, range, value, "Upper Limit Of Bid Ask Spread: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_bid_ask_spread, range, value, "Upper Limit Of Bid Ask Spread: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Upper Limit Of Bid Ask Spread is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_of_bid_ask_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_bid_ask_spread, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_of_bid_ask_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Price
+-- ***********************************************************************
+-- Upper Limit Price: A price adding up the price limit to the base price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_price = {}
 
 -- Size: Upper Limit Price
@@ -17447,19 +18658,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_price, range, value, "Upper Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_price, range, value, "Upper Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Upper Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Quantity
+-- ***********************************************************************
+-- Upper Limit Quantity: Upper Limit Quantity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_quantity = {}
 
 -- Size: Upper Limit Quantity
@@ -17492,19 +18705,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_quantity.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_quantity, range, value, "Upper Limit Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_quantity, range, value, "Upper Limit Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Upper Limit Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.upper_limit_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.upper_limit_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Applied Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Uptick Rule Applied Covered Short Selling Trading Value: Uptick Rule Applied Covered Short
+-- Selling Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_value = {}
 
 -- Size: Uptick Rule Applied Covered Short Selling Trading Value
@@ -17537,19 +18753,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, "Uptick Rule Applied Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, "Uptick Rule Applied Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Uptick Rule Applied Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Applied Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Uptick Rule Applied Covered Short Selling Trading Volume: Uptick Rule Applied Covered Short
+-- Selling Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_volume = {}
 
 -- Size: Uptick Rule Applied Covered Short Selling Trading Volume
@@ -17569,25 +18788,28 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Uptick Rule Applied Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Unapplied Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Uptick Rule Unapplied Covered Short Selling Trading Value: Uptick Rule Unapplied Covered Short
+-- Selling Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_value = {}
 
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Value
@@ -17620,19 +18842,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_shor
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Uptick Rule Unapplied Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Unapplied Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Uptick Rule Unapplied Covered Short Selling Trading Volume: Uptick Rule Unapplied Covered Short
+-- Selling Trading Volume.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_volume = {}
 
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Volume
@@ -17652,25 +18877,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_shor
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Uptick Rule Unapplied Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Status Code
+-- ***********************************************************************
+-- Vi Status Code: A code to show triggering or removal of VI 1: VI triggered 2: VI removed.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code = {}
 
 -- Size: Vi Status Code
@@ -17691,12 +18918,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.dissect = function(
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_status_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Triggering Price
+-- ***********************************************************************
+-- Vi Triggering Price: A price to tigger VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_triggering_price = {}
 
 -- Size: Vi Triggering Price
@@ -17722,19 +18951,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_triggering_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_triggering_price, range, value, "Vi Triggering Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_triggering_price, range, value, "Vi Triggering Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Vi Triggering Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_triggering_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_triggering_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_triggering_price, range, value, display)
 
   return offset + length, value
 end
 
--- Vi Type Code
+-- ***********************************************************************
+-- Vi Type Code: A code to distinguish static VI or dynamic VI 1: Static VI 2: Dynamic VI 3:
+-- Static/Dynamic VI.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code = {}
 
 -- Size: Vi Type Code
@@ -17755,12 +18987,15 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.dissect = function(bu
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Call Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Call Re Investment Index Value For Integrity Index Weight
@@ -17793,19 +19028,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_call_re_investment_index
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Weight Of Call Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Clean Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
+-- index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Clean Index Value For Integrity Index Weight
@@ -17838,19 +19076,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_clean_index_value_for_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Weight Of Clean Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Sum Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
+-- value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Sum Index Value For Integrity Index Weight
@@ -17883,19 +19124,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_sum_index_value_for_inte
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Weight Of Sum Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Zero Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Zero Re Investment Index Value For Integrity Index Weight
@@ -17928,19 +19172,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_zero_re_investment_index
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Weight Of Zero Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Accumulated Trading Amount
+-- ***********************************************************************
+-- Yesterdays Accumulated Trading Amount: Yesterday's Accumulated Trading Amount.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_amount = {}
 
 -- Size: Yesterdays Accumulated Trading Amount
@@ -17960,25 +19206,27 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_amo
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Yesterdays Accumulated Trading Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Accumulated Trading Value
+-- ***********************************************************************
+-- Yesterdays Accumulated Trading Value: Yesterday's Accumulated Trading Value.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_value = {}
 
 -- Size: Yesterdays Accumulated Trading Value
@@ -18011,19 +19259,21 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_val
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_value, range, value, "Yesterdays Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_value, range, value, "Yesterdays Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Yesterdays Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Closing Price
+-- ***********************************************************************
+-- Yesterdays Closing Price: Yesterday's Closing Price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price = {}
 
 -- Size: Yesterdays Closing Price
@@ -18049,19 +19299,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price.dissect =
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price, range, value, "Yesterdays Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price, range, value, "Yesterdays Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Yesterdays Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Closing Price Type Code
+-- ***********************************************************************
+-- Yesterdays Closing Price Type Code: 1: Regular closing price 2: Quotation 3: No Trades 4:
+-- Quotation of an Issue of which base price is settled with a today's single price.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code = {}
 
 -- Size: Yesterdays Closing Price Type Code
@@ -18082,12 +19335,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code
   local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Yield To Maturity
+-- ***********************************************************************
+-- Yield To Maturity: Yield to Maturity.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yield_to_maturity = {}
 
 -- Size: Yield To Maturity
@@ -18120,19 +19375,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yield_to_maturity.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yield_to_maturity, range, value, "Yield To Maturity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yield_to_maturity, range, value, "Yield To Maturity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Yield To Maturity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yield_to_maturity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yield_to_maturity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yield_to_maturity, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re Investment Index Weight
+-- ***********************************************************************
+-- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_re_investment_index_weight = {}
 
 -- Size: Zero Re Investment Index Weight
@@ -18165,19 +19423,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_re_investment_index_weight.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Zero Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Krx
+-- ***********************************************************************
+-- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_krx = {}
 
 -- Size: Zero Re-Investment Index Krx
@@ -18210,19 +19471,22 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_krx.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Ktb
+-- ***********************************************************************
+-- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_ktb = {}
 
 -- Size: Zero Re-Investment Index Ktb
@@ -18255,14 +19519,14 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_ktb.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.zero_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
@@ -18272,7 +19536,10 @@ end
 -- Dissect Koscom MdcsRealtime SecuritiesA Exture 2.020
 -----------------------------------------------------------------------
 
--- Retail Bonds Type Code Message
+-- ***********************************************************************
+-- Retail Bonds Type Code Message: Retail Bonds Type Code reference (IFMSBTD0018) — Bonds A BND
+-- variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bonds_type_code_message = {}
 
 -- Size: Retail Bonds Type Code Message
@@ -18318,12 +19585,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bonds_type_code_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bonds_type_code_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bonds_type_code_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bonds_type_code_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bonds_type_code_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18332,7 +19599,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bonds_type_code_message.dis
   end
 end
 
--- Repo Trade Availability Per Term Message
+-- ***********************************************************************
+-- Repo Trade Availability Per Term Message: REPO Trade Availability per Term.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_availability_per_term_message = {}
 
 -- Size: Repo Trade Availability Per Term Message
@@ -18410,12 +19679,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_availability_per_term_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_availability_per_term_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_trade_availability_per_term_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_availability_per_term_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_availability_per_term_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18424,7 +19693,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_trade_availability_per_term_m
   end
 end
 
--- Repo Classification Data Message
+-- ***********************************************************************
+-- Repo Classification Data Message: REPO Classification Data.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_data_message = {}
 
 -- Size: Repo Classification Data Message
@@ -18466,12 +19737,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_classification_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18480,7 +19751,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_classification_data_message.d
   end
 end
 
--- Regular Bonds Installment Repayment Date Message
+-- ***********************************************************************
+-- Regular Bonds Installment Repayment Date Message: Regular Bonds installment repayment date.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regular_bonds_installment_repayment_date_message = {}
 
 -- Size: Regular Bonds Installment Repayment Date Message
@@ -18518,12 +19791,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regular_bonds_installment_repayment_date_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.regular_bonds_installment_repayment_date_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.regular_bonds_installment_repayment_date_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.regular_bonds_installment_repayment_date_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.regular_bonds_installment_repayment_date_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18532,7 +19805,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.regular_bonds_installment_repaymen
   end
 end
 
--- Corporate Bonds Reference Message
+-- ***********************************************************************
+-- Corporate Bonds Reference Message: Corporate Bonds related to Securities and Baby Bonds Issue
+-- reference data.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_reference_message = {}
 
 -- Size: Corporate Bonds Reference Message
@@ -18658,12 +19934,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.corporate_bonds_reference_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18672,7 +19948,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.corporate_bonds_reference_message.
   end
 end
 
--- Issue Event Message
+-- ***********************************************************************
+-- Issue Event Message: Issue Event. Per-issue lifecycle event log.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_event_message = {}
 
 -- Size: Issue Event Message
@@ -18722,12 +20000,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_event_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18736,7 +20014,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_event_message.dissect = func
   end
 end
 
--- Repo Batch Data Message
+-- ***********************************************************************
+-- Repo Batch Data Message: REPO Batch Data. Per-issue reference data dumped at start-of-day for
+-- REPO instruments.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_batch_data_message = {}
 
 -- Size: Repo Batch Data Message
@@ -18794,12 +20075,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.repo_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -18808,7 +20089,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.repo_batch_data_message.dissect = 
   end
 end
 
--- Bonds Batch Data Message
+-- ***********************************************************************
+-- Bonds Batch Data Message: Bonds Batch Data. Per-issue reference data dumped at start-of-day for
+-- General Bonds, KTB, and Baby Bonds.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bonds_batch_data_message = {}
 
 -- Size: Bonds Batch Data Message
@@ -18990,12 +20274,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bonds_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bonds_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bonds_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.bonds_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bonds_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19004,7 +20288,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bonds_batch_data_message.dissect =
   end
 end
 
--- Securities A Blox Trade Quotes Message
+-- ***********************************************************************
+-- Securities A Blox Trade Quotes Message: A-Blox trade Quotes (IFMSRPD0066) — Securities A KOSPI
+-- variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_a_blox_trade_quotes_message = {}
 
 -- Size: Securities A Blox Trade Quotes Message
@@ -19054,12 +20341,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_a_blox_trade_quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_a_blox_trade_quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_a_blox_trade_quotes_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_a_blox_trade_quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_a_blox_trade_quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19068,7 +20355,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_a_blox_trade_quotes_mes
   end
 end
 
--- Securities Closing Price Trade Remaining Quantity On Quotes Message
+-- ***********************************************************************
+-- Securities Closing Price Trade Remaining Quantity On Quotes Message: Equities Closing Price Trade
+-- — Remaining Quantity on Quotes (IFMSRPD0063) — Securities A KOSPI variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_price_trade_remaining_quantity_on_quotes_message = {}
 
 -- Size: Securities Closing Price Trade Remaining Quantity On Quotes Message
@@ -19126,12 +20416,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_price_trade_remaining_quantity_on_quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_closing_price_trade_remaining_quantity_on_quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_closing_price_trade_remaining_quantity_on_quotes_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_price_trade_remaining_quantity_on_quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_price_trade_remaining_quantity_on_quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19140,7 +20430,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_price_trade_rem
   end
 end
 
--- Securities Current Movement Message
+-- ***********************************************************************
+-- Securities Current Movement Message: Current Movement (IFMSSTD0007) — Securities A KOSPI variant.
+-- Aggregate counts of issues by movement/trading state.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_current_movement_message = {}
 
 -- Size: Securities Current Movement Message
@@ -19210,12 +20503,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_current_movement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_current_movement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_current_movement_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_current_movement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_current_movement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19224,7 +20517,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_current_movement_messag
   end
 end
 
--- Pre Market Announcement All Market Message
+-- ***********************************************************************
+-- Pre Market Announcement All Market Message: Pre-market public announcement for all markets
+-- (universal variant). 19-field / 1366-byte announcement record with title (264B) and content
+-- (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_all_market_message = {}
 
 -- Size: Pre Market Announcement All Market Message
@@ -19314,12 +20611,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_all_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_all_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_all_market_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_all_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_all_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19328,7 +20625,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_all_market
   end
 end
 
--- Pre Market Announcement Konex Message
+-- ***********************************************************************
+-- Pre Market Announcement Konex Message: Pre-market public announcement for KONEX equities.
+-- 19-field / 1366-byte announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_konex_message = {}
 
 -- Size: Pre Market Announcement Konex Message
@@ -19418,12 +20718,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_konex_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_konex_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_konex_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_konex_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_konex_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19432,7 +20732,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_konex_mess
   end
 end
 
--- Pre Market Announcement Kosdaq Message
+-- ***********************************************************************
+-- Pre Market Announcement Kosdaq Message: Pre-market public announcement for KOSDAQ equities.
+-- 19-field / 1366-byte announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kosdaq_message = {}
 
 -- Size: Pre Market Announcement Kosdaq Message
@@ -19522,12 +20825,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kosdaq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_kosdaq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_kosdaq_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kosdaq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kosdaq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19536,7 +20839,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kosdaq_mes
   end
 end
 
--- Pre Market Announcement Kospi Message
+-- ***********************************************************************
+-- Pre Market Announcement Kospi Message: Pre-market public announcement for KOSPI equities.
+-- 19-field / 1366-byte announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kospi_message = {}
 
 -- Size: Pre Market Announcement Kospi Message
@@ -19626,12 +20932,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kospi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_kospi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_announcement_kospi_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kospi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kospi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19640,7 +20946,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_announcement_kospi_mess
   end
 end
 
--- Announcement All Market Message
+-- ***********************************************************************
+-- Announcement All Market Message: Public announcement for all markets (universal variant).
+-- 19-field / 1366-byte announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_all_market_message = {}
 
 -- Size: Announcement All Market Message
@@ -19730,12 +21039,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_all_market_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_all_market_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_all_market_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_all_market_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_all_market_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19744,7 +21053,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_all_market_message.di
   end
 end
 
--- Announcement Konex Message
+-- ***********************************************************************
+-- Announcement Konex Message: Public announcement for KONEX equities. 19-field / 1366-byte
+-- announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_konex_message = {}
 
 -- Size: Announcement Konex Message
@@ -19834,12 +21146,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_konex_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_konex_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_konex_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_konex_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_konex_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19848,7 +21160,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_konex_message.dissect
   end
 end
 
--- Announcement Kosdaq Message
+-- ***********************************************************************
+-- Announcement Kosdaq Message: Public announcement for KOSDAQ equities. 19-field / 1366-byte
+-- announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kosdaq_message = {}
 
 -- Size: Announcement Kosdaq Message
@@ -19938,12 +21253,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kosdaq_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_kosdaq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_kosdaq_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kosdaq_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kosdaq_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -19952,7 +21267,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kosdaq_message.dissec
   end
 end
 
--- Announcement Kospi Message
+-- ***********************************************************************
+-- Announcement Kospi Message: Public announcement for KOSPI equities. 19-field / 1366-byte
+-- announcement record with title (264B) and content (1000B) fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kospi_message = {}
 
 -- Size: Announcement Kospi Message
@@ -20042,12 +21360,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kospi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_kospi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_kospi_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kospi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kospi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20056,7 +21374,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_kospi_message.dissect
   end
 end
 
--- Securities Top Five Traders Activities Message
+-- ***********************************************************************
+-- Securities Top Five Traders Activities Message: Top Five Traders' Activities for KOSPI
+-- (Securities A). Top Five Traders' Activities (IFMSSTD0006). Ask/bid member number, traded volume
+-- and value for the top five member firms per issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_top_five_traders_activities_message = {}
 
 -- Size: Securities Top Five Traders Activities Message
@@ -20210,12 +21532,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_top_five_traders_activities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_top_five_traders_activities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_top_five_traders_activities_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_top_five_traders_activities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_top_five_traders_activities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20224,7 +21546,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_top_five_traders_activi
   end
 end
 
--- Securities Program Trading Information Of Total Aggregated Message
+-- ***********************************************************************
+-- Securities Program Trading Information Of Total Aggregated Message: Program Trading Information
+-- of Total Aggregated Information (IFMSSTD0010). Market-wide arbitrage / non-arbitrage remaining
+-- and traded quantities, plus ask/bid trust and principal trading volumes and values.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_of_total_aggregated_message = {}
 
 -- Size: Securities Program Trading Information Of Total Aggregated Message
@@ -20346,12 +21672,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_of_total_aggregated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_information_of_total_aggregated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_information_of_total_aggregated_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_of_total_aggregated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_of_total_aggregated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20360,7 +21686,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_informa
   end
 end
 
--- Securities Program Trading Information Per Issue Aggregated Message
+-- ***********************************************************************
+-- Securities Program Trading Information Per Issue Aggregated Message: Program Trading Information
+-- per Issue Aggregated Information (IFMSSTD0009). Per-issue arbitrage / non-arbitrage remaining and
+-- traded quantities, plus ask/bid trust and principal trading volumes and values.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_per_issue_aggregated_message = {}
 
 -- Size: Securities Program Trading Information Per Issue Aggregated Message
@@ -20490,12 +21820,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_per_issue_aggregated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_information_per_issue_aggregated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_information_per_issue_aggregated_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_per_issue_aggregated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_information_per_issue_aggregated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20504,7 +21834,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_informa
   end
 end
 
--- Securities Program Trading Activity Per Investor Message
+-- ***********************************************************************
+-- Securities Program Trading Activity Per Investor Message: Program Trading Activity per Investor
+-- (IFMSSTD0008). Aggregated arbitrage / non-arbitrage bid/ask volumes and values per investor
+-- category.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_activity_per_investor_message = {}
 
 -- Size: Securities Program Trading Activity Per Investor Message
@@ -20570,12 +21904,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_activity_per_investor_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_activity_per_investor_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_program_trading_activity_per_investor_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_activity_per_investor_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_activity_per_investor_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20584,7 +21918,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_program_trading_activit
   end
 end
 
--- Securities Knock Out Underlying Message
+-- ***********************************************************************
+-- Securities Knock Out Underlying Message: High/Low Price of Underlying Asset for Knock-out ELW.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_underlying_message = {}
 
 -- Size: Securities Knock Out Underlying Message
@@ -20658,12 +21994,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_underlying_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_knock_out_underlying_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_knock_out_underlying_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_underlying_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_underlying_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20672,7 +22008,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_underlying_me
   end
 end
 
--- Securities Knock Out Elw Message
+-- ***********************************************************************
+-- Securities Knock Out Elw Message: Knock-out ELW reference.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_elw_message = {}
 
 -- Size: Securities Knock Out Elw Message
@@ -20718,12 +22056,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_elw_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_knock_out_elw_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_knock_out_elw_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_elw_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_elw_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20732,7 +22070,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_knock_out_elw_message.d
   end
 end
 
--- Securities Etp Constituents Message
+-- ***********************************************************************
+-- Securities Etp Constituents Message: ETP Constituents reference (IFMSBTD0013) — Securities C STK
+-- variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etp_constituents_message = {}
 
 -- Size: Securities Etp Constituents Message
@@ -20806,12 +22147,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etp_constituents_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etp_constituents_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etp_constituents_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etp_constituents_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etp_constituents_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20820,7 +22161,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etp_constituents_messag
   end
 end
 
--- Securities Etn Early Redemption Message
+-- ***********************************************************************
+-- Securities Etn Early Redemption Message: ETN Early Redemption Criteria reference.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_early_redemption_message = {}
 
 -- Size: Securities Etn Early Redemption Message
@@ -20882,12 +22225,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_early_redemption_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etn_early_redemption_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etn_early_redemption_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_early_redemption_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_early_redemption_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -20896,7 +22239,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_early_redemption_me
   end
 end
 
--- Securities Etn Batch Data Message
+-- ***********************************************************************
+-- Securities Etn Batch Data Message: ETN Batch Data. Per-issue reference data for Exchange Traded
+-- Notes.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_batch_data_message = {}
 
 -- Size: Securities Etn Batch Data Message
@@ -20990,12 +22336,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etn_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_etn_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21004,7 +22350,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_etn_batch_data_message.
   end
 end
 
--- Securities Elw Batch Data Message
+-- ***********************************************************************
+-- Securities Elw Batch Data Message: ELW Batch Data. Per-issue reference data for Equity Linked
+-- Warrants.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_elw_batch_data_message = {}
 
 -- Size: Securities Elw Batch Data Message
@@ -21186,12 +22535,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_elw_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_elw_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_elw_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_elw_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_elw_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21200,7 +22549,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_elw_batch_data_message.
   end
 end
 
--- Securities Buy In Volume Message
+-- ***********************************************************************
+-- Securities Buy In Volume Message: Buy-in Volume reference.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_buy_in_volume_message = {}
 
 -- Size: Securities Buy In Volume Message
@@ -21250,12 +22601,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_buy_in_volume_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_buy_in_volume_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_buy_in_volume_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_buy_in_volume_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_buy_in_volume_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21264,7 +22615,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_buy_in_volume_message.d
   end
 end
 
--- Securities Treasury Stocks Traded Message
+-- ***********************************************************************
+-- Securities Treasury Stocks Traded Message: Treasury Stocks Traded Information. Real-time
+-- treasury-stock trade dissemination per issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_traded_message = {}
 
 -- Size: Securities Treasury Stocks Traded Message
@@ -21318,12 +22672,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_traded_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_treasury_stocks_traded_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_treasury_stocks_traded_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_traded_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_traded_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21332,7 +22686,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_traded_
   end
 end
 
--- Securities Short Selling Message
+-- ***********************************************************************
+-- Securities Short Selling Message: Short Selling activity per issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_short_selling_message = {}
 
 -- Size: Securities Short Selling Message
@@ -21386,12 +22742,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_short_selling_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_short_selling_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_short_selling_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_short_selling_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_short_selling_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21400,7 +22756,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_short_selling_message.d
   end
 end
 
--- Securities Investor Activities Per Commodities Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Commodities Message: Investor Activities per Commodities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_commodities_message = {}
 
 -- Size: Securities Investor Activities Per Commodities Message
@@ -21450,12 +22808,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_commodities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_commodities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_commodities_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_commodities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_commodities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21464,7 +22822,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- Securities Investor Activities Per Issue Eod Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Issue Eod Message: Investor Activities per Issue EOD.
+-- Aggregated bid/ask volumes and values per investor category and ISIN at end-of-day.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_issue_eod_message = {}
 
 -- Size: Securities Investor Activities Per Issue Eod Message
@@ -21518,12 +22879,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_issue_eod_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_issue_eod_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_issue_eod_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_issue_eod_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_issue_eod_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21532,7 +22893,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- Securities Investor Activities Per Industry Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Industry Message: Investor Activities per Industry. Aggregated
+-- bid/ask volumes and values per investor category and industry.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_industry_message = {}
 
 -- Size: Securities Investor Activities Per Industry Message
@@ -21598,12 +22962,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_industry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_industry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_investor_activities_per_industry_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_industry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per_industry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21612,7 +22976,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- Securities Dividend Yield Per Industry Message
+-- ***********************************************************************
+-- Securities Dividend Yield Per Industry Message: Dividend Yield per Industry reference
+-- (IFMSBTD0003) — KOSPI variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_dividend_yield_per_industry_message = {}
 
 -- Size: Securities Dividend Yield Per Industry Message
@@ -21658,12 +23025,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_dividend_yield_per_industry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_dividend_yield_per_industry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_dividend_yield_per_industry_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_dividend_yield_per_industry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_dividend_yield_per_industry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21672,7 +23039,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_dividend_yield_per_indu
   end
 end
 
--- Securities Equity Index Indicator Message
+-- ***********************************************************************
+-- Securities Equity Index Indicator Message: Equity Index Indicator. Real-time index value
+-- indicators for equity-derivatives underlying.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equity_index_indicator_message = {}
 
 -- Size: Securities Equity Index Indicator Message
@@ -21842,12 +23212,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equity_index_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equity_index_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equity_index_indicator_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equity_index_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equity_index_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21856,7 +23226,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equity_index_indicator_
   end
 end
 
--- Securities Treasury Stocks Batch Message
+-- ***********************************************************************
+-- Securities Treasury Stocks Batch Message: Treasury Stocks Batch reference data.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_batch_message = {}
 
 -- Size: Securities Treasury Stocks Batch Message
@@ -21938,12 +23310,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_batch_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_treasury_stocks_batch_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_treasury_stocks_batch_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_batch_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_batch_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -21952,7 +23324,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_treasury_stocks_batch_m
   end
 end
 
--- Securities Member Information Message
+-- ***********************************************************************
+-- Securities Member Information Message: Member firm information reference data (IFMSBTD0012) —
+-- Securities C STK variant.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_information_message = {}
 
 -- Size: Securities Member Information Message
@@ -22002,12 +23377,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_member_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_member_information_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22016,7 +23391,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_information_mess
   end
 end
 
--- Securities Mm Lp Information Message
+-- ***********************************************************************
+-- Securities Mm Lp Information Message: MM/LP Information. Market maker and liquidity provider
+-- assignments per issue.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_mm_lp_information_message = {}
 
 -- Size: Securities Mm Lp Information Message
@@ -22110,12 +23488,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_mm_lp_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_mm_lp_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_mm_lp_information_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_mm_lp_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_mm_lp_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22124,7 +23502,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_mm_lp_information_messa
   end
 end
 
--- Securities Closing Date Message
+-- ***********************************************************************
+-- Securities Closing Date Message: Closing Date reference. Per-issue closing date assignments.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_date_message = {}
 
 -- Size: Securities Closing Date Message
@@ -22162,12 +23542,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_date_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_closing_date_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_closing_date_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_date_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_date_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22176,7 +23556,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_closing_date_message.di
   end
 end
 
--- Securities Equities Batch Data Message
+-- ***********************************************************************
+-- Securities Equities Batch Data Message: Equities Batch Data. Comprehensive per-issue reference
+-- data dumped at start-of-day for KOSPI/KOSDAQ/KONEX equities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_batch_data_message = {}
 
 -- Size: Securities Equities Batch Data Message
@@ -22630,12 +24013,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equities_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equities_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22644,7 +24027,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_batch_data_mes
   end
 end
 
--- Securities Group Order Acceptance Halt Message
+-- ***********************************************************************
+-- Securities Group Order Acceptance Halt Message: Group Order Acceptance Halt/Release. Matching
+-- engine group-order halt and release events.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_group_order_acceptance_halt_message = {}
 
 -- Size: Securities Group Order Acceptance Halt Message
@@ -22694,12 +24080,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_group_order_acceptance_halt_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_group_order_acceptance_halt_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_group_order_acceptance_halt_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_group_order_acceptance_halt_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_group_order_acceptance_halt_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22708,7 +24094,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_group_order_acceptance_
   end
 end
 
--- Securities Equities Changes Of Batch Data Message
+-- ***********************************************************************
+-- Securities Equities Changes Of Batch Data Message: Equities Changes of Batch data. Mid-day
+-- updates to issue-level batch reference fields.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_changes_of_batch_data_message = {}
 
 -- Size: Securities Equities Changes Of Batch Data Message
@@ -22802,12 +24191,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_changes_of_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equities_changes_of_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_equities_changes_of_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_changes_of_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_changes_of_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22816,7 +24205,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_equities_changes_of_bat
   end
 end
 
--- Securities Member Firm Sanctions Message
+-- ***********************************************************************
+-- Securities Member Firm Sanctions Message: Securities Member Firm Imposing/Lifting of Sanctions.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_firm_sanctions_message = {}
 
 -- Size: Securities Member Firm Sanctions Message
@@ -22866,12 +24257,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_firm_sanctions_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_member_firm_sanctions_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_member_firm_sanctions_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_firm_sanctions_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_firm_sanctions_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22880,7 +24271,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_member_firm_sanctions_m
   end
 end
 
--- Securities Quantity Allocation Message
+-- ***********************************************************************
+-- Securities Quantity Allocation Message: Quantity Allocation. Reports the quantity allocated to
+-- each price level at a single price trade match.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quantity_allocation_message = {}
 
 -- Size: Securities Quantity Allocation Message
@@ -22934,12 +24328,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quantity_allocation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quantity_allocation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quantity_allocation_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quantity_allocation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quantity_allocation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -22948,7 +24342,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quantity_allocation_mes
   end
 end
 
--- Securities Triggering Vi Message
+-- ***********************************************************************
+-- Securities Triggering Vi Message: Triggering/Removing VI (Volatility Interruption). Per-issue VI
+-- trigger or release event.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_triggering_vi_message = {}
 
 -- Size: Securities Triggering Vi Message
@@ -23026,12 +24423,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_triggering_vi_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_triggering_vi_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_triggering_vi_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_triggering_vi_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_triggering_vi_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23040,7 +24437,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_triggering_vi_message.d
   end
 end
 
--- Securities Random End Message
+-- ***********************************************************************
+-- Securities Random End Message: Random End. Reports random extension of the call auction window
+-- when conditional random-end is triggered.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_random_end_message = {}
 
 -- Size: Securities Random End Message
@@ -23086,12 +24486,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_random_end_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_random_end_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_random_end_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_random_end_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_random_end_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23100,7 +24500,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_random_end_message.diss
   end
 end
 
--- Securities Market Operation Schedule Message
+-- ***********************************************************************
+-- Securities Market Operation Schedule Message: Securities Market Operation Schedule. Session-level
+-- schedule and configuration changes.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_schedule_message = {}
 
 -- Size: Securities Market Operation Schedule Message
@@ -23186,12 +24589,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_schedule_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_market_operation_schedule_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_market_operation_schedule_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_schedule_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_schedule_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23200,7 +24603,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_schedu
   end
 end
 
--- Securities Issue Closing Message
+-- ***********************************************************************
+-- Securities Issue Closing Message: Securities Issue Closing. Per-issue closing event for
+-- KOSPI/KOSDAQ/KONEX.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_issue_closing_message = {}
 
 -- Size: Securities Issue Closing Message
@@ -23282,12 +24688,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_issue_closing_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_issue_closing_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_issue_closing_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_issue_closing_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_issue_closing_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23296,7 +24702,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_issue_closing_message.d
   end
 end
 
--- Securities Determination Of Base Price Message
+-- ***********************************************************************
+-- Securities Determination Of Base Price Message: Determination of Base Price. Per-issue base price
+-- assignment events.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_determination_of_base_price_message = {}
 
 -- Size: Securities Determination Of Base Price Message
@@ -23350,12 +24759,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_determination_of_base_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_determination_of_base_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_determination_of_base_price_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_determination_of_base_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_determination_of_base_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23364,7 +24773,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_determination_of_base_p
   end
 end
 
--- Securities Market Operation Ts Message
+-- ***********************************************************************
+-- Securities Market Operation Ts Message: Securities Market Operation TS. Per-issue session-state
+-- events (halts, resumes, expirations) for KOSPI/KOSDAQ/KONEX.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_ts_message = {}
 
 -- Size: Securities Market Operation Ts Message
@@ -23430,12 +24842,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_ts_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_market_operation_ts_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_market_operation_ts_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_ts_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_ts_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23444,7 +24856,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_market_operation_ts_mes
   end
 end
 
--- Securities Negotiated Trade Message
+-- ***********************************************************************
+-- Securities Negotiated Trade Message: Securities Negotiated Trade Data. Off-book negotiated trades
+-- for KOSPI/KOSDAQ/KONEX equities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_negotiated_trade_message = {}
 
 -- Size: Securities Negotiated Trade Message
@@ -23490,12 +24905,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_negotiated_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_negotiated_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_negotiated_trade_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_negotiated_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_negotiated_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23504,7 +24919,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_negotiated_trade_messag
   end
 end
 
--- Securities Order Filled Message
+-- ***********************************************************************
+-- Securities Order Filled Message: Securities Order Filled. Real-time trade prints with running
+-- totals for KOSPI/KOSDAQ/KONEX equities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_order_filled_message = {}
 
 -- Size: Securities Order Filled Message
@@ -23606,12 +25024,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_order_filled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_order_filled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_order_filled_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_order_filled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_order_filled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23620,7 +25038,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_order_filled_message.di
   end
 end
 
--- Ten Levels With LP
+-- ***********************************************************************
+-- Ten Levels With LP: One of the book's best 10 levels: price and volume of each side (and the LP
+-- part of each volume); an empty level has volume 0
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp = {}
 
 -- Size: Ten Levels With LP
@@ -23643,8 +25064,8 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp.fields = functi
 
   -- Implicit Ten Levels With LP Index
   if ten_levels_with_lp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_with_lp_index, ten_levels_with_lp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_with_lp_index, ten_levels_with_lp_index)
+    tree.set_generated(iteration)
   end
 
   -- Ask Price: Double
@@ -23672,12 +25093,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp.dissect = function(buffer, offset, packet, parent, ten_levels_with_lp_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_with_lp, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_with_lp, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp.fields(buffer, offset, packet, parent, ten_levels_with_lp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23686,7 +25107,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels_with_lp.dissect = funct
   end
 end
 
--- Securities Snapshot Mm Lp Included Message
+-- ***********************************************************************
+-- Securities Snapshot Mm Lp Included Message: Equities Snapshot (MM/LP Quotes Included). Periodic
+-- full state snapshot including MM/LP quotes for Securities C.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_included_message = {}
 
 -- Size: Securities Snapshot Mm Lp Included Message
@@ -23822,12 +25246,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_included_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_snapshot_mm_lp_included_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_snapshot_mm_lp_included_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_included_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_included_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23836,7 +25260,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_included
   end
 end
 
--- Ten Levels
+-- ***********************************************************************
+-- Ten Levels: One of the book's best 10 levels: price and volume of each side; an empty level has
+-- volume 0
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels = {}
 
 -- Size: Ten Levels
@@ -23857,8 +25284,8 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels.fields = function(buffe
 
   -- Implicit Ten Levels Index
   if ten_levels_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_index, ten_levels_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_index, ten_levels_index)
+    tree.set_generated(iteration)
   end
 
   -- Ask Price: Double
@@ -23880,12 +25307,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels.dissect = function(buffer, offset, packet, parent, ten_levels_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels.fields(buffer, offset, packet, parent, ten_levels_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -23894,7 +25321,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ten_levels.dissect = function(buff
   end
 end
 
--- Securities Snapshot Mm Lp Excluded Message
+-- ***********************************************************************
+-- Securities Snapshot Mm Lp Excluded Message: Equities Snapshot (MM/LP Quotes Excluded). Periodic
+-- full state snapshot for KOSPI/KOSDAQ/KONEX equities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_excluded_message = {}
 
 -- Size: Securities Snapshot Mm Lp Excluded Message
@@ -24022,12 +25452,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_excluded_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_snapshot_mm_lp_excluded_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_snapshot_mm_lp_excluded_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_excluded_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_excluded_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24036,7 +25466,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_snapshot_mm_lp_excluded
   end
 end
 
--- Securities Quote Mm Lp Included Message
+-- ***********************************************************************
+-- Securities Quote Mm Lp Included Message: Securities Quote (MM/LP Quotes Included). Multi-level
+-- bid/ask quotes including market maker and liquidity provider quotes.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_included_message = {}
 
 -- Size: Securities Quote Mm Lp Included Message
@@ -24120,12 +25553,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_included_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quote_mm_lp_included_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quote_mm_lp_included_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_included_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_included_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24134,7 +25567,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_included_me
   end
 end
 
--- Securities Quote Mm Lp Excluded Message
+-- ***********************************************************************
+-- Securities Quote Mm Lp Excluded Message: Securities Quote (MM/LP Quotes Excluded). Multi-level
+-- bid/ask quotes and remaining quantities for KOSPI/KOSDAQ/KONEX equities.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_excluded_message = {}
 
 -- Size: Securities Quote Mm Lp Excluded Message
@@ -24218,12 +25654,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_excluded_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quote_mm_lp_excluded_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.securities_quote_mm_lp_excluded_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_excluded_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_excluded_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24232,7 +25668,12 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.securities_quote_mm_lp_excluded_me
   end
 end
 
--- Bond Index Krx Message
+-- ***********************************************************************
+-- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
+-- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
+-- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
+-- market capitalization, and accumulated cash flows for one Bond Index ID.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_krx_message = {}
 
 -- Size: Bond Index Krx Message
@@ -24390,12 +25831,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_krx_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_krx_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_krx_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24404,7 +25845,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_index_krx_message.dissect = f
   end
 end
 
--- Bond Ktb Index Term Structure Message
+-- ***********************************************************************
+-- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
+-- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
+-- flag.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_term_structure_message = {}
 
 -- Size: Bond Ktb Index Term Structure Message
@@ -24462,12 +25907,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_term_structure_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_term_structure_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_term_structure_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24476,7 +25921,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_term_structure_mess
   end
 end
 
--- Bond Ktb Index Message
+-- ***********************************************************************
+-- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
+-- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
+-- YTM for one KTB-based Bond Index ID.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_message = {}
 
 -- Size: Bond Ktb Index Message
@@ -24554,12 +26003,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24568,7 +26017,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_ktb_index_message.dissect = f
   end
 end
 
--- Bond Prime Index Message
+-- ***********************************************************************
+-- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
+-- index values plus their weighted variants and average duration / convexity / yield for one Group
+-- Code and Maturity Code pair.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_prime_index_message = {}
 
 -- Size: Bond Prime Index Message
@@ -24650,12 +26103,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_prime_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_prime_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_prime_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24664,7 +26117,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_prime_index_message.dissect =
   end
 end
 
--- Global Index Message
+-- ***********************************************************************
+-- Global Index Message: Global Index real-time message. Reports the current value of a foreign
+-- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
+-- currency.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.global_index_message = {}
 
 -- Size: Global Index Message
@@ -24730,12 +26187,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.global_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.global_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.global_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.global_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.global_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24744,7 +26201,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.global_index_message.dissect = fun
   end
 end
 
--- Krx Estimated Index Message
+-- ***********************************************************************
+-- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
+-- value during the pre-opening simultaneous-trading window or during regular session estimation.
+-- Identical field layout to the Krx Index Message.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_estimated_index_message = {}
 
 -- Size: Krx Estimated Index Message
@@ -24810,12 +26271,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_estimated_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_estimated_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_estimated_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24824,7 +26285,12 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_estimated_index_message.dissec
   end
 end
 
--- Krx Index Message
+-- ***********************************************************************
+-- Krx Index Message: Krx Index real-time message. Reports current index value, change against
+-- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
+-- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
+-- Derivatives) this record belongs to.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_index_message = {}
 
 -- Size: Krx Index Message
@@ -24890,12 +26356,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24904,7 +26370,10 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_index_message.dissect = functi
   end
 end
 
--- Polling Data Message
+-- ***********************************************************************
+-- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
+-- Carries Current Time as a heartbeat.
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.polling_data_message = {}
 
 -- Size: Polling Data Message
@@ -24934,12 +26403,12 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.polling_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_securitiesa_exture_v2_020.polling_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.polling_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -24948,7 +26417,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.polling_data_message.dissect = fun
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.payload = {}
 
 -- Dispatch: Payload
@@ -25266,7 +26737,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.payload.dissect = function(buffer,
   return offset
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Koscom MDCS Exture Udp Packet
+
 koscom_mdcsrealtime_securitiesa_exture_v2_020.packet = {}
 
 -- Verify required size of Udp packet
@@ -25308,7 +26781,7 @@ function omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.dissector(buffer, pac
   packet.cols.protocol = omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_koscom_mdcsrealtime_securitiesa_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.description, "("..buffer:len().." Bytes)")
   return koscom_mdcsrealtime_securitiesa_exture_v2_020.packet.dissect(buffer, packet, protocol)
 end
 

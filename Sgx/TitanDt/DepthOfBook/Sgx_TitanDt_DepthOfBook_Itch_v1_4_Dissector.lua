@@ -177,6 +177,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -226,7 +240,9 @@ end
 -- Sgx TitanDt DepthOfBook Itch 1.4 Fields
 -----------------------------------------------------------------------
 
--- Available Ask Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
+
 sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price = {}
 
 -- Size: Available Ask Quantity At Equilibrium Price
@@ -247,12 +263,14 @@ sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price.di
   local value = sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Available Bid Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
+
 sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price = {}
 
 -- Size: Available Bid Quantity At Equilibrium Price
@@ -273,12 +291,14 @@ sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price.di
   local value = sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Ask Price
+
 sgx_titandt_depthofbook_itch_v1_4.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -304,12 +324,14 @@ sgx_titandt_depthofbook_itch_v1_4.best_ask_price.dissect = function(buffer, offs
   local value = sgx_titandt_depthofbook_itch_v1_4.best_ask_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Ask Quantity
+
 sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity = {}
 
 -- Size: Best Ask Quantity
@@ -330,12 +352,14 @@ sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_ask_quantity, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Bid Price
+
 sgx_titandt_depthofbook_itch_v1_4.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -361,12 +385,14 @@ sgx_titandt_depthofbook_itch_v1_4.best_bid_price.dissect = function(buffer, offs
   local value = sgx_titandt_depthofbook_itch_v1_4.best_bid_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Bid Quantity
+
 sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity = {}
 
 -- Size: Best Bid Quantity
@@ -387,12 +413,14 @@ sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_bid_quantity, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Groups Combination Order Book executions with constituent trades
+
 sgx_titandt_depthofbook_itch_v1_4.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -413,12 +441,14 @@ sgx_titandt_depthofbook_itch_v1_4.combo_group_id.dissect = function(buffer, offs
   local value = sgx_titandt_depthofbook_itch_v1_4.combo_group_id.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Equilibrium Price
+
 sgx_titandt_depthofbook_itch_v1_4.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -444,12 +474,14 @@ sgx_titandt_depthofbook_itch_v1_4.equilibrium_price.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.equilibrium_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System event code
+
 sgx_titandt_depthofbook_itch_v1_4.event_code = {}
 
 -- Size: Event Code
@@ -475,12 +507,14 @@ sgx_titandt_depthofbook_itch_v1_4.event_code.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.event_code.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.event_code, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The quantity being executed
+
 sgx_titandt_depthofbook_itch_v1_4.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -501,12 +535,14 @@ sgx_titandt_depthofbook_itch_v1_4.executed_quantity.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.executed_quantity.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Financial product of the Order Book
+
 sgx_titandt_depthofbook_itch_v1_4.financial_product = {}
 
 -- Size: Financial Product
@@ -545,12 +581,14 @@ sgx_titandt_depthofbook_itch_v1_4.financial_product.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.financial_product.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.financial_product, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Ratio
+-- ***********************************************************************
+-- Leg 1 Ratio: Leg ratio
+
 sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio = {}
 
 -- Size: Leg 1 Ratio
@@ -571,12 +609,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_ratio, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Side
+-- ***********************************************************************
+-- Leg 1 Side: Leg side
+
 sgx_titandt_depthofbook_itch_v1_4.leg_1_side = {}
 
 -- Size: Leg 1 Side
@@ -602,12 +642,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_side.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_1_side.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_1_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_side, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Symbol
+-- ***********************************************************************
+-- Leg 1 Symbol: Leg Symbol
+
 sgx_titandt_depthofbook_itch_v1_4.leg_1_symbol = {}
 
 -- Size: Leg 1 Symbol
@@ -625,12 +667,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_symbol.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_1_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_symbol, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_1_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Ratio
+-- ***********************************************************************
+-- Leg 2 Ratio: Leg ratio
+
 sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio = {}
 
 -- Size: Leg 2 Ratio
@@ -651,12 +695,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_ratio, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Side
+-- ***********************************************************************
+-- Leg 2 Side: Leg side
+
 sgx_titandt_depthofbook_itch_v1_4.leg_2_side = {}
 
 -- Size: Leg 2 Side
@@ -682,12 +728,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_side.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_2_side.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_2_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_side, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Symbol
+-- ***********************************************************************
+-- Leg 2 Symbol: Leg Symbol
+
 sgx_titandt_depthofbook_itch_v1_4.leg_2_symbol = {}
 
 -- Size: Leg 2 Symbol
@@ -705,12 +753,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_symbol.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_2_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_symbol, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_2_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Ratio
+-- ***********************************************************************
+-- Leg 3 Ratio: Leg ratio
+
 sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio = {}
 
 -- Size: Leg 3 Ratio
@@ -731,12 +781,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_ratio, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Side
+-- ***********************************************************************
+-- Leg 3 Side: Leg side
+
 sgx_titandt_depthofbook_itch_v1_4.leg_3_side = {}
 
 -- Size: Leg 3 Side
@@ -762,12 +814,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_side.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_3_side.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_3_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_side, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 3 Symbol
+-- ***********************************************************************
+-- Leg 3 Symbol: Leg Symbol
+
 sgx_titandt_depthofbook_itch_v1_4.leg_3_symbol = {}
 
 -- Size: Leg 3 Symbol
@@ -785,12 +839,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_symbol.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_3_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_symbol, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_3_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Ratio
+-- ***********************************************************************
+-- Leg 4 Ratio: Leg ratio
+
 sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio = {}
 
 -- Size: Leg 4 Ratio
@@ -811,12 +867,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_ratio, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Side
+-- ***********************************************************************
+-- Leg 4 Side: Leg side
+
 sgx_titandt_depthofbook_itch_v1_4.leg_4_side = {}
 
 -- Size: Leg 4 Side
@@ -842,12 +900,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_side.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.leg_4_side.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_4_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_side, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 4 Symbol
+-- ***********************************************************************
+-- Leg 4 Symbol: Leg Symbol
+
 sgx_titandt_depthofbook_itch_v1_4.leg_4_symbol = {}
 
 -- Size: Leg 4 Symbol
@@ -865,12 +925,14 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_symbol.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.leg_4_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_symbol, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.leg_4_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human readable long name of Instrument series
+
 sgx_titandt_depthofbook_itch_v1_4.long_name = {}
 
 -- Size: Long Name
@@ -888,12 +950,14 @@ sgx_titandt_depthofbook_itch_v1_4.long_name.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.long_name, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Type
+
 sgx_titandt_depthofbook_itch_v1_4.lot_type = {}
 
 -- Size: Lot Type
@@ -918,12 +982,14 @@ sgx_titandt_depthofbook_itch_v1_4.lot_type.dissect = function(buffer, offset, pa
   local value = sgx_titandt_depthofbook_itch_v1_4.lot_type.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.lot_type, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned by the system to each match executed
+
 sgx_titandt_depthofbook_itch_v1_4.match_id = {}
 
 -- Size: Match Id
@@ -944,12 +1010,14 @@ sgx_titandt_depthofbook_itch_v1_4.match_id.dissect = function(buffer, offset, pa
   local value = sgx_titandt_depthofbook_itch_v1_4.match_id.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.match_id, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 sgx_titandt_depthofbook_itch_v1_4.message_count = {}
 
 -- Size: Message Count
@@ -970,12 +1038,14 @@ sgx_titandt_depthofbook_itch_v1_4.message_count.dissect = function(buffer, offse
   local value = sgx_titandt_depthofbook_itch_v1_4.message_count.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_count, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 sgx_titandt_depthofbook_itch_v1_4.message_length = {}
 
 -- Size: Message Length
@@ -996,12 +1066,14 @@ sgx_titandt_depthofbook_itch_v1_4.message_length.dissect = function(buffer, offs
   local value = sgx_titandt_depthofbook_itch_v1_4.message_length.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_length, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 sgx_titandt_depthofbook_itch_v1_4.message_type = {}
 
 -- Size: Message Type
@@ -1038,12 +1110,14 @@ sgx_titandt_depthofbook_itch_v1_4.message_type.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.message_type.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp
+
 sgx_titandt_depthofbook_itch_v1_4.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1064,12 +1138,14 @@ sgx_titandt_depthofbook_itch_v1_4.nanoseconds.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.nanoseconds.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Book Position
+-- ***********************************************************************
+-- New Order Book Position: New Rank within Order Book
+
 sgx_titandt_depthofbook_itch_v1_4.new_order_book_position = {}
 
 -- Size: New Order Book Position
@@ -1090,12 +1166,14 @@ sgx_titandt_depthofbook_itch_v1_4.new_order_book_position.dissect = function(buf
   local value = sgx_titandt_depthofbook_itch_v1_4.new_order_book_position.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.new_order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.new_order_book_position, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.new_order_book_position, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Value
+
 sgx_titandt_depthofbook_itch_v1_4.nominal_value = {}
 
 -- Size: Nominal Value
@@ -1116,12 +1194,14 @@ sgx_titandt_depthofbook_itch_v1_4.nominal_value.dissect = function(buffer, offse
   local value = sgx_titandt_depthofbook_itch_v1_4.nominal_value.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Decimals In Nominal Value
+
 sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
@@ -1142,12 +1222,14 @@ sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value.dissect = 
   local value = sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.number_of_decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.number_of_decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Decimals In Price
+-- ***********************************************************************
+-- Number Of Decimals In Price: Number of decimals used in price for this Order Book
+
 sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price = {}
 
 -- Size: Number Of Decimals In Price
@@ -1168,12 +1250,14 @@ sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price.dissect = function
   local value = sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.number_of_decimals_in_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.number_of_decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred At Cross
+-- ***********************************************************************
+-- Occurred At Cross: Whether the trade occurred at the cross
+
 sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
@@ -1199,12 +1283,14 @@ sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross.dissect = function(buffer, o
   local value = sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.occurred_at_cross, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.occurred_at_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Primary identifier of an Order Book
+
 sgx_titandt_depthofbook_itch_v1_4.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1225,12 +1311,14 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_id.dissect = function(buffer, offse
   local value = sgx_titandt_depthofbook_itch_v1_4.order_book_id.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Position
+-- ***********************************************************************
+-- Order Book Position: Rank within the Order Book
+
 sgx_titandt_depthofbook_itch_v1_4.order_book_position = {}
 
 -- Size: Order Book Position
@@ -1251,12 +1339,14 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_position.dissect = function(buffer,
   local value = sgx_titandt_depthofbook_itch_v1_4.order_book_position.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_position, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_position, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the new order
+
 sgx_titandt_depthofbook_itch_v1_4.order_id = {}
 
 -- Size: Order Id
@@ -1277,12 +1367,14 @@ sgx_titandt_depthofbook_itch_v1_4.order_id.dissect = function(buffer, offset, pa
   local value = sgx_titandt_depthofbook_itch_v1_4.order_id.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order
+
 sgx_titandt_depthofbook_itch_v1_4.price = {}
 
 -- Size: Price
@@ -1308,12 +1400,14 @@ sgx_titandt_depthofbook_itch_v1_4.price.dissect = function(buffer, offset, packe
   local value = sgx_titandt_depthofbook_itch_v1_4.price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry
+
 sgx_titandt_depthofbook_itch_v1_4.price_from = {}
 
 -- Size: Price From
@@ -1339,12 +1433,14 @@ sgx_titandt_depthofbook_itch_v1_4.price_from.dissect = function(buffer, offset, 
   local value = sgx_titandt_depthofbook_itch_v1_4.price_from.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.price_from, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry
+
 sgx_titandt_depthofbook_itch_v1_4.price_to = {}
 
 -- Size: Price To
@@ -1370,12 +1466,14 @@ sgx_titandt_depthofbook_itch_v1_4.price_to.dissect = function(buffer, offset, pa
   local value = sgx_titandt_depthofbook_itch_v1_4.price_to.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.price_to, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Whether the trade should be included in trade tickers
+
 sgx_titandt_depthofbook_itch_v1_4.printable = {}
 
 -- Size: Printable
@@ -1401,12 +1499,14 @@ sgx_titandt_depthofbook_itch_v1_4.printable.dissect = function(buffer, offset, p
   local value = sgx_titandt_depthofbook_itch_v1_4.printable.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.printable, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The visible quantity of the order
+
 sgx_titandt_depthofbook_itch_v1_4.quantity = {}
 
 -- Size: Quantity
@@ -1427,12 +1527,14 @@ sgx_titandt_depthofbook_itch_v1_4.quantity.dissect = function(buffer, offset, pa
   local value = sgx_titandt_depthofbook_itch_v1_4.quantity.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.quantity, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1453,12 +1555,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_12.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_12.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 A
+-- ***********************************************************************
+-- Reserved 4 A: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_a = {}
 
 -- Size: Reserved 4 A
@@ -1479,12 +1583,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_a.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_4_a.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_4_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_a, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 B
+-- ***********************************************************************
+-- Reserved 4 B: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_b = {}
 
 -- Size: Reserved 4 B
@@ -1505,12 +1611,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_b.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_4_b.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_4_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_b, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4 C
+-- ***********************************************************************
+-- Reserved 4 C: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_c = {}
 
 -- Size: Reserved 4 C
@@ -1531,12 +1639,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_c.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_4_c.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_4_c.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_c, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_4_c, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7 A
+-- ***********************************************************************
+-- Reserved 7 A: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_7_a = {}
 
 -- Size: Reserved 7 A
@@ -1557,12 +1667,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_7_a.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_7_a.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_7_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_7_a, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_7_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7 B
+-- ***********************************************************************
+-- Reserved 7 B: Reserved
+
 sgx_titandt_depthofbook_itch_v1_4.reserved_7_b = {}
 
 -- Size: Reserved 7 B
@@ -1583,12 +1695,14 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_7_b.dissect = function(buffer, offset
   local value = sgx_titandt_depthofbook_itch_v1_4.reserved_7_b.parse(range):tohex(false, " ")
   local display = sgx_titandt_depthofbook_itch_v1_4.reserved_7_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_7_b, range, range:raw(), display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_7_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix time
+
 sgx_titandt_depthofbook_itch_v1_4.second = {}
 
 -- Size: Second
@@ -1605,8 +1719,8 @@ sgx_titandt_depthofbook_itch_v1_4.second.generated = function(value, range, pack
   -- The preference picks the field declared in its time base
   local field = omi_sgx_titandt_depthofbook_itch_v1_4.fields.second
   if sgx_titandt_depthofbook_itch_v1_4.timestamp_format == 3 then field = omi_sgx_titandt_depthofbook_itch_v1_4.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1621,12 +1735,14 @@ sgx_titandt_depthofbook_itch_v1_4.second.dissect = function(buffer, offset, pack
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 sgx_titandt_depthofbook_itch_v1_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1647,12 +1763,14 @@ sgx_titandt_depthofbook_itch_v1_4.sequence_number.dissect = function(buffer, off
   local value = sgx_titandt_depthofbook_itch_v1_4.sequence_number.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 sgx_titandt_depthofbook_itch_v1_4.session = {}
 
 -- Size: Session
@@ -1686,12 +1804,14 @@ sgx_titandt_depthofbook_itch_v1_4.session.dissect = function(buffer, offset, pac
 
   local display = sgx_titandt_depthofbook_itch_v1_4.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.session, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The type of order being added
+
 sgx_titandt_depthofbook_itch_v1_4.side = {}
 
 -- Size: Side
@@ -1717,12 +1837,14 @@ sgx_titandt_depthofbook_itch_v1_4.side.dissect = function(buffer, offset, packet
   local value = sgx_titandt_depthofbook_itch_v1_4.side.parse(range, ENC_ISO_8859_1)
   local display = sgx_titandt_depthofbook_itch_v1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.side, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order Book State
+
 sgx_titandt_depthofbook_itch_v1_4.state_name = {}
 
 -- Size: State Name
@@ -1740,12 +1862,14 @@ sgx_titandt_depthofbook_itch_v1_4.state_name.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.state_name, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument short name
+
 sgx_titandt_depthofbook_itch_v1_4.symbol = {}
 
 -- Size: Symbol
@@ -1763,12 +1887,14 @@ sgx_titandt_depthofbook_itch_v1_4.symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the given price range
+
 sgx_titandt_depthofbook_itch_v1_4.tick_size = {}
 
 -- Size: Tick Size
@@ -1789,12 +1915,14 @@ sgx_titandt_depthofbook_itch_v1_4.tick_size.dissect = function(buffer, offset, p
   local value = sgx_titandt_depthofbook_itch_v1_4.tick_size.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.tick_size, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Price
+
 sgx_titandt_depthofbook_itch_v1_4.trade_price = {}
 
 -- Size: Trade Price
@@ -1820,12 +1948,14 @@ sgx_titandt_depthofbook_itch_v1_4.trade_price.dissect = function(buffer, offset,
   local value = sgx_titandt_depthofbook_itch_v1_4.trade_price.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.trade_price, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 sgx_titandt_depthofbook_itch_v1_4.trading_currency = {}
 
 -- Size: Trading Currency
@@ -1843,12 +1973,14 @@ sgx_titandt_depthofbook_itch_v1_4.trading_currency.dissect = function(buffer, of
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = sgx_titandt_depthofbook_itch_v1_4.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 sgx_titandt_depthofbook_itch_v1_4.timestamp = {}
 
 -- Translate: Timestamp
@@ -1873,12 +2005,12 @@ sgx_titandt_depthofbook_itch_v1_4.timestamp.composite = function(buffer, offset,
   local nanoseconds = range:uint()
   local value = sgx_titandt_depthofbook_itch_v1_4.timestamp.translate(nanoseconds, stored_second)
   local display = sgx_titandt_depthofbook_itch_v1_4.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.timestamp, range, value, display)
 
   sgx_titandt_depthofbook_itch_v1_4.second.generated(stored_second, range, packet, parent)
 
   display = sgx_titandt_depthofbook_itch_v1_4.nanoseconds.display(nanoseconds)
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1901,7 +2033,9 @@ end
 -- Dissect Sgx TitanDt DepthOfBook Itch 1.4
 -----------------------------------------------------------------------
 
--- Equilibrium Price Update Message
+-- ***********************************************************************
+-- Equilibrium Price Update Message: Provides the changes in equilibrium price during auctions
+
 sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message = {}
 
 -- Size: Equilibrium Price Update Message
@@ -1959,12 +2093,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.equilibrium_price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.equilibrium_price_update_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1973,7 +2107,9 @@ sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message.dissect = fun
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Provides execution details for match events involving non displayable order types
+
 sgx_titandt_depthofbook_itch_v1_4.trade_message = {}
 
 -- Size: Trade Message
@@ -2047,12 +2183,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.trade_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2061,7 +2197,9 @@ sgx_titandt_depthofbook_itch_v1_4.trade_message.dissect = function(buffer, offse
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Sent whenever an order on the book is being deleted
+
 sgx_titandt_depthofbook_itch_v1_4.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2099,12 +2237,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_delete_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2113,7 +2251,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_delete_message.dissect = function(buffer
   end
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Additional order attributes
+
 sgx_titandt_depthofbook_itch_v1_4.order_attributes = {}
 
 -- Size: Order Attributes
@@ -2138,13 +2278,13 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_attributes.bits = function(range, value, packet, parent)
 
   -- Reserved Bits 1 To 13: 13 Bit
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_bits_1_to_13, range, value)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_bits_1_to_13, range, value)
 
   -- Bait Implied Order: 1 Bit
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.bait_implied_order, range, value)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.bait_implied_order, range, value)
 
   -- Reserved Bits 15 To 16: 2 Bit
-  parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_bits_15_to_16, range, value)
+  tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.reserved_bits_15_to_16, range, value)
 end
 
 -- Dissect: Order Attributes
@@ -2153,7 +2293,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_attributes.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = sgx_titandt_depthofbook_itch_v1_4.order_attributes.parse(range)
   local display = sgx_titandt_depthofbook_itch_v1_4.order_attributes.display(range, value, packet, parent)
-  local element = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_attributes, range, display)
+  local element = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_attributes, range, display)
 
   if show.structs then
     sgx_titandt_depthofbook_itch_v1_4.order_attributes.bits(range, value, packet, element)
@@ -2162,7 +2302,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_attributes.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: Sent whenever an order on the book has been replaced
+
 sgx_titandt_depthofbook_itch_v1_4.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2216,12 +2358,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_replace_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2230,7 +2372,10 @@ sgx_titandt_depthofbook_itch_v1_4.order_replace_message.dissect = function(buffe
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: Sent when an order executes at a price different than the
+-- initial display price
+
 sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2308,12 +2453,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2322,7 +2467,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message.dissect = fu
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent whenever an order on the book is executed in whole or in part
+
 sgx_titandt_depthofbook_itch_v1_4.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2388,12 +2535,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_executed_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2402,7 +2549,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_executed_message.dissect = function(buff
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: A new order has been accepted and added to the displayable book
+
 sgx_titandt_depthofbook_itch_v1_4.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2460,12 +2609,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.add_order_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2474,7 +2623,9 @@ sgx_titandt_depthofbook_itch_v1_4.add_order_message.dissect = function(buffer, o
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: Relays information on state changes
+
 sgx_titandt_depthofbook_itch_v1_4.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -2508,12 +2659,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_state_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2522,7 +2673,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_state_message.dissect = function(bu
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signals a market or data feed handler event
+
 sgx_titandt_depthofbook_itch_v1_4.system_event_message = {}
 
 -- Size: System Event Message
@@ -2552,12 +2705,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.system_event_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2566,7 +2719,9 @@ sgx_titandt_depthofbook_itch_v1_4.system_event_message.dissect = function(buffer
   end
 end
 
--- Tick Size Table Entry Message
+-- ***********************************************************************
+-- Tick Size Table Entry Message: Contains information on a tick size for a price range
+
 sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message = {}
 
 -- Size: Tick Size Table Entry Message
@@ -2608,12 +2763,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.tick_size_table_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.tick_size_table_entry_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2622,7 +2777,10 @@ sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message.dissect = functi
   end
 end
 
--- Combination Order Book Directory Message
+-- ***********************************************************************
+-- Combination Order Book Directory Message: Specialized directory message used when Combination
+-- Order Books are traded
+
 sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message = {}
 
 -- Size: Combination Order Book Directory Message
@@ -2760,12 +2918,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.combination_order_book_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.combination_order_book_directory_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2774,7 +2932,10 @@ sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message.disse
   end
 end
 
--- Order Book Directory Message
+-- ***********************************************************************
+-- Order Book Directory Message: Disseminated at the start of each trading day for all active
+-- instruments
+
 sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message = {}
 
 -- Size: Order Book Directory Message
@@ -2864,12 +3025,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.order_book_directory_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2878,7 +3039,9 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message.dissect = functio
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Sent every second for which at least one Itch message is generated
+
 sgx_titandt_depthofbook_itch_v1_4.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2911,12 +3074,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.seconds_message, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2925,7 +3088,9 @@ sgx_titandt_depthofbook_itch_v1_4.seconds_message.dissect = function(buffer, off
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 sgx_titandt_depthofbook_itch_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -2955,7 +3120,9 @@ sgx_titandt_depthofbook_itch_v1_4.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 sgx_titandt_depthofbook_itch_v1_4.message_header = {}
 
 -- Size: Message Header
@@ -2985,12 +3152,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_header, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2999,7 +3166,9 @@ sgx_titandt_depthofbook_itch_v1_4.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 sgx_titandt_depthofbook_itch_v1_4.message = {}
 
 -- Read runtime size of: Message
@@ -3023,14 +3192,14 @@ sgx_titandt_depthofbook_itch_v1_4.message.fields = function(buffer, offset, pack
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and sgx_titandt_depthofbook_itch_v1_4.packet_sequence ~= nil then
-    local sequence = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_sequence_number, UInt64.new(sgx_titandt_depthofbook_itch_v1_4.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message_sequence_number, UInt64.new(sgx_titandt_depthofbook_itch_v1_4.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3052,11 +3221,11 @@ sgx_titandt_depthofbook_itch_v1_4.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.message, buffer(offset, 0))
     local current = sgx_titandt_depthofbook_itch_v1_4.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = sgx_titandt_depthofbook_itch_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3067,7 +3236,9 @@ sgx_titandt_depthofbook_itch_v1_4.message.dissect = function(buffer, offset, pac
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 sgx_titandt_depthofbook_itch_v1_4.end_of_session = {}
 
 -- Display: End Of Session
@@ -3084,7 +3255,9 @@ sgx_titandt_depthofbook_itch_v1_4.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 sgx_titandt_depthofbook_itch_v1_4.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3101,7 +3274,9 @@ sgx_titandt_depthofbook_itch_v1_4.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 sgx_titandt_depthofbook_itch_v1_4.messages = {}
 
 -- Dispatch: Messages
@@ -3131,7 +3306,9 @@ sgx_titandt_depthofbook_itch_v1_4.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 sgx_titandt_depthofbook_itch_v1_4.packet_header = {}
 
 -- Size: Packet Header
@@ -3168,12 +3345,12 @@ end
 sgx_titandt_depthofbook_itch_v1_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4.fields.packet_header, buffer(offset, 0))
     local index = sgx_titandt_depthofbook_itch_v1_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sgx_titandt_depthofbook_itch_v1_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3182,7 +3359,9 @@ sgx_titandt_depthofbook_itch_v1_4.packet_header.dissect = function(buffer, offse
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 sgx_titandt_depthofbook_itch_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -3232,7 +3411,7 @@ function omi_sgx_titandt_depthofbook_itch_v1_4.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_sgx_titandt_depthofbook_itch_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_sgx_titandt_depthofbook_itch_v1_4, buffer(), omi_sgx_titandt_depthofbook_itch_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_sgx_titandt_depthofbook_itch_v1_4, buffer(), omi_sgx_titandt_depthofbook_itch_v1_4.description, "("..buffer:len().." Bytes)")
   return sgx_titandt_depthofbook_itch_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

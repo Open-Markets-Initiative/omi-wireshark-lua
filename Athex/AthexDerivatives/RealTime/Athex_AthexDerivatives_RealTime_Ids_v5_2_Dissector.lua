@@ -200,6 +200,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -282,7 +296,9 @@ end
 -- Athex AthexDerivatives RealTime Ids 5.2 Fields
 -----------------------------------------------------------------------
 
--- Accrued Interest
+-- ***********************************************************************
+-- Accrued Interest: For bonds
+
 athex_athexderivatives_realtime_ids_v5_2.accrued_interest = {}
 
 -- Size: Accrued Interest
@@ -308,13 +324,13 @@ athex_athexderivatives_realtime_ids_v5_2.accrued_interest.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Accrued Interest is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -322,12 +338,14 @@ athex_athexderivatives_realtime_ids_v5_2.accrued_interest.dissect = function(buf
 
   local display = athex_athexderivatives_realtime_ids_v5_2.accrued_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.accrued_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders
+-- ***********************************************************************
+-- Ask Orders: The number of orders composing the current ask level
+
 athex_athexderivatives_realtime_ids_v5_2.ask_orders = {}
 
 -- Size: Ask Orders
@@ -347,25 +365,27 @@ athex_athexderivatives_realtime_ids_v5_2.ask_orders.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Ask Orders is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.ask_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The best Ask price
+
 athex_athexderivatives_realtime_ids_v5_2.ask_price = {}
 
 -- Size: Ask Price
@@ -391,13 +411,13 @@ athex_athexderivatives_realtime_ids_v5_2.ask_price.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -405,12 +425,14 @@ athex_athexderivatives_realtime_ids_v5_2.ask_price.dissect = function(buffer, of
 
   local display = athex_athexderivatives_realtime_ids_v5_2.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: The best Ask volume
+
 athex_athexderivatives_realtime_ids_v5_2.ask_size = {}
 
 -- Size: Ask Size
@@ -436,13 +458,13 @@ athex_athexderivatives_realtime_ids_v5_2.ask_size.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -450,12 +472,14 @@ athex_athexderivatives_realtime_ids_v5_2.ask_size.dissect = function(buffer, off
 
   local display = athex_athexderivatives_realtime_ids_v5_2.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders
+-- ***********************************************************************
+-- Bid Orders: The number of orders composing the current bid level
+
 athex_athexderivatives_realtime_ids_v5_2.bid_orders = {}
 
 -- Size: Bid Orders
@@ -475,25 +499,27 @@ athex_athexderivatives_realtime_ids_v5_2.bid_orders.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Bid Orders is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.bid_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The best Bid price
+
 athex_athexderivatives_realtime_ids_v5_2.bid_price = {}
 
 -- Size: Bid Price
@@ -519,13 +545,13 @@ athex_athexderivatives_realtime_ids_v5_2.bid_price.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -533,12 +559,14 @@ athex_athexderivatives_realtime_ids_v5_2.bid_price.dissect = function(buffer, of
 
   local display = athex_athexderivatives_realtime_ids_v5_2.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: The best Bid volume
+
 athex_athexderivatives_realtime_ids_v5_2.bid_size = {}
 
 -- Size: Bid Size
@@ -564,13 +592,13 @@ athex_athexderivatives_realtime_ids_v5_2.bid_size.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -578,12 +606,14 @@ athex_athexderivatives_realtime_ids_v5_2.bid_size.dissect = function(buffer, off
 
   local display = athex_athexderivatives_realtime_ids_v5_2.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Board Id
+-- ***********************************************************************
+-- Board Id: The trading board under which the instrument is being traded
+
 athex_athexderivatives_realtime_ids_v5_2.board_id = {}
 
 -- Size: Board Id
@@ -612,12 +642,15 @@ athex_athexderivatives_realtime_ids_v5_2.board_id.dissect = function(buffer, off
   local value = athex_athexderivatives_realtime_ids_v5_2.board_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.board_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.board_id, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.board_id, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Algo Flag
+-- ***********************************************************************
+-- Buy Algo Flag: Algorithmic transaction flag of the buy side. Y is flag on and any other value is
+-- flag off
+
 athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag = {}
 
 -- Size: Buy Algo Flag
@@ -642,12 +675,14 @@ athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.dissect = function(buffer
   local value = athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_algo_flag, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_algo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Date
+-- ***********************************************************************
+-- Buy Order Date: The date the buy side order was entered into the trading system
+
 athex_athexderivatives_realtime_ids_v5_2.buy_order_date = {}
 
 -- Size: Buy Order Date
@@ -669,12 +704,14 @@ athex_athexderivatives_realtime_ids_v5_2.buy_order_date.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_date, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_date, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Number
+-- ***********************************************************************
+-- Buy Order Number: The sequence number of the buy side order being matched
+
 athex_athexderivatives_realtime_ids_v5_2.buy_order_number = {}
 
 -- Size: Buy Order Number
@@ -694,25 +731,27 @@ athex_athexderivatives_realtime_ids_v5_2.buy_order_number.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Buy Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Type
+-- ***********************************************************************
+-- Buy Order Type: The type of the buy side order
+
 athex_athexderivatives_realtime_ids_v5_2.buy_order_type = {}
 
 -- Size: Buy Order Type
@@ -739,12 +778,14 @@ athex_athexderivatives_realtime_ids_v5_2.buy_order_type.dissect = function(buffe
   local value = athex_athexderivatives_realtime_ids_v5_2.buy_order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Trade Price
+-- ***********************************************************************
+-- Cancelled Trade Price: The price of the cancelled trade
+
 athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_price = {}
 
 -- Size: Cancelled Trade Price
@@ -770,13 +811,13 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_price.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Cancelled Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -784,12 +825,14 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_price.dissect = functio
 
   local display = athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Volume
+-- ***********************************************************************
+-- Cancelled Volume: The volume of the cancelled trade
+
 athex_athexderivatives_realtime_ids_v5_2.cancelled_volume = {}
 
 -- Size: Cancelled Volume
@@ -815,13 +858,13 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_volume.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Cancelled Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -829,12 +872,14 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_volume.dissect = function(buf
 
   local display = athex_athexderivatives_realtime_ids_v5_2.cancelled_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ceiling Price
+-- ***********************************************************************
+-- Ceiling Price: The Instrument's ceiling price
+
 athex_athexderivatives_realtime_ids_v5_2.ceiling_price = {}
 
 -- Size: Ceiling Price
@@ -860,13 +905,13 @@ athex_athexderivatives_realtime_ids_v5_2.ceiling_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Ceiling Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -874,12 +919,14 @@ athex_athexderivatives_realtime_ids_v5_2.ceiling_price.dissect = function(buffer
 
   local display = athex_athexderivatives_realtime_ids_v5_2.ceiling_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ceiling_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing
+-- ***********************************************************************
+-- Closing: The Instrument's closing price, as Oasis calculated it
+
 athex_athexderivatives_realtime_ids_v5_2.closing = {}
 
 -- Size: Closing
@@ -905,13 +952,13 @@ athex_athexderivatives_realtime_ids_v5_2.closing.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, "Closing: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, "Closing: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, "Closing: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, "Closing: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Closing is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -919,12 +966,14 @@ athex_athexderivatives_realtime_ids_v5_2.closing.dissect = function(buffer, offs
 
   local display = athex_athexderivatives_realtime_ids_v5_2.closing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: The Instrument's closing price
+
 athex_athexderivatives_realtime_ids_v5_2.closing_price = {}
 
 -- Size: Closing Price
@@ -950,13 +999,13 @@ athex_athexderivatives_realtime_ids_v5_2.closing_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -964,12 +1013,14 @@ athex_athexderivatives_realtime_ids_v5_2.closing_price.dissect = function(buffer
 
   local display = athex_athexderivatives_realtime_ids_v5_2.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Condition Volume
+-- ***********************************************************************
+-- Condition Volume: The volume pertinent to a special condition of type M or O
+
 athex_athexderivatives_realtime_ids_v5_2.condition_volume = {}
 
 -- Size: Condition Volume
@@ -995,13 +1046,13 @@ athex_athexderivatives_realtime_ids_v5_2.condition_volume.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Condition Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1009,12 +1060,14 @@ athex_athexderivatives_realtime_ids_v5_2.condition_volume.dissect = function(buf
 
   local display = athex_athexderivatives_realtime_ids_v5_2.condition_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.condition_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Dupl Flag
+-- ***********************************************************************
+-- Dupl Flag: Duplicative Trade reports flag. Y is flag on and any other value is flag off
+
 athex_athexderivatives_realtime_ids_v5_2.dupl_flag = {}
 
 -- Size: Dupl Flag
@@ -1039,12 +1092,14 @@ athex_athexderivatives_realtime_ids_v5_2.dupl_flag.dissect = function(buffer, of
   local value = athex_athexderivatives_realtime_ids_v5_2.dupl_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.dupl_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.dupl_flag, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.dupl_flag, range, value, display)
 
   return offset + length, value
 end
 
--- English Notification Text
+-- ***********************************************************************
+-- English Notification Text: The notification Text written in the English language
+
 athex_athexderivatives_realtime_ids_v5_2.english_notification_text = {}
 
 -- Display: English Notification Text
@@ -1058,12 +1113,14 @@ athex_athexderivatives_realtime_ids_v5_2.english_notification_text.dissect = fun
   local value = range:string()
   local display = athex_athexderivatives_realtime_ids_v5_2.english_notification_text.display(value, packet, parent, size)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.english_notification_text, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.english_notification_text, range, value, display)
 
   return offset + size, value
 end
 
--- Etx
+-- ***********************************************************************
+-- Etx: Signals the end of the packet's text
+
 athex_athexderivatives_realtime_ids_v5_2.etx = {}
 
 -- Size: Etx
@@ -1088,12 +1145,14 @@ athex_athexderivatives_realtime_ids_v5_2.etx.dissect = function(buffer, offset, 
   local value = athex_athexderivatives_realtime_ids_v5_2.etx.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.etx, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.etx, range, value, display)
 
   return offset + length, value
 end
 
--- Floor Price
+-- ***********************************************************************
+-- Floor Price: The Instrument's floor price
+
 athex_athexderivatives_realtime_ids_v5_2.floor_price = {}
 
 -- Size: Floor Price
@@ -1119,13 +1178,13 @@ athex_athexderivatives_realtime_ids_v5_2.floor_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Floor Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1133,12 +1192,15 @@ athex_athexderivatives_realtime_ids_v5_2.floor_price.dissect = function(buffer, 
 
   local display = athex_athexderivatives_realtime_ids_v5_2.floor_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.floor_price, range, value, display)
 
   return offset + length, value
 end
 
--- Free Text
+-- ***********************************************************************
+-- Free Text: The actual message, of any size between one and four hundred characters, written in
+-- English
+
 athex_athexderivatives_realtime_ids_v5_2.free_text = {}
 
 -- Display: Free Text
@@ -1152,12 +1214,14 @@ athex_athexderivatives_realtime_ids_v5_2.free_text.dissect = function(buffer, of
   local value = range:string()
   local display = athex_athexderivatives_realtime_ids_v5_2.free_text.display(value, packet, parent, size)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.free_text, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.free_text, range, value, display)
 
   return offset + size, value
 end
 
--- Halt Suspend Reason
+-- ***********************************************************************
+-- Halt Suspend Reason: The Reason for Halting or Suspending the Instrument
+
 athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason = {}
 
 -- Size: Halt Suspend Reason
@@ -1188,12 +1252,14 @@ athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.dissect = function(
   local value = athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.halt_suspend_reason, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.halt_suspend_reason, range, value, display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: The highest price with which the given Instrument was traded, during the trading day
+
 athex_athexderivatives_realtime_ids_v5_2.high = {}
 
 -- Size: High
@@ -1219,13 +1285,13 @@ athex_athexderivatives_realtime_ids_v5_2.high.dissect = function(buffer, offset,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, "High: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, "High: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, "High: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, "High: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "High is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1233,12 +1299,14 @@ athex_athexderivatives_realtime_ids_v5_2.high.dissect = function(buffer, offset,
 
   local display = athex_athexderivatives_realtime_ids_v5_2.high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- Index Price
+-- ***********************************************************************
+-- Index Price: The calculated value of the Index
+
 athex_athexderivatives_realtime_ids_v5_2.index_price = {}
 
 -- Size: Index Price
@@ -1264,13 +1332,13 @@ athex_athexderivatives_realtime_ids_v5_2.index_price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Index Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1278,12 +1346,14 @@ athex_athexderivatives_realtime_ids_v5_2.index_price.dissect = function(buffer, 
 
   local display = athex_athexderivatives_realtime_ids_v5_2.index_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Status
+-- ***********************************************************************
+-- Instrument Status: The Instrument's status
+
 athex_athexderivatives_realtime_ids_v5_2.instrument_status = {}
 
 -- Size: Instrument Status
@@ -1311,12 +1381,14 @@ athex_athexderivatives_realtime_ids_v5_2.instrument_status.dissect = function(bu
   local value = athex_athexderivatives_realtime_ids_v5_2.instrument_status.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.instrument_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_status, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_status, range, value, display)
 
   return offset + length, value
 end
 
--- Last
+-- ***********************************************************************
+-- Last: The last price with which the given Instrument was traded, during the trading day
+
 athex_athexderivatives_realtime_ids_v5_2.last = {}
 
 -- Size: Last
@@ -1342,13 +1414,13 @@ athex_athexderivatives_realtime_ids_v5_2.last.dissect = function(buffer, offset,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, "Last: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, "Last: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, "Last: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, "Last: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Last is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1356,12 +1428,14 @@ athex_athexderivatives_realtime_ids_v5_2.last.dissect = function(buffer, offset,
 
   local display = athex_athexderivatives_realtime_ids_v5_2.last.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.last, range, value, display)
 
   return offset + length, value
 end
 
--- Last Order Update Date
+-- ***********************************************************************
+-- Last Order Update Date: The date of the last order update or modification
+
 athex_athexderivatives_realtime_ids_v5_2.last_order_update_date = {}
 
 -- Size: Last Order Update Date
@@ -1383,12 +1457,14 @@ athex_athexderivatives_realtime_ids_v5_2.last_order_update_date.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.last_order_update_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.last_order_update_date, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.last_order_update_date, range, value, display)
 
   return offset + length, value
 end
 
--- Local Notification Text
+-- ***********************************************************************
+-- Local Notification Text: The notification Text written in the Local language
+
 athex_athexderivatives_realtime_ids_v5_2.local_notification_text = {}
 
 -- Display: Local Notification Text
@@ -1402,12 +1478,14 @@ athex_athexderivatives_realtime_ids_v5_2.local_notification_text.dissect = funct
   local value = range:string()
   local display = athex_athexderivatives_realtime_ids_v5_2.local_notification_text.display(value, packet, parent, size)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.local_notification_text, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.local_notification_text, range, value, display)
 
   return offset + size, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: The lowest price with which the given Instrument was traded, during the trading day
+
 athex_athexderivatives_realtime_ids_v5_2.low = {}
 
 -- Size: Low
@@ -1433,13 +1511,13 @@ athex_athexderivatives_realtime_ids_v5_2.low.dissect = function(buffer, offset, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, "Low: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, "Low: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, "Low: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, "Low: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Low is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1447,12 +1525,15 @@ athex_athexderivatives_realtime_ids_v5_2.low.dissect = function(buffer, offset, 
 
   local display = athex_athexderivatives_realtime_ids_v5_2.low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Lrc
+-- ***********************************************************************
+-- Lrc: Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all
+-- message bytes from the header up to and including the Etx
+
 athex_athexderivatives_realtime_ids_v5_2.lrc = {}
 
 -- Size: Lrc
@@ -1473,12 +1554,14 @@ athex_athexderivatives_realtime_ids_v5_2.lrc.dissect = function(buffer, offset, 
   local value = athex_athexderivatives_realtime_ids_v5_2.lrc.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.lrc, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.lrc, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: The Market's ID
+
 athex_athexderivatives_realtime_ids_v5_2.market_id = {}
 
 -- Size: Market Id
@@ -1499,12 +1582,14 @@ athex_athexderivatives_realtime_ids_v5_2.market_id.dissect = function(buffer, of
   local value = athex_athexderivatives_realtime_ids_v5_2.market_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_id, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status
+-- ***********************************************************************
+-- Market Status: The Market status
+
 athex_athexderivatives_realtime_ids_v5_2.market_status = {}
 
 -- Size: Market Status
@@ -1535,12 +1620,14 @@ athex_athexderivatives_realtime_ids_v5_2.market_status.dissect = function(buffer
   local value = athex_athexderivatives_realtime_ids_v5_2.market_status.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_status, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Volume
+-- ***********************************************************************
+-- Matched Volume: The portion of the order's Volume that has been matched thus far
+
 athex_athexderivatives_realtime_ids_v5_2.matched_volume = {}
 
 -- Size: Matched Volume
@@ -1566,13 +1653,13 @@ athex_athexderivatives_realtime_ids_v5_2.matched_volume.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Matched Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1580,12 +1667,15 @@ athex_athexderivatives_realtime_ids_v5_2.matched_volume.dissect = function(buffe
 
   local display = athex_athexderivatives_realtime_ids_v5_2.matched_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.matched_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category
+-- ***********************************************************************
+-- Message Category: Identifies the category of the transmitted message, and selects the Message
+-- Text that follows the header
+
 athex_athexderivatives_realtime_ids_v5_2.message_category = {}
 
 -- Size: Message Category
@@ -1623,12 +1713,18 @@ athex_athexderivatives_realtime_ids_v5_2.message_category.dissect = function(buf
   local value = athex_athexderivatives_realtime_ids_v5_2.message_category.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_category, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Sequence number of the packet. The first message sent has a sequence
+-- number of zero and every message thereafter increments it by one, except a Line Verification
+-- control message, which repeats the number of the last message sent. A vendor asks the Ids to
+-- retransmit by naming the first and last sequence numbers to send, and a retransmitted packet
+-- carries its original number
+
 athex_athexderivatives_realtime_ids_v5_2.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -1648,25 +1744,29 @@ athex_athexderivatives_realtime_ids_v5_2.message_sequence_number.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Subcategory
+-- ***********************************************************************
+-- Message Subcategory: Identifies the financial product whose information is conveyed and imposes a
+-- second level of categorization upon it. The Ids sends one space when the packet's category is not
+-- directly related to a specific financial product
+
 athex_athexderivatives_realtime_ids_v5_2.message_subcategory = {}
 
 -- Size: Message Subcategory
@@ -1721,12 +1821,14 @@ athex_athexderivatives_realtime_ids_v5_2.message_subcategory.dissect = function(
   local value = athex_athexderivatives_realtime_ids_v5_2.message_subcategory.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_subcategory.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_subcategory, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_subcategory, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The Category's type
+
 athex_athexderivatives_realtime_ids_v5_2.message_type = {}
 
 -- Size: Message Type
@@ -1754,12 +1856,14 @@ athex_athexderivatives_realtime_ids_v5_2.message_type.dissect = function(buffer,
   local value = athex_athexderivatives_realtime_ids_v5_2.message_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Headline In English
+-- ***********************************************************************
+-- Notification Headline In English: The headline of the notification in the English language
+
 athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_english = {}
 
 -- Size: Notification Headline In English
@@ -1777,12 +1881,14 @@ athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_english.dissec
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_english.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.notification_headline_in_english, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.notification_headline_in_english, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Headline In Local
+-- ***********************************************************************
+-- Notification Headline In Local: The headline of the notification in the Local language
+
 athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_local = {}
 
 -- Size: Notification Headline In Local
@@ -1800,12 +1906,14 @@ athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_local.dissect 
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.notification_headline_in_local.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.notification_headline_in_local, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.notification_headline_in_local, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Trade value
+
 athex_athexderivatives_realtime_ids_v5_2.notional_amount = {}
 
 -- Size: Notional Amount
@@ -1831,13 +1939,13 @@ athex_athexderivatives_realtime_ids_v5_2.notional_amount.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1845,12 +1953,14 @@ athex_athexderivatives_realtime_ids_v5_2.notional_amount.dissect = function(buff
 
   local display = athex_athexderivatives_realtime_ids_v5_2.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Total number of outstanding contracts
+
 athex_athexderivatives_realtime_ids_v5_2.open_interest = {}
 
 -- Size: Open Interest
@@ -1870,25 +1980,27 @@ athex_athexderivatives_realtime_ids_v5_2.open_interest.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Open Interest is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: The Instrument's opening price
+
 athex_athexderivatives_realtime_ids_v5_2.opening_price = {}
 
 -- Size: Opening Price
@@ -1914,13 +2026,13 @@ athex_athexderivatives_realtime_ids_v5_2.opening_price.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1928,12 +2040,14 @@ athex_athexderivatives_realtime_ids_v5_2.opening_price.dissect = function(buffer
 
   local display = athex_athexderivatives_realtime_ids_v5_2.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Entry Date
+-- ***********************************************************************
+-- Order Entry Date: The date the order entered the trading system
+
 athex_athexderivatives_realtime_ids_v5_2.order_entry_date = {}
 
 -- Size: Order Entry Date
@@ -1955,12 +2069,14 @@ athex_athexderivatives_realtime_ids_v5_2.order_entry_date.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.order_entry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_entry_date, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_entry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Lifetime
+-- ***********************************************************************
+-- Order Lifetime: The order's lifetime
+
 athex_athexderivatives_realtime_ids_v5_2.order_lifetime = {}
 
 -- Size: Order Lifetime
@@ -1987,12 +2103,14 @@ athex_athexderivatives_realtime_ids_v5_2.order_lifetime.dissect = function(buffe
   local value = athex_athexderivatives_realtime_ids_v5_2.order_lifetime.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_lifetime.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_lifetime, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_lifetime, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: The order's sequence number
+
 athex_athexderivatives_realtime_ids_v5_2.order_number = {}
 
 -- Size: Order Number
@@ -2012,25 +2130,28 @@ athex_athexderivatives_realtime_ids_v5_2.order_number.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Release Date
+-- ***********************************************************************
+-- Order Release Date: The date the order was released to the Order Book, or for orders that undergo
+-- time priority changes the date when that change occurs
+
 athex_athexderivatives_realtime_ids_v5_2.order_release_date = {}
 
 -- Size: Order Release Date
@@ -2052,12 +2173,15 @@ athex_athexderivatives_realtime_ids_v5_2.order_release_date.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.order_release_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_release_date, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_release_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Release Time
+-- ***********************************************************************
+-- Order Release Time: The time the order was released to the Order Book, or for orders that undergo
+-- time priority changes the time at which that change occurs
+
 athex_athexderivatives_realtime_ids_v5_2.order_release_time = {}
 
 -- Size: Order Release Time
@@ -2082,12 +2206,14 @@ athex_athexderivatives_realtime_ids_v5_2.order_release_time.dissect = function(b
   local value = athex_athexderivatives_realtime_ids_v5_2.order_release_time.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_release_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_release_time, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_release_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: The status of the order
+
 athex_athexderivatives_realtime_ids_v5_2.order_status = {}
 
 -- Size: Order Status
@@ -2112,12 +2238,14 @@ athex_athexderivatives_realtime_ids_v5_2.order_status.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_status, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: The type of the order
+
 athex_athexderivatives_realtime_ids_v5_2.order_type = {}
 
 -- Size: Order Type
@@ -2144,12 +2272,14 @@ athex_athexderivatives_realtime_ids_v5_2.order_type.dissect = function(buffer, o
   local value = athex_athexderivatives_realtime_ids_v5_2.order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Price Type
+-- ***********************************************************************
+-- Original Price Type: The original price type
+
 athex_athexderivatives_realtime_ids_v5_2.original_price_type = {}
 
 -- Size: Original Price Type
@@ -2177,12 +2307,14 @@ athex_athexderivatives_realtime_ids_v5_2.original_price_type.dissect = function(
   local value = athex_athexderivatives_realtime_ids_v5_2.original_price_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.original_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.original_price_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.original_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Phase Id
+-- ***********************************************************************
+-- Phase Id: The Instrument's trading phase
+
 athex_athexderivatives_realtime_ids_v5_2.phase_id = {}
 
 -- Size: Phase Id
@@ -2222,12 +2354,14 @@ athex_athexderivatives_realtime_ids_v5_2.phase_id.dissect = function(buffer, off
   local value = athex_athexderivatives_realtime_ids_v5_2.phase_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.phase_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.phase_id, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.phase_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The trade's price
+
 athex_athexderivatives_realtime_ids_v5_2.price = {}
 
 -- Size: Price
@@ -2253,13 +2387,13 @@ athex_athexderivatives_realtime_ids_v5_2.price.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2267,12 +2401,14 @@ athex_athexderivatives_realtime_ids_v5_2.price.dissect = function(buffer, offset
 
   local display = athex_athexderivatives_realtime_ids_v5_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Flag
+-- ***********************************************************************
+-- Price Flag: Which of the three prices the message carries
+
 athex_athexderivatives_realtime_ids_v5_2.price_flag = {}
 
 -- Size: Price Flag
@@ -2299,12 +2435,15 @@ athex_athexderivatives_realtime_ids_v5_2.price_flag.dissect = function(buffer, o
   local value = athex_athexderivatives_realtime_ids_v5_2.price_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.price_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.price_flag, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.price_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Timestamp
+-- ***********************************************************************
+-- Publication Timestamp: Local time the packet was created in the Ids subsystem, as
+-- YYYYMMDDHHMMSSdddddd to the microsecond
+
 athex_athexderivatives_realtime_ids_v5_2.publication_timestamp = {}
 
 -- Size: Publication Timestamp
@@ -2333,7 +2472,7 @@ athex_athexderivatives_realtime_ids_v5_2.publication_timestamp.dissect = functio
   end
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Publication Timestamp: " .. text)
     return offset + length, text
   end
@@ -2348,12 +2487,14 @@ athex_athexderivatives_realtime_ids_v5_2.publication_timestamp.dissect = functio
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = micros * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Quote Levels
+-- ***********************************************************************
+-- Quote Levels: The number of Bid and Ask levels contained in this message for the given instrument
+
 athex_athexderivatives_realtime_ids_v5_2.quote_levels = {}
 
 -- Size: Quote Levels
@@ -2373,25 +2514,27 @@ athex_athexderivatives_realtime_ids_v5_2.quote_levels.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Quote Levels is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.quote_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Sdiv Flag
+-- ***********************************************************************
+-- Sdiv Flag: Special Dividend transaction flag. Y is flag on and any other value is flag off
+
 athex_athexderivatives_realtime_ids_v5_2.sdiv_flag = {}
 
 -- Size: Sdiv Flag
@@ -2416,12 +2559,15 @@ athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.dissect = function(buffer, of
   local value = athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sdiv_flag, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sdiv_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Algo Flag
+-- ***********************************************************************
+-- Sell Algo Flag: Algorithmic transaction flag of the sell side. Y is flag on and any other value
+-- is flag off
+
 athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag = {}
 
 -- Size: Sell Algo Flag
@@ -2446,12 +2592,14 @@ athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.dissect = function(buffe
   local value = athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_algo_flag, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_algo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Date
+-- ***********************************************************************
+-- Sell Order Date: The date the sell side order was entered into the trading system
+
 athex_athexderivatives_realtime_ids_v5_2.sell_order_date = {}
 
 -- Size: Sell Order Date
@@ -2473,12 +2621,14 @@ athex_athexderivatives_realtime_ids_v5_2.sell_order_date.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_date, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_date, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Number
+-- ***********************************************************************
+-- Sell Order Number: The sequence number of the sell side order being matched
+
 athex_athexderivatives_realtime_ids_v5_2.sell_order_number = {}
 
 -- Size: Sell Order Number
@@ -2498,25 +2648,27 @@ athex_athexderivatives_realtime_ids_v5_2.sell_order_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Sell Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Type
+-- ***********************************************************************
+-- Sell Order Type: The type of the sell side order
+
 athex_athexderivatives_realtime_ids_v5_2.sell_order_type = {}
 
 -- Size: Sell Order Type
@@ -2543,12 +2695,14 @@ athex_athexderivatives_realtime_ids_v5_2.sell_order_type.dissect = function(buff
   local value = athex_athexderivatives_realtime_ids_v5_2.sell_order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The order's side
+
 athex_athexderivatives_realtime_ids_v5_2.side = {}
 
 -- Size: Side
@@ -2574,12 +2728,14 @@ athex_athexderivatives_realtime_ids_v5_2.side.dissect = function(buffer, offset,
   local value = athex_athexderivatives_realtime_ids_v5_2.side.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.side, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Soh
+-- ***********************************************************************
+-- Soh: First character of every message packet, signalling the beginning of the packet
+
 athex_athexderivatives_realtime_ids_v5_2.soh = {}
 
 -- Size: Soh
@@ -2604,12 +2760,14 @@ athex_athexderivatives_realtime_ids_v5_2.soh.dissect = function(buffer, offset, 
   local value = athex_athexderivatives_realtime_ids_v5_2.soh.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.soh, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.soh, range, value, display)
 
   return offset + length, value
 end
 
--- Special Conditions
+-- ***********************************************************************
+-- Special Conditions: The condition of the order if available
+
 athex_athexderivatives_realtime_ids_v5_2.special_conditions = {}
 
 -- Size: Special Conditions
@@ -2641,12 +2799,15 @@ athex_athexderivatives_realtime_ids_v5_2.special_conditions.dissect = function(b
   local value = athex_athexderivatives_realtime_ids_v5_2.special_conditions.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.special_conditions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.special_conditions, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.special_conditions, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Day Price
+-- ***********************************************************************
+-- Start Of Day Price: Usually the previous day's closing price adjusted, if necessary, from various
+-- corporate actions
+
 athex_athexderivatives_realtime_ids_v5_2.start_of_day_price = {}
 
 -- Size: Start Of Day Price
@@ -2672,13 +2833,13 @@ athex_athexderivatives_realtime_ids_v5_2.start_of_day_price.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Start Of Day Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2686,12 +2847,14 @@ athex_athexderivatives_realtime_ids_v5_2.start_of_day_price.dissect = function(b
 
   local display = athex_athexderivatives_realtime_ids_v5_2.start_of_day_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.start_of_day_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: The Instrument's fifteen character symbol
+
 athex_athexderivatives_realtime_ids_v5_2.symbol = {}
 
 -- Size: Symbol
@@ -2709,12 +2872,14 @@ athex_athexderivatives_realtime_ids_v5_2.symbol.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text Size In English
+-- ***********************************************************************
+-- Text Size In English: The size of the notification Text written in the English language
+
 athex_athexderivatives_realtime_ids_v5_2.text_size_in_english = {}
 
 -- Size: Text Size In English
@@ -2734,25 +2899,27 @@ athex_athexderivatives_realtime_ids_v5_2.text_size_in_english.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Text Size In English is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.text_size_in_english.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_english, range, value, display)
 
   return offset + length, value
 end
 
--- Text Size In Local
+-- ***********************************************************************
+-- Text Size In Local: The size of the notification Text written in the Local language
+
 athex_athexderivatives_realtime_ids_v5_2.text_size_in_local = {}
 
 -- Size: Text Size In Local
@@ -2772,25 +2939,27 @@ athex_athexderivatives_realtime_ids_v5_2.text_size_in_local.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Text Size In Local is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.text_size_in_local.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.text_size_in_local, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp
+-- ***********************************************************************
+-- Time Stamp: Time the message was created in the Trading System, as local time to the microsecond
+
 athex_athexderivatives_realtime_ids_v5_2.time_stamp = {}
 
 -- Size: Time Stamp
@@ -2819,7 +2988,7 @@ athex_athexderivatives_realtime_ids_v5_2.time_stamp.dissect = function(buffer, o
   end
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp: " .. text)
     return offset + length, text
   end
@@ -2834,12 +3003,15 @@ athex_athexderivatives_realtime_ids_v5_2.time_stamp.dissect = function(buffer, o
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = micros * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Total Value
+-- ***********************************************************************
+-- Total Value: The total value traded in the given Market for the given Instrument, during the
+-- trading day
+
 athex_athexderivatives_realtime_ids_v5_2.total_value = {}
 
 -- Size: Total Value
@@ -2865,13 +3037,13 @@ athex_athexderivatives_realtime_ids_v5_2.total_value.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Total Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2879,12 +3051,14 @@ athex_athexderivatives_realtime_ids_v5_2.total_value.dissect = function(buffer, 
 
   local display = athex_athexderivatives_realtime_ids_v5_2.total_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_value, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: The total number of stocks or contracts traded up to that point
+
 athex_athexderivatives_realtime_ids_v5_2.total_volume = {}
 
 -- Size: Total Volume
@@ -2910,13 +3084,13 @@ athex_athexderivatives_realtime_ids_v5_2.total_volume.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -2924,12 +3098,14 @@ athex_athexderivatives_realtime_ids_v5_2.total_volume.dissect = function(buffer,
 
   local display = athex_athexderivatives_realtime_ids_v5_2.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Unique for the trading day
+
 athex_athexderivatives_realtime_ids_v5_2.trade_number = {}
 
 -- Size: Trade Number
@@ -2949,25 +3125,27 @@ athex_athexderivatives_realtime_ids_v5_2.trade_number.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexderivatives_realtime_ids_v5_2.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Source
+-- ***********************************************************************
+-- Trade Source: The system the trade came from
+
 athex_athexderivatives_realtime_ids_v5_2.trade_source = {}
 
 -- Size: Trade Source
@@ -2993,12 +3171,14 @@ athex_athexderivatives_realtime_ids_v5_2.trade_source.dissect = function(buffer,
   local value = athex_athexderivatives_realtime_ids_v5_2.trade_source.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.trade_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_source, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_source, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Whether the trade is new or an edit of one already reported
+
 athex_athexderivatives_realtime_ids_v5_2.trade_type = {}
 
 -- Size: Trade Type
@@ -3025,12 +3205,16 @@ athex_athexderivatives_realtime_ids_v5_2.trade_type.dissect = function(buffer, o
   local value = athex_athexderivatives_realtime_ids_v5_2.trade_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_type, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Vendor Identifier
+-- ***********************************************************************
+-- Vendor Identifier: Identifies the Data Vendor the packet is intended for: two spaces for every
+-- vendor, which is the value of every packet sent during the trading session, TV for a test vendor,
+-- or a vendor code, which the Ids sends only during retransmission
+
 athex_athexderivatives_realtime_ids_v5_2.vendor_identifier = {}
 
 -- Size: Vendor Identifier
@@ -3048,12 +3232,16 @@ athex_athexderivatives_realtime_ids_v5_2.vendor_identifier.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.vendor_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.vendor_identifier, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.vendor_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Venue ID
+-- ***********************************************************************
+-- Venue ID: Market Identification Code of the Exchange or Regulated Market publishing the packet's
+-- information, as Iso 10383 defines it. Control message packets such as Line Verification carry
+-- four spaces
+
 athex_athexderivatives_realtime_ids_v5_2.venue_id = {}
 
 -- Size: Venue ID
@@ -3071,12 +3259,14 @@ athex_athexderivatives_realtime_ids_v5_2.venue_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = athex_athexderivatives_realtime_ids_v5_2.venue_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.venue_id, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.venue_id, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The trade's volume
+
 athex_athexderivatives_realtime_ids_v5_2.volume = {}
 
 -- Size: Volume
@@ -3102,13 +3292,13 @@ athex_athexderivatives_realtime_ids_v5_2.volume.dissect = function(buffer, offse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, "Volume: No Value")
+    tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, "Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, "Volume: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, "Volume: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -3116,7 +3306,7 @@ athex_athexderivatives_realtime_ids_v5_2.volume.dissect = function(buffer, offse
 
   local display = athex_athexderivatives_realtime_ids_v5_2.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, display)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -3126,7 +3316,9 @@ end
 -- Dissect Athex AthexDerivatives RealTime Ids 5.2
 -----------------------------------------------------------------------
 
--- Exchange Notifications Message
+-- ***********************************************************************
+-- Exchange Notifications Message: Transmitted with no predefined triggering event
+
 athex_athexderivatives_realtime_ids_v5_2.exchange_notifications_message = {}
 
 -- Calculate size of: Exchange Notifications Message
@@ -3184,12 +3376,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.exchange_notifications_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.exchange_notifications_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.exchange_notifications_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.exchange_notifications_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.exchange_notifications_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3198,7 +3390,10 @@ athex_athexderivatives_realtime_ids_v5_2.exchange_notifications_message.dissect 
   end
 end
 
--- Cancelled Order Message
+-- ***********************************************************************
+-- Cancelled Order Message: Transmitted whenever an order is cancelled. It is not transmitted for
+-- Combinations
+
 athex_athexderivatives_realtime_ids_v5_2.cancelled_order_message = {}
 
 -- Size: Cancelled Order Message
@@ -3276,12 +3471,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.cancelled_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_order_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.cancelled_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.cancelled_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3290,7 +3485,11 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_order_message.dissect = funct
   end
 end
 
--- Order Message
+-- ***********************************************************************
+-- Order Message: Transmitted at the beginning of the trading session for an order whose lifetime
+-- spans multiple days, when a new order is entered in the trading platform, and when an already
+-- placed order is changed. It is not transmitted for Combinations
+
 athex_athexderivatives_realtime_ids_v5_2.order_message = {}
 
 -- Size: Order Message
@@ -3384,12 +3583,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3398,7 +3597,9 @@ athex_athexderivatives_realtime_ids_v5_2.order_message.dissect = function(buffer
   end
 end
 
--- Market Status Message
+-- ***********************************************************************
+-- Market Status Message: Transmitted whenever the market changes its status
+
 athex_athexderivatives_realtime_ids_v5_2.market_status_message = {}
 
 -- Size: Market Status Message
@@ -3428,12 +3629,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_status_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3442,7 +3643,10 @@ athex_athexderivatives_realtime_ids_v5_2.market_status_message.dissect = functio
   end
 end
 
--- Instrument State Message
+-- ***********************************************************************
+-- Instrument State Message: Transmitted at the beginning of the trading day, and whenever the
+-- instrument changes its trading phase or its status
+
 athex_athexderivatives_realtime_ids_v5_2.instrument_state_message = {}
 
 -- Size: Instrument State Message
@@ -3484,12 +3688,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.instrument_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_state_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.instrument_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.instrument_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3498,7 +3702,10 @@ athex_athexderivatives_realtime_ids_v5_2.instrument_state_message.dissect = func
   end
 end
 
--- High Low Limit Modification Message
+-- ***********************************************************************
+-- High Low Limit Modification Message: Transmitted at the beginning of the trading day, and
+-- whenever the static High and Low limits for the given instrument change
+
 athex_athexderivatives_realtime_ids_v5_2.high_low_limit_modification_message = {}
 
 -- Size: High Low Limit Modification Message
@@ -3540,12 +3747,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.high_low_limit_modification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.high_low_limit_modification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.high_low_limit_modification_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.high_low_limit_modification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.high_low_limit_modification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3554,7 +3761,10 @@ athex_athexderivatives_realtime_ids_v5_2.high_low_limit_modification_message.dis
   end
 end
 
--- Projected Auction Auction Open Projected Close Price Message
+-- ***********************************************************************
+-- Projected Auction Auction Open Projected Close Price Message: Transmitted whenever the trading
+-- platform calculates a Projected Auction, Auction Open or Projected Close price for the instrument
+
 athex_athexderivatives_realtime_ids_v5_2.projected_auction_auction_open_projected_close_price_message = {}
 
 -- Size: Projected Auction Auction Open Projected Close Price Message
@@ -3596,12 +3806,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.projected_auction_auction_open_projected_close_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.projected_auction_auction_open_projected_close_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.projected_auction_auction_open_projected_close_price_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.projected_auction_auction_open_projected_close_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.projected_auction_auction_open_projected_close_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3610,7 +3820,10 @@ athex_athexderivatives_realtime_ids_v5_2.projected_auction_auction_open_projecte
   end
 end
 
--- Closing Price Message
+-- ***********************************************************************
+-- Closing Price Message: Transmitted for every instrument whose closing price has been calculated
+-- by the trading platform, and again whenever the trading platform recalculates one
+
 athex_athexderivatives_realtime_ids_v5_2.closing_price_message = {}
 
 -- Size: Closing Price Message
@@ -3644,12 +3857,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.closing_price_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3658,7 +3871,10 @@ athex_athexderivatives_realtime_ids_v5_2.closing_price_message.dissect = functio
   end
 end
 
--- Sell Waiver Indicator
+-- ***********************************************************************
+-- Sell Waiver Indicator: Waiver flags for the sell side, a bit mask spelled as four numeric
+-- characters
+
 athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator = {}
 
 -- Size: Sell Waiver Indicator
@@ -3703,22 +3919,22 @@ end
 athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.bits = function(range, value, packet, parent)
 
   -- Rfpt: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.rfpt, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.rfpt, range, value)
 
   -- Nliq: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.nliq, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.nliq, range, value)
 
   -- Oilq: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.oilq, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.oilq, range, value)
 
   -- Pric: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.pric, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.pric, range, value)
 
   -- Size: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.size, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.size, range, value)
 
   -- Ilqd: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ilqd, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ilqd, range, value)
 end
 
 -- Dissect: Sell Waiver Indicator
@@ -3729,12 +3945,12 @@ athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.dissect = functio
 
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_waiver_indicator, range, "Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_waiver_indicator, range, "Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Sell Waiver Indicator is not a number: '"..range:string().."'")
     return offset + size, 0
   end
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_waiver_indicator, range, display)
+  local element = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_waiver_indicator, range, display)
 
   if show.structs then
     athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.bits(range, value, packet, element)
@@ -3743,7 +3959,10 @@ athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.dissect = functio
   return offset + size, value
 end
 
--- Buy Waiver Indicator
+-- ***********************************************************************
+-- Buy Waiver Indicator: Waiver flags for the buy side, a bit mask spelled as four numeric
+-- characters
+
 athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator = {}
 
 -- Size: Buy Waiver Indicator
@@ -3788,22 +4007,22 @@ end
 athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.bits = function(range, value, packet, parent)
 
   -- Rfpt: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.rfpt, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.rfpt, range, value)
 
   -- Nliq: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.nliq, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.nliq, range, value)
 
   -- Oilq: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.oilq, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.oilq, range, value)
 
   -- Pric: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.pric, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.pric, range, value)
 
   -- Size: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.size, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.size, range, value)
 
   -- Ilqd: 1 Bit
-  parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.ilqd, range, value)
+  tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.ilqd, range, value)
 end
 
 -- Dissect: Buy Waiver Indicator
@@ -3814,12 +4033,12 @@ athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.dissect = function
 
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits
-    local item = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_waiver_indicator, range, "Not Applicable")
+    local item = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_waiver_indicator, range, "Not Applicable")
     item:add_proto_expert_info(omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number, "Buy Waiver Indicator is not a number: '"..range:string().."'")
     return offset + size, 0
   end
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_waiver_indicator, range, display)
+  local element = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_waiver_indicator, range, display)
 
   if show.structs then
     athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.bits(range, value, packet, element)
@@ -3828,7 +4047,10 @@ athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.dissect = function
   return offset + size, value
 end
 
--- Cancelled Trade Message
+-- ***********************************************************************
+-- Cancelled Trade Message: Transmitted when an instrument trade cancellation occurs in the trading
+-- platform or clearing system
+
 athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_message = {}
 
 -- Size: Cancelled Trade Message
@@ -3938,12 +4160,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.cancelled_trade_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3952,7 +4174,10 @@ athex_athexderivatives_realtime_ids_v5_2.cancelled_trade_message.dissect = funct
   end
 end
 
--- Instrument Summary Message
+-- ***********************************************************************
+-- Instrument Summary Message: Transmitted for each instrument right after the corresponding market
+-- status changes to End of Day
+
 athex_athexderivatives_realtime_ids_v5_2.instrument_summary_message = {}
 
 -- Size: Instrument Summary Message
@@ -4010,12 +4235,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.instrument_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_summary_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.instrument_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.instrument_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4024,7 +4249,9 @@ athex_athexderivatives_realtime_ids_v5_2.instrument_summary_message.dissect = fu
   end
 end
 
--- Index Message
+-- ***********************************************************************
+-- Index Message: Transmitted every time the trading platform calculates the price of a given index
+
 athex_athexderivatives_realtime_ids_v5_2.index_message = {}
 
 -- Size: Index Message
@@ -4054,12 +4281,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.index_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4068,7 +4295,10 @@ athex_athexderivatives_realtime_ids_v5_2.index_message.dissect = function(buffer
   end
 end
 
--- Quote Level
+-- ***********************************************************************
+-- Quote Level: One Bid and Ask level of the given instrument, repeated as many times as the Quote
+-- Levels field states
+
 athex_athexderivatives_realtime_ids_v5_2.quote_level = {}
 
 -- Size: Quote Level
@@ -4091,8 +4321,8 @@ athex_athexderivatives_realtime_ids_v5_2.quote_level.fields = function(buffer, o
 
   -- Implicit Quote Level Index
   if quote_level_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_level_index, quote_level_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_level_index, quote_level_index)
+    tree.set_generated(iteration)
   end
 
   -- Bid Price: PRICE
@@ -4120,12 +4350,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.quote_level.dissect = function(buffer, offset, packet, parent, quote_level_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_level, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.quote_level.fields(buffer, offset, packet, parent, quote_level_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.quote_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4134,7 +4364,10 @@ athex_athexderivatives_realtime_ids_v5_2.quote_level.dissect = function(buffer, 
   end
 end
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: Transmitted when at least one side of the supported Quote levels for the given
+-- instrument becomes changed. The Ids will not send a Quote level that contains no data
+
 athex_athexderivatives_realtime_ids_v5_2.quote_message = {}
 
 -- Calculate size of: Quote Message
@@ -4179,12 +4412,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4193,7 +4426,10 @@ athex_athexderivatives_realtime_ids_v5_2.quote_message.dissect = function(buffer
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Transmitted when an instrument trade occurs in the trading platform or the
+-- clearing system
+
 athex_athexderivatives_realtime_ids_v5_2.trade_message = {}
 
 -- Size: Trade Message
@@ -4303,12 +4539,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4317,7 +4553,11 @@ athex_athexderivatives_realtime_ids_v5_2.trade_message.dissect = function(buffer
   end
 end
 
--- Line Verification Control Message
+-- ***********************************************************************
+-- Line Verification Control Message: Transmitted on a minute basis while the data dissemination
+-- line remains idle, verifying to the Data Vendors that the Ids continues uninterrupted. It does
+-- not increment the Sequence Number and is excluded from retransmission
+
 athex_athexderivatives_realtime_ids_v5_2.line_verification_control_message = {}
 
 -- Display: Line Verification Control Message
@@ -4334,7 +4574,10 @@ athex_athexderivatives_realtime_ids_v5_2.line_verification_control_message.disse
   return offset
 end
 
--- End Of Day Control Message
+-- ***********************************************************************
+-- End Of Day Control Message: Last message transmitted to the Data Vendors, signalling the end of
+-- the trading day and that the Ids has concluded its operation
+
 athex_athexderivatives_realtime_ids_v5_2.end_of_day_control_message = {}
 
 -- Display: End Of Day Control Message
@@ -4351,7 +4594,10 @@ athex_athexderivatives_realtime_ids_v5_2.end_of_day_control_message.dissect = fu
   return offset
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: General information that may be of value to the investors, disseminated
+-- whenever the exchange decides
+
 athex_athexderivatives_realtime_ids_v5_2.administrative_message = {}
 
 -- Calculate size of: Administrative Message
@@ -4386,12 +4632,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.administrative_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4400,7 +4646,11 @@ athex_athexderivatives_realtime_ids_v5_2.administrative_message.dissect = functi
   end
 end
 
--- Start Of Day Control Message
+-- ***********************************************************************
+-- Start Of Day Control Message: First message transmitted to the Data Vendors, signalling the start
+-- of the trading day and that the Ids is ready to process information packets sent by the trading
+-- platform
+
 athex_athexderivatives_realtime_ids_v5_2.start_of_day_control_message = {}
 
 -- Display: Start Of Day Control Message
@@ -4417,7 +4667,9 @@ athex_athexderivatives_realtime_ids_v5_2.start_of_day_control_message.dissect = 
   return offset
 end
 
--- Control Message Text
+-- ***********************************************************************
+-- Control Message Text: Branch
+
 athex_athexderivatives_realtime_ids_v5_2.control_message_text = {}
 
 -- Dispatch: Control Message Text
@@ -4438,7 +4690,10 @@ athex_athexderivatives_realtime_ids_v5_2.control_message_text.dissect = function
   return offset
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: System specific information the Ids provides to Data Vendors, of one of four
+-- types
+
 athex_athexderivatives_realtime_ids_v5_2.control_message = {}
 
 -- Calculate size of: Control Message
@@ -4477,12 +4732,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.control_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.control_message, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4491,7 +4746,9 @@ athex_athexderivatives_realtime_ids_v5_2.control_message.dissect = function(buff
   end
 end
 
--- Message Text
+-- ***********************************************************************
+-- Message Text: Branch
+
 athex_athexderivatives_realtime_ids_v5_2.message_text = {}
 
 -- Dispatch: Message Text
@@ -4522,7 +4779,9 @@ athex_athexderivatives_realtime_ids_v5_2.message_text.dissect = function(buffer,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Thirty five character header succeeding the Soh character of every message packet
+
 athex_athexderivatives_realtime_ids_v5_2.message_header = {}
 
 -- Size: Message Header
@@ -4568,12 +4827,12 @@ end
 athex_athexderivatives_realtime_ids_v5_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_header, buffer(offset, 0))
     local index = athex_athexderivatives_realtime_ids_v5_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexderivatives_realtime_ids_v5_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4582,7 +4841,9 @@ athex_athexderivatives_realtime_ids_v5_2.message_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Athex Ids Tcp Packet
+
 athex_athexderivatives_realtime_ids_v5_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -4634,14 +4895,14 @@ function omi_athex_athexderivatives_realtime_ids_v5_2.dissector(buffer, packet, 
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_athex_athexderivatives_realtime_ids_v5_2, buffer(offset), omi_athex_athexderivatives_realtime_ids_v5_2.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_athex_athexderivatives_realtime_ids_v5_2, buffer(offset), omi_athex_athexderivatives_realtime_ids_v5_2.description, "("..(length - offset).." Bytes)")
     local consumed = athex_athexderivatives_realtime_ids_v5_2.packet.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

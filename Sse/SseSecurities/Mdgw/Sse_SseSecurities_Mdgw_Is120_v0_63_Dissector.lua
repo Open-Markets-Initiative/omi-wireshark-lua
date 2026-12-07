@@ -195,6 +195,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -222,7 +236,9 @@ end
 -- Sse SseSecurities Mdgw Is120 0.63 Fields
 -----------------------------------------------------------------------
 
--- ApplBegSeqNum
+-- ***********************************************************************
+-- ApplBegSeqNum: Retransmission start message record number. The value is greater than 0.
+
 sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum = {}
 
 -- Size: ApplBegSeqNum
@@ -243,12 +259,16 @@ sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.dissect = function(buffer, offs
   local value = sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applbegseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applbegseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- ApplEndSeqNum
+-- ***********************************************************************
+-- ApplEndSeqNum: Retransmission end message record number. When the value is 0, the exchange sets
+-- this field to the largest message record number published on this channel; in a reply, the value
+-- is the largest message record number actually transmitted.
+
 sse_ssesecurities_mdgw_is120_v0_63.applendseqnum = {}
 
 -- Size: ApplEndSeqNum
@@ -269,12 +289,14 @@ sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.dissect = function(buffer, offs
   local value = sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applendseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applendseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- ApplLastSeqNum
+-- ***********************************************************************
+-- ApplLastSeqNum: Largest message record number published on this channel
+
 sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum = {}
 
 -- Size: ApplLastSeqNum
@@ -295,12 +317,14 @@ sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.dissect = function(buffer, off
   local value = sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.appllastseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.appllastseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- ApplSeqNum
+-- ***********************************************************************
+-- ApplSeqNum: Message record number, counted from 1
+
 sse_ssesecurities_mdgw_is120_v0_63.applseqnum = {}
 
 -- Size: ApplSeqNum
@@ -321,12 +345,15 @@ sse_ssesecurities_mdgw_is120_v0_63.applseqnum.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.applseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- ApplVerID
+-- ***********************************************************************
+-- ApplVerID: Protocol version, in the format mm.nn, where mm is the major version number and nn is
+-- the minor version number, for example 0.30, 12.22
+
 sse_ssesecurities_mdgw_is120_v0_63.applverid = {}
 
 -- Size: ApplVerID
@@ -344,12 +371,15 @@ sse_ssesecurities_mdgw_is120_v0_63.applverid.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.applverid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applverid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applverid, range, value, display)
 
   return offset + length, value
 end
 
--- BasketID
+-- ***********************************************************************
+-- BasketID: Basket information. Positions from the left stand for basket 1 to basket N. For
+-- example, to specify baskets 1, 2 and 5, fill in "1100100000000000".
+
 sse_ssesecurities_mdgw_is120_v0_63.basketid = {}
 
 -- Size: BasketID
@@ -367,12 +397,14 @@ sse_ssesecurities_mdgw_is120_v0_63.basketid.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.basketid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.basketid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.basketid, range, value, display)
 
   return offset + length, value
 end
 
--- BidApplSeqNum
+-- ***********************************************************************
+-- BidApplSeqNum: Buyer order number (QuoteID). Blank when there is no corresponding order.
+
 sse_ssesecurities_mdgw_is120_v0_63.bidapplseqnum = {}
 
 -- Size: BidApplSeqNum
@@ -390,12 +422,14 @@ sse_ssesecurities_mdgw_is120_v0_63.bidapplseqnum.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.bidapplseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidapplseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidapplseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- BidExecInstType
+-- ***********************************************************************
+-- BidExecInstType: Competitive bidding declaration method
+
 sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype = {}
 
 -- Size: BidExecInstType
@@ -422,12 +456,14 @@ sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.dissect = function(buffer, of
   local value = sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidexecinsttype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidexecinsttype, range, value, display)
 
   return offset + length, value
 end
 
--- BidTransType
+-- ***********************************************************************
+-- BidTransType: Competitive bidding declaration category
+
 sse_ssesecurities_mdgw_is120_v0_63.bidtranstype = {}
 
 -- Size: BidTransType
@@ -454,12 +490,14 @@ sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.dissect = function(buffer, offse
   local value = sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidtranstype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidtranstype, range, value, display)
 
   return offset + length, value
 end
 
--- BodyLength
+-- ***********************************************************************
+-- BodyLength: Message body length
+
 sse_ssesecurities_mdgw_is120_v0_63.bodylength = {}
 
 -- Size: BodyLength
@@ -480,12 +518,14 @@ sse_ssesecurities_mdgw_is120_v0_63.bodylength.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.bodylength.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bodylength.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bodylength, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bodylength, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Heartbeat ChannelNO
+-- ***********************************************************************
+-- Channel Heartbeat ChannelNO: Channel number
+
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno = {}
 
 -- Size: Channel Heartbeat ChannelNO
@@ -510,12 +550,14 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.dissect = functio
   local value = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_channelno, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_channelno, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Heartbeat SecurityType
+-- ***********************************************************************
+-- Channel Heartbeat SecurityType: Security type
+
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype = {}
 
 -- Size: Channel Heartbeat SecurityType
@@ -540,12 +582,14 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.dissect = func
   local value = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_securitytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_securitytype, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- CheckSum
+
 sse_ssesecurities_mdgw_is120_v0_63.checksum = {}
 
 -- Size: CheckSum
@@ -566,12 +610,14 @@ sse_ssesecurities_mdgw_is120_v0_63.checksum.dissect = function(buffer, offset, p
   local value = sse_ssesecurities_mdgw_is120_v0_63.checksum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.checksum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.checksum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.checksum, range, value, display)
 
   return offset + length, value
 end
 
--- ContractMultiplier
+-- ***********************************************************************
+-- ContractMultiplier: Conversion ratio (%); 0 if the initiator did not fill in this field
+
 sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier = {}
 
 -- Size: ContractMultiplier
@@ -598,12 +644,14 @@ sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.dissect = function(buffer,
   local value = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.contractmultiplier, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.contractmultiplier, range, value, display)
 
   return offset + length, value
 end
 
--- EndOfChannel
+-- ***********************************************************************
+-- EndOfChannel: Channel end flag
+
 sse_ssesecurities_mdgw_is120_v0_63.endofchannel = {}
 
 -- Size: EndOfChannel
@@ -629,12 +677,14 @@ sse_ssesecurities_mdgw_is120_v0_63.endofchannel.dissect = function(buffer, offse
   local value = sse_ssesecurities_mdgw_is120_v0_63.endofchannel.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.endofchannel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.endofchannel, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.endofchannel, range, value, display)
 
   return offset + length, value
 end
 
--- ExecType
+-- ***********************************************************************
+-- ExecType: Type
+
 sse_ssesecurities_mdgw_is120_v0_63.exectype = {}
 
 -- Size: ExecType
@@ -661,12 +711,14 @@ sse_ssesecurities_mdgw_is120_v0_63.exectype.dissect = function(buffer, offset, p
   local value = sse_ssesecurities_mdgw_is120_v0_63.exectype.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.exectype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.exectype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.exectype, range, value, display)
 
   return offset + length, value
 end
 
--- ExpirationDays
+-- ***********************************************************************
+-- ExpirationDays: Term (days); 0 if the initiator did not fill in this field
+
 sse_ssesecurities_mdgw_is120_v0_63.expirationdays = {}
 
 -- Size: ExpirationDays
@@ -687,12 +739,14 @@ sse_ssesecurities_mdgw_is120_v0_63.expirationdays.dissect = function(buffer, off
   local value = sse_ssesecurities_mdgw_is120_v0_63.expirationdays.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.expirationdays.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expirationdays, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expirationdays, range, value, display)
 
   return offset + length, value
 end
 
--- ExpireDate
+-- ***********************************************************************
+-- ExpireDate: Competitive bidding date: YYYYMMDD
+
 sse_ssesecurities_mdgw_is120_v0_63.expiredate = {}
 
 -- Size: ExpireDate
@@ -716,12 +770,14 @@ sse_ssesecurities_mdgw_is120_v0_63.expiredate.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.expiredate.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.expiredate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expiredate, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expiredate, range, value, display)
 
   return offset + length, value
 end
 
--- FullAmountTrade
+-- ***********************************************************************
+-- FullAmountTrade: Whether the trade is for the full amount
+
 sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade = {}
 
 -- Size: FullAmountTrade
@@ -747,12 +803,14 @@ sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.dissect = function(buffer, of
   local value = sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.fullamounttrade, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.fullamounttrade, range, value, display)
 
   return offset + length, value
 end
 
--- HeartBtInt
+-- ***********************************************************************
+-- HeartBtInt: Heartbeat interval, in seconds
+
 sse_ssesecurities_mdgw_is120_v0_63.heartbtint = {}
 
 -- Size: HeartBtInt
@@ -773,12 +831,14 @@ sse_ssesecurities_mdgw_is120_v0_63.heartbtint.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.heartbtint.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.heartbtint.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.heartbtint, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.heartbtint, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Data Snapshot Entries MDEntryPx
+-- ***********************************************************************
+-- Index Market Data Snapshot Entries MDEntryPx: Index value
+
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx = {}
 
 -- Size: Index Market Data Snapshot Entries MDEntryPx
@@ -805,12 +865,14 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.
   local value = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_mdentrypx, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_mdentrypx, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Data Snapshot Entries MDEntryType
+-- ***********************************************************************
+-- Index Market Data Snapshot Entries MDEntryType: Market data entry type
+
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrytype = {}
 
 -- Size: Index Market Data Snapshot Entries MDEntryType
@@ -836,12 +898,14 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrytyp
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_mdentrytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_mdentrytype, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- InvestorName
+
 sse_ssesecurities_mdgw_is120_v0_63.investorname = {}
 
 -- Size: InvestorName
@@ -859,12 +923,14 @@ sse_ssesecurities_mdgw_is120_v0_63.investorname.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.investorname.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.investorname, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.investorname, range, value, display)
 
   return offset + length, value
 end
 
--- LastUpdateTime
+-- ***********************************************************************
+-- LastUpdateTime: Last update time HHMMSSsss
+
 sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime = {}
 
 -- Size: LastUpdateTime
@@ -890,12 +956,14 @@ sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.dissect = function(buffer, off
   local value = sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.lastupdatetime, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.lastupdatetime, range, value, display)
 
   return offset + length, value
 end
 
--- MarginPrice
+-- ***********************************************************************
+-- MarginPrice: Marginal price. Applies only to competitive bidding trades with multiple entities.
+
 sse_ssesecurities_mdgw_is120_v0_63.marginprice = {}
 
 -- Size: MarginPrice
@@ -922,12 +990,14 @@ sse_ssesecurities_mdgw_is120_v0_63.marginprice.dissect = function(buffer, offset
   local value = sse_ssesecurities_mdgw_is120_v0_63.marginprice.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.marginprice.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.marginprice, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.marginprice, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Snapshot Entries MDEntryPx
+-- ***********************************************************************
+-- Market Data Snapshot Entries MDEntryPx: Price
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx = {}
 
 -- Size: Market Data Snapshot Entries MDEntryPx
@@ -954,12 +1024,14 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.dissec
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_mdentrypx, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_mdentrypx, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Snapshot Entries MDEntryType
+-- ***********************************************************************
+-- Market Data Snapshot Entries MDEntryType: Market data entry type
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrytype = {}
 
 -- Size: Market Data Snapshot Entries MDEntryType
@@ -995,12 +1067,14 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrytype.diss
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_mdentrytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_mdentrytype, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Snapshot Message SecurityType
+-- ***********************************************************************
+-- Market Data Snapshot Message SecurityType: Security type
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype = {}
 
 -- Size: Market Data Snapshot Message SecurityType
@@ -1030,12 +1104,14 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.dis
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message_securitytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message_securitytype, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Snapshot Message TotalValueTraded
+-- ***********************************************************************
+-- Market Data Snapshot Message TotalValueTraded: Trade value
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded = {}
 
 -- Size: Market Data Snapshot Message TotalValueTraded
@@ -1062,12 +1138,14 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message_totalvaluetraded, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message_totalvaluetraded, range, value, display)
 
   return offset + length, value
 end
 
--- Market Status Message SecurityType
+-- ***********************************************************************
+-- Market Status Message SecurityType: Security type
+
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype = {}
 
 -- Size: Market Status Message SecurityType
@@ -1097,12 +1175,15 @@ sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.dissect = 
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_status_message_securitytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_status_message_securitytype, range, value, display)
 
   return offset + length, value
 end
 
--- MDEntryPositionNo
+-- ***********************************************************************
+-- MDEntryPositionNo: Bid or ask level number, giving the level of the five levels of bid and ask
+-- prices and quantities
+
 sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno = {}
 
 -- Size: MDEntryPositionNo
@@ -1123,12 +1204,14 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.dissect = function(buffer, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrypositionno, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrypositionno, range, value, display)
 
   return offset + length, value
 end
 
--- MDEntrySize
+-- ***********************************************************************
+-- MDEntrySize: Quantity
+
 sse_ssesecurities_mdgw_is120_v0_63.mdentrysize = {}
 
 -- Size: MDEntrySize
@@ -1149,12 +1232,14 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.dissect = function(buffer, offset
   local value = sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrysize, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrysize, range, value, display)
 
   return offset + length, value
 end
 
--- MDStreamID
+-- ***********************************************************************
+-- MDStreamID: Market data category
+
 sse_ssesecurities_mdgw_is120_v0_63.mdstreamid = {}
 
 -- Size: MDStreamID
@@ -1192,12 +1277,15 @@ sse_ssesecurities_mdgw_is120_v0_63.mdstreamid.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.mdstreamid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdstreamid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdstreamid, range, value, display)
 
   return offset + length, value
 end
 
--- MemberID
+-- ***********************************************************************
+-- MemberID: Institution code of the quoting party's trading participant. Blank if the initiator
+-- chooses to be anonymous.
+
 sse_ssesecurities_mdgw_is120_v0_63.memberid = {}
 
 -- Size: MemberID
@@ -1215,12 +1303,14 @@ sse_ssesecurities_mdgw_is120_v0_63.memberid.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.memberid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.memberid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.memberid, range, value, display)
 
   return offset + length, value
 end
 
--- MinQty
+-- ***********************************************************************
+-- MinQty: Minimum trade quantity, reserved
+
 sse_ssesecurities_mdgw_is120_v0_63.minqty = {}
 
 -- Size: MinQty
@@ -1241,12 +1331,14 @@ sse_ssesecurities_mdgw_is120_v0_63.minqty.dissect = function(buffer, offset, pac
   local value = sse_ssesecurities_mdgw_is120_v0_63.minqty.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.minqty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.minqty, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.minqty, range, value, display)
 
   return offset + length, value
 end
 
--- MsgSeqNum
+-- ***********************************************************************
+-- MsgSeqNum: Message sequence number
+
 sse_ssesecurities_mdgw_is120_v0_63.msgseqnum = {}
 
 -- Size: MsgSeqNum
@@ -1267,12 +1359,14 @@ sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.dissect = function(buffer, offset, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.msgseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.msgseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- MsgType
+-- ***********************************************************************
+-- MsgType: Message type
+
 sse_ssesecurities_mdgw_is120_v0_63.msgtype = {}
 
 -- Size: MsgType
@@ -1301,12 +1395,14 @@ sse_ssesecurities_mdgw_is120_v0_63.msgtype.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.msgtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.msgtype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.msgtype, range, value, display)
 
   return offset + length, value
 end
 
--- NoMDEntries
+-- ***********************************************************************
+-- NoMDEntries: Number of market data entries
+
 sse_ssesecurities_mdgw_is120_v0_63.nomdentries = {}
 
 -- Size: NoMDEntries
@@ -1327,12 +1423,14 @@ sse_ssesecurities_mdgw_is120_v0_63.nomdentries.dissect = function(buffer, offset
   local value = sse_ssesecurities_mdgw_is120_v0_63.nomdentries.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.nomdentries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.nomdentries, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.nomdentries, range, value, display)
 
   return offset + length, value
 end
 
--- NumTrades
+-- ***********************************************************************
+-- NumTrades: Number of trades
+
 sse_ssesecurities_mdgw_is120_v0_63.numtrades = {}
 
 -- Size: NumTrades
@@ -1353,12 +1451,14 @@ sse_ssesecurities_mdgw_is120_v0_63.numtrades.dissect = function(buffer, offset, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.numtrades.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.numtrades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.numtrades, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.numtrades, range, value, display)
 
   return offset + length, value
 end
 
--- OfferApplSeqNum
+-- ***********************************************************************
+-- OfferApplSeqNum: Seller order number (QuoteID). Blank when there is no corresponding order.
+
 sse_ssesecurities_mdgw_is120_v0_63.offerapplseqnum = {}
 
 -- Size: OfferApplSeqNum
@@ -1376,12 +1476,16 @@ sse_ssesecurities_mdgw_is120_v0_63.offerapplseqnum.dissect = function(buffer, of
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.offerapplseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.offerapplseqnum, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.offerapplseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- OrderQty
+-- ***********************************************************************
+-- OrderQty: For a tick-by-tick order, the order quantity; it is 0 when an intention declaration
+-- does not fill in a quantity or when an order is deleted. For a tick-by-tick trade, the trade
+-- quantity.
+
 sse_ssesecurities_mdgw_is120_v0_63.orderqty = {}
 
 -- Size: OrderQty
@@ -1408,12 +1512,14 @@ sse_ssesecurities_mdgw_is120_v0_63.orderqty.dissect = function(buffer, offset, p
   local value = sse_ssesecurities_mdgw_is120_v0_63.orderqty.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.orderqty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.orderqty, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.orderqty, range, value, display)
 
   return offset + length, value
 end
 
--- PreClosePx
+-- ***********************************************************************
+-- PreClosePx: Previous close
+
 sse_ssesecurities_mdgw_is120_v0_63.preclosepx = {}
 
 -- Size: PreClosePx
@@ -1440,12 +1546,15 @@ sse_ssesecurities_mdgw_is120_v0_63.preclosepx.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.preclosepx, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.preclosepx, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: For a tick-by-tick order, the order price; it is 0 when an intention declaration does not
+-- fill in a price or when an order is deleted. For a tick-by-tick trade, the trade price.
+
 sse_ssesecurities_mdgw_is120_v0_63.price = {}
 
 -- Size: Price
@@ -1472,12 +1581,14 @@ sse_ssesecurities_mdgw_is120_v0_63.price.dissect = function(buffer, offset, pack
   local value = sse_ssesecurities_mdgw_is120_v0_63.price.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.price, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- QuoteID
+-- ***********************************************************************
+-- QuoteID: Order number; for an order deletion, the order number of the deleted order
+
 sse_ssesecurities_mdgw_is120_v0_63.quoteid = {}
 
 -- Size: QuoteID
@@ -1495,12 +1606,15 @@ sse_ssesecurities_mdgw_is120_v0_63.quoteid.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.quoteid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.quoteid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.quoteid, range, value, display)
 
   return offset + length, value
 end
 
--- RejectText
+-- ***********************************************************************
+-- RejectText: Valid only in retransmission reply messages. Gives the reason the retransmission was
+-- rejected (if any).
+
 sse_ssesecurities_mdgw_is120_v0_63.rejecttext = {}
 
 -- Size: RejectText
@@ -1518,12 +1632,14 @@ sse_ssesecurities_mdgw_is120_v0_63.rejecttext.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.rejecttext.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.rejecttext, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.rejecttext, range, value, display)
 
   return offset + length, value
 end
 
--- ResendStatus
+-- ***********************************************************************
+-- ResendStatus: Valid only in retransmission reply messages.
+
 sse_ssesecurities_mdgw_is120_v0_63.resendstatus = {}
 
 -- Size: ResendStatus
@@ -1553,12 +1669,14 @@ sse_ssesecurities_mdgw_is120_v0_63.resendstatus.dissect = function(buffer, offse
   local value = sse_ssesecurities_mdgw_is120_v0_63.resendstatus.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.resendstatus.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendstatus, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendstatus, range, value, display)
 
   return offset + length, value
 end
 
--- ResendType
+-- ***********************************************************************
+-- ResendType: Retransmission category
+
 sse_ssesecurities_mdgw_is120_v0_63.resendtype = {}
 
 -- Size: ResendType
@@ -1583,12 +1701,14 @@ sse_ssesecurities_mdgw_is120_v0_63.resendtype.dissect = function(buffer, offset,
   local value = sse_ssesecurities_mdgw_is120_v0_63.resendtype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.resendtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendtype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendtype, range, value, display)
 
   return offset + length, value
 end
 
--- Retransmission Message ChannelNO
+-- ***********************************************************************
+-- Retransmission Message ChannelNO: Channel number
+
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno = {}
 
 -- Size: Retransmission Message ChannelNO
@@ -1613,12 +1733,15 @@ sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.dissect = fu
   local value = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.retransmission_message_channelno, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.retransmission_message_channelno, range, value, display)
 
   return offset + length, value
 end
 
--- SecondaryOrderID
+-- ***********************************************************************
+-- SecondaryOrderID: Order number that the response price declaration corresponds to (that is, the
+-- competitive bidding declaration number)
+
 sse_ssesecurities_mdgw_is120_v0_63.secondaryorderid = {}
 
 -- Size: SecondaryOrderID
@@ -1636,12 +1759,14 @@ sse_ssesecurities_mdgw_is120_v0_63.secondaryorderid.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.secondaryorderid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.secondaryorderid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.secondaryorderid, range, value, display)
 
   return offset + length, value
 end
 
--- SecurityID
+-- ***********************************************************************
+-- SecurityID: Product code
+
 sse_ssesecurities_mdgw_is120_v0_63.securityid = {}
 
 -- Size: SecurityID
@@ -1659,12 +1784,14 @@ sse_ssesecurities_mdgw_is120_v0_63.securityid.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.securityid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.securityid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.securityid, range, value, display)
 
   return offset + length, value
 end
 
--- SenderCompID
+-- ***********************************************************************
+-- SenderCompID: Sender code
+
 sse_ssesecurities_mdgw_is120_v0_63.sendercompid = {}
 
 -- Size: SenderCompID
@@ -1682,12 +1809,14 @@ sse_ssesecurities_mdgw_is120_v0_63.sendercompid.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.sendercompid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sendercompid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sendercompid, range, value, display)
 
   return offset + length, value
 end
 
--- SendingTime
+-- ***********************************************************************
+-- SendingTime: Sending time, format: YYYYMMDDHHmmSSsss
+
 sse_ssesecurities_mdgw_is120_v0_63.sendingtime = {}
 
 -- Size: SendingTime
@@ -1716,7 +1845,7 @@ sse_ssesecurities_mdgw_is120_v0_63.sendingtime.dissect = function(buffer, offset
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("SendingTime: " .. tostring(packed))
     return offset + length, packed
   end
@@ -1731,12 +1860,15 @@ sse_ssesecurities_mdgw_is120_v0_63.sendingtime.dissect = function(buffer, offset
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- SessionStatus
+-- ***********************************************************************
+-- SessionStatus: Session status at logout. 1–999 = Logout in general circumstances, reconnecting
+-- can recover; 1000–9999 = Logout in serious circumstances, switching servers is recommended.
+
 sse_ssesecurities_mdgw_is120_v0_63.sessionstatus = {}
 
 -- Size: SessionStatus
@@ -1761,12 +1893,14 @@ sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.dissect = function(buffer, offs
   local value = sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sessionstatus, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sessionstatus, range, value, display)
 
   return offset + length, value
 end
 
--- SettlType
+-- ***********************************************************************
+-- SettlType: Settlement method
+
 sse_ssesecurities_mdgw_is120_v0_63.settltype = {}
 
 -- Size: SettlType
@@ -1792,12 +1926,14 @@ sse_ssesecurities_mdgw_is120_v0_63.settltype.dissect = function(buffer, offset, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.settltype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.settltype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.settltype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.settltype, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 sse_ssesecurities_mdgw_is120_v0_63.side = {}
 
 -- Size: Side
@@ -1823,12 +1959,14 @@ sse_ssesecurities_mdgw_is120_v0_63.side.dissect = function(buffer, offset, packe
   local value = sse_ssesecurities_mdgw_is120_v0_63.side.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.side, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Product short name
+
 sse_ssesecurities_mdgw_is120_v0_63.symbol = {}
 
 -- Size: Symbol
@@ -1846,12 +1984,14 @@ sse_ssesecurities_mdgw_is120_v0_63.symbol.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.symbol, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- TargetCompID
+-- ***********************************************************************
+-- TargetCompID: Receiver code
+
 sse_ssesecurities_mdgw_is120_v0_63.targetcompid = {}
 
 -- Size: TargetCompID
@@ -1869,12 +2009,14 @@ sse_ssesecurities_mdgw_is120_v0_63.targetcompid.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.targetcompid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.targetcompid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.targetcompid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Text
+
 sse_ssesecurities_mdgw_is120_v0_63.text = {}
 
 -- Size: Text
@@ -1892,12 +2034,14 @@ sse_ssesecurities_mdgw_is120_v0_63.text.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.text, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Tick-by-Tick Market Data Message ChannelNO
+-- ***********************************************************************
+-- Tick-by-Tick Market Data Message ChannelNO: Channel number
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno = {}
 
 -- Size: Tick-by-Tick Market Data Message ChannelNO
@@ -1918,12 +2062,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.diss
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_channelno, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_channelno, range, value, display)
 
   return offset + length, value
 end
 
--- Tick-by-Tick Market Data Message SecurityType
+-- ***********************************************************************
+-- Tick-by-Tick Market Data Message SecurityType: Security type
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype = {}
 
 -- Size: Tick-by-Tick Market Data Message SecurityType
@@ -1948,12 +2094,15 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.d
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_securitytype, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_securitytype, range, value, display)
 
   return offset + length, value
 end
 
--- Tick-by-Tick Order Market Data Extension Fields TotalValueTraded
+-- ***********************************************************************
+-- Tick-by-Tick Order Market Data Extension Fields TotalValueTraded: Trade value; 0 if the initiator
+-- did not fill in this field
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded = {}
 
 -- Size: Tick-by-Tick Order Market Data Extension Fields TotalValueTraded
@@ -1980,12 +2129,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_order_market_data_extension_fields_totalvaluetraded, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_order_market_data_extension_fields_totalvaluetraded, range, value, display)
 
   return offset + length, value
 end
 
--- Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded
+-- ***********************************************************************
+-- Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded: Trade value
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded = {}
 
 -- Size: Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded
@@ -2012,12 +2163,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_trade_market_data_extension_fields_totalvaluetraded, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_trade_market_data_extension_fields_totalvaluetraded, range, value, display)
 
   return offset + length, value
 end
 
--- TotalVolumeTraded
+-- ***********************************************************************
+-- TotalVolumeTraded: Trade volume
+
 sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded = {}
 
 -- Size: TotalVolumeTraded
@@ -2038,12 +2191,14 @@ sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.dissect = function(buffer, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totalvolumetraded, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totalvolumetraded, range, value, display)
 
   return offset + length, value
 end
 
--- TotNoRelatedSym
+-- ***********************************************************************
+-- TotNoRelatedSym: Maximum number of products (including indices)
+
 sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym = {}
 
 -- Size: TotNoRelatedSym
@@ -2064,12 +2219,14 @@ sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.dissect = function(buffer, of
   local value = sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totnorelatedsym, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totnorelatedsym, range, value, display)
 
   return offset + length, value
 end
 
--- TradeDate
+-- ***********************************************************************
+-- TradeDate: Trade date YYYYMMDD
+
 sse_ssesecurities_mdgw_is120_v0_63.tradedate = {}
 
 -- Size: TradeDate
@@ -2093,12 +2250,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tradedate.dissect = function(buffer, offset, 
   local value = sse_ssesecurities_mdgw_is120_v0_63.tradedate.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradedate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradedate, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradedate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- TradeMethod
+
 sse_ssesecurities_mdgw_is120_v0_63.trademethod = {}
 
 -- Size: TradeMethod
@@ -2130,12 +2289,14 @@ sse_ssesecurities_mdgw_is120_v0_63.trademethod.dissect = function(buffer, offset
   local value = sse_ssesecurities_mdgw_is120_v0_63.trademethod.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.trademethod.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.trademethod, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.trademethod, range, value, display)
 
   return offset + length, value
 end
 
--- TraderCode
+-- ***********************************************************************
+-- TraderCode: Quoting trader's Yizhaitong account. Blank if the initiator chooses to be anonymous.
+
 sse_ssesecurities_mdgw_is120_v0_63.tradercode = {}
 
 -- Size: TraderCode
@@ -2153,12 +2314,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tradercode.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradercode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradercode, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradercode, range, value, display)
 
   return offset + length, value
 end
 
--- TradingPhaseCode
+-- ***********************************************************************
+-- TradingPhaseCode: Real-time phase and flags
+
 sse_ssesecurities_mdgw_is120_v0_63.tradingphasecode = {}
 
 -- Size: TradingPhaseCode
@@ -2176,12 +2339,15 @@ sse_ssesecurities_mdgw_is120_v0_63.tradingphasecode.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradingphasecode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradingphasecode, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradingphasecode, range, value, display)
 
   return offset + length, value
 end
 
--- TradingSessionID
+-- ***********************************************************************
+-- TradingSessionID: Market data status: this field is an 8-character string; each position, counted
+-- from the left, has a specific meaning; a position with no definition is filled with a space.
+
 sse_ssesecurities_mdgw_is120_v0_63.tradingsessionid = {}
 
 -- Size: TradingSessionID
@@ -2199,12 +2365,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tradingsessionid.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding))
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradingsessionid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradingsessionid, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradingsessionid, range, value, display)
 
   return offset + length, value
 end
 
--- TradSesMode
+-- ***********************************************************************
+-- TradSesMode: Trading session mode
+
 sse_ssesecurities_mdgw_is120_v0_63.tradsesmode = {}
 
 -- Size: TradSesMode
@@ -2231,12 +2399,14 @@ sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.dissect = function(buffer, offset
   local value = sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradsesmode, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradsesmode, range, value, display)
 
   return offset + length, value
 end
 
--- TransactTime
+-- ***********************************************************************
+-- TransactTime: Time the order or trade market data was generated: HHMMSSsss
+
 sse_ssesecurities_mdgw_is120_v0_63.transacttime = {}
 
 -- Size: TransactTime
@@ -2262,7 +2432,7 @@ sse_ssesecurities_mdgw_is120_v0_63.transacttime.dissect = function(buffer, offse
   local value = sse_ssesecurities_mdgw_is120_v0_63.transacttime.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.transacttime.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.transacttime, range, value, display)
+  tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.transacttime, range, value, display)
 
   return offset + length, value
 end
@@ -2272,7 +2442,11 @@ end
 -- Dissect Sse SseSecurities Mdgw Is120 0.63
 -----------------------------------------------------------------------
 
--- Standard Trailer
+-- ***********************************************************************
+-- Standard Trailer: The checksum is calculated from the start of the message header (header
+-- included) to the end of the message body. See Appendix 1 "Calculating the checksum" for sample
+-- code.
+
 sse_ssesecurities_mdgw_is120_v0_63.standard_trailer = {}
 
 -- Size: Standard Trailer
@@ -2298,12 +2472,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.standard_trailer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.standard_trailer, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.standard_trailer, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.standard_trailer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.standard_trailer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2312,7 +2486,9 @@ sse_ssesecurities_mdgw_is120_v0_63.standard_trailer.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Tick-by-Tick Trade Market Data Extension Fields
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields = {}
 
 -- Size: Tick-by-Tick Trade Market Data Extension Fields
@@ -2354,12 +2530,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_trade_market_data_extension_fields, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_trade_market_data_extension_fields, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2368,7 +2544,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields
   end
 end
 
+-- ***********************************************************************
 -- Tick-by-Tick Order Market Data Extension Fields
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields = {}
 
 -- Size: Tick-by-Tick Order Market Data Extension Fields
@@ -2454,12 +2632,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_order_market_data_extension_fields, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_order_market_data_extension_fields, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2468,7 +2646,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields
   end
 end
 
--- Tick-by-Tick Market Data Message ExtendFields
+-- ***********************************************************************
+-- Tick-by-Tick Market Data Message ExtendFields: Branch
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_extendfields = {}
 
 -- Dispatch: Tick-by-Tick Market Data Message ExtendFields
@@ -2492,7 +2672,13 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_extendfields.d
   return offset
 end
 
--- Tick-by-Tick Market Data Message
+-- ***********************************************************************
+-- Tick-by-Tick Market Data Message: Tick-by-tick market data includes tick-by-tick orders and
+-- tick-by-tick trades, sent in one data stream in the order they occur. Tick-by-tick order and
+-- tick-by-tick trade messages in the same channel share one continuous numbering of the message
+-- record number (ApplSeqNum). The client must use the continuity of the tick-by-tick sequence
+-- numbers to detect packet loss, and request retransmission over the TCP connection.
+
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message = {}
 
 -- Calculate size of: Tick-by-Tick Market Data Message
@@ -2571,12 +2757,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2585,7 +2771,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Market Data Snapshot Entries
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries = {}
 
 -- Size: Market Data Snapshot Entries
@@ -2606,8 +2794,8 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.fields = functio
 
   -- Implicit Market Data Snapshot Entries Index
   if market_data_snapshot_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_index, market_data_snapshot_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_index, market_data_snapshot_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Market Data Snapshot Entries MDEntryType: 2 Byte Ascii String Enum with 15 values
@@ -2629,12 +2817,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.dissect = function(buffer, offset, packet, parent, market_data_snapshot_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.fields(buffer, offset, packet, parent, market_data_snapshot_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2643,7 +2831,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Market Data Snapshot Extension Fields
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields = {}
 
 -- Calculate size of: Market Data Snapshot Extension Fields
@@ -2683,12 +2873,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_extension_fields, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_extension_fields, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2697,7 +2887,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields.dissect
   end
 end
 
+-- ***********************************************************************
 -- Index Market Data Snapshot Entries
+
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries = {}
 
 -- Size: Index Market Data Snapshot Entries
@@ -2716,8 +2908,8 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.fields = f
 
   -- Implicit Index Market Data Snapshot Entries Index
   if index_market_data_snapshot_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_index, index_market_data_snapshot_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries_index, index_market_data_snapshot_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Index Market Data Snapshot Entries MDEntryType: 2 Byte Ascii String Enum with 5 values
@@ -2733,12 +2925,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.dissect = function(buffer, offset, packet, parent, index_market_data_snapshot_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_entries, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.fields(buffer, offset, packet, parent, index_market_data_snapshot_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2747,7 +2939,9 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Index Market Data Snapshot Extension Fields
+
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields = {}
 
 -- Calculate size of: Index Market Data Snapshot Extension Fields
@@ -2787,12 +2981,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_extension_fields, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.index_market_data_snapshot_extension_fields, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2801,7 +2995,9 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields.d
   end
 end
 
--- Market Data Snapshot Message ExtendFields
+-- ***********************************************************************
+-- Market Data Snapshot Message ExtendFields: Branch
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_extendfields = {}
 
 -- Dispatch: Market Data Snapshot Message ExtendFields
@@ -2828,7 +3024,13 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_extendfields.dis
   return offset
 end
 
--- Market Data Snapshot Message
+-- ***********************************************************************
+-- Market Data Snapshot Message: The market data snapshot message publishes market data for
+-- securities. The exchange publishes full snapshot messages periodically and sends incremental
+-- snapshot messages when market data changes. Snapshot messages have no data dependency on one
+-- another; the client does not need to tell full and incremental messages apart and can replace its
+-- current data directly.
+
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message = {}
 
 -- Calculate size of: Market Data Snapshot Message
@@ -2922,12 +3124,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2936,7 +3138,11 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message.dissect = functi
   end
 end
 
--- Market Status Message
+-- ***********************************************************************
+-- Market Status Message: The market status message is used by the exchange to publish information
+-- such as the market status and the number of products. It is published periodically and when the
+-- market status changes.
+
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message = {}
 
 -- Size: Market Status Message
@@ -2974,12 +3180,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_status_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.market_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.market_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2988,7 +3194,26 @@ sse_ssesecurities_mdgw_is120_v0_63.market_status_message.dissect = function(buff
   end
 end
 
--- Retransmission Message
+-- ***********************************************************************
+-- Retransmission Message: The retransmission message is used to request market data on a channel
+-- that supports retransmission. For application messages that can be retransmitted (all types of
+-- tick-by-tick market data messages), if application messages are missing, the user can send a
+-- retransmission message upstream, which represents a retransmission request. The upstream handles
+-- retransmission requests in a "request–reply" manner: it returns the data to be retransmitted
+-- according to the start and end sequence numbers specified in the retransmission message, and
+-- after the retransmission is complete it returns a retransmission message reporting that the
+-- retransmission is complete; if the retransmission fails, it returns a retransmission message
+-- reporting that the retransmission failed. The upstream system supports retransmission of only one
+-- message gap at a time; when the upstream receives multiple retransmission requests, it returns a
+-- retransmission failure for the other request messages. For tick-by-tick market data, the channel
+-- code and the message record number can be used to determine whether messages have been lost. When
+-- the message record number received is <= the largest message record number already received on
+-- this channel, the message has already been received and should be ignored. When the message
+-- record number received is > the largest message record number already received +1 (for example,
+-- the largest message record number received is 100 and the new message record number is 102),
+-- messages have been lost, and the lost data should be recovered by sending a retransmission
+-- request.
+
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message = {}
 
 -- Size: Retransmission Message
@@ -3034,12 +3259,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.public_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.retransmission_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3048,7 +3273,11 @@ sse_ssesecurities_mdgw_is120_v0_63.retransmission_message.dissect = function(buf
   end
 end
 
--- Channel Heartbeat
+-- ***********************************************************************
+-- Channel Heartbeat: Tick-by-tick market data supports sending a heartbeat every 3 seconds during
+-- idle periods of data sending. If data sending stays busy, the channel heartbeat interval can
+-- exceed 3s.
+
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat = {}
 
 -- Size: Channel Heartbeat
@@ -3086,12 +3315,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat.dissect = function(buffer, offset, packet, parent)
   if show.public_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3100,7 +3329,13 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat.dissect = function(buffer, 
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The heartbeat message is used to monitor the state of the communication
+-- connection. When either side of the connection has not received or sent any data within the
+-- heartbeat interval (given by the HeartBtInt field), it must generate a heartbeat message and send
+-- it. If the receiver receives no message within twice the heartbeat interval, it can consider the
+-- market data session abnormal and can close the TCP connection immediately.
+
 sse_ssesecurities_mdgw_is120_v0_63.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -3117,7 +3352,11 @@ sse_ssesecurities_mdgw_is120_v0_63.heartbeat_message.dissect = function(buffer, 
   return offset
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: The logout message starts or confirms the end of a market data session. A
+-- disconnection without an exchange of logout messages is treated as an abnormal disconnection.
+-- After sending a logout message, neither side of the connection should send any further message.
+
 sse_ssesecurities_mdgw_is120_v0_63.logout_message = {}
 
 -- Size: Logout Message
@@ -3147,12 +3386,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.logout_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3161,7 +3400,9 @@ sse_ssesecurities_mdgw_is120_v0_63.logout_message.dissect = function(buffer, off
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: The client must send this message first when starting a market data session.
+
 sse_ssesecurities_mdgw_is120_v0_63.logon_message = {}
 
 -- Size: Logon Message
@@ -3199,12 +3440,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.logon_message, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3213,7 +3454,9 @@ sse_ssesecurities_mdgw_is120_v0_63.logon_message.dissect = function(buffer, offs
   end
 end
 
--- Message Body
+-- ***********************************************************************
+-- Message Body: Branch
+
 sse_ssesecurities_mdgw_is120_v0_63.message_body = {}
 
 -- Dispatch: Message Body
@@ -3238,7 +3481,9 @@ sse_ssesecurities_mdgw_is120_v0_63.message_body.dissect = function(buffer, offse
   return offset
 end
 
+-- ***********************************************************************
 -- Standard Header
+
 sse_ssesecurities_mdgw_is120_v0_63.standard_header = {}
 
 -- Size: Standard Header
@@ -3276,12 +3521,12 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.standard_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.standard_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.standard_header, buffer(offset, 0))
     local index = sse_ssesecurities_mdgw_is120_v0_63.standard_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = sse_ssesecurities_mdgw_is120_v0_63.standard_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3290,7 +3535,9 @@ sse_ssesecurities_mdgw_is120_v0_63.standard_header.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Binary Message
+
 sse_ssesecurities_mdgw_is120_v0_63.binary_message = {}
 
 -- Display: Binary Message
@@ -3326,16 +3573,16 @@ sse_ssesecurities_mdgw_is120_v0_63.binary_message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.binary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63.fields.binary_message, buffer(offset, 0))
     local decoded, failure = pcall(sse_ssesecurities_mdgw_is120_v0_63.binary_message.fields, bounded, offset, packet, parent, size_of_binary_message)
     if not decoded then
       undecoded(failure, parent, omi_sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded, "Binary Message does not decode within its "..size_of_binary_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Binary Message reads "..(failure - offset).." of its "..size_of_binary_message.." bytes")
     end
-    parent:set_len(size_of_binary_message)
+    tree.set_len(parent, size_of_binary_message)
     local display = sse_ssesecurities_mdgw_is120_v0_63.binary_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3372,7 +3619,9 @@ local binary_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: BINARY messages
+
 sse_ssesecurities_mdgw_is120_v0_63.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3425,7 +3674,7 @@ function omi_sse_ssesecurities_mdgw_is120_v0_63.dissector(buffer, packet, parent
   packet.cols.protocol = omi_sse_ssesecurities_mdgw_is120_v0_63.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63, buffer(), omi_sse_ssesecurities_mdgw_is120_v0_63.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_sse_ssesecurities_mdgw_is120_v0_63, buffer(), omi_sse_ssesecurities_mdgw_is120_v0_63.description, "("..buffer:len().." Bytes)")
   return sse_ssesecurities_mdgw_is120_v0_63.packet.dissect(buffer, packet, protocol)
 end
 

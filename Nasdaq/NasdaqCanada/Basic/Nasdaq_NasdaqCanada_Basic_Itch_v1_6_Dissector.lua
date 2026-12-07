@@ -156,6 +156,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -175,7 +189,10 @@ end
 -- Nasdaq NasdaqCanada Basic Itch 1.6 Fields
 -----------------------------------------------------------------------
 
--- Adjusted Closing Price
+-- ***********************************************************************
+-- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
+-- applicable corporate actions.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price = {}
 
 -- Size: Adjusted Closing Price
@@ -202,12 +219,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.dissect = function(bu
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.adjusted_closing_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.adjusted_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Denotes the Board Lot Size of the Symbol
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -225,12 +244,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.board_lot_size.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Broker
+-- ***********************************************************************
+-- Broker: The three digit numeric Broker Number of the buyer, or 001 for anonymous.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.broker = {}
 
 -- Size: Broker
@@ -248,12 +269,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.broker.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.broker, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Close Price
+-- ***********************************************************************
+-- Consolidated Close Price: The final last sale eligible transaction on any participating exchange
+-- received on the trading day.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price = {}
 
 -- Size: Consolidated Close Price
@@ -280,12 +304,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.dissect = function(
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_close_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated High Price
+-- ***********************************************************************
+-- Consolidated High Price: The highest price of any high/low eligible transaction on the trading
+-- day for any exchange.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price = {}
 
 -- Size: Consolidated High Price
@@ -312,12 +339,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.dissect = function(b
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_high_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Low Price
+-- ***********************************************************************
+-- Consolidated Low Price: The lowest price of any high/low eligible transaction on the trading day
+-- for any exchange.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price = {}
 
 -- Size: Consolidated Low Price
@@ -344,12 +374,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.dissect = function(bu
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_low_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Open Price
+-- ***********************************************************************
+-- Consolidated Open Price: The first last sale eligible transactions received on the trading day
+-- for any participating exchange.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price = {}
 
 -- Size: Consolidated Open Price
@@ -376,12 +409,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.dissect = function(b
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_open_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Trade Volume
+-- ***********************************************************************
+-- Consolidated Trade Volume: Reflects the volume for the Stock Symbol as reported by each exchange
+-- at the time that the trade message was generated.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume = {}
 
 -- Size: Consolidated Trade Volume
@@ -402,12 +438,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.dissect = function
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_trade_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Consolidated Volume
+-- ***********************************************************************
+-- Consolidated Volume: Reflects the sum of the total volume for the issue from all participating
+-- exchanges.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume = {}
 
 -- Size: Consolidated Volume
@@ -428,12 +467,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: The three digit numeric Broker Number of the seller, or 001 for anonymous.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.contra_broker = {}
 
 -- Size: Contra Broker
@@ -451,12 +492,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.contra_broker.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price
+-- ***********************************************************************
+-- Corrected Trade Price: The price associated with the trade correction being reported.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
@@ -483,12 +526,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.dissect = function(buf
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.corrected_trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.corrected_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Size
+-- ***********************************************************************
+-- Corrected Trade Size: Indicates the reported number of shares on the trade correction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size = {}
 
 -- Size: Corrected Trade Size
@@ -509,12 +554,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.dissect = function(buff
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.corrected_trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.corrected_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Denotes the Currency of the Symbol
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.currency = {}
 
 -- Size: Currency
@@ -540,12 +587,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.currency.dissect = function(buffer, offset, 
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.currency.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Denotes the Nasdaq Canada market system event code.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.event_code = {}
 
 -- Size: Event Code
@@ -575,12 +624,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.dissect = function(buffer, offset
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Symbol
+-- ***********************************************************************
+-- Issue Symbol: Denotes the security symbol for the issue in the Nasdaq execution system.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.issue_symbol = {}
 
 -- Size: Issue Symbol
@@ -598,12 +649,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.issue_symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.issue_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.issue_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.issue_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Center Close Price
+-- ***********************************************************************
+-- Listing Center Close Price: The final last sale eligible transactions received on the trading day
+-- from the primary listing exchange.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price = {}
 
 -- Size: Listing Center Close Price
@@ -630,12 +684,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.dissect = functio
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_center_close_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_center_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Center Open Price
+-- ***********************************************************************
+-- Listing Center Open Price: The first last sale eligible transactions received on the trading day
+-- from the primary listing exchange.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price = {}
 
 -- Size: Listing Center Open Price
@@ -662,12 +719,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.dissect = function
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_center_open_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_center_open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Indicates the primary listing market for the stock.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market = {}
 
 -- Size: Listing Market
@@ -695,12 +754,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.dissect = function(buffer, of
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_market, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Denotes the Nasdaq Canada trading book that generated the message.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.market = {}
 
 -- Size: Market
@@ -728,12 +789,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.market.dissect = function(buffer, offset, pa
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.market.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.market, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_count = {}
 
 -- Size: Message Count
@@ -754,12 +817,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.dissect = function(buffer, off
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_length = {}
 
 -- Size: Message Length
@@ -780,12 +845,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.dissect = function(buffer, of
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -818,12 +885,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.dissect = function(buffer, offs
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Canada Best Ask Price
+-- ***********************************************************************
+-- Nasdaq Canada Best Ask Price: Denotes the best ask price across Nasdaq Canada Market Centers.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price = {}
 
 -- Size: Nasdaq Canada Best Ask Price
@@ -850,12 +919,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.dissect = funct
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_ask_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Canada Best Ask Size
+-- ***********************************************************************
+-- Nasdaq Canada Best Ask Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq Canada trading book(s) at the best ask price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size = {}
 
 -- Size: Nasdaq Canada Best Ask Size
@@ -876,12 +948,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.dissect = functi
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Canada Best Bid Price
+-- ***********************************************************************
+-- Nasdaq Canada Best Bid Price: Denotes the best bid price across Nasdaq Canada Market Centers.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price = {}
 
 -- Size: Nasdaq Canada Best Bid Price
@@ -908,12 +982,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.dissect = funct
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_bid_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Canada Best Bid Size
+-- ***********************************************************************
+-- Nasdaq Canada Best Bid Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq Canada trading book(s) at the best bid price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size = {}
 
 -- Size: Nasdaq Canada Best Bid Size
@@ -934,12 +1011,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.dissect = functi
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Cx 2 Best Ask Size
+-- ***********************************************************************
+-- Nasdaq Cx 2 Best Ask Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq CX2 trading book at the Nasdaq Canada best ask price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size = {}
 
 -- Size: Nasdaq Cx 2 Best Ask Size
@@ -960,12 +1040,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.dissect = function
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Cx 2 Best Bid Size
+-- ***********************************************************************
+-- Nasdaq Cx 2 Best Bid Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq CX2 trading book at the Nasdaq Canada best bid price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size = {}
 
 -- Size: Nasdaq Cx 2 Best Bid Size
@@ -986,12 +1069,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.dissect = function
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Cxc Best Ask Size
+-- ***********************************************************************
+-- Nasdaq Cxc Best Ask Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq CXC trading book at the Nasdaq Canada best ask price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size = {}
 
 -- Size: Nasdaq Cxc Best Ask Size
@@ -1012,12 +1098,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.dissect = function(
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_ask_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Nasdaq Cxc Best Bid Size
+-- ***********************************************************************
+-- Nasdaq Cxc Best Bid Size: Denotes the aggregated number of shares available for display within
+-- the Nasdaq CXC trading book at the Nasdaq Canada best bid price.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size = {}
 
 -- Size: Nasdaq Cxc Best Bid Size
@@ -1038,12 +1127,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.dissect = function(
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_bid_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Number
+-- ***********************************************************************
+-- Original Trade Number: Indicates the source's internal number associated with the given trade
+-- transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number = {}
 
 -- Size: Original Trade Number
@@ -1064,12 +1156,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.dissect = function(buf
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price
+-- ***********************************************************************
+-- Original Trade Price: The price associated with the original trade transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price = {}
 
 -- Size: Original Trade Price
@@ -1096,12 +1190,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.dissect = function(buff
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Size
+-- ***********************************************************************
+-- Original Trade Size: Indicates the reported number of shares on the original trade transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size = {}
 
 -- Size: Original Trade Size
@@ -1122,12 +1218,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Originating Market Center Identifier
+-- ***********************************************************************
+-- Originating Market Center Identifier: Denotes the Nasdaq Canada trading book that generated the
+-- trade message.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier = {}
 
 -- Size: Originating Market Center Identifier
@@ -1155,12 +1254,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.dissect
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.originating_market_center_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.originating_market_center_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Modifier Level 1
+-- ***********************************************************************
+-- Sale Condition Modifier Level 1: Used for Trade Attribute Information
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1 = {}
 
 -- Size: Sale Condition Modifier Level 1
@@ -1194,12 +1295,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.dissect = fu
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sale_condition_modifier_level_1, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sale_condition_modifier_level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sales Condition Modifier Level 2
+-- ***********************************************************************
+-- Sales Condition Modifier Level 2: Used for Cross Type Information
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2 = {}
 
 -- Size: Sales Condition Modifier Level 2
@@ -1242,12 +1345,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.dissect = f
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_2, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Sales Condition Modifier Level 3
+-- ***********************************************************************
+-- Sales Condition Modifier Level 3: Used for Settlement Terms Information
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3 = {}
 
 -- Size: Sales Condition Modifier Level 3
@@ -1281,12 +1386,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.dissect = f
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_3, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sales Condition Modifier Level 4
+-- ***********************************************************************
+-- Sales Condition Modifier Level 4: Used for Board Lot Eligibility Information
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4 = {}
 
 -- Size: Sales Condition Modifier Level 4
@@ -1312,12 +1419,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.dissect = f
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_4, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_4, range, value, display)
 
   return offset + length, value
 end
 
--- Security Class
+-- ***********************************************************************
+-- Security Class: Indicates the primary listing market for the issue.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.security_class = {}
 
 -- Size: Security Class
@@ -1345,12 +1454,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.dissect = function(buffer, of
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.security_class, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.security_class, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1371,12 +1482,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.dissect = function(buffer, o
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.session = {}
 
 -- Size: Session
@@ -1410,12 +1523,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.session.dissect = function(buffer, offset, p
 
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Display Name
+-- ***********************************************************************
+-- Stock Display Name: 1*40 Printable ASCII; no default
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_display_name = {}
 
 -- Size: Stock Display Name
@@ -1433,12 +1548,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_display_name.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_display_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_display_name, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_display_name, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol
+-- ***********************************************************************
+-- Stock Symbol: Denotes the Nasdaq Canada stock identifier for which the QBBO quotation message is
+-- being generated.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_symbol = {}
 
 -- Size: Stock Symbol
@@ -1456,12 +1574,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Denotes whether the trading state of the Canada trading books is currently halted.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_status = {}
 
 -- Size: System Status
@@ -1487,12 +1607,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.dissect = function(buffer, off
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.system_status, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp
+-- ***********************************************************************
+-- Time Stamp: Denotes the time stamp of the Nasdaq Canada trading book that generated the quote
+-- message.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp = {}
 
 -- Size: Time Stamp
@@ -1544,12 +1667,15 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.dissect = function(buffer, offset
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.time_stamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.time_stamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Control Number
+-- ***********************************************************************
+-- Trade Control Number: Indicates the source's internal control number associated with the given
+-- trade transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number = {}
 
 -- Size: Trade Control Number
@@ -1570,12 +1696,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.dissect = function(buff
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_control_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_control_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Indicates the source's internal number associated with the given trade transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number = {}
 
 -- Size: Trade Number
@@ -1596,12 +1724,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.dissect = function(buffer, offs
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: The price associated with the trade transaction being reported.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price = {}
 
 -- Size: Trade Price
@@ -1628,12 +1758,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.dissect = function(buffer, offse
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Size
+-- ***********************************************************************
+-- Trade Size: Indicates the reported number of shares on the trade transaction.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size = {}
 
 -- Size: Trade Size
@@ -1654,7 +1786,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.dissect = function(buffer, offset
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_size, range, value, display)
 
   return offset + length, value
 end
@@ -1664,7 +1796,10 @@ end
 -- Dissect Nasdaq NasdaqCanada Basic Itch 1.6
 -----------------------------------------------------------------------
 
--- Adjusted Closing Price Message
+-- ***********************************************************************
+-- Adjusted Closing Price Message: Previous Day Adjusted Close Price, sent at 7:00AM to reflect any
+-- adjustments made overnight.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message = {}
 
 -- Size: Adjusted Closing Price Message
@@ -1702,12 +1837,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.adjusted_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.adjusted_closing_price_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1716,7 +1851,10 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message.dissect = fun
   end
 end
 
--- End Of Day Trade Summary Message
+-- ***********************************************************************
+-- End Of Day Trade Summary Message: Published once at 4:15PM and again at 5:15PM, including all
+-- traded symbols from the day.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message = {}
 
 -- Size: End Of Day Trade Summary Message
@@ -1774,12 +1912,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.end_of_day_trade_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.end_of_day_trade_summary_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1788,7 +1926,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message.dissect = f
   end
 end
 
--- Stock Status Message
+-- ***********************************************************************
+-- Stock Status Message: Indicates the current trading status of a stock.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message = {}
 
 -- Size: Stock Status Message
@@ -1826,12 +1966,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_status_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1840,7 +1980,10 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message.dissect = function(buff
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: Disseminated at the start of each trading day for all active symbols in
+-- the Nasdaq Execution system.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -1886,12 +2029,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.stock_directory_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1900,7 +2043,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message.dissect = function(b
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Issued to indicate a market state event.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message = {}
 
 -- Size: System Event Message
@@ -1934,12 +2079,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1948,7 +2093,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message.dissect = function(buff
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Sent if a Trade is corrected during the same day as its execution.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -2002,12 +2149,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_correction_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2016,7 +2163,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message.dissect = function(
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: Sent if a Trade is cancelled during the same day as its execution.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -2050,12 +2199,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_break_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2064,7 +2213,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message.dissect = function(buffe
   end
 end
 
--- Sale Condition Modifier
+-- ***********************************************************************
+-- Sale Condition Modifier: Sale condition modifier consists of four levels
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier = {}
 
 -- Size: Sale Condition Modifier
@@ -2102,12 +2253,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sale_condition_modifier, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sale_condition_modifier, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2116,7 +2267,10 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier.dissect = function(b
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: Relays all transactions available from or reported by the three Nasdaq
+-- Canada Trading Books for the current business day.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -2178,12 +2332,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_report_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2192,7 +2346,10 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message.dissect = function(buff
   end
 end
 
--- Quotation Message
+-- ***********************************************************************
+-- Quotation Message: Combined Quotation Report of the Nasdaq Canada best bid and offer, with size
+-- attributed to the CXC and CX2 trading books.
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message = {}
 
 -- Size: Quotation Message
@@ -2254,12 +2411,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.quotation_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2268,7 +2425,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message.dissect = function(buffer,
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.payload = {}
 
 -- Dispatch: Payload
@@ -2294,7 +2453,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_header = {}
 
 -- Size: Message Header
@@ -2324,12 +2485,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2338,7 +2499,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_header.dissect = function(buffer, of
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.message = {}
 
 -- Read runtime size of: Message
@@ -2362,14 +2525,14 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message.fields = function(buffer, offset, pa
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nasdaqcanada_basic_itch_v1_6.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_sequence_number, UInt64.new(nasdaq_nasdaqcanada_basic_itch_v1_6.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_sequence_number, UInt64.new(nasdaq_nasdaqcanada_basic_itch_v1_6.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2391,11 +2554,11 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message, buffer(offset, 0))
     local current = nasdaq_nasdaqcanada_basic_itch_v1_6.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2406,7 +2569,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message.dissect = function(buffer, offset, p
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_session = {}
 
 -- Display: End Of Session
@@ -2423,7 +2588,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2440,7 +2607,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.heartbeat.dissect = function(buffer, offset,
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.messages = {}
 
 -- Dispatch: Messages
@@ -2470,7 +2639,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.messages.dissect = function(buffer, offset, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header = {}
 
 -- Size: Packet Header
@@ -2507,12 +2678,12 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2521,7 +2692,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header.dissect = function(buffer, off
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nasdaqcanada_basic_itch_v1_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -2560,7 +2733,7 @@ function omi_nasdaq_nasdaqcanada_basic_itch_v1_6.dissector(buffer, packet, paren
   packet.cols.protocol = omi_nasdaq_nasdaqcanada_basic_itch_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6, buffer(), omi_nasdaq_nasdaqcanada_basic_itch_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nasdaqcanada_basic_itch_v1_6, buffer(), omi_nasdaq_nasdaqcanada_basic_itch_v1_6.description, "("..buffer:len().." Bytes)")
   return nasdaq_nasdaqcanada_basic_itch_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

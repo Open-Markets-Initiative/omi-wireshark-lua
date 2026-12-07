@@ -243,6 +243,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -292,7 +306,9 @@ end
 -- Cboe CedxDerivatives MulticastDepthOfBook Pitch 1.11 Fields
 -----------------------------------------------------------------------
 
--- Algorithmic Indicator
+-- ***********************************************************************
+-- Algorithmic Indicator: MMT Level 3.9
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator = {}
 
 -- Size: Algorithmic Indicator
@@ -313,12 +329,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.diss
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Algorithmic Trade
+-- ***********************************************************************
+-- Algorithmic Trade: MMT Level 3.9
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade = {}
 
 -- Size: Algorithmic Trade
@@ -344,12 +362,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.dissect 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_trade, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Auction End Offset
+-- ***********************************************************************
+-- Auction End Offset: Nanosecond offset from last timestamp
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset = {}
 
 -- Size: Auction End Offset
@@ -370,12 +390,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.dissect
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_offset, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Day specific identifier assigned to this auction
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id = {}
 
 -- Size: Auction Id
@@ -396,12 +418,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Only Price
+-- ***********************************************************************
+-- Auction Only Price: Uncollared VMIM price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price = {}
 
 -- Size: Auction Only Price
@@ -428,12 +452,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.dissect
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_only_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_only_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Opening Type
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type = {}
 
 -- Size: Auction Opening Type
@@ -454,12 +480,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.disse
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_opening_type, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_opening_type, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: O = Regular Opening
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type = {}
 
 -- Size: Auction Type
@@ -486,12 +514,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Benchmark Reference Price Indicator
+-- ***********************************************************************
+-- Benchmark Reference Price Indicator: MMT Levels 3.5
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator = {}
 
 -- Size: Benchmark Reference Price Indicator
@@ -518,12 +548,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.benchmark_reference_price_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.benchmark_reference_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Block Volume
+-- ***********************************************************************
+-- Block Volume: Total number of block contracts traded
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume = {}
 
 -- Size: Block Volume
@@ -544,12 +576,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.block_volume, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.block_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Contracts
+-- ***********************************************************************
+-- Buy Contracts: Cumulative buy contracts at the Reference Price and above
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts = {}
 
 -- Size: Buy Contracts
@@ -570,12 +604,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.dissect = fu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.buy_contracts, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.buy_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Call Put
+-- ***********************************************************************
+-- Call Put: Call/Put
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put = {}
 
 -- Size: Call Put
@@ -601,12 +637,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.dissect = functio
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.call_put, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.call_put, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Contracts Long
+-- ***********************************************************************
+-- Cancelled Contracts Long: Number of contracts cancelled
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long = {}
 
 -- Size: Cancelled Contracts Long
@@ -627,12 +665,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.d
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_long, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_long, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Contracts Short
+-- ***********************************************************************
+-- Cancelled Contracts Short: Number of contracts cancelled
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short = {}
 
 -- Size: Cancelled Contracts Short
@@ -653,12 +693,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cboe Trade Flags
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags = {}
 
 -- Size: Cboe Trade Flags
@@ -686,12 +728,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cboe_trade_flags, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cboe_trade_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: For futures represents a calculated price based upon VWAP, last traded or mid-point
+-- price. For options represents a price provided by an external vendor
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price = {}
 
 -- Size: Close Price
@@ -718,12 +763,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.dissect = func
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.close_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Complex Instrument Id
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_id = {}
 
 -- Size: Complex Instrument Id
@@ -741,12 +788,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_id.diss
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.complex_instrument_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.complex_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Composite Market Bid Price
+-- ***********************************************************************
+-- Composite Market Bid Price: Bid Price of the prevailing Composite Market
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price = {}
 
 -- Size: Composite Market Bid Price
@@ -773,12 +822,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.composite_market_bid_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.composite_market_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Composite Market Offer Price
+-- ***********************************************************************
+-- Composite Market Offer Price: Offer Price of the prevailing Composite Market
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price = {}
 
 -- Size: Composite Market Offer Price
@@ -805,12 +856,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_pri
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.composite_market_offer_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.composite_market_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Contract size of Instrument
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size = {}
 
 -- Size: Contract Size
@@ -831,12 +884,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.dissect = fu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contract_size, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Contracts Extended
+-- ***********************************************************************
+-- Contracts Extended: Number of contracts executed
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended = {}
 
 -- Size: Contracts Extended
@@ -857,12 +912,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.dissect
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_extended, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_extended, range, value, display)
 
   return offset + length, value
 end
 
--- Contracts Long
+-- ***********************************************************************
+-- Contracts Long: Number of contracts associated with this order after this modify
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long = {}
 
 -- Size: Contracts Long
@@ -883,12 +940,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_long, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_long, range, value, display)
 
   return offset + length, value
 end
 
--- Contracts Short
+-- ***********************************************************************
+-- Contracts Short: Number of contracts associated with this order after this modify
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short = {}
 
 -- Size: Contracts Short
@@ -909,12 +968,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.dissect = 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_short, range, value, display)
 
   return offset + length, value
 end
 
--- Crossing Trade
+-- ***********************************************************************
+-- Crossing Trade: MMT Level 3.3
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade = {}
 
 -- Size: Crossing Trade
@@ -940,12 +1001,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.crossing_trade, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.crossing_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Traded currency.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.currency = {}
 
 -- Size: Currency
@@ -963,12 +1026,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.currency.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.currency, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Customer Indicator
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator = {}
 
 -- Size: Customer Indicator
@@ -994,12 +1059,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.dissect
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.customer_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.customer_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Deferral Or Enrichment Type
+-- ***********************************************************************
+-- Deferral Or Enrichment Type: MMT Level 4.2
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type = {}
 
 -- Size: Deferral Or Enrichment Type
@@ -1035,12 +1102,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_typ
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.deferral_or_enrichment_type, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.deferral_or_enrichment_type, range, value, display)
 
   return offset + length, value
 end
 
--- Duplicative Indicator
+-- ***********************************************************************
+-- Duplicative Indicator: MMT Level 5
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator = {}
 
 -- Size: Duplicative Indicator
@@ -1066,12 +1135,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.diss
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.duplicative_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ecrp Volume
+-- ***********************************************************************
+-- Ecrp Volume: Unused in CEDX
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume = {}
 
 -- Size: Ecrp Volume
@@ -1092,12 +1163,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.dissect = func
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ecrp_volume, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ecrp_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Cum Dividend
+-- ***********************************************************************
+-- Ex Cum Dividend: MMT Level 3.6
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend = {}
 
 -- Size: Ex Cum Dividend
@@ -1123,12 +1196,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.dissect = 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ex_cum_dividend, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ex_cum_dividend, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares/contracts executed
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -1149,12 +1224,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.dissect 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
+-- also referenced in the Trade Break message
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id = {}
 
 -- Size: Execution Id
@@ -1175,12 +1253,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Venue
+-- ***********************************************************************
+-- Execution Venue: Always CEDX.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_venue = {}
 
 -- Size: Execution Venue
@@ -1198,12 +1278,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_venue.dissect = 
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_venue, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration Date of Instrument
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1227,12 +1309,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.dissect = 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest trade price or best bid for the day.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price = {}
 
 -- Size: High Price
@@ -1259,12 +1343,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.high_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Equal to Reference Price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price = {}
 
 -- Size: Indicative Price
@@ -1291,12 +1377,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Is Fast
+-- ***********************************************************************
+-- Is Fast: LPP obligations
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast = {}
 
 -- Size: Is Fast
@@ -1322,12 +1410,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.dissect = function
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.is_fast, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.is_fast, range, value, display)
 
   return offset + length, value
 end
 
--- Issue
+-- ***********************************************************************
+-- Issue: S = Initial Settlement R = Re-issued Settlement
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue = {}
 
 -- Size: Issue
@@ -1353,12 +1443,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.dissect = function(b
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.issue, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.issue, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Count
+-- ***********************************************************************
+-- Leg Count: The number of legs in the complex instrument
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count = {}
 
 -- Size: Leg Count
@@ -1379,12 +1471,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.dissect = functi
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_count, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1405,12 +1499,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.dissect = functi
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Option, Future or Equity Symbol of leg
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1428,12 +1524,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length = {}
 
 -- Size: Length
@@ -1454,12 +1553,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.dissect = function(
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Listing State
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state = {}
 
 -- Size: Listing State
@@ -1486,12 +1587,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.dissect = fu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.listing_state, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.listing_state, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest trade price or best offer for the day.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price = {}
 
 -- Size: Low Price
@@ -1518,12 +1621,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.dissect = functi
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.low_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Mechanism
+-- ***********************************************************************
+-- Market Mechanism: MMT Level level 1
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -1554,12 +1659,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count = {}
 
 -- Size: Message Count
@@ -1580,12 +1687,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.dissect = fu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length = {}
 
 -- Size: Message Length
@@ -1606,12 +1715,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type = {}
 
 -- Size: Message Type
@@ -1729,12 +1840,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Modification Indicator
+-- ***********************************************************************
+-- Modification Indicator: MMT Level 3.4
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator = {}
 
 -- Size: Modification Indicator
@@ -1761,12 +1874,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.dis
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modification_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Multiplier
+-- ***********************************************************************
+-- Multiplier: Width Multiplier
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier = {}
 
 -- Size: Multiplier
@@ -1793,12 +1908,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.multiplier, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiated Trade
+-- ***********************************************************************
+-- Negotiated Trade: MMT Levels 3.2
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade = {}
 
 -- Size: Negotiated Trade
@@ -1830,12 +1947,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.negotiated_trade, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.negotiated_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Off Book Automated Indicator
+-- ***********************************************************************
+-- Off Book Automated Indicator: MMT Level 3.7
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator = {}
 
 -- Size: Off Book Automated Indicator
@@ -1862,12 +1981,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicat
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Unused in CEDX
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest = {}
 
 -- Size: Open Interest
@@ -1888,12 +2009,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.dissect = fu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_interest, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: If Total Volume greater than 0, represents the first trade of the day
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price = {}
 
 -- Size: Open Price
@@ -1920,12 +2043,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Condition
+-- ***********************************************************************
+-- Opening Condition: O = Would open Q = Need quote to open B = Need more buyers S = Need more
+-- sellers C = Crossed Composite Market
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition = {}
 
 -- Size: Opening Condition
@@ -1954,12 +2080,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.dissect 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.opening_condition, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.opening_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id = {}
 
 -- Size: Order Id
@@ -1980,12 +2108,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.dissect = functio
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Executing Broker (optional) of firm attributed to this quote
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.participant_id = {}
 
 -- Size: Participant Id
@@ -2003,12 +2133,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.participant_id.dissect = f
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.participant_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The limit order price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price = {}
 
 -- Size: Price
@@ -2035,12 +2167,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.dissect = function(b
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Formation Discovery Process
+-- ***********************************************************************
+-- Price Formation Discovery Process: MMT Level 3.8
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process = {}
 
 -- Size: Price Formation Discovery Process
@@ -2068,12 +2202,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_formation_discovery_process, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_formation_discovery_process, range, value, display)
 
   return offset + length, value
 end
 
--- Price Increment
+-- ***********************************************************************
+-- Price Increment: Minimum Price Increment
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment = {}
 
 -- Size: Price Increment
@@ -2100,12 +2236,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.dissect = 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_increment, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_increment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Level
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level = {}
 
 -- Size: Price Level
@@ -2132,12 +2270,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.dissect = func
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level, range, value, display)
 
   return offset + length, value
 end
 
--- Price Level Count
+-- ***********************************************************************
+-- Price Level Count: Number of price levels present in this auction
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count = {}
 
 -- Size: Price Level Count
@@ -2158,12 +2298,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.dissect 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_count, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_count, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: The limit order price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short = {}
 
 -- Size: Price Short
@@ -2190,12 +2332,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.dissect = func
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code Long
+-- ***********************************************************************
+-- Product Code Long: Cboe Symbol for underlying Product
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_long = {}
 
 -- Size: Product Code Long
@@ -2213,12 +2357,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_long.dissect 
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.product_code_long, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.product_code_long, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code Short
+-- ***********************************************************************
+-- Product Code Short: Product
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_short = {}
 
 -- Size: Product Code Short
@@ -2236,12 +2382,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_short.dissect
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.product_code_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.product_code_short, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Mode Deferral Reason
+-- ***********************************************************************
+-- Publication Mode Deferral Reason: MMT Level 4.1
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason = {}
 
 -- Size: Publication Mode Deferral Reason
@@ -2272,12 +2420,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.publication_mode_deferral_reason, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.publication_mode_deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Instrument quantity added to the complex book (may be less than the number entered).
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity = {}
 
 -- Size: Quantity
@@ -2298,12 +2448,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.dissect = functio
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Instrument quantity being added to the complex book (may be less than the number
+-- entered).
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short = {}
 
 -- Size: Quantity Short
@@ -2324,12 +2477,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Collared VMIM price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price = {}
 
 -- Size: Reference Price
@@ -2356,12 +2511,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.dissect = 
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reference_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Quantity
+-- ***********************************************************************
+-- Remaining Quantity: Number of shares/contracts remaining after the execution
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity = {}
 
 -- Size: Remaining Quantity
@@ -2382,12 +2539,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.dissect
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.remaining_quantity, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -2408,12 +2567,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.parse(range):tohex(false, " ")
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sell Contracts
+-- ***********************************************************************
+-- Sell Contracts: Cumulative sell contracts at the Reference Price and below
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts = {}
 
 -- Size: Sell Contracts
@@ -2434,12 +2595,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sell_contracts, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sell_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence = {}
 
 -- Size: Sequence
@@ -2460,12 +2623,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.dissect = functio
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price = {}
 
 -- Size: Settlement Price
@@ -2492,12 +2657,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side = {}
 
 -- Size: Side
@@ -2518,12 +2685,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.dissect = function(bu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: Order Side
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator = {}
 
 -- Size: Side Indicator
@@ -2549,12 +2718,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.dissect = f
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Special Dividend
+-- ***********************************************************************
+-- Special Dividend: MMT Level 3.6
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend = {}
 
 -- Size: Special Dividend
@@ -2575,12 +2746,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.dissect =
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.special_dividend, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.special_dividend, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Trading Status
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status = {}
 
 -- Size: Status
@@ -2610,12 +2783,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.dissect = function(
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.status, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price of Instrument
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price = {}
 
 -- Size: Strike Price
@@ -2642,12 +2817,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.strike_price, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol = {}
 
 -- Size: Symbol
@@ -2665,12 +2842,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Long
+-- ***********************************************************************
+-- Symbol Long: Symbol
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_long = {}
 
 -- Size: Symbol Long
@@ -2688,12 +2867,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_long.dissect = func
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol_long, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol_long, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Short
+-- ***********************************************************************
+-- Symbol Short: Symbol
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_short = {}
 
 -- Size: Symbol Short
@@ -2711,12 +2892,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_short.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol_short, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Number of whole seconds from midnight Eastern Time
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time = {}
 
 -- Size: Time
@@ -2731,8 +2914,8 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.current = nil
 -- Generated: Time
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.generated = function(value, range, packet, parent)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.display(value)
-  local time = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time, range, value, display)
-  time:set_generated()
+  local time = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time, range, value, display)
+  tree.set_generated(time)
 end
 
 -- Display: Time
@@ -2747,12 +2930,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.dissect = function(bu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset = {}
 
 -- Size: Time Offset
@@ -2773,12 +2958,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.dissect = func
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of contracts traded
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume = {}
 
 -- Size: Total Volume
@@ -2799,12 +2986,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Trade Date for the settlement
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date = {}
 
 -- Size: Trade Date
@@ -2828,12 +3017,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Cboe generated identifier of this trade. This identifier is guaranteed to be unique for
+-- at least 7 calendar days.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id = {}
 
 -- Size: Trade Id
@@ -2854,12 +3046,15 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.dissect = functio
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_id, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Timestamp
+-- ***********************************************************************
+-- Trade Timestamp: Date/Time on which the trade occurred, encoded as the number of nanoseconds
+-- since the January 1st 1970 UTC (also known as the Unix epoch).
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp = {}
 
 -- Size: Trade Timestamp
@@ -2880,12 +3075,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.dissect = 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Mode
+-- ***********************************************************************
+-- Trading Mode: MMT Level level 2
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode = {}
 
 -- Size: Trading Mode
@@ -2920,12 +3117,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.dissect = fun
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trading_mode, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trading_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Category
+-- ***********************************************************************
+-- Transaction Category: MMT Levels 3.1
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category = {}
 
 -- Size: Transaction Category
@@ -2954,12 +3153,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.disse
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit = {}
 
 -- Size: Unit
@@ -2980,12 +3181,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.dissect = function(bu
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Total volume of responses at this Price Level
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume = {}
 
 -- Size: Volume
@@ -3006,12 +3209,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.dissect = function(
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.volume, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Width Type
+-- ***********************************************************************
+-- Width Type: R = Regular
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type = {}
 
 -- Size: Width Type
@@ -3036,12 +3241,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.dissect = funct
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.width_type, range, value, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.width_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction End Time
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time = {}
 
 -- Translate: Auction End Time
@@ -3085,12 +3292,12 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time.composite
   local auction_end_offset = range:le_uint()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time.translate(auction_end_offset, stored_time)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time.display(auction_end_offset, stored_time, packet)
-  parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_time, range, value, display)
+  parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_time, range, value, display)
 
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.generated(stored_time, range, packet, parent)
 
   display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.display(auction_end_offset)
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_offset, range, auction_end_offset, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_offset, range, auction_end_offset, display)
 
   return offset + length, value
 end
@@ -3108,7 +3315,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time.dissect =
   return cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.timestamp = {}
 
 -- Translate: Timestamp
@@ -3152,12 +3361,12 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.timestamp.composite = func
   local time_offset = range:le_uint()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.timestamp.translate(time_offset, stored_time)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.timestamp.display(time_offset, stored_time, packet)
-  parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.timestamp, range, value, display)
 
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.generated(stored_time, range, packet, parent)
 
   display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.display(time_offset)
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -3180,7 +3389,9 @@ end
 -- Dissect Cboe CedxDerivatives MulticastDepthOfBook Pitch 1.11
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Summary Flags
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags = {}
 
 -- Size: Summary Flags
@@ -3213,22 +3424,22 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.bits = function(range, value, packet, parent)
 
   -- High Price 1: 1 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.high_price_1, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.high_price_1, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unused_1, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unused_1, range, value)
 
   -- Low Price 1: 1 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.low_price_1, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.low_price_1, range, value)
 
   -- Second Unused 1: 1 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.second_unused_1, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.second_unused_1, range, value)
 
   -- Open And Close Price: 1 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_and_close_price, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_and_close_price, range, value)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unused_3, range, value)
+  tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unused_3, range, value)
 end
 
 -- Dissect: Summary Flags
@@ -3237,7 +3448,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.dissect = fu
   local range = buffer(offset, size)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.summary_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.summary_flags, range, display)
 
   if show.structs then
     cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.bits(range, value, packet, element)
@@ -3246,7 +3457,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.dissect = fu
   return offset + size, value
 end
 
--- End Of Day Summary Message
+-- ***********************************************************************
+-- End Of Day Summary Message: The End of Day Summary is sent out right after trading ends for a
+-- symbol and contains a summary of trading activity for that symbol for the day
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message = {}
 
 -- Size: End Of Day Summary Message
@@ -3316,12 +3530,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.end_of_day_summary_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3330,7 +3544,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message
   end
 end
 
--- Settlement Message
+-- ***********************************************************************
+-- Settlement Message: Settlement messages are normally sent once per day per instrument after
+-- settlement prices have been calculated for all applicable instruments on a given business date
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message = {}
 
 -- Size: Settlement Message
@@ -3372,12 +3589,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.settlement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.settlement_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3386,7 +3603,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message.dissect
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: The Trade Break message is sent whenever an execution is broken
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -3416,12 +3635,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3430,7 +3649,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message.dissec
   end
 end
 
--- Leg Group
+-- ***********************************************************************
+-- Leg Group: Leg
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group = {}
 
 -- Size: Leg Group
@@ -3449,8 +3670,8 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.fields = functio
 
   -- Implicit Leg Group Index
   if leg_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_group_index, leg_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_group_index, leg_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol: Printable ASCII
@@ -3466,12 +3687,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.dissect = function(buffer, offset, packet, parent, leg_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_group, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.fields(buffer, offset, packet, parent, leg_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3480,7 +3701,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.dissect = functi
   end
 end
 
--- Complex Instrument Definition Message
+-- ***********************************************************************
+-- Complex Instrument Definition Message: A Complex Instrument Definition message represents a
+-- complex instrument that is available to place orders
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definition_message = {}
 
 -- Calculate size of: Complex Instrument Definition Message
@@ -3535,12 +3759,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.complex_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.complex_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3549,7 +3773,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definit
   end
 end
 
--- Options Instrument Definition Message
+-- ***********************************************************************
+-- Options Instrument Definition Message: Options Instrument Definition
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definition_message = {}
 
 -- Size: Options Instrument Definition Message
@@ -3607,12 +3833,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.options_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.options_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3621,7 +3847,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definit
   end
 end
 
--- Futures Instrument Definition Message
+-- ***********************************************************************
+-- Futures Instrument Definition Message: Futures Instrument Definition
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definition_message = {}
 
 -- Size: Futures Instrument Definition Message
@@ -3671,12 +3899,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.futures_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.futures_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3685,7 +3913,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definit
   end
 end
 
--- Width Update Message
+-- ***********************************************************************
+-- Width Update Message: The Width Update message is used to communicate the opening quote width
+-- multiplier
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message = {}
 
 -- Size: Width Update Message
@@ -3723,12 +3954,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.width_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.width_update_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3737,7 +3968,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message.disse
   end
 end
 
--- Price Level Group
+-- ***********************************************************************
+-- Price Level Group: Price Level
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group = {}
 
 -- Size: Price Level Group
@@ -3756,8 +3989,8 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.fields =
 
   -- Implicit Price Level Group Index
   if price_level_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_group_index, price_level_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_group_index, price_level_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price Level: Binary Long Price
@@ -3773,12 +4006,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.dissect = function(buffer, offset, packet, parent, price_level_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_group, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.fields(buffer, offset, packet, parent, price_level_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3787,7 +4020,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.dissect 
   end
 end
 
--- Auction Liquidity Message
+-- ***********************************************************************
+-- Auction Liquidity Message: An Auction Liquidity Message is sent out for all AIM Auctions to give
+-- an indication of the level of response to a given Auction
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message = {}
 
 -- Calculate size of: Auction Liquidity Message
@@ -3837,12 +4073,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_liquidity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_liquidity_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3851,7 +4087,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message.
   end
 end
 
+-- ***********************************************************************
 -- Execution Flags
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags = {}
 
 -- Size: Execution Flags
@@ -3889,12 +4127,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_flags, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_flags, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3903,7 +4141,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags.dissect = 
   end
 end
 
--- Auction Trade Message
+-- ***********************************************************************
+-- Auction Trade Message: Auction Trade messages are used to disseminate executions resulting from
+-- an options auction
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message = {}
 
 -- Size: Auction Trade Message
@@ -3949,12 +4190,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_trade_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3963,7 +4204,12 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message.diss
   end
 end
 
--- Auction Cancel Message
+-- ***********************************************************************
+-- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancellation of an
+-- earlier Auction Notification message as a result of a user cancellation of the original order, a
+-- user modification request to change the price or increase the original order quantity, or a
+-- fading of the NBBO
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message = {}
 
 -- Size: Auction Cancel Message
@@ -3993,12 +4239,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_cancel_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4007,7 +4253,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message.dis
   end
 end
 
--- Auction Notification Message
+-- ***********************************************************************
+-- Auction Notification Message: Auction Notification messages are used to disseminate order details
+-- of an auction
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_message = {}
 
 -- Size: Auction Notification Message
@@ -4069,12 +4318,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_notification_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4083,7 +4332,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_messa
   end
 end
 
--- Opening Auction Update Message
+-- ***********************************************************************
+-- Opening Auction Update Message: Opening Auction Update messages are used to disseminate price and
+-- size information during the Opening and Re-Opening (halt) auctions
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_message = {}
 
 -- Size: Opening Auction Update Message
@@ -4149,12 +4401,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.opening_auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.opening_auction_update_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4163,7 +4415,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_mes
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
+-- auction in a Cboe auction eligible security
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -4205,12 +4460,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4219,7 +4474,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message.di
   end
 end
 
--- Fast Status Message
+-- ***********************************************************************
+-- Fast Status Message: The Fast Status Message is used to indicate that Cboe Europe now consider
+-- the given product to be in a Fast Market
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message = {}
 
 -- Size: Fast Status Message
@@ -4253,12 +4511,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.fast_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.fast_status_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4267,7 +4525,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message.dissec
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a complex instrument.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -4309,12 +4570,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4323,7 +4584,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message.dis
   end
 end
 
--- Transaction End Message
+-- ***********************************************************************
+-- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
+-- previous Transaction Begin message has completed
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message = {}
 
 -- Size: Transaction End Message
@@ -4349,12 +4613,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_end_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_end_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4363,7 +4627,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message.di
   end
 end
 
--- Transaction Begin Message
+-- ***********************************************************************
+-- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
+-- the accompanying Transaction End message, are all part of the same transaction block
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message = {}
 
 -- Size: Transaction Begin Message
@@ -4389,12 +4656,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_begin_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4403,7 +4670,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message.
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The End of Session message is sent for each unit when the unit shuts down
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session = {}
 
 -- Size: End Of Session
@@ -4429,12 +4698,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.end_of_session, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.end_of_session, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4443,7 +4712,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Extended Trade Flags
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags = {}
 
 -- Size: Extended Trade Flags
@@ -4521,12 +4792,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.extended_trade_flags, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.extended_trade_flags, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4535,7 +4806,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags.disse
   end
 end
 
--- Trade Extended Message
+-- ***********************************************************************
+-- Trade Extended Message: The Trade message provides information about executions of complex order
+-- auctions on the Cboe complex book.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message = {}
 
 -- Size: Trade Extended Message
@@ -4597,12 +4871,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_extended_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4611,7 +4885,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags = {}
 
 -- Size: Trade Flags
@@ -4653,12 +4929,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_flags, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_flags, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4667,7 +4943,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags.dissect = func
   end
 end
 
--- Trade Short Message
+-- ***********************************************************************
+-- Trade Short Message: The Trade message provides information about executions of non-displayed
+-- orders on the Cboe book and routed executions to other trading centers.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message = {}
 
 -- Size: Trade Short Message
@@ -4721,12 +5000,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_short_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4735,7 +5014,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message.dissec
   end
 end
 
--- Trade Long Message
+-- ***********************************************************************
+-- Trade Long Message: The Trade message provides information about executions of complex order
+-- auctions on the Cboe complex book.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message = {}
 
 -- Size: Trade Long Message
@@ -4789,12 +5071,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_long_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4803,7 +5085,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message.dissect
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: The Delete Order message is sent whenever an open order is completely
+-- canceled. The Order Id refers to the Order Id of the original Add Order message.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -4833,12 +5118,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.delete_order_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4847,7 +5132,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message.disse
   end
 end
 
--- Modify Order Short Message
+-- ***********************************************************************
+-- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
+-- modified. The Order Id refers to the Order Id of the original Add Order message.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message = {}
 
 -- Size: Modify Order Short Message
@@ -4885,12 +5173,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modify_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modify_order_short_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4899,7 +5187,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message
   end
 end
 
--- Modify Order Long Message
+-- ***********************************************************************
+-- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
+-- modified. The Order Id refers to the Order Id of the original Add Order message.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message = {}
 
 -- Size: Modify Order Long Message
@@ -4937,12 +5228,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modify_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modify_order_long_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4951,7 +5242,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message.
   end
 end
 
--- Reduce Size Short Message
+-- ***********************************************************************
+-- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
+-- partially reduced
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message = {}
 
 -- Size: Reduce Size Short Message
@@ -4985,12 +5279,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reduce_size_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reduce_size_short_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4999,7 +5293,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.
   end
 end
 
--- Reduce Size Long Message
+-- ***********************************************************************
+-- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
+-- partially reduced.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message = {}
 
 -- Size: Reduce Size Long Message
@@ -5033,12 +5330,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reduce_size_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reduce_size_long_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5047,7 +5344,12 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.d
   end
 end
 
--- Order Executed At Price Size Message
+-- ***********************************************************************
+-- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
+-- visible order on the Cboe book is executed in whole or in part at a different price than the
+-- limit price on the original Add Order message or the limit order price in the latest Modify Order
+-- message referencing the Order Id.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_size_message = {}
 
 -- Size: Order Executed At Price Size Message
@@ -5097,12 +5399,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_executed_at_price_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_executed_at_price_size_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5111,7 +5413,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_si
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
+-- executed in whole or in part
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -5153,12 +5458,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_executed_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5167,7 +5472,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message.dis
   end
 end
 
--- Add Order Short Message
+-- ***********************************************************************
+-- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
+-- Cboe book.
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message = {}
 
 -- Size: Add Order Short Message
@@ -5213,12 +5521,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.add_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.add_order_short_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5227,7 +5535,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message.di
   end
 end
 
--- Add Order Long Message
+-- ***********************************************************************
+-- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
+-- Cboe book
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message = {}
 
 -- Size: Add Order Long Message
@@ -5273,12 +5584,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.add_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.add_order_long_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5287,7 +5598,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message.dis
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
+-- Cboe book in the unit specified in the Sequenced Unit Header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -5313,12 +5627,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5327,7 +5641,10 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message.dissect
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
+-- given clock second
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message = {}
 
 -- Size: Time Message
@@ -5360,12 +5677,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_message, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5374,7 +5691,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message.dissect = fun
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.payload = {}
 
 -- Dissect: Payload
@@ -5511,7 +5830,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.payload.dissect = function
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header = {}
 
 -- Size: Message Header
@@ -5541,12 +5862,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_header, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5555,7 +5876,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message = {}
 
 -- Read runtime size of: Message
@@ -5579,14 +5902,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.fields = function(
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_sequence_number, UInt64.new(cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_sequence_number, UInt64.new(cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -5608,11 +5931,11 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.dissect = function
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message, buffer(offset, 0))
     local current = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5623,7 +5946,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.dissect = function
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.heartbeat = {}
 
 -- Display: Heartbeat
@@ -5640,7 +5965,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.heartbeat.dissect = functi
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.messages = {}
 
 -- Dispatch: Messages
@@ -5666,7 +5993,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.messages.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header = {}
 
 -- Size: Packet Header
@@ -5707,12 +6036,12 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.packet_header, buffer(offset, 0))
     local index = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5721,7 +6050,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header.dissect = fu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet = {}
 
 -- Verify required size of Udp packet
@@ -5771,7 +6102,7 @@ function omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.dissector(buf
   packet.cols.protocol = omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11, buffer(), omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11, buffer(), omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.description, "("..buffer:len().." Bytes)")
   return cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet.dissect(buffer, packet, protocol)
 end
 

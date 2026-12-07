@@ -150,6 +150,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -169,7 +183,10 @@ end
 -- Nasdaq NsmEquities Level2 Itch 2.0.2026 Fields
 -----------------------------------------------------------------------
 
--- Authenticity
+-- ***********************************************************************
+-- Authenticity: Denotes if an issue or quoting participant record is set up in Nasdaq systems in a
+-- live/production, test, or demo state
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.authenticity = {}
 
 -- Size: Authenticity
@@ -195,12 +212,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.authenticity.dissect = function(buffer,
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.authenticity.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.authenticity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.authenticity, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.authenticity, range, value, display)
 
   return offset + length, value
 end
 
--- Breached Level
+-- ***********************************************************************
+-- Breached Level: Denotes the MWCB Level that was breached
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.breached_level = {}
 
 -- Size: Breached Level
@@ -227,12 +246,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.breached_level.dissect = function(buffe
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.breached_level.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.breached_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.breached_level, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.breached_level, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Indicates the current trading state for the stock
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -260,12 +281,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.current_trading_state.dissect = functio
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Flag
+-- ***********************************************************************
+-- Etp Flag: Indicates whether the security is an exchange traded product
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.etp_flag = {}
 
 -- Size: Etp Flag
@@ -296,12 +319,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.etp_flag.dissect = function(buffer, off
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.etp_flag.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.etp_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.etp_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.etp_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Leverage Factor
+-- ***********************************************************************
+-- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.etp_leverage_factor = {}
 
 -- Size: Etp Leverage Factor
@@ -322,12 +347,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.etp_leverage_factor.dissect = function(
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.etp_leverage_factor.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.etp_leverage_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.etp_leverage_factor, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.etp_leverage_factor, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes below
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.event_code = {}
 
 -- Size: Event Code
@@ -357,12 +384,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.event_code.dissect = function(buffer, o
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.event_code.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status Indicator
+-- ***********************************************************************
+-- Financial Status Indicator: For Nasdaq-listed issues, indicates when a firm is not in compliance
+-- with Nasdaq continued listing requirements
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -417,12 +447,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.financial_status_indicator.dissect = fu
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Flag
+-- ***********************************************************************
+-- Interest Flag: Indicates the side(s) on which RPI orders are available
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.interest_flag = {}
 
 -- Size: Interest Flag
@@ -450,12 +482,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.interest_flag.dissect = function(buffer
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.interest_flag.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.interest_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.interest_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.interest_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Inverse Indicator
+-- ***********************************************************************
+-- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.inverse_indicator = {}
 
 -- Size: Inverse Indicator
@@ -481,12 +515,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.inverse_indicator.dissect = function(bu
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.inverse_indicator.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.inverse_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.inverse_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.inverse_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Flag
+-- ***********************************************************************
+-- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_flag = {}
 
 -- Size: Ipo Flag
@@ -520,12 +556,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_flag.dissect = function(buffer, off
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_flag.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Price
+-- ***********************************************************************
+-- Ipo Price: Denotes the IPO price to be used for intraday net change calculations
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_price = {}
 
 -- Size: Ipo Price
@@ -552,12 +590,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_price.dissect = function(buffer, of
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_price.translate(raw)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Qualifier
+-- ***********************************************************************
+-- Ipo Quotation Release Qualifier: Indicates the status of the IPO quotation release
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_qualifier = {}
 
 -- Size: Ipo Quotation Release Qualifier
@@ -583,12 +623,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_qualifier.dissect
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_qualifier.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quotation_release_qualifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quotation_release_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Time
+-- ***********************************************************************
+-- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
+-- quotation to the nearest second
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_time = {}
 
 -- Size: Ipo Quotation Release Time
@@ -609,12 +652,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_time.dissect = fu
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_time.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quotation_release_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quotation_release_time, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quotation_release_time, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification
+-- ***********************************************************************
+-- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.issue_classification = {}
 
 -- Size: Issue Classification
@@ -654,12 +699,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.issue_classification.dissect = function
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.issue_classification.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.issue_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.issue_classification, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.issue_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Sub Type
+-- ***********************************************************************
+-- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.issue_sub_type = {}
 
 -- Size: Issue Sub Type
@@ -738,12 +785,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.issue_sub_type.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.issue_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.issue_sub_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.issue_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Level 1
+-- ***********************************************************************
+-- Level 1: Denotes the MWCB Level 1 Value
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.level_1 = {}
 
 -- Size: Level 1
@@ -770,12 +819,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.level_1.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.level_1.translate(raw)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_1, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Level 2
+-- ***********************************************************************
+-- Level 2: Denotes the MWCB Level 2 Value
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.level_2 = {}
 
 -- Size: Level 2
@@ -802,12 +853,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.level_2.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.level_2.translate(raw)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_2, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Level 3
+-- ***********************************************************************
+-- Level 3: Denotes the MWCB Level 3 Value
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.level_3 = {}
 
 -- Size: Level 3
@@ -834,12 +887,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.level_3.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.level_3.translate(raw)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_3, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Reference Price Tier
+-- ***********************************************************************
+-- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
+-- is to be used for the instrument
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.luld_reference_price_tier = {}
 
 -- Size: Luld Reference Price Tier
@@ -870,12 +926,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.luld_reference_price_tier.dissect = fun
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.luld_reference_price_tier.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.luld_reference_price_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.luld_reference_price_tier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.luld_reference_price_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market or listing market tier for the issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_category = {}
 
 -- Size: Market Category
@@ -930,12 +988,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_category.dissect = function(buff
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.market_category.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_category, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Market Code
+-- ***********************************************************************
+-- Market Code: Identifies the Market Center for which the Operational Halt is declared
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_code = {}
 
 -- Size: Market Code
@@ -962,12 +1022,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_code.dissect = function(buffer, 
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.market_code.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Mode
+-- ***********************************************************************
+-- Market Maker Mode: Indicates the quoting participant's registration status in relation to SEC
+-- Rules 101 and 104 of Regulation M
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_maker_mode = {}
 
 -- Size: Market Maker Mode
@@ -996,12 +1059,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_maker_mode.dissect = function(bu
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.market_maker_mode.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_maker_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_maker_mode, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_maker_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant State
+-- ***********************************************************************
+-- Market Participant State: Indicates the market participant's current registration status in the
+-- issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_state = {}
 
 -- Size: Market Participant State
@@ -1030,12 +1096,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_state.dissect = func
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_state.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_state, range, value, display)
 
   return offset + length, value
 end
 
--- Market Side
+-- ***********************************************************************
+-- Market Side: Denotes the side of the market associated with the price level update
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_side = {}
 
 -- Size: Market Side
@@ -1061,12 +1129,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_side.dissect = function(buffer, 
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.market_side.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_side, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_side, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.message_count = {}
 
 -- Size: Message Count
@@ -1087,12 +1157,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message_count.dissect = function(buffer
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.message_count.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.message_length = {}
 
 -- Size: Message Length
@@ -1113,12 +1185,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message_length.dissect = function(buffe
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.message_length.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.message_type = {}
 
 -- Size: Message Type
@@ -1153,12 +1227,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message_type.dissect = function(buffer,
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.message_type.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Denotes the market participant identifier for which the position message is being generated
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.mpid = {}
 
 -- Size: Mpid
@@ -1176,12 +1252,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.mpid.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Operational Halt Action
+-- ***********************************************************************
+-- Operational Halt Action: Indicates the current operational halt status
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_action = {}
 
 -- Size: Operational Halt Action
@@ -1207,12 +1285,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_action.dissect = funct
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_action.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.operational_halt_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.operational_halt_action, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Shares
+-- ***********************************************************************
+-- Participant Shares: Reflects the current number of shares displayed by this participant at this
+-- price level
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.participant_shares = {}
 
 -- Size: Participant Shares
@@ -1233,12 +1314,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.participant_shares.dissect = function(b
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.participant_shares.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.participant_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.participant_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.participant_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Reflects the price associated with the update
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.price = {}
 
 -- Size: Price
@@ -1265,12 +1348,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.price.dissect = function(buffer, offset
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.price.translate(raw)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Market Maker
+-- ***********************************************************************
+-- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
+-- Maker in accordance with Nasdaq marketplace rules
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.primary_market_maker = {}
 
 -- Size: Primary Market Maker
@@ -1296,12 +1382,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.primary_market_maker.dissect = function
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.primary_market_maker.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.primary_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.primary_market_maker, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.primary_market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reflects the Market Ops or Market Watch code for the trading state change
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.reason = {}
 
 -- Size: Reason
@@ -1422,12 +1510,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.reason.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -1454,12 +1544,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_action.dissect = function(buffe
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1480,12 +1572,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.round_lot_size.dissect = function(buffe
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.round_lot_size.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lots Only
+-- ***********************************************************************
+-- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.round_lots_only = {}
 
 -- Size: Round Lots Only
@@ -1511,12 +1605,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.round_lots_only.dissect = function(buff
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.round_lots_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.round_lots_only, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.round_lots_only, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1537,12 +1633,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.sequence_number.dissect = function(buff
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.sequence_number.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.session = {}
 
 -- Size: Session
@@ -1576,12 +1674,15 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.session.dissect = function(buffer, offs
 
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Threshold Indicator
+-- ***********************************************************************
+-- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
+-- short sales under SEC Rule 203(b)(3)
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
@@ -1612,12 +1713,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.short_sale_threshold_indicator.dissect 
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.short_sale_threshold_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.short_sale_threshold_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol for the issue in the Nasdaq execution system
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.stock = {}
 
 -- Size: Stock
@@ -1635,12 +1738,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.stock.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time at which the Operational Halt message was generated
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.timestamp = {}
 
 -- Size: Timestamp
@@ -1692,12 +1797,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.timestamp.dissect = function(buffer, of
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.timestamp.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Number
+-- ***********************************************************************
+-- Tracking Number: Nasdaq internal tracking number
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.tracking_number = {}
 
 -- Size: Tracking Number
@@ -1718,7 +1825,7 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.tracking_number.dissect = function(buff
   local value = nasdaq_nsmequities_level2_itch_v2_0_2026.tracking_number.parse(range)
   local display = nasdaq_nsmequities_level2_itch_v2_0_2026.tracking_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.tracking_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.tracking_number, range, value, display)
 
   return offset + length, value
 end
@@ -1728,7 +1835,10 @@ end
 -- Dissect Nasdaq NsmEquities Level2 Itch 2.0.2026
 -----------------------------------------------------------------------
 
--- Ipo Quoting Period Update Message
+-- ***********************************************************************
+-- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
+-- security
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quoting_period_update_message = {}
 
 -- Size: Ipo Quoting Period Update Message
@@ -1774,12 +1884,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quoting_period_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quoting_period_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.ipo_quoting_period_update_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quoting_period_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quoting_period_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1788,7 +1898,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.ipo_quoting_period_update_message.disse
   end
 end
 
--- Market Wide Circuit Breaker Status Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Status Message: Informs data recipients when a MWCB has breached one
+-- of the established levels
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_status_message = {}
 
 -- Size: Market Wide Circuit Breaker Status Message
@@ -1822,12 +1935,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_wide_circuit_breaker_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_wide_circuit_breaker_status_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1836,7 +1949,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_status_mess
   end
 end
 
--- Market Wide Circuit Breaker Decline Level Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Decline Level Message: Informs data recipients what the daily MWCB
+-- breach points are set to for the current trading day
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_decline_level_message = {}
 
 -- Size: Market Wide Circuit Breaker Decline Level Message
@@ -1878,12 +1994,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_decline_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_wide_circuit_breaker_decline_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_wide_circuit_breaker_decline_level_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_decline_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_decline_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1892,7 +2008,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_wide_circuit_breaker_decline_lev
   end
 end
 
--- Retail Price Interest Indicator Message
+-- ***********************************************************************
+-- Retail Price Interest Indicator Message: Identifies a retail interest indication of the Bid, Ask
+-- or both for Nasdaq-listed securities
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.retail_price_interest_indicator_message = {}
 
 -- Size: Retail Price Interest Indicator Message
@@ -1930,12 +2049,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.retail_price_interest_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.retail_price_interest_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.retail_price_interest_indicator_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.retail_price_interest_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.retail_price_interest_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1944,7 +2063,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.retail_price_interest_indicator_message
   end
 end
 
--- Market Participant Bid Ask Update Message
+-- ***********************************************************************
+-- Market Participant Bid Ask Update Message: Provides top-of-file bid/ask updates for each
+-- registered Nasdaq market participant
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_bid_ask_update_message = {}
 
 -- Size: Market Participant Bid Ask Update Message
@@ -1994,12 +2116,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_bid_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_bid_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_bid_ask_update_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_bid_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_bid_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2008,7 +2130,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_bid_ask_update_messa
   end
 end
 
--- Operational Halt Message
+-- ***********************************************************************
+-- Operational Halt Message: Indicates the current Operational Status of a security specific to the
+-- designated Market Center
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_message = {}
 
 -- Size: Operational Halt Message
@@ -2050,12 +2175,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.operational_halt_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.operational_halt_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2064,7 +2189,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.operational_halt_message.dissect = func
   end
 end
 
--- Market Participant Position Message
+-- ***********************************************************************
+-- Market Participant Position Message: Provides the Primary Market Maker status, Market Maker mode
+-- and Market Participant state for each Nasdaq market participant firm registered in an issue
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_position_message = {}
 
 -- Size: Market Participant Position Message
@@ -2114,12 +2242,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_position_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_position_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.market_participant_position_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_position_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_position_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2128,7 +2256,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.market_participant_position_message.dis
   end
 end
 
--- Reg Sho Short Sale Price Test Restricted Indicator Message
+-- ***********************************************************************
+-- Reg Sho Short Sale Price Test Restricted Indicator Message: Indicates the Reg SHO Short Sale
+-- Price Test Restriction status for a security
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_short_sale_price_test_restricted_indicator_message = {}
 
 -- Size: Reg Sho Short Sale Price Test Restricted Indicator Message
@@ -2166,12 +2297,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_short_sale_price_test_restricted_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_short_sale_price_test_restricted_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2180,7 +2311,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.reg_sho_short_sale_price_test_restricte
   end
 end
 
--- Stock Trading Action Message
+-- ***********************************************************************
+-- Stock Trading Action Message: Indicates the current trading status of a security to the trading
+-- community
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.stock_trading_action_message = {}
 
 -- Size: Stock Trading Action Message
@@ -2222,12 +2356,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.stock_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2236,7 +2370,10 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.stock_trading_action_message.dissect = 
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: Disseminates stock directory information for all active symbols in the
+-- Nasdaq execution system
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -2322,12 +2459,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.stock_directory_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2336,7 +2473,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.stock_directory_message.dissect = funct
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signal a market or data feed handler event
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.system_event_message = {}
 
 -- Size: System Event Message
@@ -2370,12 +2509,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2384,7 +2523,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.system_event_message.dissect = function
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.payload = {}
 
 -- Dispatch: Payload
@@ -2412,7 +2553,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.message_header = {}
 
 -- Size: Message Header
@@ -2442,12 +2585,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2456,7 +2599,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message_header.dissect = function(buffe
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.message = {}
 
 -- Read runtime size of: Message
@@ -2480,14 +2625,14 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_level2_itch_v2_0_2026.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_level2_itch_v2_0_2026.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_level2_itch_v2_0_2026.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2509,11 +2654,11 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_level2_itch_v2_0_2026.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2524,7 +2669,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.message.dissect = function(buffer, offs
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.end_of_session = {}
 
 -- Display: End Of Session
@@ -2541,7 +2688,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.end_of_session.dissect = function(buffe
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2558,7 +2707,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.messages = {}
 
 -- Dispatch: Messages
@@ -2588,7 +2739,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.messages.dissect = function(buffer, off
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.packet_header = {}
 
 -- Size: Packet Header
@@ -2625,12 +2778,12 @@ end
 nasdaq_nsmequities_level2_itch_v2_0_2026.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_level2_itch_v2_0_2026.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_level2_itch_v2_0_2026.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2639,7 +2792,9 @@ nasdaq_nsmequities_level2_itch_v2_0_2026.packet_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nsmequities_level2_itch_v2_0_2026.packet = {}
 
 -- Verify required size of Udp packet
@@ -2678,7 +2833,7 @@ function omi_nasdaq_nsmequities_level2_itch_v2_0_2026.dissector(buffer, packet, 
   packet.cols.protocol = omi_nasdaq_nsmequities_level2_itch_v2_0_2026.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_level2_itch_v2_0_2026, buffer(), omi_nasdaq_nsmequities_level2_itch_v2_0_2026.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_level2_itch_v2_0_2026, buffer(), omi_nasdaq_nsmequities_level2_itch_v2_0_2026.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_level2_itch_v2_0_2026.packet.dissect(buffer, packet, protocol)
 end
 

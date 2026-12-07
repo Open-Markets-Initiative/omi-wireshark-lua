@@ -174,6 +174,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -223,7 +237,10 @@ end
 -- Nasdaq Index Gids Itch 1.0.i Fields
 -----------------------------------------------------------------------
 
--- Asset Type
+-- ***********************************************************************
+-- Asset Type: The primary asset class for the Instrument ID. Refer to Appendix A for allowable
+-- values.
+
 nasdaq_index_gids_itch_v1_0_i.asset_type = {}
 
 -- Size: Asset Type
@@ -278,12 +295,14 @@ nasdaq_index_gids_itch_v1_0_i.asset_type.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.asset_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.asset_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.asset_type, range, value, display)
 
   return offset + length, value
 end
 
--- Base Date
+-- ***********************************************************************
+-- Base Date: Inception date of the index.
+
 nasdaq_index_gids_itch_v1_0_i.base_date = {}
 
 -- Size: Base Date
@@ -307,12 +326,14 @@ nasdaq_index_gids_itch_v1_0_i.base_date.dissect = function(buffer, offset, packe
   local value = nasdaq_index_gids_itch_v1_0_i.base_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.base_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.base_date, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.base_date, range, value, display)
 
   return offset + length, value
 end
 
--- Base Value
+-- ***********************************************************************
+-- Base Value: Index value at inception.
+
 nasdaq_index_gids_itch_v1_0_i.base_value = {}
 
 -- Size: Base Value
@@ -339,12 +360,14 @@ nasdaq_index_gids_itch_v1_0_i.base_value.dissect = function(buffer, offset, pack
   local value = nasdaq_index_gids_itch_v1_0_i.base_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.base_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.base_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.base_value, range, value, display)
 
   return offset + length, value
 end
 
--- Brand
+-- ***********************************************************************
+-- Brand: The Index brand name for the Instrument ID. Refer to Appendix A for allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.brand = {}
 
 -- Size: Brand
@@ -393,12 +416,14 @@ nasdaq_index_gids_itch_v1_0_i.brand.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.brand.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.brand, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.brand, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon
+-- ***********************************************************************
+-- Coupon: Denotes the index coupon value calculated as the weighted average.
+
 nasdaq_index_gids_itch_v1_0_i.coupon = {}
 
 -- Size: Coupon
@@ -425,12 +450,14 @@ nasdaq_index_gids_itch_v1_0_i.coupon.dissect = function(buffer, offset, packet, 
   local value = nasdaq_index_gids_itch_v1_0_i.coupon.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.coupon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.coupon, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.coupon, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The ISO 4217 Currency Code for the Instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.currency = {}
 
 -- Size: Currency
@@ -448,12 +475,15 @@ nasdaq_index_gids_itch_v1_0_i.currency.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.currency, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Dissemination Flag
+-- ***********************************************************************
+-- Dissemination Flag: Flag to indicate if the index detail messages will be disseminated via GIDS
+-- 2.0 for the Instrument ID during the current system date.
+
 nasdaq_index_gids_itch_v1_0_i.dissemination_flag = {}
 
 -- Size: Dissemination Flag
@@ -479,12 +509,15 @@ nasdaq_index_gids_itch_v1_0_i.dissemination_flag.dissect = function(buffer, offs
   local value = nasdaq_index_gids_itch_v1_0_i.dissemination_flag.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.dissemination_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.dissemination_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.dissemination_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Duration
+-- ***********************************************************************
+-- Duration: Denotes the Instrument duration value calculated as the weighted average according to
+-- Macaulay's duration
+
 nasdaq_index_gids_itch_v1_0_i.duration = {}
 
 -- Size: Duration
@@ -511,12 +544,14 @@ nasdaq_index_gids_itch_v1_0_i.duration.dissect = function(buffer, offset, packet
   local value = nasdaq_index_gids_itch_v1_0_i.duration.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.duration, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.duration, range, value, display)
 
   return offset + length, value
 end
 
--- Ecs
+-- ***********************************************************************
+-- Ecs: Estimated Cash Per Share.
+
 nasdaq_index_gids_itch_v1_0_i.ecs = {}
 
 -- Size: Ecs
@@ -543,12 +578,14 @@ nasdaq_index_gids_itch_v1_0_i.ecs.dissect = function(buffer, offset, packet, par
   local value = nasdaq_index_gids_itch_v1_0_i.ecs.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ecs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.ecs, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.ecs, range, value, display)
 
   return offset + length, value
 end
 
--- Ecu
+-- ***********************************************************************
+-- Ecu: Estimated Cash Per Creation Unit.
+
 nasdaq_index_gids_itch_v1_0_i.ecu = {}
 
 -- Size: Ecu
@@ -575,12 +612,14 @@ nasdaq_index_gids_itch_v1_0_i.ecu.dissect = function(buffer, offset, packet, par
   local value = nasdaq_index_gids_itch_v1_0_i.ecu.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ecu.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.ecu, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.ecu, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Date
+-- ***********************************************************************
+-- Effective Date: Effective Date to which the information should be applied
+
 nasdaq_index_gids_itch_v1_0_i.effective_date = {}
 
 -- Size: Effective Date
@@ -604,12 +643,14 @@ nasdaq_index_gids_itch_v1_0_i.effective_date.dissect = function(buffer, offset, 
   local value = nasdaq_index_gids_itch_v1_0_i.effective_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.effective_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.effective_date, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.effective_date, range, value, display)
 
   return offset + length, value
 end
 
--- Eod Value
+-- ***********************************************************************
+-- Eod Value: end of day value
+
 nasdaq_index_gids_itch_v1_0_i.eod_value = {}
 
 -- Size: Eod Value
@@ -636,12 +677,14 @@ nasdaq_index_gids_itch_v1_0_i.eod_value.dissect = function(buffer, offset, packe
   local value = nasdaq_index_gids_itch_v1_0_i.eod_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.eod_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.eod_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.eod_value, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Cash Per Cu Symbol
+-- ***********************************************************************
+-- Estimated Cash Per Cu Symbol: Symbol identifying the Estimated Cash Per Creation Unit
+
 nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_cu_symbol = {}
 
 -- Size: Estimated Cash Per Cu Symbol
@@ -659,12 +702,15 @@ nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_cu_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_cu_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.estimated_cash_per_cu_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.estimated_cash_per_cu_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Cash Per Share Symbol
+-- ***********************************************************************
+-- Estimated Cash Per Share Symbol: Symbol identifying the Estimated Cash Per Share - Net Accrued
+-- Dividend.
+
 nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_share_symbol = {}
 
 -- Size: Estimated Cash Per Share Symbol
@@ -682,12 +728,15 @@ nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_share_symbol.dissect = function
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_share_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.estimated_cash_per_share_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.estimated_cash_per_share_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Ipv Symbol
+-- ***********************************************************************
+-- Etp Ipv Symbol: Symbol identifying the Intraday Portfolio Value (IPV) to be disseminated in the
+-- ETP IPV Value message.
+
 nasdaq_index_gids_itch_v1_0_i.etp_ipv_symbol = {}
 
 -- Size: Etp Ipv Symbol
@@ -705,12 +754,14 @@ nasdaq_index_gids_itch_v1_0_i.etp_ipv_symbol.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.etp_ipv_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_ipv_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_ipv_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Name
+-- ***********************************************************************
+-- Etp Name: ETP Instrument Name
+
 nasdaq_index_gids_itch_v1_0_i.etp_name = {}
 
 -- Display: Etp Name
@@ -724,12 +775,14 @@ nasdaq_index_gids_itch_v1_0_i.etp_name.dissect = function(buffer, offset, packet
   local value = range:string()
   local display = nasdaq_index_gids_itch_v1_0_i.etp_name.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_name, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_name, range, value, display)
 
   return offset + size, value
 end
 
--- Etp Name Length
+-- ***********************************************************************
+-- Etp Name Length: Length of the following Name
+
 nasdaq_index_gids_itch_v1_0_i.etp_name_length = {}
 
 -- Size: Etp Name Length
@@ -750,12 +803,14 @@ nasdaq_index_gids_itch_v1_0_i.etp_name_length.dissect = function(buffer, offset,
   local value = nasdaq_index_gids_itch_v1_0_i.etp_name_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.etp_name_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_name_length, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_name_length, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Trading Symbol
+-- ***********************************************************************
+-- Etp Trading Symbol: Denotes the ETP instrument trading symbol as assigned by the listing market.
+
 nasdaq_index_gids_itch_v1_0_i.etp_trading_symbol = {}
 
 -- Size: Etp Trading Symbol
@@ -773,12 +828,14 @@ nasdaq_index_gids_itch_v1_0_i.etp_trading_symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.etp_trading_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_trading_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_trading_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Denotes the GIDS system event code.
+
 nasdaq_index_gids_itch_v1_0_i.event_code = {}
 
 -- Size: Event Code
@@ -808,12 +865,15 @@ nasdaq_index_gids_itch_v1_0_i.event_code.dissect = function(buffer, offset, pack
   local value = nasdaq_index_gids_itch_v1_0_i.event_code.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product Type
+-- ***********************************************************************
+-- Financial Product Type: The financial product code associated with the instrument ID. Refer to
+-- Appendix A for allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.financial_product_type = {}
 
 -- Size: Financial Product Type
@@ -865,12 +925,14 @@ nasdaq_index_gids_itch_v1_0_i.financial_product_type.dissect = function(buffer, 
   local value = nasdaq_index_gids_itch_v1_0_i.financial_product_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.financial_product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.financial_product_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.financial_product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Frequency
+-- ***********************************************************************
+-- Frequency: Denotes the Index frequency code associated with the Instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.frequency = {}
 
 -- Size: Frequency
@@ -943,12 +1005,15 @@ nasdaq_index_gids_itch_v1_0_i.frequency.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.frequency, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.frequency, range, value, display)
 
   return offset + length, value
 end
 
--- Geography
+-- ***********************************************************************
+-- Geography: Denotes the Index Geography code associated with the Instrument ID. Refer to Appendix
+-- A for allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.geography = {}
 
 -- Size: Geography
@@ -1060,12 +1125,14 @@ nasdaq_index_gids_itch_v1_0_i.geography.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.geography.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.geography, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.geography, range, value, display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: calculated high value
+
 nasdaq_index_gids_itch_v1_0_i.high = {}
 
 -- Size: High
@@ -1092,12 +1159,15 @@ nasdaq_index_gids_itch_v1_0_i.high.dissect = function(buffer, offset, packet, pa
   local value = nasdaq_index_gids_itch_v1_0_i.high.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.high, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- Index Calculation Method
+-- ***********************************************************************
+-- Index Calculation Method: Denotes the Index Calculation Method code associated with the
+-- Instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.index_calculation_method = {}
 
 -- Size: Index Calculation Method
@@ -1206,12 +1276,15 @@ nasdaq_index_gids_itch_v1_0_i.index_calculation_method.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.index_calculation_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_calculation_method, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.index_calculation_method, range, value, display)
 
   return offset + length, value
 end
 
--- Index Settlement Type
+-- ***********************************************************************
+-- Index Settlement Type: Denotes the Index Settlement Type. Populated for Index Settlement Symbols
+-- only.
+
 nasdaq_index_gids_itch_v1_0_i.index_settlement_type = {}
 
 -- Size: Index Settlement Type
@@ -1245,12 +1318,14 @@ nasdaq_index_gids_itch_v1_0_i.index_settlement_type.dissect = function(buffer, o
   local value = nasdaq_index_gids_itch_v1_0_i.index_settlement_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.index_settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_settlement_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.index_settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Index Usage
+-- ***********************************************************************
+-- Index Usage: Denotes the current Index usage code associated with the Instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.index_usage = {}
 
 -- Size: Index Usage
@@ -1277,12 +1352,15 @@ nasdaq_index_gids_itch_v1_0_i.index_usage.dissect = function(buffer, offset, pac
   local value = nasdaq_index_gids_itch_v1_0_i.index_usage.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.index_usage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_usage, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.index_usage, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Mic
+-- ***********************************************************************
+-- Industry Mic: The ISO 10383 Market Identification Code (MIC) of the component security's primary
+-- listing market.
+
 nasdaq_index_gids_itch_v1_0_i.industry_mic = {}
 
 -- Size: Industry Mic
@@ -1300,12 +1378,14 @@ nasdaq_index_gids_itch_v1_0_i.industry_mic.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.industry_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.industry_mic, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.industry_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: The instrument identifier for the Index.
+
 nasdaq_index_gids_itch_v1_0_i.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1323,12 +1403,14 @@ nasdaq_index_gids_itch_v1_0_i.instrument_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Name
+-- ***********************************************************************
+-- Instrument Name: The Instrument Name or Index Name.
+
 nasdaq_index_gids_itch_v1_0_i.instrument_name = {}
 
 -- Display: Instrument Name
@@ -1342,12 +1424,14 @@ nasdaq_index_gids_itch_v1_0_i.instrument_name.dissect = function(buffer, offset,
   local value = range:string()
   local display = nasdaq_index_gids_itch_v1_0_i.instrument_name.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.instrument_name, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.instrument_name, range, value, display)
 
   return offset + size, value
 end
 
--- Ipv Or Iiv Symbol
+-- ***********************************************************************
+-- Ipv Or Iiv Symbol: Denotes the instrument identifier for the ETP in the directory message.
+
 nasdaq_index_gids_itch_v1_0_i.ipv_or_iiv_symbol = {}
 
 -- Size: Ipv Or Iiv Symbol
@@ -1365,12 +1449,14 @@ nasdaq_index_gids_itch_v1_0_i.ipv_or_iiv_symbol.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.ipv_or_iiv_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_or_iiv_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_or_iiv_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Ipv Symbol
+-- ***********************************************************************
+-- Ipv Symbol: Denotes the IPV or IIV symbol for the ETP.
+
 nasdaq_index_gids_itch_v1_0_i.ipv_symbol = {}
 
 -- Size: Ipv Symbol
@@ -1388,12 +1474,14 @@ nasdaq_index_gids_itch_v1_0_i.ipv_symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.ipv_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Ipv Value
+-- ***********************************************************************
+-- Ipv Value: The current calculated value for the IPV symbol.
+
 nasdaq_index_gids_itch_v1_0_i.ipv_value = {}
 
 -- Size: Ipv Value
@@ -1420,12 +1508,15 @@ nasdaq_index_gids_itch_v1_0_i.ipv_value.dissect = function(buffer, offset, packe
   local value = nasdaq_index_gids_itch_v1_0_i.ipv_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ipv_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.ipv_value, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Mic
+-- ***********************************************************************
+-- Issue Mic: The ISO 10383 Market Identification Code (MIC) of the component security's primary
+-- listing market.
+
 nasdaq_index_gids_itch_v1_0_i.issue_mic = {}
 
 -- Size: Issue Mic
@@ -1443,12 +1534,14 @@ nasdaq_index_gids_itch_v1_0_i.issue_mic.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.issue_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_mic, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Name
+-- ***********************************************************************
+-- Issue Name: The issue name for the component security, as defined by the Issue MIC.
+
 nasdaq_index_gids_itch_v1_0_i.issue_name = {}
 
 -- Display: Issue Name
@@ -1462,12 +1555,15 @@ nasdaq_index_gids_itch_v1_0_i.issue_name.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = nasdaq_index_gids_itch_v1_0_i.issue_name.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_name, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_name, range, value, display)
 
   return offset + size, value
 end
 
--- Issue Symbol
+-- ***********************************************************************
+-- Issue Symbol: The security trading symbol for the component security, as assigned by the Issue
+-- MIC.
+
 nasdaq_index_gids_itch_v1_0_i.issue_symbol = {}
 
 -- Size: Issue Symbol
@@ -1485,12 +1581,14 @@ nasdaq_index_gids_itch_v1_0_i.issue_symbol.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.issue_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: calculated low value
+
 nasdaq_index_gids_itch_v1_0_i.low = {}
 
 -- Size: Low
@@ -1517,12 +1615,15 @@ nasdaq_index_gids_itch_v1_0_i.low.dissect = function(buffer, offset, packet, par
   local value = nasdaq_index_gids_itch_v1_0_i.low.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.low, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Market Cap Size
+-- ***********************************************************************
+-- Market Cap Size: The Index market capitalization size for the Instrument ID. Refer to Appendix A
+-- for allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.market_cap_size = {}
 
 -- Size: Market Cap Size
@@ -1565,12 +1666,15 @@ nasdaq_index_gids_itch_v1_0_i.market_cap_size.dissect = function(buffer, offset,
   local value = nasdaq_index_gids_itch_v1_0_i.market_cap_size.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.market_cap_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.market_cap_size, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.market_cap_size, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: For ETN products this will represent when the ETN reaches maturity. Populated for
+-- ETN products only.
+
 nasdaq_index_gids_itch_v1_0_i.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1594,12 +1698,14 @@ nasdaq_index_gids_itch_v1_0_i.maturity_date.dissect = function(buffer, offset, p
   local value = nasdaq_index_gids_itch_v1_0_i.maturity_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_index_gids_itch_v1_0_i.message_count = {}
 
 -- Size: Message Count
@@ -1620,12 +1726,14 @@ nasdaq_index_gids_itch_v1_0_i.message_count.dissect = function(buffer, offset, p
   local value = nasdaq_index_gids_itch_v1_0_i.message_count.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_index_gids_itch_v1_0_i.message_length = {}
 
 -- Size: Message Length
@@ -1646,12 +1754,14 @@ nasdaq_index_gids_itch_v1_0_i.message_length.dissect = function(buffer, offset, 
   local value = nasdaq_index_gids_itch_v1_0_i.message_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_index_gids_itch_v1_0_i.message_type = {}
 
 -- Size: Message Type
@@ -1687,12 +1797,14 @@ nasdaq_index_gids_itch_v1_0_i.message_type.dissect = function(buffer, offset, pa
   local value = nasdaq_index_gids_itch_v1_0_i.message_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Name Length
+-- ***********************************************************************
+-- Name Length: The number of bytes for the Instrument Name field to follow.
+
 nasdaq_index_gids_itch_v1_0_i.name_length = {}
 
 -- Size: Name Length
@@ -1713,12 +1825,14 @@ nasdaq_index_gids_itch_v1_0_i.name_length.dissect = function(buffer, offset, pac
   local value = nasdaq_index_gids_itch_v1_0_i.name_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.name_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.name_length, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.name_length, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Reflects nanosecond portion of timestamp.
+
 nasdaq_index_gids_itch_v1_0_i.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1739,12 +1853,14 @@ nasdaq_index_gids_itch_v1_0_i.nanoseconds.dissect = function(buffer, offset, pac
   local value = nasdaq_index_gids_itch_v1_0_i.nanoseconds.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Nav
+-- ***********************************************************************
+-- Nav: Net Asset Value per Creation Unit
+
 nasdaq_index_gids_itch_v1_0_i.nav = {}
 
 -- Size: Nav
@@ -1771,12 +1887,14 @@ nasdaq_index_gids_itch_v1_0_i.nav.dissect = function(buffer, offset, packet, par
   local value = nasdaq_index_gids_itch_v1_0_i.nav.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.nav.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.nav, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.nav, range, value, display)
 
   return offset + length, value
 end
 
--- Nav Symbol
+-- ***********************************************************************
+-- Nav Symbol: Symbol identifying the Net Asset Value per Creation Unit
+
 nasdaq_index_gids_itch_v1_0_i.nav_symbol = {}
 
 -- Size: Nav Symbol
@@ -1794,12 +1912,14 @@ nasdaq_index_gids_itch_v1_0_i.nav_symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.nav_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.nav_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.nav_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change
+-- ***********************************************************************
+-- Net Change: net change (signed, to indicate direction)
+
 nasdaq_index_gids_itch_v1_0_i.net_change = {}
 
 -- Size: Net Change
@@ -1826,12 +1946,15 @@ nasdaq_index_gids_itch_v1_0_i.net_change.dissect = function(buffer, offset, pack
   local value = nasdaq_index_gids_itch_v1_0_i.net_change.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.net_change, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.net_change, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Issue Participation Messages
+-- ***********************************************************************
+-- Number Of Issue Participation Messages: Reflects the number of Issue Participation messages
+-- associated with the given Index Instrument ID; zero if not supported.
+
 nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages = {}
 
 -- Size: Number Of Issue Participation Messages
@@ -1852,12 +1975,15 @@ nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.dissect = f
   local value = nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.number_of_issue_participation_messages, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.number_of_issue_participation_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Schedule
+-- ***********************************************************************
+-- Schedule: Populated only for session-related event messages, otherwise space filled. Refer to
+-- Appendix A.
+
 nasdaq_index_gids_itch_v1_0_i.schedule = {}
 
 -- Size: Schedule
@@ -1912,12 +2038,15 @@ nasdaq_index_gids_itch_v1_0_i.schedule.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.schedule.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.schedule, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.schedule, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: The UTC time, giving the number of seconds since the Unix epoch (midnight, January 1,
+-- 1970).
+
 nasdaq_index_gids_itch_v1_0_i.second = {}
 
 -- Size: Second
@@ -1934,8 +2063,8 @@ nasdaq_index_gids_itch_v1_0_i.second.generated = function(value, range, packet, 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_index_gids_itch_v1_0_i.fields.second
   if nasdaq_index_gids_itch_v1_0_i.timestamp_format == 3 then field = omi_nasdaq_index_gids_itch_v1_0_i.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1950,12 +2079,14 @@ nasdaq_index_gids_itch_v1_0_i.second.dissect = function(buffer, offset, packet, 
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_index_gids_itch_v1_0_i.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1976,12 +2107,15 @@ nasdaq_index_gids_itch_v1_0_i.sequence_number.dissect = function(buffer, offset,
   local value = nasdaq_index_gids_itch_v1_0_i.sequence_number.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Series
+-- ***********************************************************************
+-- Series: The Index series identifier for the Instrument ID. Refer to Appendix A for allowable
+-- values.
+
 nasdaq_index_gids_itch_v1_0_i.series = {}
 
 -- Size: Series
@@ -2054,12 +2188,14 @@ nasdaq_index_gids_itch_v1_0_i.series.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.series.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.series, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.series, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_index_gids_itch_v1_0_i.session = {}
 
 -- Size: Session
@@ -2093,12 +2229,15 @@ nasdaq_index_gids_itch_v1_0_i.session.dissect = function(buffer, offset, packet,
 
   local display = nasdaq_index_gids_itch_v1_0_i.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: The Index Settlement Type for the Instrument ID. Refer to Appendix A for
+-- allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.settlement_type = {}
 
 -- Size: Settlement Type
@@ -2132,12 +2271,14 @@ nasdaq_index_gids_itch_v1_0_i.settlement_type.dissect = function(buffer, offset,
   local value = nasdaq_index_gids_itch_v1_0_i.settlement_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Value
+-- ***********************************************************************
+-- Settlement Value: The current calculated settlement value for the instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.settlement_value = {}
 
 -- Size: Settlement Value
@@ -2164,12 +2305,14 @@ nasdaq_index_gids_itch_v1_0_i.settlement_value.dissect = function(buffer, offset
   local value = nasdaq_index_gids_itch_v1_0_i.settlement_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.settlement_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_value, range, value, display)
 
   return offset + length, value
 end
 
--- Sod Value
+-- ***********************************************************************
+-- Sod Value: Start of Day Value (prior day's closing price adjusted for corporate actions)
+
 nasdaq_index_gids_itch_v1_0_i.sod_value = {}
 
 -- Size: Sod Value
@@ -2196,12 +2339,14 @@ nasdaq_index_gids_itch_v1_0_i.sod_value.dissect = function(buffer, offset, packe
   local value = nasdaq_index_gids_itch_v1_0_i.sod_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.sod_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.sod_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.sod_value, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: Denotes the current Index state associated with the Instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.state = {}
 
 -- Size: State
@@ -2229,12 +2374,14 @@ nasdaq_index_gids_itch_v1_0_i.state.dissect = function(buffer, offset, packet, p
   local value = nasdaq_index_gids_itch_v1_0_i.state.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.state, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy
+-- ***********************************************************************
+-- Strategy: The Index strategy for the Instrument ID. Refer to Appendix A for allowable values.
+
 nasdaq_index_gids_itch_v1_0_i.strategy = {}
 
 -- Size: Strategy
@@ -2307,12 +2454,14 @@ nasdaq_index_gids_itch_v1_0_i.strategy.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.strategy, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.strategy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Summary Type
+
 nasdaq_index_gids_itch_v1_0_i.summary_type = {}
 
 -- Size: Summary Type
@@ -2338,12 +2487,14 @@ nasdaq_index_gids_itch_v1_0_i.summary_type.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.summary_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.summary_type, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.summary_type, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Direction
+-- ***********************************************************************
+-- Tick Direction: The net change direction for the tick value (since the last tick update).
+
 nasdaq_index_gids_itch_v1_0_i.tick_direction = {}
 
 -- Size: Tick Direction
@@ -2374,12 +2525,14 @@ nasdaq_index_gids_itch_v1_0_i.tick_direction.dissect = function(buffer, offset, 
   local value = nasdaq_index_gids_itch_v1_0_i.tick_direction.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.tick_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tick_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.tick_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Value
+-- ***********************************************************************
+-- Tick Value: The current calculated tick value for instrument ID.
+
 nasdaq_index_gids_itch_v1_0_i.tick_value = {}
 
 -- Size: Tick Value
@@ -2406,12 +2559,14 @@ nasdaq_index_gids_itch_v1_0_i.tick_value.dissect = function(buffer, offset, pack
   local value = nasdaq_index_gids_itch_v1_0_i.tick_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.tick_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tick_value, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.tick_value, range, value, display)
 
   return offset + length, value
 end
 
--- Total Cash Per Cu
+-- ***********************************************************************
+-- Total Cash Per Cu: The Estimated T-1 Cash Amount Per Creation Unit.
+
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu = {}
 
 -- Size: Total Cash Per Cu
@@ -2438,12 +2593,14 @@ nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.dissect = function(buffer, offse
   local value = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.total_cash_per_cu, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.total_cash_per_cu, range, value, display)
 
   return offset + length, value
 end
 
--- Total Cash Per Cu Symbol
+-- ***********************************************************************
+-- Total Cash Per Cu Symbol: Symbol identifying the Total Cash Amount Per Creation Unit
+
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu_symbol = {}
 
 -- Size: Total Cash Per Cu Symbol
@@ -2461,12 +2618,14 @@ nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu_symbol.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.total_cash_per_cu_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.total_cash_per_cu_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tso Outstanding
+-- ***********************************************************************
+-- Tso Outstanding: Total Shares Outstanding
+
 nasdaq_index_gids_itch_v1_0_i.tso_outstanding = {}
 
 -- Size: Tso Outstanding
@@ -2487,12 +2646,14 @@ nasdaq_index_gids_itch_v1_0_i.tso_outstanding.dissect = function(buffer, offset,
   local value = nasdaq_index_gids_itch_v1_0_i.tso_outstanding.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.tso_outstanding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tso_outstanding, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.tso_outstanding, range, value, display)
 
   return offset + length, value
 end
 
--- Tso Symbol
+-- ***********************************************************************
+-- Tso Symbol: Symbol identifying the Total Shares Outstanding
+
 nasdaq_index_gids_itch_v1_0_i.tso_symbol = {}
 
 -- Size: Tso Symbol
@@ -2510,12 +2671,14 @@ nasdaq_index_gids_itch_v1_0_i.tso_symbol.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_index_gids_itch_v1_0_i.tso_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tso_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.tso_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Yield
+-- ***********************************************************************
+-- Yield: Denotes the yield for the instrument value calculated as the weighted average.
+
 nasdaq_index_gids_itch_v1_0_i.yield = {}
 
 -- Size: Yield
@@ -2542,12 +2705,14 @@ nasdaq_index_gids_itch_v1_0_i.yield.dissect = function(buffer, offset, packet, p
   local value = nasdaq_index_gids_itch_v1_0_i.yield.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.yield, range, value, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.yield, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_index_gids_itch_v1_0_i.timestamp = {}
 
 -- Translate: Timestamp
@@ -2572,12 +2737,12 @@ nasdaq_index_gids_itch_v1_0_i.timestamp.composite = function(buffer, offset, sto
   local nanoseconds = range:int()
   local value = nasdaq_index_gids_itch_v1_0_i.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_index_gids_itch_v1_0_i.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.timestamp, range, value, display)
 
   nasdaq_index_gids_itch_v1_0_i.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_index_gids_itch_v1_0_i.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2600,7 +2765,10 @@ end
 -- Dissect Nasdaq Index Gids Itch 1.0.i
 -----------------------------------------------------------------------
 
--- Etp Summary Message
+-- ***********************************************************************
+-- Etp Summary Message: Relays the summary of the current trading day's IPV activity for an ETF or
+-- the IIV activity for an ETMF.
+
 nasdaq_index_gids_itch_v1_0_i.etp_summary_message = {}
 
 -- Size: Etp Summary Message
@@ -2666,12 +2834,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.etp_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_summary_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.etp_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.etp_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2680,7 +2848,10 @@ nasdaq_index_gids_itch_v1_0_i.etp_summary_message.dissect = function(buffer, off
   end
 end
 
--- Etp Intra Day Valuation Message
+-- ***********************************************************************
+-- Etp Intra Day Valuation Message: Disseminates the Intraday Portfolio Value (IPV) of an ETF or the
+-- Intra-Day Indicative Value (IIV) of an ETMF.
+
 nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message = {}
 
 -- Size: Etp Intra Day Valuation Message
@@ -2722,12 +2893,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_intra_day_valuation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_intra_day_valuation_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2736,7 +2907,10 @@ nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message.dissect = function
   end
 end
 
--- Etp Directory And Daily Valuation Message
+-- ***********************************************************************
+-- Etp Directory And Daily Valuation Message: Provides the symbols and values of the prior day's
+-- closing ETP valuations, disseminated as part of the pre-opening processes.
+
 nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message = {}
 
 -- Calculate size of: Etp Directory And Daily Valuation Message
@@ -2888,12 +3062,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_directory_and_daily_valuation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_directory_and_daily_valuation_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2902,7 +3076,10 @@ nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message.dissect 
   end
 end
 
--- Commodity Summary Message
+-- ***********************************************************************
+-- Commodity Summary Message: Relays the summary of the current trading day's activity for a
+-- commodity index.
+
 nasdaq_index_gids_itch_v1_0_i.commodity_summary_message = {}
 
 -- Size: Commodity Summary Message
@@ -2976,12 +3153,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.commodity_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.commodity_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.commodity_summary_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.commodity_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.commodity_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2990,7 +3167,10 @@ nasdaq_index_gids_itch_v1_0_i.commodity_summary_message.dissect = function(buffe
   end
 end
 
--- Fixed Income Summary Message
+-- ***********************************************************************
+-- Fixed Income Summary Message: Relays the summary of the current trading day's activity for a
+-- fixed income index.
+
 nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message = {}
 
 -- Size: Fixed Income Summary Message
@@ -3076,12 +3256,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.fixed_income_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.fixed_income_summary_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3090,7 +3270,10 @@ nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message.dissect = function(bu
   end
 end
 
--- Equities Summary Message
+-- ***********************************************************************
+-- Equities Summary Message: Relays the summary of the current trading day's activity for an equity
+-- index.
+
 nasdaq_index_gids_itch_v1_0_i.equities_summary_message = {}
 
 -- Size: Equities Summary Message
@@ -3164,12 +3347,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.equities_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.equities_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.equities_summary_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.equities_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.equities_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3178,7 +3361,10 @@ nasdaq_index_gids_itch_v1_0_i.equities_summary_message.dissect = function(buffer
   end
 end
 
--- Settlement Value Message
+-- ***********************************************************************
+-- Settlement Value Message: Sends the official settlement price and settlement session used to
+-- settle cash derivatives on financial products when they expire.
+
 nasdaq_index_gids_itch_v1_0_i.settlement_value_message = {}
 
 -- Size: Settlement Value Message
@@ -3232,12 +3418,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.settlement_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_value_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.settlement_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.settlement_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3246,7 +3432,10 @@ nasdaq_index_gids_itch_v1_0_i.settlement_value_message.dissect = function(buffer
   end
 end
 
--- Intraday Index Value Message
+-- ***********************************************************************
+-- Intraday Index Value Message: The Intraday Index Value for a given instrument, disseminated at a
+-- defined frequency and schedule.
+
 nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message = {}
 
 -- Size: Intraday Index Value Message
@@ -3300,12 +3489,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.intraday_index_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.intraday_index_value_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3314,7 +3503,9 @@ nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message.dissect = function(bu
   end
 end
 
--- Issue Symbol Participation Message
+-- ***********************************************************************
+-- Issue Symbol Participation Message: Relays the component securities for select Nasdaq indexes.
+
 nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message = {}
 
 -- Calculate size of: Issue Symbol Participation Message
@@ -3371,12 +3562,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_symbol_participation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.issue_symbol_participation_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3385,7 +3576,10 @@ nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message.dissect = funct
   end
 end
 
--- Index Directory Message
+-- ***********************************************************************
+-- Index Directory Message: Relays instrument level or reference data for Nasdaq and third party
+-- indexes.
+
 nasdaq_index_gids_itch_v1_0_i.index_directory_message = {}
 
 -- Calculate size of: Index Directory Message
@@ -3522,12 +3716,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.index_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.index_directory_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.index_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.index_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3536,7 +3730,9 @@ nasdaq_index_gids_itch_v1_0_i.index_directory_message.dissect = function(buffer,
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Signals a data feed handler event.
+
 nasdaq_index_gids_itch_v1_0_i.system_event_message = {}
 
 -- Size: System Event Message
@@ -3570,12 +3766,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3584,7 +3780,10 @@ nasdaq_index_gids_itch_v1_0_i.system_event_message.dissect = function(buffer, of
   end
 end
 
--- Timestamp Seconds Message
+-- ***********************************************************************
+-- Timestamp Seconds Message: For every second during which there is at least one payload message,
+-- the seconds since the Unix epoch.
+
 nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message = {}
 
 -- Size: Timestamp Seconds Message
@@ -3617,12 +3816,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.timestamp_seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.timestamp_seconds_message, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3631,7 +3830,9 @@ nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message.dissect = function(buffe
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_index_gids_itch_v1_0_i.payload = {}
 
 -- Dispatch: Payload
@@ -3660,7 +3861,9 @@ nasdaq_index_gids_itch_v1_0_i.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_index_gids_itch_v1_0_i.message_header = {}
 
 -- Size: Message Header
@@ -3690,12 +3893,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_header, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3704,7 +3907,9 @@ nasdaq_index_gids_itch_v1_0_i.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_index_gids_itch_v1_0_i.message = {}
 
 -- Read runtime size of: Message
@@ -3728,14 +3933,14 @@ nasdaq_index_gids_itch_v1_0_i.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_index_gids_itch_v1_0_i.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_sequence_number, UInt64.new(nasdaq_index_gids_itch_v1_0_i.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message_sequence_number, UInt64.new(nasdaq_index_gids_itch_v1_0_i.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3757,11 +3962,11 @@ nasdaq_index_gids_itch_v1_0_i.message.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.message, buffer(offset, 0))
     local current = nasdaq_index_gids_itch_v1_0_i.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_index_gids_itch_v1_0_i.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3772,7 +3977,9 @@ nasdaq_index_gids_itch_v1_0_i.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_index_gids_itch_v1_0_i.end_of_session = {}
 
 -- Display: End Of Session
@@ -3789,7 +3996,9 @@ nasdaq_index_gids_itch_v1_0_i.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_index_gids_itch_v1_0_i.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3806,7 +4015,9 @@ nasdaq_index_gids_itch_v1_0_i.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_index_gids_itch_v1_0_i.messages = {}
 
 -- Dispatch: Messages
@@ -3836,7 +4047,9 @@ nasdaq_index_gids_itch_v1_0_i.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_index_gids_itch_v1_0_i.packet_header = {}
 
 -- Size: Packet Header
@@ -3873,12 +4086,12 @@ end
 nasdaq_index_gids_itch_v1_0_i.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_index_gids_itch_v1_0_i.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_index_gids_itch_v1_0_i.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3887,7 +4100,9 @@ nasdaq_index_gids_itch_v1_0_i.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_index_gids_itch_v1_0_i.packet = {}
 
 -- Verify required size of Udp packet
@@ -3937,7 +4152,7 @@ function omi_nasdaq_index_gids_itch_v1_0_i.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nasdaq_index_gids_itch_v1_0_i.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_index_gids_itch_v1_0_i, buffer(), omi_nasdaq_index_gids_itch_v1_0_i.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_index_gids_itch_v1_0_i, buffer(), omi_nasdaq_index_gids_itch_v1_0_i.description, "("..buffer:len().." Bytes)")
   return nasdaq_index_gids_itch_v1_0_i.packet.dissect(buffer, packet, protocol)
 end
 

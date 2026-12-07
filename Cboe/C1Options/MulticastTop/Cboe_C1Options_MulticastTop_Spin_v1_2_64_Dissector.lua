@@ -171,6 +171,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -220,7 +234,12 @@ end
 -- Cboe C1Options MulticastTop Spin 1.2.64 Fields
 -----------------------------------------------------------------------
 
--- Ask Customer Quantity Long
+-- ***********************************************************************
+-- Ask Customer Quantity Long: Number of customer contracts on the inside ask. A zero value denotes
+-- there are no customer contracts at the inside price. If Customer bit is set, this will be the
+-- number of customer contracts on the inside ask considering only customer firm quotes. Will always
+-- be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_long = {}
 
 -- Size: Ask Customer Quantity Long
@@ -241,12 +260,17 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_long.dissect = fu
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_customer_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_customer_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Customer Quantity Short
+-- ***********************************************************************
+-- Ask Customer Quantity Short: Number of customer contracts on the inside ask. A zero value denotes
+-- there are no customer contracts at the inside price. If Customer bit is set, this will be the
+-- number of customer contracts on the inside ask considering only customer firm quotes. Will always
+-- be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_short = {}
 
 -- Size: Ask Customer Quantity Short
@@ -267,12 +291,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_short.dissect = f
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_customer_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_customer_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_customer_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Ask Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -299,12 +325,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_price_long.dissect = function(buffe
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_price_long.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Ask Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -331,12 +359,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_price_short.dissect = function(buff
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_price_short.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Long
+-- ***********************************************************************
+-- Ask Quantity Long: Total number of contracts on the inside ask (customer and non-customer). A
+-- zero value indicates there is no ask. If Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_long = {}
 
 -- Size: Ask Quantity Long
@@ -357,12 +388,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_long.dissect = function(bu
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Short
+-- ***********************************************************************
+-- Ask Quantity Short: Total number of contracts on the inside ask (customer and non-customer). A
+-- zero value indicates there is no ask. If Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_short = {}
 
 -- Size: Ask Quantity Short
@@ -383,12 +417,17 @@ cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_short.dissect = function(b
   local value = cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.ask_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.ask_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Customer Quantity Long
+-- ***********************************************************************
+-- Bid Customer Quantity Long: Number of customer contracts on the inside bid. A zero value denotes
+-- there are no customer contracts at the inside price. If Customer bit is set, this will be the
+-- number of customer contracts on the inside bid considering only customer firm quotes. Will always
+-- be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_long = {}
 
 -- Size: Bid Customer Quantity Long
@@ -409,12 +448,17 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_long.dissect = fu
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_customer_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_customer_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Customer Quantity Short
+-- ***********************************************************************
+-- Bid Customer Quantity Short: Number of customer contracts on the inside bid. A zero value denotes
+-- there are no customer contracts at the inside price. If Customer bit is set, this will be the
+-- number of customer contracts on the inside bid considering only customer firm quotes. Will always
+-- be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_short = {}
 
 -- Size: Bid Customer Quantity Short
@@ -435,12 +479,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_short.dissect = f
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_customer_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_customer_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_customer_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Bid Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -467,12 +513,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_price_long.dissect = function(buffe
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_price_long.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Bid Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -499,12 +547,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_price_short.dissect = function(buff
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_price_short.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Long
+-- ***********************************************************************
+-- Bid Quantity Long: Total number of contracts on the inside bid (customer and non-customer). A
+-- zero value indicates there is no bid. If Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_long = {}
 
 -- Size: Bid Quantity Long
@@ -525,12 +576,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_long.dissect = function(bu
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Short
+-- ***********************************************************************
+-- Bid Quantity Short: Total number of contracts on the inside bid (customer and non-customer). A
+-- zero value indicates there is no bid. If Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_short = {}
 
 -- Size: Bid Quantity Short
@@ -551,12 +605,17 @@ cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_short.dissect = function(b
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bid_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bid_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Quantity Long
+-- ***********************************************************************
+-- Customer Quantity Long: Number of customer contracts on the inside book. A zero value denotes
+-- that there are no customer contracts at the inside price. If Customer bit is set, this will be
+-- the number of customer contracts on the inside book considering only customer firm quotes. Will
+-- always be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_long = {}
 
 -- Size: Customer Quantity Long
@@ -577,12 +636,17 @@ cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_long.dissect = functi
   local value = cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Quantity Short
+-- ***********************************************************************
+-- Customer Quantity Short: Number of customer contracts on the inside book. A zero value denotes
+-- that there are no customer contracts at the inside price. If Customer bit is set, this will be
+-- the number of customer contracts on the inside book considering only customer firm quotes. Will
+-- always be zero for C2.
+
 cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_short = {}
 
 -- Size: Customer Quantity Short
@@ -603,12 +667,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_short.dissect = funct
   local value = cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.customer_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Epoch Time
+-- ***********************************************************************
+-- Epoch Time: C1 Options Only. Number of whole seconds since the Epoch (midnight January 1, 1970
+-- UTC).
+
 cboe_c1options_multicasttop_spin_v1_2_64.epoch_time = {}
 
 -- Size: Epoch Time
@@ -629,12 +696,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.epoch_time.dissect = function(buffer, o
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Cboe generated day-unique execution identifier of this trade. Execution Id is also
+-- referenced in the Trade Break message.
+
 cboe_c1options_multicasttop_spin_v1_2_64.execution_id = {}
 
 -- Size: Execution Id
@@ -655,12 +725,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.execution_id.dissect = function(buffer,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.execution_id.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Symbol
+-- ***********************************************************************
+-- Feed Symbol: Symbol right padded with spaces.
+
 cboe_c1options_multicasttop_spin_v1_2_64.feed_symbol = {}
 
 -- Size: Feed Symbol
@@ -678,12 +750,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.feed_symbol.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.feed_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.feed_symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.feed_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: (space filled)
+
 cboe_c1options_multicasttop_spin_v1_2_64.filler = {}
 
 -- Size: Filler
@@ -701,12 +775,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.filler.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Gth Trading Status
+-- ***********************************************************************
+-- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, R = Opening Rotation, T = Trading.
+
 cboe_c1options_multicasttop_spin_v1_2_64.gth_trading_status = {}
 
 -- Size: Gth Trading Status
@@ -734,12 +810,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.gth_trading_status.dissect = function(b
   local value = cboe_c1options_multicasttop_spin_v1_2_64.gth_trading_status.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.gth_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.gth_trading_status, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.gth_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Count
+-- ***********************************************************************
+-- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition Expanded (if
+-- applicable) messages which will be contained in this spin.
+
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_count = {}
 
 -- Size: Instrument Count
@@ -760,12 +839,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.instrument_count.dissect = function(buf
   local value = cboe_c1options_multicasttop_spin_v1_2_64.instrument_count.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.instrument_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_count, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_count, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Definition Response Status
+-- ***********************************************************************
+-- Instrument Definition Response Status: Accepted or reason for reject.
+
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_status = {}
 
 -- Size: Instrument Definition Response Status
@@ -792,12 +873,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_status.d
   local value = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_status.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_response_status, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_c1options_multicasttop_spin_v1_2_64.length = {}
 
 -- Size: Length
@@ -818,12 +902,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.length.dissect = function(buffer, offse
   local value = cboe_c1options_multicasttop_spin_v1_2_64.length.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted or reason for reject.
+
 cboe_c1options_multicasttop_spin_v1_2_64.login_response_status = {}
 
 -- Size: Login Response Status
@@ -851,12 +937,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.login_response_status.dissect = functio
   local value = cboe_c1options_multicasttop_spin_v1_2_64.login_response_status.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_c1options_multicasttop_spin_v1_2_64.message_count = {}
 
 -- Size: Message Count
@@ -877,12 +965,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.message_count.dissect = function(buffer
   local value = cboe_c1options_multicasttop_spin_v1_2_64.message_count.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_c1options_multicasttop_spin_v1_2_64.message_length = {}
 
 -- Size: Message Length
@@ -903,12 +993,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.message_length.dissect = function(buffe
   local value = cboe_c1options_multicasttop_spin_v1_2_64.message_length.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_c1options_multicasttop_spin_v1_2_64.message_type = {}
 
 -- Size: Message Type
@@ -981,12 +1073,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.message_type.dissect = function(buffer,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.message_type.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Always zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.order_count = {}
 
 -- Size: Order Count
@@ -1007,12 +1101,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.order_count.dissect = function(buffer, 
   local value = cboe_c1options_multicasttop_spin_v1_2_64.order_count.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.order_count, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Osi Symbol
+-- ***********************************************************************
+-- Osi Symbol: OSI Symbol.
+
 cboe_c1options_multicasttop_spin_v1_2_64.osi_symbol = {}
 
 -- Size: Osi Symbol
@@ -1030,12 +1126,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.osi_symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.osi_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.osi_symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.osi_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe.
+
 cboe_c1options_multicasttop_spin_v1_2_64.password = {}
 
 -- Size: Password
@@ -1053,12 +1151,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.password.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.price_long = {}
 
 -- Size: Price Long
@@ -1085,12 +1185,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.price_long.dissect = function(buffer, o
   local value = cboe_c1options_multicasttop_spin_v1_2_64.price_long.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Price.
+
 cboe_c1options_multicasttop_spin_v1_2_64.price_short = {}
 
 -- Size: Price Short
@@ -1117,12 +1219,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.price_short.dissect = function(buffer, 
   local value = cboe_c1options_multicasttop_spin_v1_2_64.price_short.translate(raw)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Total number of contracts on the inside book (customer and non-customer). If
+-- Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.quantity_long = {}
 
 -- Size: Quantity Long
@@ -1143,12 +1248,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.quantity_long.dissect = function(buffer
   local value = cboe_c1options_multicasttop_spin_v1_2_64.quantity_long.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Total number of contracts on the inside book (customer and non-customer). If
+-- Customer bit is set, this will be zero.
+
 cboe_c1options_multicasttop_spin_v1_2_64.quantity_short = {}
 
 -- Size: Quantity Short
@@ -1169,12 +1277,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.quantity_short.dissect = function(buffe
   local value = cboe_c1options_multicasttop_spin_v1_2_64.quantity_short.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved.
+
 cboe_c1options_multicasttop_spin_v1_2_64.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1195,12 +1305,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.reserved_1.dissect = function(buffer, o
   local value = cboe_c1options_multicasttop_spin_v1_2_64.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_multicasttop_spin_v1_2_64.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved.
+
 cboe_c1options_multicasttop_spin_v1_2_64.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1221,12 +1333,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.reserved_2.dissect = function(buffer, o
   local value = cboe_c1options_multicasttop_spin_v1_2_64.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_c1options_multicasttop_spin_v1_2_64.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved.
+
 cboe_c1options_multicasttop_spin_v1_2_64.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -1247,12 +1361,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.second_reserved_1.dissect = function(bu
   local value = cboe_c1options_multicasttop_spin_v1_2_64.second_reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_multicasttop_spin_v1_2_64.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Spin is available which is current through this sequence number.
+
 cboe_c1options_multicasttop_spin_v1_2_64.sequence = {}
 
 -- Size: Sequence
@@ -1273,12 +1389,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.sequence.dissect = function(buffer, off
   local value = cboe_c1options_multicasttop_spin_v1_2_64.sequence.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by Cboe.
+
 cboe_c1options_multicasttop_spin_v1_2_64.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -1296,12 +1414,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.session_sub_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: B = Bid Side, S = Ask Side.
+
 cboe_c1options_multicasttop_spin_v1_2_64.side = {}
 
 -- Size: Side
@@ -1327,12 +1447,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.side.dissect = function(buffer, offset,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.side.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Response Status
+-- ***********************************************************************
+-- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
+-- as a reject.
+
 cboe_c1options_multicasttop_spin_v1_2_64.spin_response_status = {}
 
 -- Size: Spin Response Status
@@ -1359,12 +1482,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.spin_response_status.dissect = function
   local value = cboe_c1options_multicasttop_spin_v1_2_64.spin_response_status.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.spin_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_response_status, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_c1options_multicasttop_spin_v1_2_64.symbol = {}
 
 -- Size: Symbol
@@ -1382,12 +1507,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.symbol.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Condition
+-- ***********************************************************************
+-- Symbol Condition: N = Normal, C = Closing Only.
+
 cboe_c1options_multicasttop_spin_v1_2_64.symbol_condition = {}
 
 -- Size: Symbol Condition
@@ -1413,12 +1540,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.symbol_condition.dissect = function(buf
   local value = cboe_c1options_multicasttop_spin_v1_2_64.symbol_condition.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.symbol_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol_condition, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
+-- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
+
 cboe_c1options_multicasttop_spin_v1_2_64.time = {}
 
 -- Size: Time
@@ -1433,8 +1563,8 @@ cboe_c1options_multicasttop_spin_v1_2_64.time.current = nil
 -- Generated: Time
 cboe_c1options_multicasttop_spin_v1_2_64.time.generated = function(value, range, packet, parent)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.time.display(value)
-  local time = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time, range, value, display)
-  time:set_generated()
+  local time = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time, range, value, display)
+  tree.set_generated(time)
 end
 
 -- Display: Time
@@ -1449,12 +1579,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.time.dissect = function(buffer, offset,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.time.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
 cboe_c1options_multicasttop_spin_v1_2_64.time_offset = {}
 
 -- Size: Time Offset
@@ -1475,12 +1607,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.time_offset.dissect = function(buffer, 
   local value = cboe_c1options_multicasttop_spin_v1_2_64.time_offset.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of contracts traded on the current trading session (may decrease if
+-- the Trade Condition field indicates a canceled trade).
+
 cboe_c1options_multicasttop_spin_v1_2_64.total_volume = {}
 
 -- Size: Total Volume
@@ -1501,12 +1636,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.total_volume.dissect = function(buffer,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.total_volume.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: See Options Trade Condition Codes for details.
+
 cboe_c1options_multicasttop_spin_v1_2_64.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1556,12 +1693,15 @@ cboe_c1options_multicasttop_spin_v1_2_64.trade_condition.dissect = function(buff
   local value = cboe_c1options_multicasttop_spin_v1_2_64.trade_condition.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, R = Opening Rotation, T =
+-- RTH Trading.
+
 cboe_c1options_multicasttop_spin_v1_2_64.trading_status = {}
 
 -- Size: Trading Status
@@ -1590,12 +1730,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.trading_status.dissect = function(buffe
   local value = cboe_c1options_multicasttop_spin_v1_2_64.trading_status.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Symbol of underlying equity right padded with spaces.
+
 cboe_c1options_multicasttop_spin_v1_2_64.underlying = {}
 
 -- Size: Underlying
@@ -1613,12 +1755,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.underlying.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.underlying, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_c1options_multicasttop_spin_v1_2_64.unit = {}
 
 -- Size: Unit
@@ -1639,12 +1783,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.unit.dissect = function(buffer, offset,
   local value = cboe_c1options_multicasttop_spin_v1_2_64.unit.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe.
+
 cboe_c1options_multicasttop_spin_v1_2_64.username = {}
 
 -- Size: Username
@@ -1662,12 +1808,14 @@ cboe_c1options_multicasttop_spin_v1_2_64.username.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_multicasttop_spin_v1_2_64.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_c1options_multicasttop_spin_v1_2_64.timestamp = {}
 
 -- Translate: Timestamp
@@ -1711,12 +1859,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.timestamp.composite = function(buffer, 
   local time_offset = range:le_uint()
   local value = cboe_c1options_multicasttop_spin_v1_2_64.timestamp.translate(time_offset, stored_time)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.timestamp.display(time_offset, stored_time, packet)
-  parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.timestamp, range, value, display)
 
   cboe_c1options_multicasttop_spin_v1_2_64.time.generated(stored_time, range, packet, parent)
 
   display = cboe_c1options_multicasttop_spin_v1_2_64.time_offset.display(time_offset)
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -1739,7 +1887,14 @@ end
 -- Dissect Cboe C1Options MulticastTop Spin 1.2.64
 -----------------------------------------------------------------------
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of an options contract. A Trading Status message will be sent whenever a security's trading
+-- status changes. The Trading Status field will be used to represent the status of the RTH (9:30
+-- a.m. ET - 4:15 p.m. ET) and Curb sessions. The GTH Trading Status field will be used to represent
+-- the status of series that trade during the GTH session. The GTH session runs from 8:15 p.m. to
+-- 9:25 a.m. ET for GTH-eligible Products (C1 only).
+
 cboe_c1options_multicasttop_spin_v1_2_64.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1801,12 +1956,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1815,7 +1970,16 @@ cboe_c1options_multicasttop_spin_v1_2_64.trading_status_message.dissect = functi
   end
 end
 
--- Top Trade Message
+-- ***********************************************************************
+-- Top Trade Message: The Top Trade message provides information about executions of orders on the
+-- book. Top Trade messages are necessary to calculate execution-based data. Top Trade messages do
+-- not alter the book. One or more Single Side Update Expanded or Two Side Update Expanded messages
+-- will follow a Top Trade message to reflect the updated book. The Top Trade message sends the
+-- trade price, trade quantity, execution id, and trade condition of a trade as well as the
+-- cumulative volume for the trading session. The Trade Condition value of X (Trade Break) is sent
+-- whenever an execution is broken. Trade breaks will contain the Symbol, Quantity, Price, and
+-- Execution Id of the original trade.
+
 cboe_c1options_multicasttop_spin_v1_2_64.top_trade_message = {}
 
 -- Size: Top Trade Message
@@ -1865,12 +2029,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.top_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.top_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.top_trade_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.top_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.top_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1879,7 +2043,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.top_trade_message.dissect = function(bu
   end
 end
 
--- Bit Fields
+-- ***********************************************************************
+-- Bit Fields: Bit field used in Single Side Update Expanded and Two Side Update Expanded messages.
+-- Bit 3 indicates AON (All or None) price level; Bit 4 (C1 Only) indicates the price level is
+-- specifically for firm customer quotes.
+
 cboe_c1options_multicasttop_spin_v1_2_64.bit_fields = {}
 
 -- Size: Bit Fields
@@ -1908,16 +2076,16 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.bits = function(range, value, packet, parent)
 
   -- Reserved Low: 3 Bit
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_low, range, value)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_low, range, value)
 
   -- Aon: 1 Bit
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.aon, range, value)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.aon, range, value)
 
   -- Customer: 1 Bit
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer, range, value)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.customer, range, value)
 
   -- Reserved High: 3 Bit
-  parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_high, range, value)
+  tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.reserved_high, range, value)
 end
 
 -- Dissect: Bit Fields
@@ -1926,7 +2094,7 @@ cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.parse(range)
   local display = cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bit_fields, range, display)
+  local element = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.bit_fields, range, display)
 
   if show.structs then
     cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.bits(range, value, packet, element)
@@ -1935,7 +2103,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.bit_fields.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Two Side Update Expanded Long Message
+-- ***********************************************************************
+-- Two Side Update Expanded Long Message: Two Side Update Expanded (Long) message is used when the
+-- Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by an
+-- unsigned 16-bit integer.
+
 cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_long_message = {}
 
 -- Size: Two Side Update Expanded Long Message
@@ -1993,12 +2165,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.two_side_update_expanded_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.two_side_update_expanded_long_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2007,7 +2179,13 @@ cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_long_message.d
   end
 end
 
--- Two Side Update Expanded Short Message
+-- ***********************************************************************
+-- Two Side Update Expanded Short Message: Two Side Update messages provide an updated price and
+-- size for both sides of a Symbol. One Two Side Update message may reflect one or more updates to
+-- the inside book that were processed at the same time, but will only be done so in a way that can
+-- be arbitrated between A/B feeds. The Two Side Update Expanded (Short) message is used whenever
+-- possible.
+
 cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_short_message = {}
 
 -- Size: Two Side Update Expanded Short Message
@@ -2065,12 +2243,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.two_side_update_expanded_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.two_side_update_expanded_short_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2079,7 +2257,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.two_side_update_expanded_short_message.
   end
 end
 
--- Single Side Update Expanded Long Message
+-- ***********************************************************************
+-- Single Side Update Expanded Long Message: Single Side Update Expanded (Long) message is used when
+-- the Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by
+-- an unsigned 16-bit integer.
+
 cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_long_message = {}
 
 -- Size: Single Side Update Expanded Long Message
@@ -2129,12 +2311,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.single_side_update_expanded_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.single_side_update_expanded_long_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2143,7 +2325,13 @@ cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_long_messag
   end
 end
 
--- Single Side Update Expanded Short Message
+-- ***********************************************************************
+-- Single Side Update Expanded Short Message: Single Side Update messages provide an updated price
+-- and size for a single side of a Symbol. The side is denoted by the Side field. One Single Side
+-- Update message may reflect one or more updates to the inside book that were processed at the same
+-- time, but will only be done so in a way that can be arbitrated between A/B feeds. The Single Side
+-- Update Expanded (Short) message is used whenever possible.
+
 cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_short_message = {}
 
 -- Size: Single Side Update Expanded Short Message
@@ -2193,12 +2381,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.single_side_update_expanded_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.single_side_update_expanded_short_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2207,7 +2395,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.single_side_update_expanded_short_messa
   end
 end
 
--- Symbol Mapping Message
+-- ***********************************************************************
+-- Symbol Mapping Message: A Symbol Mapping message is sent as an unsequenced message. One
+-- unsequenced Symbol Mapping message for each Symbol is sent in a continuous loop as bandwidth
+-- allows.
+
 cboe_c1options_multicasttop_spin_v1_2_64.symbol_mapping_message = {}
 
 -- Size: Symbol Mapping Message
@@ -2245,12 +2437,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.symbol_mapping_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2259,7 +2451,16 @@ cboe_c1options_multicasttop_spin_v1_2_64.symbol_mapping_message.dissect = functi
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is immediately generated and sent when there is a Top event for a
+-- given clock second. If there is no Top event for a given clock second, then no Time message is
+-- sent for that second. All subsequent time offset fields for the same unit will use the new Time
+-- value as the base until another Time message is received for the same unit. The Time field is the
+-- number of seconds relative to midnight Eastern Time, which is provided in the Time Reference
+-- message. On C1 only, the Time message will also include the Epoch Time field, which is the
+-- current time represented as the number of whole seconds since the Epoch (midnight January 1,
+-- 1970).
+
 cboe_c1options_multicasttop_spin_v1_2_64.time_message = {}
 
 -- Size: Time Message
@@ -2296,12 +2497,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.time_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2310,7 +2511,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.time_message.dissect = function(buffer,
   end
 end
 
--- Instrument Definition Finished Message
+-- ***********************************************************************
+-- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
+-- indicate that all Symbol Mapping and Complex Instrument Definition Expanded messages for this
+-- unit have been sent. An Instrument Definition Finished message is only sent if an Instrument
+-- Definition Request was not rejected.
+
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_finished_message = {}
 
 -- Display: Instrument Definition Finished Message
@@ -2327,7 +2533,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_finished_message.
   return offset
 end
 
--- Instrument Definition Response Message
+-- ***********************************************************************
+-- Instrument Definition Response Message: The Instrument Definition Response message is sent in
+-- response to a user's Instrument Definition Request message indicating whether a spin will be
+-- sent.
+
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_message = {}
 
 -- Size: Instrument Definition Response Message
@@ -2361,12 +2571,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_response_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2375,7 +2585,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_response_message.
   end
 end
 
--- Instrument Definition Request Message
+-- ***********************************************************************
+-- Instrument Definition Request Message: The Instrument Definition Request message is used by a
+-- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
+-- Definitions. All Symbol Mapping messages will be sent before Complex Instrument Definition
+-- Expanded and Exchange Designated Complex Instrument Definition messages.
+
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_request_message = {}
 
 -- Size: Instrument Definition Request Message
@@ -2401,12 +2616,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.instrument_definition_request_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2415,7 +2630,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.instrument_definition_request_message.d
   end
 end
 
--- Spin Finished Message
+-- ***********************************************************************
+-- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
+-- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
+-- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
+-- applied to the customer's copy of the book to make it current.
+
 cboe_c1options_multicasttop_spin_v1_2_64.spin_finished_message = {}
 
 -- Size: Spin Finished Message
@@ -2441,12 +2661,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.spin_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_finished_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.spin_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.spin_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2455,7 +2675,10 @@ cboe_c1options_multicasttop_spin_v1_2_64.spin_finished_message.dissect = functio
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
+-- message indicating whether a spin will be sent.
+
 cboe_c1options_multicasttop_spin_v1_2_64.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -2489,12 +2712,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_response_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2503,7 +2726,10 @@ cboe_c1options_multicasttop_spin_v1_2_64.spin_response_message.dissect = functio
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: The Spin Request message is used by a user's process to request
+-- transmission of a spin of the unit's order book.
+
 cboe_c1options_multicasttop_spin_v1_2_64.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -2529,12 +2755,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_request_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2543,7 +2769,10 @@ cboe_c1options_multicasttop_spin_v1_2_64.spin_request_message.dissect = function
   end
 end
 
--- Spin Image Available Message
+-- ***********************************************************************
+-- Spin Image Available Message: The Spin Image Available message is sent once per second and
+-- indicates through what sequence number a spin is available.
+
 cboe_c1options_multicasttop_spin_v1_2_64.spin_image_available_message = {}
 
 -- Size: Spin Image Available Message
@@ -2569,12 +2798,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.spin_image_available_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_image_available_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.spin_image_available_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.spin_image_available_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.spin_image_available_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2583,7 +2812,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.spin_image_available_message.dissect = 
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
+-- in response to a Login message. The status field is used to reflect an accepted login or the
+-- reason the session was not accepted. If login fails, the connection will be dropped after the
+-- Login Response message is sent.
+
 cboe_c1options_multicasttop_spin_v1_2_64.login_response_message = {}
 
 -- Size: Login Response Message
@@ -2609,12 +2843,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_response_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2623,7 +2857,12 @@ cboe_c1options_multicasttop_spin_v1_2_64.login_response_message.dissect = functi
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is the first message sent to the Spin Server by a user's process
+-- after the connection to the Spin Server is established. Failure to login before sending any other
+-- message type will result in the connection being dropped by the Spin Server. The format of the
+-- Login message for the Spin Server is identical to that of the GRP.
+
 cboe_c1options_multicasttop_spin_v1_2_64.login_message = {}
 
 -- Size: Login Message
@@ -2661,12 +2900,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.login_message, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2675,7 +2914,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.login_message.dissect = function(buffer
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_c1options_multicasttop_spin_v1_2_64.payload = {}
 
 -- Dissect: Payload
@@ -2752,7 +2993,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.payload.dissect = function(buffer, offs
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_c1options_multicasttop_spin_v1_2_64.message_header = {}
 
 -- Size: Message Header
@@ -2782,12 +3025,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_header, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2796,7 +3039,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.message_header.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_c1options_multicasttop_spin_v1_2_64.message = {}
 
 -- Read runtime size of: Message
@@ -2820,8 +3065,8 @@ cboe_c1options_multicasttop_spin_v1_2_64.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2843,11 +3088,11 @@ cboe_c1options_multicasttop_spin_v1_2_64.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message, buffer(offset, 0))
     local current = cboe_c1options_multicasttop_spin_v1_2_64.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2858,7 +3103,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.message.dissect = function(buffer, offs
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_c1options_multicasttop_spin_v1_2_64.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2875,7 +3122,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_c1options_multicasttop_spin_v1_2_64.messages = {}
 
 -- Dispatch: Messages
@@ -2901,7 +3150,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.messages.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_c1options_multicasttop_spin_v1_2_64.packet_header = {}
 
 -- Size: Packet Header
@@ -2939,12 +3190,12 @@ end
 cboe_c1options_multicasttop_spin_v1_2_64.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.packet_header, buffer(offset, 0))
     local index = cboe_c1options_multicasttop_spin_v1_2_64.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_multicasttop_spin_v1_2_64.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2953,7 +3204,9 @@ cboe_c1options_multicasttop_spin_v1_2_64.packet_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_c1options_multicasttop_spin_v1_2_64.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3030,9 +3283,9 @@ function omi_cboe_c1options_multicasttop_spin_v1_2_64.dissector(buffer, packet, 
       return length
     end
 
-    local protocol = parent:add(omi_cboe_c1options_multicasttop_spin_v1_2_64, buffer(index, size), omi_cboe_c1options_multicasttop_spin_v1_2_64.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_c1options_multicasttop_spin_v1_2_64, buffer(index, size), omi_cboe_c1options_multicasttop_spin_v1_2_64.description, "("..size.." Bytes)")
     cboe_c1options_multicasttop_spin_v1_2_64.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

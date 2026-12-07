@@ -170,6 +170,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -262,7 +276,10 @@ end
 -- Jnx JnxEquities Pts Glimpse 2.01 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 jnx_jnxequities_pts_glimpse_v2_01.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -282,25 +299,27 @@ jnx_jnxequities_pts_glimpse_v2_01.accepted_sequence_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jnx_jnxequities_pts_glimpse_v2_01.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jnx_jnxequities_pts_glimpse_v2_01.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 jnx_jnxequities_pts_glimpse_v2_01.accepted_session = {}
 
 -- Size: Accepted Session
@@ -318,12 +337,14 @@ jnx_jnxequities_pts_glimpse_v2_01.accepted_session.dissect = function(buffer, of
   local value = trim_left_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Reserved. Always blank.
+
 jnx_jnxequities_pts_glimpse_v2_01.attribution = {}
 
 -- Size: Attribution
@@ -341,12 +362,14 @@ jnx_jnxequities_pts_glimpse_v2_01.attribution.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.attribution, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of order.
+
 jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -372,12 +395,14 @@ jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator.dissect = function(buffer, 
   local value = jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 jnx_jnxequities_pts_glimpse_v2_01.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -406,12 +431,14 @@ jnx_jnxequities_pts_glimpse_v2_01.client_packet_type.dissect = function(buffer, 
   local value = jnx_jnxequities_pts_glimpse_v2_01.client_packet_type.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 jnx_jnxequities_pts_glimpse_v2_01.debug_text = {}
 
 -- Display: Debug Text
@@ -425,12 +452,14 @@ jnx_jnxequities_pts_glimpse_v2_01.debug_text.dissect = function(buffer, offset, 
   local value = range:string()
   local display = jnx_jnxequities_pts_glimpse_v2_01.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.debug_text, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Order book group identifier. Blank if system-wide event.
+
 jnx_jnxequities_pts_glimpse_v2_01.group = {}
 
 -- Size: Group
@@ -455,12 +484,14 @@ jnx_jnxequities_pts_glimpse_v2_01.group.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.group, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Price Limit
+-- ***********************************************************************
+-- Lower Price Limit: Minimum tradable price.
+
 jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -487,12 +518,14 @@ jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit.dissect = function(buffer, o
   local value = jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Number of nanoseconds since last Timestamp – Seconds Message.
+
 jnx_jnxequities_pts_glimpse_v2_01.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -513,12 +546,14 @@ jnx_jnxequities_pts_glimpse_v2_01.nanoseconds.dissect = function(buffer, offset,
   local value = jnx_jnxequities_pts_glimpse_v2_01.nanoseconds.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Reference number of accepted order. Zero indicates a reference price message.
+
 jnx_jnxequities_pts_glimpse_v2_01.order_number = {}
 
 -- Size: Order Number
@@ -539,12 +574,14 @@ jnx_jnxequities_pts_glimpse_v2_01.order_number.dissect = function(buffer, offset
   local value = jnx_jnxequities_pts_glimpse_v2_01.order_number.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of order.
+
 jnx_jnxequities_pts_glimpse_v2_01.order_type = {}
 
 -- Size: Order Type
@@ -569,12 +606,14 @@ jnx_jnxequities_pts_glimpse_v2_01.order_type.dissect = function(buffer, offset, 
   local value = jnx_jnxequities_pts_glimpse_v2_01.order_type.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Code
+-- ***********************************************************************
+-- Orderbook Code: International Securities Identification Number (ISIN).
+
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_code = {}
 
 -- Size: Orderbook Code
@@ -592,12 +631,14 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_code.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.orderbook_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_code, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_code, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: Securities Identification Code Committee (SICC) code.
+
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -615,12 +656,14 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_id.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 jnx_jnxequities_pts_glimpse_v2_01.packet_length = {}
 
 -- Size: Packet Length
@@ -641,12 +684,14 @@ jnx_jnxequities_pts_glimpse_v2_01.packet_length.dissect = function(buffer, offse
   local value = jnx_jnxequities_pts_glimpse_v2_01.packet_length.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.packet_length, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 jnx_jnxequities_pts_glimpse_v2_01.password = {}
 
 -- Size: Password
@@ -664,12 +709,15 @@ jnx_jnxequities_pts_glimpse_v2_01.password.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.password, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price. For a reference price message, a value of 214,748,364.7 (7FFFFFFF hex)
+-- denotes no reference price available.
+
 jnx_jnxequities_pts_glimpse_v2_01.price = {}
 
 -- Size: Price
@@ -696,12 +744,14 @@ jnx_jnxequities_pts_glimpse_v2_01.price.dissect = function(buffer, offset, packe
   local value = jnx_jnxequities_pts_glimpse_v2_01.price.translate(raw)
   local display = jnx_jnxequities_pts_glimpse_v2_01.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Number of decimal places in price fields. Value is 1.
+
 jnx_jnxequities_pts_glimpse_v2_01.price_decimals = {}
 
 -- Size: Price Decimals
@@ -722,12 +772,14 @@ jnx_jnxequities_pts_glimpse_v2_01.price_decimals.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_glimpse_v2_01.price_decimals.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of price range for this price tick size.
+
 jnx_jnxequities_pts_glimpse_v2_01.price_start = {}
 
 -- Size: Price Start
@@ -754,12 +806,14 @@ jnx_jnxequities_pts_glimpse_v2_01.price_start.dissect = function(buffer, offset,
   local value = jnx_jnxequities_pts_glimpse_v2_01.price_start.translate(raw)
   local display = jnx_jnxequities_pts_glimpse_v2_01.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_start, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size
+-- ***********************************************************************
+-- Price Tick Size: Price tick size.
+
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -786,12 +840,14 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size.dissect = function(buffer, off
   local value = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size.translate(raw)
   local display = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price tick size table identifier.
+
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -812,12 +868,14 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id.dissect = function(bu
   local value = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares added to order book. Ignore if reference price message.
+
 jnx_jnxequities_pts_glimpse_v2_01.quantity = {}
 
 -- Size: Quantity
@@ -838,12 +896,14 @@ jnx_jnxequities_pts_glimpse_v2_01.quantity.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_glimpse_v2_01.quantity.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.quantity, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -869,12 +929,15 @@ jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code.dissect = function(buffer, 
   local value = jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 jnx_jnxequities_pts_glimpse_v2_01.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -894,25 +957,28 @@ jnx_jnxequities_pts_glimpse_v2_01.requested_sequence_number.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jnx_jnxequities_pts_glimpse_v2_01.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jnx_jnxequities_pts_glimpse_v2_01.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 jnx_jnxequities_pts_glimpse_v2_01.requested_session = {}
 
 -- Size: Requested Session
@@ -930,12 +996,14 @@ jnx_jnxequities_pts_glimpse_v2_01.requested_session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_session, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot.
+
 jnx_jnxequities_pts_glimpse_v2_01.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -956,12 +1024,14 @@ jnx_jnxequities_pts_glimpse_v2_01.round_lot_size.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_glimpse_v2_01.round_lot_size.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds past midnight of the day that the trading session started.
+
 jnx_jnxequities_pts_glimpse_v2_01.seconds = {}
 
 -- Size: Seconds
@@ -976,8 +1046,8 @@ jnx_jnxequities_pts_glimpse_v2_01.seconds.current = nil
 -- Generated: Seconds
 jnx_jnxequities_pts_glimpse_v2_01.seconds.generated = function(value, range, packet, parent)
   local display = jnx_jnxequities_pts_glimpse_v2_01.seconds.display(value)
-  local seconds = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -992,12 +1062,14 @@ jnx_jnxequities_pts_glimpse_v2_01.seconds.dissect = function(buffer, offset, pac
   local value = jnx_jnxequities_pts_glimpse_v2_01.seconds.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: ITCH market data feed sequence number.
+
 jnx_jnxequities_pts_glimpse_v2_01.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1018,12 +1090,14 @@ jnx_jnxequities_pts_glimpse_v2_01.sequence_number.dissect = function(buffer, off
   local value = jnx_jnxequities_pts_glimpse_v2_01.sequence_number.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1056,12 +1130,14 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type.dissect = function(buff
   local value = jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 jnx_jnxequities_pts_glimpse_v2_01.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1091,12 +1167,14 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet_type.dissect = function(buffer, 
   local value = jnx_jnxequities_pts_glimpse_v2_01.server_packet_type.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling State
+-- ***********************************************************************
+-- Short Selling State: Current short selling price restriction state.
+
 jnx_jnxequities_pts_glimpse_v2_01.short_selling_state = {}
 
 -- Size: Short Selling State
@@ -1122,12 +1200,14 @@ jnx_jnxequities_pts_glimpse_v2_01.short_selling_state.dissect = function(buffer,
   local value = jnx_jnxequities_pts_glimpse_v2_01.short_selling_state.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.short_selling_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.short_selling_state, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.short_selling_state, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: Refer to Table 1 below.
+
 jnx_jnxequities_pts_glimpse_v2_01.system_event = {}
 
 -- Size: System Event
@@ -1153,12 +1233,14 @@ jnx_jnxequities_pts_glimpse_v2_01.system_event.dissect = function(buffer, offset
   local value = jnx_jnxequities_pts_glimpse_v2_01.system_event.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.system_event, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state.
+
 jnx_jnxequities_pts_glimpse_v2_01.trading_state = {}
 
 -- Size: Trading State
@@ -1184,12 +1266,15 @@ jnx_jnxequities_pts_glimpse_v2_01.trading_state.dissect = function(buffer, offse
   local value = jnx_jnxequities_pts_glimpse_v2_01.trading_state.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.trading_state, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1203,12 +1288,14 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message.dissect = function(buffer,
   local value = range:bytes():tohex(false, " ")
   local display = jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1229,12 +1316,14 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type.dissect = function(bu
   local value = jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type.parse(range)
   local display = jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Price Limit
+-- ***********************************************************************
+-- Upper Price Limit: Maximum tradable price.
+
 jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -1261,12 +1350,14 @@ jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit.dissect = function(buffer, o
   local value = jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 jnx_jnxequities_pts_glimpse_v2_01.username = {}
 
 -- Size: Username
@@ -1284,12 +1375,14 @@ jnx_jnxequities_pts_glimpse_v2_01.username.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_glimpse_v2_01.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.username, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 jnx_jnxequities_pts_glimpse_v2_01.timestamp = {}
 
 -- Translate: Timestamp
@@ -1333,12 +1426,12 @@ jnx_jnxequities_pts_glimpse_v2_01.timestamp.composite = function(buffer, offset,
   local nanoseconds = range:uint()
   local value = jnx_jnxequities_pts_glimpse_v2_01.timestamp.translate(nanoseconds, stored_seconds)
   local display = jnx_jnxequities_pts_glimpse_v2_01.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.timestamp, range, value, display)
 
   jnx_jnxequities_pts_glimpse_v2_01.seconds.generated(stored_seconds, range, packet, parent)
 
   display = jnx_jnxequities_pts_glimpse_v2_01.nanoseconds.display(nanoseconds)
-  parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1361,7 +1454,10 @@ end
 -- Dissect Jnx JnxEquities Pts Glimpse 2.01
 -----------------------------------------------------------------------
 
--- End Of Session Packet
+-- ***********************************************************************
+-- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
+-- Carries no payload
+
 jnx_jnxequities_pts_glimpse_v2_01.end_of_session_packet = {}
 
 -- Display: End Of Session Packet
@@ -1378,7 +1474,10 @@ jnx_jnxequities_pts_glimpse_v2_01.end_of_session_packet.dissect = function(buffe
   return offset
 end
 
--- Server Heartbeat Packet
+-- ***********************************************************************
+-- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jnx_jnxequities_pts_glimpse_v2_01.server_heartbeat_packet = {}
 
 -- Display: Server Heartbeat Packet
@@ -1395,7 +1494,10 @@ jnx_jnxequities_pts_glimpse_v2_01.server_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- End Of Snapshot Message
+-- ***********************************************************************
+-- End Of Snapshot Message: The End of Snapshot Message provides the next sequence number of the
+-- real-time ITCH market data feed at the time the snapshot was taken.
+
 jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message = {}
 
 -- Size: End Of Snapshot Message
@@ -1421,12 +1523,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.end_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.end_of_snapshot_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1435,7 +1537,10 @@ jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message.dissect = function(buf
   end
 end
 
--- Order Added With Attributes Message
+-- ***********************************************************************
+-- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
+-- orders with market-specific attributes accepted by the system.
+
 jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message = {}
 
 -- Size: Order Added With Attributes Message
@@ -1493,12 +1598,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_added_with_attributes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_added_with_attributes_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1507,7 +1612,10 @@ jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message.dissect = 
   end
 end
 
--- Order Added Message No Attributes
+-- ***********************************************************************
+-- Order Added Message No Attributes: An Order Added Message is generated for normal orders accepted
+-- by the system.
+
 jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes = {}
 
 -- Size: Order Added Message No Attributes
@@ -1557,12 +1665,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_added_message_no_attributes, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.order_added_message_no_attributes, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1571,7 +1679,10 @@ jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes.dissect = fu
   end
 end
 
--- Short Selling Price Restriction State Message
+-- ***********************************************************************
+-- Short Selling Price Restriction State Message: A Short Selling Price Restriction State Message
+-- indicates the current short selling price restriction state of an order book.
+
 jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message = {}
 
 -- Size: Short Selling Price Restriction State Message
@@ -1609,12 +1720,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1623,7 +1734,10 @@ jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message.
   end
 end
 
--- Trading State Message
+-- ***********************************************************************
+-- Trading State Message: A Trading State Message indicates the current trading state of an order
+-- book.
+
 jnx_jnxequities_pts_glimpse_v2_01.trading_state_message = {}
 
 -- Size: Trading State Message
@@ -1661,12 +1775,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.trading_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.trading_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.trading_state_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.trading_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.trading_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1675,7 +1789,10 @@ jnx_jnxequities_pts_glimpse_v2_01.trading_state_message.dissect = function(buffe
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Orderbook Directory Messages provide information about order books
+-- available in the Japannext PTS execution system.
+
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -1733,12 +1850,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.orderbook_directory_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1747,7 +1864,9 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message.dissect = function
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: Price Tick Size Messages define a set of price tick size tables.
+
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -1785,12 +1904,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.price_tick_size_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1799,7 +1918,9 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message.dissect = function(buf
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages denote data feed, system, and market events.
+
 jnx_jnxequities_pts_glimpse_v2_01.system_event_message = {}
 
 -- Size: System Event Message
@@ -1833,12 +1954,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.system_event_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1847,7 +1968,10 @@ jnx_jnxequities_pts_glimpse_v2_01.system_event_message.dissect = function(buffer
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: A Timestamp – Seconds Message is sent for every second in which at least one
+-- other message type is sent.
+
 jnx_jnxequities_pts_glimpse_v2_01.seconds_message = {}
 
 -- Size: Seconds Message
@@ -1880,12 +2004,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.seconds_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1894,7 +2018,10 @@ jnx_jnxequities_pts_glimpse_v2_01.seconds_message.dissect = function(buffer, off
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 jnx_jnxequities_pts_glimpse_v2_01.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -1920,7 +2047,11 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_message.dissect = function(buffer, o
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -1959,8 +2090,8 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.fields = function(buffer
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -1972,8 +2103,8 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.fields = function(buffer
         jnx_jnxequities_pts_glimpse_v2_01.stream_occurrence = jnx_jnxequities_pts_glimpse_v2_01.stream_occurrence + 1
         local value = memo[jnx_jnxequities_pts_glimpse_v2_01.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -1995,11 +2126,11 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.sequenced_data_packet, buffer(offset, 0))
     local current = jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2010,7 +2141,10 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.dissect = function(buffe
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2036,12 +2170,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_rejected_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2050,7 +2184,10 @@ jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet.dissect = function(buffe
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2087,12 +2224,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_accepted_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2101,7 +2238,10 @@ jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet.dissect = function(buffe
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 jnx_jnxequities_pts_glimpse_v2_01.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2140,12 +2280,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.debug_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2154,7 +2294,9 @@ jnx_jnxequities_pts_glimpse_v2_01.debug_packet.dissect = function(buffer, offset
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 jnx_jnxequities_pts_glimpse_v2_01.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2177,7 +2319,9 @@ jnx_jnxequities_pts_glimpse_v2_01.server_payload.dissect = function(buffer, offs
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 jnx_jnxequities_pts_glimpse_v2_01.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2207,12 +2351,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_packet_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2221,7 +2365,9 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet_header.dissect = function(buffer
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 jnx_jnxequities_pts_glimpse_v2_01.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2254,16 +2400,16 @@ jnx_jnxequities_pts_glimpse_v2_01.server_soup_bin_tcp_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v2_01.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jnx_jnxequities_pts_glimpse_v2_01.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jnx_jnxequities_pts_glimpse_v2_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_glimpse_v2_01.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2300,7 +2446,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 jnx_jnxequities_pts_glimpse_v2_01.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2354,7 +2502,10 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- Logout Request Packet
+-- ***********************************************************************
+-- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 jnx_jnxequities_pts_glimpse_v2_01.logout_request_packet = {}
 
 -- Display: Logout Request Packet
@@ -2371,7 +2522,10 @@ jnx_jnxequities_pts_glimpse_v2_01.logout_request_packet.dissect = function(buffe
   return offset
 end
 
--- Client Heartbeat Packet
+-- ***********************************************************************
+-- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jnx_jnxequities_pts_glimpse_v2_01.client_heartbeat_packet = {}
 
 -- Display: Client Heartbeat Packet
@@ -2388,7 +2542,10 @@ jnx_jnxequities_pts_glimpse_v2_01.client_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -2432,11 +2589,11 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2447,7 +2604,10 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet.dissect = function(buf
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 jnx_jnxequities_pts_glimpse_v2_01.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -2485,12 +2645,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.login_request_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2499,7 +2659,9 @@ jnx_jnxequities_pts_glimpse_v2_01.login_request_packet.dissect = function(buffer
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 jnx_jnxequities_pts_glimpse_v2_01.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2521,7 +2683,9 @@ jnx_jnxequities_pts_glimpse_v2_01.client_payload.dissect = function(buffer, offs
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 jnx_jnxequities_pts_glimpse_v2_01.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -2551,12 +2715,12 @@ end
 jnx_jnxequities_pts_glimpse_v2_01.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_packet_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_glimpse_v2_01.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_glimpse_v2_01.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2565,7 +2729,9 @@ jnx_jnxequities_pts_glimpse_v2_01.client_packet_header.dissect = function(buffer
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 jnx_jnxequities_pts_glimpse_v2_01.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -2598,16 +2764,16 @@ jnx_jnxequities_pts_glimpse_v2_01.client_soup_bin_tcp_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v2_01.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jnx_jnxequities_pts_glimpse_v2_01.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jnx_jnxequities_pts_glimpse_v2_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_glimpse_v2_01.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2644,7 +2810,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 jnx_jnxequities_pts_glimpse_v2_01.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2793,12 +2961,12 @@ function omi_jnx_jnxequities_pts_glimpse_v2_01.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01, buffer(), omi_jnx_jnxequities_pts_glimpse_v2_01.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01, buffer(), omi_jnx_jnxequities_pts_glimpse_v2_01.description, "("..buffer:len().." Bytes)")
     return jnx_jnxequities_pts_glimpse_v2_01.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jnx_jnxequities_pts_glimpse_v2_01, buffer(), omi_jnx_jnxequities_pts_glimpse_v2_01.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jnx_jnxequities_pts_glimpse_v2_01, buffer(), omi_jnx_jnxequities_pts_glimpse_v2_01.description, "("..buffer:len().." Bytes)")
   return jnx_jnxequities_pts_glimpse_v2_01.server_packet.dissect(buffer, packet, protocol)
 end
 

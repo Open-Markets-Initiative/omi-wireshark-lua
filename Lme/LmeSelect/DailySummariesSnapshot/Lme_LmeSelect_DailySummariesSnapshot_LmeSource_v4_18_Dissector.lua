@@ -147,6 +147,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -166,7 +180,9 @@ end
 -- Lme LmeSelect DailySummariesSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Band Count
+-- ***********************************************************************
+-- Band Count: Number of warrant bands.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count = {}
 
 -- Size: Band Count
@@ -187,12 +203,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.dissect = functi
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.band_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.band_count, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: The business date for which the open interest is being reported, as YYYYMMDD.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date = {}
 
 -- Size: Business Date
@@ -216,12 +234,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.dissect = fun
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Type
+-- ***********************************************************************
+-- Calculation Type: Trading volume calculation type.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type = {}
 
 -- Size: Calculation Type
@@ -247,12 +267,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.dissect = 
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.calculation_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.calculation_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Code
+-- ***********************************************************************
+-- Contract Code: Contract to which the instrument belongs.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_code = {}
 
 -- Size: Contract Code
@@ -270,12 +292,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_code.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.contract_code, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Type
+-- ***********************************************************************
+-- Contract Type: Constant contract type.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type = {}
 
 -- Size: Contract Type
@@ -301,12 +325,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.dissect = fun
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.contract_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.contract_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: The currency code according to ISO 4217.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.currency_code = {}
 
 -- Size: Currency Code
@@ -324,12 +350,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.currency_code.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.currency_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Date Band Count
+-- ***********************************************************************
+-- Date Band Count: Number of open interest date bands.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count = {}
 
 -- Size: Date Band Count
@@ -350,12 +378,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.dissect = f
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_band_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_band_count, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Expiry date, as YYYYMMDD.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date = {}
 
 -- Size: Expiry Date
@@ -384,12 +414,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.dissect = funct
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -410,12 +442,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.dissect = function(b
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- From Date
+-- ***********************************************************************
+-- From Date: The date from which open interest volume for the period is calculated, inclusive, as
+-- YYYYMMDD.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date = {}
 
 -- Size: From Date
@@ -439,12 +474,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.dissect = functio
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.from_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.from_date, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Instrument to which the open interest applies.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id = {}
 
 -- Size: Instrument Id
@@ -470,12 +507,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.dissect = fun
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -496,12 +535,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.dissect = func
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Long Position Band Count
+-- ***********************************************************************
+-- Long Position Band Count: Number of bands for long position.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count = {}
 
 -- Size: Long Position Band Count
@@ -522,12 +563,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.di
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_band_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_band_count, range, value, display)
 
   return offset + length, value
 end
 
--- Long Position Lower Value
+-- ***********************************************************************
+-- Long Position Lower Value: Long position lower band percentage value, in implicit six decimal
+-- place format.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value = {}
 
 -- Size: Long Position Lower Value
@@ -554,12 +598,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.d
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_lower_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_lower_value, range, value, display)
 
   return offset + length, value
 end
 
--- Long Position Prompt Date Count
+-- ***********************************************************************
+-- Long Position Prompt Date Count: Number of prompt dates.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count = {}
 
 -- Size: Long Position Prompt Date Count
@@ -580,12 +626,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_c
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_prompt_date_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_prompt_date_count, range, value, display)
 
   return offset + length, value
 end
 
--- Long Position Upper Value
+-- ***********************************************************************
+-- Long Position Upper Value: Long position upper band percentage value, in implicit six decimal
+-- place format.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value = {}
 
 -- Size: Long Position Upper Value
@@ -612,12 +661,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.d
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_upper_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_upper_value, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Value
+-- ***********************************************************************
+-- Lower Value: Lower band percentage value, in implicit six decimal place format.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value = {}
 
 -- Size: Lower Value
@@ -644,12 +695,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.dissect = funct
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.lower_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.lower_value, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -670,12 +723,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.dissect = functio
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -696,12 +751,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.dissect = function
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -732,12 +789,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.dissect = function
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -758,12 +817,16 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.dissect = functi
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Type
+-- ***********************************************************************
+-- Open Interest Type: Type of open interest. The specification names this field Type; it is
+-- qualified here because the Reference FX Rate and Warrant Band messages give a Type of their own
+-- carrying different sets of values.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type = {}
 
 -- Size: Open Interest Type
@@ -789,12 +852,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.dissect 
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_type, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Count
+-- ***********************************************************************
+-- Participant Count: Number of market participants holding long positions in the given band and
+-- prompt.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count = {}
 
 -- Size: Participant Count
@@ -815,12 +881,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.dissect =
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.participant_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.participant_count, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -841,12 +909,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.dissect = function
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code
+-- ***********************************************************************
+-- Product Code: The product code. This identifies the metal for the instrument.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.product_code = {}
 
 -- Size: Product Code
@@ -864,12 +934,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.product_code.dissect = func
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.product_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prompt Date Label
+-- ***********************************************************************
+-- Prompt Date Label: Prompt date label.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label = {}
 
 -- Size: Prompt Date Label
@@ -897,12 +969,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.dissect =
     display = "Prompt Date Label: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.prompt_date_label, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.prompt_date_label, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -923,12 +998,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.dissect = functio
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -949,12 +1026,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.dissect = function(
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Short Position Band Count
+-- ***********************************************************************
+-- Short Position Band Count: Number of bands for short position.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count = {}
 
 -- Size: Short Position Band Count
@@ -975,12 +1054,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.d
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_band_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_band_count, range, value, display)
 
   return offset + length, value
 end
 
--- Short Position Lower Value
+-- ***********************************************************************
+-- Short Position Lower Value: Short position lower band percentage value, in implicit six decimal
+-- place format.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value = {}
 
 -- Size: Short Position Lower Value
@@ -1007,12 +1089,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_lower_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_lower_value, range, value, display)
 
   return offset + length, value
 end
 
--- Short Position Prompt Date Count
+-- ***********************************************************************
+-- Short Position Prompt Date Count: Number of prompt dates.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count = {}
 
 -- Size: Short Position Prompt Date Count
@@ -1033,12 +1117,16 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_prompt_date_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_prompt_date_count, range, value, display)
 
   return offset + length, value
 end
 
--- Short Position Upper Value
+-- ***********************************************************************
+-- Short Position Upper Value: Short position upper band percentage value, in implicit six decimal
+-- place format. The specification describes this field as the long position upper band percentage
+-- value, repeating the wording of the long band; the field is the short band's upper value.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value = {}
 
 -- Size: Short Position Upper Value
@@ -1065,12 +1153,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_upper_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_upper_value, range, value, display)
 
   return offset + length, value
 end
 
--- To Date
+-- ***********************************************************************
+-- To Date: The date to which open interest volume for the period is calculated, inclusive, as
+-- YYYYMMDD.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date = {}
 
 -- Size: To Date
@@ -1094,12 +1185,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.dissect = function(
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.to_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.to_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: The trade date for which the trading volume is being reported, as YYYYMMDD.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date = {}
 
 -- Size: Trade Date
@@ -1123,12 +1216,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.dissect = functi
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.trade_date, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Unreported Warrants
+-- ***********************************************************************
+-- Unreported Warrants: Percentage of total live, on warrant, stock that remains unreported, in
+-- implicit six decimal place format. Applicable to Type WB, otherwise null.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants = {}
 
 -- Size: Unreported Warrants
@@ -1165,12 +1261,15 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.dissect
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.unreported_warrants, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.unreported_warrants, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Value
+-- ***********************************************************************
+-- Upper Value: Upper band percentage value, in implicit six decimal place format. Null for Type WC
+-- or WT if one hundred.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value = {}
 
 -- Size: Upper Value
@@ -1207,12 +1306,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.dissect = funct
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.upper_value, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.upper_value, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Number of open positions expressed in lots.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume = {}
 
 -- Size: Volume
@@ -1238,12 +1339,16 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.dissect = function(b
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Warrant Band Type
+-- ***********************************************************************
+-- Warrant Band Type: Type of warrant band. The specification names this field Type; it is qualified
+-- here because the Reference FX Rate and Open Interest messages give a Type of their own carrying
+-- different sets of values.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_type = {}
 
 -- Size: Warrant Band Type
@@ -1267,7 +1372,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_type.dissect =
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_band_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_band_type, range, value, display)
 
   return offset + length, value
 end
@@ -1277,7 +1382,9 @@ end
 -- Dissect Lme LmeSelect DailySummariesSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Refresh Complete Message
+-- ***********************************************************************
+-- Refresh Complete Message: Published to mark the end of a refresh cycle.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message = {}
 
 -- Size: Refresh Complete Message
@@ -1303,12 +1410,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.refresh_complete_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1317,7 +1424,11 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message.di
   end
 end
 
--- Trading Volume Message
+-- ***********************************************************************
+-- Trading Volume Message: Provides the traded volume in lots for matched trades in futures and
+-- options instruments. All trades resulting from Cross Order execution, whether off-book or not,
+-- are included in the trading volume calculation.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message = {}
 
 -- Size: Trading Volume Message
@@ -1371,12 +1482,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.trading_volume_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.trading_volume_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1385,7 +1496,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message.diss
   end
 end
 
--- Warrant Bands
+-- ***********************************************************************
+-- Warrant Bands: One warrant band, giving the percentage range and the number of participants whose
+-- warrant concentration falls within it
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands = {}
 
 -- Size: Warrant Bands
@@ -1405,8 +1519,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.fields = func
 
   -- Implicit Warrant Bands Index
   if warrant_bands_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_bands_index, warrant_bands_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_bands_index, warrant_bands_index)
+    tree.set_generated(iteration)
   end
 
   -- Lower Value: Int64
@@ -1425,12 +1539,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.dissect = function(buffer, offset, packet, parent, warrant_bands_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_bands, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_bands, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.fields(buffer, offset, packet, parent, warrant_bands_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1439,7 +1553,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.dissect = fun
   end
 end
 
--- Warrant Band Message
+-- ***********************************************************************
+-- Warrant Band Message: Reports the number of market participants holding a significant percentage
+-- of warrants and positions along the front of the curve, being Tom, Cash and Cash plus one day.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message = {}
 
 -- Calculate size of: Warrant Band Message
@@ -1499,12 +1616,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_band_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.warrant_band_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1513,7 +1630,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message.dissec
   end
 end
 
--- Short Prompt Dates
+-- ***********************************************************************
+-- Short Prompt Dates: One prompt date of a short position band and the number of participants
+-- holding short positions in it
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates = {}
 
 -- Size: Short Prompt Dates
@@ -1533,8 +1653,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.fields =
 
   -- Implicit Short Prompt Dates Index
   if short_prompt_dates_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_prompt_dates_index, short_prompt_dates_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_prompt_dates_index, short_prompt_dates_index)
+    tree.set_generated(iteration)
   end
 
   -- Prompt Date Label: String
@@ -1553,12 +1673,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.dissect = function(buffer, offset, packet, parent, short_prompt_dates_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_prompt_dates, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_prompt_dates, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.fields(buffer, offset, packet, parent, short_prompt_dates_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1567,7 +1687,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.dissect 
   end
 end
 
--- Short Position Bands
+-- ***********************************************************************
+-- Short Position Bands: One short position band, giving the percentage range of Market Open
+-- Interest and the prompt dates participants hold short positions in
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands = {}
 
 -- Calculate size of: Short Position Bands
@@ -1598,8 +1721,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.fields
 
   -- Implicit Short Position Bands Index
   if short_position_bands_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_bands_index, short_position_bands_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_bands_index, short_position_bands_index)
+    tree.set_generated(iteration)
   end
 
   -- Short Position Lower Value: Int64
@@ -1623,12 +1746,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.dissect = function(buffer, offset, packet, parent, short_position_bands_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_bands, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_bands, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.fields(buffer, offset, packet, parent, short_position_bands_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1637,7 +1760,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.dissec
   end
 end
 
--- Long Prompt Dates
+-- ***********************************************************************
+-- Long Prompt Dates: One prompt date of a long position band and the number of participants holding
+-- long positions in it
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates = {}
 
 -- Size: Long Prompt Dates
@@ -1657,8 +1783,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.fields = 
 
   -- Implicit Long Prompt Dates Index
   if long_prompt_dates_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_prompt_dates_index, long_prompt_dates_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_prompt_dates_index, long_prompt_dates_index)
+    tree.set_generated(iteration)
   end
 
   -- Prompt Date Label: String
@@ -1677,12 +1803,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.dissect = function(buffer, offset, packet, parent, long_prompt_dates_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_prompt_dates, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_prompt_dates, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.fields(buffer, offset, packet, parent, long_prompt_dates_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1691,7 +1817,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.dissect =
   end
 end
 
--- Long Position Bands
+-- ***********************************************************************
+-- Long Position Bands: One long position band, giving the percentage range of Market Open Interest
+-- and the prompt dates participants hold long positions in
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands = {}
 
 -- Calculate size of: Long Position Bands
@@ -1722,8 +1851,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.fields 
 
   -- Implicit Long Position Bands Index
   if long_position_bands_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_bands_index, long_position_bands_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_bands_index, long_position_bands_index)
+    tree.set_generated(iteration)
   end
 
   -- Long Position Lower Value: Int64
@@ -1747,12 +1876,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.dissect = function(buffer, offset, packet, parent, long_position_bands_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_bands, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_bands, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.fields(buffer, offset, packet, parent, long_position_bands_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1761,7 +1890,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.dissect
   end
 end
 
--- Position Band Message
+-- ***********************************************************************
+-- Position Band Message: Reports the number of market participants holding futures positions as a
+-- percentage of Market Open Interest.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message = {}
 
 -- Calculate size of: Position Band Message
@@ -1827,12 +1959,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.position_band_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.position_band_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1841,7 +1973,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message.disse
   end
 end
 
--- Date Bands
+-- ***********************************************************************
+-- Date Bands: One open interest date band, giving the open interest volume for the period between
+-- two dates
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands = {}
 
 -- Size: Date Bands
@@ -1861,8 +1996,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.fields = functio
 
   -- Implicit Date Bands Index
   if date_bands_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_bands_index, date_bands_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_bands_index, date_bands_index)
+    tree.set_generated(iteration)
   end
 
   -- From Date: Uint32
@@ -1881,12 +2016,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.dissect = function(buffer, offset, packet, parent, date_bands_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_bands, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_bands, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.fields(buffer, offset, packet, parent, date_bands_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1895,7 +2030,11 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.dissect = functi
   end
 end
 
--- Open Interest Band Message
+-- ***********************************************************************
+-- Open Interest Band Message: Reports open interest for all futures trades by product between given
+-- dates. Open interest volumes are provided per currency, by contract code, and not aggregated
+-- across currencies.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message = {}
 
 -- Calculate size of: Open Interest Band Message
@@ -1960,12 +2099,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_band_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_band_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1974,7 +2113,12 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message.
   end
 end
 
--- Open Interest Message
+-- ***********************************************************************
+-- Open Interest Message: Reports Exchange and Market Open Interest for open positions in futures
+-- and options contracts. Exchange open interest volumes are provided per currency, by contract
+-- code, and not aggregated across currencies, whereas market open interest volumes are aggregated
+-- across currencies and reported against USD denominated instruments.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message = {}
 
 -- Size: Open Interest Message
@@ -2024,12 +2168,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2038,7 +2182,12 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message.disse
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -2064,12 +2213,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2078,7 +2227,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message.diss
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -2102,7 +2253,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.payload.dissect = function(
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -2132,12 +2285,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2146,7 +2299,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header.dissect = fu
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -2173,8 +2329,8 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.fields = function(b
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2193,12 +2349,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2207,7 +2363,10 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.dissect = function(
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -2249,12 +2408,12 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2263,7 +2422,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header.dissect = fun
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet = {}
 
 -- Verify required size of Udp packet
@@ -2304,7 +2465,7 @@ function omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.dissector(buff
   packet.cols.protocol = omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18, buffer(), omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
   return lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet.dissect(buffer, packet, protocol)
 end
 

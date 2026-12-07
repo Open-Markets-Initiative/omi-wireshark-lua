@@ -230,6 +230,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -257,7 +271,9 @@ end
 -- Miax EmeraldOptions ClearingTradeDrop Ctd 1.2 Fields
 -----------------------------------------------------------------------
 
--- Account Id
+-- ***********************************************************************
+-- Account Id: Account ID that is supplied in the FIX order
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.account_id = {}
 
 -- Size: Account Id
@@ -275,12 +291,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.account_id.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.account_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.account_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.account_id, range, value, display)
 
   return offset + length, value
 end
 
--- Allocation Id
+-- ***********************************************************************
+-- Allocation Id: Individual Allocation ID (Tag 467) for each Emerald PRIME/cPRIME Order participant
+-- supplied in the FIX New Order Cross. If not applicable, filled with spaces.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.allocation_id = {}
 
 -- Size: Allocation Id
@@ -308,12 +327,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.allocation_id.dissect = function(
     display = "Allocation Id: No Value"
   end
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.allocation_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.allocation_id, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.application_protocol = {}
 
 -- Size: Application Protocol
@@ -331,12 +352,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.application_protocol.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Simple Market Auction Type. Only applicable when Market State is Auction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type = {}
 
 -- Size: Auction Type
@@ -385,12 +408,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.auction_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Billing Clearing Number
+-- ***********************************************************************
+-- Billing Clearing Number: OCC Clearing number to be billed. This defaults to the same as the
+-- Clearing Number unless an alternative Billing MPID is specified on order entry. For Trades due to
+-- Quotes, eQuotes: MM Clearing Number.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_clearing_number = {}
 
 -- Size: Billing Clearing Number
@@ -411,12 +438,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_clearing_number.dissect =
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_clearing_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.billing_clearing_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.billing_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Billing Mpid
+-- ***********************************************************************
+-- Billing Mpid: For Trades due to Orders: specifies the MPID that is being Billed. This defaults to
+-- the same as the Executing MPID unless an alternative MPID is specified on order entry. For Trades
+-- due to Quotes, eQuotes: MM MPID.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_mpid = {}
 
 -- Size: Billing Mpid
@@ -434,12 +465,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_mpid.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.billing_mpid, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.billing_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Quote Index
+-- ***********************************************************************
+-- Bulk Quote Index: For Trades due to Quotes: Index assigned by Emerald to each quote in bulk quote
+-- (Index = quote position in the bulk quote). For Trades due to Orders, eQuotes: zero.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.bulk_quote_index = {}
 
 -- Size: Bulk Quote Index
@@ -460,12 +494,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.bulk_quote_index.dissect = functi
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.bulk_quote_index.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.bulk_quote_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.bulk_quote_index, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.bulk_quote_index, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option leg: Option Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put = {}
 
 -- Size: Call Or Put
@@ -496,12 +532,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Class Fee Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type = {}
 
 -- Size: Class Fee Type
@@ -527,12 +565,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.class_fee_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.class_fee_type, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Mpid
+-- ***********************************************************************
+-- Clearing Mpid: Option leg: Clearing MPID of the member. Stock leg: Underlying MPID or the DTC
+-- Account number
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_mpid = {}
 
 -- Size: Clearing Mpid
@@ -550,12 +591,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_mpid.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.clearing_mpid, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.clearing_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Number
+-- ***********************************************************************
+-- Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number = {}
 
 -- Size: Clearing Number
@@ -576,12 +619,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.clearing_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Id
+-- ***********************************************************************
+-- Client Message Id: For Trades due to Quotes, eQuotes: Firm assigned ID of the Quote or eQuote.
+-- For Trades due to Orders: zero.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_message_id = {}
 
 -- Size: Client Message Id
@@ -602,12 +648,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_message_id.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_message_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.client_message_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.client_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta
+-- ***********************************************************************
+-- Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta = {}
 
 -- Size: Cmta
@@ -628,12 +676,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta.dissect = function(buffer, o
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.cmta, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.computer_id = {}
 
 -- Size: Computer Id
@@ -651,12 +701,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.computer_id.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Configured Counting Time Period
+-- ***********************************************************************
+-- Configured Counting Time Period: Configured time period in milliseconds which is used to consider
+-- events for this Metric ID
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_counting_time_period = {}
 
 -- Size: Configured Counting Time Period
@@ -677,12 +730,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_counting_time_period.d
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_counting_time_period.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_counting_time_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.configured_counting_time_period, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.configured_counting_time_period, range, value, display)
 
   return offset + length, value
 end
 
--- Configured Max Quantity
+-- ***********************************************************************
+-- Configured Max Quantity: Configured max threshold of counted items for the Configured Counting
+-- Time interval for this Metric ID. Defines rate for the counting time period.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_max_quantity = {}
 
 -- Size: Configured Max Quantity
@@ -703,12 +759,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_max_quantity.dissect =
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_max_quantity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_max_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.configured_max_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.configured_max_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Clearing Number
+-- ***********************************************************************
+-- Contra Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number = {}
 
 -- Size: Contra Clearing Number
@@ -729,12 +787,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number.dissect = 
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_clearing_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Cmta
+-- ***********************************************************************
+-- Contra Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta = {}
 
 -- Size: Contra Cmta
@@ -755,12 +815,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_cmta, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_cmta, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Liquidity Timer Role
+-- ***********************************************************************
+-- Contra Liquidity Timer Role: When the liquidity is involved in a trade occurring in a Emerald
+-- PRIME Auction or Timer Event, this field contains the role of the contra liquidity.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_timer_role = {}
 
 -- Size: Contra Liquidity Timer Role
@@ -815,12 +878,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_timer_role.disse
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_timer_role.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_timer_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_liquidity_timer_role, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_liquidity_timer_role, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Liquidity Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type = {}
 
 -- Size: Contra Liquidity Type
@@ -863,12 +928,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_liquidity_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_liquidity_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Member Type
+-- ***********************************************************************
+-- Contra Member Type: Member Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type = {}
 
 -- Size: Contra Member Type
@@ -902,12 +969,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_member_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_member_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Order Capacity
+-- ***********************************************************************
+-- Contra Order Capacity: Order Capacity
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity = {}
 
 -- Size: Contra Order Capacity
@@ -941,12 +1010,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_order_capacity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Origin
+-- ***********************************************************************
+-- Contra Origin: Origin
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin = {}
 
 -- Size: Contra Origin
@@ -976,12 +1047,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin.dissect = function(
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_origin, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Strategy Timer Role
+-- ***********************************************************************
+-- Contra Strategy Timer Role: When the liquidity is involved in a trade occurring in a Complex
+-- Standard Auction as defined in field Strategy Auction Type, or a cPRIME auction or cC2C or cQCC
+-- crossing, this field contains the role of the liquidity.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_strategy_timer_role = {}
 
 -- Size: Contra Strategy Timer Role
@@ -1036,12 +1111,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_strategy_timer_role.dissec
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_strategy_timer_role.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_strategy_timer_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_strategy_timer_role, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_strategy_timer_role, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contra Time In Force
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force = {}
 
 -- Size: Contra Time In Force
@@ -1072,12 +1149,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force.dissect = fu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_time_in_force, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.contra_time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number. Used to identify version of the trade being corrected
+-- or canceled. Increments by 1 for each subsequent correction. While this is 0 for new trades, new
+-- trades resulting from corrections may have a non-zero number.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_number = {}
 
 -- Size: Correction Number
@@ -1098,12 +1179,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_number.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Type
+-- ***********************************************************************
+-- Correction Type: Gives more information to the user when this is a correction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type = {}
 
 -- Size: Correction Type
@@ -1132,12 +1215,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.correction_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.correction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ctd Version
+-- ***********************************************************************
+-- Ctd Version: E.g.: CTD1.0. Firm are advised to send the CTD Version number indicated on the cover
+-- page this document.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.ctd_version = {}
 
 -- Size: Ctd Version
@@ -1155,12 +1241,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.ctd_version.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.ctd_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.ctd_version, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.ctd_version, range, value, display)
 
   return offset + length, value
 end
 
--- Current Quantity
+-- ***********************************************************************
+-- Current Quantity: Current counted quantity at the time of the event for this Metric ID.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity = {}
 
 -- Size: Current Quantity
@@ -1181,12 +1269,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity.dissect = functi
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.current_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.current_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Directed Status
+-- ***********************************************************************
+-- Directed Status: Status of directed order flow.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status = {}
 
 -- Size: Directed Status
@@ -1215,12 +1305,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.directed_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.directed_status, range, value, display)
 
   return offset + length, value
 end
 
--- Emerald Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Emerald Bbo Posting Increment Indicator: Option leg: This is the Minimum Price Variation as
+-- agreed to by the Options industry (penny pilot program) and as published by Emerald
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.emerald_bbo_posting_increment_indicator = {}
 
 -- Size: Emerald Bbo Posting Increment Indicator
@@ -1254,12 +1347,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.emerald_bbo_posting_increment_ind
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.emerald_bbo_posting_increment_indicator.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.emerald_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.emerald_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.emerald_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -1280,12 +1375,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number.dissect = fun
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Id
+-- ***********************************************************************
+-- Event Id: Unique ID assigned by Emerald for this event. Can be used to order events. Event Type S
+-- Event ID will equal zero
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_id = {}
 
 -- Size: Event Id
@@ -1306,12 +1404,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_id.dissect = function(buffe
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.event_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type = {}
 
 -- Size: Event Type
@@ -1344,12 +1444,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.event_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Mpid
+-- ***********************************************************************
+-- Executing Mpid: For Trades due to Orders: MPID of the EEM/OFP (SenderSubID field in FIX order or
+-- FirmMPID for Emerald PRIME/cPRIME Order; Note that this will be different than Clearing MPID for
+-- MM FIX orders). For Trades due to Quotes, eQuotes: MM MPID.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.executing_mpid = {}
 
 -- Size: Executing Mpid
@@ -1367,12 +1471,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.executing_mpid.dissect = function
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.executing_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.executing_mpid, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.executing_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Exchange
+-- ***********************************************************************
+-- Execution Exchange: Option leg: Market where a customer option order was traded after routing
+-- from Emerald
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_exchange = {}
 
 -- Size: Execution Exchange
@@ -1445,12 +1552,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_exchange.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_exchange.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.execution_exchange, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.execution_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Emerald- assigned unique Execution ID. Each side of the Clearing trade will have a
+-- unique Execution ID.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_id = {}
 
 -- Size: Execution Id
@@ -1471,12 +1581,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_id.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Option leg: Expiration date of the option in YYYYMMDD format. Stock leg: 0
+-- (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1505,12 +1618,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.expiration_date.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.expiration_date.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fix Order Id
+-- ***********************************************************************
+-- Fix Order Id: For Trades due to Orders: Firm assigned Order ID sent via the CLOrderID FIX field.
+-- For Trades due to Quotes, eQuotes: Spaces.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fix_order_id = {}
 
 -- Size: Fix Order Id
@@ -1538,12 +1654,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fix_order_id.dissect = function(b
     display = "Fix Order Id: No Value"
   end
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.fix_order_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.fix_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: Reason
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -1570,12 +1688,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -1596,12 +1716,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number.dissect =
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Reference Id
+-- ***********************************************************************
+-- Leg Reference Id: Client specified ID in FIX complex order for the leg corresponding to the
+-- option in this trade.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.leg_reference_id = {}
 
 -- Size: Leg Reference Id
@@ -1619,12 +1742,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.leg_reference_id.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.leg_reference_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.leg_reference_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.leg_reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Pertains to this side.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1655,12 +1780,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator.dissect = fun
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Timer Role
+-- ***********************************************************************
+-- Liquidity Timer Role: When the liquidity is involved in a trade occurring in a Emerald PRIME
+-- Auction or Timer Event, this field contains the role of the liquidity.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_timer_role = {}
 
 -- Size: Liquidity Timer Role
@@ -1715,12 +1843,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_timer_role.dissect = fu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_timer_role.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_timer_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_timer_role, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_timer_role, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Type
+-- ***********************************************************************
+-- Liquidity Type: Pertains to this side.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type = {}
 
 -- Size: Liquidity Type
@@ -1763,12 +1893,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.liquidity_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status = {}
 
 -- Size: Login Status
@@ -1811,12 +1943,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Reason
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1850,12 +1984,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason.dissect = function(
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_text = {}
 
 -- Display: Logout Text
@@ -1869,12 +2006,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_text.dissect = function(bu
   local value = range:string()
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Market Maker Role
+-- ***********************************************************************
+-- Market Maker Role: Pertains to this side.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role = {}
 
 -- Size: Market Maker Role
@@ -1911,12 +2050,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.market_maker_role, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.market_maker_role, range, value, display)
 
   return offset + length, value
 end
 
--- Market State
+-- ***********************************************************************
+-- Market State: Simple Market State
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state = {}
 
 -- Size: Market State
@@ -1953,12 +2094,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.market_state, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.market_state, range, value, display)
 
   return offset + length, value
 end
 
--- Max Peak Quantity
+-- ***********************************************************************
+-- Max Peak Quantity: Max peak for Current Quantity during pulse interval
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity = {}
 
 -- Size: Max Peak Quantity
@@ -1979,12 +2122,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.max_peak_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.max_peak_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Member Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type = {}
 
 -- Size: Member Type
@@ -2018,12 +2163,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.member_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.member_type, range, value, display)
 
   return offset + length, value
 end
 
--- Metric Id
+-- ***********************************************************************
+-- Metric Id: Metric ID for the group
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_id = {}
 
 -- Size: Metric Id
@@ -2041,12 +2188,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.metric_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.metric_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Metric Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type = {}
 
 -- Size: Metric Type
@@ -2073,12 +2222,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.metric_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.metric_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Priority Indicator
+-- ***********************************************************************
+-- Mm Priority Indicator: Pertains to this side only if this side belongs to a market maker.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator = {}
 
 -- Size: Mm Priority Indicator
@@ -2109,12 +2260,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mm_priority_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mm_priority_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Contra side: Option leg: MPID of the member. Stock leg: Underlying MPID or the DTC Account
+-- number
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid = {}
 
 -- Size: Mpid
@@ -2132,12 +2286,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mpid, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Group Id
+-- ***********************************************************************
+-- Mpid Group Id: Firm Assigned Group ID
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid_group_id = {}
 
 -- Size: Mpid Group Id
@@ -2155,12 +2311,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid_group_id.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mpid_group_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.mpid_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Multi Account
+-- ***********************************************************************
+-- Multi Account: Sub or multi account ID specified in FIX order
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.multi_account = {}
 
 -- Size: Multi Account
@@ -2178,12 +2336,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.multi_account.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.multi_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.multi_account, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.multi_account, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Time
+-- ***********************************************************************
+-- Notification Time: Time at which this was generated by Emerald system.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time = {}
 
 -- Size: Notification Time
@@ -2235,12 +2395,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.notification_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.notification_time, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: Option leg: Open/Close Indicator
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -2271,12 +2433,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator.dissect = fu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Capacity
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity = {}
 
 -- Size: Order Capacity
@@ -2310,12 +2474,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Date
+-- ***********************************************************************
+-- Order Date: For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date = {}
 
 -- Size: Order Date
@@ -2344,12 +2510,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.order_date, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.order_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Origin
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin = {}
 
 -- Size: Origin
@@ -2379,12 +2547,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin.dissect = function(buffer,
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.origin, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.origin, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Level
+-- ***********************************************************************
+-- Percentage Level: Current Percentage for the Counted Quantity in relationship to Configured Max
+-- Quantity. Valid values from 0 to 255%. Actual percentages greater than 255 will be reported as
+-- the max (255)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.percentage_level = {}
 
 -- Size: Percentage Level
@@ -2405,12 +2577,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.percentage_level.dissect = functi
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.percentage_level.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.percentage_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.percentage_level, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.percentage_level, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price. This is the corrected trade price if that price changed in a trade
+-- correction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.price = {}
 
 -- Size: Price
@@ -2437,12 +2612,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.price.dissect = function(buffer, 
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.price.translate(raw)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.price, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Processing Time
+-- ***********************************************************************
+-- Processing Time: Time at which Emerald system (Matching Engine) processed this trade.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time = {}
 
 -- Size: Processing Time
@@ -2494,12 +2671,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.processing_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.processing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Option leg: Emerald Product ID mapped to a given option. It is assigned per trading
+-- session and is valid for that session. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.product_id = {}
 
 -- Size: Product Id
@@ -2520,12 +2700,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.product_id.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.product_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Protection Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type = {}
 
 -- Size: Protection Type
@@ -2553,12 +2735,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.protection_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.protection_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Correction Number
+-- ***********************************************************************
+-- Reference Correction Number: Correction Number of the parent trade in case of a correction or a
+-- new trade generated due to correction. 0 otherwise.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_correction_number = {}
 
 -- Size: Reference Correction Number
@@ -2579,12 +2764,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_correction_number.disse
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_correction_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_correction_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Id
+-- ***********************************************************************
+-- Reference Trade Id: Trade ID of the parent trade in case of a correction or a new trade generated
+-- due to correction. 0 otherwise.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_id = {}
 
 -- Size: Reference Trade Id
@@ -2605,12 +2793,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_id.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_trade_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Time
+-- ***********************************************************************
+-- Reference Trade Time: Time of the parent trade (version of this trade that was active prior to
+-- this correction) in case of a correction or a new trade generated due to correction. 0 otherwise.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_time = {}
 
 -- Size: Reference Trade Time
@@ -2662,12 +2853,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_time.dissect = fu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_time.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_trade_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reference_trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2688,12 +2883,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_sequence_number.dissect
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_sequence_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_session = {}
 
 -- Size: Requested Session
@@ -2714,12 +2912,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_session.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_session.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.requested_session, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -2740,12 +2940,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future use.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -2766,12 +2968,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2792,12 +2996,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -2818,12 +3024,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2844,12 +3052,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Route Id
+-- ***********************************************************************
+-- Route Id: ID used to route to this session.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.route_id = {}
 
 -- Size: Route Id
@@ -2867,12 +3077,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.route_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.route_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.route_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.route_id, range, value, display)
 
   return offset + length, value
 end
 
--- Routed Order Quantity
+-- ***********************************************************************
+-- Routed Order Quantity: This contains 0 (zero) for trades at Emerald. For trades resulting from
+-- Orders routed to other exchanges, this contains total routed quantity that will be useful in
+-- calculating away-exchange block size billing rate.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.routed_order_quantity = {}
 
 -- Size: Routed Order Quantity
@@ -2893,12 +3107,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.routed_order_quantity.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.routed_order_quantity.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.routed_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.routed_order_quantity, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.routed_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 12
+-- ***********************************************************************
+-- Second Reserved 12: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12 = {}
 
 -- Size: Second Reserved 12
@@ -2919,12 +3135,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.second_reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.second_reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -2945,12 +3163,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option leg: Option Security Symbol. Stock leg: Filled with spaces = N/A (Not
+-- Applicable)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2978,12 +3199,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.security_symbol.dissect = functio
     display = "Security Symbol: No Value"
   end
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -3004,12 +3227,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -3036,12 +3261,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type.dissect = 
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -3062,12 +3289,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -3103,12 +3332,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type.dissect = functi
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: 1.1 (right padded with spaces)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_version = {}
 
 -- Size: Sesm Version
@@ -3126,12 +3357,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_version.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The session ID of the session that is now logged into
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id = {}
 
 -- Size: Session Id
@@ -3152,12 +3385,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side of the trade on which this receiver was involved in.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side = {}
 
 -- Size: Side
@@ -3183,12 +3418,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side.dissect = function(buffer, o
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.side, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of option contracts or stock shares traded in this clearing trade. This is the
+-- corrected trade size if that size changed in a trade correction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.size = {}
 
 -- Size: Size
@@ -3209,12 +3447,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.size.dissect = function(buffer, o
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.size.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.size, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -3235,12 +3475,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Execution Destination
+-- ***********************************************************************
+-- Stock Execution Destination: Stock leg: Stock trading/reporting venue that will report and clear
+-- the stock leg trade.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_execution_destination = {}
 
 -- Size: Stock Execution Destination
@@ -3268,12 +3511,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_execution_destination.disse
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_execution_destination.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_execution_destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.stock_execution_destination, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.stock_execution_destination, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stock Short Sell Indicator
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator = {}
 
 -- Size: Stock Short Sell Indicator
@@ -3307,12 +3552,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator.dissec
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.stock_short_sell_indicator, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.stock_short_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Auction Type
+-- ***********************************************************************
+-- Strategy Auction Type: Only applicable when Strategy State is Standard Auction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type = {}
 
 -- Size: Strategy Auction Type
@@ -3361,12 +3608,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type.dissect = f
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_auction_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Emerald- assigned unique Complex Strategy ID for the day. Populated only for complex
+-- trades, otherwise set to zero.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_id = {}
 
 -- Size: Strategy Id
@@ -3387,12 +3637,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_id.dissect = function(bu
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy State
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state = {}
 
 -- Size: Strategy State
@@ -3435,12 +3687,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_state, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_state, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Timer Role
+-- ***********************************************************************
+-- Strategy Timer Role: When the liquidity is involved in a trade occurring in a Complex Standard
+-- Auction as defined in field Strategy Auction Type, or a cPRIME auction or cC2C or cQCC crossing,
+-- this field contains the role of the liquidity.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_timer_role = {}
 
 -- Size: Strategy Timer Role
@@ -3495,12 +3751,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_timer_role.dissect = fun
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_timer_role.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_timer_role.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_timer_role, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strategy_timer_role, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Option leg: Explicit strike price of the option. Refer to data types for field
+-- processing notes. Stock leg: 0 (zero)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strike_price = {}
 
 -- Size: Strike Price
@@ -3527,12 +3786,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strike_price.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strike_price.translate(raw)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Supplementary Id
+-- ***********************************************************************
+-- Supplementary Id: Supplementary ID supplied in the Text field of the FIX order
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.supplementary_id = {}
 
 -- Size: Supplementary Id
@@ -3550,12 +3811,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.supplementary_id.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.supplementary_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.supplementary_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.supplementary_id, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status = {}
 
 -- Size: System Status
@@ -3582,12 +3845,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status.dissect = function(
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_text = {}
 
 -- Display: Test Text
@@ -3601,12 +3866,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_text.dissect = function(buff
   local value = range:string()
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Third Reserved 12
+-- ***********************************************************************
+-- Third Reserved 12: Reserved for future use
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12 = {}
 
 -- Size: Third Reserved 12
@@ -3627,12 +3894,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12.dissect = funct
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.third_reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.third_reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force = {}
 
 -- Size: Time In Force
@@ -3663,12 +3932,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force.dissect = function(
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Action
+-- ***********************************************************************
+-- Trade Action: Note that New trades and Trade Cancel messages can also be generated due to a
+-- Clearing changing correction. See Correction Type field for details.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_action = {}
 
 -- Size: Trade Action
@@ -3695,12 +3967,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_action.dissect = function(b
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_action.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_action, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_action, range, value, display)
 
   return offset + length, value
 end
 
--- Trade As Of Date
+-- ***********************************************************************
+-- Trade As Of Date: As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date = {}
 
 -- Size: Trade As Of Date
@@ -3729,12 +4003,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date.dissect = functi
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_as_of_date, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_as_of_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: See Appendix A: Trade Conditions for list of possible values. This is the
+-- corrected trade condition if that condition changed in a trade correction.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_condition = {}
 
 -- Size: Trade Condition
@@ -3882,12 +4159,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_condition.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_condition.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Emerald- assigned unique Trade ID for the day. For corrections and cancels, this is the
+-- trade ID of the original trade. When used in conjunction with Correction Number, Side and Trade
+-- Action, this is a unique identifier for each clearing trade.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_id = {}
 
 -- Size: Trade Id
@@ -3908,12 +4189,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_id.dissect = function(buffe
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Automatic Trades: Time at which the Matching Engine created this trade. Will be same
+-- as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels,
+-- corrections: Trade Time of the original trade.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_time = {}
 
 -- Size: Trade Time
@@ -3965,12 +4250,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_time.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_time.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_time, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type = {}
 
 -- Size: Trade Type
@@ -3996,12 +4283,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type.dissect = function(buf
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Traded With Directed Mm
+-- ***********************************************************************
+-- Traded With Directed Mm: Indicates if the trade occurred with the MM to which the order was
+-- Directed
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.traded_with_directed_mm = {}
 
 -- Size: Traded With Directed Mm
@@ -4032,12 +4322,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.traded_with_directed_mm.dissect =
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.traded_with_directed_mm.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.traded_with_directed_mm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.traded_with_directed_mm, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.traded_with_directed_mm, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Emerald assigned ID for the current trading session. A change in Session ID
+-- will mean that restarting at message sequence number 1.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -4058,12 +4351,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trading_session_id.dissect = func
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trading_session_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Id
+-- ***********************************************************************
+-- Transaction Id: All clearing trades generated from a single Engine transaction will have the same
+-- transaction ID
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.transaction_id = {}
 
 -- Size: Transaction Id
@@ -4084,12 +4380,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.transaction_id.dissect = function
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.transaction_id.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.transaction_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying Symbol for the option or stock leg. Format for Stock Leg: OCC
+-- Options Underlying Symbol (default) or Stock Ticker Symbol (configurable)
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -4107,12 +4406,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Type
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type = {}
 
 -- Size: Underlying Type
@@ -4139,12 +4440,15 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type.dissect = functio
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.underlying_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.underlying_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Message type of the application message the unsequenced data packet
+-- carries
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -4169,12 +4473,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message_type.dissect 
   local value = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message_type.parse(range)
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username issued by MIAX during initial setup
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.username = {}
 
 -- Size: Username
@@ -4192,7 +4498,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.username.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.username, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -4202,7 +4508,10 @@ end
 -- Dissect Miax EmeraldOptions ClearingTradeDrop Ctd 1.2
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -4241,12 +4550,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.test_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4255,7 +4564,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet.dissect = function(bu
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -4272,7 +4584,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_heartbeat.dissect = functi
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -4289,7 +4604,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.server_heartbeat.dissect = functi
   return offset
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The server will send an End of Session packet to denote that the current session
+-- is finished
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_of_session = {}
 
 -- Display: End Of Session
@@ -4306,7 +4624,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_of_session.dissect = function
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -4350,12 +4671,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4364,7 +4685,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet.dissect = function
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -4408,12 +4732,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.logout_request, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4422,7 +4746,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request.dissect = function
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -4452,12 +4779,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.retransmission_request, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4466,7 +4793,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request.dissect = 
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.synchronization_complete = {}
 
 -- Display: Synchronization Complete
@@ -4483,7 +4813,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.synchronization_complete.dissect 
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response = {}
 
 -- Size: Login Response
@@ -4517,12 +4850,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_response, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4531,7 +4864,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response.dissect = function
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request = {}
 
 -- Size: Login Request
@@ -4577,12 +4913,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.login_request, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4591,7 +4927,14 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request.dissect = function(
   end
 end
 
--- Risk Notification Message
+-- ***********************************************************************
+-- Risk Notification Message: Firms configured to use Risk Protection Monitoring will receive User
+-- Notification communicating the status of Risk checks. Field Event Type is used to determine the
+-- reason for the notification. The following message will be used to disseminate all Emerald Risk
+-- Protection Monitor (RPM) related notifications. Sequenced and UnSequenced Pkt based on Event
+-- Type: solicited event types (T, R, W, D, A, P, U) are Sequenced messages at the SesM protocol
+-- level and recoverable; unsolicited (S) are Unsequenced and not recoverable.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message = {}
 
 -- Size: Risk Notification Message
@@ -4673,12 +5016,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.risk_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.risk_notification_message, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4687,7 +5030,9 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message.dissect
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -4705,7 +5050,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message.dissect = fun
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-level protocol
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4743,11 +5091,11 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4758,7 +5106,11 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet.dissect =
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This is the message format that will be used to disseminate all Emerald
+-- trade-related content for entitled parties. Emerald sends trades, trade corrections and trade
+-- cancels using this message. This is a sequenced message.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message = {}
 
 -- Size: Trade Message
@@ -5132,12 +5484,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.trade_message, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5146,7 +5498,11 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message.dissect = function(
   end
 end
 
--- System State
+-- ***********************************************************************
+-- System State: This message format is used to notify firms of the state changes of the system.
+-- Firms can use notifications as triggers in their system to ensure electronic synchronization of
+-- systems.
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state = {}
 
 -- Size: System State
@@ -5184,12 +5540,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.system_state, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.system_state, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5198,7 +5554,9 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state.dissect = function(b
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -5218,7 +5576,10 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message.dissect = funct
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -5259,11 +5620,11 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5274,7 +5635,9 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet.dissect = f
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -5303,7 +5666,9 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_payload.dissect = function(b
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -5333,12 +5698,12 @@ end
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5347,7 +5712,9 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -5380,16 +5747,16 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_tcp_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5426,7 +5793,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: SesM Packet
+
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5485,7 +5854,7 @@ function omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.dissector(buffer, pa
   packet.cols.protocol = omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2, buffer(), omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2, buffer(), omi_miax_emeraldoptions_clearingtradedrop_ctd_v1_2.description, "("..buffer:len().." Bytes)")
   return miax_emeraldoptions_clearingtradedrop_ctd_v1_2.packet.dissect(buffer, packet, protocol)
 end
 

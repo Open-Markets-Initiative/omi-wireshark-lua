@@ -424,10 +424,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Gpw Wse SnapshotBbo Wats 1.7.6.20 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Accrued Interest Table Entry Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_date = {}
 
 -- Size: Accrued Interest Table Entry Date
@@ -451,12 +467,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_date.dissect = f
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Accrued Interest Table Entry Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_value = {}
 
 -- Size: Accrued Interest Table Entry Value
@@ -483,12 +501,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_value.dissect = 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accrued Interest Value
+-- ***********************************************************************
+-- Accrued Interest Value: Accrued iterest value of the instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_value = {}
 
 -- Size: Accrued Interest Value
@@ -515,12 +535,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_value.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Interest
+-- ***********************************************************************
+-- Accumulated Interest: Accumulated interest on the bonds or for mortgage-backed bonds on the day
+-- of settling the transaction
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accumulated_interest = {}
 
 -- Size: Accumulated Interest
@@ -547,12 +570,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.accumulated_interest.dissect = function(buffe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.accumulated_interest.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.accumulated_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accumulated_interest, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accumulated_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Adjusted Closing Price
+-- ***********************************************************************
+-- Adjusted Closing Price: Adjusted Closing Price (ACP)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price = {}
 
 -- Size: Adjusted Closing Price
@@ -579,12 +604,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.adjusted_closing_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.adjusted_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Adjusted Closing Price Reason
+-- ***********************************************************************
+-- Adjusted Closing Price Reason: Reason for adjusting the Closing Price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price_reason = {}
 
 -- Size: Adjusted Closing Price Reason
@@ -618,12 +645,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price_reason.dissect = funct
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price_reason.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.adjusted_closing_price_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.adjusted_closing_price_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.adjusted_closing_price_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of auction
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_type = {}
 
 -- Size: Auction Type
@@ -656,12 +685,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_type.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Best Buy Level
+-- ***********************************************************************
+-- Best Buy Level: Best buy price level (1st BBO level)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level = {}
 
 -- Size: Best Buy Level
@@ -688,12 +719,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_buy_level, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_buy_level, range, value, display)
 
   return offset + length, value
 end
 
--- Best Buy Level Quantity
+-- ***********************************************************************
+-- Best Buy Level Quantity: Quantity at the best buy price level
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level_quantity = {}
 
 -- Size: Best Buy Level Quantity
@@ -714,12 +747,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level_quantity.dissect = function(bu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level_quantity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_buy_level_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_buy_level_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_buy_level_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Best Sell Level
+-- ***********************************************************************
+-- Best Sell Level: Best sell price level (1st BBO level)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level = {}
 
 -- Size: Best Sell Level
@@ -746,12 +781,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_sell_level, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_sell_level, range, value, display)
 
   return offset + length, value
 end
 
--- Best Sell Level Quantity
+-- ***********************************************************************
+-- Best Sell Level Quantity: Quantity at the best sell price level
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level_quantity = {}
 
 -- Size: Best Sell Level Quantity
@@ -772,12 +809,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level_quantity.dissect = function(b
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level_quantity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.best_sell_level_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_sell_level_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.best_sell_level_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Coupon Type
+-- ***********************************************************************
+-- Bond Coupon Type: Coupon type for a bond
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.bond_coupon_type = {}
 
 -- Size: Bond Coupon Type
@@ -806,12 +845,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.bond_coupon_type.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.bond_coupon_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.bond_coupon_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.bond_coupon_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.bond_coupon_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Calendar Exception Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_date = {}
 
 -- Size: Calendar Exception Date
@@ -835,12 +876,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_date.dissect = function(bu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Calendar Exception Type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_type = {}
 
 -- Size: Calendar Exception Type
@@ -866,12 +909,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_type.dissect = function(bu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Calendar Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_id = {}
 
 -- Size: Calendar Id
@@ -892,12 +937,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_id.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi
+-- ***********************************************************************
+-- Cfi: CFI (Classification of Financial Instrument) code
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.cfi = {}
 
 -- Size: Cfi
@@ -918,12 +965,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.cfi.dissect = function(buffer, offset, packet
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.cfi.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.cfi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.cfi, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.cfi, range, value, display)
 
   return offset + length, value
 end
 
--- Clat Id
+-- ***********************************************************************
+-- Clat Id: ID of last auction phase
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.clat_id = {}
 
 -- Size: Clat Id
@@ -944,12 +993,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.clat_id.dissect = function(buffer, offset, pa
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.clat_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.clat_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.clat_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.clat_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Capitalisation Portfolio
+-- ***********************************************************************
+-- Closing Capitalisation Portfolio: Capitalisation of the portfolio for the closing index expressed
+-- in the currency of the index, on basis of which the closing index is calculated
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_capitalisation_portfolio = {}
 
 -- Size: Closing Capitalisation Portfolio
@@ -976,12 +1028,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_capitalisation_portfolio.dissect = fu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_capitalisation_portfolio.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_capitalisation_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_capitalisation_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_capitalisation_portfolio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Index Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_index_value = {}
 
 -- Size: Closing Index Value
@@ -1008,12 +1062,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_index_value.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_index_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_index_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Closing Price (CP)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price = {}
 
 -- Size: Closing Price
@@ -1040,12 +1096,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Price Type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price_type = {}
 
 -- Size: Closing Price Type
@@ -1075,12 +1133,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price_type.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.closing_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_price_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.closing_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Expression
+-- ***********************************************************************
+-- Collar Expression: Collar expression (percentage or absolute value in reference price)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_expression = {}
 
 -- Size: Collar Expression
@@ -1106,12 +1166,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_expression.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_expression.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_expression.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_expression, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_expression, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Group Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group_id = {}
 
 -- Size: Collar Group Id
@@ -1132,12 +1194,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group_id.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_group_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Lower Ask
+-- ***********************************************************************
+-- Collar Lower Ask: Lower ask collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_ask = {}
 
 -- Size: Collar Lower Ask
@@ -1164,12 +1228,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_ask.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Lower Bid
+-- ***********************************************************************
+-- Collar Lower Bid: Lower bid collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bid = {}
 
 -- Size: Collar Lower Bid
@@ -1196,12 +1262,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bid.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_bid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Lower Bound
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bound = {}
 
 -- Size: Collar Lower Bound
@@ -1228,12 +1296,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bound.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bound.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_lower_bound.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_bound, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_lower_bound, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Mode
+-- ***********************************************************************
+-- Collar Mode: Collar mode (trade price collar or order price collar)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_mode = {}
 
 -- Size: Collar Mode
@@ -1259,12 +1329,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_mode.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_mode.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_mode, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Table Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_id = {}
 
 -- Size: Collar Table Id
@@ -1285,12 +1357,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_id.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Type
+-- ***********************************************************************
+-- Collar Type: Collars type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_type = {}
 
 -- Size: Collar Type
@@ -1316,12 +1390,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_type.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_type, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Upper Ask
+-- ***********************************************************************
+-- Collar Upper Ask: Upper ask collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_ask = {}
 
 -- Size: Collar Upper Ask
@@ -1348,12 +1424,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_ask.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_upper_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_upper_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Upper Bid
+-- ***********************************************************************
+-- Collar Upper Bid: Upper bid collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_bid = {}
 
 -- Size: Collar Upper Bid
@@ -1380,12 +1458,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_bid.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_upper_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_upper_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_upper_bid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_value = {}
 
 -- Size: Collar Value
@@ -1412,12 +1492,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_value.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_value, range, value, display)
 
   return offset + length, value
 end
 
--- Connection Id
+-- ***********************************************************************
+-- Connection Id: ID of the connection
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.connection_id = {}
 
 -- Size: Connection Id
@@ -1438,12 +1520,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.connection_id.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.connection_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.connection_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.connection_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.connection_id, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Coefficient
+-- ***********************************************************************
+-- Correction Coefficient: Index adjustment coefficient K(t)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.correction_coefficient = {}
 
 -- Size: Correction Coefficient
@@ -1470,12 +1554,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.correction_coefficient.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.correction_coefficient.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.correction_coefficient.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.correction_coefficient, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.correction_coefficient, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: How many elements does IndexUnderlyings contain
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.count = {}
 
 -- Size: Count
@@ -1496,12 +1582,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.count.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.count.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.count, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency (e.g
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.currency = {}
 
 -- Size: Currency
@@ -1705,12 +1793,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.currency.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.currency.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Date
+-- ***********************************************************************
+-- Date: Date of the business session when provided and 0 for StartOfTechnicalSession and
+-- EndOfTechnicalSession events
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.date = {}
 
 -- Size: Date
@@ -1734,12 +1825,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.date.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.date, range, value, display)
 
   return offset + length, value
 end
 
--- Date Validity
+-- ***********************************************************************
+-- Date Validity: Date of validity of index portfolio
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.date_validity = {}
 
 -- Size: Date Validity
@@ -1763,12 +1856,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.date_validity.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.date_validity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.date_validity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.date_validity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.date_validity, range, value, display)
 
   return offset + length, value
 end
 
--- Days Since Last Publication
+-- ***********************************************************************
+-- Days Since Last Publication: Number of calendar days between current session and the previous
+-- session day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.days_since_last_publication = {}
 
 -- Size: Days Since Last Publication
@@ -1789,12 +1885,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.days_since_last_publication.dissect = functio
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.days_since_last_publication.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.days_since_last_publication.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.days_since_last_publication, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.days_since_last_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: Value of Delta indicator from the current session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.delta = {}
 
 -- Size: Delta
@@ -1821,12 +1919,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.delta.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.delta.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.delta, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Financial instrument code
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.description = {}
 
 -- Size: Description
@@ -1847,12 +1947,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.description.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.description.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.description, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Difference Central Spread
+-- ***********************************************************************
+-- Difference Central Spread: The point difference between midSpreadIndex and indexValue
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.difference_central_spread = {}
 
 -- Size: Difference Central Spread
@@ -1879,12 +1981,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.difference_central_spread.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.difference_central_spread.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.difference_central_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.difference_central_spread, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.difference_central_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend
+-- ***********************************************************************
+-- Dividend: The positive field value (true) informs that the instruments are traded the first time
+-- after determining the right to dividend
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend = {}
 
 -- Size: Dividend
@@ -1905,12 +2010,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dividend, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dividend, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Rate
+-- ***********************************************************************
+-- Dividend Rate: Dividend rate for the company is given on the basis of dividends paid by companies
+-- being the base instrument for futures and options
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend_rate = {}
 
 -- Size: Dividend Rate
@@ -1937,12 +2045,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend_rate.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend_rate.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.dividend_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dividend_rate, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dividend_rate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dynamic Collar Volatility Auction Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id = {}
 
 -- Size: Dynamic Collar Volatility Auction Id
@@ -1963,12 +2073,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.dissect 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dynamic_collar_volatility_auction_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.dynamic_collar_volatility_auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Encryption Key Id
+-- ***********************************************************************
+-- Encryption Key Id: Encryption Key ID - reference to a EncryptionKey message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key_id = {}
 
 -- Size: Encryption Key Id
@@ -1989,12 +2101,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key_id.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_key_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_key_id, range, value, display)
 
   return offset + length, value
 end
 
--- Encryption Offset
+-- ***********************************************************************
+-- Encryption Offset: Encryption byte offset
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_offset = {}
 
 -- Size: Encryption Offset
@@ -2015,12 +2129,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_offset.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_offset.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_offset, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_offset, range, value, display)
 
   return offset + length, value
 end
 
--- End Trading Date
+-- ***********************************************************************
+-- End Trading Date: End of trading date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.end_trading_date = {}
 
 -- Size: End Trading Date
@@ -2044,12 +2160,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.end_trading_date.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.end_trading_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.end_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.end_trading_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.end_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Number
+-- ***********************************************************************
+-- Entry Number: News entry number
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.entry_number = {}
 
 -- Size: Entry Number
@@ -2070,12 +2188,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.entry_number.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.entry_number.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.entry_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.entry_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.entry_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: Test event type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.event_type = {}
 
 -- Size: Event Type
@@ -2102,12 +2222,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.event_type.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.event_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.event_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Type
+-- ***********************************************************************
+-- Exercise Type: Identifier of exercise style
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.exercise_type = {}
 
 -- Size: Exercise Type
@@ -2134,12 +2256,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.exercise_type.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.exercise_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.exercise_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.exercise_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.exercise_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Expiration date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.expiry_date = {}
 
 -- Size: Expiry Date
@@ -2163,12 +2287,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.expiry_date.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.expiry_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Ext Dynamic Collar Volatility Auction Id
+-- ***********************************************************************
+-- Ext Dynamic Collar Volatility Auction Id: ID of Dynamic Collar Volatility Auction
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id = {}
 
 -- Size: Ext Dynamic Collar Volatility Auction Id
@@ -2189,12 +2315,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.diss
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ext_dynamic_collar_volatility_auction_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ext_dynamic_collar_volatility_auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ext Static Collar Volatility Auction Id
+-- ***********************************************************************
+-- Ext Static Collar Volatility Auction Id: ID of Static Collar Volatility Auction
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id = {}
 
 -- Size: Ext Static Collar Volatility Auction Id
@@ -2215,12 +2343,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.disse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ext_static_collar_volatility_auction_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ext_static_collar_volatility_auction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- External Underlying Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying_id = {}
 
 -- Size: External Underlying Id
@@ -2241,12 +2371,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying_id.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.external_underlying_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.external_underlying_id, range, value, display)
 
   return offset + length, value
 end
 
--- First Trading Date
+-- ***********************************************************************
+-- First Trading Date: First trading day of the financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.first_trading_date = {}
 
 -- Size: First Trading Date
@@ -2270,12 +2402,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.first_trading_date.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.first_trading_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.first_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.first_trading_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.first_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fisn
+-- ***********************************************************************
+-- Fisn: Product FISN (Financial Instrument Short Name) code
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.fisn = {}
 
 -- Size: Fisn
@@ -2296,12 +2430,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.fisn.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.fisn.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.fisn.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.fisn, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.fisn, range, value, display)
 
   return offset + length, value
 end
 
--- Gamma
+-- ***********************************************************************
+-- Gamma: Value of Gamma indicator from the current session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.gamma = {}
 
 -- Size: Gamma
@@ -2328,12 +2464,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.gamma.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.gamma.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.gamma.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.gamma, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.gamma, range, value, display)
 
   return offset + length, value
 end
 
--- Iceberg Min Value
+-- ***********************************************************************
+-- Iceberg Min Value: Minimum iceberg order value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.iceberg_min_value = {}
 
 -- Size: Iceberg Min Value
@@ -2360,12 +2498,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.iceberg_min_value.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.iceberg_min_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.iceberg_min_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.iceberg_min_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.iceberg_min_value, range, value, display)
 
   return offset + length, value
 end
 
--- Id
+-- ***********************************************************************
+-- Id: ID of the market structure
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.id = {}
 
 -- Size: Id
@@ -2386,12 +2526,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.id.dissect = function(buffer, offset, packet,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.id, range, value, display)
 
   return offset + length, value
 end
 
--- Ind Index Opening Portfolio
+-- ***********************************************************************
+-- Ind Index Opening Portfolio: Indicator of the index opening portfolio W(t)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.ind_index_opening_portfolio = {}
 
 -- Size: Ind Index Opening Portfolio
@@ -2418,12 +2560,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.ind_index_opening_portfolio.dissect = functio
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.ind_index_opening_portfolio.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.ind_index_opening_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ind_index_opening_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ind_index_opening_portfolio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Base Capitalisation
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_capitalisation = {}
 
 -- Size: Index Base Capitalisation
@@ -2450,12 +2594,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_capitalisation.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_capitalisation.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_capitalisation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_capitalisation, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_capitalisation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Base Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_date = {}
 
 -- Size: Index Base Date
@@ -2479,12 +2625,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_date.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Base Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_value = {}
 
 -- Size: Index Base Value
@@ -2511,12 +2659,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_value.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_base_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_base_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Id
+-- ***********************************************************************
+-- Index Id: ID of index
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_id = {}
 
 -- Size: Index Id
@@ -2537,12 +2687,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_id.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Index Level Code
+-- ***********************************************************************
+-- Index Level Code: Level of the index
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_level_code = {}
 
 -- Size: Index Level Code
@@ -2574,12 +2726,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_level_code.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_level_code.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_level_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_level_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_level_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Publication Schedule
+-- ***********************************************************************
+-- Index Publication Schedule: Mode of index dissemination
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_publication_schedule = {}
 
 -- Size: Index Publication Schedule
@@ -2606,12 +2760,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_publication_schedule.dissect = function
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_publication_schedule.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_publication_schedule.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_publication_schedule, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_publication_schedule, range, value, display)
 
   return offset + length, value
 end
 
--- Index Type
+-- ***********************************************************************
+-- Index Type: Index product classification
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_type = {}
 
 -- Size: Index Type
@@ -2641,12 +2797,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_type.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_type, range, value, display)
 
   return offset + length, value
 end
 
--- Index Underlying Type
+-- ***********************************************************************
+-- Index Underlying Type: Underlying type of index
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying_type = {}
 
 -- Size: Index Underlying Type
@@ -2673,12 +2831,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying_type.dissect = function(buff
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlying_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlying_type, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: The value of the last level for the index according to the definition provided in
+-- the indexLevelCode
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value = {}
 
 -- Size: Index Value
@@ -2705,12 +2866,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value Ask
+-- ***********************************************************************
+-- Index Value Ask: Value of the sell index based on the best sell offers of instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_ask = {}
 
 -- Size: Index Value Ask
@@ -2737,12 +2900,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_ask.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value Bid
+-- ***********************************************************************
+-- Index Value Bid: Value of the buy index based on the best sell offers of instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_bid = {}
 
 -- Size: Index Value Bid
@@ -2769,12 +2934,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_bid.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_value_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_value_bid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Indexation Table Entry Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_date = {}
 
 -- Size: Indexation Table Entry Date
@@ -2798,12 +2965,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_date.dissect = functio
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Indexation Table Entry Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_value = {}
 
 -- Size: Indexation Table Entry Value
@@ -2830,12 +2999,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_value.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry_value, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Matching Price
+-- ***********************************************************************
+-- Indicative Matching Price: Indicative Matching Price (IMP)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_price = {}
 
 -- Size: Indicative Matching Price
@@ -2862,12 +3033,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_price.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indicative_matching_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indicative_matching_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Matching Volume
+-- ***********************************************************************
+-- Indicative Matching Volume: Indicative Matching Volume (IMV)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_volume = {}
 
 -- Size: Indicative Matching Volume
@@ -2888,12 +3061,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_volume.dissect = function
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_volume.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.indicative_matching_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indicative_matching_volume, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indicative_matching_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Phase Id
+-- ***********************************************************************
+-- Initial Phase Id: Id of starting phase for the instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.initial_phase_id = {}
 
 -- Size: Initial Phase Id
@@ -2914,12 +3089,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.initial_phase_id.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.initial_phase_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.initial_phase_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.initial_phase_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.initial_phase_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: ID of financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_id = {}
 
 -- Size: Instrument Id
@@ -2940,12 +3117,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Packet
+-- ***********************************************************************
+-- Instrument Packet: Instrument packet in index portfolio / of information product
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_packet = {}
 
 -- Size: Instrument Packet
@@ -2966,12 +3145,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_packet.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_packet.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_packet.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_packet, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_packet, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Rate
+-- ***********************************************************************
+-- Interest Rate: Interest rate is determined on the basis of WIBOR/WIBID/WIRON rates for each
+-- expiration date of options and futures
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.interest_rate = {}
 
 -- Size: Interest Rate
@@ -2998,12 +3180,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.interest_rate.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.interest_rate.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.interest_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.interest_rate, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.interest_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Interim Dividend Right
+-- ***********************************************************************
+-- Interim Dividend Right: The positive field value (true) informs that the instruments are traded
+-- the first time after determining the interim dividend right
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.interim_dividend_right = {}
 
 -- Size: Interim Dividend Right
@@ -3024,12 +3209,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.interim_dividend_right.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.interim_dividend_right.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.interim_dividend_right.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.interim_dividend_right, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.interim_dividend_right, range, value, display)
 
   return offset + length, value
 end
 
--- Is Correction
+-- ***********************************************************************
+-- Is Correction: Previous message correction flag
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.is_correction = {}
 
 -- Size: Is Correction
@@ -3050,12 +3237,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.is_correction.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_correction.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_correction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_correction, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_correction, range, value, display)
 
   return offset + length, value
 end
 
--- Is Encrypted
+-- ***********************************************************************
+-- Is Encrypted: A boolean value specifying whether the level is encrypted
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.is_encrypted = {}
 
 -- Size: Is Encrypted
@@ -3076,12 +3265,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.is_encrypted.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_encrypted.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_encrypted.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_encrypted, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_encrypted, range, value, display)
 
   return offset + length, value
 end
 
--- Is Leverage
+-- ***********************************************************************
+-- Is Leverage: Identifier of leverage instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.is_leverage = {}
 
 -- Size: Is Leverage
@@ -3108,12 +3299,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.is_leverage.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_leverage.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.is_leverage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_leverage, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.is_leverage, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Size
+-- ***********************************************************************
+-- Issue Size: Size of the issue (depends on the issue size type)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.issue_size = {}
 
 -- Size: Issue Size
@@ -3134,12 +3327,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.issue_size.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.issue_size.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.issue_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issue_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issue_size, range, value, display)
 
   return offset + length, value
 end
 
--- Issuer
+-- ***********************************************************************
+-- Issuer: Name of the issuer
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer = {}
 
 -- Size: Issuer
@@ -3160,12 +3355,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer.dissect = function(buffer, offset, pac
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issuer, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Issuer Reg Country
+-- ***********************************************************************
+-- Issuer Reg Country: Identifier of the country of the registration
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer_reg_country = {}
 
 -- Size: Issuer Reg Country
@@ -3438,12 +3635,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer_reg_country.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer_reg_country.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.issuer_reg_country.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issuer_reg_country, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.issuer_reg_country, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kid
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.kid = {}
 
 -- Size: Kid
@@ -3464,12 +3663,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.kid.dissect = function(buffer, offset, packet
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.kid.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.kid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.kid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.kid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Kid Issue Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.kid_issue_date = {}
 
 -- Size: Kid Issue Date
@@ -3493,12 +3694,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.kid_issue_date.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.kid_issue_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.kid_issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.kid_issue_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.kid_issue_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Sequence number of the last Market Data message transmitted by the Snapshot
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -3519,12 +3722,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.last_seq_num.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_seq_num.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Date
+-- ***********************************************************************
+-- Last Trade Date: The date of execution of the last trade for the given instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trade_date = {}
 
 -- Size: Last Trade Date
@@ -3548,12 +3753,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trade_date.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trade_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_trade_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Traded Price
+-- ***********************************************************************
+-- Last Traded Price: Last Traded Price (LTP)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.last_traded_price = {}
 
 -- Size: Last Traded Price
@@ -3580,12 +3787,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.last_traded_price.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_traded_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_traded_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_traded_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_traded_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trading Date
+-- ***********************************************************************
+-- Last Trading Date: Last trading day of the financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trading_date = {}
 
 -- Size: Last Trading Date
@@ -3609,12 +3818,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trading_date.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trading_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.last_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_trading_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity
+-- ***********************************************************************
+-- Liquidity: Liquidity flag, true - liquid, false - Illiquid
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity = {}
 
 -- Size: Liquidity
@@ -3635,12 +3846,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.liquidity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Support Pge
+-- ***********************************************************************
+-- Liquidity Support Pge: The field informs if the company entered to Liquidity Support Programme
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity_support_pge = {}
 
 -- Size: Liquidity Support Pge
@@ -3661,12 +3874,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity_support_pge.dissect = function(buff
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity_support_pge.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.liquidity_support_pge.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.liquidity_support_pge, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.liquidity_support_pge, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Lot size for the instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lot_size = {}
 
 -- Size: Lot Size
@@ -3687,12 +3902,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lot_size.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lot_size.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lot_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lower
+-- ***********************************************************************
+-- Lower: Value of the lower Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lower = {}
 
 -- Size: Lower
@@ -3719,12 +3936,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lower.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Ask
+-- ***********************************************************************
+-- Lower Ask: Value of the lower ask Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_ask = {}
 
 -- Size: Lower Ask
@@ -3751,12 +3970,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_ask.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Bid
+-- ***********************************************************************
+-- Lower Bid: Value of the lower bid Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bid = {}
 
 -- Size: Lower Bid
@@ -3783,12 +4004,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bid.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Bound
+-- ***********************************************************************
+-- Lower Bound: Tick size lower bound
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bound = {}
 
 -- Size: Lower Bound
@@ -3815,12 +4038,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bound.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bound.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_bound.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_bound, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_bound, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Liquidity
+-- ***********************************************************************
+-- Lower Liquidity: The positive field value (true) informs if the company was qualified to Lower
+-- Liquidity Space
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_liquidity = {}
 
 -- Size: Lower Liquidity
@@ -3841,12 +4067,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_liquidity.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_liquidity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.lower_liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_liquidity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.lower_liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Price Change
+-- ***********************************************************************
+-- Marker Price Change: The field contains the direction of the percentage change in the instrument
+-- closing price from the current session in relation to the reference price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.marker_price_change = {}
 
 -- Size: Marker Price Change
@@ -3874,12 +4103,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.marker_price_change.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.marker_price_change.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.marker_price_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.marker_price_change, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.marker_price_change, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Defines the market the instrument belongs to
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market = {}
 
 -- Size: Market
@@ -3900,12 +4131,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.market.dissect = function(buffer, offset, pac
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.market.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market_id = {}
 
 -- Size: Market Id
@@ -3926,12 +4159,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Model Type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market_model_type = {}
 
 -- Size: Market Model Type
@@ -3963,12 +4198,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.market_model_type.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_model_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_model_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_model_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_model_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Structure Id
+-- ***********************************************************************
+-- Market Structure Id: ID of the financial instrument’s market segment
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure_id = {}
 
 -- Size: Market Structure Id
@@ -3989,12 +4226,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure_id.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_structure_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_structure_id, range, value, display)
 
   return offset + length, value
 end
 
--- Max Depth
+-- ***********************************************************************
+-- Max Depth: The number of BBO levels contained in the message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.max_depth = {}
 
 -- Size: Max Depth
@@ -4015,12 +4254,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.max_depth.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.max_depth.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.max_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.max_depth, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.max_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price
+-- ***********************************************************************
+-- Max Price: Highest price of the instrument on the current trading day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.max_price = {}
 
 -- Size: Max Price
@@ -4047,12 +4288,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.max_price.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.max_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.max_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.max_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.max_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message, which the worked example of section 6.1.4.2 shows includes
+-- the 42 byte header: an Instrument message states length 741 and occupies 741 bytes
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message_length = {}
 
 -- Size: Message Length
@@ -4073,12 +4317,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.message_length.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_length.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_length, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Type of the message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message_type = {}
 
 -- Size: Message Type
@@ -4138,12 +4384,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.message_type.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Version
+-- ***********************************************************************
+-- Message Version: Message version, used to differentiate between messages sent using different
+-- versions of the protocol
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message_version = {}
 
 -- Size: Message Version
@@ -4164,12 +4413,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.message_version.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_version.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_version, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_version, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mic = {}
 
 -- Size: Mic
@@ -4190,12 +4441,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mic.dissect = function(buffer, offset, packet
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mic.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mic, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Spread Index
+-- ***********************************************************************
+-- Mid Spread Index: Mean of indexValueBid and indexValueAsk
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mid_spread_index = {}
 
 -- Size: Mid Spread Index
@@ -4222,12 +4475,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mid_spread_index.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mid_spread_index.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mid_spread_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mid_spread_index, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mid_spread_index, range, value, display)
 
   return offset + length, value
 end
 
--- Min Price
+-- ***********************************************************************
+-- Min Price: Lowest price of the instrument on the current trading day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.min_price = {}
 
 -- Size: Min Price
@@ -4254,12 +4509,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.min_price.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.min_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.min_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.min_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.min_price, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Buy Quote Level
+-- ***********************************************************************
+-- Mm Buy Quote Level: Id of an level on which mm quote rests (0 means no mm)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_buy_quote_level = {}
 
 -- Size: Mm Buy Quote Level
@@ -4280,12 +4537,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_buy_quote_level.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_buy_quote_level.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_buy_quote_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mm_buy_quote_level, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mm_buy_quote_level, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Sell Quote Level
+-- ***********************************************************************
+-- Mm Sell Quote Level: Id of an level on which mm quote rests (0 means no mm)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_sell_quote_level = {}
 
 -- Size: Mm Sell Quote Level
@@ -4306,12 +4565,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_sell_quote_level.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_sell_quote_level.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mm_sell_quote_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mm_sell_quote_level, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mm_sell_quote_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Agency Cross Trade Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator = {}
 
 -- Size: Mmt Agency Cross Trade Indicator
@@ -4337,12 +4598,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.dissect = fu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_agency_cross_trade_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_agency_cross_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Algorithmic Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_algorithmic_indicator = {}
 
 -- Size: Mmt Algorithmic Indicator
@@ -4368,12 +4631,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_algorithmic_indicator.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_algorithmic_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_algorithmic_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mmt Benchmark Reference Price Indicator
+-- ***********************************************************************
+-- Mmt Benchmark Reference Price Indicator: MMT Benchmark / Reference Price Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator = {}
 
 -- Size: Mmt Benchmark Reference Price Indicator
@@ -4400,12 +4665,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.disse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_benchmark_reference_price_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_benchmark_reference_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Market Mechanism
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_market_mechanism = {}
 
 -- Size: Mmt Market Mechanism
@@ -4436,12 +4703,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_market_mechanism.dissect = function(buffe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_market_mechanism.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_market_mechanism, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Modification Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_modification_indicator = {}
 
 -- Size: Mmt Modification Indicator
@@ -4468,12 +4737,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_modification_indicator.dissect = function
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_modification_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_modification_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_modification_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Negotiation Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_negotiation_indicator = {}
 
 -- Size: Mmt Negotiation Indicator
@@ -4505,12 +4776,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_negotiation_indicator.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_negotiation_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_negotiation_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_negotiation_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Off Book Automated Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_off_book_automated_indicator = {}
 
 -- Size: Mmt Off Book Automated Indicator
@@ -4537,12 +4810,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_off_book_automated_indicator.dissect = fu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_off_book_automated_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_off_book_automated_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Ordinary Trade Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator = {}
 
 -- Size: Mmt Ordinary Trade Indicator
@@ -4570,12 +4845,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_ordinary_trade_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_ordinary_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mmt Post Trade Deferral Reason
+-- ***********************************************************************
+-- Mmt Post Trade Deferral Reason: MMT Post-Trade Deferral Reason
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason = {}
 
 -- Size: Mmt Post Trade Deferral Reason
@@ -4606,12 +4883,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason.dissect = func
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_post_trade_deferral_reason, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_post_trade_deferral_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Mmt Post Trade Deferral Type
+-- ***********************************************************************
+-- Mmt Post Trade Deferral Type: MMT Post-Trade Deferral Type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_type = {}
 
 -- Size: Mmt Post Trade Deferral Type
@@ -4642,12 +4921,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_type.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_post_trade_deferral_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_post_trade_deferral_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_post_trade_deferral_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Special Dividend Indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_special_dividend_indicator = {}
 
 -- Size: Mmt Special Dividend Indicator
@@ -4673,12 +4954,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_special_dividend_indicator.dissect = func
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_special_dividend_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_special_dividend_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Trading Mode
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_trading_mode = {}
 
 -- Size: Mmt Trading Mode
@@ -4713,12 +4996,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_trading_mode.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_trading_mode.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_trading_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_trading_mode, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_trading_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Transaction Category
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_transaction_category = {}
 
 -- Size: Mmt Transaction Category
@@ -4747,12 +5032,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_transaction_category.dissect = function(b
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_transaction_category.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.mmt_transaction_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_transaction_category, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.mmt_transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Multiplier
+-- ***********************************************************************
+-- Multiplier: Product value multiplier
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.multiplier = {}
 
 -- Size: Multiplier
@@ -4779,12 +5066,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.multiplier.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.multiplier.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.multiplier, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Market structure name assigned by market operator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.name = {}
 
 -- Size: Name
@@ -4805,12 +5094,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.name.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.name.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.name, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: News id - The news id serves as a unique reference for tracking purposes within the WATS
+-- system
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.news_id = {}
 
 -- Size: News Id
@@ -4831,12 +5123,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.news_id.dissect = function(buffer, offset, pa
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.news_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.news_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- No Trades
+-- ***********************************************************************
+-- No Trades: Total number of transactions
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.no_trades = {}
 
 -- Size: No Trades
@@ -4857,12 +5151,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.no_trades.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.no_trades.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.no_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.no_trades, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.no_trades, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Currency
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_currency = {}
 
 -- Size: Nominal Currency
@@ -5066,12 +5362,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_currency.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_currency.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value
+-- ***********************************************************************
+-- Nominal Value: Nominal value of the financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value = {}
 
 -- Size: Nominal Value
@@ -5098,12 +5396,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Nominal Value Type
+-- ***********************************************************************
+-- Nominal Value Type: Type of the product's nominal value (no nominal, constant or unknown)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value_type = {}
 
 -- Size: Nominal Value Type
@@ -5129,12 +5429,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value_type.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.nominal_value_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_value_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.nominal_value_type, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Active Instruments
+-- ***********************************************************************
+-- Num Of Active Instruments: Number of instruments – participants of the index, for which the
+-- quotation was set during the session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_active_instruments = {}
 
 -- Size: Num Of Active Instruments
@@ -5155,12 +5458,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_active_instruments.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_active_instruments.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_active_instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.num_of_active_instruments, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.num_of_active_instruments, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Components
+-- ***********************************************************************
+-- Num Of Components: Total number of instruments in the portfolio
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_components = {}
 
 -- Size: Num Of Components
@@ -5181,12 +5486,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_components.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_components.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.num_of_components.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.num_of_components, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.num_of_components, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Dividends
+-- ***********************************************************************
+-- Number Of Dividends: Number of dividends included in the index calculation
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.number_of_dividends = {}
 
 -- Size: Number Of Dividends
@@ -5207,12 +5514,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.number_of_dividends.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.number_of_dividends.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.number_of_dividends.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.number_of_dividends, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.number_of_dividends, range, value, display)
 
   return offset + length, value
 end
 
--- Open Positions
+-- ***********************************************************************
+-- Open Positions: Number of open positions
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.open_positions = {}
 
 -- Size: Open Positions
@@ -5233,12 +5542,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.open_positions.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.open_positions.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.open_positions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.open_positions, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.open_positions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Index Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_index_value = {}
 
 -- Size: Opening Index Value
@@ -5265,12 +5576,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_index_value.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_index_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.opening_index_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.opening_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price
+-- ***********************************************************************
+-- Opening Price: The price of the first trade on the current trading day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_price = {}
 
 -- Size: Opening Price
@@ -5297,12 +5610,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_price.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.opening_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Identifier of option type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.option_type = {}
 
 -- Size: Option Type
@@ -5329,12 +5644,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.option_type.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.option_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.option_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Options Strike Price
+-- ***********************************************************************
+-- Options Strike Price: Option product strike price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.options_strike_price = {}
 
 -- Size: Options Strike Price
@@ -5361,12 +5678,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.options_strike_price.dissect = function(buffe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.options_strike_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.options_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.options_strike_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.options_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of open orders at BBO level 1
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.order_count = {}
 
 -- Size: Order Count
@@ -5387,12 +5706,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.order_count.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_count.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_count, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Dynamic Collar Table Id
+-- ***********************************************************************
+-- Order Dynamic Collar Table Id: Collar table ID
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.order_dynamic_collar_table_id = {}
 
 -- Size: Order Dynamic Collar Table Id
@@ -5413,12 +5734,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.order_dynamic_collar_table_id.dissect = funct
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_dynamic_collar_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_dynamic_collar_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_dynamic_collar_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_dynamic_collar_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Static Collar Table Id
+-- ***********************************************************************
+-- Order Static Collar Table Id: Collar table ID
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.order_static_collar_table_id = {}
 
 -- Size: Order Static Collar Table Id
@@ -5439,12 +5762,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.order_static_collar_table_id.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_static_collar_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_static_collar_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_static_collar_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_static_collar_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Parent Id
+-- ***********************************************************************
+-- Parent Id: ID of the market structure's parent market structure if the market structure is a
+-- sub-structure
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.parent_id = {}
 
 -- Size: Parent Id
@@ -5465,12 +5791,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.parent_id.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.parent_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.parent_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.parent_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.parent_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change
+-- ***********************************************************************
+-- Pct Change: Percentage change
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change = {}
 
 -- Size: Pct Change
@@ -5497,12 +5825,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Index Val Prev Session
+-- ***********************************************************************
+-- Pct Change Index Val Prev Session: Percentage change of the index value in relation to the value
+-- of the closing index from the previous session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_session = {}
 
 -- Size: Pct Change Index Val Prev Session
@@ -5529,12 +5860,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_session.dissect = f
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_session.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change_index_val_prev_session, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change_index_val_prev_session, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Index Val Prev Year
+-- ***********************************************************************
+-- Pct Change Index Val Prev Year: Percentage change of the index value in relation to its value at
+-- the end of the previous year
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_year = {}
 
 -- Size: Pct Change Index Val Prev Year
@@ -5561,12 +5895,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_year.dissect = func
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_year.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pct_change_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change_index_val_prev_year, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pct_change_index_val_prev_year, range, value, display)
 
   return offset + length, value
 end
 
--- Pos Type
+-- ***********************************************************************
+-- Pos Type: Type of quantity returned
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pos_type = {}
 
 -- Size: Pos Type
@@ -5593,12 +5929,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pos_type.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pos_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pos_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pos_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pos_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Max Price
+-- ***********************************************************************
+-- Pre Trade Check Max Price: Maximum order price for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_price = {}
 
 -- Size: Pre Trade Check Max Price
@@ -5625,12 +5963,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_price.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Max Quantity
+-- ***********************************************************************
+-- Pre Trade Check Max Quantity: Maximum volume for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_quantity = {}
 
 -- Size: Pre Trade Check Max Quantity
@@ -5651,12 +5991,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_quantity.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_quantity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Max Value
+-- ***********************************************************************
+-- Pre Trade Check Max Value: Maximum value for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_value = {}
 
 -- Size: Pre Trade Check Max Value
@@ -5683,12 +6025,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_value.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_max_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_max_value, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Min Price
+-- ***********************************************************************
+-- Pre Trade Check Min Price: Minimum order price for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_price = {}
 
 -- Size: Pre Trade Check Min Price
@@ -5715,12 +6059,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_price.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_price, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Min Quantity
+-- ***********************************************************************
+-- Pre Trade Check Min Quantity: Minimum volume for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_quantity = {}
 
 -- Size: Pre Trade Check Min Quantity
@@ -5741,12 +6087,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_quantity.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_quantity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Check Min Value
+-- ***********************************************************************
+-- Pre Trade Check Min Value: Minimum value for pre-trade check
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_value = {}
 
 -- Size: Pre Trade Check Min Value
@@ -5773,12 +6121,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_value.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.pre_trade_check_min_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.pre_trade_check_min_value, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Auction price (final auction price)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price = {}
 
 -- Size: Price
@@ -5805,12 +6155,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Currency
+-- ***********************************************************************
+-- Price Currency: Currency in which the price is expressed (applicable if the price is expressed as
+-- monetary value)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_currency = {}
 
 -- Size: Price Currency
@@ -6014,12 +6367,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_currency.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_currency.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Price Expression Type
+-- ***********************************************************************
+-- Price Expression Type: Price expression type for the financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_expression_type = {}
 
 -- Size: Price Expression Type
@@ -6046,12 +6401,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_expression_type.dissect = function(buff
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_expression_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_expression_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_expression_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_expression_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price Notation
+-- ***********************************************************************
+-- Price Notation: Indication as to whether the price is expressed in monetary value, in percentage
+-- or in yield
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_notation = {}
 
 -- Size: Price Notation
@@ -6078,12 +6436,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_notation.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_notation.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_notation, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Price Update Type
+-- ***********************************************************************
+-- Price Update Type: Indicates price update message variant
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update_type = {}
 
 -- Size: Price Update Type
@@ -6113,12 +6473,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update_type.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_update_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_update_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Code
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_code = {}
 
 -- Size: Product Code
@@ -6139,12 +6501,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_code.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_code.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Reference to financial product definition
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_id = {}
 
 -- Size: Product Id
@@ -6165,12 +6529,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_id.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Identification
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification = {}
 
 -- Size: Product Identification
@@ -6191,12 +6557,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Identification Type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_type = {}
 
 -- Size: Product Identification Type
@@ -6222,12 +6590,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_type.dissect = functio
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Name
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_name = {}
 
 -- Size: Product Name
@@ -6248,12 +6618,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_name.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_name.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_name, range, value, display)
 
   return offset + length, value
 end
 
--- Product Subtype
+-- ***********************************************************************
+-- Product Subtype: Subtype of the product
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_subtype = {}
 
 -- Size: Product Subtype
@@ -6333,12 +6705,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_subtype.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_subtype.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_subtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_subtype, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_subtype, range, value, display)
 
   return offset + length, value
 end
 
--- Product Summary Multiplier
+-- ***********************************************************************
+-- Product Summary Multiplier: Instrument multiplier
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary_multiplier = {}
 
 -- Size: Product Summary Multiplier
@@ -6365,12 +6739,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary_multiplier.dissect = function
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary_multiplier.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_summary_multiplier, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_summary_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Product Type
+-- ***********************************************************************
+-- Product Type: Type of the product
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_type = {}
 
 -- Size: Product Type
@@ -6402,12 +6778,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_type.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Order
+-- ***********************************************************************
+-- Publication Order: Index publication presentation order
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_order = {}
 
 -- Size: Publication Order
@@ -6428,12 +6806,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_order.dissect = function(buffer, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_order.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.publication_order, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.publication_order, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Timestamp
+-- ***********************************************************************
+-- Publication Timestamp: Date and time when the transaction was published by a trading venue
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_timestamp = {}
 
 -- Size: Publication Timestamp
@@ -6454,12 +6834,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.publication_timestamp.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Auction quantity (final auction volume)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.quantity = {}
 
 -- Size: Quantity
@@ -6480,12 +6862,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.quantity.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.quantity, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quotation System
+-- ***********************************************************************
+-- Quotation System: The field informing about the system of listing the instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.quotation_system = {}
 
 -- Size: Quotation System
@@ -6513,12 +6897,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.quotation_system.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.quotation_system.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.quotation_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.quotation_system, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.quotation_system, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Instrument Id
+-- ***********************************************************************
+-- Reference Instrument Id: Identifier of reference instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_instrument_id = {}
 
 -- Size: Reference Instrument Id
@@ -6539,12 +6925,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_instrument_id.dissect = function(bu
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_instrument_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reference_instrument_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reference_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_price = {}
 
 -- Size: Reference Price
@@ -6571,12 +6959,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_price.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reference_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Result
+-- ***********************************************************************
+-- Result: see the LoginResult description
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.result = {}
 
 -- Size: Result
@@ -6605,12 +6995,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.result.dissect = function(buffer, offset, pac
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.result.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.result, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.result, range, value, display)
 
   return offset + length, value
 end
 
--- Rho
+-- ***********************************************************************
+-- Rho: Value of Rho indicator from the current session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.rho = {}
 
 -- Size: Rho
@@ -6637,12 +7029,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.rho.dissect = function(buffer, offset, packet
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.rho.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.rho.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.rho, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.rho, range, value, display)
 
   return offset + length, value
 end
 
--- Scenario Name
+-- ***********************************************************************
+-- Scenario Name: Test scenario name
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.scenario_name = {}
 
 -- Size: Scenario Name
@@ -6663,12 +7057,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.scenario_name.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.scenario_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.scenario_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.scenario_name, range, value, display)
 
   return offset + length, value
 end
 
--- Secret Key
+-- ***********************************************************************
+-- Secret Key: Secret Key value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.secret_key = {}
 
 -- Size: Secret Key
@@ -6689,12 +7085,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.secret_key.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.secret_key.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.secret_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.secret_key, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.secret_key, range, value, display)
 
   return offset + length, value
 end
 
--- Sector
+-- ***********************************************************************
+-- Sector: Defines the sector of the economy that the company belongs to
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.sector = {}
 
 -- Size: Sector
@@ -6715,12 +7113,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.sector.dissect = function(buffer, offset, pac
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.sector.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.sector.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sector, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sector, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the message, used for gap detection and, for orders at one
+-- price level, for priority
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.sequence_number = {}
 
 -- Size: Sequence Number
@@ -6741,12 +7142,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.sequence_number.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.sequence_number.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Avg
+-- ***********************************************************************
+-- Session Avg: Average value of the day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.session_avg = {}
 
 -- Size: Session Avg
@@ -6773,12 +7176,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.session_avg.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_avg.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_avg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_avg, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_avg, range, value, display)
 
   return offset + length, value
 end
 
--- Session Date
+-- ***********************************************************************
+-- Session Date: Stock Exchange session date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.session_date = {}
 
 -- Size: Session Date
@@ -6802,12 +7207,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.session_date.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Session High
+-- ***********************************************************************
+-- Session High: Highest value of the day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.session_high = {}
 
 -- Size: Session High
@@ -6834,12 +7241,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.session_high.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_high.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_high, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_high, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: ID of the session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.session_id = {}
 
 -- Size: Session Id
@@ -6860,12 +7269,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.session_id.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Low
+-- ***********************************************************************
+-- Session Low: Lowest value of the day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.session_low = {}
 
 -- Size: Session Low
@@ -6892,12 +7303,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.session_low.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_low.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.session_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_low, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.session_low, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Calendar Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_calendar_id = {}
 
 -- Size: Settlement Calendar Id
@@ -6918,12 +7331,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_calendar_id.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_calendar_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_calendar_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_calendar_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_calendar_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Date
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_date = {}
 
 -- Size: Settlement Date
@@ -6947,12 +7362,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_date.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_date.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_date, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_price = {}
 
 -- Size: Settlement Price
@@ -6979,12 +7396,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_price.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Identifier of settlement type
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_type = {}
 
 -- Size: Settlement Type
@@ -7011,12 +7430,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_type.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_value = {}
 
 -- Size: Settlement Value
@@ -7043,12 +7464,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_value.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.settlement_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.settlement_value, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side (buy or sell)
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.side = {}
 
 -- Size: Side
@@ -7074,12 +7497,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.side.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.side.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.side, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Source Timestamp
+-- ***********************************************************************
+-- Source Timestamp: Date and time the source system generated the event, in nanoseconds since the
+-- Unix epoch
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.source_timestamp = {}
 
 -- Size: Source Timestamp
@@ -7100,12 +7526,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Split
+-- ***********************************************************************
+-- Split: The positive field value (true) informs that the instruments are traded the first time
+-- after the change of the nominal value of shares
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.split = {}
 
 -- Size: Split
@@ -7126,12 +7555,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.split.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.split.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.split.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.split, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.split, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Static Collar Volatility Auction Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.static_collar_volatility_auction_id = {}
 
 -- Size: Static Collar Volatility Auction Id
@@ -7152,12 +7583,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.static_collar_volatility_auction_id.dissect =
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.static_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.static_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.static_collar_volatility_auction_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.static_collar_volatility_auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Instrument status
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.status = {}
 
 -- Size: Status
@@ -7190,12 +7623,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.status.dissect = function(buffer, offset, pac
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.status.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.status, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: ID of the market data stream, which section 12.7.2 states is static and names non
+-- overlapping fragments of the market structure
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.stream_id = {}
 
 -- Size: Stream Id
@@ -7216,12 +7652,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.stream_id.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.stream_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.stream_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Stressed Market
+-- ***********************************************************************
+-- Stressed Market: Stressed market conditions is called for when instrument experience high and
+-- short term intraday volatility
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.stressed_market = {}
 
 -- Size: Stressed Market
@@ -7242,12 +7681,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.stressed_market.dissect = function(buffer, of
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.stressed_market.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.stressed_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.stressed_market, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.stressed_market, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Product strike price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price = {}
 
 -- Size: Strike Price
@@ -7274,12 +7715,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.strike_price, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Currency
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price_currency = {}
 
 -- Size: Strike Price Currency
@@ -7483,12 +7926,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price_currency.dissect = function(buff
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price_currency.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.strike_price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.strike_price_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.strike_price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Right
+-- ***********************************************************************
+-- Subscription Right: The positive field value (true) informs that the instruments are traded the
+-- first time after determining the subscription right
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.subscription_right = {}
 
 -- Size: Subscription Right
@@ -7509,12 +7955,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.subscription_right.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.subscription_right.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.subscription_right.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.subscription_right, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.subscription_right, range, value, display)
 
   return offset + length, value
 end
 
--- Suspended
+-- ***********************************************************************
+-- Suspended: Is instrument suspended
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.suspended = {}
 
 -- Size: Suspended
@@ -7535,12 +7983,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.suspended.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.suspended.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.suspended.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.suspended, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.suspended, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: News text
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.text = {}
 
 -- Size: Text
@@ -7561,12 +8011,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.text.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.text.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.text, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Theta
+-- ***********************************************************************
+-- Theta: Value of Theta indicator from the current session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.theta = {}
 
 -- Size: Theta
@@ -7593,12 +8045,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.theta.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.theta.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.theta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.theta, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.theta, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold Max
+-- ***********************************************************************
+-- Threshold Max: upper threshold for leveraged instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_max = {}
 
 -- Size: Threshold Max
@@ -7625,12 +8079,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_max.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_max.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_max.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.threshold_max, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.threshold_max, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold Min
+-- ***********************************************************************
+-- Threshold Min: lower threshold for leveraged instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_min = {}
 
 -- Size: Threshold Min
@@ -7657,12 +8113,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_min.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_min.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.threshold_min.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.threshold_min, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.threshold_min, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Size of the tick
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_size = {}
 
 -- Size: Tick Size
@@ -7689,12 +8147,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_size.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_size.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Table Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_id = {}
 
 -- Size: Tick Table Id
@@ -7715,12 +8175,16 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_id.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Exact date and time of the event, in nanoseconds since the Unix epoch. Section 12.1
+-- states the zone, that GPW WATS runs on UTC time, and the worked example of section 6.1.4.2 states
+-- the unit, 1717902001730705137 being 9 June 2024
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.timestamp = {}
 
 -- Size: Timestamp
@@ -7741,12 +8205,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Title
+-- ***********************************************************************
+-- Title: News title, unique per message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.title = {}
 
 -- Size: Title
@@ -7767,12 +8233,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.title.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.title.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.title.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.title, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.title, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Client token
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.token = {}
 
 -- Size: Token
@@ -7793,12 +8261,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.token.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.token.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.token, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Total
+-- ***********************************************************************
+-- Total: Total number of news entries
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.total = {}
 
 -- Size: Total
@@ -7819,12 +8289,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.total.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.total.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.total.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Buy Quantity At Imp
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.total_buy_quantity_at_imp = {}
 
 -- Size: Total Buy Quantity At Imp
@@ -7845,12 +8317,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.total_buy_quantity_at_imp.dissect = function(
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_buy_quantity_at_imp.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_buy_quantity_at_imp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_buy_quantity_at_imp, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_buy_quantity_at_imp, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Sell Quantity At Imp
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.total_sell_quantity_at_imp = {}
 
 -- Size: Total Sell Quantity At Imp
@@ -7871,12 +8345,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.total_sell_quantity_at_imp.dissect = function
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_sell_quantity_at_imp.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_sell_quantity_at_imp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_sell_quantity_at_imp, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_sell_quantity_at_imp, range, value, display)
 
   return offset + length, value
 end
 
--- Total Value
+-- ***********************************************************************
+-- Total Value: Total transaction value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.total_value = {}
 
 -- Size: Total Value
@@ -7903,12 +8379,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.total_value.dissect = function(buffer, offset
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_value, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total transaction volume
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.total_volume = {}
 
 -- Size: Total Volume
@@ -7929,12 +8407,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.total_volume.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_volume.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_volume, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Dynamic Collar Table Id
+-- ***********************************************************************
+-- Trade Dynamic Collar Table Id: Collar table ID
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_dynamic_collar_table_id = {}
 
 -- Size: Trade Dynamic Collar Table Id
@@ -7955,12 +8435,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_dynamic_collar_table_id.dissect = funct
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_dynamic_collar_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_dynamic_collar_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_dynamic_collar_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_dynamic_collar_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: ID of the trade
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_id = {}
 
 -- Size: Trade Id
@@ -7981,12 +8463,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Nominal Value
+-- ***********************************************************************
+-- Trade Nominal Value: Nominal value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_nominal_value = {}
 
 -- Size: Trade Nominal Value
@@ -8013,12 +8497,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_nominal_value.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_nominal_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_nominal_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Settlement Value
+-- ***********************************************************************
+-- Trade Settlement Value: Settlement value
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_settlement_value = {}
 
 -- Size: Trade Settlement Value
@@ -8045,12 +8531,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_settlement_value.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_settlement_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_settlement_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_settlement_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_settlement_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Static Collar Table Id
+-- ***********************************************************************
+-- Trade Static Collar Table Id: Collar table ID
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_static_collar_table_id = {}
 
 -- Size: Trade Static Collar Table Id
@@ -8071,12 +8559,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_static_collar_table_id.dissect = functi
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_static_collar_table_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_static_collar_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_static_collar_table_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_static_collar_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade To Be Cleared
+-- ***********************************************************************
+-- Trade To Be Cleared: Code to identify whether the transaction will be cleared
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_to_be_cleared = {}
 
 -- Size: Trade To Be Cleared
@@ -8097,12 +8587,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_to_be_cleared.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_to_be_cleared.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_to_be_cleared.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_to_be_cleared, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_to_be_cleared, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_currency = {}
 
 -- Size: Trading Currency
@@ -8306,12 +8798,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_currency.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_currency.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Phase Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_id = {}
 
 -- Size: Trading Phase Id
@@ -8332,12 +8826,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_id.dissect = function(buffer, o
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase Max Block Settlement Cycle
+-- ***********************************************************************
+-- Trading Phase Max Block Settlement Cycle: Max settlement cycle for block transactions
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle = {}
 
 -- Size: Trading Phase Max Block Settlement Cycle
@@ -8358,12 +8854,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.diss
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_max_block_settlement_cycle, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_max_block_settlement_cycle, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase Settlement Cycle
+-- ***********************************************************************
+-- Trading Phase Settlement Cycle: Settlement cycle for transactions made during a continuous phase
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_settlement_cycle = {}
 
 -- Size: Trading Phase Settlement Cycle
@@ -8384,12 +8882,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_settlement_cycle.dissect = func
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_settlement_cycle.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_settlement_cycle.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_settlement_cycle, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_settlement_cycle, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Phase Start Time
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_start_time = {}
 
 -- Size: Trading Phase Start Time
@@ -8410,12 +8910,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_start_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Phase Type
+-- ***********************************************************************
+-- Trading Phase Type: Type of matching algorithm
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_type = {}
 
 -- Size: Trading Phase Type
@@ -8462,12 +8964,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_type.dissect = function(buffer,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_type.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Schedule Id
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_schedule_id = {}
 
 -- Size: Trading Schedule Id
@@ -8488,12 +8992,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_schedule_id.dissect = function(buffer
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_schedule_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_schedule_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_schedule_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_schedule_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Event
+-- ***********************************************************************
+-- Trading Session Event: Identifies an event related to the trading status of a trading session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_event = {}
 
 -- Size: Trading Session Event
@@ -8528,12 +9034,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_event.dissect = function(buff
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_event.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Timestamp
+-- ***********************************************************************
+-- Trading Timestamp: Date and time when the transaction was executed
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_timestamp = {}
 
 -- Size: Trading Timestamp
@@ -8554,12 +9062,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_timestamp.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Value
+-- ***********************************************************************
+-- Trading Value: Value of trading in the instruments from the given index
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value = {}
 
 -- Size: Trading Value
@@ -8586,12 +9096,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value Currency
+-- ***********************************************************************
+-- Trading Value Currency: The field comprises the trading value expressed in trading currency
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value_currency = {}
 
 -- Size: Trading Value Currency
@@ -8618,12 +9130,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value_currency.dissect = function(buf
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value_currency.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_value_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_value_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_value_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Uncrossing
+-- ***********************************************************************
+-- Uncrossing: True if the phase includes an uncrossing
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.uncrossing = {}
 
 -- Size: Uncrossing
@@ -8644,12 +9158,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.uncrossing.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.uncrossing.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.uncrossing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.uncrossing, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.uncrossing, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Instrument Id
+-- ***********************************************************************
+-- Underlying Instrument Id: Identifier of the underlying instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.underlying_instrument_id = {}
 
 -- Size: Underlying Instrument Id
@@ -8670,12 +9186,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.underlying_instrument_id.dissect = function(b
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.underlying_instrument_id.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.underlying_instrument_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.underlying_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Upper
+-- ***********************************************************************
+-- Upper: Value of the upper Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.upper = {}
 
 -- Size: Upper
@@ -8702,12 +9220,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.upper.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Ask
+-- ***********************************************************************
+-- Upper Ask: Value of the upper ask Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_ask = {}
 
 -- Size: Upper Ask
@@ -8734,12 +9254,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_ask.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Bid
+-- ***********************************************************************
+-- Upper Bid: Value of the upper bid Price collar
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_bid = {}
 
 -- Size: Upper Bid
@@ -8766,12 +9288,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_bid.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.upper_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.upper_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Us Indicator
+-- ***********************************************************************
+-- Us Indicator: Identifier of the us indicator
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.us_indicator = {}
 
 -- Size: Us Indicator
@@ -8798,12 +9322,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.us_indicator.dissect = function(buffer, offse
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.us_indicator.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.us_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.us_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.us_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Indicates the updated price or YTM
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.value = {}
 
 -- Size: Value
@@ -8830,12 +9356,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.value.dissect = function(buffer, offset, pack
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.value.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Value Ask
+-- ***********************************************************************
+-- Value Ask: Indicates the updated ask price or ask YTM
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.value_ask = {}
 
 -- Size: Value Ask
@@ -8862,12 +9390,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.value_ask.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_ask.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_ask, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Value At Risk
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.value_at_risk = {}
 
 -- Size: Value At Risk
@@ -8888,12 +9418,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.value_at_risk.dissect = function(buffer, offs
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_at_risk.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_at_risk.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_at_risk, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_at_risk, range, value, display)
 
   return offset + length, value
 end
 
--- Value Bid
+-- ***********************************************************************
+-- Value Bid: Indicates the updated bid price or bid YTM
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.value_bid = {}
 
 -- Size: Value Bid
@@ -8920,12 +9452,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.value_bid.dissect = function(buffer, offset, 
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_bid.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.value_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Vega
+-- ***********************************************************************
+-- Vega: Value of Vega indicator from the current session
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.vega = {}
 
 -- Size: Vega
@@ -8952,12 +9486,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.vega.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.vega.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.vega.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.vega, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.vega, range, value, display)
 
   return offset + length, value
 end
 
--- Version Number
+-- ***********************************************************************
+-- Version Number: Version of the derivative
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.version_number = {}
 
 -- Size: Version Number
@@ -8978,12 +9514,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.version_number.dissect = function(buffer, off
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.version_number.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.version_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.version_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.version_number, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Volatility is calculated according to algorithm worked out by the WSE
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.volatility = {}
 
 -- Size: Volatility
@@ -9010,12 +9548,14 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.volatility.dissect = function(buffer, offset,
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.volatility.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.volatility, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume-weighted average price
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.vwap = {}
 
 -- Size: Vwap
@@ -9042,12 +9582,15 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.vwap.dissect = function(buffer, offset, packe
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.vwap.translate(raw)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.vwap, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Weekdays
+-- ***********************************************************************
+-- Weekdays: Boolean array of weekdays (Monday to Sunday) open or closed for trading; true – weekday
+-- open for trading, false – weekday closed for trading
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.weekdays = {}
 
 -- Size: Weekdays
@@ -9068,7 +9611,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.weekdays.dissect = function(buffer, offset, p
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.weekdays.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.weekdays.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.weekdays, range, value, display)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.weekdays, range, value, display)
 
   return offset + length, value
 end
@@ -9078,7 +9621,9 @@ end
 -- Dissect Gpw Wse SnapshotBbo Wats 1.7.6.20
 -----------------------------------------------------------------------
 
--- End Of Snapshot
+-- ***********************************************************************
+-- End Of Snapshot: Marks the end of a snapshot
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.end_of_snapshot = {}
 
 -- Size: End Of Snapshot
@@ -9104,12 +9649,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.end_of_snapshot.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.end_of_snapshot, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.end_of_snapshot, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.end_of_snapshot.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.end_of_snapshot.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9118,7 +9663,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.end_of_snapshot.dissect = function(buffer, of
   end
 end
 
--- Logout
+-- ***********************************************************************
+-- Logout: A Logout message is sent by the client to initiate disconnection from the service
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.logout = {}
 
 -- Display: Logout
@@ -9135,7 +9682,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.logout.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: Response to a Login message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.login_response = {}
 
 -- Size: Login Response
@@ -9161,12 +9710,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.login_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.login_response, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9175,7 +9724,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.login_response.dissect = function(buffer, off
   end
 end
 
--- Filter
+-- ***********************************************************************
+-- Filter: Bit flags indicating which message types filtered out in stream
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.filter = {}
 
 -- Size: Filter
@@ -9204,13 +9755,13 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.bits = function(range, value, packet, parent)
 
   -- Trades: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trades, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trades, range, value)
 
   -- Ref Data: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ref_data, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ref_data, range, value)
 
   -- Reserved 27 Message Filter: 6 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_27_message_filter, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_27_message_filter, range, value)
 end
 
 -- Dissect: Filter
@@ -9219,7 +9770,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.dissect = function(buffer, offset, pac
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.filter, range, display)
+  local element = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.filter, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.bits(range, value, packet, element)
@@ -9228,7 +9779,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.filter.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- Login
+-- ***********************************************************************
+-- Login: Login message to the Snapshot service
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.login = {}
 
 -- Size: Login
@@ -9262,12 +9815,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.login.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.login, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.login, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.login.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.login.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9276,7 +9829,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.login.dissect = function(buffer, offset, pack
   end
 end
 
--- Encryption Key
+-- ***********************************************************************
+-- Encryption Key: Encryption key and ID
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key = {}
 
 -- Size: Encryption Key
@@ -9308,12 +9863,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_key, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.encryption_key, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9322,7 +9877,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.encryption_key.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Test Event
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.test_event = {}
 
 -- Size: Test Event
@@ -9352,12 +9909,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.test_event.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.test_event, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.test_event, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.test_event.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.test_event.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9366,7 +9923,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.test_event.dissect = function(buffer, offset,
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: A message type used to check connectivity
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.heartbeat = {}
 
 -- Display: Heartbeat
@@ -9383,7 +9942,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.heartbeat.dissect = function(buffer, offset, 
   return offset
 end
 
--- Trading Session Status
+-- ***********************************************************************
+-- Trading Session Status: The Trading Session Status provides information on the status of a market
+-- and on a trading day events
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_status = {}
 
 -- Size: Trading Session Status
@@ -9421,12 +9983,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_status.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_session_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_session_status, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9435,7 +9997,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_session_status.dissect = function(buf
   end
 end
 
--- Presence Flags Index Summary Presence Flags
+-- ***********************************************************************
+-- Presence Flags Index Summary Presence Flags: Indicates presence of values within IndexSummary
+-- fields
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags = {}
 
 -- Size: Presence Flags Index Summary Presence Flags
@@ -9460,10 +10025,10 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.bits = function(range, value, packet, parent)
 
   -- Has Session Avg: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_session_avg, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_session_avg, range, value)
 
   -- Reserved 17 Index Summary Presence Flags: 7 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_17_index_summary_presence_flags, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_17_index_summary_presence_flags, range, value)
 end
 
 -- Dissect: Presence Flags Index Summary Presence Flags
@@ -9472,7 +10037,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.d
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_summary_presence_flags, range, display)
+  local element = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_summary_presence_flags, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.bits(range, value, packet, element)
@@ -9481,7 +10046,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.d
   return offset + size, value
 end
 
--- Index Summary
+-- ***********************************************************************
+-- Index Summary: The index summary message provides a summary of the data calculated in a stock
+-- index for a given day
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_summary = {}
 
 -- Size: Index Summary
@@ -9547,12 +10115,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_summary.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_summary, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_summary, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_summary.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_summary.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9561,7 +10129,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_summary.dissect = function(buffer, offs
   end
 end
 
--- Presence Flags Real Time Index Presence Flags
+-- ***********************************************************************
+-- Presence Flags Real Time Index Presence Flags: Indicates presence of values within RealTimeIndex
+-- fields
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags = {}
 
 -- Size: Presence Flags Real Time Index Presence Flags
@@ -9602,22 +10173,22 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.bits = function(range, value, packet, parent)
 
   -- Has Trading Value: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_trading_value, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_trading_value, range, value)
 
   -- Has Index Value Bid: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_index_value_bid, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_index_value_bid, range, value)
 
   -- Has Index Value Ask: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_index_value_ask, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_index_value_ask, range, value)
 
   -- Has Mid Spread Index: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_mid_spread_index, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_mid_spread_index, range, value)
 
   -- Has Difference Central Spread: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_difference_central_spread, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_difference_central_spread, range, value)
 
   -- Reserved 57: 3 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_57, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_57, range, value)
 end
 
 -- Dissect: Presence Flags Real Time Index Presence Flags
@@ -9626,7 +10197,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_real_time_index_presence_flags, range, display)
+  local element = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_real_time_index_presence_flags, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.bits(range, value, packet, element)
@@ -9635,7 +10206,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags
   return offset + size, value
 end
 
--- Real Time Index
+-- ***********************************************************************
+-- Real Time Index: Message providing real-time index values for instruments
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.real_time_index = {}
 
 -- Size: Real Time Index
@@ -9713,12 +10286,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.real_time_index.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.real_time_index, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.real_time_index, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.real_time_index.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.real_time_index.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9727,7 +10300,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.real_time_index.dissect = function(buffer, of
   end
 end
 
--- News
+-- ***********************************************************************
+-- News: News message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.news = {}
 
 -- Size: News
@@ -9773,12 +10348,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.news.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.news, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.news, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.news.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.news.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9787,7 +10362,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.news.dissect = function(buffer, offset, packe
   end
 end
 
--- Price Ytm Presence
+-- ***********************************************************************
+-- Price Ytm Presence: Bit flags indicating the filling of 'value', 'valueAsk', 'valueBid'
+-- attributes in the price update message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence = {}
 
 -- Size: Price Ytm Presence
@@ -9832,25 +10410,25 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.bits = function(range, value, packet, parent)
 
   -- Value Price Ytm Presence: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_price_ytm_presence, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_price_ytm_presence, range, value)
 
   -- Value Bid Price Ytm Presence: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_bid_price_ytm_presence, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_bid_price_ytm_presence, range, value)
 
   -- Value Ask Price Ytm Presence: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_ask_price_ytm_presence, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.value_ask_price_ytm_presence, range, value)
 
   -- Ytm No Calc: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_no_calc, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_no_calc, range, value)
 
   -- Ytm Bid No Calc: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_bid_no_calc, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_bid_no_calc, range, value)
 
   -- Ytm Ask No Calc: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_ask_no_calc, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.ytm_ask_no_calc, range, value)
 
   -- Reserved 615: 10 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_615, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_615, range, value)
 end
 
 -- Dissect: Price Ytm Presence
@@ -9859,7 +10437,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.display(range, value, packet, parent)
-  local element = parent:add_le(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_ytm_presence, range, display)
+  local element = tree.add_le(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_ytm_presence, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.bits(range, value, packet, element)
@@ -9868,7 +10446,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_ytm_presence.dissect = function(buffer,
   return offset + size, value
 end
 
--- Price Update
+-- ***********************************************************************
+-- Price Update: Message indicating a price or YTM update
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update = {}
 
 -- Size: Price Update
@@ -9914,12 +10494,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_update, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9928,7 +10508,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_update.dissect = function(buffer, offse
   end
 end
 
--- Hybrid Instrument
+-- ***********************************************************************
+-- Hybrid Instrument: SingleInstrumentSummary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.hybrid_instrument = {}
 
 -- Size: Hybrid Instrument
@@ -10026,12 +10608,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.hybrid_instrument.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.hybrid_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.hybrid_instrument, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.hybrid_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.hybrid_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10040,7 +10622,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.hybrid_instrument.dissect = function(buffer, 
   end
 end
 
--- Block Instrument
+-- ***********************************************************************
+-- Block Instrument: SingleInstrumentSummary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.block_instrument = {}
 
 -- Size: Block Instrument
@@ -10138,12 +10722,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.block_instrument.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.block_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.block_instrument, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.block_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.block_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10152,7 +10736,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.block_instrument.dissect = function(buffer, o
   end
 end
 
--- Cross Instrument
+-- ***********************************************************************
+-- Cross Instrument: SingleInstrumentSummary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.cross_instrument = {}
 
 -- Size: Cross Instrument
@@ -10250,12 +10836,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.cross_instrument.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.cross_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.cross_instrument, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.cross_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.cross_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10264,7 +10850,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.cross_instrument.dissect = function(buffer, o
   end
 end
 
--- Clob Instrument
+-- ***********************************************************************
+-- Clob Instrument: SingleInstrumentSummary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.clob_instrument = {}
 
 -- Size: Clob Instrument
@@ -10362,12 +10950,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.clob_instrument.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.clob_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.clob_instrument, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.clob_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.clob_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10376,7 +10964,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.clob_instrument.dissect = function(buffer, of
   end
 end
 
--- Product Summary
+-- ***********************************************************************
+-- Product Summary: Session day product summary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary = {}
 
 -- Size: Product Summary
@@ -10530,12 +11120,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_summary, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_summary, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10544,7 +11134,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_summary.dissect = function(buffer, of
   end
 end
 
--- Instrument Summary
+-- ***********************************************************************
+-- Instrument Summary: Provides brief instrument summary
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_summary = {}
 
 -- Size: Instrument Summary
@@ -10626,12 +11218,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_summary.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_summary, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_summary, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_summary.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_summary.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10640,7 +11232,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_summary.dissect = function(buffer,
   end
 end
 
--- Trade Collars
+-- ***********************************************************************
+-- Trade Collars: New trade price collars
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_collars = {}
 
 -- Size: Trade Collars
@@ -10682,12 +11276,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_collars.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_collars, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade_collars, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_collars.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_collars.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10696,7 +11290,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade_collars.dissect = function(buffer, offs
   end
 end
 
--- Order Collars
+-- ***********************************************************************
+-- Order Collars: New order price collars
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.order_collars = {}
 
 -- Size: Order Collars
@@ -10746,12 +11342,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.order_collars.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_collars, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.order_collars, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_collars.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.order_collars.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10760,7 +11356,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.order_collars.dissect = function(buffer, offs
   end
 end
 
--- Instrument Status Change
+-- ***********************************************************************
+-- Instrument Status Change: Start of a new trading phase
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_status_change = {}
 
 -- Size: Instrument Status Change
@@ -10802,12 +11400,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_status_change.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_status_change, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument_status_change, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_status_change.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_status_change.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10816,7 +11414,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument_status_change.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Public Product Identification
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.public_product_identification = {}
 
 -- Size: Public Product Identification
@@ -10846,12 +11446,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.public_product_identification.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.public_product_identification, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.public_product_identification, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.public_product_identification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.public_product_identification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10860,7 +11460,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.public_product_identification.dissect = funct
   end
 end
 
--- Position Report
+-- ***********************************************************************
+-- Position Report: Report of open positions
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.position_report = {}
 
 -- Size: Position Report
@@ -10898,12 +11500,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.position_report.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.position_report, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.position_report, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.position_report.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.position_report.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10912,7 +11514,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.position_report.dissect = function(buffer, of
   end
 end
 
--- Trade
+-- ***********************************************************************
+-- Trade: Enriched trade report
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade = {}
 
 -- Size: Trade
@@ -11078,12 +11682,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trade.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trade, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trade.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11092,7 +11696,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trade.dissect = function(buffer, offset, pack
   end
 end
 
--- Top Price Level Update
+-- ***********************************************************************
+-- Top Price Level Update: BBO Level 1
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.top_price_level_update = {}
 
 -- Size: Top Price Level Update
@@ -11134,12 +11740,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.top_price_level_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.top_price_level_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.top_price_level_update, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.top_price_level_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.top_price_level_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11148,7 +11754,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.top_price_level_update.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Price Level
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level = {}
 
 -- Size: Price Level
@@ -11194,12 +11802,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_level, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_level, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11208,7 +11816,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level.dissect = function(buffer, offset
   end
 end
 
--- Sell
+-- ***********************************************************************
+-- Sell: PriceLevel table
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.sell = {}
 
 -- Size: Sell
@@ -11226,8 +11836,8 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.sell.fields = function(buffer, offset, packet
 
   -- Implicit Sell Index
   if sell_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sell_index, sell_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sell_index, sell_index)
+    tree.set_generated(iteration)
   end
 
   -- Price Level: Struct of 6 fields
@@ -11240,12 +11850,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.sell.dissect = function(buffer, offset, packet, parent, sell_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sell, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.sell, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.sell.fields(buffer, offset, packet, parent, sell_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.sell.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11254,7 +11864,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.sell.dissect = function(buffer, offset, packe
   end
 end
 
--- Buy
+-- ***********************************************************************
+-- Buy: PriceLevel table
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.buy = {}
 
 -- Size: Buy
@@ -11272,8 +11884,8 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.buy.fields = function(buffer, offset, packet,
 
   -- Implicit Buy Index
   if buy_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.buy_index, buy_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.buy_index, buy_index)
+    tree.set_generated(iteration)
   end
 
   -- Price Level: Struct of 6 fields
@@ -11286,12 +11898,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.buy.dissect = function(buffer, offset, packet, parent, buy_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.buy, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.buy, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.buy.fields(buffer, offset, packet, parent, buy_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.buy.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11300,7 +11912,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.buy.dissect = function(buffer, offset, packet
   end
 end
 
--- Price Level Snapshot
+-- ***********************************************************************
+-- Price Level Snapshot: BBO price levels and volumes
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level_snapshot = {}
 
 -- Size: Price Level Snapshot
@@ -11350,12 +11964,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level_snapshot.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_level_snapshot, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.price_level_snapshot, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level_snapshot.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level_snapshot.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11364,7 +11978,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.price_level_snapshot.dissect = function(buffe
   end
 end
 
--- Auction Update
+-- ***********************************************************************
+-- Auction Update: Updates IMP/IMV and BBO during an auction
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_update = {}
 
 -- Size: Auction Update
@@ -11422,12 +12038,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_update, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11436,7 +12052,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_update.dissect = function(buffer, off
   end
 end
 
--- Auction Summary
+-- ***********************************************************************
+-- Auction Summary: Auction summary, including auction price and quantity
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_summary = {}
 
 -- Size: Auction Summary
@@ -11474,12 +12092,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_summary.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_summary, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.auction_summary, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_summary.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_summary.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11488,7 +12106,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.auction_summary.dissect = function(buffer, of
   end
 end
 
--- Presence Flags Index Portfolio Entry Presence Flags
+-- ***********************************************************************
+-- Presence Flags Index Portfolio Entry Presence Flags: Indicates presence of values within
+-- IndexPortfolioEntry fields
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags = {}
 
 -- Size: Presence Flags Index Portfolio Entry Presence Flags
@@ -11513,10 +12134,10 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.bits = function(range, value, packet, parent)
 
   -- Has Instrument Id: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_instrument_id, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_instrument_id, range, value)
 
   -- Reserved 17 Index Portfolio Entry Presence Flags: 7 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_17_index_portfolio_entry_presence_flags, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_17_index_portfolio_entry_presence_flags, range, value)
 end
 
 -- Dissect: Presence Flags Index Portfolio Entry Presence Flags
@@ -11525,7 +12146,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_portfolio_entry_presence_flags, range, display)
+  local element = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_portfolio_entry_presence_flags, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.bits(range, value, packet, element)
@@ -11534,7 +12155,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence
   return offset + size, value
 end
 
--- Index Portfolio Entry
+-- ***********************************************************************
+-- Index Portfolio Entry: The message contains information about a product providing the index
+-- portfolio
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_portfolio_entry = {}
 
 -- Size: Index Portfolio Entry
@@ -11592,12 +12216,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_portfolio_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_portfolio_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_portfolio_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_portfolio_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_portfolio_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11606,7 +12230,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_portfolio_entry.dissect = function(buff
   end
 end
 
--- Product Identification Public Product Identification
+-- ***********************************************************************
+-- Product Identification Public Product Identification: PublicProductIdentification
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_public_product_identification = {}
 
 -- Size: Product Identification Public Product Identification
@@ -11636,12 +12262,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_public_product_identification.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification_public_product_identification, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.product_identification_public_product_identification, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_public_product_identification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_public_product_identification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11650,7 +12276,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.product_identification_public_product_identif
   end
 end
 
+-- ***********************************************************************
 -- Index Underlying
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying = {}
 
 -- Size: Index Underlying
@@ -11680,12 +12308,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlying, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlying, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11694,7 +12322,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlying.dissect = function(buffer, o
   end
 end
 
--- Items
+-- ***********************************************************************
+-- Items: IndexUnderlying Array
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.items = {}
 
 -- Size: Items
@@ -11712,8 +12342,8 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.items.fields = function(buffer, offset, packe
 
   -- Implicit Items Index
   if items_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.items_index, items_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.items_index, items_index)
+    tree.set_generated(iteration)
   end
 
   -- Index Underlying: Struct of 2 fields
@@ -11726,12 +12356,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.items.dissect = function(buffer, offset, packet, parent, items_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.items, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.items, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.items.fields(buffer, offset, packet, parent, items_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.items.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11740,7 +12370,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.items.dissect = function(buffer, offset, pack
   end
 end
 
+-- ***********************************************************************
 -- Index Underlyings
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlyings = {}
 
 -- Size: Index Underlyings
@@ -11772,12 +12404,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlyings.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlyings, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_underlyings, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlyings.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlyings.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11786,7 +12418,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_underlyings.dissect = function(buffer, 
   end
 end
 
--- Presence Flags Index Params Presence Flags
+-- ***********************************************************************
+-- Presence Flags Index Params Presence Flags: Indicates presence of values within IndexParams
+-- fields
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags = {}
 
 -- Size: Presence Flags Index Params Presence Flags
@@ -11815,13 +12450,13 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.bits = function(range, value, packet, parent)
 
   -- Has Days Since Last Publication: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_days_since_last_publication, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_days_since_last_publication, range, value)
 
   -- Has Number Of Dividends: 1 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_number_of_dividends, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.has_number_of_dividends, range, value)
 
   -- Reserved 27 Index Params Presence Flags: 6 Bit
-  parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_27_index_params_presence_flags, range, value)
+  tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.reserved_27_index_params_presence_flags, range, value)
 end
 
 -- Dissect: Presence Flags Index Params Presence Flags
@@ -11830,7 +12465,7 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.di
   local range = buffer(offset, size)
   local value = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.parse(range)
   local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_params_presence_flags, range, display)
+  local element = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.presence_flags_index_params_presence_flags, range, display)
 
   if show.structs then
     gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.bits(range, value, packet, element)
@@ -11839,7 +12474,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.di
   return offset + size, value
 end
 
--- Index Params
+-- ***********************************************************************
+-- Index Params: The metadata message for the given index
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_params = {}
 
 -- Size: Index Params
@@ -11921,12 +12558,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.index_params.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_params, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.index_params, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_params.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.index_params.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11935,7 +12572,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.index_params.dissect = function(buffer, offse
   end
 end
 
--- Indexation Table Entry
+-- ***********************************************************************
+-- Indexation Table Entry: Message describing an indexation table entry
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry = {}
 
 -- Size: Indexation Table Entry
@@ -11969,12 +12608,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.indexation_table_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11983,7 +12622,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.indexation_table_entry.dissect = function(buf
   end
 end
 
--- Accrued Interest Table Entry
+-- ***********************************************************************
+-- Accrued Interest Table Entry: Message describing an accrued interest table entry
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry = {}
 
 -- Size: Accrued Interest Table Entry
@@ -12017,12 +12658,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.accrued_interest_table_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12031,7 +12672,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.accrued_interest_table_entry.dissect = functi
   end
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: Definition of a financial instrument
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument = {}
 
 -- Size: Instrument
@@ -12297,12 +12940,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.instrument, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12311,7 +12954,10 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.instrument.dissect = function(buffer, offset,
   end
 end
 
--- External Underlying
+-- ***********************************************************************
+-- External Underlying: The message contains a list of underlyings not traded in WATS. It concerns
+-- underlyings for derivatives and structured products
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying = {}
 
 -- Size: External Underlying
@@ -12365,12 +13011,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.external_underlying, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.external_underlying, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12379,7 +13025,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.external_underlying.dissect = function(buffer
   end
 end
 
--- Collar Group
+-- ***********************************************************************
+-- Collar Group: Message defining a collar group
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group = {}
 
 -- Size: Collar Group
@@ -12421,12 +13069,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_group, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12435,7 +13083,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_group.dissect = function(buffer, offse
   end
 end
 
--- Market Structure
+-- ***********************************************************************
+-- Market Structure: Messages defining the Trading Venue’s market structure
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure = {}
 
 -- Size: Market Structure
@@ -12477,12 +13127,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_structure, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.market_structure, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12491,7 +13141,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.market_structure.dissect = function(buffer, o
   end
 end
 
--- Trading Phase Schedule Entry
+-- ***********************************************************************
+-- Trading Phase Schedule Entry: Trading phase definition
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_schedule_entry = {}
 
 -- Size: Trading Phase Schedule Entry
@@ -12561,12 +13213,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_schedule_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_schedule_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.trading_phase_schedule_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_schedule_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_schedule_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12575,7 +13227,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.trading_phase_schedule_entry.dissect = functi
   end
 end
 
--- Collar Table Entry
+-- ***********************************************************************
+-- Collar Table Entry: Collar table definition
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_entry = {}
 
 -- Size: Collar Table Entry
@@ -12633,12 +13287,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.collar_table_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12647,7 +13301,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.collar_table_entry.dissect = function(buffer,
   end
 end
 
--- Tick Table Entry
+-- ***********************************************************************
+-- Tick Table Entry: Tick size definition
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_entry = {}
 
 -- Size: Tick Table Entry
@@ -12681,12 +13337,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.tick_table_entry, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12695,7 +13351,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.tick_table_entry.dissect = function(buffer, o
   end
 end
 
--- Calendar Exception
+-- ***********************************************************************
+-- Calendar Exception: Upcoming calendar day exception
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception = {}
 
 -- Size: Calendar Exception
@@ -12729,12 +13387,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.calendar_exception, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12743,7 +13401,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.calendar_exception.dissect = function(buffer,
   end
 end
 
--- Week Plan
+-- ***********************************************************************
+-- Week Plan: Trading week plan
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.week_plan = {}
 
 -- Size: Week Plan
@@ -12775,12 +13435,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.week_plan.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.week_plan, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.week_plan, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.week_plan.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.week_plan.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12789,7 +13449,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.week_plan.dissect = function(buffer, offset, 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.payload = {}
 
 -- Dispatch: Payload
@@ -12842,7 +13504,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Every market data message opens with the same 42 byte header
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message_header = {}
 
 -- Size: Message Header
@@ -12908,12 +13572,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message_header, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12922,7 +13586,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.message_header.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message = {}
 
 -- Calculate size of: Message
@@ -12963,12 +13629,12 @@ end
 gpw_wse_snapshotbbo_wats_v1_7_6_20.message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.fields.message, buffer(offset, 0))
     local index = gpw_wse_snapshotbbo_wats_v1_7_6_20.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_snapshotbbo_wats_v1_7_6_20.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12977,7 +13643,9 @@ gpw_wse_snapshotbbo_wats_v1_7_6_20.message.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Wats Snapshot and Replay Packet
+
 gpw_wse_snapshotbbo_wats_v1_7_6_20.packet = {}
 
 -- Verify required size of Tcp packet
@@ -13023,7 +13691,7 @@ function omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.dissector(buffer, packet, parent
   packet.cols.protocol = omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_wse_snapshotbbo_wats_v1_7_6_20, buffer(), omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_wse_snapshotbbo_wats_v1_7_6_20, buffer(), omi_gpw_wse_snapshotbbo_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
   return gpw_wse_snapshotbbo_wats_v1_7_6_20.packet.dissect(buffer, packet, protocol)
 end
 

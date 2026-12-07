@@ -227,10 +227,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Moex Spectra FutInfoReplay Simba 5.0.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Auction Id
+
 moex_spectra_futinforeplay_simba_v5_0_0.auction_id = {}
 
 -- Size: Auction Id
@@ -251,12 +267,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.auction_id.dissect = function(buffer, of
   local value = moex_spectra_futinforeplay_simba_v5_0_0.auction_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.auction_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 moex_spectra_futinforeplay_simba_v5_0_0.block_length = {}
 
 -- Size: Block Length
@@ -277,12 +295,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.block_length.dissect = function(buffer, 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.block_length.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cfi Code
+
 moex_spectra_futinforeplay_simba_v5_0_0.cfi_code = {}
 
 -- Size: Cfi Code
@@ -316,12 +336,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.cfi_code.dissect = function(buffer, offs
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.cfi_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Multiplier
+
 moex_spectra_futinforeplay_simba_v5_0_0.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -347,12 +369,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.contract_multiplier.dissect = function(b
   local value = moex_spectra_futinforeplay_simba_v5_0_0.contract_multiplier.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 moex_spectra_futinforeplay_simba_v5_0_0.currency = {}
 
 -- Size: Currency
@@ -386,12 +410,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.currency.dissect = function(buffer, offs
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.currency, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Derivative Contract Multiplier
+
 moex_spectra_futinforeplay_simba_v5_0_0.derivative_contract_multiplier = {}
 
 -- Size: Derivative Contract Multiplier
@@ -417,12 +443,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.derivative_contract_multiplier.dissect =
   local value = moex_spectra_futinforeplay_simba_v5_0_0.derivative_contract_multiplier.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.derivative_contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.derivative_contract_multiplier, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.derivative_contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Event Date
+-- ***********************************************************************
+-- Event Date: Date of event
+
 moex_spectra_futinforeplay_simba_v5_0_0.event_date = {}
 
 -- Size: Event Date
@@ -446,12 +474,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_date.dissect = function(buffer, of
   local value = moex_spectra_futinforeplay_simba_v5_0_0.event_date.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.event_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_date, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Id Close
+
 moex_spectra_futinforeplay_simba_v5_0_0.event_id_close = {}
 
 -- Size: Event Id Close
@@ -472,12 +502,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_id_close.dissect = function(buffer
   local value = moex_spectra_futinforeplay_simba_v5_0_0.event_id_close.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.event_id_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_id_close, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_id_close, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Id Open
+
 moex_spectra_futinforeplay_simba_v5_0_0.event_id_open = {}
 
 -- Size: Event Id Open
@@ -498,12 +530,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_id_open.dissect = function(buffer,
   local value = moex_spectra_futinforeplay_simba_v5_0_0.event_id_open.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.event_id_open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_id_open, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_id_open, range, value, display)
 
   return offset + length, value
 end
 
--- Event Time
+-- ***********************************************************************
+-- Event Time: Time of event
+
 moex_spectra_futinforeplay_simba_v5_0_0.event_time = {}
 
 -- Size: Event Time
@@ -532,7 +566,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_time.dissect = function(buffer, of
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Event Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -547,12 +581,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_time.dissect = function(buffer, of
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: Code to represent the type of event
+
 moex_spectra_futinforeplay_simba_v5_0_0.event_type = {}
 
 -- Size: Event Type
@@ -573,12 +609,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.event_type.dissect = function(buffer, of
   local value = moex_spectra_futinforeplay_simba_v5_0_0.event_type.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Trading Session Id Int 32
+-- ***********************************************************************
+-- Exchange Trading Session Id Int 32: ExchangeTradingSessionID
+
 moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32 = {}
 
 -- Size: Exchange Trading Session Id Int 32
@@ -599,12 +637,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32.disse
   local value = moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.exchange_trading_session_id_int_32, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.exchange_trading_session_id_int_32, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Trading Session Id Int 32 Null Optional
+-- ***********************************************************************
+-- Exchange Trading Session Id Int 32 Null Optional: ExchangeTradingSessionID
+
 moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32_null_optional = {}
 
 -- Size: Exchange Trading Session Id Int 32 Null Optional
@@ -630,12 +670,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32_null_
   local value = moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32_null_optional.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.exchange_trading_session_id_int_32_null_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.exchange_trading_session_id_int_32_null_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.exchange_trading_session_id_int_32_null_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fixed Spot Discount
+
 moex_spectra_futinforeplay_simba_v5_0_0.fixed_spot_discount = {}
 
 -- Size: Fixed Spot Discount
@@ -656,12 +698,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.fixed_spot_discount.dissect = function(b
   local value = moex_spectra_futinforeplay_simba_v5_0_0.fixed_spot_discount.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.fixed_spot_discount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.fixed_spot_discount, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.fixed_spot_discount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Px
+
 moex_spectra_futinforeplay_simba_v5_0_0.high_limit_px = {}
 
 -- Size: High Limit Px
@@ -698,12 +742,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.high_limit_px.dissect = function(buffer,
   local value = moex_spectra_futinforeplay_simba_v5_0_0.high_limit_px.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.high_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.high_limit_px, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.high_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin On Buy
+
 moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_buy = {}
 
 -- Size: Initial Margin On Buy
@@ -740,12 +786,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_buy.dissect = function
   local value = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_buy.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_buy.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_on_buy, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_on_buy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin On Sell
+
 moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_sell = {}
 
 -- Size: Initial Margin On Sell
@@ -782,12 +830,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_sell.dissect = functio
   local value = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_sell.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_on_sell.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_on_sell, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_on_sell, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin Syntetic
+
 moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_syntetic = {}
 
 -- Size: Initial Margin Syntetic
@@ -824,12 +874,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_syntetic.dissect = functi
   local value = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_syntetic.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.initial_margin_syntetic.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_syntetic, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.initial_margin_syntetic, range, value, display)
 
   return offset + length, value
 end
 
--- Instr Attrib Type
+-- ***********************************************************************
+-- Instr Attrib Type: Code to represent the type of instrument attribute
+
 moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_type = {}
 
 -- Size: Instr Attrib Type
@@ -850,12 +902,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_type.dissect = function(buf
   local value = moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_type.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.instr_attrib_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.instr_attrib_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instr Attrib Value
+-- ***********************************************************************
+-- Instr Attrib Value: Attribute value appropriate to tag 87-InstrAttribType
+
 moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_value = {}
 
 -- Size: Instr Attrib Value
@@ -889,12 +943,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_value.dissect = function(bu
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.instr_attrib_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.instr_attrib_value, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.instr_attrib_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Interest Rate 2 Risk Down
+
 moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_down = {}
 
 -- Size: Interest Rate 2 Risk Down
@@ -915,12 +971,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_down.dissect = func
   local value = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_down.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_down.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_2_risk_down, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_2_risk_down, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Interest Rate 2 Risk Up
+
 moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_up = {}
 
 -- Size: Interest Rate 2 Risk Up
@@ -941,12 +999,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_up.dissect = functi
   local value = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_up.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_2_risk_up.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_2_risk_up, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_2_risk_up, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Interest Rate Risk Down
+
 moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_down = {}
 
 -- Size: Interest Rate Risk Down
@@ -967,12 +1027,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_down.dissect = functi
   local value = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_down.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_down.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_risk_down, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_risk_down, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Interest Rate Risk Up
+
 moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_up = {}
 
 -- Size: Interest Rate Risk Up
@@ -993,12 +1055,15 @@ moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_up.dissect = function
   local value = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_up.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.interest_rate_risk_up.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_risk_up, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.interest_rate_risk_up, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multileg
+-- security
+
 moex_spectra_futinforeplay_simba_v5_0_0.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -1019,12 +1084,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.leg_ratio_qty.dissect = function(buffer,
   local value = moex_spectra_futinforeplay_simba_v5_0_0.leg_ratio_qty.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Id
+-- ***********************************************************************
+-- Leg Security Id: Multileg instrument's individual security's SecurityID
+
 moex_spectra_futinforeplay_simba_v5_0_0.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -1045,12 +1112,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.leg_security_id.dissect = function(buffe
   local value = moex_spectra_futinforeplay_simba_v5_0_0.leg_security_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.leg_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Multileg instrument's individual security's Symbol
+
 moex_spectra_futinforeplay_simba_v5_0_0.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1084,12 +1153,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.leg_symbol.dissect = function(buffer, of
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Px
+
 moex_spectra_futinforeplay_simba_v5_0_0.low_limit_px = {}
 
 -- Size: Low Limit Px
@@ -1126,12 +1197,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.low_limit_px.dissect = function(buffer, 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.low_limit_px.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.low_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.low_limit_px, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.low_limit_px, range, value, display)
 
   return offset + length, value
 end
 
--- Market Depth
+-- ***********************************************************************
+-- Market Depth: Order-book depth
+
 moex_spectra_futinforeplay_simba_v5_0_0.market_depth = {}
 
 -- Size: Market Depth
@@ -1157,12 +1230,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.market_depth.dissect = function(buffer, 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.market_depth.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.market_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_depth, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_depth, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 moex_spectra_futinforeplay_simba_v5_0_0.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -1197,12 +1272,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.market_segment_id.dissect = function(buf
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 moex_spectra_futinforeplay_simba_v5_0_0.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1228,12 +1305,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.maturity_date.dissect = function(buffer,
   local value = moex_spectra_futinforeplay_simba_v5_0_0.maturity_date.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.maturity_time = {}
 
 -- Size: Maturity Time
@@ -1259,12 +1338,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.maturity_time.dissect = function(buffer,
   local value = moex_spectra_futinforeplay_simba_v5_0_0.maturity_time.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.maturity_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.maturity_time, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.maturity_time, range, value, display)
 
   return offset + length, value
 end
 
--- Md Book Type
+-- ***********************************************************************
+-- Md Book Type: Order-book type
+
 moex_spectra_futinforeplay_simba_v5_0_0.md_book_type = {}
 
 -- Size: Md Book Type
@@ -1290,12 +1371,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.md_book_type.dissect = function(buffer, 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.md_book_type.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.md_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.md_book_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.md_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Md Feed Type
+-- ***********************************************************************
+-- Md Feed Type: Feed type
+
 moex_spectra_futinforeplay_simba_v5_0_0.md_feed_type = {}
 
 -- Size: Md Feed Type
@@ -1329,12 +1412,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.md_feed_type.dissect = function(buffer, 
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.md_feed_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.md_feed_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.md_feed_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Increment
+
 moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment = {}
 
 -- Size: Min Price Increment
@@ -1371,12 +1456,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment.dissect = function(b
   local value = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Increment Amount
+
 moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount = {}
 
 -- Size: Min Price Increment Amount
@@ -1413,12 +1500,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount.dissect = fun
   local value = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment_amount, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Price Increment Amount Curr
+
 moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount_curr = {}
 
 -- Size: Min Price Increment Amount Curr
@@ -1455,12 +1544,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount_curr.dissect 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount_curr.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.min_price_increment_amount_curr.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment_amount_curr, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.min_price_increment_amount_curr, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 moex_spectra_futinforeplay_simba_v5_0_0.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -1481,12 +1572,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.msg_seq_num.dissect = function(buffer, o
   local value = moex_spectra_futinforeplay_simba_v5_0_0.msg_seq_num.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Size
+
 moex_spectra_futinforeplay_simba_v5_0_0.msg_size = {}
 
 -- Size: Msg Size
@@ -1507,12 +1600,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.msg_size.dissect = function(buffer, offs
   local value = moex_spectra_futinforeplay_simba_v5_0_0.msg_size.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_size, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Negative Prices
+
 moex_spectra_futinforeplay_simba_v5_0_0.negative_prices = {}
 
 -- Size: Negative Prices
@@ -1538,12 +1633,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.negative_prices.dissect = function(buffe
   local value = moex_spectra_futinforeplay_simba_v5_0_0.negative_prices.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.negative_prices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.negative_prices, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.negative_prices, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Seq No
+
 moex_spectra_futinforeplay_simba_v5_0_0.new_seq_no = {}
 
 -- Size: New Seq No
@@ -1564,12 +1661,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.new_seq_no.dissect = function(buffer, of
   local value = moex_spectra_futinforeplay_simba_v5_0_0.new_seq_no.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Num In Group uint 8
+-- ***********************************************************************
+-- Num In Group uint 8: numInGroup
+
 moex_spectra_futinforeplay_simba_v5_0_0.num_in_group_uint_8 = {}
 
 -- Size: Num In Group uint 8
@@ -1590,12 +1689,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.num_in_group_uint_8.dissect = function(b
   local value = moex_spectra_futinforeplay_simba_v5_0_0.num_in_group_uint_8.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.num_in_group_uint_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.num_in_group_uint_8, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.num_in_group_uint_8, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Projected Spot Discount
+
 moex_spectra_futinforeplay_simba_v5_0_0.projected_spot_discount = {}
 
 -- Size: Projected Spot Discount
@@ -1616,12 +1717,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.projected_spot_discount.dissect = functi
   local value = moex_spectra_futinforeplay_simba_v5_0_0.projected_spot_discount.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.projected_spot_discount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.projected_spot_discount, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.projected_spot_discount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quotation List Data
+
 moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_data = {}
 
 -- Display: Quotation List Data
@@ -1635,12 +1738,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_data.dissect = function(b
   local value = range:string()
   local display = moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list_data, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Quotation List Length
+
 moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_length = {}
 
 -- Size: Quotation List Length
@@ -1661,12 +1766,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_length.dissect = function
   local value = moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_length.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.quotation_list_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Free Rate
+
 moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate = {}
 
 -- Size: Risk Free Rate
@@ -1687,12 +1794,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate.dissect = function(buffer
   local value = moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.risk_free_rate, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.risk_free_rate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Risk Free Rate 2
+
 moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate_2 = {}
 
 -- Size: Risk Free Rate 2
@@ -1713,12 +1822,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate_2.dissect = function(buff
   local value = moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate_2.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.risk_free_rate_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.risk_free_rate_2, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.risk_free_rate_2, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message schema identifier
+
 moex_spectra_futinforeplay_simba_v5_0_0.schema_id = {}
 
 -- Size: Schema Id
@@ -1743,12 +1854,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.schema_id.dissect = function(buffer, off
   local value = moex_spectra_futinforeplay_simba_v5_0_0.schema_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Alt Id
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id = {}
 
 -- Size: Security Alt Id
@@ -1782,12 +1895,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id.dissect = function(buffe
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_alt_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_alt_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Alt Id Source
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id_source = {}
 
 -- Size: Security Alt Id Source
@@ -1825,12 +1940,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id_source.dissect = functio
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_alt_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_alt_id_source, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_alt_id_source, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Desc Data
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_desc_data = {}
 
 -- Display: Security Desc Data
@@ -1844,12 +1961,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_desc_data.dissect = function(bu
   local value = range:string(ENC_UTF_8)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_desc_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc_data, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Security Desc Length
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_desc_length = {}
 
 -- Size: Security Desc Length
@@ -1870,12 +1989,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_desc_length.dissect = function(
   local value = moex_spectra_futinforeplay_simba_v5_0_0.security_desc_length.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_desc_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_id = {}
 
 -- Size: Security Id
@@ -1896,12 +2017,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_id.dissect = function(buffer, o
   local value = moex_spectra_futinforeplay_simba_v5_0_0.security_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Status
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -1936,12 +2059,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_trading_status.dissect = functi
   local value = moex_spectra_futinforeplay_simba_v5_0_0.security_trading_status.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_type = {}
 
 -- Size: Security Type
@@ -1975,12 +2100,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_type.dissect = function(buffer,
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_type, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.sending_time = {}
 
 -- Size: Sending Time
@@ -2001,12 +2128,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.sending_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Currency
+
 moex_spectra_futinforeplay_simba_v5_0_0.settl_currency = {}
 
 -- Size: Settl Currency
@@ -2040,12 +2169,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.settl_currency.dissect = function(buffer
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.settl_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_currency, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Price
+
 moex_spectra_futinforeplay_simba_v5_0_0.settl_price = {}
 
 -- Size: Settl Price
@@ -2082,12 +2213,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.settl_price.dissect = function(buffer, o
   local value = moex_spectra_futinforeplay_simba_v5_0_0.settl_price.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.settl_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_price, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settl Price Open
+
 moex_spectra_futinforeplay_simba_v5_0_0.settl_price_open = {}
 
 -- Size: Settl Price Open
@@ -2124,12 +2257,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.settl_price_open.dissect = function(buff
   local value = moex_spectra_futinforeplay_simba_v5_0_0.settl_price_open.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.settl_price_open.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_price_open, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.settl_price_open, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 moex_spectra_futinforeplay_simba_v5_0_0.strike_price = {}
 
 -- Size: Strike Price
@@ -2166,12 +2301,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.strike_price.dissect = function(buffer, 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.strike_price.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 moex_spectra_futinforeplay_simba_v5_0_0.symbol = {}
 
 -- Size: Symbol
@@ -2205,12 +2342,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.symbol.dissect = function(buffer, offset
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message template identifier
+
 moex_spectra_futinforeplay_simba_v5_0_0.template_id = {}
 
 -- Size: Template Id
@@ -2251,12 +2390,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.template_id.dissect = function(buffer, o
   local value = moex_spectra_futinforeplay_simba_v5_0_0.template_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Theor Price
+
 moex_spectra_futinforeplay_simba_v5_0_0.theor_price = {}
 
 -- Size: Theor Price
@@ -2293,12 +2434,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.theor_price.dissect = function(buffer, o
   local value = moex_spectra_futinforeplay_simba_v5_0_0.theor_price.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.theor_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.theor_price, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.theor_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Theor Price Limit
+
 moex_spectra_futinforeplay_simba_v5_0_0.theor_price_limit = {}
 
 -- Size: Theor Price Limit
@@ -2335,12 +2478,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.theor_price_limit.dissect = function(buf
   local value = moex_spectra_futinforeplay_simba_v5_0_0.theor_price_limit.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.theor_price_limit.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.theor_price_limit, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.theor_price_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tot Num Reports
+
 moex_spectra_futinforeplay_simba_v5_0_0.tot_num_reports = {}
 
 -- Size: Tot Num Reports
@@ -2361,12 +2506,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.tot_num_reports.dissect = function(buffe
   local value = moex_spectra_futinforeplay_simba_v5_0_0.tot_num_reports.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.tot_num_reports.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.tot_num_reports, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.tot_num_reports, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Close Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time = {}
 
 -- Size: Trad Ses Close Time
@@ -2395,7 +2542,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time.dissect = function(b
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Close Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2410,12 +2557,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time.dissect = function(b
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Close Time From
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_from = {}
 
 -- Size: Trad Ses Close Time From
@@ -2444,7 +2593,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_from.dissect = funct
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Close Time From: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2459,12 +2608,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_from.dissect = funct
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Close Time Till
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_till = {}
 
 -- Size: Trad Ses Close Time Till
@@ -2493,7 +2644,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_till.dissect = funct
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Close Time Till: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2508,12 +2659,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_close_time_till.dissect = funct
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Event
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_event = {}
 
 -- Size: Trad Ses Event
@@ -2540,12 +2693,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_event.dissect = function(buffer
   local value = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_event.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_event, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Interm Clearing End Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_end_time = {}
 
 -- Size: Trad Ses Interm Clearing End Time
@@ -2571,12 +2726,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_end_time.dissec
   local value = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_end_time.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_interm_clearing_end_time, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_interm_clearing_end_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Interm Clearing Start Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_start_time = {}
 
 -- Size: Trad Ses Interm Clearing Start Time
@@ -2602,12 +2759,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_start_time.diss
   local value = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_start_time.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_interm_clearing_start_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_interm_clearing_start_time, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_interm_clearing_start_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Open Time
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_open_time = {}
 
 -- Size: Trad Ses Open Time
@@ -2636,7 +2795,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_open_time.dissect = function(bu
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Open Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -2651,12 +2810,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_open_time.dissect = function(bu
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Status
+
 moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -2684,12 +2845,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_status.dissect = function(buffe
   local value = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_status.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 moex_spectra_futinforeplay_simba_v5_0_0.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2716,12 +2879,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.trading_session_id.dissect = function(bu
   local value = moex_spectra_futinforeplay_simba_v5_0_0.trading_session_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Board
+-- ***********************************************************************
+-- Underlying Board: Underlying board code
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_board = {}
 
 -- Size: Underlying Board
@@ -2755,12 +2920,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_board.dissect = function(buff
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_board.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_board, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_board, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Currency
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_currency = {}
 
 -- Size: Underlying Currency
@@ -2794,12 +2961,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_currency.dissect = function(b
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_currency, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Future Id
+-- ***********************************************************************
+-- Underlying Future Id: ID of the base futures instrument, applicable to options only
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_future_id = {}
 
 -- Size: Underlying Future Id
@@ -2825,12 +2994,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_future_id.dissect = function(
   local value = moex_spectra_futinforeplay_simba_v5_0_0.underlying_future_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_future_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_future_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_future_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Qty
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_qty = {}
 
 -- Size: Underlying Qty
@@ -2867,12 +3038,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_qty.dissect = function(buffer
   local value = moex_spectra_futinforeplay_simba_v5_0_0.underlying_qty.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Security Id
+-- ***********************************************************************
+-- Underlying Security Id: Futures instrument ID
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_security_id = {}
 
 -- Size: Underlying Security Id
@@ -2898,12 +3071,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_security_id.dissect = functio
   local value = moex_spectra_futinforeplay_simba_v5_0_0.underlying_security_id.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying asset code
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2937,12 +3112,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol.dissect = function(buf
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Text Data
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_data = {}
 
 -- Display: Underlying Symbol Text Data
@@ -2956,12 +3133,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_data.dissect = fu
   local value = range:string()
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_data.display(value, packet, parent, size)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text_data, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Text Length
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_length = {}
 
 -- Size: Underlying Symbol Text Length
@@ -2982,12 +3161,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_length.dissect = 
   local value = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_length.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Valuation Method
+
 moex_spectra_futinforeplay_simba_v5_0_0.valuation_method = {}
 
 -- Size: Valuation Method
@@ -3021,12 +3202,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.valuation_method.dissect = function(buff
 
   local display = moex_spectra_futinforeplay_simba_v5_0_0.valuation_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.valuation_method, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.valuation_method, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message schema version
+
 moex_spectra_futinforeplay_simba_v5_0_0.version = {}
 
 -- Size: Version
@@ -3051,12 +3234,14 @@ moex_spectra_futinforeplay_simba_v5_0_0.version.dissect = function(buffer, offse
   local value = moex_spectra_futinforeplay_simba_v5_0_0.version.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.version, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Volatility
+
 moex_spectra_futinforeplay_simba_v5_0_0.volatility = {}
 
 -- Size: Volatility
@@ -3093,7 +3278,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.volatility.dissect = function(buffer, of
   local value = moex_spectra_futinforeplay_simba_v5_0_0.volatility.translate(raw)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.volatility.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.volatility, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.volatility, range, value, display)
 
   return offset + length, value
 end
@@ -3103,7 +3288,9 @@ end
 -- Dissect Moex Spectra FutInfoReplay Simba 5.0.0
 -----------------------------------------------------------------------
 
--- Underlying Symbol Text
+-- ***********************************************************************
+-- Underlying Symbol Text: UnderlyingSymbolText data struct
+
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text = {}
 
 -- Calculate size of: Underlying Symbol Text
@@ -3160,12 +3347,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.underlying_symbol_text, buffer(offset, 0))
     local index, value = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3174,7 +3361,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.underlying_symbol_text.dissect = functio
   end
 end
 
--- Discrete Auction Message No Underlyings Group
+-- ***********************************************************************
+-- Discrete Auction Message No Underlyings Group: NoUnderlyings
+
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_group = {}
 
 -- Calculate size of: Discrete Auction Message No Underlyings Group
@@ -3197,8 +3386,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_
 
   -- Implicit Discrete Auction Message No Underlyings Group Index
   if discrete_auction_message_no_underlyings_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_group_index, discrete_auction_message_no_underlyings_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_group_index, discrete_auction_message_no_underlyings_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Underlying Symbol Text: Struct of 2 fields
@@ -3211,12 +3400,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_group.dissect = function(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_group.fields(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3225,7 +3414,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_
   end
 end
 
+-- ***********************************************************************
 -- Group Size
+
 moex_spectra_futinforeplay_simba_v5_0_0.group_size = {}
 
 -- Size: Group Size
@@ -3255,12 +3446,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.group_size, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3269,7 +3460,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.group_size.dissect = function(buffer, of
   end
 end
 
--- Discrete Auction Message No Underlyings Groups
+-- ***********************************************************************
+-- Discrete Auction Message No Underlyings Groups: NoUnderlyings Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_groups = {}
 
 -- Calculate size of: Discrete Auction Message No Underlyings Groups
@@ -3313,12 +3506,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message_no_underlyings_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3327,7 +3520,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message_no_underlyings_
   end
 end
 
+-- ***********************************************************************
 -- Discrete Auction Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message = {}
 
 -- Calculate size of: Discrete Auction Message
@@ -3393,12 +3588,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.discrete_auction_message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3407,7 +3602,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.discrete_auction_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Trading Session Status Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -3465,12 +3662,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.trading_session_status_message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3479,7 +3676,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.trading_session_status_message.dissect =
   end
 end
 
--- Quotation List
+-- ***********************************************************************
+-- Quotation List: QuotationList data struct
+
 moex_spectra_futinforeplay_simba_v5_0_0.quotation_list = {}
 
 -- Calculate size of: Quotation List
@@ -3536,12 +3735,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.quotation_list.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.quotation_list, buffer(offset, 0))
     local index, value = moex_spectra_futinforeplay_simba_v5_0_0.quotation_list.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.quotation_list.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3550,7 +3749,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.quotation_list.dissect = function(buffer
   end
 end
 
--- Security Desc
+-- ***********************************************************************
+-- Security Desc: SecurityDesc data struct
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_desc = {}
 
 -- Calculate size of: Security Desc
@@ -3607,12 +3808,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_desc.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_desc, buffer(offset, 0))
     local index, value = moex_spectra_futinforeplay_simba_v5_0_0.security_desc.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_desc.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3621,7 +3822,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_desc.dissect = function(buffer,
   end
 end
 
--- Security Definition Message No Events Group
+-- ***********************************************************************
+-- Security Definition Message No Events Group: NoEvents
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_group = {}
 
 -- Size: Security Definition Message No Events Group
@@ -3641,8 +3844,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_gr
 
   -- Implicit Security Definition Message No Events Group Index
   if security_definition_message_no_events_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_group_index, security_definition_message_no_events_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_group_index, security_definition_message_no_events_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Event Type: Int32
@@ -3661,12 +3864,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_group.fields(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3675,7 +3878,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_gr
   end
 end
 
--- Security Definition Message No Events Groups
+-- ***********************************************************************
+-- Security Definition Message No Events Groups: NoEvents Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_groups = {}
 
 -- Calculate size of: Security Definition Message No Events Groups
@@ -3718,12 +3923,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_events_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3732,7 +3937,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_events_gr
   end
 end
 
--- Security Definition Message No Instr Attrib Group
+-- ***********************************************************************
+-- Security Definition Message No Instr Attrib Group: NoInstrAttrib
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_group = {}
 
 -- Size: Security Definition Message No Instr Attrib Group
@@ -3751,8 +3958,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_att
 
   -- Implicit Security Definition Message No Instr Attrib Group Index
   if security_definition_message_no_instr_attrib_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_group_index, security_definition_message_no_instr_attrib_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_group_index, security_definition_message_no_instr_attrib_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Instr Attrib Type: Int32
@@ -3768,12 +3975,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_group.fields(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3782,7 +3989,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_att
   end
 end
 
--- Security Definition Message No Instr Attrib Groups
+-- ***********************************************************************
+-- Security Definition Message No Instr Attrib Groups: NoInstrAttrib Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_groups = {}
 
 -- Calculate size of: Security Definition Message No Instr Attrib Groups
@@ -3825,12 +4034,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_instr_attrib_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_attrib_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3839,7 +4048,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_instr_att
   end
 end
 
--- Security Definition Message No Legs Group
+-- ***********************************************************************
+-- Security Definition Message No Legs Group: NoLegs
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_group = {}
 
 -- Size: Security Definition Message No Legs Group
@@ -3859,8 +4070,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_grou
 
   -- Implicit Security Definition Message No Legs Group Index
   if security_definition_message_no_legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_group_index, security_definition_message_no_legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_group_index, security_definition_message_no_legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol: String25
@@ -3879,12 +4090,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3893,7 +4104,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_grou
   end
 end
 
--- Security Definition Message No Legs Groups
+-- ***********************************************************************
+-- Security Definition Message No Legs Groups: NoLegs Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_groups = {}
 
 -- Calculate size of: Security Definition Message No Legs Groups
@@ -3936,12 +4149,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_legs_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3950,7 +4163,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_legs_grou
   end
 end
 
--- Security Definition Message No Underlyings Group
+-- ***********************************************************************
+-- Security Definition Message No Underlyings Group: NoUnderlyings
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_group = {}
 
 -- Size: Security Definition Message No Underlyings Group
@@ -3971,8 +4186,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyin
 
   -- Implicit Security Definition Message No Underlyings Group Index
   if security_definition_message_no_underlyings_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_group_index, security_definition_message_no_underlyings_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_group_index, security_definition_message_no_underlyings_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Underlying Symbol: String25
@@ -3994,12 +4209,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_group.fields(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4008,7 +4223,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyin
   end
 end
 
--- Security Definition Message No Underlyings Groups
+-- ***********************************************************************
+-- Security Definition Message No Underlyings Groups: NoUnderlyings Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_groups = {}
 
 -- Calculate size of: Security Definition Message No Underlyings Groups
@@ -4051,12 +4268,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_underlyings_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyings_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4065,7 +4282,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_underlyin
   end
 end
 
--- Security Definition Message No Md Feed Types Group
+-- ***********************************************************************
+-- Security Definition Message No Md Feed Types Group: NoMDFeedTypes
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_group = {}
 
 -- Size: Security Definition Message No Md Feed Types Group
@@ -4085,8 +4304,8 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_t
 
   -- Implicit Security Definition Message No Md Feed Types Group Index
   if security_definition_message_no_md_feed_types_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_group_index, security_definition_message_no_md_feed_types_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_group_index, security_definition_message_no_md_feed_types_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Feed Type: String25
@@ -4105,12 +4324,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_group, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_group.fields(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4119,7 +4338,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_t
   end
 end
 
--- Security Definition Message No Md Feed Types Groups
+-- ***********************************************************************
+-- Security Definition Message No Md Feed Types Groups: NoMDFeedTypes Block
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_groups = {}
 
 -- Calculate size of: Security Definition Message No Md Feed Types Groups
@@ -4162,12 +4383,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message_no_md_feed_types_groups, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_types_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4176,7 +4397,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message_no_md_feed_t
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: FlagsSet bit set
+
 moex_spectra_futinforeplay_simba_v5_0_0.flags = {}
 
 -- Size: Flags
@@ -4225,37 +4448,37 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.flags.bits = function(range, value, packet, parent)
 
   -- Evening Or Morning Session: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.evening_or_morning_session, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.evening_or_morning_session, range, value)
 
   -- Unused Bits 2 To 4: 3 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bits_2_to_4, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bits_2_to_4, range, value)
 
   -- Anonymous Trading: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.anonymous_trading, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.anonymous_trading, range, value)
 
   -- Private Trading: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.private_trading, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.private_trading, range, value)
 
   -- Day Session: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.day_session, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.day_session, range, value)
 
   -- Unused Bit 8: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bit_8, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bit_8, range, value)
 
   -- Multi Leg: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.multi_leg, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.multi_leg, range, value)
 
   -- Unused Bits 10 To 18: 9 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bits_10_to_18, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.unused_bits_10_to_18, range, value)
 
   -- Collateral: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.collateral, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.collateral, range, value)
 
   -- Intraday Exercise: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.intraday_exercise, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.intraday_exercise, range, value)
 
   -- Reserved 21 To 64: 44 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.reserved_21_to_64, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.reserved_21_to_64, range, value)
 end
 
 -- Dissect: Flags
@@ -4264,7 +4487,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.flags.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = moex_spectra_futinforeplay_simba_v5_0_0.flags.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.flags, range, display)
 
   if show.structs then
     moex_spectra_futinforeplay_simba_v5_0_0.flags.bits(range, value, packet, element)
@@ -4273,7 +4496,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Security Definition Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message = {}
 
 -- Calculate size of: Security Definition Message
@@ -4554,12 +4779,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.security_definition_message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4568,7 +4793,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.security_definition_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Sequence Reset Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -4594,12 +4821,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.sequence_reset_message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4608,7 +4835,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.sequence_reset_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -4625,7 +4854,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.heartbeat_message.dissect = function(buf
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 moex_spectra_futinforeplay_simba_v5_0_0.payload = {}
 
 -- Dispatch: Payload
@@ -4647,7 +4878,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Root block length, message template id, message schema id and schema version
+
 moex_spectra_futinforeplay_simba_v5_0_0.sbe_header = {}
 
 -- Size: Sbe Header
@@ -4685,12 +4918,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.sbe_header, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4699,7 +4932,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.sbe_header.dissect = function(buffer, of
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Moex Simba Market Data Message
+
 moex_spectra_futinforeplay_simba_v5_0_0.message = {}
 
 -- Calculate size of: Message
@@ -4741,12 +4976,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4755,7 +4990,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.message.dissect = function(buffer, offse
   end
 end
 
--- Msg Flags
+-- ***********************************************************************
+-- Msg Flags: MsgFlagsSet bit set
+
 moex_spectra_futinforeplay_simba_v5_0_0.msg_flags = {}
 
 -- Size: Msg Flags
@@ -4796,22 +5033,22 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.bits = function(range, value, packet, parent)
 
   -- Last Fragment: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.last_fragment, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.last_fragment, range, value)
 
   -- Start Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.start_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.start_of_snapshot, range, value)
 
   -- End Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.end_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.end_of_snapshot, range, value)
 
   -- Incremental Packet: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.incremental_packet, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.incremental_packet, range, value)
 
   -- Poss Dup Flag: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.poss_dup_flag, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.poss_dup_flag, range, value)
 
   -- Reserved 6 To 16: 11 Bit
-  parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.reserved_6_to_16, range, value)
+  tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.reserved_6_to_16, range, value)
 end
 
 -- Dissect: Msg Flags
@@ -4820,7 +5057,7 @@ moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.dissect = function(buffer, off
   local range = buffer(offset, size)
   local value = moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.parse(range)
   local display = moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.msg_flags, range, display)
 
   if show.structs then
     moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.bits(range, value, packet, element)
@@ -4829,7 +5066,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.msg_flags.dissect = function(buffer, off
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: MarketDataDummyMessage
+
 moex_spectra_futinforeplay_simba_v5_0_0.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -4867,12 +5106,12 @@ end
 moex_spectra_futinforeplay_simba_v5_0_0.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v5_0_0.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinforeplay_simba_v5_0_0.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4881,7 +5120,9 @@ moex_spectra_futinforeplay_simba_v5_0_0.market_data_packet_header.dissect = func
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Moex Simba Snapshot Packet
+
 moex_spectra_futinforeplay_simba_v5_0_0.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -4930,7 +5171,7 @@ function omi_moex_spectra_futinforeplay_simba_v5_0_0.dissector(buffer, packet, p
   packet.cols.protocol = omi_moex_spectra_futinforeplay_simba_v5_0_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_spectra_futinforeplay_simba_v5_0_0, buffer(), omi_moex_spectra_futinforeplay_simba_v5_0_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v5_0_0, buffer(), omi_moex_spectra_futinforeplay_simba_v5_0_0.description, "("..buffer:len().." Bytes)")
   return moex_spectra_futinforeplay_simba_v5_0_0.udp_packet.dissect(buffer, packet, protocol)
 end
 

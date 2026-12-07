@@ -519,6 +519,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -692,7 +706,9 @@ end
 -- Nse NseCm OrderEntry NnfDirect 6.6 Fields
 -----------------------------------------------------------------------
 
--- Account Num
+-- ***********************************************************************
+-- Account Num: This field contains the Account Number or Client code
+
 nse_nsecm_orderentry_nnfdirect_v6_6.account_num = {}
 
 -- Size: Account Num
@@ -710,12 +726,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.account_num.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.account_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.account_num, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.account_num, range, value, display)
 
   return offset + length, value
 end
 
--- Account Number
+-- ***********************************************************************
+-- Account Number: If the order is entered on behalf of a trader, the trader account number should
+-- be specified in this field
+
 nse_nsecm_orderentry_nnfdirect_v6_6.account_number = {}
 
 -- Size: Account Number
@@ -733,12 +752,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.account_number.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.account_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.account_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.account_number, range, value, display)
 
   return offset + length, value
 end
 
--- Action Code
+-- ***********************************************************************
+-- Action Code: This field contains the action code to indicate the action taken
+
 nse_nsecm_orderentry_nnfdirect_v6_6.action_code = {}
 
 -- Size: Action Code
@@ -756,12 +777,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.action_code.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.action_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.action_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.action_code, range, value, display)
 
   return offset + length, value
 end
 
--- Activity Time
+-- ***********************************************************************
+-- Activity Time: This field contains the time when the activity took place
+
 nse_nsecm_orderentry_nnfdirect_v6_6.activity_time = {}
 
 -- Size: Activity Time
@@ -785,18 +808,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.activity_time.dissect = function(buffer, off
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Activity Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Activity Type
+-- ***********************************************************************
+-- Activity Type: This field contains the activity type
+
 nse_nsecm_orderentry_nnfdirect_v6_6.activity_type = {}
 
 -- Size: Activity Type
@@ -825,12 +850,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.activity_type.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.activity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.activity_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.activity_type, range, value, display)
 
   return offset + length, value
 end
 
--- Algo Id
+-- ***********************************************************************
+-- Algo Id: For Algo order this field shall contain the Algo ID issued by the exchange
+
 nse_nsecm_orderentry_nnfdirect_v6_6.algo_id = {}
 
 -- Size: Algo Id
@@ -851,12 +878,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.algo_id.dissect = function(buffer, offset, p
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.algo_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.algo_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.algo_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.algo_id, range, value, display)
 
   return offset + length, value
 end
 
--- Alpha Char
+-- ***********************************************************************
+-- Alpha Char: First two characters of Symbol when the message carries one
+
 nse_nsecm_orderentry_nnfdirect_v6_6.alpha_char = {}
 
 -- Size: Alpha Char
@@ -879,12 +908,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.alpha_char.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.alpha_char.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.alpha_char, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.alpha_char, range, value, display)
 
   return offset + length, value
 end
 
--- Auctioin Price
+-- ***********************************************************************
+-- Auctioin Price: Price at which the auction matched, in paise, which the document spells
+-- AuctioinPrice
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auctioin_price = {}
 
 -- Size: Auctioin Price
@@ -911,12 +943,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auctioin_price.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auctioin_price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auctioin_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auctioin_price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auctioin_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction
+-- ***********************************************************************
+-- Auction: Market ATO output, set if Market order, value of order price returned is ‘0’
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction = {}
 
 -- Size: Auction
@@ -937,12 +971,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction.dissect = function(buffer, offset, p
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Market Status
+-- ***********************************************************************
+-- Auction Market Status: This field should contain the latest Auction Market status available at
+-- TWS
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_market_status = {}
 
 -- Size: Auction Market Status
@@ -963,12 +1000,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_market_status.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction No
+-- ***********************************************************************
+-- Auction No: This field should contain the auction number
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_no = {}
 
 -- Size: Auction No
@@ -989,12 +1028,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_no.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction_no.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_no, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_no, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Number
+-- ***********************************************************************
+-- Auction Number: Auction number is available when initiation of auction is broadcast (Auction
+-- Status Change Broadcast)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_number = {}
 
 -- Size: Auction Number
@@ -1015,12 +1057,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_number.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Quantity
+-- ***********************************************************************
+-- Auction Quantity: Quantity the auction matched
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_quantity = {}
 
 -- Size: Auction Quantity
@@ -1041,12 +1085,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_quantity.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction_quantity.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Status of the auction
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_status = {}
 
 -- Size: Auction Status
@@ -1077,12 +1123,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_status.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.auction_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Best Buy Price
+-- ***********************************************************************
+-- Best Buy Price: Best buy price in the auction, in paise
+
 nse_nsecm_orderentry_nnfdirect_v6_6.best_buy_price = {}
 
 -- Size: Best Buy Price
@@ -1109,12 +1157,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.best_buy_price.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.best_buy_price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.best_buy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.best_buy_price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.best_buy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Sell Price
+-- ***********************************************************************
+-- Best Sell Price: Best sell price in the auction, in paise
+
 nse_nsecm_orderentry_nnfdirect_v6_6.best_sell_price = {}
 
 -- Size: Best Sell Price
@@ -1141,12 +1191,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.best_sell_price.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.best_sell_price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.best_sell_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.best_sell_price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.best_sell_price, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot Quantity
+-- ***********************************************************************
+-- Board Lot Quantity: This field contains the board lot quantity
+
 nse_nsecm_orderentry_nnfdirect_v6_6.board_lot_quantity = {}
 
 -- Size: Board Lot Quantity
@@ -1167,12 +1219,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.board_lot_quantity.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.board_lot_quantity.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.board_lot_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.board_lot_quantity, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.board_lot_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Book Closure End Date
+-- ***********************************************************************
+-- Book Closure End Date: This field contains the date when the record books in the company for
+-- shareholder names ends
+
 nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_end_date = {}
 
 -- Size: Book Closure End Date
@@ -1196,18 +1251,21 @@ nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_end_date.dissect = function(buf
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Book Closure End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Book Closure Start Date
+-- ***********************************************************************
+-- Book Closure Start Date: This field contains the date when the record books in the company for
+-- shareholder names starts
+
 nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_start_date = {}
 
 -- Size: Book Closure Start Date
@@ -1231,18 +1289,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_start_date.dissect = function(b
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Book Closure Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Book Type
+-- ***********************************************************************
+-- Book Type: This field should contain the type of order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.book_type = {}
 
 -- Size: Book Type
@@ -1274,12 +1334,17 @@ nse_nsecm_orderentry_nnfdirect_v6_6.book_type.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.book_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Box Id
+-- ***********************************************************************
+-- Box Id: Exchange provided Box ID to be used for this connection 165
+-- SECURE_BOX_REGISTRATION_RESPONSE Exchange provided Box ID to be used for this connection 166
+-- Exchange provided Box ID used for this connection Exchange provided Box ID used for this
+-- connection 170
+
 nse_nsecm_orderentry_nnfdirect_v6_6.box_id = {}
 
 -- Size: Box Id
@@ -1300,12 +1365,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.box_id.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.box_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.box_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_id, range, value, display)
 
   return offset + length, value
 end
 
--- Branch
+-- ***********************************************************************
+-- Branch: This field should contain the branch number for which limit to be set This field should
+-- contain the branch number of user for which limit to be set 7
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch = {}
 
 -- Size: Branch
@@ -1326,12 +1394,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.branch.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch, range, value, display)
 
   return offset + length, value
 end
 
--- Branch Buy Value Limit
+-- ***********************************************************************
+-- Branch Buy Value Limit: Buy value limit set for the branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_buy_value_limit = {}
 
 -- Size: Branch Buy Value Limit
@@ -1352,12 +1422,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_buy_value_limit.dissect = function(bu
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.branch_buy_value_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_buy_value_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_buy_value_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_buy_value_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Branch Id
+-- ***********************************************************************
+-- Branch Id: This field should contain the Branch ID to which the broker belongs
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_id = {}
 
 -- Size: Branch Id
@@ -1378,12 +1450,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_id.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.branch_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_id, range, value, display)
 
   return offset + length, value
 end
 
--- Branch Sell Value Limit
+-- ***********************************************************************
+-- Branch Sell Value Limit: Sell value limit set for the branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_sell_value_limit = {}
 
 -- Size: Branch Sell Value Limit
@@ -1404,12 +1478,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_sell_value_limit.dissect = function(b
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.branch_sell_value_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_sell_value_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_sell_value_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_sell_value_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Id
+-- ***********************************************************************
+-- Broker Id: This field should contain the trading member ID
+
 nse_nsecm_orderentry_nnfdirect_v6_6.broker_id = {}
 
 -- Size: Broker Id
@@ -1437,12 +1513,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.broker_id.dissect = function(buffer, offset,
     display = "Broker Id: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Name
+-- ***********************************************************************
+-- Broker Name: This field should be set to blank This field contains the broker’s name (trading
+-- member name)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.broker_name = {}
 
 -- Size: Broker Name
@@ -1470,12 +1549,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.broker_name.dissect = function(buffer, offse
     display = "Broker Name: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_name, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_name, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Status
+-- ***********************************************************************
+-- Broker Status: This field should be set to blank
+
 nse_nsecm_orderentry_nnfdirect_v6_6.broker_status = {}
 
 -- Size: Broker Status
@@ -1511,12 +1592,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.broker_status.dissect = function(buffer, off
     display = "Broker Status: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_status, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Account Number
+-- ***********************************************************************
+-- Buy Account Number: This field should contain the Account Number of the trade on Buy side
+
 nse_nsecm_orderentry_nnfdirect_v6_6.buy_account_number = {}
 
 -- Size: Buy Account Number
@@ -1534,12 +1617,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.buy_account_number.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.buy_account_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_account_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_account_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Buy Broker Id
+
 nse_nsecm_orderentry_nnfdirect_v6_6.buy_broker_id = {}
 
 -- Size: Buy Broker Id
@@ -1557,12 +1642,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.buy_broker_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.buy_broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_broker_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Pan
+-- ***********************************************************************
+-- Buy Pan: This field shall contain the PAN (Permanent Account Number/PAN_EXEMPT)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.buy_pan = {}
 
 -- Size: Buy Pan
@@ -1580,12 +1667,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.buy_pan.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.buy_pan.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_pan, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_pan, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell
+-- ***********************************************************************
+-- Buy Sell: This field should specify whether the order is a buy or sell
+
 nse_nsecm_orderentry_nnfdirect_v6_6.buy_sell = {}
 
 -- Size: Buy Sell
@@ -1606,12 +1695,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.buy_sell.dissect = function(buffer, offset, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.buy_sell.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_sell, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Call Auction 1
+-- ***********************************************************************
+-- Call Auction 1: 11 Call auction1 market 219
+
 nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1 = {}
 
 -- Size: Call Auction 1
@@ -1632,12 +1723,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Call Auction 1 Flag
+
 nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_flag = {}
 
 -- Size: Call Auction 1 Flag
@@ -1658,12 +1751,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_flag.dissect = function(buffe
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_flag.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_flag, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Call Auction 1 Market Status
+
 nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_market_status = {}
 
 -- Size: Call Auction 1 Market Status
@@ -1684,12 +1779,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_market_status.dissect = funct
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_1_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Call Auction 2
+-- ***********************************************************************
+-- Call Auction 2: 12 Call auction2 market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2 = {}
 
 -- Size: Call Auction 2
@@ -1710,12 +1807,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Call Auction 2 Market Status
+
 nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2_market_status = {}
 
 -- Size: Call Auction 2 Market Status
@@ -1736,16 +1835,22 @@ nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2_market_status.dissect = funct
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.call_auction_2_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2_market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: Md5 digest of the plain message data, or the Gcm authentication tag under the new
+-- encryption
+
 nse_nsecm_orderentry_nnfdirect_v6_6.checksum = {}
 
 -- Size: Checksum
 nse_nsecm_orderentry_nnfdirect_v6_6.checksum.size = 16
+
+-- Parse: Checksum
+nse_nsecm_orderentry_nnfdirect_v6_6.checksum.parse = TvbRange.bytes
 
 -- Display: Checksum
 nse_nsecm_orderentry_nnfdirect_v6_6.checksum.display = function(value)
@@ -1759,7 +1864,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.checksum.dissect = function(buffer, offset, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.checksum.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.checksum, range, range:raw(), display)
+  local item = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.checksum, range, range:raw(), display)
 
   -- Verified only where the reader asks: the Md5 of the bytes covered, its own left out
   if nse_nsecm_orderentry_nnfdirect_v6_6.verify_checksums then
@@ -1767,21 +1872,23 @@ nse_nsecm_orderentry_nnfdirect_v6_6.checksum.dissect = function(buffer, offset, 
     local computed = plain and digest_md5(plain(), 0, 0, false)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Colo User Bit
+-- ***********************************************************************
+-- Colo User Bit: This field should contain user’s COL status to be set
+
 nse_nsecm_orderentry_nnfdirect_v6_6.colo_user_bit = {}
 
 -- Size: Colo User Bit
@@ -1802,12 +1909,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.colo_user_bit.dissect = function(buffer, off
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.colo_user_bit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.colo_user_bit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.colo_user_bit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.colo_user_bit, range, value, display)
 
   return offset + length, value
 end
 
--- Competitor Period
+-- ***********************************************************************
+-- Competitor Period: This field contains the default competitor period for auction
+
 nse_nsecm_orderentry_nnfdirect_v6_6.competitor_period = {}
 
 -- Size: Competitor Period
@@ -1828,12 +1937,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.competitor_period.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.competitor_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.competitor_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.competitor_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.competitor_period, range, value, display)
 
   return offset + length, value
 end
 
--- Credit Rating
+-- ***********************************************************************
+-- Credit Rating: This field contains daily price range of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.credit_rating = {}
 
 -- Size: Credit Rating
@@ -1851,12 +1962,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.credit_rating.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.credit_rating.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.credit_rating, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.credit_rating, range, value, display)
 
   return offset + length, value
 end
 
--- Cryptographic Additional Key
+-- ***********************************************************************
+-- Cryptographic Additional Key: Additional key the new encryption authenticates with
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_additional_key = {}
 
 -- Size: Cryptographic Additional Key
@@ -1874,12 +1987,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_additional_key.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_additional_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_additional_key, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_additional_key, range, value, display)
 
   return offset + length, value
 end
 
--- Cryptographic Iv
+-- ***********************************************************************
+-- Cryptographic Iv: Initialisation vector for encryption and decryption with the gateway
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_iv = {}
 
 -- Size: Cryptographic Iv
@@ -1897,12 +2012,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_iv.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_iv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_iv, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_iv, range, value, display)
 
   return offset + length, value
 end
 
--- Cryptographic Key
+-- ***********************************************************************
+-- Cryptographic Key: Cryptographic key for both the encryption and decryption of all messages
+-- between member application and allocated Gateway Server
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_key = {}
 
 -- Size: Cryptographic Key
@@ -1920,12 +2038,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_key.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_key, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_key, range, value, display)
 
   return offset + length, value
 end
 
--- Data Payload
+-- ***********************************************************************
+-- Data Payload: Record body, opaque until the master change structures are transcribed
+
 nse_nsecm_orderentry_nnfdirect_v6_6.data_payload = {}
 
 -- Display: Data Payload
@@ -1939,12 +2059,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.data_payload.dissect = function(buffer, offs
   local value = range:bytes():tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.data_payload.display(value, packet, parent, size)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.data_payload, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.data_payload, range, range:raw(), display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Default Settlement Period
+
 nse_nsecm_orderentry_nnfdirect_v6_6.default_settlement_period = {}
 
 -- Size: Default Settlement Period
@@ -1965,12 +2087,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.default_settlement_period.dissect = function
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.default_settlement_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.default_settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.default_settlement_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.default_settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Delete Flag
+-- ***********************************************************************
+-- Delete Flag: This field contains the status of the security, that is, whether the security is
+-- deleted or not
+
 nse_nsecm_orderentry_nnfdirect_v6_6.delete_flag = {}
 
 -- Size: Delete Flag
@@ -1991,12 +2116,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.delete_flag.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.delete_flag.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.delete_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.delete_flag, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.delete_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Disclosed Quantity Percent Allowed
+
 nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_quantity_percent_allowed = {}
 
 -- Size: Disclosed Quantity Percent Allowed
@@ -2017,12 +2144,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_quantity_percent_allowed.dissect =
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_quantity_percent_allowed.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_quantity_percent_allowed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_quantity_percent_allowed, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_quantity_percent_allowed, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosed Vol
+-- ***********************************************************************
+-- Disclosed Vol: This field should specify the quantity that has to be disclosed to the market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol = {}
 
 -- Size: Disclosed Vol
@@ -2043,12 +2172,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol.dissect = function(buffer, off
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_vol, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosed Vol Remaining
+-- ***********************************************************************
+-- Disclosed Vol Remaining: This field contains the disclosed volume remaining from the original
+-- disclosed volume after trade(s)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol_remaining = {}
 
 -- Size: Disclosed Vol Remaining
@@ -2069,12 +2201,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol_remaining.dissect = function(b
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol_remaining.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.disclosed_vol_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_vol_remaining, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.disclosed_vol_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Cryptographic Iv
+-- ***********************************************************************
+-- Dynamic Cryptographic Iv: Dynamic half of the initialisation vector used by the new encryption
+
 nse_nsecm_orderentry_nnfdirect_v6_6.dynamic_cryptographic_iv = {}
 
 -- Size: Dynamic Cryptographic Iv
@@ -2095,12 +2229,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.dynamic_cryptographic_iv.dissect = function(
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.dynamic_cryptographic_iv.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.dynamic_cryptographic_iv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.dynamic_cryptographic_iv, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.dynamic_cryptographic_iv, range, value, display)
 
   return offset + length, value
 end
 
--- End Time
+-- ***********************************************************************
+-- End Time: This field contains the time the markets last closed and is sent as the number of
+-- seconds since midnight of January 1, 1980
+
 nse_nsecm_orderentry_nnfdirect_v6_6.end_time = {}
 
 -- Size: End Time
@@ -2124,18 +2261,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.end_time.dissect = function(buffer, offset, 
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("End Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Entry Date Time
+-- ***********************************************************************
+-- Entry Date Time: This field should be set to zero while sending the order entry request
+
 nse_nsecm_orderentry_nnfdirect_v6_6.entry_date_time = {}
 
 -- Size: Entry Date Time
@@ -2159,18 +2298,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.entry_date_time.dissect = function(buffer, o
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Entry Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: Type of error, zero while sending to the host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.error_code = {}
 
 -- Size: Error Code
@@ -2196,12 +2337,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.error_code.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.error_code.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Error Message
+
 nse_nsecm_orderentry_nnfdirect_v6_6.error_message = {}
 
 -- Size: Error Message
@@ -2219,12 +2362,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.error_message.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.error_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_message, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_message, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Time Stamp
+-- ***********************************************************************
+-- Exec Time Stamp: This field is used to store the time of writing to the order book
+
 nse_nsecm_orderentry_nnfdirect_v6_6.exec_time_stamp = {}
 
 -- Size: Exec Time Stamp
@@ -2245,12 +2390,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.exec_time_stamp.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.exec_time_stamp.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.exec_time_stamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.exec_time_stamp, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.exec_time_stamp, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: This field contains the last date of trading before any corporate action
+
 nse_nsecm_orderentry_nnfdirect_v6_6.expiry_date = {}
 
 -- Size: Expiry Date
@@ -2274,18 +2421,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.expiry_date.dissect = function(buffer, offse
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Expiry Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Expulsion Date
+-- ***********************************************************************
+-- Expulsion Date: This field contains the date of expulsion
+
 nse_nsecm_orderentry_nnfdirect_v6_6.expulsion_date = {}
 
 -- Size: Expulsion Date
@@ -2309,18 +2458,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.expulsion_date.dissect = function(buffer, of
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Expulsion Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Face Value
+-- ***********************************************************************
+-- Face Value: This field contains face value of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.face_value = {}
 
 -- Size: Face Value
@@ -2341,12 +2492,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.face_value.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.face_value.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.face_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.face_value, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.face_value, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Number
+-- ***********************************************************************
+-- Fill Number: This field should contain the trade number of the trade to be modified
+
 nse_nsecm_orderentry_nnfdirect_v6_6.fill_number = {}
 
 -- Size: Fill Number
@@ -2367,12 +2520,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.fill_number.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.fill_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.fill_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_number, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Price
+-- ***********************************************************************
+-- Fill Price: This field should contain the price at which the trade took place
+
 nse_nsecm_orderentry_nnfdirect_v6_6.fill_price = {}
 
 -- Size: Fill Price
@@ -2399,12 +2554,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.fill_price.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.fill_price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.fill_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_price, range, value, display)
 
   return offset + length, value
 end
 
--- Fill Qty
+-- ***********************************************************************
+-- Fill Qty: This field contains the traded volume
+
 nse_nsecm_orderentry_nnfdirect_v6_6.fill_qty = {}
 
 -- Size: Fill Qty
@@ -2425,12 +2582,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.fill_qty.dissect = function(buffer, offset, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.fill_qty.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.fill_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_qty, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.fill_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Filler
+
 nse_nsecm_orderentry_nnfdirect_v6_6.filler = {}
 
 -- Size: Filler
@@ -2451,12 +2610,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.filler.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.filler.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.filler, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.filler, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 9
+-- ***********************************************************************
+-- Filler 9: Filler
+
 nse_nsecm_orderentry_nnfdirect_v6_6.filler_9 = {}
 
 -- Size: Filler 9
@@ -2477,12 +2638,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.filler_9.dissect = function(buffer, offset, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.filler_9.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.filler_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.filler_9, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.filler_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Freeze Percent
+-- ***********************************************************************
+-- Freeze Percent: This field contains the volume freeze percent w.r.t
+
 nse_nsecm_orderentry_nnfdirect_v6_6.freeze_percent = {}
 
 -- Size: Freeze Percent
@@ -2503,12 +2666,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.freeze_percent, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.freeze_percent, range, value, display)
 
   return offset + length, value
 end
 
--- Good Till Date
+-- ***********************************************************************
+-- Good Till Date: This field should contain the number of days for a GTD order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.good_till_date = {}
 
 -- Size: Good Till Date
@@ -2529,12 +2694,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.good_till_date.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.good_till_date.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.good_till_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.good_till_date, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.good_till_date, range, value, display)
 
   return offset + length, value
 end
 
--- Gtd
+-- ***********************************************************************
+-- Gtd: This field contains the number of days for a GTD Order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.gtd = {}
 
 -- Size: Gtd
@@ -2555,12 +2722,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.gtd.dissect = function(buffer, offset, packe
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.gtd.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.gtd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gtd, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gtd, range, value, display)
 
   return offset + length, value
 end
 
--- Header Timestamp
+-- ***********************************************************************
+-- Header Timestamp: Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the
+-- transaction codes listed in the appendix
+
 nse_nsecm_orderentry_nnfdirect_v6_6.header_timestamp = {}
 
 -- Size: Header Timestamp
@@ -2581,12 +2751,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.header_timestamp.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.header_timestamp.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.header_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.header_timestamp, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.header_timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Initiator Type
+-- ***********************************************************************
+-- Initiator Type: Whether the auction was initiated by control or by a trader
+
 nse_nsecm_orderentry_nnfdirect_v6_6.initiator_type = {}
 
 -- Size: Initiator Type
@@ -2607,12 +2779,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.initiator_type.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.initiator_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.initiator_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.initiator_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.initiator_type, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Alpha Char
+-- ***********************************************************************
+-- Inner Alpha Char: First two characters of Symbol when the record carries one
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_alpha_char = {}
 
 -- Size: Inner Alpha Char
@@ -2635,12 +2809,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_alpha_char.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_alpha_char.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_alpha_char, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_alpha_char, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Error Code
+-- ***********************************************************************
+-- Inner Error Code: Type of error
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_error_code = {}
 
 -- Size: Inner Error Code
@@ -2661,12 +2837,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_error_code.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.inner_error_code.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_error_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Log Time
+-- ***********************************************************************
+-- Inner Log Time: Time the message was logged
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_log_time = {}
 
 -- Size: Inner Log Time
@@ -2690,18 +2868,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_log_time.dissect = function(buffer, of
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Inner Log Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Inner Message Length
+-- ***********************************************************************
+-- Inner Message Length: Length of the record including this header
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_message_length = {}
 
 -- Size: Inner Message Length
@@ -2722,12 +2902,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_message_length.dissect = function(buff
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.inner_message_length.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_message_length, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Time Stamp 1
+-- ***********************************************************************
+-- Inner Time Stamp 1: Time the message arrives at the trading system host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_1 = {}
 
 -- Size: Inner Time Stamp 1
@@ -2748,14 +2930,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_1.dissect = function(buffer
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Inner Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Inner Time Stamp 1: Zero Digits")
     return offset + length, value
   end
@@ -2767,18 +2949,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_1.dissect = function(buffer
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Inner Time Stamp 1: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Inner Time Stamp 2
+-- ***********************************************************************
+-- Inner Time Stamp 2: Reserved for the host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_2 = {}
 
 -- Size: Inner Time Stamp 2
@@ -2807,12 +2991,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_2.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_2.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_time_stamp_2, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_time_stamp_2, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Timestamp
+-- ***********************************************************************
+-- Inner Timestamp: Time stamped at the trading system
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_timestamp = {}
 
 -- Size: Inner Timestamp
@@ -2837,18 +3023,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_timestamp.dissect = function(buffer, o
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Inner Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Inner Trader Id
+-- ***********************************************************************
+-- Inner Trader Id: User Id
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_trader_id = {}
 
 -- Size: Inner Trader Id
@@ -2869,12 +3057,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_trader_id.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.inner_trader_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_trader_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_trader_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Inner Transaction Code
+-- ***********************************************************************
+-- Inner Transaction Code: Transaction code naming the record carried
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_transaction_code = {}
 
 -- Size: Inner Transaction Code
@@ -2895,12 +3085,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_transaction_code.dissect = function(bu
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.inner_transaction_code.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_transaction_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_transaction_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_transaction_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: This field contains the instrument type of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.instrument_type = {}
 
 -- Size: Instrument Type
@@ -2921,12 +3113,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.instrument_type.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.instrument_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Interest Payment Date
+-- ***********************************************************************
+-- Interest Payment Date: This field contains the interest payment date of the issue
+
 nse_nsecm_orderentry_nnfdirect_v6_6.interest_payment_date = {}
 
 -- Size: Interest Payment Date
@@ -2950,18 +3144,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.interest_payment_date.dissect = function(buf
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Interest Payment Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Ip Address
+-- ***********************************************************************
+-- Ip Address: IP address assigned by exchange IP address assigned by exchange
+
 nse_nsecm_orderentry_nnfdirect_v6_6.ip_address = {}
 
 -- Size: Ip Address
@@ -2979,12 +3175,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.ip_address.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.ip_address.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ip_address, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ip_address, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Isin Number
+
 nse_nsecm_orderentry_nnfdirect_v6_6.isin_number = {}
 
 -- Size: Isin Number
@@ -3002,12 +3200,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.isin_number.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.isin_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.isin_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.isin_number, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Maturity Date
+-- ***********************************************************************
+-- Issue Maturity Date: This field contains the maturity date
+
 nse_nsecm_orderentry_nnfdirect_v6_6.issue_maturity_date = {}
 
 -- Size: Issue Maturity Date
@@ -3031,18 +3231,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.issue_maturity_date.dissect = function(buffe
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Issue Maturity Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Issue Start Date
+-- ***********************************************************************
+-- Issue Start Date: This field contains the date of issue of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.issue_start_date = {}
 
 -- Size: Issue Start Date
@@ -3066,18 +3268,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.issue_start_date.dissect = function(buffer, 
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Issue Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Issued Capital
+-- ***********************************************************************
+-- Issued Capital: This field contains issue size of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.issued_capital = {}
 
 -- Size: Issued Capital
@@ -3098,12 +3302,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.issued_capital.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.issued_capital.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.issued_capital.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issued_capital, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issued_capital, range, value, display)
 
   return offset + length, value
 end
 
--- Last Activity Reference
+-- ***********************************************************************
+-- Last Activity Reference: This field should be set to zero while sending the order entry request
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_activity_reference = {}
 
 -- Size: Last Activity Reference
@@ -3124,12 +3330,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_activity_reference.dissect = function(b
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.last_activity_reference.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.last_activity_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_activity_reference, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_activity_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Last Modified
+-- ***********************************************************************
+-- Last Modified: If the order has been modified, this field contains the time when the order was
+-- last modified
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_modified = {}
 
 -- Size: Last Modified
@@ -3153,18 +3362,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_modified.dissect = function(buffer, off
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Modified: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Password Change Date
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date = {}
 
 -- Size: Last Password Change Date
@@ -3188,18 +3399,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date.dissect = function
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Password Change Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Password Change Date Time
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date_time = {}
 
 -- Size: Last Password Change Date Time
@@ -3223,18 +3436,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date_time.dissect = fun
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Password Change Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Update Participant Time
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_update_participant_time = {}
 
 -- Size: Last Update Participant Time
@@ -3258,18 +3473,21 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_update_participant_time.dissect = funct
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Update Participant Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Last Update Security Time
+-- ***********************************************************************
+-- Last Update Security Time: This field should contain the time when the security information was
+-- last updated
+
 nse_nsecm_orderentry_nnfdirect_v6_6.last_update_security_time = {}
 
 -- Size: Last Update Security Time
@@ -3293,18 +3511,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_update_security_time.dissect = function
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Last Update Security Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Listing Date
+-- ***********************************************************************
+-- Listing Date: This field contains the date of listing
+
 nse_nsecm_orderentry_nnfdirect_v6_6.listing_date = {}
 
 -- Size: Listing Date
@@ -3328,18 +3548,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.listing_date.dissect = function(buffer, offs
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Listing Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Local Update Date Time
+-- ***********************************************************************
+-- Local Update Date Time: This field contains the local database update date and time
+
 nse_nsecm_orderentry_nnfdirect_v6_6.local_update_date_time = {}
 
 -- Size: Local Update Date Time
@@ -3363,18 +3585,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.local_update_date_time.dissect = function(bu
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Local Update Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Log Time
+-- ***********************************************************************
+-- Log Time: Time the message was logged, seconds from midnight January 1 1980
+
 nse_nsecm_orderentry_nnfdirect_v6_6.log_time = {}
 
 -- Size: Log Time
@@ -3395,7 +3619,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.log_time.dissect = function(buffer, offset, 
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Log Time: No Value")
     return offset + length, value
   end
@@ -3405,18 +3629,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.log_time.dissect = function(buffer, offset, 
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Log Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Market Index
+-- ***********************************************************************
+-- Market Index: This field contains the current market index
+
 nse_nsecm_orderentry_nnfdirect_v6_6.market_index = {}
 
 -- Size: Market Index
@@ -3437,12 +3663,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.market_index.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.market_index.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.market_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_index, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_index, range, value, display)
 
   return offset + length, value
 end
 
--- Market Type
+-- ***********************************************************************
+-- Market Type: This field should contain the value to denote the type of market, • ‘1’ for Normal
+-- Market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.market_type = {}
 
 -- Size: Market Type
@@ -3472,12 +3701,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.market_type.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.market_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.market_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Gtc Days
+
 nse_nsecm_orderentry_nnfdirect_v6_6.maximum_gtc_days = {}
 
 -- Size: Maximum Gtc Days
@@ -3498,12 +3729,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.maximum_gtc_days.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.maximum_gtc_days.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.maximum_gtc_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.maximum_gtc_days, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.maximum_gtc_days, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the entire message
+
 nse_nsecm_orderentry_nnfdirect_v6_6.message_length = {}
 
 -- Size: Message Length
@@ -3524,12 +3757,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.message_length.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.message_length.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_length, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Min Fill Aon
+
 nse_nsecm_orderentry_nnfdirect_v6_6.min_fill_aon = {}
 
 -- Size: Min Fill Aon
@@ -3550,12 +3785,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.min_fill_aon.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.min_fill_aon.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.min_fill_aon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.min_fill_aon, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.min_fill_aon, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Maker Min Qty
+-- ***********************************************************************
+-- Mkt Maker Min Qty: This field contains the Minimum quantity for the security, Used by Market
+-- maker user for market maker order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_min_qty = {}
 
 -- Size: Mkt Maker Min Qty
@@ -3576,12 +3814,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_min_qty.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_min_qty.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt_maker_min_qty, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt_maker_min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Maker Spread
+-- ***********************************************************************
+-- Mkt Maker Spread: This field contains spread value of the security, used by Market maker user to
+-- place two-way quotes
+
 nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_spread = {}
 
 -- Size: Mkt Maker Spread
@@ -3602,12 +3843,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_spread.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_spread.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.mkt_maker_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt_maker_spread, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt_maker_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Mod Cxl By
+-- ***********************************************************************
+-- Mod Cxl By: This field denotes which person has modified or cancelled a particular order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.mod_cxl_by = {}
 
 -- Size: Mod Cxl By
@@ -3628,12 +3871,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.mod_cxl_by.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.mod_cxl_by.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.mod_cxl_by.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mod_cxl_by, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mod_cxl_by, range, value, display)
 
   return offset + length, value
 end
 
--- Modified Cancelled By
+-- ***********************************************************************
+-- Modified Cancelled By: Whether the order was modified or cancelled by the trader, the branch
+-- manager or the corporate manager
+
 nse_nsecm_orderentry_nnfdirect_v6_6.modified_cancelled_by = {}
 
 -- Size: Modified Cancelled By
@@ -3654,12 +3900,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.modified_cancelled_by.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.modified_cancelled_by.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.modified_cancelled_by.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.modified_cancelled_by, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.modified_cancelled_by, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg
+
 nse_nsecm_orderentry_nnfdirect_v6_6.msg = {}
 
 -- Size: Msg
@@ -3677,12 +3925,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.msg.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.msg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.msg, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.msg, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Length
+
 nse_nsecm_orderentry_nnfdirect_v6_6.msg_length = {}
 
 -- Size: Msg Length
@@ -3703,12 +3953,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.msg_length.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.msg_length.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.msg_length, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: This field contains the security name
+
 nse_nsecm_orderentry_nnfdirect_v6_6.name = {}
 
 -- Size: Name
@@ -3726,12 +3978,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.name.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.name, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- New Password
+-- ***********************************************************************
+-- New Password: This field should contain the new password entered by the user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.new_password = {}
 
 -- Size: New Password
@@ -3759,12 +4013,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.new_password.dissect = function(buffer, offs
     display = "New Password: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_password, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
--- New Volume
+-- ***********************************************************************
+-- New Volume: This field value should be same as that of FillQuantity
+
 nse_nsecm_orderentry_nnfdirect_v6_6.new_volume = {}
 
 -- Size: New Volume
@@ -3785,12 +4041,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.new_volume.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.new_volume.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.new_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_volume, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Nnf Field
+-- ***********************************************************************
+-- Nnf Field: This field should contain a 15 digit a unique identifier for various products deployed
+-- as per Exchange circular download ref no
+
 nse_nsecm_orderentry_nnfdirect_v6_6.nnf_field = {}
 
 -- Size: Nnf Field
@@ -3811,12 +4070,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.nnf_field.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.nnf_field.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.nnf_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.nnf_field, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.nnf_field, range, value, display)
 
   return offset + length, value
 end
 
--- No Delivery End Date
+-- ***********************************************************************
+-- No Delivery End Date: This field contains the date from when physical delivery of share
+-- certificates starts after book closure
+
 nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_end_date = {}
 
 -- Size: No Delivery End Date
@@ -3840,18 +4102,21 @@ nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_end_date.dissect = function(buff
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("No Delivery End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- No Delivery Start Date
+-- ***********************************************************************
+-- No Delivery Start Date: This field contains the date from when physical delivery of share
+-- certificates is stopped for book closure
+
 nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_start_date = {}
 
 -- Size: No Delivery Start Date
@@ -3875,18 +4140,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_start_date.dissect = function(bu
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("No Delivery Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Normal
+
 nse_nsecm_orderentry_nnfdirect_v6_6.normal = {}
 
 -- Size: Normal
@@ -3907,12 +4174,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.normal.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.normal.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal, range, value, display)
 
   return offset + length, value
 end
 
--- Normal Market Status
+-- ***********************************************************************
+-- Normal Market Status: This field should contain the latest Normal Market status available at TWS
+
 nse_nsecm_orderentry_nnfdirect_v6_6.normal_market_status = {}
 
 -- Size: Normal Market Status
@@ -3933,12 +4202,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.normal_market_status.dissect = function(buff
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.normal_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.normal_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal_market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Records
+-- ***********************************************************************
+-- Number Of Records: This field contains the number of markets for which Market Statistics is being
+-- sent
+
 nse_nsecm_orderentry_nnfdirect_v6_6.number_of_records = {}
 
 -- Size: Number Of Records
@@ -3959,12 +4231,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.number_of_records.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.number_of_records.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.number_of_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.number_of_records, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.number_of_records, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Market Status
+-- ***********************************************************************
+-- Odd Lot Market Status: This field should contain the latest Odd Lot Market status available at
+-- TWS
+
 nse_nsecm_orderentry_nnfdirect_v6_6.odd_lot_market_status = {}
 
 -- Size: Odd Lot Market Status
@@ -3985,12 +4260,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.odd_lot_market_status.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.odd_lot_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.odd_lot_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.odd_lot_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.odd_lot_market_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Oddlot
+
 nse_nsecm_orderentry_nnfdirect_v6_6.oddlot = {}
 
 -- Size: Oddlot
@@ -4011,12 +4288,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.oddlot.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.oddlot.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.oddlot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oddlot, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oddlot, range, value, display)
 
   return offset + length, value
 end
 
--- Oe Remarks
+-- ***********************************************************************
+-- Oe Remarks: This field may contain any remarks that the dealer can enter about the order in this
+-- field
+
 nse_nsecm_orderentry_nnfdirect_v6_6.oe_remarks = {}
 
 -- Size: Oe Remarks
@@ -4034,12 +4314,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.oe_remarks.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.oe_remarks.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oe_remarks, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oe_remarks, range, value, display)
 
   return offset + length, value
 end
 
--- Op Broker Id
+-- ***********************************************************************
+-- Op Broker Id: This field will always be blank
+
 nse_nsecm_orderentry_nnfdirect_v6_6.op_broker_id = {}
 
 -- Size: Op Broker Id
@@ -4067,12 +4349,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.op_broker_id.dissect = function(buffer, offs
     display = "Op Broker Id: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.op_broker_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.op_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Op Order Number
+-- ***********************************************************************
+-- Op Order Number: This field will always be blank
+
 nse_nsecm_orderentry_nnfdirect_v6_6.op_order_number = {}
 
 -- Size: Op Order Number
@@ -4093,12 +4377,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.op_order_number.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.op_order_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.op_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.op_order_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.op_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: This field contains an Order Number assigned to the order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_number = {}
 
 -- Size: Order Number
@@ -4119,12 +4405,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_number.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.order_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty Limit
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_qty_limit = {}
 
 -- Size: Order Qty Limit
@@ -4145,12 +4433,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_qty_limit.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.order_qty_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_qty_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_qty_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_qty_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Order Val Limit
+-- ***********************************************************************
+-- Order Val Limit: This field should contain Order Limit to be Set in lakhs Valid values: 0 to
+-- 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host 178
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_val_limit = {}
 
 -- Size: Order Val Limit
@@ -4171,12 +4462,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_val_limit.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.order_val_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_val_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_val_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_val_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Original Vol
+-- ***********************************************************************
+-- Original Vol: This field contains the Original traded volume
+
 nse_nsecm_orderentry_nnfdirect_v6_6.original_vol = {}
 
 -- Size: Original Vol
@@ -4197,12 +4490,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.original_vol.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.original_vol.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.original_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.original_vol, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.original_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the entire packet including this field, capped at 1024 bytes
+
 nse_nsecm_orderentry_nnfdirect_v6_6.packet_length = {}
 
 -- Size: Packet Length
@@ -4223,12 +4518,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.packet_length.dissect = function(buffer, off
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.packet_length.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: Echoed back on responses to order related requests, zero on a non
+-- encrypting connection
+
 nse_nsecm_orderentry_nnfdirect_v6_6.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -4249,12 +4547,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.packet_sequence_number.dissect = function(bu
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.packet_sequence_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Page Indicator
+-- ***********************************************************************
+-- Page Indicator: This field is to help the user browse through various pages of information
+
 nse_nsecm_orderentry_nnfdirect_v6_6.page_indicator = {}
 
 -- Size: Page Indicator
@@ -4275,12 +4575,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.page_indicator.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.page_indicator.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.page_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.page_indicator, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.page_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Pan
+-- ***********************************************************************
+-- Pan: This field shall contain the PAN (Permanent Account Number / PAN_EXEMPT) - This field shall
+-- be mandatory for all orders (client / participant / PRO orders)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.pan = {}
 
 -- Size: Pan
@@ -4298,12 +4601,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.pan.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.pan.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.pan, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.pan, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Type
+-- ***********************************************************************
+-- Participant Type: Since only exchange can initiate the auction, this field should not be set to
+-- ‘I’ for initiator
+
 nse_nsecm_orderentry_nnfdirect_v6_6.participant_type = {}
 
 -- Size: Participant Type
@@ -4324,12 +4630,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.participant_type.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.participant_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.participant_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.participant_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.participant_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: This field should contain the password entered by the user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.password = {}
 
 -- Size: Password
@@ -4347,12 +4655,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.password.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Permitted To Trade
+-- ***********************************************************************
+-- Permitted To Trade: This field contains one of the following values: ‘0’ – Listed but not
+-- permitted to trade ‘1’ – Permitted to trade ‘2’ - BSE listed (BSE exclusive security will be
+-- available, however trading on the same will be allowed only in case of outage at BSE) • ‘0’ -
+-- Listed but not permitted to trade • ‘1’ - Permitted to trade • ‘2’ – BSE listed (BSE exclusive
+-- security will be available, however trading on the same will be allowed only in case of outage at
+-- BSE) This field can have any one of the following value: • ‘0’ - Listed but not permitted to
+-- trade 232
+
 nse_nsecm_orderentry_nnfdirect_v6_6.permitted_to_trade = {}
 
 -- Size: Permitted To Trade
@@ -4373,12 +4689,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.permitted_to_trade.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.permitted_to_trade.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.permitted_to_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.permitted_to_trade, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.permitted_to_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Port
+-- ***********************************************************************
+-- Port: Port Number given by exchange Port Number given by exchange
+
 nse_nsecm_orderentry_nnfdirect_v6_6.port = {}
 
 -- Size: Port
@@ -4399,12 +4717,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.port.dissect = function(buffer, offset, pack
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.port.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.port, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.port, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: This field should contain the price at which the order is placed
+
 nse_nsecm_orderentry_nnfdirect_v6_6.price = {}
 
 -- Size: Price
@@ -4431,12 +4751,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.price.dissect = function(buffer, offset, pac
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Pro Client
+-- ***********************************************************************
+-- Pro Client: This field should contain one of the following values based on the order entering is
+-- on behalf of the broker or a trader
+
 nse_nsecm_orderentry_nnfdirect_v6_6.pro_client = {}
 
 -- Size: Pro Client
@@ -4457,12 +4780,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.pro_client.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.pro_client.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.pro_client.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.pro_client, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.pro_client, range, value, display)
 
   return offset + length, value
 end
 
--- Re Admission Date
+-- ***********************************************************************
+-- Re Admission Date: This field contains the date of readmission
+
 nse_nsecm_orderentry_nnfdirect_v6_6.re_admission_date = {}
 
 -- Size: Re Admission Date
@@ -4486,18 +4811,21 @@ nse_nsecm_orderentry_nnfdirect_v6_6.re_admission_date.dissect = function(buffer,
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Re Admission Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: This field contains the reason code for a particular order request rejection or
+-- order being frozen
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reason_code = {}
 
 -- Size: Reason Code
@@ -4518,12 +4846,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reason_code.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reason_code.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reason_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Record Date
+-- ***********************************************************************
+-- Record Date: This field contains the date of record changed
+
 nse_nsecm_orderentry_nnfdirect_v6_6.record_date = {}
 
 -- Size: Record Date
@@ -4547,18 +4877,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.record_date.dissect = function(buffer, offse
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Record Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end
 
--- Reference
+-- ***********************************************************************
+-- Reference: Echo of the value received in the filler or reference field of the order packet
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reference = {}
 
 -- Size: Reference
@@ -4579,16 +4911,21 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reference.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reference.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reference, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reference, range, value, display)
 
   return offset + length, value
 end
 
--- Registration Checksum
+-- ***********************************************************************
+-- Registration Checksum: Md5 digest of the registration's message data, which is never encrypted
+
 nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum = {}
 
 -- Size: Registration Checksum
 nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.size = 16
+
+-- Parse: Registration Checksum
+nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.parse = TvbRange.bytes
 
 -- Display: Registration Checksum
 nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.display = function(value)
@@ -4602,7 +4939,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.registration_checksum, range, range:raw(), display)
+  local item = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.registration_checksum, range, range:raw(), display)
 
   -- Verified only where the reader asks: the Md5 of the bytes covered, its own left out
   if nse_nsecm_orderentry_nnfdirect_v6_6.verify_checksums then
@@ -4610,21 +4947,23 @@ nse_nsecm_orderentry_nnfdirect_v6_6.registration_checksum.dissect = function(buf
     local computed = digest_md5(buffer(start, buffer:len() - start), offset - start, length, false)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.registration_checksum_incorrect, "Registration Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Remaining Vol
+-- ***********************************************************************
+-- Remaining Vol: This field contains the volume remaining after trade(s)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.remaining_vol = {}
 
 -- Size: Remaining Vol
@@ -4645,12 +4984,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.remaining_vol.dissect = function(buffer, off
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.remaining_vol.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.remaining_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.remaining_vol, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.remaining_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Remark
+-- ***********************************************************************
+-- Remark: This field contains remarks
+
 nse_nsecm_orderentry_nnfdirect_v6_6.remark = {}
 
 -- Size: Remark
@@ -4668,12 +5009,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.remark.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.remark.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.remark, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.remark, range, value, display)
 
   return offset + length, value
 end
 
--- Request For Open Orders
+-- ***********************************************************************
+-- Request For Open Orders: This field should be set to ‘G’ if GTC and GTD orders are to be
+-- downloaded
+
 nse_nsecm_orderentry_nnfdirect_v6_6.request_for_open_orders = {}
 
 -- Size: Request For Open Orders
@@ -4694,12 +5038,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.request_for_open_orders.dissect = function(b
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.request_for_open_orders.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.request_for_open_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.request_for_open_orders, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.request_for_open_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Requested By
+-- ***********************************************************************
+-- Requested By: This field indicates which side (Buy/Sell) of the trade is to be modified/cancelled
+
 nse_nsecm_orderentry_nnfdirect_v6_6.requested_by = {}
 
 -- Size: Requested By
@@ -4720,12 +5066,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.requested_by.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.requested_by.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.requested_by.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.requested_by, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.requested_by, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4746,12 +5094,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_1.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -4772,12 +5122,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_10.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_10.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 14
+-- ***********************************************************************
+-- Reserved 14: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_14 = {}
 
 -- Size: Reserved 14
@@ -4798,12 +5150,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_14.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_14.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_14.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_14, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_14, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -4824,12 +5178,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_16.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: This field is reserved for future use
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4850,12 +5206,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_2.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 24
+-- ***********************************************************************
+-- Reserved 24: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_24 = {}
 
 -- Size: Reserved 24
@@ -4876,12 +5234,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_24.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_24.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_24.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_24, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_24, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 25
+-- ***********************************************************************
+-- Reserved 25: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_25 = {}
 
 -- Size: Reserved 25
@@ -4902,12 +5262,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_25.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_25.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_25.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_25, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_25, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 26
+-- ***********************************************************************
+-- Reserved 26: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_26 = {}
 
 -- Size: Reserved 26
@@ -4928,12 +5290,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_26.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_26.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_26.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_26, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_26, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -4954,12 +5318,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_32.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_32.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4980,12 +5346,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_4.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_4.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 5
+-- ***********************************************************************
+-- Reserved 5: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_5 = {}
 
 -- Size: Reserved 5
@@ -5006,12 +5374,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_5.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_5.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_5, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 52
+-- ***********************************************************************
+-- Reserved 52: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_52 = {}
 
 -- Size: Reserved 52
@@ -5032,12 +5402,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_52.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_52.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_52.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_52, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_52, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 56
+-- ***********************************************************************
+-- Reserved 56: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_56 = {}
 
 -- Size: Reserved 56
@@ -5058,12 +5430,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_56.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_56.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_56.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_56, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_56, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 6
+-- ***********************************************************************
+-- Reserved 6: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_6 = {}
 
 -- Size: Reserved 6
@@ -5084,12 +5458,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_6.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_6.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_6, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 60
+-- ***********************************************************************
+-- Reserved 60: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_60 = {}
 
 -- Size: Reserved 60
@@ -5110,12 +5486,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_60.dissect = function(buffer, offse
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_60.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_60.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_60, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_60, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -5136,12 +5514,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_7.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_7.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -5162,12 +5542,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.reserved_8.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_8.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Response Order Number
+
 nse_nsecm_orderentry_nnfdirect_v6_6.response_order_number = {}
 
 -- Size: Response Order Number
@@ -5188,12 +5570,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.response_order_number.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.response_order_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.response_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.response_order_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.response_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Second Default Settlement Period
+-- ***********************************************************************
+-- Second Default Settlement Period: Default Settlement Period
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_default_settlement_period = {}
 
 -- Size: Second Default Settlement Period
@@ -5214,12 +5598,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_default_settlement_period.dissect = f
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_default_settlement_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_default_settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_default_settlement_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_default_settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -5240,12 +5626,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_1.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 16
+-- ***********************************************************************
+-- Second Reserved 16: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_16 = {}
 
 -- Size: Second Reserved 16
@@ -5266,12 +5654,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_16.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -5292,12 +5682,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_4.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_4.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -5318,12 +5710,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_8.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_8.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second User Id
+-- ***********************************************************************
+-- Second User Id: Id of the user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.second_user_id = {}
 
 -- Size: Second User Id
@@ -5344,12 +5738,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.second_user_id.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.second_user_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.second_user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_user_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.second_user_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Account Number
+-- ***********************************************************************
+-- Sell Account Number: This field should contain the Account Number of the trade on Sell side
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sell_account_number = {}
 
 -- Size: Sell Account Number
@@ -5367,12 +5763,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sell_account_number.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.sell_account_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_account_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_account_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sell Broker Id
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sell_broker_id = {}
 
 -- Size: Sell Broker Id
@@ -5390,12 +5788,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sell_broker_id.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.sell_broker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_broker_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Pan
+-- ***********************************************************************
+-- Sell Pan: This field shall contain the PAN (Permanent Account Number/PAN_EXEMPT)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sell_pan = {}
 
 -- Size: Sell Pan
@@ -5413,12 +5813,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sell_pan.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.sell_pan.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_pan, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sell_pan, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: This field should be set to numerical zero while sending the request to host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -5439,12 +5841,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sequence_number.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.sequence_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Series
+-- ***********************************************************************
+-- Series: Series of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.series = {}
 
 -- Size: Series
@@ -5462,12 +5866,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.series.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.series.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.series, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.series, range, value, display)
 
   return offset + length, value
 end
 
--- Session Key
+-- ***********************************************************************
+-- Session Key: Session key received in GR_RESPONSE(2401) MS_BOX_SIGN_ON_REQUEST_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.session_key = {}
 
 -- Size: Session Key
@@ -5485,12 +5891,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.session_key.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.session_key.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.session_key, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.session_key, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Period
+-- ***********************************************************************
+-- Settlement Period: Settlement period of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.settlement_period = {}
 
 -- Size: Settlement Period
@@ -5511,12 +5919,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.settlement_period.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.settlement_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlement_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: This field contains the settlement type
+
 nse_nsecm_orderentry_nnfdirect_v6_6.settlement_type = {}
 
 -- Size: Settlement Type
@@ -5537,12 +5947,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.settlement_type.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.settlement_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Settlor
+-- ***********************************************************************
+-- Settlor: This field contains the ID of the participants who are responsible for settling the
+-- trades through the custodians
+
 nse_nsecm_orderentry_nnfdirect_v6_6.settlor = {}
 
 -- Size: Settlor
@@ -5560,12 +5973,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.settlor.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.settlor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlor, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.settlor, range, value, display)
 
   return offset + length, value
 end
 
--- Show Index
+-- ***********************************************************************
+-- Show Index: ‘T’ = to use Trimmed-NNF protocol with Total Traded Quantity and Value Data Type
+-- Change Note: Only Trimmed-NNF protocol is supported by Direct Interface 167 HEARTBEAT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.show_index = {}
 
 -- Size: Show Index
@@ -5586,12 +6002,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.show_index.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.show_index.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.show_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.show_index, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.show_index, range, value, display)
 
   return offset + length, value
 end
 
--- Solicitor Period
+-- ***********************************************************************
+-- Solicitor Period: This field contains the default solicitor period for auction
+
 nse_nsecm_orderentry_nnfdirect_v6_6.solicitor_period = {}
 
 -- Size: Solicitor Period
@@ -5612,12 +6030,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.solicitor_period.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.solicitor_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.solicitor_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.solicitor_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.solicitor_period, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Spot
+
 nse_nsecm_orderentry_nnfdirect_v6_6.spot = {}
 
 -- Size: Spot
@@ -5638,12 +6058,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.spot.dissect = function(buffer, offset, pack
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.spot.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.spot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot, range, value, display)
 
   return offset + length, value
 end
 
--- Spot Market Status
+-- ***********************************************************************
+-- Spot Market Status: This field should contain the latest Spot Market status available at TWS
+
 nse_nsecm_orderentry_nnfdirect_v6_6.spot_market_status = {}
 
 -- Size: Spot Market Status
@@ -5664,12 +6086,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.spot_market_status.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.spot_market_status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.spot_market_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot_market_status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot_market_status, range, value, display)
 
   return offset + length, value
 end
 
--- Static Cryptographic Iv
+-- ***********************************************************************
+-- Static Cryptographic Iv: Static half of the initialisation vector used by the new encryption
+
 nse_nsecm_orderentry_nnfdirect_v6_6.static_cryptographic_iv = {}
 
 -- Size: Static Cryptographic Iv
@@ -5687,12 +6111,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.static_cryptographic_iv.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.static_cryptographic_iv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.static_cryptographic_iv, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.static_cryptographic_iv, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of the security in one market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.status = {}
 
 -- Size: Status
@@ -5721,12 +6147,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.status.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.status.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.status, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Surv Ind
+-- ***********************************************************************
+-- Surv Ind: Indicator for security in Surveillance Measure Indicator for security in Surveillance
+-- Measure
+
 nse_nsecm_orderentry_nnfdirect_v6_6.surv_ind = {}
 
 -- Size: Surv Ind
@@ -5747,12 +6176,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.surv_ind.dissect = function(buffer, offset, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.surv_ind.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.surv_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.surv_ind, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.surv_ind, range, value, display)
 
   return offset + length, value
 end
 
--- Suspended
+-- ***********************************************************************
+-- Suspended: This field specifies whether the security is suspended or not
+
 nse_nsecm_orderentry_nnfdirect_v6_6.suspended = {}
 
 -- Size: Suspended
@@ -5788,12 +6219,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.suspended.dissect = function(buffer, offset,
     display = "Suspended: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.suspended, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.suspended, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol of the security
+
 nse_nsecm_orderentry_nnfdirect_v6_6.symbol = {}
 
 -- Size: Symbol
@@ -5811,12 +6244,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.symbol.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Terminal Idle Time
+-- ***********************************************************************
+-- Terminal Idle Time: This field contains the idle time of the TWS terminal
+
 nse_nsecm_orderentry_nnfdirect_v6_6.terminal_idle_time = {}
 
 -- Size: Terminal Idle Time
@@ -5837,12 +6272,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.terminal_idle_time.dissect = function(buffer
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.terminal_idle_time.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.terminal_idle_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.terminal_idle_time, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.terminal_idle_time, range, value, display)
 
   return offset + length, value
 end
 
--- Third Default Settlement Period
+-- ***********************************************************************
+-- Third Default Settlement Period: Default Settlement Period
+
 nse_nsecm_orderentry_nnfdirect_v6_6.third_default_settlement_period = {}
 
 -- Size: Third Default Settlement Period
@@ -5863,12 +6300,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.third_default_settlement_period.dissect = fu
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.third_default_settlement_period.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.third_default_settlement_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.third_default_settlement_period, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.third_default_settlement_period, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 16
+-- ***********************************************************************
+-- Third Reserved 16: Reserved for future use 172 173
+
 nse_nsecm_orderentry_nnfdirect_v6_6.third_reserved_16 = {}
 
 -- Size: Third Reserved 16
@@ -5889,12 +6328,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.third_reserved_16.dissect = function(buffer,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.third_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.third_reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.third_reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.third_reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: This field contains the Tick size
+
 nse_nsecm_orderentry_nnfdirect_v6_6.tick_size = {}
 
 -- Size: Tick Size
@@ -5915,12 +6356,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.tick_size.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.tick_size.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.tick_size, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp 1
+-- ***********************************************************************
+-- Time Stamp 1: Time the message arrives at the trading system host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1 = {}
 
 -- Size: Time Stamp 1
@@ -5941,14 +6384,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1.dissect = function(buffer, offs
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: Zero Digits")
     return offset + length, value
   end
@@ -5960,18 +6403,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1.dissect = function(buffer, offs
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Time Stamp 1: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Time Stamp 1 Char
+-- ***********************************************************************
+-- Time Stamp 1 Char: Time the message arrives at the trading system host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1_char = {}
 
 -- Size: Time Stamp 1 Char
@@ -5989,12 +6434,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1_char.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1_char.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_1_char, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_1_char, range, value, display)
 
   return offset + length, value
 end
 
--- Time Stamp 2
+-- ***********************************************************************
+-- Time Stamp 2: Set by the host: the number of the machine the packet comes from on an order entry
+-- connection, the stream number on a drop copy one; zero when sent to the host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_2 = {}
 
 -- Size: Time Stamp 2
@@ -6023,12 +6471,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_2.dissect = function(buffer, offs
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_2.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_2, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_2, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time stamped at the matching engine, in nanoseconds from January 1 1980 for the
+-- transaction codes the appendix lists
+
 nse_nsecm_orderentry_nnfdirect_v6_6.timestamp = {}
 
 -- Size: Timestamp
@@ -6053,18 +6504,20 @@ nse_nsecm_orderentry_nnfdirect_v6_6.timestamp.dissect = function(buffer, offset,
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Timestamp 2 Char
+-- ***********************************************************************
+-- Timestamp 2 Char: Reserved for the host
+
 nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_2_char = {}
 
 -- Size: Timestamp 2 Char
@@ -6085,12 +6538,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_2_char.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_2_char.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_2_char.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.timestamp_2_char, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.timestamp_2_char, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: This field contains the token number of the security being updated
+
 nse_nsecm_orderentry_nnfdirect_v6_6.token = {}
 
 -- Size: Token
@@ -6111,12 +6566,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.token.dissect = function(buffer, offset, pac
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.token.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Total Buy
+-- ***********************************************************************
+-- Total Buy: Total buy quantity in the auction
+
 nse_nsecm_orderentry_nnfdirect_v6_6.total_buy = {}
 
 -- Size: Total Buy
@@ -6137,12 +6594,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.total_buy.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.total_buy.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.total_buy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_buy, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_buy, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sell
+-- ***********************************************************************
+-- Total Sell: Total sell quantity in the auction
+
 nse_nsecm_orderentry_nnfdirect_v6_6.total_sell = {}
 
 -- Size: Total Sell
@@ -6163,12 +6622,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.total_sell.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.total_sell.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.total_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_sell, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Total Vol Remaining
+-- ***********************************************************************
+-- Total Vol Remaining: This field specifies the total quantity remaining from the original quantity
+-- after trade(s)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.total_vol_remaining = {}
 
 -- Size: Total Vol Remaining
@@ -6189,12 +6651,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.total_vol_remaining.dissect = function(buffe
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.total_vol_remaining.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.total_vol_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_vol_remaining, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.total_vol_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Id
+-- ***********************************************************************
+-- Trader Id: This field should contain the user ID
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trader_id = {}
 
 -- Size: Trader Id
@@ -6215,12 +6679,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trader_id.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.trader_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.trader_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Name
+-- ***********************************************************************
+-- Trader Name: This field when received from the host contains the user’s name
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trader_name = {}
 
 -- Size: Trader Name
@@ -6248,12 +6714,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trader_name.dissect = function(buffer, offse
     display = "Trader Name: No Value"
   end
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_name, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_name, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Num
+-- ***********************************************************************
+-- Trader Num: This field contains the trader’s or user ID
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trader_num = {}
 
 -- Size: Trader Num
@@ -6274,12 +6742,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trader_num.dissect = function(buffer, offset
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.trader_num.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.trader_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_num, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trader_num, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Code
+-- ***********************************************************************
+-- Transaction Code: The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN
+-- (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.transaction_code = {}
 
 -- Size: Transaction Code
@@ -6391,12 +6862,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.transaction_code.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.transaction_code.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.transaction_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transaction_code, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transaction_code, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Id
+-- ***********************************************************************
+-- Transaction Id: Transaction Id of the order
+
 nse_nsecm_orderentry_nnfdirect_v6_6.transaction_id = {}
 
 -- Size: Transaction Id
@@ -6417,12 +6890,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.transaction_id.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.transaction_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transaction_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transcode
+-- ***********************************************************************
+-- Transcode: The transaction code is BOARD_LOT_IN_TR (20000) or TRIMMED_BOARD_LOT_ACK_IN (20400)
+
 nse_nsecm_orderentry_nnfdirect_v6_6.transcode = {}
 
 -- Size: Transcode
@@ -6443,12 +6918,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.transcode.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.transcode.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.transcode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transcode, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.transcode, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Mod Cxl Bit
+-- ***********************************************************************
+-- Trd Mod Cxl Bit: This field should contain user’s Trade Cancellation Status to be set
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trd_mod_cxl_bit = {}
 
 -- Size: Trd Mod Cxl Bit
@@ -6469,12 +6946,15 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trd_mod_cxl_bit.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.trd_mod_cxl_bit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.trd_mod_cxl_bit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trd_mod_cxl_bit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trd_mod_cxl_bit, range, value, display)
 
   return offset + length, value
 end
 
--- Trigger Price
+-- ***********************************************************************
+-- Trigger Price: This field is applicable only for a Stop Loss order and should be a multiple of
+-- the tick size
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trigger_price = {}
 
 -- Size: Trigger Price
@@ -6501,12 +6981,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trigger_price.dissect = function(buffer, off
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.trigger_price.translate(raw)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.trigger_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trigger_price, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trigger_price, range, value, display)
 
   return offset + length, value
 end
 
--- User Id
+-- ***********************************************************************
+-- User Id: This field should contain User ID of user/broker
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_id = {}
 
 -- Size: User Id
@@ -6527,12 +7009,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_id.dissect = function(buffer, offset, p
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.user_id.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_id, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_id, range, value, display)
 
   return offset + length, value
 end
 
--- User Order Buy Value Limit
+-- ***********************************************************************
+-- User Order Buy Value Limit: Buy value limit set for the user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_buy_value_limit = {}
 
 -- Size: User Order Buy Value Limit
@@ -6553,12 +7037,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_order_buy_value_limit.dissect = functio
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_buy_value_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_buy_value_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_buy_value_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_buy_value_limit, range, value, display)
 
   return offset + length, value
 end
 
--- User Order Sell Value Limit
+-- ***********************************************************************
+-- User Order Sell Value Limit: Sell value limit set for the user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_sell_value_limit = {}
 
 -- Size: User Order Sell Value Limit
@@ -6579,12 +7065,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_order_sell_value_limit.dissect = functi
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_sell_value_limit.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_sell_value_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_sell_value_limit, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_sell_value_limit, range, value, display)
 
   return offset + length, value
 end
 
--- User Type
+-- ***********************************************************************
+-- User Type: This field indicates the type of user
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_type = {}
 
 -- Size: User Type
@@ -6605,12 +7093,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_type.dissect = function(buffer, offset,
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.user_type.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_type, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_type, range, value, display)
 
   return offset + length, value
 end
 
--- Version Number
+-- ***********************************************************************
+-- Version Number: This field should contain the version number of the trading system
+
 nse_nsecm_orderentry_nnfdirect_v6_6.version_number = {}
 
 -- Size: Version Number
@@ -6631,12 +7121,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.version_number.dissect = function(buffer, of
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.version_number.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.version_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.version_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.version_number, range, value, display)
 
   return offset + length, value
 end
 
--- Vol Filled Today
+-- ***********************************************************************
+-- Vol Filled Today: This field contains the quantity traded today
+
 nse_nsecm_orderentry_nnfdirect_v6_6.vol_filled_today = {}
 
 -- Size: Vol Filled Today
@@ -6657,12 +7149,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.vol_filled_today.dissect = function(buffer, 
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.vol_filled_today.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.vol_filled_today.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.vol_filled_today, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.vol_filled_today, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: This field should specify the quantity of the order placed
+
 nse_nsecm_orderentry_nnfdirect_v6_6.volume = {}
 
 -- Size: Volume
@@ -6683,12 +7177,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.volume.dissect = function(buffer, offset, pa
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.volume.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Filled Today
+-- ***********************************************************************
+-- Volume Filled Today: This field contains the total quantity traded in a day
+
 nse_nsecm_orderentry_nnfdirect_v6_6.volume_filled_today = {}
 
 -- Size: Volume Filled Today
@@ -6709,12 +7205,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.volume_filled_today.dissect = function(buffe
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.volume_filled_today.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.volume_filled_today.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume_filled_today, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume_filled_today, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Freeze Percent
+-- ***********************************************************************
+-- Volume Freeze Percent: This field contains the volume freeze percentage
+
 nse_nsecm_orderentry_nnfdirect_v6_6.volume_freeze_percent = {}
 
 -- Size: Volume Freeze Percent
@@ -6735,12 +7233,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.volume_freeze_percent.dissect = function(buf
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.volume_freeze_percent.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.volume_freeze_percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume_freeze_percent, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.volume_freeze_percent, range, value, display)
 
   return offset + length, value
 end
 
--- Warning Percent
+-- ***********************************************************************
+-- Warning Percent: This field contains the warning percentage
+
 nse_nsecm_orderentry_nnfdirect_v6_6.warning_percent = {}
 
 -- Size: Warning Percent
@@ -6761,12 +7261,14 @@ nse_nsecm_orderentry_nnfdirect_v6_6.warning_percent.dissect = function(buffer, o
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.warning_percent.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.warning_percent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.warning_percent, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.warning_percent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Workstation Number
+
 nse_nsecm_orderentry_nnfdirect_v6_6.workstation_number = {}
 
 -- Size: Workstation Number
@@ -6784,7 +7286,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.workstation_number.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.workstation_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.workstation_number, range, value, display)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.workstation_number, range, value, display)
 
   return offset + length, value
 end
@@ -6794,7 +7296,10 @@ end
 -- Dissect Nse NseCm OrderEntry NnfDirect 6.6
 -----------------------------------------------------------------------
 
--- Quick Acknowledgement Message
+-- ***********************************************************************
+-- Quick Acknowledgement Message: Immediate acknowledgement of a trimmed order entry, modification
+-- or cancellation request, answered on the separate port of the gateway router server
+
 nse_nsecm_orderentry_nnfdirect_v6_6.quick_acknowledgement_message = {}
 
 -- Size: Quick Acknowledgement Message
@@ -6840,12 +7345,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.quick_acknowledgement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.quick_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.quick_acknowledgement_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.quick_acknowledgement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.quick_acknowledgement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6854,7 +7359,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.quick_acknowledgement_message.dissect = func
   end
 end
 
--- Sec Info
+-- ***********************************************************************
+-- Sec Info: SEC_INFO
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sec_info = {}
 
 -- Size: Sec Info
@@ -6884,12 +7391,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.sec_info.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sec_info, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sec_info, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.sec_info.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.sec_info.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6898,7 +7405,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sec_info.dissect = function(buffer, offset, 
   end
 end
 
--- St Order Flags
+-- ***********************************************************************
+-- St Order Flags: Flags packed into 2 bytes
+
 nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags = {}
 
 -- Size: St Order Flags
@@ -6975,52 +7484,52 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.bits = function(range, value, packet, parent)
 
   -- Order Flags Reserved One: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_flags_reserved_one, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_flags_reserved_one, range, value)
 
   -- Stpc: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.stpc, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.stpc, range, value)
 
   -- Order Flags Reserved Three: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_flags_reserved_three, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_flags_reserved_three, range, value)
 
   -- Preopen: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.preopen, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.preopen, range, value)
 
   -- Frozen: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.frozen, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.frozen, range, value)
 
   -- Modified: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.modified, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.modified, range, value)
 
   -- Traded: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.traded, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.traded, range, value)
 
   -- Matched Ind: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.matched_ind, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.matched_ind, range, value)
 
   -- Mf: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mf, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mf, range, value)
 
   -- Aon: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
 
   -- Ioc: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ioc, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ioc, range, value)
 
   -- Gtc: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gtc, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gtc, range, value)
 
   -- Day: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.day, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.day, range, value)
 
   -- On Stop: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.on_stop, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.on_stop, range, value)
 
   -- Mkt: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.mkt, range, value)
 
   -- Ato: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ato, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.ato, range, value)
 end
 
 -- Dissect: St Order Flags
@@ -7029,7 +7538,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.st_order_flags, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.st_order_flags, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.bits(range, value, packet, element)
@@ -7038,7 +7547,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.st_order_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- Trade Confirmation Trimmed Message
+-- ***********************************************************************
+-- Trade Confirmation Trimmed Message: Trimmed trade confirmation, sent when an order of a trimmed
+-- book type trades
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_trimmed_message = {}
 
 -- Size: Trade Confirmation Trimmed Message
@@ -7192,12 +7704,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_trimmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_confirmation_trimmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_confirmation_trimmed_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_trimmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_trimmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7206,7 +7718,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_trimmed_message.dissect =
   end
 end
 
--- Order Modify Cancel Response Trimmed Message
+-- ***********************************************************************
+-- Order Modify Cancel Response Trimmed Message: Trimmed response to an order entry, modification or
+-- cancellation: a confirmation, a rejection, a price confirmation or an order error
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_response_trimmed_message = {}
 
 -- Size: Order Modify Cancel Response Trimmed Message
@@ -7384,12 +7899,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_response_trimmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_modify_cancel_response_trimmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_modify_cancel_response_trimmed_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_response_trimmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_response_trimmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7398,7 +7913,11 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_response_trimmed_message
   end
 end
 
--- Order Modify Cancel Request Trimmed Message
+-- ***********************************************************************
+-- Order Modify Cancel Request Trimmed Message: Trimmed order modification and cancellation request,
+-- and the same structure sent as an immediate acknowledgement request. The body text names it
+-- MS_OM_REQUEST_TR where the appendix table names it ORDER_OM_REQUEST_TR
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_request_trimmed_message = {}
 
 -- Size: Order Modify Cancel Request Trimmed Message
@@ -7572,12 +8091,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_request_trimmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_modify_cancel_request_trimmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_modify_cancel_request_trimmed_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_request_trimmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_request_trimmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7586,7 +8105,11 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_modify_cancel_request_trimmed_message.
   end
 end
 
--- Order Entry Request Trimmed Message
+-- ***********************************************************************
+-- Order Entry Request Trimmed Message: Trimmed order entry request, and the same structure sent as
+-- an immediate acknowledgement request. Chapter 4 directs an order of book type 1, 11 or 12 to this
+-- structure rather than to the interactive MS_OE_REQUEST, under transaction code 20000 or 20400
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_request_trimmed_message = {}
 
 -- Size: Order Entry Request Trimmed Message
@@ -7708,12 +8231,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_request_trimmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_request_trimmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_request_trimmed_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_request_trimmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_request_trimmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7722,7 +8245,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_request_trimmed_message.dissect 
   end
 end
 
--- Trimmed Message Payload
+-- ***********************************************************************
+-- Trimmed Message Payload: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message_payload = {}
 
 -- Dispatch: Trimmed Message Payload
@@ -7756,7 +8281,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message_payload.dissect = function(b
   return offset
 end
 
--- Trimmed Message
+-- ***********************************************************************
+-- Trimmed Message: A trimmed structure: its transaction code, then its fields, with no Message
+-- Header
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message = {}
 
 -- Calculate size of: Trimmed Message
@@ -7795,12 +8323,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trimmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trimmed_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7809,7 +8337,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trimmed_message.dissect = function(buffer, o
   end
 end
 
--- Local Database Data
+-- ***********************************************************************
+-- Local Database Data: Record body selected by Inner Transaction Code
+
 nse_nsecm_orderentry_nnfdirect_v6_6.local_database_data = {}
 
 -- Display: Local Database Data
@@ -7849,16 +8379,16 @@ nse_nsecm_orderentry_nnfdirect_v6_6.local_database_data.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_database_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_database_data, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_6.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
-    parent:set_len(size_of_local_database_data)
+    tree.set_len(parent, size_of_local_database_data)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.local_database_data.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7874,7 +8404,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.local_database_data.dissect = function(buffe
   end
 end
 
--- Inner Header
+-- ***********************************************************************
+-- Inner Header: Forty byte header prefacing each downloaded record
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_header = {}
 
 -- Size: Inner Header
@@ -7932,12 +8464,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.inner_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_header, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.inner_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.inner_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7946,7 +8478,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_header.dissect = function(buffer, offs
   end
 end
 
--- Update Local Database Data Message
+-- ***********************************************************************
+-- Update Local Database Data Message: Carries one local database record wrapped in an inner header
+
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_data_message = {}
 
 -- Calculate size of: Update Local Database Data Message
@@ -7986,12 +8520,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_data_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8000,7 +8534,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_data_message.dissect =
   end
 end
 
--- Secure Box Registration Response Message
+-- ***********************************************************************
+-- Secure Box Registration Response Message: The trading system answers a secure box registration
+
 nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_response_message = {}
 
 -- Display: Secure Box Registration Response Message
@@ -8017,7 +8553,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_response_message.dis
   return offset
 end
 
--- Trailer Record Message
+-- ***********************************************************************
+-- Trailer Record Message: Signals the message download is complete for a stream
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trailer_record_message = {}
 
 -- Display: Trailer Record Message
@@ -8034,7 +8572,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trailer_record_message.dissect = function(bu
   return offset
 end
 
--- Message Record Message
+-- ***********************************************************************
+-- Message Record Message: One record of the message download, which carries no body of its own
+
 nse_nsecm_orderentry_nnfdirect_v6_6.message_record_message = {}
 
 -- Display: Message Record Message
@@ -8051,7 +8591,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.message_record_message.dissect = function(bu
   return offset
 end
 
--- Header Record Message
+-- ***********************************************************************
+-- Header Record Message: Opens the message download for a stream
+
 nse_nsecm_orderentry_nnfdirect_v6_6.header_record_message = {}
 
 -- Display: Header Record Message
@@ -8068,7 +8610,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.header_record_message.dissect = function(buf
   return offset
 end
 
--- Sign Off Confirmation Message
+-- ***********************************************************************
+-- Sign Off Confirmation Message: The trading system confirms the trader is signed off
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_off_confirmation_message = {}
 
 -- Display: Sign Off Confirmation Message
@@ -8085,7 +8629,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sign_off_confirmation_message.dissect = func
   return offset
 end
 
--- Trade Modification Cancellation Status Response Message
+-- ***********************************************************************
+-- Trade Modification Cancellation Status Response Message: Sent as TRD_MOD_CXL_STATUS_CHANGE _OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_response_message = {}
 
 -- Size: Trade Modification Cancellation Status Response Message
@@ -8123,12 +8669,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_modification_cancellation_status_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_modification_cancellation_status_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8137,7 +8683,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_respo
   end
 end
 
--- User Limits
+-- ***********************************************************************
+-- User Limits: USER_LIMITS
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_limits = {}
 
 -- Size: User Limits
@@ -8191,12 +8739,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_limits.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_limits, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_limits, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_limits.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_limits.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8205,7 +8753,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_limits.dissect = function(buffer, offse
   end
 end
 
--- User Order Value Limit Update Out Message
+-- ***********************************************************************
+-- User Order Value Limit Update Out Message: Sent as USER_ORDER_LIMIT_UPDATE_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_out_message = {}
 
 -- Size: User Order Value Limit Update Out Message
@@ -8259,12 +8809,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_value_limit_update_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_value_limit_update_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8273,7 +8823,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_out_message.di
   end
 end
 
--- User Unlock Requested Response Message
+-- ***********************************************************************
+-- User Unlock Requested Response Message: Sent as USER_ADDR_UNLOCK_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_requested_response_message = {}
 
 -- Size: User Unlock Requested Response Message
@@ -8299,12 +8851,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_requested_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_requested_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_requested_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_requested_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_requested_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8313,7 +8865,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_requested_response_message.disse
   end
 end
 
--- User Unlock Approval Rejection Message
+-- ***********************************************************************
+-- User Unlock Approval Rejection Message: Sent as USER_ADDR_UNLOCK_APPROVE_OUT,
+-- USER_ADDR_UNLOCK_REJECT_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_approval_rejection_message = {}
 
 -- Size: User Unlock Approval Rejection Message
@@ -8339,12 +8894,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_approval_rejection_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_approval_rejection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_approval_rejection_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_approval_rejection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_approval_rejection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8353,7 +8908,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_approval_rejection_message.disse
   end
 end
 
--- Update Local Database Trailer Message
+-- ***********************************************************************
+-- Update Local Database Trailer Message: Sent as UPDATE_LOCALDB_TRAILER
+
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_trailer_message = {}
 
 -- Size: Update Local Database Trailer Message
@@ -8383,12 +8940,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_trailer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_trailer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_trailer_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_trailer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_trailer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8397,7 +8954,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_trailer_message.dissec
   end
 end
 
--- Update Local Database Header Message
+-- ***********************************************************************
+-- Update Local Database Header Message: Sent as UPDATE_LOCALDB_HEADER
+
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_header_message = {}
 
 -- Size: Update Local Database Header Message
@@ -8427,12 +8986,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_header_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8441,7 +9000,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_header_message.dissect
   end
 end
 
--- Trade Inquiry Out Message
+-- ***********************************************************************
+-- Trade Inquiry Out Message: Sent as TRADE_ERROR, TRADE_CANCEL_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_out_message = {}
 
 -- Size: Trade Inquiry Out Message
@@ -8535,12 +9096,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_inquiry_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_inquiry_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8549,7 +9110,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_out_message.dissect = function
   end
 end
 
--- Security Eligible Indicator
+-- ***********************************************************************
+-- Security Eligible Indicator: Flags packed into 1 byte
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator = {}
 
 -- Size: Security Eligible Indicator
@@ -8582,16 +9145,16 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.bits = function(range, value, packet, parent)
 
   -- Security Eligible Reserved: 5 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_reserved, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_reserved, range, value)
 
   -- Books Merged: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.books_merged, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.books_merged, range, value)
 
   -- Minimum Fill: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.minimum_fill, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.minimum_fill, range, value)
 
   -- Aon: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
 end
 
 -- Dissect: Security Eligible Indicator
@@ -8600,7 +9163,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.dissect = functi
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_indicator, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_indicator, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.bits(range, value, packet, element)
@@ -8609,7 +9172,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicator.dissect = functi
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Security Eligible Indicators
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicators = {}
 
 -- Size: Security Eligible Indicators
@@ -8643,12 +9208,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicators.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_indicators, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligible_indicators, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicators.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicators.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8657,7 +9222,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_eligible_indicators.dissect = funct
   end
 end
 
--- System Information Message
+-- ***********************************************************************
+-- System Information Message: Sent as SYSTEM_INFORMATION_OUT, PARTIAL_SYSTEM_INFORMATION
+
 nse_nsecm_orderentry_nnfdirect_v6_6.system_information_message = {}
 
 -- Size: System Information Message
@@ -8775,12 +9342,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.system_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.system_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.system_information_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.system_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.system_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8789,7 +9356,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.system_information_message.dissect = functio
   end
 end
 
--- Broker Eligibility Per Market
+-- ***********************************************************************
+-- Broker Eligibility Per Market: Flags packed into 2 bytes
+
 nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market = {}
 
 -- Size: Broker Eligibility Per Market
@@ -8838,31 +9407,31 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.bits = function(range, value, packet, parent)
 
   -- Preopen: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.preopen, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.preopen, range, value)
 
   -- Broker Eligibility Reserved Upper: 7 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_reserved_upper, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_reserved_upper, range, value)
 
   -- Broker Eligibility Reserved Lower: 2 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_reserved_lower, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_reserved_lower, range, value)
 
   -- Call Auction 2 Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_2_market, range, value)
 
   -- Call Auction 1 Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.call_auction_1_market, range, value)
 
   -- Auction Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_market, range, value)
 
   -- Spot Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.spot_market, range, value)
 
   -- Oddlot Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oddlot_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.oddlot_market, range, value)
 
   -- Normal Market: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal_market, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.normal_market, range, value)
 end
 
 -- Dissect: Broker Eligibility Per Market
@@ -8871,7 +9440,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.dissect = func
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_per_market, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.broker_eligibility_per_market, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.bits(range, value, packet, element)
@@ -8880,7 +9449,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.broker_eligibility_per_market.dissect = func
   return offset + size, value
 end
 
--- Sign On Response Message
+-- ***********************************************************************
+-- Sign On Response Message: Sent as SIGN_ON_REQUEST_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_response_message = {}
 
 -- Size: Sign On Response Message
@@ -9030,12 +9601,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9044,7 +9615,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_response_message.dissect = function(
   end
 end
 
--- Sign On Request Out Message
+-- ***********************************************************************
+-- Sign On Request Out Message: Sent as SIGN_OFF_TRADER_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_out_message = {}
 
 -- Size: Sign On Request Out Message
@@ -9182,12 +9755,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_request_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_request_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9196,7 +9769,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_out_message.dissect = functi
   end
 end
 
--- Purpose Indicator
+-- ***********************************************************************
+-- Purpose Indicator: Flags packed into 1 byte
+
 nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator = {}
 
 -- Size: Purpose Indicator
@@ -9241,25 +9816,25 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.bits = function(range, value, packet, parent)
 
   -- Purpose Reserved: 2 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose_reserved, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose_reserved, range, value)
 
   -- Egm: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.egm, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.egm, range, value)
 
   -- Agm: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.agm, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.agm, range, value)
 
   -- Interest: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.interest, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.interest, range, value)
 
   -- Bonus: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.bonus, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.bonus, range, value)
 
   -- Rights: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.rights, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.rights, range, value)
 
   -- Dividend: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.dividend, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.dividend, range, value)
 end
 
 -- Dissect: Purpose Indicator
@@ -9268,7 +9843,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.dissect = function(buffer,
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose_indicator, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose_indicator, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.bits(range, value, packet, element)
@@ -9277,7 +9852,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.purpose_indicator.dissect = function(buffer,
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Purpose
+
 nse_nsecm_orderentry_nnfdirect_v6_6.purpose = {}
 
 -- Size: Purpose
@@ -9311,12 +9888,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.purpose.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.purpose, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.purpose.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.purpose.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9325,7 +9902,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.purpose.dissect = function(buffer, offset, p
   end
 end
 
--- Eligiblity Indicator
+-- ***********************************************************************
+-- Eligiblity Indicator: Flags packed into 1 byte
+
 nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator = {}
 
 -- Size: Eligiblity Indicator
@@ -9358,16 +9937,16 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.bits = function(range, value, packet, parent)
 
   -- Eligibility Reserved: 5 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligibility_reserved, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligibility_reserved, range, value)
 
   -- Minimum Fill: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.minimum_fill, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.minimum_fill, range, value)
 
   -- Aon: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.aon, range, value)
 
   -- Participate In Market Index: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.participate_in_market_index, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.participate_in_market_index, range, value)
 end
 
 -- Dissect: Eligiblity Indicator
@@ -9376,7 +9955,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.dissect = function(buff
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligiblity_indicator, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligiblity_indicator, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.bits(range, value, packet, element)
@@ -9385,7 +9964,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicator.dissect = function(buff
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Eligiblity Indicators
+
 nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicators = {}
 
 -- Size: Eligiblity Indicators
@@ -9419,12 +10000,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicators.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligiblity_indicators, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligiblity_indicators, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicators.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicators.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9433,7 +10014,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.eligiblity_indicators.dissect = function(buf
   end
 end
 
--- Security Eligibility Indicator
+-- ***********************************************************************
+-- Security Eligibility Indicator: Flags packed into 1 byte
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator = {}
 
 -- Size: Security Eligibility Indicator
@@ -9458,10 +10041,10 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.bits = function(range, value, packet, parent)
 
   -- Security Eligibility Reserved: 7 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligibility_reserved, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligibility_reserved, range, value)
 
   -- Eligibility: 1 Bit
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligibility, range, value)
+  tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.eligibility, range, value)
 end
 
 -- Dissect: Security Eligibility Indicator
@@ -9470,7 +10053,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.dissect = fun
   local range = buffer(offset, size)
   local value = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.parse(range)
   local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligibility_indicator, range, display)
+  local element = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_eligibility_indicator, range, display)
 
   if show.structs then
     nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.bits(range, value, packet, element)
@@ -9479,7 +10062,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_eligibility_indicator.dissect = fun
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Secuirity Eligibility Per Market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market = {}
 
 -- Size: Secuirity Eligibility Per Market
@@ -9499,8 +10084,8 @@ nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market.fields = fu
 
   -- Implicit Secuirity Eligibility Per Market Index
   if secuirity_eligibility_per_market_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secuirity_eligibility_per_market_index, secuirity_eligibility_per_market_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secuirity_eligibility_per_market_index, secuirity_eligibility_per_market_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Eligibility Indicator: Struct of 2 fields
@@ -9523,12 +10108,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market.dissect = function(buffer, offset, packet, parent, secuirity_eligibility_per_market_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secuirity_eligibility_per_market, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secuirity_eligibility_per_market, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market.fields(buffer, offset, packet, parent, secuirity_eligibility_per_market_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9537,7 +10122,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.secuirity_eligibility_per_market.dissect = f
   end
 end
 
--- Security Master Change Message
+-- ***********************************************************************
+-- Security Master Change Message: Sent as BCAST_SECURITY_MSTR_CHG
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_master_change_message = {}
 
 -- Size: Security Master Change Message
@@ -9717,12 +10304,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_master_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_master_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_master_change_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.security_master_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_master_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9731,7 +10318,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_master_change_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Security Status Per Market
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market = {}
 
 -- Size: Security Status Per Market
@@ -9749,8 +10338,8 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market.fields = function
 
   -- Implicit Security Status Per Market Index
   if security_status_per_market_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_per_market_index, security_status_per_market_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_per_market_index, security_status_per_market_index)
+    tree.set_generated(iteration)
   end
 
   -- Status: SHORT
@@ -9763,12 +10352,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market.dissect = function(buffer, offset, packet, parent, security_status_per_market_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_per_market, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_per_market, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market.fields(buffer, offset, packet, parent, security_status_per_market_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9777,7 +10366,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_status_per_market.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Token And Eligibility
+
 nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility = {}
 
 -- Size: Token And Eligibility
@@ -9796,8 +10387,8 @@ nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility.fields = function(buff
 
   -- Implicit Token And Eligibility Index
   if token_and_eligibility_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token_and_eligibility_index, token_and_eligibility_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token_and_eligibility_index, token_and_eligibility_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -9815,12 +10406,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility.dissect = function(buffer, offset, packet, parent, token_and_eligibility_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token_and_eligibility, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.token_and_eligibility, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility.fields(buffer, offset, packet, parent, token_and_eligibility_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9829,7 +10420,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.token_and_eligibility.dissect = function(buf
   end
 end
 
--- Security Status Change Message
+-- ***********************************************************************
+-- Security Status Change Message: Sent as BCAST_SECURITY_STATUS_CHG, BCAST_SECURITY_STATUS_CHG_PREO
+
 nse_nsecm_orderentry_nnfdirect_v6_6.security_status_change_message = {}
 
 -- Size: Security Status Change Message
@@ -9861,12 +10454,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.security_status_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.security_status_change_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.security_status_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.security_status_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9875,7 +10468,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.security_status_change_message.dissect = fun
   end
 end
 
--- Password Reset Out Message
+-- ***********************************************************************
+-- Password Reset Out Message: Sent as RESET_PASSWORD_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_out_message = {}
 
 -- Size: Password Reset Out Message
@@ -9909,12 +10504,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password_reset_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password_reset_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9923,7 +10518,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_out_message.dissect = functio
   end
 end
 
--- Order Limit Update Out Message
+-- ***********************************************************************
+-- Order Limit Update Out Message: Sent as DEALER_LIMIT_UPDATE_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_out_message = {}
 
 -- Size: Order Limit Update Out Message
@@ -9977,12 +10574,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_limit_update_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_limit_update_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9991,7 +10588,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_out_message.dissect = fun
   end
 end
 
--- Order Entry Short Message
+-- ***********************************************************************
+-- Order Entry Short Message: Sent as BOARD_LOT_OUT, ORDER_CANCEL_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_short_message = {}
 
 -- Size: Order Entry Short Message
@@ -10181,12 +10780,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_short_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10195,7 +10794,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_short_message.dissect = function
   end
 end
 
--- Order Entry Out Message
+-- ***********************************************************************
+-- Order Entry Out Message: Sent as PRICE_CONFIRMATION, ORDER_MOD_REJECT, QUICK_CANCEL_OUT,
+-- ORDER_CANCEL_REJECT, and others
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_out_message = {}
 
 -- Size: Order Entry Out Message
@@ -10413,12 +11015,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10427,7 +11029,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_out_message.dissect = function(b
   end
 end
 
--- Trade Confirmation Message
+-- ***********************************************************************
+-- Trade Confirmation Message: Sent as ON_STOP_NOTIFICATION, TRADE_CONFIRMATION,
+-- TRADE_CANCEL_CONFIRM, TRADE_CANCEL_REJECT, and others
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_message = {}
 
 -- Size: Trade Confirmation Message
@@ -10589,12 +11194,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_confirmation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_confirmation_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10603,7 +11208,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_confirmation_message.dissect = functio
   end
 end
 
--- Control Message To Trader Message
+-- ***********************************************************************
+-- Control Message To Trader Message: Sent as CTRL_MSG_TO_TRADER
+
 nse_nsecm_orderentry_nnfdirect_v6_6.control_message_to_trader_message = {}
 
 -- Size: Control Message To Trader Message
@@ -10649,12 +11256,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.control_message_to_trader_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.control_message_to_trader_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.control_message_to_trader_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.control_message_to_trader_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.control_message_to_trader_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10663,7 +11270,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.control_message_to_trader_message.dissect = 
   end
 end
 
--- New Encryption Tail
+-- ***********************************************************************
+-- New Encryption Tail: Initialisation vectors used by the new authenticated encryption
+
 nse_nsecm_orderentry_nnfdirect_v6_6.new_encryption_tail = {}
 
 -- Size: New Encryption Tail
@@ -10697,12 +11306,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.new_encryption_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_encryption_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.new_encryption_tail, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.new_encryption_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.new_encryption_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10711,7 +11320,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.new_encryption_tail.dissect = function(buffe
   end
 end
 
--- Existing Encryption Tail
+-- ***********************************************************************
+-- Existing Encryption Tail: Initialisation vector used by the existing encryption
+
 nse_nsecm_orderentry_nnfdirect_v6_6.existing_encryption_tail = {}
 
 -- Size: Existing Encryption Tail
@@ -10737,12 +11348,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.existing_encryption_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.existing_encryption_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.existing_encryption_tail, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.existing_encryption_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.existing_encryption_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10751,7 +11362,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.existing_encryption_tail.dissect = function(
   end
 end
 
--- Cryptographic Payload
+-- ***********************************************************************
+-- Cryptographic Payload: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_payload = {}
 
 -- Dispatch: Cryptographic Payload
@@ -10770,7 +11383,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_payload.dissect = function(buf
   return offset
 end
 
--- Cryptographic Tail
+-- ***********************************************************************
+-- Cryptographic Tail: Initialisation vectors, layout selected by Message Length
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_tail = {}
 
 -- Calculate size of: Cryptographic Tail
@@ -10807,15 +11422,15 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cryptographic_tail, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10824,7 +11439,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cryptographic_tail.dissect = function(buffer
   end
 end
 
--- Gateway Router Response Message
+-- ***********************************************************************
+-- Gateway Router Response Message: Sent as GR_RESPONSE
+
 nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_response_message = {}
 
 -- Calculate size of: Gateway Router Response Message
@@ -10894,12 +11511,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gateway_router_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gateway_router_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10908,7 +11525,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_response_message.dissect = fu
   end
 end
 
--- Box Sign On Response Message
+-- ***********************************************************************
+-- Box Sign On Response Message: Sent as BOX_SIGN_ON_REQUEST_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_response_message = {}
 
 -- Size: Box Sign On Response Message
@@ -10942,12 +11561,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_on_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_on_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10956,7 +11575,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_response_message.dissect = funct
   end
 end
 
--- Error Response Message
+-- ***********************************************************************
+-- Error Response Message: Sent as ERROR_RESPONSE_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.error_response_message = {}
 
 -- Size: Error Response Message
@@ -10986,12 +11607,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.error_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.error_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.error_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.error_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11000,7 +11621,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.error_response_message.dissect = function(bu
   end
 end
 
--- Cancel On Logout Status Response Message
+-- ***********************************************************************
+-- Cancel On Logout Status Response Message: Sent as COL_USER_STATUS_CHANGE _OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_response_message = {}
 
 -- Size: Cancel On Logout Status Response Message
@@ -11038,12 +11661,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cancel_on_logout_status_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cancel_on_logout_status_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11052,7 +11675,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_response_message.dis
   end
 end
 
--- Branch Limit
+-- ***********************************************************************
+-- Branch Limit: BRANCH_LIMIT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_limit = {}
 
 -- Size: Branch Limit
@@ -11098,12 +11723,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_limit.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_limit, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_limit, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.branch_limit.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_limit.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11112,7 +11737,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_limit.dissect = function(buffer, offs
   end
 end
 
--- Branch Order Value Limit Update Out Message
+-- ***********************************************************************
+-- Branch Order Value Limit Update Out Message: Sent as BRANCH_ORDER_LIMIT_UPDATE_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_out_message = {}
 
 -- Size: Branch Order Value Limit Update Out Message
@@ -11154,12 +11781,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_order_value_limit_update_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_order_value_limit_update_out_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11168,7 +11795,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_out_message.
   end
 end
 
+-- ***********************************************************************
 -- Inquirydata
+
 nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata = {}
 
 -- Size: Inquirydata
@@ -11196,8 +11825,8 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata.fields = function(buffer, offset
 
   -- Implicit Inquirydata Index
   if inquirydata_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inquirydata_index, inquirydata_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inquirydata_index, inquirydata_index)
+    tree.set_generated(iteration)
   end
 
   -- Token: LONG
@@ -11240,12 +11869,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata.dissect = function(buffer, offset, packet, parent, inquirydata_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inquirydata, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inquirydata, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata.fields(buffer, offset, packet, parent, inquirydata_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11254,7 +11883,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inquirydata.dissect = function(buffer, offse
   end
 end
 
--- Auction Inquiry Response Message
+-- ***********************************************************************
+-- Auction Inquiry Response Message: Sent as AUCTION_INQUIRY_OUT
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_response_message = {}
 
 -- Size: Auction Inquiry Response Message
@@ -11286,12 +11917,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_inquiry_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_inquiry_response_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11300,7 +11931,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_response_message.dissect = f
   end
 end
 
--- Server Message Payload
+-- ***********************************************************************
+-- Server Message Payload: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_message_payload = {}
 
 -- Dispatch: Server Message Payload
@@ -11365,7 +11998,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_message_payload.dissect = function(bu
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: MESSAGE_HEADER
+
 nse_nsecm_orderentry_nnfdirect_v6_6.message_header = {}
 
 -- Size: Message Header
@@ -11423,12 +12058,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_header, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11437,7 +12072,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.message_header.dissect = function(buffer, of
   end
 end
 
--- Server Full Message
+-- ***********************************************************************
+-- Server Full Message: A message the exchange sends with a Message Header of its own, as every
+-- interactive message has
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message = {}
 
 -- Read runtime size of: Server Full Message
@@ -11478,11 +12116,11 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_full_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_full_message, buffer(offset, 0))
     local current = nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message.fields(buffer, offset, packet, parent, size_of_server_full_message)
-    parent:set_len(size_of_server_full_message)
+    tree.set_len(parent, size_of_server_full_message)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11493,7 +12131,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message.dissect = function(buffe
   end
 end
 
--- Server Message Data
+-- ***********************************************************************
+-- Server Message Data: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_message_data = {}
 
 -- Dispatch: Server Message Data
@@ -11523,7 +12163,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_message_data.dissect = function(buffe
   return nse_nsecm_orderentry_nnfdirect_v6_6.server_full_message.dissect(buffer, offset, packet, parent)
 end
 
--- Server Session Packet
+-- ***********************************************************************
+-- Server Session Packet: Every packet the exchange sends after its registration response
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet = {}
 
 -- Calculate size of: Server Session Packet
@@ -11561,7 +12203,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.fields = function(buff
     local decrypted = aes256_gcm_stream_decrypt(buffer(index, buffer:len() - index), packet, nse_nsecm_orderentry_nnfdirect_v6_6.decrypt, "cryptographickey", "cryptographiciv")
     if decrypted == nil then
       server_message_data_encrypted = true
-      parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_message_data_encrypted, buffer(index, buffer:len() - index))
+      tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_message_data_encrypted, buffer(index, buffer:len() - index))
     else
       buffer = decrypted
       index = 0
@@ -11586,12 +12228,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_session_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_session_packet, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11600,7 +12242,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.dissect = function(buf
   end
 end
 
--- Server Registration Packet
+-- ***********************************************************************
+-- Server Registration Packet: Secure Box Registration Response, the exchange's first packet on the
+-- connection, never encrypted
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_registration_packet = {}
 
 -- Calculate size of: Server Registration Packet
@@ -11647,12 +12292,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.server_registration_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_registration_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_registration_packet, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.server_registration_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.server_registration_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11661,7 +12306,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_registration_packet.dissect = functio
   end
 end
 
--- Server Packet Body
+-- ***********************************************************************
+-- Server Packet Body: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_packet_body = {}
 
 -- Dispatch: Server Packet Body
@@ -11681,7 +12328,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_packet_body.dissect = function(buffer
   return nse_nsecm_orderentry_nnfdirect_v6_6.server_session_packet.dissect(buffer, offset, packet, parent)
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Packet Length and Sequence number, the first six bytes of the direct interface's
+-- twenty two byte packet header; its last sixteen open each packet body branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.packet_header = {}
 
 -- Size: Packet Header
@@ -11711,12 +12361,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.packet_header, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11725,7 +12375,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.packet_header.dissect = function(buffer, off
   end
 end
 
--- Server Direct Packet
+-- ***********************************************************************
+-- Server Direct Packet: One framed interactive message sent by the exchange
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_direct_packet = {}
 
 -- Display: Server Direct Packet
@@ -11755,16 +12407,16 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_direct_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_direct_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.server_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_6.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
-    parent:set_len(size_of_server_direct_packet)
+    tree.set_len(parent, size_of_server_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.server_direct_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11801,7 +12453,9 @@ local server_direct_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Nnf direct interface Tcp block of one or more packets sent by the exchange
+
 nse_nsecm_orderentry_nnfdirect_v6_6.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -11845,7 +12499,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.server_packet.dissect = function(buffer, pac
   return index
 end
 
--- System Information Request Message
+-- ***********************************************************************
+-- System Information Request Message: A trader asks the trading system for its system information
+
 nse_nsecm_orderentry_nnfdirect_v6_6.system_information_request_message = {}
 
 -- Display: System Information Request Message
@@ -11862,7 +12518,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.system_information_request_message.dissect =
   return offset
 end
 
--- User Order Value Limit Update In Message
+-- ***********************************************************************
+-- User Order Value Limit Update In Message: Sent as USER_ORDER_LIMIT_UPDATE_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_in_message = {}
 
 -- Size: User Order Value Limit Update In Message
@@ -11916,12 +12574,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_value_limit_update_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_order_value_limit_update_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11930,7 +12588,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_order_value_limit_update_in_message.dis
   end
 end
 
--- User Unlock Request Message
+-- ***********************************************************************
+-- User Unlock Request Message: Sent as USER_ADDR_UNLOCK_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_request_message = {}
 
 -- Size: User Unlock Request Message
@@ -11964,12 +12624,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.user_unlock_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11978,7 +12638,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.user_unlock_request_message.dissect = functi
   end
 end
 
--- Trade Modification Cancellation Status Request Message
+-- ***********************************************************************
+-- Trade Modification Cancellation Status Request Message: Sent as TRD_MOD_CXL_STATUS_CHANGE _IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_request_message = {}
 
 -- Size: Trade Modification Cancellation Status Request Message
@@ -12016,12 +12678,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_modification_cancellation_status_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_modification_cancellation_status_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12030,7 +12692,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_modification_cancellation_status_reque
   end
 end
 
--- Update Local Database Request Message
+-- ***********************************************************************
+-- Update Local Database Request Message: Sent as UPDATE_LOCALDB_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_request_message = {}
 
 -- Size: Update Local Database Request Message
@@ -12096,12 +12760,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.update_local_database_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12110,7 +12774,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.update_local_database_request_message.dissec
   end
 end
 
--- Trade Inquiry In Message
+-- ***********************************************************************
+-- Trade Inquiry In Message: Sent as TRADE_CANCEL_IN, TRADE_MOD_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_in_message = {}
 
 -- Size: Trade Inquiry In Message
@@ -12204,12 +12870,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_inquiry_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.trade_inquiry_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12218,7 +12884,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.trade_inquiry_in_message.dissect = function(
   end
 end
 
--- Sign On Request In Message
+-- ***********************************************************************
+-- Sign On Request In Message: Sent as SIGN_ON_REQUEST_IN, SIGN_OFF_TRADER_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_in_message = {}
 
 -- Size: Sign On Request In Message
@@ -12356,12 +13024,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_request_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.sign_on_request_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12370,7 +13038,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.sign_on_request_in_message.dissect = functio
   end
 end
 
--- Password Reset In Message
+-- ***********************************************************************
+-- Password Reset In Message: Sent as RESET_PASSWORD_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_in_message = {}
 
 -- Size: Password Reset In Message
@@ -12404,12 +13074,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password_reset_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.password_reset_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12418,7 +13088,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.password_reset_in_message.dissect = function
   end
 end
 
--- Order Limit Update In Message
+-- ***********************************************************************
+-- Order Limit Update In Message: Sent as DEALER_LIMIT_UPDATE_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_in_message = {}
 
 -- Size: Order Limit Update In Message
@@ -12472,12 +13144,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_limit_update_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_limit_update_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12486,7 +13158,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_limit_update_in_message.dissect = func
   end
 end
 
--- Order Entry In Message
+-- ***********************************************************************
+-- Order Entry In Message: Sent as BOARD_LOT_IN, ORDER_MOD_IN, KILL_SWITCH_IN, ORDER_CANCEL_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_in_message = {}
 
 -- Size: Order Entry In Message
@@ -12704,12 +13378,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.order_entry_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12718,7 +13392,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.order_entry_in_message.dissect = function(bu
   end
 end
 
--- Gateway Router Request Message
+-- ***********************************************************************
+-- Gateway Router Request Message: Sent as GR_REQUEST
+
 nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_request_message = {}
 
 -- Size: Gateway Router Request Message
@@ -12756,12 +13432,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gateway_router_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.gateway_router_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12770,7 +13446,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.gateway_router_request_message.dissect = fun
   end
 end
 
--- Box Sign On Request Message
+-- ***********************************************************************
+-- Box Sign On Request Message: Sent as BOX_SIGN_ON_REQUEST_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_request_message = {}
 
 -- Size: Box Sign On Request Message
@@ -12812,12 +13490,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_on_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_on_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12826,7 +13504,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_on_request_message.dissect = functi
   end
 end
 
--- Box Sign Off Message
+-- ***********************************************************************
+-- Box Sign Off Message: Sent as BOX_SIGN_OFF
+
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_off_message = {}
 
 -- Size: Box Sign Off Message
@@ -12852,12 +13532,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_off_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_off_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.box_sign_off_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_off_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_off_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12866,7 +13546,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.box_sign_off_message.dissect = function(buff
   end
 end
 
--- Auction Inquiry Request Message
+-- ***********************************************************************
+-- Auction Inquiry Request Message: Sent as AUCTION_INQUIRY_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_request_message = {}
 
 -- Size: Auction Inquiry Request Message
@@ -12908,12 +13590,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_inquiry_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.auction_inquiry_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12922,7 +13604,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.auction_inquiry_request_message.dissect = fu
   end
 end
 
--- Secure Box Registration Request Message
+-- ***********************************************************************
+-- Secure Box Registration Request Message: Sent as SECURE_BOX_REGISTRATION_REQUE
+
 nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_request_message = {}
 
 -- Size: Secure Box Registration Request Message
@@ -12948,12 +13632,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secure_box_registration_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.secure_box_registration_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12962,7 +13646,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.secure_box_registration_request_message.diss
   end
 end
 
--- Message Download Request Message
+-- ***********************************************************************
+-- Message Download Request Message: Sent as DOWNLOAD_REQUEST
+
 nse_nsecm_orderentry_nnfdirect_v6_6.message_download_request_message = {}
 
 -- Size: Message Download Request Message
@@ -12988,12 +13674,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.message_download_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_download_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.message_download_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.message_download_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.message_download_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13002,7 +13688,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.message_download_request_message.dissect = f
   end
 end
 
--- Cancel On Logout Status Request Message
+-- ***********************************************************************
+-- Cancel On Logout Status Request Message: Sent as COL_USER_STATUS_CHANGE _IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_request_message = {}
 
 -- Size: Cancel On Logout Status Request Message
@@ -13040,12 +13728,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cancel_on_logout_status_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.cancel_on_logout_status_request_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13054,7 +13742,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.cancel_on_logout_status_request_message.diss
   end
 end
 
--- Branch Order Value Limit Update In Message
+-- ***********************************************************************
+-- Branch Order Value Limit Update In Message: Sent as BRANCH_ORDER_LIMIT_UPDATE_IN
+
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_in_message = {}
 
 -- Size: Branch Order Value Limit Update In Message
@@ -13096,12 +13786,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_in_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_order_value_limit_update_in_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.branch_order_value_limit_update_in_message, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_in_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_in_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13110,7 +13800,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.branch_order_value_limit_update_in_message.d
   end
 end
 
--- Client Message Payload
+-- ***********************************************************************
+-- Client Message Payload: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_message_payload = {}
 
 -- Dispatch: Client Message Payload
@@ -13150,7 +13842,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_message_payload.dissect = function(bu
   return offset
 end
 
--- Client Full Message
+-- ***********************************************************************
+-- Client Full Message: A message the firm sends with a Message Header of its own, as every
+-- interactive message has
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message = {}
 
 -- Read runtime size of: Client Full Message
@@ -13191,11 +13886,11 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_full_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_full_message, buffer(offset, 0))
     local current = nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message.fields(buffer, offset, packet, parent, size_of_client_full_message)
-    parent:set_len(size_of_client_full_message)
+    tree.set_len(parent, size_of_client_full_message)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13206,7 +13901,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message.dissect = function(buffe
   end
 end
 
--- Client Message Data
+-- ***********************************************************************
+-- Client Message Data: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_message_data = {}
 
 -- Dispatch: Client Message Data
@@ -13231,7 +13928,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_message_data.dissect = function(buffe
   return nse_nsecm_orderentry_nnfdirect_v6_6.client_full_message.dissect(buffer, offset, packet, parent)
 end
 
--- Client Session Packet
+-- ***********************************************************************
+-- Client Session Packet: Every packet the firm sends after its registration
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet = {}
 
 -- Calculate size of: Client Session Packet
@@ -13269,7 +13968,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.fields = function(buff
     local decrypted = aes256_gcm_stream_decrypt(buffer(index, buffer:len() - index), packet, nse_nsecm_orderentry_nnfdirect_v6_6.decrypt, "cryptographickey", "cryptographiciv")
     if decrypted == nil then
       client_message_data_encrypted = true
-      parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_message_data_encrypted, buffer(index, buffer:len() - index))
+      tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_message_data_encrypted, buffer(index, buffer:len() - index))
     else
       buffer = decrypted
       index = 0
@@ -13294,12 +13993,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_session_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_session_packet, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13308,7 +14007,10 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.dissect = function(buf
   end
 end
 
--- Client Registration Packet
+-- ***********************************************************************
+-- Client Registration Packet: Secure Box Registration Request, the firm's first packet on the
+-- connection, never encrypted
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_registration_packet = {}
 
 -- Calculate size of: Client Registration Packet
@@ -13355,12 +14057,12 @@ end
 nse_nsecm_orderentry_nnfdirect_v6_6.client_registration_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_registration_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_registration_packet, buffer(offset, 0))
     local index = nse_nsecm_orderentry_nnfdirect_v6_6.client_registration_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.client_registration_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13369,7 +14071,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_registration_packet.dissect = functio
   end
 end
 
--- Client Packet Body
+-- ***********************************************************************
+-- Client Packet Body: Branch
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_packet_body = {}
 
 -- Dispatch: Client Packet Body
@@ -13389,7 +14093,9 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_packet_body.dissect = function(buffer
   return nse_nsecm_orderentry_nnfdirect_v6_6.client_session_packet.dissect(buffer, offset, packet, parent)
 end
 
--- Client Direct Packet
+-- ***********************************************************************
+-- Client Direct Packet: One framed interactive message sent by the firm
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_direct_packet = {}
 
 -- Display: Client Direct Packet
@@ -13419,16 +14125,16 @@ nse_nsecm_orderentry_nnfdirect_v6_6.client_direct_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_direct_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.client_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_6.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
-    parent:set_len(size_of_client_direct_packet)
+    tree.set_len(parent, size_of_client_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_6.client_direct_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13465,7 +14171,9 @@ local client_direct_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Nnf direct interface Tcp block of one or more packets sent by the firm
+
 nse_nsecm_orderentry_nnfdirect_v6_6.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -13611,12 +14319,12 @@ function omi_nse_nsecm_orderentry_nnfdirect_v6_6.dissector(buffer, packet, paren
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_6.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_6.description, "("..buffer:len().." Bytes)")
     return nse_nsecm_orderentry_nnfdirect_v6_6.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nse_nsecm_orderentry_nnfdirect_v6_6, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_6.description, "("..buffer:len().." Bytes)")
   return nse_nsecm_orderentry_nnfdirect_v6_6.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -132,6 +132,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -151,7 +165,9 @@ end
 -- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Fields
 -----------------------------------------------------------------------
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction type.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type = {}
 
 -- Size: Auction Type
@@ -178,12 +194,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type.dissect = functi
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Shares
+-- ***********************************************************************
+-- Buy Shares: Number of shares on buy side eligible to trade at the auction indicative price.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares = {}
 
 -- Size: Buy Shares
@@ -204,12 +222,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares.dissect = function
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.buy_shares, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.buy_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Space filled.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.filler = {}
 
 -- Size: Filler
@@ -227,12 +247,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.filler.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative Auction Price at which the continuous book would match.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price = {}
 
 -- Size: Indicative Price
@@ -259,12 +281,15 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price.dissect = fu
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price.translate(raw)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.length = {}
 
 -- Size: Length
@@ -285,12 +310,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.length.dissect = function(buf
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.length.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted or reason for reject.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status = {}
 
 -- Size: Login Response Status
@@ -318,12 +345,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status.dissect
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id Code
+-- ***********************************************************************
+-- Market Id Code: Market Identifier Code (right padded with spaces).
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.market_id_code = {}
 
 -- Size: Market Id Code
@@ -349,12 +378,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.market_id_code.dissect = func
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.market_id_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.market_id_code, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.market_id_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count = {}
 
 -- Size: Message Count
@@ -375,12 +406,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count.dissect = funct
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length = {}
 
 -- Size: Message Length
@@ -401,12 +434,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length.dissect = func
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type = {}
 
 -- Size: Message Type
@@ -458,12 +493,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type.dissect = functi
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of Add Order messages which will be contained in this spin.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count = {}
 
 -- Size: Order Count
@@ -484,12 +521,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count.dissect = functio
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.order_count, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id = {}
 
 -- Size: Order Id
@@ -510,12 +549,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id.dissect = function(b
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by CXA.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.password = {}
 
 -- Size: Password
@@ -533,12 +574,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.password.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Pid
+-- ***********************************************************************
+-- Pid: Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.pid = {}
 
 -- Size: Pid
@@ -566,12 +609,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.pid.dissect = function(buffer
     display = "Pid: No Value"
   end
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.pid, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.pid, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the order.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price = {}
 
 -- Size: Price
@@ -598,12 +643,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price.dissect = function(buff
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price.translate(raw)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares on the book. For undisclosed orders, the number of shares is zero.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity = {}
 
 -- Size: Quantity
@@ -624,12 +671,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity.dissect = function(b
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved (undefined).
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -650,12 +699,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1.dissect = function
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Shares
+-- ***********************************************************************
+-- Sell Shares: Number of shares on sell side eligible to trade at the auction indicative price.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares = {}
 
 -- Size: Sell Shares
@@ -676,12 +727,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares.dissect = functio
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.sell_shares, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.sell_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Spin is available which is current through this sequence number.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence = {}
 
 -- Size: Sequence
@@ -702,12 +755,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence.dissect = function(b
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by CXA.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -725,12 +780,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.session_sub_id.dissect = func
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: Side of the order.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator = {}
 
 -- Size: Side Indicator
@@ -756,12 +813,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator.dissect = func
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Response Status
+-- ***********************************************************************
+-- Spin Response Status: Accepted or reason for reject.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status = {}
 
 -- Size: Spin Response Status
@@ -788,12 +847,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status.dissect 
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_response_status, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol (right padded with spaces).
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.symbol = {}
 
 -- Size: Symbol
@@ -811,12 +872,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since epoch.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.timestamp = {}
 
 -- Size: Timestamp
@@ -837,12 +900,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.timestamp.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the session for the symbol.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status = {}
 
 -- Size: Trading Status
@@ -875,12 +940,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status.dissect = func
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit = {}
 
 -- Size: Unit
@@ -901,12 +968,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit.dissect = function(buffe
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by CXA.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.username = {}
 
 -- Size: Username
@@ -924,12 +993,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.username.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: The calculated value.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value = {}
 
 -- Size: Value
@@ -956,12 +1027,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value.dissect = function(buff
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value.translate(raw)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.value, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Value Category
+-- ***********************************************************************
+-- Value Category: Category of the calculated value.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category = {}
 
 -- Size: Value Category
@@ -989,12 +1062,14 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category.dissect = func
   local value = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category.parse(range)
   local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.value_category, range, value, display)
+  tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.value_category, range, value, display)
 
   return offset + length, value
 end
 
--- Value Timestamp
+-- ***********************************************************************
+-- Value Timestamp: Timestamp when the calculated value was generated in nanoseconds since epoch.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_timestamp = {}
 
 -- Size: Value Timestamp
@@ -1015,7 +1090,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_timestamp.dissect = fun
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1025,7 +1100,11 @@ end
 -- Dissect Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12
 -----------------------------------------------------------------------
 
--- Auction Update Message
+-- ***********************************************************************
+-- Auction Update Message: Provides the latest indicative auction price and eligible shares for a
+-- symbol in an overlapping order book state. Included in a spin response so the client can populate
+-- the current auction state.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message = {}
 
 -- Size: Auction Update Message
@@ -1075,12 +1154,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.auction_update_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1089,7 +1168,11 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message.dissec
   end
 end
 
--- Calculated Value Message
+-- ***********************************************************************
+-- Calculated Value Message: Carries the latest calculated market value for a specified symbol.
+-- Included in a spin response so the client can populate the latest index, iNAV, or closing price
+-- value.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message = {}
 
 -- Size: Calculated Value Message
@@ -1131,12 +1214,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.calculated_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.calculated_value_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1145,7 +1228,10 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message.diss
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Represents an open order on the CXA book. Included in a spin response to
+-- reconstruct the open order book at the spin sequence number.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1199,12 +1285,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.add_order_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1213,7 +1299,10 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message.dissect = f
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Indicates the current trading status of a security. Included in a spin
+-- response so the client can populate trading state for each symbol.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -1255,12 +1344,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1269,7 +1358,12 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message.dissec
   end
 end
 
--- Spin Finished Message
+-- ***********************************************************************
+-- Spin Finished Message: Sent to indicate that all messages for the spin requested have been sent.
+-- A Spin Finished message is only sent if a Spin Request was not rejected. Upon receipt, any
+-- buffered multicast messages should be applied to the client's copy of the book to make it
+-- current.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message = {}
 
 -- Size: Spin Finished Message
@@ -1295,12 +1389,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_finished_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1309,7 +1403,10 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message.dissect
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: Sent by the Spin Server in response to a client's Spin Request message
+-- indicating whether a spin will be sent.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -1343,12 +1440,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_response_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1357,7 +1454,10 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message.dissect
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: Used by a client's process to request transmission of a spin of the unit's
+-- order book.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -1383,12 +1483,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_request_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1397,7 +1497,10 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message.dissect 
   end
 end
 
--- Spin Image Available Message
+-- ***********************************************************************
+-- Spin Image Available Message: Sent once per second by the Spin Server, indicating through what
+-- sequence number a spin is available.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message = {}
 
 -- Size: Spin Image Available Message
@@ -1423,12 +1526,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_image_available_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.spin_image_available_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1437,7 +1540,11 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message.
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Sent by the Spin Server to the client process in response to a Login
+-- message. The Status field reflects an accepted login or the reason the session was not accepted.
+-- If login fails, the connection will be dropped after the Login Response message is sent.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message = {}
 
 -- Size: Login Response Message
@@ -1463,12 +1570,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_response_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1477,7 +1584,12 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message.dissec
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: First message sent to the Spin Server by the client process after the connection
+-- to the Spin Server is established. Failure to login before sending any other message type will
+-- result in the connection being dropped by the Spin Server. Identical format to the GRP Login
+-- message.
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message = {}
 
 -- Size: Login Message
@@ -1515,12 +1627,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.login_message, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1529,7 +1641,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.payload = {}
 
 -- Dissect: Payload
@@ -1578,7 +1692,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.payload.dissect = function(bu
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header = {}
 
 -- Size: Message Header
@@ -1608,12 +1724,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_header, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1622,7 +1738,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message = {}
 
 -- Read runtime size of: Message
@@ -1646,8 +1764,8 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.fields = function(buf
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1669,11 +1787,11 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message, buffer(offset, 0))
     local current = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1684,7 +1802,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.dissect = function(bu
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1701,7 +1821,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.heartbeat.dissect = function(
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.messages = {}
 
 -- Dispatch: Messages
@@ -1727,7 +1849,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.messages.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header = {}
 
 -- Size: Packet Header
@@ -1765,12 +1889,12 @@ end
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.packet_header, buffer(offset, 0))
     local index = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1779,7 +1903,9 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1845,9 +1971,9 @@ function omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.dissector(buffer
       return length
     end
 
-    local protocol = parent:add(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12, buffer(index, size), omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12, buffer(index, size), omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.description, "("..size.." Bytes)")
     cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

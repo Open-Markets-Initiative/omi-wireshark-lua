@@ -193,6 +193,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -285,7 +299,10 @@ end
 -- Jnx JnxEquities Pts Itch 1.7 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 jnx_jnxequities_pts_itch_v1_7.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -305,25 +322,27 @@ jnx_jnxequities_pts_itch_v1_7.accepted_sequence_number.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jnx_jnxequities_pts_itch_v1_7.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jnx_jnxequities_pts_itch_v1_7.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 jnx_jnxequities_pts_itch_v1_7.accepted_session = {}
 
 -- Size: Accepted Session
@@ -341,12 +360,14 @@ jnx_jnxequities_pts_itch_v1_7.accepted_session.dissect = function(buffer, offset
   local value = trim_left_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Reserved; always blank.
+
 jnx_jnxequities_pts_itch_v1_7.attribution = {}
 
 -- Size: Attribution
@@ -364,12 +385,14 @@ jnx_jnxequities_pts_itch_v1_7.attribution.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.attribution, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: Side of the order.
+
 jnx_jnxequities_pts_itch_v1_7.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -395,12 +418,14 @@ jnx_jnxequities_pts_itch_v1_7.buy_sell_indicator.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_itch_v1_7.buy_sell_indicator.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 jnx_jnxequities_pts_itch_v1_7.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -429,12 +454,14 @@ jnx_jnxequities_pts_itch_v1_7.client_packet_type.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_itch_v1_7.client_packet_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 jnx_jnxequities_pts_itch_v1_7.debug_text = {}
 
 -- Display: Debug Text
@@ -448,12 +475,14 @@ jnx_jnxequities_pts_itch_v1_7.debug_text.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = jnx_jnxequities_pts_itch_v1_7.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.debug_text, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 jnx_jnxequities_pts_itch_v1_7.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -474,12 +503,14 @@ jnx_jnxequities_pts_itch_v1_7.executed_quantity.dissect = function(buffer, offse
   local value = jnx_jnxequities_pts_itch_v1_7.executed_quantity.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Orderbook group identifier.
+
 jnx_jnxequities_pts_itch_v1_7.group = {}
 
 -- Size: Group
@@ -504,12 +535,14 @@ jnx_jnxequities_pts_itch_v1_7.group.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.group, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Price Limit
+-- ***********************************************************************
+-- Lower Price Limit: Minimum tradable price.
+
 jnx_jnxequities_pts_itch_v1_7.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -536,12 +569,14 @@ jnx_jnxequities_pts_itch_v1_7.lower_price_limit.dissect = function(buffer, offse
   local value = jnx_jnxequities_pts_itch_v1_7.lower_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_itch_v1_7.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: Reference number of the match.
+
 jnx_jnxequities_pts_itch_v1_7.match_number = {}
 
 -- Size: Match Number
@@ -562,12 +597,14 @@ jnx_jnxequities_pts_itch_v1_7.match_number.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_itch_v1_7.match_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.match_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 jnx_jnxequities_pts_itch_v1_7.message_count = {}
 
 -- Size: Message Count
@@ -588,12 +625,14 @@ jnx_jnxequities_pts_itch_v1_7.message_count.dissect = function(buffer, offset, p
   local value = jnx_jnxequities_pts_itch_v1_7.message_count.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_count, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 jnx_jnxequities_pts_itch_v1_7.message_length = {}
 
 -- Size: Message Length
@@ -614,12 +653,14 @@ jnx_jnxequities_pts_itch_v1_7.message_length.dissect = function(buffer, offset, 
   local value = jnx_jnxequities_pts_itch_v1_7.message_length.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_length, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 jnx_jnxequities_pts_itch_v1_7.message_type = {}
 
 -- Size: Message Type
@@ -654,12 +695,14 @@ jnx_jnxequities_pts_itch_v1_7.message_type.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_itch_v1_7.message_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message.
+
 jnx_jnxequities_pts_itch_v1_7.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -680,12 +723,14 @@ jnx_jnxequities_pts_itch_v1_7.nanoseconds.dissect = function(buffer, offset, pac
   local value = jnx_jnxequities_pts_itch_v1_7.nanoseconds.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: Reference number of the replaced order.
+
 jnx_jnxequities_pts_itch_v1_7.new_order_number = {}
 
 -- Size: New Order Number
@@ -706,12 +751,14 @@ jnx_jnxequities_pts_itch_v1_7.new_order_number.dissect = function(buffer, offset
   local value = jnx_jnxequities_pts_itch_v1_7.new_order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Reference number of the accepted order; zero indicates a reference price message.
+
 jnx_jnxequities_pts_itch_v1_7.order_number = {}
 
 -- Size: Order Number
@@ -732,12 +779,14 @@ jnx_jnxequities_pts_itch_v1_7.order_number.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_itch_v1_7.order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of the order.
+
 jnx_jnxequities_pts_itch_v1_7.order_type = {}
 
 -- Size: Order Type
@@ -762,12 +811,14 @@ jnx_jnxequities_pts_itch_v1_7.order_type.dissect = function(buffer, offset, pack
   local value = jnx_jnxequities_pts_itch_v1_7.order_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Code
+-- ***********************************************************************
+-- Orderbook Code: International Securities Identification Number (ISIN).
+
 jnx_jnxequities_pts_itch_v1_7.orderbook_code = {}
 
 -- Size: Orderbook Code
@@ -785,12 +836,14 @@ jnx_jnxequities_pts_itch_v1_7.orderbook_code.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.orderbook_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_code, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_code, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook Id
+-- ***********************************************************************
+-- Orderbook Id: 4 digit Quick code.
+
 jnx_jnxequities_pts_itch_v1_7.orderbook_id = {}
 
 -- Size: Orderbook Id
@@ -811,12 +864,14 @@ jnx_jnxequities_pts_itch_v1_7.orderbook_id.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_itch_v1_7.orderbook_id.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.orderbook_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_id, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: Reference number of the original order.
+
 jnx_jnxequities_pts_itch_v1_7.original_order_number = {}
 
 -- Size: Original Order Number
@@ -837,12 +892,14 @@ jnx_jnxequities_pts_itch_v1_7.original_order_number.dissect = function(buffer, o
   local value = jnx_jnxequities_pts_itch_v1_7.original_order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 jnx_jnxequities_pts_itch_v1_7.packet_length = {}
 
 -- Size: Packet Length
@@ -863,12 +920,14 @@ jnx_jnxequities_pts_itch_v1_7.packet_length.dissect = function(buffer, offset, p
   local value = jnx_jnxequities_pts_itch_v1_7.packet_length.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.packet_length, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 jnx_jnxequities_pts_itch_v1_7.password = {}
 
 -- Size: Password
@@ -886,12 +945,15 @@ jnx_jnxequities_pts_itch_v1_7.password.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.password, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order; for a reference price message, a value of 214,748,364.7 (7FFFFFFF hex)
+-- denotes no reference price available.
+
 jnx_jnxequities_pts_itch_v1_7.price = {}
 
 -- Size: Price
@@ -918,12 +980,14 @@ jnx_jnxequities_pts_itch_v1_7.price.dissect = function(buffer, offset, packet, p
   local value = jnx_jnxequities_pts_itch_v1_7.price.translate(raw)
   local display = jnx_jnxequities_pts_itch_v1_7.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Number of decimal places in price fields; value is 1.
+
 jnx_jnxequities_pts_itch_v1_7.price_decimals = {}
 
 -- Size: Price Decimals
@@ -944,12 +1008,14 @@ jnx_jnxequities_pts_itch_v1_7.price_decimals.dissect = function(buffer, offset, 
   local value = jnx_jnxequities_pts_itch_v1_7.price_decimals.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of price range for this price tick size.
+
 jnx_jnxequities_pts_itch_v1_7.price_start = {}
 
 -- Size: Price Start
@@ -976,12 +1042,14 @@ jnx_jnxequities_pts_itch_v1_7.price_start.dissect = function(buffer, offset, pac
   local value = jnx_jnxequities_pts_itch_v1_7.price_start.translate(raw)
   local display = jnx_jnxequities_pts_itch_v1_7.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price_start, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size
+-- ***********************************************************************
+-- Price Tick Size: Price tick size.
+
 jnx_jnxequities_pts_itch_v1_7.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -1008,12 +1076,14 @@ jnx_jnxequities_pts_itch_v1_7.price_tick_size.dissect = function(buffer, offset,
   local value = jnx_jnxequities_pts_itch_v1_7.price_tick_size.translate(raw)
   local display = jnx_jnxequities_pts_itch_v1_7.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price tick size table identifier.
+
 jnx_jnxequities_pts_itch_v1_7.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -1034,12 +1104,14 @@ jnx_jnxequities_pts_itch_v1_7.price_tick_size_table_id.dissect = function(buffer
   local value = jnx_jnxequities_pts_itch_v1_7.price_tick_size_table_id.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total number of shares added to the book.
+
 jnx_jnxequities_pts_itch_v1_7.quantity = {}
 
 -- Size: Quantity
@@ -1060,12 +1132,14 @@ jnx_jnxequities_pts_itch_v1_7.quantity.dissect = function(buffer, offset, packet
   local value = jnx_jnxequities_pts_itch_v1_7.quantity.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.quantity, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 jnx_jnxequities_pts_itch_v1_7.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1091,12 +1165,15 @@ jnx_jnxequities_pts_itch_v1_7.reject_reason_code.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_itch_v1_7.reject_reason_code.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 jnx_jnxequities_pts_itch_v1_7.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1116,25 +1193,28 @@ jnx_jnxequities_pts_itch_v1_7.requested_sequence_number.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_jnx_jnxequities_pts_itch_v1_7.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = jnx_jnxequities_pts_itch_v1_7.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 jnx_jnxequities_pts_itch_v1_7.requested_session = {}
 
 -- Size: Requested Session
@@ -1152,12 +1232,14 @@ jnx_jnxequities_pts_itch_v1_7.requested_session.dissect = function(buffer, offse
   local value = trim_left_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_session, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Number of shares that represent a round lot.
+
 jnx_jnxequities_pts_itch_v1_7.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1178,12 +1260,14 @@ jnx_jnxequities_pts_itch_v1_7.round_lot_size.dissect = function(buffer, offset, 
   local value = jnx_jnxequities_pts_itch_v1_7.round_lot_size.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight of the day that the trading session started.
+
 jnx_jnxequities_pts_itch_v1_7.seconds = {}
 
 -- Size: Seconds
@@ -1198,8 +1282,8 @@ jnx_jnxequities_pts_itch_v1_7.seconds.current = nil
 -- Generated: Seconds
 jnx_jnxequities_pts_itch_v1_7.seconds.generated = function(value, range, packet, parent)
   local display = jnx_jnxequities_pts_itch_v1_7.seconds.display(value)
-  local seconds = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -1214,12 +1298,14 @@ jnx_jnxequities_pts_itch_v1_7.seconds.dissect = function(buffer, offset, packet,
   local value = jnx_jnxequities_pts_itch_v1_7.seconds.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 jnx_jnxequities_pts_itch_v1_7.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1240,12 +1326,14 @@ jnx_jnxequities_pts_itch_v1_7.sequence_number.dissect = function(buffer, offset,
   local value = jnx_jnxequities_pts_itch_v1_7.sequence_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 jnx_jnxequities_pts_itch_v1_7.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1280,12 +1368,14 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_message_type.dissect = function(buffer, 
   local value = jnx_jnxequities_pts_itch_v1_7.sequenced_message_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 jnx_jnxequities_pts_itch_v1_7.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1315,12 +1405,14 @@ jnx_jnxequities_pts_itch_v1_7.server_packet_type.dissect = function(buffer, offs
   local value = jnx_jnxequities_pts_itch_v1_7.server_packet_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 jnx_jnxequities_pts_itch_v1_7.session = {}
 
 -- Size: Session
@@ -1354,12 +1446,15 @@ jnx_jnxequities_pts_itch_v1_7.session.dissect = function(buffer, offset, packet,
 
   local display = jnx_jnxequities_pts_itch_v1_7.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.session, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Short Selling State
+-- ***********************************************************************
+-- Short Selling State: Current short selling price restriction state; values: 0 = No price
+-- restriction, 1 = Price restriction in effect.
+
 jnx_jnxequities_pts_itch_v1_7.short_selling_state = {}
 
 -- Size: Short Selling State
@@ -1385,12 +1480,14 @@ jnx_jnxequities_pts_itch_v1_7.short_selling_state.dissect = function(buffer, off
   local value = jnx_jnxequities_pts_itch_v1_7.short_selling_state.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.short_selling_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.short_selling_state, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.short_selling_state, range, value, display)
 
   return offset + length, value
 end
 
--- System Event
+-- ***********************************************************************
+-- System Event: Refer to the System Events table below.
+
 jnx_jnxequities_pts_itch_v1_7.system_event = {}
 
 -- Size: System Event
@@ -1420,12 +1517,14 @@ jnx_jnxequities_pts_itch_v1_7.system_event.dissect = function(buffer, offset, pa
   local value = jnx_jnxequities_pts_itch_v1_7.system_event.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.system_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.system_event, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.system_event, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state.
+
 jnx_jnxequities_pts_itch_v1_7.trading_state = {}
 
 -- Size: Trading State
@@ -1451,12 +1550,15 @@ jnx_jnxequities_pts_itch_v1_7.trading_state.dissect = function(buffer, offset, p
   local value = jnx_jnxequities_pts_itch_v1_7.trading_state.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.trading_state, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 jnx_jnxequities_pts_itch_v1_7.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1470,12 +1572,14 @@ jnx_jnxequities_pts_itch_v1_7.unsequenced_message.dissect = function(buffer, off
   local value = range:bytes():tohex(false, " ")
   local display = jnx_jnxequities_pts_itch_v1_7.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 jnx_jnxequities_pts_itch_v1_7.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1496,12 +1600,14 @@ jnx_jnxequities_pts_itch_v1_7.unsequenced_message_type.dissect = function(buffer
   local value = jnx_jnxequities_pts_itch_v1_7.unsequenced_message_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v1_7.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Price Limit
+-- ***********************************************************************
+-- Upper Price Limit: Maximum tradable price.
+
 jnx_jnxequities_pts_itch_v1_7.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -1528,12 +1634,14 @@ jnx_jnxequities_pts_itch_v1_7.upper_price_limit.dissect = function(buffer, offse
   local value = jnx_jnxequities_pts_itch_v1_7.upper_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_itch_v1_7.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 jnx_jnxequities_pts_itch_v1_7.username = {}
 
 -- Size: Username
@@ -1551,12 +1659,14 @@ jnx_jnxequities_pts_itch_v1_7.username.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = jnx_jnxequities_pts_itch_v1_7.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.username, range, value, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 jnx_jnxequities_pts_itch_v1_7.timestamp = {}
 
 -- Translate: Timestamp
@@ -1600,12 +1710,12 @@ jnx_jnxequities_pts_itch_v1_7.timestamp.composite = function(buffer, offset, sto
   local nanoseconds = range:uint()
   local value = jnx_jnxequities_pts_itch_v1_7.timestamp.translate(nanoseconds, stored_seconds)
   local display = jnx_jnxequities_pts_itch_v1_7.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.timestamp, range, value, display)
 
   jnx_jnxequities_pts_itch_v1_7.seconds.generated(stored_seconds, range, packet, parent)
 
   display = jnx_jnxequities_pts_itch_v1_7.nanoseconds.display(nanoseconds)
-  parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1628,7 +1738,10 @@ end
 -- Dissect Jnx JnxEquities Pts Itch 1.7
 -----------------------------------------------------------------------
 
--- Order Replaced Message
+-- ***********************************************************************
+-- Order Replaced Message: Order Replaced Message is sent whenever an order in the book has been
+-- replaced.
+
 jnx_jnxequities_pts_itch_v1_7.order_replaced_message = {}
 
 -- Size: Order Replaced Message
@@ -1670,12 +1783,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.order_replaced_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_replaced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_replaced_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.order_replaced_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.order_replaced_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1684,7 +1797,10 @@ jnx_jnxequities_pts_itch_v1_7.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: Order Deleted Message is sent whenever an order in the book has been
+-- canceled.
+
 jnx_jnxequities_pts_itch_v1_7.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -1714,12 +1830,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_deleted_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1728,7 +1844,10 @@ jnx_jnxequities_pts_itch_v1_7.order_deleted_message.dissect = function(buffer, o
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order Executed Message is sent whenever an order in the book is executed
+-- in whole or part.
+
 jnx_jnxequities_pts_itch_v1_7.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1766,12 +1885,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_executed_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1780,7 +1899,10 @@ jnx_jnxequities_pts_itch_v1_7.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- Order Added With Attributes Message
+-- ***********************************************************************
+-- Order Added With Attributes Message: Order Added with Attributes Message will be generated for
+-- orders with market specific attributes accepted by the system.
+
 jnx_jnxequities_pts_itch_v1_7.order_added_with_attributes_message = {}
 
 -- Size: Order Added With Attributes Message
@@ -1838,12 +1960,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.order_added_with_attributes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_added_with_attributes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_added_with_attributes_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.order_added_with_attributes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.order_added_with_attributes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1852,7 +1974,10 @@ jnx_jnxequities_pts_itch_v1_7.order_added_with_attributes_message.dissect = func
   end
 end
 
--- Order Added Without Attributes Message
+-- ***********************************************************************
+-- Order Added Without Attributes Message: Order Added Message will be generated for normal orders
+-- accepted by the system.
+
 jnx_jnxequities_pts_itch_v1_7.order_added_without_attributes_message = {}
 
 -- Size: Order Added Without Attributes Message
@@ -1902,12 +2027,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.order_added_without_attributes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.order_added_without_attributes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.order_added_without_attributes_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.order_added_without_attributes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.order_added_without_attributes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1916,7 +2041,10 @@ jnx_jnxequities_pts_itch_v1_7.order_added_without_attributes_message.dissect = f
   end
 end
 
--- Short Selling Price Restriction State Message
+-- ***********************************************************************
+-- Short Selling Price Restriction State Message: Short Selling Price Restriction State Message
+-- indicates the current short selling price restriction state of an orderbook.
+
 jnx_jnxequities_pts_itch_v1_7.short_selling_price_restriction_state_message = {}
 
 -- Size: Short Selling Price Restriction State Message
@@ -1954,12 +2082,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.short_selling_price_restriction_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.short_selling_price_restriction_state_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.short_selling_price_restriction_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.short_selling_price_restriction_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1968,7 +2096,9 @@ jnx_jnxequities_pts_itch_v1_7.short_selling_price_restriction_state_message.diss
   end
 end
 
--- Trading State Message
+-- ***********************************************************************
+-- Trading State Message: Trading State Message indicates the current trading state of an orderbook.
+
 jnx_jnxequities_pts_itch_v1_7.trading_state_message = {}
 
 -- Size: Trading State Message
@@ -2006,12 +2136,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.trading_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.trading_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.trading_state_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.trading_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.trading_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2020,7 +2150,10 @@ jnx_jnxequities_pts_itch_v1_7.trading_state_message.dissect = function(buffer, o
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Orderbook Directory Messages provide information about orderbooks
+-- available in the Japannext PTS execution system.
+
 jnx_jnxequities_pts_itch_v1_7.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -2078,12 +2211,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.orderbook_directory_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2092,7 +2225,9 @@ jnx_jnxequities_pts_itch_v1_7.orderbook_directory_message.dissect = function(buf
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: Price Tick Size Messages define a set of price tick size tables.
+
 jnx_jnxequities_pts_itch_v1_7.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -2130,12 +2265,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.price_tick_size_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2144,7 +2279,9 @@ jnx_jnxequities_pts_itch_v1_7.price_tick_size_message.dissect = function(buffer,
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages signal data feed, system and market events.
+
 jnx_jnxequities_pts_itch_v1_7.system_event_message = {}
 
 -- Size: System Event Message
@@ -2178,12 +2315,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.system_event_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2192,7 +2329,10 @@ jnx_jnxequities_pts_itch_v1_7.system_event_message.dissect = function(buffer, of
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Reflects the number of seconds past midnight that the Timestamp message was
+-- generated.
+
 jnx_jnxequities_pts_itch_v1_7.seconds_message = {}
 
 -- Size: Seconds Message
@@ -2225,12 +2365,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.seconds_message, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2239,7 +2379,9 @@ jnx_jnxequities_pts_itch_v1_7.seconds_message.dissect = function(buffer, offset,
   end
 end
 
--- Udp Payload
+-- ***********************************************************************
+-- Udp Payload: Branch
+
 jnx_jnxequities_pts_itch_v1_7.udp_payload = {}
 
 -- Dispatch: Udp Payload
@@ -2267,7 +2409,9 @@ jnx_jnxequities_pts_itch_v1_7.udp_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 jnx_jnxequities_pts_itch_v1_7.message_header = {}
 
 -- Size: Message Header
@@ -2297,12 +2441,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2311,7 +2455,9 @@ jnx_jnxequities_pts_itch_v1_7.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 jnx_jnxequities_pts_itch_v1_7.message = {}
 
 -- Read runtime size of: Message
@@ -2335,14 +2481,14 @@ jnx_jnxequities_pts_itch_v1_7.message.fields = function(buffer, offset, packet, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and jnx_jnxequities_pts_itch_v1_7.packet_sequence ~= nil then
-    local sequence = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message_sequence_number, UInt64.new(jnx_jnxequities_pts_itch_v1_7.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message_sequence_number, UInt64.new(jnx_jnxequities_pts_itch_v1_7.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2364,11 +2510,11 @@ jnx_jnxequities_pts_itch_v1_7.message.dissect = function(buffer, offset, packet,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.message, buffer(offset, 0))
     local current = jnx_jnxequities_pts_itch_v1_7.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = jnx_jnxequities_pts_itch_v1_7.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2379,7 +2525,9 @@ jnx_jnxequities_pts_itch_v1_7.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 jnx_jnxequities_pts_itch_v1_7.end_of_session = {}
 
 -- Display: End Of Session
@@ -2396,7 +2544,9 @@ jnx_jnxequities_pts_itch_v1_7.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 jnx_jnxequities_pts_itch_v1_7.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2413,7 +2563,9 @@ jnx_jnxequities_pts_itch_v1_7.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 jnx_jnxequities_pts_itch_v1_7.messages = {}
 
 -- Dispatch: Messages
@@ -2443,7 +2595,9 @@ jnx_jnxequities_pts_itch_v1_7.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 jnx_jnxequities_pts_itch_v1_7.packet_header = {}
 
 -- Size: Packet Header
@@ -2480,12 +2634,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.packet_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2494,7 +2648,9 @@ jnx_jnxequities_pts_itch_v1_7.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 jnx_jnxequities_pts_itch_v1_7.packet = {}
 
 -- Verify required size of Udp packet
@@ -2526,7 +2682,10 @@ jnx_jnxequities_pts_itch_v1_7.packet.dissect = function(buffer, packet, parent)
   return index
 end
 
--- End Of Session Packet
+-- ***********************************************************************
+-- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
+-- Carries no payload
+
 jnx_jnxequities_pts_itch_v1_7.end_of_session_packet = {}
 
 -- Display: End Of Session Packet
@@ -2543,7 +2702,10 @@ jnx_jnxequities_pts_itch_v1_7.end_of_session_packet.dissect = function(buffer, o
   return offset
 end
 
--- Server Heartbeat Packet
+-- ***********************************************************************
+-- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jnx_jnxequities_pts_itch_v1_7.server_heartbeat_packet = {}
 
 -- Display: Server Heartbeat Packet
@@ -2560,7 +2722,10 @@ jnx_jnxequities_pts_itch_v1_7.server_heartbeat_packet.dissect = function(buffer,
   return offset
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 jnx_jnxequities_pts_itch_v1_7.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2588,7 +2753,11 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_message.dissect = function(buffer, offse
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2627,8 +2796,8 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.fields = function(buffer, of
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2640,8 +2809,8 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.fields = function(buffer, of
         jnx_jnxequities_pts_itch_v1_7.stream_occurrence = jnx_jnxequities_pts_itch_v1_7.stream_occurrence + 1
         local value = memo[jnx_jnxequities_pts_itch_v1_7.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2663,11 +2832,11 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.sequenced_data_packet, buffer(offset, 0))
     local current = jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2678,7 +2847,10 @@ jnx_jnxequities_pts_itch_v1_7.sequenced_data_packet.dissect = function(buffer, o
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 jnx_jnxequities_pts_itch_v1_7.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2704,12 +2876,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.login_rejected_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2718,7 +2890,10 @@ jnx_jnxequities_pts_itch_v1_7.login_rejected_packet.dissect = function(buffer, o
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 jnx_jnxequities_pts_itch_v1_7.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2755,12 +2930,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.login_accepted_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2769,7 +2944,10 @@ jnx_jnxequities_pts_itch_v1_7.login_accepted_packet.dissect = function(buffer, o
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 jnx_jnxequities_pts_itch_v1_7.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2808,12 +2986,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.debug_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2822,7 +3000,9 @@ jnx_jnxequities_pts_itch_v1_7.debug_packet.dissect = function(buffer, offset, pa
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 jnx_jnxequities_pts_itch_v1_7.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2845,7 +3025,9 @@ jnx_jnxequities_pts_itch_v1_7.server_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 jnx_jnxequities_pts_itch_v1_7.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2875,12 +3057,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.server_packet_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2889,7 +3071,9 @@ jnx_jnxequities_pts_itch_v1_7.server_packet_header.dissect = function(buffer, of
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 jnx_jnxequities_pts_itch_v1_7.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2922,16 +3106,16 @@ jnx_jnxequities_pts_itch_v1_7.server_soup_bin_tcp_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jnx_jnxequities_pts_itch_v1_7.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jnx_jnxequities_pts_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jnx_jnxequities_pts_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_itch_v1_7.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2968,7 +3152,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 jnx_jnxequities_pts_itch_v1_7.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3022,7 +3208,10 @@ jnx_jnxequities_pts_itch_v1_7.server_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- Logout Request Packet
+-- ***********************************************************************
+-- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 jnx_jnxequities_pts_itch_v1_7.logout_request_packet = {}
 
 -- Display: Logout Request Packet
@@ -3039,7 +3228,10 @@ jnx_jnxequities_pts_itch_v1_7.logout_request_packet.dissect = function(buffer, o
   return offset
 end
 
--- Client Heartbeat Packet
+-- ***********************************************************************
+-- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 jnx_jnxequities_pts_itch_v1_7.client_heartbeat_packet = {}
 
 -- Display: Client Heartbeat Packet
@@ -3056,7 +3248,10 @@ jnx_jnxequities_pts_itch_v1_7.client_heartbeat_packet.dissect = function(buffer,
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 jnx_jnxequities_pts_itch_v1_7.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3100,11 +3295,11 @@ jnx_jnxequities_pts_itch_v1_7.unsequenced_data_packet.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = jnx_jnxequities_pts_itch_v1_7.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = jnx_jnxequities_pts_itch_v1_7.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3115,7 +3310,10 @@ jnx_jnxequities_pts_itch_v1_7.unsequenced_data_packet.dissect = function(buffer,
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 jnx_jnxequities_pts_itch_v1_7.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3153,12 +3351,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.login_request_packet, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3167,7 +3365,9 @@ jnx_jnxequities_pts_itch_v1_7.login_request_packet.dissect = function(buffer, of
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 jnx_jnxequities_pts_itch_v1_7.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3189,7 +3389,9 @@ jnx_jnxequities_pts_itch_v1_7.client_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 jnx_jnxequities_pts_itch_v1_7.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3219,12 +3421,12 @@ end
 jnx_jnxequities_pts_itch_v1_7.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.client_packet_header, buffer(offset, 0))
     local index = jnx_jnxequities_pts_itch_v1_7.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jnx_jnxequities_pts_itch_v1_7.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3233,7 +3435,9 @@ jnx_jnxequities_pts_itch_v1_7.client_packet_header.dissect = function(buffer, of
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 jnx_jnxequities_pts_itch_v1_7.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3266,16 +3470,16 @@ jnx_jnxequities_pts_itch_v1_7.client_soup_bin_tcp_packet.dissect = function(buff
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jnx_jnxequities_pts_itch_v1_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(jnx_jnxequities_pts_itch_v1_7.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_jnx_jnxequities_pts_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jnx_jnxequities_pts_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_itch_v1_7.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3312,7 +3516,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 jnx_jnxequities_pts_itch_v1_7.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3457,18 +3663,18 @@ function omi_jnx_jnxequities_pts_itch_v1_7.dissector(buffer, packet, parent)
 
     if role == "initiator" then
       -- Dissect protocol
-      local protocol = parent:add(omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
+      local protocol = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
       return jnx_jnxequities_pts_itch_v1_7.client_packet.dissect(buffer, packet, protocol)
     end
 
     -- Dissect protocol
-    local protocol = parent:add(omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
     return jnx_jnxequities_pts_itch_v1_7.server_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
     return jnx_jnxequities_pts_itch_v1_7.packet.dissect(buffer, packet, protocol)
   end
 end

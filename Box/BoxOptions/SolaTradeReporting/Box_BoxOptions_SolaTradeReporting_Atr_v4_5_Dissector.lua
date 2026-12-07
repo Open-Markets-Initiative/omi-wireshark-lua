@@ -169,6 +169,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -278,7 +292,14 @@ end
 -- Box BoxOptions SolaTradeReporting Atr 4.5 Fields
 -----------------------------------------------------------------------
 
--- Account Type
+-- ***********************************************************************
+-- Account Type: Account type of the Executing Broker of the trade 6: Public Customer 7: Broker
+-- Dealer 8: Market Maker T: Professional Customer V: Floor Broker Customer W: Broker Dealer cleared
+-- as Customer X: Away Market Maker Y: Floor Broker Dealer Z: Floor Market Maker FLEX Symbology:
+-- Symbol is prefixed by one of the following: ‘1’ (American FLEX Option, Physical-Settled) ‘2’
+-- (European FLEX Option, Physical-Settled) ‘3’ (American FLEX Option, Cash-Settled) ‘4’ (European
+-- FLEX Option, Cash-Settled)
+
 box_boxoptions_solatradereporting_atr_v4_5.account_type = {}
 
 -- Size: Account Type
@@ -311,12 +332,15 @@ box_boxoptions_solatradereporting_atr_v4_5.account_type.dissect = function(buffe
   local value = box_boxoptions_solatradereporting_atr_v4_5.account_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.account_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Acknowledgement Sequence Number
+-- ***********************************************************************
+-- Acknowledgement Sequence Number: Original outbound number of the message being acknowledged,
+-- right justified and zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number = {}
 
 -- Size: Acknowledgement Sequence Number
@@ -337,12 +361,14 @@ box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.disse
   local value = box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.acknowledgement_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.acknowledgement_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Additional Client Memo
+-- ***********************************************************************
+-- Additional Client Memo: Left justified, right blank filled Free text field
+
 box_boxoptions_solatradereporting_atr_v4_5.additional_client_memo = {}
 
 -- Size: Additional Client Memo
@@ -360,12 +386,15 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_client_memo.dissect = func
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.additional_client_memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_client_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_client_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Additional Firm
+-- ***********************************************************************
+-- Additional Firm: Contains the numeric portion of the BOX Participant ID (FirmID) to which this
+-- message is to be drop-copied In the [0001,9999] range Right justified, zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.additional_firm = {}
 
 -- Size: Additional Firm
@@ -385,25 +414,28 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_firm.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Additional Firm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.additional_firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Client Account Number
+-- ***********************************************************************
+-- Client Account Number: Left justified, right blank filled Used with Client Order ID and Client
+-- Memo for Order Identification
+
 box_boxoptions_solatradereporting_atr_v4_5.client_account_number = {}
 
 -- Size: Client Account Number
@@ -421,12 +453,15 @@ box_boxoptions_solatradereporting_atr_v4_5.client_account_number.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.client_account_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_account_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_account_number, range, value, display)
 
   return offset + length, value
 end
 
--- Client Memo
+-- ***********************************************************************
+-- Client Memo: Left justified, right blank filled Used with Client Account Number and Client Order
+-- ID for Order Identification
+
 box_boxoptions_solatradereporting_atr_v4_5.client_memo = {}
 
 -- Size: Client Memo
@@ -444,12 +479,15 @@ box_boxoptions_solatradereporting_atr_v4_5.client_memo.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.client_memo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Left justified, right blank filled Used with Client Account Number and Client
+-- Memo for Order Identification
+
 box_boxoptions_solatradereporting_atr_v4_5.client_order_id = {}
 
 -- Size: Client Order Id
@@ -467,12 +505,14 @@ box_boxoptions_solatradereporting_atr_v4_5.client_order_id.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cmta Broker
+-- ***********************************************************************
+-- Cmta Broker: Contains the numeric portion of the Firm ID who will receive the trade in a CMTA
+
 box_boxoptions_solatradereporting_atr_v4_5.cmta_broker = {}
 
 -- Size: Cmta Broker
@@ -492,25 +532,27 @@ box_boxoptions_solatradereporting_atr_v4_5.cmta_broker.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Cmta Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.cmta_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Control Byte
+-- ***********************************************************************
+-- Control Byte: Unused, always blank
+
 box_boxoptions_solatradereporting_atr_v4_5.control_byte = {}
 
 -- Size: Control Byte
@@ -531,12 +573,15 @@ box_boxoptions_solatradereporting_atr_v4_5.control_byte.dissect = function(buffe
   local value = box_boxoptions_solatradereporting_atr_v4_5.control_byte.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.control_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.control_byte, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.control_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Destination
+-- ***********************************************************************
+-- Destination: Contains the mnemonic of the message destination, Box for Box or the firm's clearing
+-- number
+
 box_boxoptions_solatradereporting_atr_v4_5.destination = {}
 
 -- Size: Destination
@@ -554,12 +599,14 @@ box_boxoptions_solatradereporting_atr_v4_5.destination.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.destination, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.destination, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: Refer to Error Codes below.
+
 box_boxoptions_solatradereporting_atr_v4_5.error_code = {}
 
 -- Size: Error Code
@@ -579,25 +626,27 @@ box_boxoptions_solatradereporting_atr_v4_5.error_code.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Error Text
+-- ***********************************************************************
+-- Error Text: Contains the error description.
+
 box_boxoptions_solatradereporting_atr_v4_5.error_text = {}
 
 -- Size: Error Text
@@ -615,12 +664,15 @@ box_boxoptions_solatradereporting_atr_v4_5.error_text.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.error_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_text, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_text, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Broker
+-- ***********************************************************************
+-- Executing Broker: Contains the numeric portion of the BOX Participant ID executing the trade In
+-- the [0001,9999] range Right justified, zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.executing_broker = {}
 
 -- Size: Executing Broker
@@ -640,25 +692,27 @@ box_boxoptions_solatradereporting_atr_v4_5.executing_broker.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Executing Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.executing_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the instrument YYMMDD
+
 box_boxoptions_solatradereporting_atr_v4_5.expiration_date = {}
 
 -- Size: Expiration Date
@@ -676,12 +730,15 @@ box_boxoptions_solatradereporting_atr_v4_5.expiration_date.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Give Up Destination
+-- ***********************************************************************
+-- Give Up Destination: Firm ID to which the trade is given up, as per the same field defined in the
+-- Give-Up Agreement.
+
 box_boxoptions_solatradereporting_atr_v4_5.give_up_destination = {}
 
 -- Size: Give Up Destination
@@ -699,12 +756,16 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_destination.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.give_up_destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_destination, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_destination, range, value, display)
 
   return offset + length, value
 end
 
--- Give Up Firm
+-- ***********************************************************************
+-- Give Up Firm: Contains the Give-Up Firm Applies only for Message Type 52 (New Give-Up) or Message
+-- Type 53 (Modify Give-Up), otherwise leave blank. The guide states no data type for this field;
+-- read as alphabetic, as every other firm field of this width is.
+
 box_boxoptions_solatradereporting_atr_v4_5.give_up_firm = {}
 
 -- Size: Give Up Firm
@@ -732,12 +793,15 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_firm.dissect = function(buffe
     display = "Give Up Firm: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_firm, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_firm, range, value, display)
 
   return offset + length, value
 end
 
--- Give Up Source
+-- ***********************************************************************
+-- Give Up Source: Firm ID that is giving up the trade, as per the same field defined in the Give-Up
+-- Agreement.
+
 box_boxoptions_solatradereporting_atr_v4_5.give_up_source = {}
 
 -- Size: Give Up Source
@@ -755,12 +819,15 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_source.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.give_up_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_source, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_source, range, value, display)
 
   return offset + length, value
 end
 
--- Initial Sequence Number
+-- ***********************************************************************
+-- Initial Sequence Number: The ATR Server will begin at this specific sequence number In the
+-- [1,99999999] range Right justified, zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number = {}
 
 -- Size: Initial Sequence Number
@@ -780,25 +847,28 @@ box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Initial Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Last User Sequence Number
+-- ***********************************************************************
+-- Last User Sequence Number: This will be the last user sequence number which was sent by the
+-- Participant to the ATR Server.
+
 box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number = {}
 
 -- Size: Last User Sequence Number
@@ -818,25 +888,27 @@ box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Last User Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Status
+-- ***********************************************************************
+-- Liquidity Status: Possible values: ? : Unknown ’ ’: None M: Maker T: Taker
+
 box_boxoptions_solatradereporting_atr_v4_5.liquidity_status = {}
 
 -- Size: Liquidity Status
@@ -862,12 +934,14 @@ box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.dissect = function(b
   local value = box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.liquidity_status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.liquidity_status, range, value, display)
 
   return offset + length, value
 end
 
--- Member Number
+-- ***********************************************************************
+-- Member Number: In the [0001,9999] range Right justified, zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.member_number = {}
 
 -- Size: Member Number
@@ -887,25 +961,27 @@ box_boxoptions_solatradereporting_atr_v4_5.member_number.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Member Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.member_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Flag
+-- ***********************************************************************
+-- Message Flag: Whether the message is a retransmission or a duplicate, blank for a normal message
+
 box_boxoptions_solatradereporting_atr_v4_5.message_flag = {}
 
 -- Size: Message Flag
@@ -931,12 +1007,14 @@ box_boxoptions_solatradereporting_atr_v4_5.message_flag.dissect = function(buffe
   local value = box_boxoptions_solatradereporting_atr_v4_5.message_flag.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.message_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_flag, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The two digits naming which message follows the header
+
 box_boxoptions_solatradereporting_atr_v4_5.message_type = {}
 
 -- Size: Message Type
@@ -983,12 +1061,14 @@ box_boxoptions_solatradereporting_atr_v4_5.message_type.dissect = function(buffe
   local value = box_boxoptions_solatradereporting_atr_v4_5.message_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Position of the trade O: Open C: Close
+
 box_boxoptions_solatradereporting_atr_v4_5.open_close = {}
 
 -- Size: Open Close
@@ -1014,12 +1094,17 @@ box_boxoptions_solatradereporting_atr_v4_5.open_close.dissect = function(buffer,
   local value = box_boxoptions_solatradereporting_atr_v4_5.open_close.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.open_close, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Opposite Account Type
+-- ***********************************************************************
+-- Opposite Account Type: Account type of the opposite Executing Broker of the trade 6: Public
+-- Customer 7: Broker Dealer 8: Market Maker T: Professional Customer V: Floor Broker Customer W:
+-- Broker Dealer cleared as Customer X: Away Market Maker Y: Floor Broker Dealer Z: Floor Market
+-- Maker
+
 box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type = {}
 
 -- Size: Opposite Account Type
@@ -1052,12 +1137,15 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.dissect = funct
   local value = box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_account_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Opposite Executing Broker
+-- ***********************************************************************
+-- Opposite Executing Broker: Populated with the Counterpart Executing Firm ID when the message is
+-- sent to the Executing Broker Otherwise will be filled with ‘0000’.
+
 box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker = {}
 
 -- Size: Opposite Executing Broker
@@ -1077,25 +1165,27 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Opposite Executing Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: C: Call P: Put Blank: If not an option
+
 box_boxoptions_solatradereporting_atr_v4_5.option_type = {}
 
 -- Size: Option Type
@@ -1121,12 +1211,17 @@ box_boxoptions_solatradereporting_atr_v4_5.option_type.dissect = function(buffer
   local value = box_boxoptions_solatradereporting_atr_v4_5.option_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.option_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Parent Transaction Id
+-- ***********************************************************************
+-- Parent Transaction Id: This field will be empty for Trade(30) and TradeCancel (31) Otherwise, it
+-- identifies the Parent Transaction Id of of the Trade For example: For an Allocation, the Unique
+-- Transaction Id is for the Allocation message, and the Parent Transaction Id refers to its parent
+-- Trade under which the Allocation was created
+
 box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id = {}
 
 -- Size: Parent Transaction Id
@@ -1146,25 +1241,29 @@ box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Parent Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Session Name
+-- ***********************************************************************
+-- Participant Session Name: Session Name of the Participant who executed the trade Filled for
+-- Regular (Trade, Trade Cancel, Allocation and Allocation Cancel) Empty for AsOf (Trade, Trade
+-- Cancel, Allocation and Allocation Cancel) when TradeType is ‘A’ (AsOf)
+
 box_boxoptions_solatradereporting_atr_v4_5.participant_session_name = {}
 
 -- Size: Participant Session Name
@@ -1182,12 +1281,16 @@ box_boxoptions_solatradereporting_atr_v4_5.participant_session_name.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.participant_session_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.participant_session_name, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.participant_session_name, range, value, display)
 
   return offset + length, value
 end
 
--- Password Md 5 Encryption
+-- ***********************************************************************
+-- Password Md 5 Encryption: Used when establishing an ATR Logical connection See Section 7 for
+-- details on how to encode password. (Please contact BOX MOC for details about new password
+-- procedure or password reset)
+
 box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption = {}
 
 -- Size: Password Md 5 Encryption
@@ -1208,12 +1311,14 @@ box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.dissect = fu
   local value = box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.password_md_5_encryption, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.password_md_5_encryption, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Transaction price Right justified, Zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.price = {}
 
 -- Size: Price
@@ -1239,13 +1344,13 @@ box_boxoptions_solatradereporting_atr_v4_5.price.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -1253,12 +1358,14 @@ box_boxoptions_solatradereporting_atr_v4_5.price.dissect = function(buffer, offs
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Protocol versions supported: A2, A3
+
 box_boxoptions_solatradereporting_atr_v4_5.protocol_version = {}
 
 -- Size: Protocol Version
@@ -1276,12 +1383,14 @@ box_boxoptions_solatradereporting_atr_v4_5.protocol_version.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Message Type
+-- ***********************************************************************
+-- Reference Message Type: Message Type of the message which caused the error.
+
 box_boxoptions_solatradereporting_atr_v4_5.reference_message_type = {}
 
 -- Size: Reference Message Type
@@ -1301,25 +1410,29 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Message Type is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Trade Number
+-- ***********************************************************************
+-- Reference Trade Number: Identification of the Trade received from the Message Type 30 - Trade
+-- This refers to the Trade Number under which a New Allocation (or Give-Up) is to be created or
+-- under which an existing Allocation (or Give-Up) is to be modified.
+
 box_boxoptions_solatradereporting_atr_v4_5.reference_trade_number = {}
 
 -- Size: Reference Trade Number
@@ -1337,12 +1450,19 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_trade_number.dissect = func
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.reference_trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_trade_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Transaction Id
+-- ***********************************************************************
+-- Reference Transaction Id: For Message Type 42 – New Allocation Identifies the Unique Transaction
+-- ID of the parent Trade under which the Allocation is to be created. For Message Type 43 – Modify
+-- Allocation Identifies the Unique Transaction ID of the original Allocation which is to be
+-- modified. For Message Type 52 – New Give-Up Identifies the Unique Transaction ID of the parent
+-- Trade under which the Give-Up is to be created. For Message Type 53 – Modify Give-Up Identifies
+-- the Unique Transaction ID of the original Give- Up which is to be modified.
+
 box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id = {}
 
 -- Size: Reference Transaction Id
@@ -1362,25 +1482,29 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: If the sequence number is higher than any message number known to the ATR
+-- Server, the Participant will receive the next message from the last sequence number which was
+-- sent by the ATR Server. In the [1,99999999] range, right justified, zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1400,25 +1524,27 @@ box_boxoptions_solatradereporting_atr_v4_5.sequence_number.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sola Message End
+-- ***********************************************************************
+-- Sola Message End: End of text, an ascii character of 0x03, closing every Atr message
+
 box_boxoptions_solatradereporting_atr_v4_5.sola_message_end = {}
 
 -- Size: Sola Message End
@@ -1443,12 +1569,14 @@ box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.dissect = function(b
   local value = box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sola_message_end, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sola_message_end, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Contains the mnemonic of the message source
+
 box_boxoptions_solatradereporting_atr_v4_5.source = {}
 
 -- Size: Source
@@ -1466,12 +1594,15 @@ box_boxoptions_solatradereporting_atr_v4_5.source.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.source, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Option Strike Price The format is defined by the new field ‘Strike Price Fraction
+-- Indicator’. Filled with zero when the instrument is not an option Right justified, Zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.strike_price = {}
 
 -- Size: Strike Price
@@ -1491,25 +1622,27 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Fraction Indicator
+-- ***********************************************************************
+-- Strike Price Fraction Indicator: Define the number of decimal places or fraction positions
+
 box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator = {}
 
 -- Size: Strike Price Fraction Indicator
@@ -1550,12 +1683,16 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.disse
   local value = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price_fraction_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price_fraction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Trader Id
+-- ***********************************************************************
+-- Sub Trader Id: For Allocation (40) and Allocation Cancel (41) messages, the 'Sub-trader ID' field
+-- contains the Market Maker OCC sub-account. For Trade (30) and Trade Cancel (31) messages, the
+-- ‘Sub-trader ID’ field contains the last 2 digits of the Trader ID.
+
 box_boxoptions_solatradereporting_atr_v4_5.sub_trader_id = {}
 
 -- Size: Sub Trader Id
@@ -1573,12 +1710,14 @@ box_boxoptions_solatradereporting_atr_v4_5.sub_trader_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.sub_trader_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sub_trader_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sub_trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument symbol Left justified, Blank padded
+
 box_boxoptions_solatradereporting_atr_v4_5.symbol = {}
 
 -- Size: Symbol
@@ -1596,12 +1735,14 @@ box_boxoptions_solatradereporting_atr_v4_5.symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.symbol, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Time at which the Client Signon is sent (HHMMSS)
+
 box_boxoptions_solatradereporting_atr_v4_5.time = {}
 
 -- Size: Time
@@ -1631,12 +1772,14 @@ box_boxoptions_solatradereporting_atr_v4_5.time.dissect = function(buffer, offse
     display = "Time: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time at which the trade occurred (Eastern Time) HHMMSS
+
 box_boxoptions_solatradereporting_atr_v4_5.timestamp = {}
 
 -- Size: Timestamp
@@ -1658,12 +1801,15 @@ box_boxoptions_solatradereporting_atr_v4_5.timestamp.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.timestamp, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Standard TradeId consisting of: Side field: only the first letter of the verb,
+-- i.e., "B" for Buy and "S" for Sell InstrumentId and GroupId field TradeId field
+
 box_boxoptions_solatradereporting_atr_v4_5.trade_number = {}
 
 -- Size: Trade Number
@@ -1681,12 +1827,21 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_number.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solatradereporting_atr_v4_5.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Possible values: N: Normal – A regular trade O: CrossedOrders – A trade with the same
+-- Firm ID on both sides T: TraderCrossedOrders – A trade with the same Trader ID on both sides M:
+-- TPR Trade – A trade done by a Third Party Router P: PIP – A trade done at the end of a PIP
+-- auction F: FirmDo – A trade resulting from a Directed Order A: AsOf – A trade entered by the BOX
+-- MOC to correct a trade executed on a previous day E: Late – A trade entered by the BOX MOC to
+-- correct a trade executed on the same day S: Solicitation – A trade done as part of a Solicitation
+-- auction I: Facilitation – A trade done as part of a Facilitation auction R: FloorTrade C:
+-- Customer Cross Orders or Qualified Contingent Cross Orders
+
 box_boxoptions_solatradereporting_atr_v4_5.trade_type = {}
 
 -- Size: Trade Type
@@ -1721,12 +1876,14 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_type.dissect = function(buffer,
   local value = box_boxoptions_solatradereporting_atr_v4_5.trade_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Type
+-- ***********************************************************************
+-- Transaction Type: Side of the trader in the present trade B: Buy S: Sell
+
 box_boxoptions_solatradereporting_atr_v4_5.transaction_type = {}
 
 -- Size: Transaction Type
@@ -1752,12 +1909,15 @@ box_boxoptions_solatradereporting_atr_v4_5.transaction_type.dissect = function(b
   local value = box_boxoptions_solatradereporting_atr_v4_5.transaction_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.transaction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.transaction_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.transaction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unique Transaction Id
+-- ***********************************************************************
+-- Unique Transaction Id: Unique Identification for this message. Applies to: Trade (30) Trade
+-- Cancel (31) Allocation (40) Allocation Cancel (41)
+
 box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id = {}
 
 -- Size: Unique Transaction Id
@@ -1777,25 +1937,28 @@ box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Unique Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Identifies the User for a connection. The Username must be configured by BOX MOC
+-- (Please contact BOX MOC for details)
+
 box_boxoptions_solatradereporting_atr_v4_5.username = {}
 
 -- Size: Username
@@ -1816,12 +1979,14 @@ box_boxoptions_solatradereporting_atr_v4_5.username.dissect = function(buffer, o
   local value = box_boxoptions_solatradereporting_atr_v4_5.username.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.username, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Volume of the trade Right justified, Zero padded
+
 box_boxoptions_solatradereporting_atr_v4_5.volume = {}
 
 -- Size: Volume
@@ -1841,25 +2006,27 @@ box_boxoptions_solatradereporting_atr_v4_5.volume.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: No Value")
+    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solatradereporting_atr_v4_5.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 box_boxoptions_solatradereporting_atr_v4_5.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -1938,12 +2105,12 @@ box_boxoptions_solatradereporting_atr_v4_5.scaled_strike_price.dissect = functio
     display = box_boxoptions_solatradereporting_atr_v4_5.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.scaled_strike_price, buffer(offset, length + box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.size), value, display)
+  local field_tree = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.scaled_strike_price, buffer(offset, length + box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.size), value, display)
   local mantissa_display = box_boxoptions_solatradereporting_atr_v4_5.strike_price.display(mantissa)
   local strike_price_fraction_indicator_display = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.display(strike_price_fraction_indicator)
 
-  field_tree:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
+  tree.add(field_tree, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price_fraction_indicator, strike_price_fraction_indicator_range, strike_price_fraction_indicator, strike_price_fraction_indicator_display)
 
   return offset + length + box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.size, value
 end
@@ -1953,7 +2120,10 @@ end
 -- Dissect Box BoxOptions SolaTradeReporting Atr 4.5
 -----------------------------------------------------------------------
 
--- Error Message
+-- ***********************************************************************
+-- Error Message: The guide heads this message up to 112 bytes, while the fields it states measure
+-- 114 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.error_message = {}
 
 -- Size: Error Message
@@ -1987,12 +2157,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_message, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2001,7 +2171,9 @@ box_boxoptions_solatradereporting_atr_v4_5.error_message.dissect = function(buff
   end
 end
 
--- Acknowledgement Message
+-- ***********************************************************************
+-- Acknowledgement Message: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_message = {}
 
 -- Display: Acknowledgement Message
@@ -2018,7 +2190,11 @@ box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_message.dissect = fun
   return offset
 end
 
--- Give Up Cancel
+-- ***********************************************************************
+-- Give Up Cancel: The guide states this message as having the same structure as message type 50,
+-- whose fields are written out here. The guide heads this message 216 bytes, while the fields it
+-- states measure 236 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel = {}
 
 -- Size: Give Up Cancel
@@ -2151,12 +2327,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up_cancel, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2165,7 +2341,10 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel.dissect = function(buf
   end
 end
 
--- Give Up
+-- ***********************************************************************
+-- Give Up: The guide heads this message 220 bytes, while the fields it states measure 236 including
+-- the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.give_up = {}
 
 -- Size: Give Up
@@ -2298,12 +2477,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.give_up.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.give_up, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.give_up.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.give_up.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2312,7 +2491,11 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up.dissect = function(buffer, of
   end
 end
 
--- Allocation Cancel
+-- ***********************************************************************
+-- Allocation Cancel: The guide states this message as having the same structure as message type 30,
+-- whose fields are written out here. The guide heads this message 212 bytes, while the fields it
+-- states measure 228 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel = {}
 
 -- Size: Allocation Cancel
@@ -2437,12 +2620,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.allocation_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.allocation_cancel, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2451,7 +2634,11 @@ box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel.dissect = function(
   end
 end
 
--- Allocation
+-- ***********************************************************************
+-- Allocation: The guide states this message as having the same structure as message type 30, whose
+-- fields are written out here. The guide heads this message 212 bytes, while the fields it states
+-- measure 228 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.allocation = {}
 
 -- Size: Allocation
@@ -2576,12 +2763,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.allocation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.allocation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.allocation, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.allocation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.allocation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2590,7 +2777,11 @@ box_boxoptions_solatradereporting_atr_v4_5.allocation.dissect = function(buffer,
   end
 end
 
--- Trade Cancel
+-- ***********************************************************************
+-- Trade Cancel: The guide states this message as having the same structure as message type 30,
+-- whose fields are written out here. The guide heads this message 212 bytes, while the fields it
+-- states measure 228 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.trade_cancel = {}
 
 -- Size: Trade Cancel
@@ -2715,12 +2906,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.trade_cancel.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_cancel, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_cancel, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.trade_cancel.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.trade_cancel.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2729,7 +2920,10 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_cancel.dissect = function(buffe
   end
 end
 
--- Trade
+-- ***********************************************************************
+-- Trade: The guide heads this message 212 bytes, while the fields it states measure 228 including
+-- the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.trade = {}
 
 -- Size: Trade
@@ -2854,12 +3048,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.trade.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.trade.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.trade.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2868,7 +3062,9 @@ box_boxoptions_solatradereporting_atr_v4_5.trade.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Client Signon Acknowledgment
+
 box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment = {}
 
 -- Size: Client Signon Acknowledgment
@@ -2894,12 +3090,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_signon_acknowledgment, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_signon_acknowledgment, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2908,7 +3104,9 @@ box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment.dissect 
   end
 end
 
--- End Of Trading
+-- ***********************************************************************
+-- End Of Trading: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.end_of_trading = {}
 
 -- Display: End Of Trading
@@ -2925,7 +3123,9 @@ box_boxoptions_solatradereporting_atr_v4_5.end_of_trading.dissect = function(buf
   return offset
 end
 
--- Restart Accepted
+-- ***********************************************************************
+-- Restart Accepted: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.restart_accepted = {}
 
 -- Display: Restart Accepted
@@ -2942,7 +3142,9 @@ box_boxoptions_solatradereporting_atr_v4_5.restart_accepted.dissect = function(b
   return offset
 end
 
--- Circuit Assurance
+-- ***********************************************************************
+-- Circuit Assurance: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.circuit_assurance = {}
 
 -- Display: Circuit Assurance
@@ -2959,7 +3161,9 @@ box_boxoptions_solatradereporting_atr_v4_5.circuit_assurance.dissect = function(
   return offset
 end
 
--- Start Of Day
+-- ***********************************************************************
+-- Start Of Day: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.start_of_day = {}
 
 -- Display: Start Of Day
@@ -2976,7 +3180,9 @@ box_boxoptions_solatradereporting_atr_v4_5.start_of_day.dissect = function(buffe
   return offset
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: The message the header dispatches to, chosen by its message type.
+
 box_boxoptions_solatradereporting_atr_v4_5.server_message = {}
 
 -- Dispatch: Server Message
@@ -3006,7 +3212,9 @@ box_boxoptions_solatradereporting_atr_v4_5.server_message.dissect = function(buf
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Atr message header, twenty eight bytes opening every message either way
+
 box_boxoptions_solatradereporting_atr_v4_5.message_header = {}
 
 -- Size: Message Header
@@ -3056,12 +3264,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_header, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3070,7 +3278,10 @@ box_boxoptions_solatradereporting_atr_v4_5.message_header.dissect = function(buf
   end
 end
 
--- Server Sola Frame
+-- ***********************************************************************
+-- Server Sola Frame: One Atr message sent by the Atr server, opened by the header and closed by an
+-- end of text
+
 box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame = {}
 
 -- Display: Server Sola Frame
@@ -3110,16 +3321,16 @@ box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.server_sola_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.server_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
       undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
-    parent:set_len(size_of_server_sola_frame)
+    tree.set_len(parent, size_of_server_sola_frame)
     local display = box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3158,7 +3369,10 @@ local server_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Atr message sent by the Atr server, opened by the header and closed by an end of
+-- text
+
 box_boxoptions_solatradereporting_atr_v4_5.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3196,7 +3410,10 @@ box_boxoptions_solatradereporting_atr_v4_5.server_packet.dissect = function(buff
   return index
 end
 
--- Delete Give Up
+-- ***********************************************************************
+-- Delete Give Up: The guide states this message as having the same structure as message type 44,
+-- whose fields are written out here.
+
 box_boxoptions_solatradereporting_atr_v4_5.delete_give_up = {}
 
 -- Size: Delete Give Up
@@ -3226,12 +3443,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.delete_give_up.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.delete_give_up, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.delete_give_up, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.delete_give_up.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.delete_give_up.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3240,7 +3457,11 @@ box_boxoptions_solatradereporting_atr_v4_5.delete_give_up.dissect = function(buf
   end
 end
 
--- Modify Give Up
+-- ***********************************************************************
+-- Modify Give Up: The guide states this message as having the same structure as message type 42,
+-- whose fields are written out here. The guide heads this message 106 bytes, while the fields it
+-- states measure 122 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.modify_give_up = {}
 
 -- Size: Modify Give Up
@@ -3310,12 +3531,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.modify_give_up.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.modify_give_up, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.modify_give_up, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.modify_give_up.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.modify_give_up.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3324,7 +3545,11 @@ box_boxoptions_solatradereporting_atr_v4_5.modify_give_up.dissect = function(buf
   end
 end
 
--- New Give Up
+-- ***********************************************************************
+-- New Give Up: The guide states this message as having the same structure as message type 42, whose
+-- fields are written out here. The guide heads this message 106 bytes, while the fields it states
+-- measure 122 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.new_give_up = {}
 
 -- Size: New Give Up
@@ -3394,12 +3619,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.new_give_up.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.new_give_up, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.new_give_up, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.new_give_up.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.new_give_up.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3408,7 +3633,9 @@ box_boxoptions_solatradereporting_atr_v4_5.new_give_up.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Delete Allocation
+
 box_boxoptions_solatradereporting_atr_v4_5.delete_allocation = {}
 
 -- Size: Delete Allocation
@@ -3438,12 +3665,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.delete_allocation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.delete_allocation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.delete_allocation, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.delete_allocation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.delete_allocation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3452,7 +3679,11 @@ box_boxoptions_solatradereporting_atr_v4_5.delete_allocation.dissect = function(
   end
 end
 
--- Modify Allocation
+-- ***********************************************************************
+-- Modify Allocation: The guide states this message as having the same structure as message type 42,
+-- whose fields are written out here. The guide heads this message 106 bytes, while the fields it
+-- states measure 122 including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.modify_allocation = {}
 
 -- Size: Modify Allocation
@@ -3522,12 +3753,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.modify_allocation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.modify_allocation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.modify_allocation, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.modify_allocation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.modify_allocation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3536,7 +3767,10 @@ box_boxoptions_solatradereporting_atr_v4_5.modify_allocation.dissect = function(
   end
 end
 
--- New Allocation
+-- ***********************************************************************
+-- New Allocation: The guide heads this message 106 bytes, while the fields it states measure 122
+-- including the 28 byte header.
+
 box_boxoptions_solatradereporting_atr_v4_5.new_allocation = {}
 
 -- Size: New Allocation
@@ -3606,12 +3840,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.new_allocation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.new_allocation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.new_allocation, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.new_allocation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.new_allocation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3620,7 +3854,9 @@ box_boxoptions_solatradereporting_atr_v4_5.new_allocation.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Client Signon
+
 box_boxoptions_solatradereporting_atr_v4_5.client_signon = {}
 
 -- Size: Client Signon
@@ -3666,12 +3902,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.client_signon.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_signon, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_signon, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.client_signon.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.client_signon.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3680,7 +3916,9 @@ box_boxoptions_solatradereporting_atr_v4_5.client_signon.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Restart Request
+
 box_boxoptions_solatradereporting_atr_v4_5.restart_request = {}
 
 -- Size: Restart Request
@@ -3706,12 +3944,12 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.restart_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.restart_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.restart_request, buffer(offset, 0))
     local index = box_boxoptions_solatradereporting_atr_v4_5.restart_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solatradereporting_atr_v4_5.restart_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3720,7 +3958,9 @@ box_boxoptions_solatradereporting_atr_v4_5.restart_request.dissect = function(bu
   end
 end
 
--- Circuit Response
+-- ***********************************************************************
+-- Circuit Response: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.circuit_response = {}
 
 -- Display: Circuit Response
@@ -3737,7 +3977,9 @@ box_boxoptions_solatradereporting_atr_v4_5.circuit_response.dissect = function(b
   return offset
 end
 
--- Start Of Day Acknowledgement
+-- ***********************************************************************
+-- Start Of Day Acknowledgement: Action
+
 box_boxoptions_solatradereporting_atr_v4_5.start_of_day_acknowledgement = {}
 
 -- Display: Start Of Day Acknowledgement
@@ -3754,7 +3996,9 @@ box_boxoptions_solatradereporting_atr_v4_5.start_of_day_acknowledgement.dissect 
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: The message the header dispatches to, chosen by its message type.
+
 box_boxoptions_solatradereporting_atr_v4_5.client_message = {}
 
 -- Dispatch: Client Message
@@ -3781,7 +4025,10 @@ box_boxoptions_solatradereporting_atr_v4_5.client_message.dissect = function(buf
   return offset
 end
 
--- Client Sola Frame
+-- ***********************************************************************
+-- Client Sola Frame: One Atr message sent by the participant, opened by the header and closed by an
+-- end of text
+
 box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame = {}
 
 -- Display: Client Sola Frame
@@ -3821,16 +4068,16 @@ box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_sola_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
       undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
-    parent:set_len(size_of_client_sola_frame)
+    tree.set_len(parent, size_of_client_sola_frame)
     local display = box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3869,7 +4116,10 @@ local client_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Atr message sent by the participant, opened by the header and closed by an end of
+-- text
+
 box_boxoptions_solatradereporting_atr_v4_5.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4008,12 +4258,12 @@ function omi_box_boxoptions_solatradereporting_atr_v4_5.dissector(buffer, packet
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5, buffer(), omi_box_boxoptions_solatradereporting_atr_v4_5.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5, buffer(), omi_box_boxoptions_solatradereporting_atr_v4_5.description, "("..buffer:len().." Bytes)")
     return box_boxoptions_solatradereporting_atr_v4_5.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5, buffer(), omi_box_boxoptions_solatradereporting_atr_v4_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5, buffer(), omi_box_boxoptions_solatradereporting_atr_v4_5.description, "("..buffer:len().." Bytes)")
   return box_boxoptions_solatradereporting_atr_v4_5.server_packet.dissect(buffer, packet, protocol)
 end
 

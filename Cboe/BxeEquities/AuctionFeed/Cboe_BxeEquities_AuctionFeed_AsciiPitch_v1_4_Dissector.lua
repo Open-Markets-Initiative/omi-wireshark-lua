@@ -116,6 +116,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -225,7 +239,9 @@ end
 -- Cboe BxeEquities AuctionFeed AsciiPitch 1.4 Fields
 -----------------------------------------------------------------------
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: O=Opening C=Closing H=Halt V=Volatility P=Periodic U=Cboe Closing Cross
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type = {}
 
 -- Size: Auction Type
@@ -246,12 +262,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.dissect = function(buf
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_type, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Includes Primary
+-- ***********************************************************************
+-- Includes Primary: P=Includes Primary N=Excludes Primary -=Not specified
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary = {}
 
 -- Size: Includes Primary
@@ -272,12 +290,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.dissect = function
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.includes_primary, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.includes_primary, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Price at which the auction would match if executed now.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_price = {}
 
 -- Size: Indicative Price
@@ -303,13 +323,13 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_price.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: No Value")
+    tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -317,12 +337,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_price.dissect = function
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Shares
+-- ***********************************************************************
+-- Indicative Shares: Number of shares at the Indicative Price.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_shares = {}
 
 -- Size: Indicative Shares
@@ -342,25 +364,27 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: No Value")
+    tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Outside Tolerance
+-- ***********************************************************************
+-- Outside Tolerance: O=Outside tolerance I=Inside tolerance -=Not specified
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance = {}
 
 -- Size: Outside Tolerance
@@ -381,12 +405,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.dissect = functio
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.outside_tolerance, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.outside_tolerance, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying this packet type
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type = {}
 
 -- Size: Packet Type
@@ -419,12 +445,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.dissect = function(buff
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.packet_type, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.password = {}
 
 -- Size: Password
@@ -442,12 +470,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.password.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Auction price.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.price = {}
 
 -- Size: Price
@@ -473,13 +503,13 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.price.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -487,12 +517,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.price.dissect = function(buffer, of
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: Reference price used in tie-breaker situations.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.reference_price = {}
 
 -- Size: Reference Price
@@ -518,13 +550,13 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.reference_price.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: No Value")
+    tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -532,12 +564,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.reference_price.dissect = function(
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -558,12 +592,15 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.dissect = functi
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -581,12 +618,15 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_sequence_number.dissect =
   local value = trim_left_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_session = {}
 
 -- Size: Requested Session
@@ -604,12 +644,15 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_session.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
+-- padded with spaces.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -627,12 +670,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequence_number.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Single ASCII character identifying the sequenced message type
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -658,12 +703,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.dissect = fu
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.session = {}
 
 -- Size: Session
@@ -681,12 +728,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.session.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.session, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Cumulative number of shares executed during the auction.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.shares = {}
 
 -- Size: Shares
@@ -706,25 +755,27 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.shares.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: No Value")
+    tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Soup Lf
+-- ***********************************************************************
+-- Soup Lf: Terminating line feed character
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf = {}
 
 -- Size: Soup Lf
@@ -749,12 +800,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.dissect = function(buffer, 
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.soup_lf, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.soup_lf, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol right padded with spaces.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.symbol = {}
 
 -- Size: Symbol
@@ -772,12 +825,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free form human readable text
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.text = {}
 
 -- Size: Text
@@ -798,12 +853,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.dissect = function(buffer, off
   local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Milliseconds past midnight London time, ASCII numeric, left-padded
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.timestamp = {}
 
 -- Size: Timestamp
@@ -860,19 +917,21 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect = function(buffer
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -886,12 +945,14 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_message.dissect = funct
   local value = range:bytes():tohex(false, " ")
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.username = {}
 
 -- Size: Username
@@ -909,7 +970,7 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.username.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -919,7 +980,11 @@ end
 -- Dissect Cboe BxeEquities AuctionFeed AsciiPitch 1.4
 -----------------------------------------------------------------------
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server. These messages are not sequenced and
+-- may be lost in the event of a socket failure.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet = {}
 
 -- Calculate size of: Unsequenced Data Packet
@@ -954,12 +1019,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -968,7 +1033,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet.dissect = f
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -1006,12 +1074,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_request_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1020,7 +1088,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_request_packet.dissect = func
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: Disseminates the results of an auction in a Cboe auction-eligible
+-- security.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -1058,12 +1129,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_summary_message, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1072,7 +1143,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message.dissect = f
   end
 end
 
--- Auction Update Message
+-- ***********************************************************************
+-- Auction Update Message: Disseminates indicative price and size information during auctions for
+-- Cboe auction-eligible securities.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_update_message = {}
 
 -- Size: Auction Update Message
@@ -1122,12 +1196,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_update_message, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1136,7 +1210,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_update_message.dissect = fu
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -1155,7 +1231,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message.dissect = functio
   return offset
 end
 
--- Sequenced Message Header
+-- ***********************************************************************
+-- Sequenced Message Header: Cboe Europe ASCII Soup sequenced message header
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header = {}
 
 -- Size: Sequenced Message Header
@@ -1185,12 +1263,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_header, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1199,7 +1277,11 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.dissect = 
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet = {}
 
 -- Calculate size of: Sequenced Data Packet
@@ -1241,12 +1323,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_data_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1255,7 +1337,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet.dissect = fun
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
+-- Request Packet from the client.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -1281,12 +1366,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_rejected_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1295,7 +1380,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet.dissect = fun
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
+-- a valid Login Request from the client.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -1325,12 +1413,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.login_accepted_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1339,7 +1427,10 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet.dissect = fun
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems.
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.debug_packet = {}
 
 -- Size: Debug Packet
@@ -1365,12 +1456,12 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.debug_packet, buffer(offset, 0))
     local index = cboe_bxeequities_auctionfeed_asciipitch_v1_4.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1379,7 +1470,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.debug_packet.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -1402,7 +1495,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.payload.dissect = function(buffer, 
   return offset
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Soup 2.0 Lf terminated record
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.frame = {}
 
 -- Display: Frame
@@ -1435,16 +1530,16 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.frame.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_bxeequities_auctionfeed_asciipitch_v1_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
-    parent:set_len(size_of_frame)
+    tree.set_len(parent, size_of_frame)
     local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1483,7 +1578,9 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Soup 2.0 Packet
+
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1536,7 +1633,7 @@ function omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.dissector(buffer, pack
   packet.cols.protocol = omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4, buffer(), omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4, buffer(), omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.description, "("..buffer:len().." Bytes)")
   return cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

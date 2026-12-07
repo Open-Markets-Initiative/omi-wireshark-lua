@@ -103,10 +103,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Memx MemxEquities CommonHeader Tcp 1.2 Fields
 -----------------------------------------------------------------------
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
+
 memx_memxequities_commonheader_tcp_v1_2.client_sbe_message = {}
 
 -- Display: Client Sbe Message
@@ -120,12 +136,14 @@ memx_memxequities_commonheader_tcp_v1_2.client_sbe_message.dissect = function(bu
   local value = range:bytes():tohex(false, " ")
   local display = memx_memxequities_commonheader_tcp_v1_2.client_sbe_message.display(value, packet, parent, size)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.client_sbe_message, range, range:raw(), display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.client_sbe_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Total number of messages to include in the replay
+
 memx_memxequities_commonheader_tcp_v1_2.count = {}
 
 -- Size: Count
@@ -146,12 +164,14 @@ memx_memxequities_commonheader_tcp_v1_2.count.dissect = function(buffer, offset,
   local value = memx_memxequities_commonheader_tcp_v1_2.count.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.count, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Login Reject Code
+-- ***********************************************************************
+-- Login Reject Code: The code for the rejection type
+
 memx_memxequities_commonheader_tcp_v1_2.login_reject_code = {}
 
 -- Size: Login Reject Code
@@ -179,12 +199,14 @@ memx_memxequities_commonheader_tcp_v1_2.login_reject_code.dissect = function(buf
   local value = memx_memxequities_commonheader_tcp_v1_2.login_reject_code.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.login_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Max Sequence Number
+-- ***********************************************************************
+-- Max Sequence Number: The maximum sequence number currently published on this stream
+
 memx_memxequities_commonheader_tcp_v1_2.max_sequence_number = {}
 
 -- Size: Max Sequence Number
@@ -205,12 +227,14 @@ memx_memxequities_commonheader_tcp_v1_2.max_sequence_number.dissect = function(b
   local value = memx_memxequities_commonheader_tcp_v1_2.max_sequence_number.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.max_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.max_sequence_number, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.max_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages which were sent in the replay
+
 memx_memxequities_commonheader_tcp_v1_2.message_count = {}
 
 -- Size: Message Count
@@ -231,12 +255,14 @@ memx_memxequities_commonheader_tcp_v1_2.message_count.dissect = function(buffer,
   local value = memx_memxequities_commonheader_tcp_v1_2.message_count.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_count, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total bytes following the header (does not include this header)
+
 memx_memxequities_commonheader_tcp_v1_2.message_length = {}
 
 -- Size: Message Length
@@ -257,12 +283,14 @@ memx_memxequities_commonheader_tcp_v1_2.message_length.dissect = function(buffer
   local value = memx_memxequities_commonheader_tcp_v1_2.message_length.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 memx_memxequities_commonheader_tcp_v1_2.message_type = {}
 
 -- Size: Message Type
@@ -303,12 +331,14 @@ memx_memxequities_commonheader_tcp_v1_2.message_type.dissect = function(buffer, 
   local value = memx_memxequities_commonheader_tcp_v1_2.message_type.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: The first requested sequence number
+
 memx_memxequities_commonheader_tcp_v1_2.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -329,12 +359,14 @@ memx_memxequities_commonheader_tcp_v1_2.next_sequence_number.dissect = function(
   local value = memx_memxequities_commonheader_tcp_v1_2.next_sequence_number.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Message Count
+-- ***********************************************************************
+-- Pending Message Count: The number of messages to be delivered in this replay
+
 memx_memxequities_commonheader_tcp_v1_2.pending_message_count = {}
 
 -- Size: Pending Message Count
@@ -355,12 +387,14 @@ memx_memxequities_commonheader_tcp_v1_2.pending_message_count.dissect = function
   local value = memx_memxequities_commonheader_tcp_v1_2.pending_message_count.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.pending_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.pending_message_count, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.pending_message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Replay Reject Code
+-- ***********************************************************************
+-- Replay Reject Code: The code for the rejection type
+
 memx_memxequities_commonheader_tcp_v1_2.replay_reject_code = {}
 
 -- Size: Replay Reject Code
@@ -388,12 +422,14 @@ memx_memxequities_commonheader_tcp_v1_2.replay_reject_code.dissect = function(bu
   local value = memx_memxequities_commonheader_tcp_v1_2.replay_reject_code.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.replay_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
+
 memx_memxequities_commonheader_tcp_v1_2.server_sbe_message = {}
 
 -- Display: Server Sbe Message
@@ -407,12 +443,14 @@ memx_memxequities_commonheader_tcp_v1_2.server_sbe_message.dissect = function(bu
   local value = range:bytes():tohex(false, " ")
   local display = memx_memxequities_commonheader_tcp_v1_2.server_sbe_message.display(value, packet, parent, size)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.server_sbe_message, range, range:raw(), display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.server_sbe_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: The identifier for the session for which data is desired
+
 memx_memxequities_commonheader_tcp_v1_2.session_id = {}
 
 -- Size: Session Id
@@ -433,12 +471,14 @@ memx_memxequities_commonheader_tcp_v1_2.session_id.dissect = function(buffer, of
   local value = memx_memxequities_commonheader_tcp_v1_2.session_id.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.session_id, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Reject Code
+-- ***********************************************************************
+-- Stream Reject Code: The code for the rejection type
+
 memx_memxequities_commonheader_tcp_v1_2.stream_reject_code = {}
 
 -- Size: Stream Reject Code
@@ -465,12 +505,14 @@ memx_memxequities_commonheader_tcp_v1_2.stream_reject_code.dissect = function(bu
   local value = memx_memxequities_commonheader_tcp_v1_2.stream_reject_code.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.stream_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_reject_code, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Supported Request Mode
+-- ***********************************************************************
+-- Supported Request Mode: The request mode that this connection supports
+
 memx_memxequities_commonheader_tcp_v1_2.supported_request_mode = {}
 
 -- Size: Supported Request Mode
@@ -497,12 +539,14 @@ memx_memxequities_commonheader_tcp_v1_2.supported_request_mode.dissect = functio
   local value = memx_memxequities_commonheader_tcp_v1_2.supported_request_mode.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.supported_request_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.supported_request_mode, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.supported_request_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Login Token
+
 memx_memxequities_commonheader_tcp_v1_2.token = {}
 
 -- Size: Token
@@ -523,12 +567,14 @@ memx_memxequities_commonheader_tcp_v1_2.token.dissect = function(buffer, offset,
   local value = memx_memxequities_commonheader_tcp_v1_2.token.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.token, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Token Type
+-- ***********************************************************************
+-- Token Type: Login Token type
+
 memx_memxequities_commonheader_tcp_v1_2.token_type = {}
 
 -- Size: Token Type
@@ -549,12 +595,14 @@ memx_memxequities_commonheader_tcp_v1_2.token_type.dissect = function(buffer, of
   local value = memx_memxequities_commonheader_tcp_v1_2.token_type.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.token_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.token_type, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.token_type, range, value, display)
 
   return offset + length, value
 end
 
--- Total Sequence Count
+-- ***********************************************************************
+-- Total Sequence Count: The count of messages that were sent on this stream
+
 memx_memxequities_commonheader_tcp_v1_2.total_sequence_count = {}
 
 -- Size: Total Sequence Count
@@ -575,7 +623,7 @@ memx_memxequities_commonheader_tcp_v1_2.total_sequence_count.dissect = function(
   local value = memx_memxequities_commonheader_tcp_v1_2.total_sequence_count.parse(range)
   local display = memx_memxequities_commonheader_tcp_v1_2.total_sequence_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.total_sequence_count, range, value, display)
+  tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.total_sequence_count, range, value, display)
 
   return offset + length, value
 end
@@ -585,7 +633,9 @@ end
 -- Dissect Memx MemxEquities CommonHeader Tcp 1.2
 -----------------------------------------------------------------------
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Memx Tcp sequenced message
+
 memx_memxequities_commonheader_tcp_v1_2.sequenced_message = {}
 
 -- Read runtime size of: Sequenced Message
@@ -623,11 +673,11 @@ memx_memxequities_commonheader_tcp_v1_2.sequenced_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.sequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.sequenced_message, buffer(offset, 0))
     local current = memx_memxequities_commonheader_tcp_v1_2.sequenced_message.fields(buffer, offset, packet, parent, size_of_sequenced_message)
-    parent:set_len(size_of_sequenced_message)
+    tree.set_len(parent, size_of_sequenced_message)
     local display = memx_memxequities_commonheader_tcp_v1_2.sequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -638,7 +688,9 @@ memx_memxequities_commonheader_tcp_v1_2.sequenced_message.dissect = function(buf
   end
 end
 
--- Stream Complete Message
+-- ***********************************************************************
+-- Stream Complete Message: Memx Tcp Stream Complete Message
+
 memx_memxequities_commonheader_tcp_v1_2.stream_complete_message = {}
 
 -- Size: Stream Complete Message
@@ -664,12 +716,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.stream_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_complete_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.stream_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.stream_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -678,7 +730,9 @@ memx_memxequities_commonheader_tcp_v1_2.stream_complete_message.dissect = functi
   end
 end
 
--- Stream Rejected Message
+-- ***********************************************************************
+-- Stream Rejected Message: Memx Tcp Stream Rejected Message
+
 memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message = {}
 
 -- Size: Stream Rejected Message
@@ -704,12 +758,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_rejected_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -718,7 +772,9 @@ memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message.dissect = functi
   end
 end
 
--- Stream Begin Message
+-- ***********************************************************************
+-- Stream Begin Message: Memx Tcp Stream Begin Message
+
 memx_memxequities_commonheader_tcp_v1_2.stream_begin_message = {}
 
 -- Size: Stream Begin Message
@@ -748,12 +804,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.stream_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_begin_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.stream_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.stream_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -762,7 +818,9 @@ memx_memxequities_commonheader_tcp_v1_2.stream_begin_message.dissect = function(
   end
 end
 
--- Replay Complete Message
+-- ***********************************************************************
+-- Replay Complete Message: Memx Tcp Replay Complete Message
+
 memx_memxequities_commonheader_tcp_v1_2.replay_complete_message = {}
 
 -- Size: Replay Complete Message
@@ -788,12 +846,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_complete_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -802,7 +860,9 @@ memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.dissect = functi
   end
 end
 
--- Replay Rejected Message
+-- ***********************************************************************
+-- Replay Rejected Message: Memx Tcp Replay Rejected Message
+
 memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message = {}
 
 -- Size: Replay Rejected Message
@@ -828,12 +888,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_rejected_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -842,7 +902,9 @@ memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.dissect = functi
   end
 end
 
--- Replay Begin Message
+-- ***********************************************************************
+-- Replay Begin Message: Memx Tcp Replay Begin Message
+
 memx_memxequities_commonheader_tcp_v1_2.replay_begin_message = {}
 
 -- Size: Replay Begin Message
@@ -872,12 +934,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_begin_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -886,7 +948,9 @@ memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.dissect = function(
   end
 end
 
--- Start Of Session Message
+-- ***********************************************************************
+-- Start Of Session Message: Memx Tcp Start of Session Message
+
 memx_memxequities_commonheader_tcp_v1_2.start_of_session_message = {}
 
 -- Size: Start Of Session Message
@@ -912,12 +976,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.start_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.start_of_session_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -926,7 +990,9 @@ memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.dissect = funct
   end
 end
 
--- Login Rejected Message
+-- ***********************************************************************
+-- Login Rejected Message: Memx Tcp Login Rejected Message
+
 memx_memxequities_commonheader_tcp_v1_2.login_rejected_message = {}
 
 -- Size: Login Rejected Message
@@ -952,12 +1018,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_rejected_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -966,7 +1032,9 @@ memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.dissect = functio
   end
 end
 
--- Login Accepted Message
+-- ***********************************************************************
+-- Login Accepted Message: Memx Tcp Login Accepted Message
+
 memx_memxequities_commonheader_tcp_v1_2.login_accepted_message = {}
 
 -- Size: Login Accepted Message
@@ -992,12 +1060,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_accepted_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1006,7 +1074,9 @@ memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.dissect = functio
   end
 end
 
--- Server Data
+-- ***********************************************************************
+-- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
+
 memx_memxequities_commonheader_tcp_v1_2.server_data = {}
 
 -- Dispatch: Server Data
@@ -1033,7 +1103,9 @@ memx_memxequities_commonheader_tcp_v1_2.server_data.dissect = function(buffer, o
   return offset
 end
 
--- Common Header
+-- ***********************************************************************
+-- Common Header: Tcp Common Header
+
 memx_memxequities_commonheader_tcp_v1_2.common_header = {}
 
 -- Size: Common Header
@@ -1063,12 +1135,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.common_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.common_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.common_header, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.common_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.common_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1077,7 +1149,9 @@ memx_memxequities_commonheader_tcp_v1_2.common_header.dissect = function(buffer,
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Memx Tcp packet sent by Memx to the firm
+
 memx_memxequities_commonheader_tcp_v1_2.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1101,7 +1175,9 @@ memx_memxequities_commonheader_tcp_v1_2.server_packet.dissect = function(buffer,
   return index
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Memx Tcp unsequenced message
+
 memx_memxequities_commonheader_tcp_v1_2.unsequenced_message = {}
 
 -- Read runtime size of: Unsequenced Message
@@ -1139,11 +1215,11 @@ memx_memxequities_commonheader_tcp_v1_2.unsequenced_message.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.unsequenced_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.unsequenced_message, buffer(offset, 0))
     local current = memx_memxequities_commonheader_tcp_v1_2.unsequenced_message.fields(buffer, offset, packet, parent, size_of_unsequenced_message)
-    parent:set_len(size_of_unsequenced_message)
+    tree.set_len(parent, size_of_unsequenced_message)
     local display = memx_memxequities_commonheader_tcp_v1_2.unsequenced_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1154,7 +1230,9 @@ memx_memxequities_commonheader_tcp_v1_2.unsequenced_message.dissect = function(b
   end
 end
 
--- Stream Request Message
+-- ***********************************************************************
+-- Stream Request Message: Memx Tcp Stream Request message
+
 memx_memxequities_commonheader_tcp_v1_2.stream_request_message = {}
 
 -- Size: Stream Request Message
@@ -1184,12 +1262,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.stream_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.stream_request_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.stream_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.stream_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1198,7 +1276,9 @@ memx_memxequities_commonheader_tcp_v1_2.stream_request_message.dissect = functio
   end
 end
 
--- Replay All Request Message
+-- ***********************************************************************
+-- Replay All Request Message: Memx Tcp Replay All Request message
+
 memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message = {}
 
 -- Size: Replay All Request Message
@@ -1224,12 +1304,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_all_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_all_request_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1238,7 +1318,9 @@ memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.dissect = fun
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: Memx Tcp Replay Request message
+
 memx_memxequities_commonheader_tcp_v1_2.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -1272,12 +1354,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.replay_request_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1286,7 +1368,9 @@ memx_memxequities_commonheader_tcp_v1_2.replay_request_message.dissect = functio
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Memx Tcp Login message
+
 memx_memxequities_commonheader_tcp_v1_2.login_request_message = {}
 
 -- Size: Login Request Message
@@ -1316,12 +1400,12 @@ end
 memx_memxequities_commonheader_tcp_v1_2.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_request_message, buffer(offset, 0))
     local index = memx_memxequities_commonheader_tcp_v1_2.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = memx_memxequities_commonheader_tcp_v1_2.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1330,7 +1414,9 @@ memx_memxequities_commonheader_tcp_v1_2.login_request_message.dissect = function
   end
 end
 
--- Client Data
+-- ***********************************************************************
+-- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
+
 memx_memxequities_commonheader_tcp_v1_2.client_data = {}
 
 -- Dispatch: Client Data
@@ -1352,7 +1438,9 @@ memx_memxequities_commonheader_tcp_v1_2.client_data.dissect = function(buffer, o
   return offset
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Memx Tcp packet sent by the firm to Memx
+
 memx_memxequities_commonheader_tcp_v1_2.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1499,9 +1587,9 @@ function omi_memx_memxequities_commonheader_tcp_v1_2.dissector(buffer, packet, p
         return length
       end
 
-      local protocol = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2, buffer(index, size), omi_memx_memxequities_commonheader_tcp_v1_2.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2, buffer(index, size), omi_memx_memxequities_commonheader_tcp_v1_2.description, "("..size.." Bytes)")
       memx_memxequities_commonheader_tcp_v1_2.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -1531,9 +1619,9 @@ function omi_memx_memxequities_commonheader_tcp_v1_2.dissector(buffer, packet, p
       return length
     end
 
-    local protocol = parent:add(omi_memx_memxequities_commonheader_tcp_v1_2, buffer(index, size), omi_memx_memxequities_commonheader_tcp_v1_2.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2, buffer(index, size), omi_memx_memxequities_commonheader_tcp_v1_2.description, "("..size.." Bytes)")
     memx_memxequities_commonheader_tcp_v1_2.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

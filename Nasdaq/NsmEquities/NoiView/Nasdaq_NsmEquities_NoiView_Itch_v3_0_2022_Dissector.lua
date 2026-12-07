@@ -143,6 +143,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -162,7 +176,11 @@ end
 -- Nasdaq NsmEquities NoiView Itch 3.0.2022 Fields
 -----------------------------------------------------------------------
 
--- Authenticity
+-- ***********************************************************************
+-- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
+-- live/production, test, or demo state. Please note that firms should only show live issues and
+-- quoting participants on public quotation displays.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.authenticity = {}
 
 -- Size: Authenticity
@@ -188,12 +206,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.authenticity.dissect = function(buffer
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.authenticity.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.authenticity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.authenticity, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.authenticity, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Price
+-- ***********************************************************************
+-- Cross Price: The price at which the cross occurred. Refer to Data Types for field processing
+-- notes.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_price = {}
 
 -- Size: Cross Price
@@ -220,12 +241,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_price.dissect = function(buffer,
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_price, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Denotes the type of Nasdaq cross for which the NOII message is being generated
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_type = {}
 
 -- Size: Cross Type
@@ -252,12 +275,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_type.dissect = function(buffer, 
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_type.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Reference Price
+-- ***********************************************************************
+-- Current Reference Price: Indicates price at which the NOII shares are being calculated.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.current_reference_price = {}
 
 -- Size: Current Reference Price
@@ -284,12 +309,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.current_reference_price.dissect = func
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.current_reference_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.current_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.current_reference_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.current_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the issue
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -316,12 +343,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.current_trading_state.dissect = functi
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Flag
+-- ***********************************************************************
+-- Etp Flag: Indicates whether the security is an exchange traded product (ETP):
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_flag = {}
 
 -- Size: Etp Flag
@@ -352,12 +381,16 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_flag.dissect = function(buffer, of
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_flag.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.etp_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.etp_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Leverage Factor
+-- ***********************************************************************
+-- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
+-- Leverage Factor is rounded to the nearest integer. ETP Leverage Factor currently not supported
+-- for Non-Nasdaq listed ETPs.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_leverage_factor = {}
 
 -- Size: Etp Leverage Factor
@@ -378,12 +411,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_leverage_factor.dissect = function
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_leverage_factor.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.etp_leverage_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.etp_leverage_factor, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.etp_leverage_factor, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System Event Codes
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.event_code = {}
 
 -- Size: Event Code
@@ -414,12 +449,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.event_code.dissect = function(buffer, 
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.event_code.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Far Price
+-- ***********************************************************************
+-- Far Price: A hypothetical auction-clearing price for cross orders only.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.far_price = {}
 
 -- Size: Far Price
@@ -446,12 +483,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.far_price.dissect = function(buffer, o
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.far_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.far_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.far_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.far_price, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status Indicator
+-- ***********************************************************************
+-- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
+-- compliance with NASDAQ continued listing requirements.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -506,12 +546,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.financial_status_indicator.dissect = f
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Indicates the market side of the imbalance
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -539,12 +581,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_direction.dissect = function
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Shares
+-- ***********************************************************************
+-- Imbalance Shares: Number of shares not paired at the Current Reference Price.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_shares = {}
 
 -- Size: Imbalance Shares
@@ -565,12 +609,16 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_shares.dissect = function(bu
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.imbalance_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.imbalance_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.imbalance_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Inverse Indicator
+-- ***********************************************************************
+-- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
+-- Example: An ETP Leverage Factor of 3 and an Inverse value of ‘Y’ indicates the ETP will decrease
+-- by a value of 3.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.inverse_indicator = {}
 
 -- Size: Inverse Indicator
@@ -596,12 +644,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.inverse_indicator.dissect = function(b
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.inverse_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.inverse_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.inverse_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.inverse_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Flag
+-- ***********************************************************************
+-- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release. This field is intended to
+-- help NASDAQ market participant firms comply with FINRA Rule 5131(b).
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_flag = {}
 
 -- Size: Ipo Flag
@@ -632,12 +683,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_flag.dissect = function(buffer, of
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_flag.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Price
+-- ***********************************************************************
+-- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_price = {}
 
 -- Size: Ipo Price
@@ -664,12 +717,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_price.dissect = function(buffer, o
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Qualifier
+-- ***********************************************************************
+-- Ipo Quotation Release Qualifier: IPO Quotation Release Qualifier Code
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_qualifier = {}
 
 -- Size: Ipo Quotation Release Qualifier
@@ -695,12 +750,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_qualifier.dissec
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_qualifier.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quotation_release_qualifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quotation_release_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Time
+-- ***********************************************************************
+-- Ipo Quotation Release Time: Denotes the IPO release time for quotation to the nearest second.
+-- Format: HHMMSS
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_time = {}
 
 -- Size: Ipo Quotation Release Time
@@ -725,12 +783,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_time.dissect = f
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_time.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quotation_release_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quotation_release_time, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quotation_release_time, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification
+-- ***********************************************************************
+-- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ. See
+-- Appendix for allowable values.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_classification = {}
 
 -- Size: Issue Classification
@@ -751,12 +812,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_classification.dissect = functio
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_classification.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.issue_classification, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.issue_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Sub Type
+-- ***********************************************************************
+-- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ. See
+-- Appendix for allowable values.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_sub_type = {}
 
 -- Size: Issue Sub Type
@@ -774,12 +838,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_sub_type.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.issue_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.issue_sub_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.issue_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Reference Price Tier
+-- ***********************************************************************
+-- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
+-- is to be used for the instrument.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.luld_reference_price_tier = {}
 
 -- Size: Luld Reference Price Tier
@@ -810,12 +877,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.luld_reference_price_tier.dissect = fu
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.luld_reference_price_tier.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.luld_reference_price_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.luld_reference_price_tier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.luld_reference_price_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market or listing market tier for the issue
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.market_category = {}
 
 -- Size: Market Category
@@ -864,12 +933,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.market_category.dissect = function(buf
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.market_category.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.market_category, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The Nasdaq generated day-unique Match Number of this execution.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.match_number = {}
 
 -- Size: Match Number
@@ -890,12 +961,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.match_number.dissect = function(buffer
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.match_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message_count = {}
 
 -- Size: Message Count
@@ -916,12 +989,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message_count.dissect = function(buffe
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_count.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message_length = {}
 
 -- Size: Message Length
@@ -942,12 +1017,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message_length.dissect = function(buff
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_length.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message_type = {}
 
 -- Size: Message Type
@@ -978,12 +1055,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message_type.dissect = function(buffer
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_type.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Near Price
+-- ***********************************************************************
+-- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.near_price = {}
 
 -- Size: Near Price
@@ -1010,12 +1089,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.near_price.dissect = function(buffer, 
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.near_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.near_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.near_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.near_price, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Shares
+-- ***********************************************************************
+-- Paired Shares: Indicates the total number of shares that are eligible to be matched at the
+-- Current Reference Price.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.paired_shares = {}
 
 -- Size: Paired Shares
@@ -1036,12 +1118,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.paired_shares.dissect = function(buffe
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.paired_shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.paired_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.paired_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.paired_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Price Variation Indicator
+-- ***********************************************************************
+-- Price Variation Indicator: This field indicates the absolute value of the percentage of deviation
+-- of the Near Indicative Clearing Price to the nearest Current Reference Price.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.price_variation_indicator = {}
 
 -- Size: Price Variation Indicator
@@ -1105,12 +1190,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.price_variation_indicator.dissect = fu
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.price_variation_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.price_variation_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.price_variation_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.price_variation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.reason = {}
 
 -- Size: Reason
@@ -1128,12 +1215,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.reason.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
+-- time of the message dissemination
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -1160,12 +1250,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_action.dissect = function(buff
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1186,12 +1278,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lot_size.dissect = function(buff
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lot_size.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lots Only
+-- ***********************************************************************
+-- Round Lots Only: Indicates if NASDAQ system limits order entry for issue
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lots_only = {}
 
 -- Size: Round Lots Only
@@ -1217,12 +1311,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lots_only.dissect = function(buf
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.round_lots_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.round_lots_only, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.round_lots_only, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1243,12 +1339,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.sequence_number.dissect = function(buf
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.sequence_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.session = {}
 
 -- Size: Session
@@ -1282,12 +1380,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.session.dissect = function(buffer, off
 
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: The number of shares matched in the Nasdaq Cross.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.shares = {}
 
 -- Size: Shares
@@ -1308,12 +1408,15 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.shares.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Threshold Indicator
+-- ***********************************************************************
+-- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
+-- short sales under SEC Rule 203(b)(3).
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
@@ -1344,12 +1447,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.short_sale_threshold_indicator.dissect
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.short_sale_threshold_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.short_sale_threshold_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol for the issue in the NASDAQ execution system.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.stock = {}
 
 -- Size: Stock
@@ -1367,12 +1472,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.stock.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time at which the system event was generated.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.timestamp = {}
 
 -- Size: Timestamp
@@ -1424,12 +1531,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.timestamp.dissect = function(buffer, o
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.timestamp.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Number
+-- ***********************************************************************
+-- Tracking Number: NASDAQ internal tracking number
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.tracking_number = {}
 
 -- Size: Tracking Number
@@ -1450,7 +1559,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.tracking_number.dissect = function(buf
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2022.tracking_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.tracking_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.tracking_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.tracking_number, range, value, display)
 
   return offset + length, value
 end
@@ -1460,7 +1569,10 @@ end
 -- Dissect Nasdaq NsmEquities NoiView Itch 3.0.2022
 -----------------------------------------------------------------------
 
--- Ipo Quoting Period Update Message
+-- ***********************************************************************
+-- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
+-- security.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quoting_period_update_message = {}
 
 -- Size: Ipo Quoting Period Update Message
@@ -1506,12 +1618,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quoting_period_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quoting_period_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.ipo_quoting_period_update_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quoting_period_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quoting_period_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1520,7 +1632,12 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.ipo_quoting_period_update_message.diss
   end
 end
 
--- Cross Trade Message
+-- ***********************************************************************
+-- Cross Trade Message: Cross Trade message indicates that Nasdaq has completed its cross process
+-- for a specific security. Nasdaq sends out a Cross Trade message for all active issues in the
+-- system following the Opening, Closing and EMC cross events. Firms may use the Cross Trade message
+-- to determine when the cross for each security has been completed.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_trade_message = {}
 
 -- Size: Cross Trade Message
@@ -1570,12 +1687,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.cross_trade_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1584,7 +1701,10 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.cross_trade_message.dissect = function
   end
 end
 
--- Noii Message
+-- ***********************************************************************
+-- Noii Message: Nasdaq disseminates NOII data at 5-second intervals in the minutes leading up to
+-- the Nasdaq Opening and Closing Crosses as well as the IPO/Halt Crosses
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.noii_message = {}
 
 -- Size: Noii Message
@@ -1650,12 +1770,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.noii_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.noii_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.noii_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.noii_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.noii_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1664,7 +1784,10 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.noii_message.dissect = function(buffer
   end
 end
 
--- Reg Sho Restriction Message
+-- ***********************************************************************
+-- Reg Sho Restriction Message: NASDAQ processes orders based on the most Reg SHO Restriction status
+-- value.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_restriction_message = {}
 
 -- Size: Reg Sho Restriction Message
@@ -1702,12 +1825,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_restriction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reg_sho_restriction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.reg_sho_restriction_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_restriction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1716,7 +1839,10 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.reg_sho_restriction_message.dissect = 
   end
 end
 
--- Stock Trading Action Message
+-- ***********************************************************************
+-- Stock Trading Action Message: NASDAQ uses this administrative message to indicate the current
+-- trading status of a security to the trading community.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_trading_action_message = {}
 
 -- Size: Stock Trading Action Message
@@ -1758,12 +1884,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1772,7 +1898,10 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_trading_action_message.dissect =
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
+-- messages for all active symbols in the Nasdaq execution system.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -1858,12 +1987,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.stock_directory_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1872,7 +2001,10 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.stock_directory_message.dissect = func
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Reflects the number of seconds past midnight that the Timestamp message was
+-- generated.
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.system_event_message = {}
 
 -- Size: System Event Message
@@ -1906,12 +2038,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1920,7 +2052,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.system_event_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.payload = {}
 
 -- Dispatch: Payload
@@ -1944,7 +2078,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message_header = {}
 
 -- Size: Message Header
@@ -1974,12 +2110,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1988,7 +2124,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message_header.dissect = function(buff
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.message = {}
 
 -- Read runtime size of: Message
@@ -2012,14 +2150,14 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2041,11 +2179,11 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_noiview_itch_v3_0_2022.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2056,7 +2194,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.message.dissect = function(buffer, off
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.end_of_session = {}
 
 -- Display: End Of Session
@@ -2073,7 +2213,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.end_of_session.dissect = function(buff
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2090,7 +2232,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.messages = {}
 
 -- Dispatch: Messages
@@ -2120,7 +2264,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.messages.dissect = function(buffer, of
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_header = {}
 
 -- Size: Packet Header
@@ -2157,12 +2303,12 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2171,7 +2317,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2022.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nsmequities_noiview_itch_v3_0_2022.packet = {}
 
 -- Verify required size of Udp packet
@@ -2210,7 +2358,7 @@ function omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.dissector(buffer, packet,
   packet.cols.protocol = omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2022, buffer(), omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_noiview_itch_v3_0_2022, buffer(), omi_nasdaq_nsmequities_noiview_itch_v3_0_2022.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_noiview_itch_v3_0_2022.packet.dissect(buffer, packet, protocol)
 end
 

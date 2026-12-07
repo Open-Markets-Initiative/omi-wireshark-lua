@@ -222,6 +222,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -238,7 +252,9 @@ end
 -- Moex Spectra OrderEntry Twime 9.12.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Account
+
 moex_spectra_orderentry_twime_v9_12_0.account = {}
 
 -- Size: Account
@@ -272,12 +288,14 @@ moex_spectra_orderentry_twime_v9_12_0.account.dissect = function(buffer, offset,
 
   local display = moex_spectra_orderentry_twime_v9_12_0.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.account, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Message body length
+
 moex_spectra_orderentry_twime_v9_12_0.block_length = {}
 
 -- Size: Block Length
@@ -298,12 +316,14 @@ moex_spectra_orderentry_twime_v9_12_0.block_length.dissect = function(buffer, of
   local value = moex_spectra_orderentry_twime_v9_12_0.block_length.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Id
+
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -329,12 +349,14 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.dissect = function(buffer, offse
   local value = moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cl Ord Link Id
+
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id = {}
 
 -- Size: Cl Ord Link Id
@@ -360,12 +382,14 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.dissect = function(buffer, 
   local value = moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_link_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_link_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Compliance Id
+
 moex_spectra_orderentry_twime_v9_12_0.compliance_id = {}
 
 -- Size: Compliance Id
@@ -415,12 +439,14 @@ moex_spectra_orderentry_twime_v9_12_0.compliance_id.dissect = function(buffer, o
 
   local display = moex_spectra_orderentry_twime_v9_12_0.compliance_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.compliance_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.compliance_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Count
+
 moex_spectra_orderentry_twime_v9_12_0.count = {}
 
 -- Size: Count
@@ -446,12 +472,14 @@ moex_spectra_orderentry_twime_v9_12_0.count.dissect = function(buffer, offset, p
   local value = moex_spectra_orderentry_twime_v9_12_0.count.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.count, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Credentials
+
 moex_spectra_orderentry_twime_v9_12_0.credentials = {}
 
 -- Size: Credentials
@@ -485,12 +513,14 @@ moex_spectra_orderentry_twime_v9_12_0.credentials.dissect = function(buffer, off
 
   local display = moex_spectra_orderentry_twime_v9_12_0.credentials.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.credentials, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.credentials, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Order Id
+
 moex_spectra_orderentry_twime_v9_12_0.display_order_id = {}
 
 -- Size: Display Order Id
@@ -516,12 +546,14 @@ moex_spectra_orderentry_twime_v9_12_0.display_order_id.dissect = function(buffer
   local value = moex_spectra_orderentry_twime_v9_12_0.display_order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_order_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Qty
+
 moex_spectra_orderentry_twime_v9_12_0.display_qty = {}
 
 -- Size: Display Qty
@@ -547,12 +579,14 @@ moex_spectra_orderentry_twime_v9_12_0.display_qty.dissect = function(buffer, off
   local value = moex_spectra_orderentry_twime_v9_12_0.display_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Display Variance Qty
+
 moex_spectra_orderentry_twime_v9_12_0.display_variance_qty = {}
 
 -- Size: Display Variance Qty
@@ -578,12 +612,14 @@ moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.dissect = function(bu
   local value = moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_variance_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_variance_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Establishment Reject Code
+
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code = {}
 
 -- Size: Establishment Reject Code
@@ -614,12 +650,14 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.dissect = functi
   local value = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_reject_code, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_reject_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Id
+
 moex_spectra_orderentry_twime_v9_12_0.event_id = {}
 
 -- Size: Event Id
@@ -645,12 +683,14 @@ moex_spectra_orderentry_twime_v9_12_0.event_id.dissect = function(buffer, offset
   local value = moex_spectra_orderentry_twime_v9_12_0.event_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.event_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expire Date
+
 moex_spectra_orderentry_twime_v9_12_0.expire_date = {}
 
 -- Size: Expire Date
@@ -671,19 +711,21 @@ moex_spectra_orderentry_twime_v9_12_0.expire_date.dissect = function(buffer, off
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expire Date: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- From Seq No
+
 moex_spectra_orderentry_twime_v9_12_0.from_seq_no = {}
 
 -- Size: From Seq No
@@ -709,12 +751,14 @@ moex_spectra_orderentry_twime_v9_12_0.from_seq_no.dissect = function(buffer, off
   local value = moex_spectra_orderentry_twime_v9_12_0.from_seq_no.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.from_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.from_seq_no, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.from_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Keepalive Interval
+
 moex_spectra_orderentry_twime_v9_12_0.keepalive_interval = {}
 
 -- Size: Keepalive Interval
@@ -735,12 +779,14 @@ moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.dissect = function(buff
   local value = moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.keepalive_interval, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.keepalive_interval, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 moex_spectra_orderentry_twime_v9_12_0.last_px = {}
 
 -- Size: Last Px
@@ -767,12 +813,14 @@ moex_spectra_orderentry_twime_v9_12_0.last_px.dissect = function(buffer, offset,
   local value = moex_spectra_orderentry_twime_v9_12_0.last_px.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.last_px, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 moex_spectra_orderentry_twime_v9_12_0.last_qty = {}
 
 -- Size: Last Qty
@@ -798,12 +846,14 @@ moex_spectra_orderentry_twime_v9_12_0.last_qty.dissect = function(buffer, offset
   local value = moex_spectra_orderentry_twime_v9_12_0.last_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.last_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Price
+
 moex_spectra_orderentry_twime_v9_12_0.leg_price = {}
 
 -- Size: Leg Price
@@ -830,12 +880,14 @@ moex_spectra_orderentry_twime_v9_12_0.leg_price.dissect = function(buffer, offse
   local value = moex_spectra_orderentry_twime_v9_12_0.leg_price.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.leg_price, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mode
+
 moex_spectra_orderentry_twime_v9_12_0.mode = {}
 
 -- Size: Mode
@@ -863,12 +915,14 @@ moex_spectra_orderentry_twime_v9_12_0.mode.dissect = function(buffer, offset, pa
   local value = moex_spectra_orderentry_twime_v9_12_0.mode.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.mode, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Seq No
+
 moex_spectra_orderentry_twime_v9_12_0.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -894,12 +948,14 @@ moex_spectra_orderentry_twime_v9_12_0.next_seq_no.dissect = function(buffer, off
   local value = moex_spectra_orderentry_twime_v9_12_0.next_seq_no.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ord Rej Reason
+
 moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
@@ -925,12 +981,14 @@ moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.dissect = function(buffer, 
   local value = moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ord_rej_reason, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ord_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Id
+
 moex_spectra_orderentry_twime_v9_12_0.order_id = {}
 
 -- Size: Order Id
@@ -956,12 +1014,14 @@ moex_spectra_orderentry_twime_v9_12_0.order_id.dissect = function(buffer, offset
   local value = moex_spectra_orderentry_twime_v9_12_0.order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Qty
+
 moex_spectra_orderentry_twime_v9_12_0.order_qty = {}
 
 -- Size: Order Qty
@@ -987,12 +1047,14 @@ moex_spectra_orderentry_twime_v9_12_0.order_qty.dissect = function(buffer, offse
   local value = moex_spectra_orderentry_twime_v9_12_0.order_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_qty, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Penalty Remain
+
 moex_spectra_orderentry_twime_v9_12_0.penalty_remain = {}
 
 -- Size: Penalty Remain
@@ -1018,12 +1080,14 @@ moex_spectra_orderentry_twime_v9_12_0.penalty_remain.dissect = function(buffer, 
   local value = moex_spectra_orderentry_twime_v9_12_0.penalty_remain.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.penalty_remain.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.penalty_remain, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.penalty_remain, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Prev Order Id
+
 moex_spectra_orderentry_twime_v9_12_0.prev_order_id = {}
 
 -- Size: Prev Order Id
@@ -1049,12 +1113,14 @@ moex_spectra_orderentry_twime_v9_12_0.prev_order_id.dissect = function(buffer, o
   local value = moex_spectra_orderentry_twime_v9_12_0.prev_order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.prev_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.prev_order_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.prev_order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 moex_spectra_orderentry_twime_v9_12_0.price = {}
 
 -- Size: Price
@@ -1081,12 +1147,14 @@ moex_spectra_orderentry_twime_v9_12_0.price.dissect = function(buffer, offset, p
   local value = moex_spectra_orderentry_twime_v9_12_0.price.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.price, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Queue Size
+
 moex_spectra_orderentry_twime_v9_12_0.queue_size = {}
 
 -- Size: Queue Size
@@ -1112,12 +1180,14 @@ moex_spectra_orderentry_twime_v9_12_0.queue_size.dissect = function(buffer, offs
   local value = moex_spectra_orderentry_twime_v9_12_0.queue_size.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.queue_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.queue_size, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.queue_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Tag Id
+
 moex_spectra_orderentry_twime_v9_12_0.ref_tag_id = {}
 
 -- Size: Ref Tag Id
@@ -1143,12 +1213,14 @@ moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.dissect = function(buffer, offs
   local value = moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ref_tag_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ref_tag_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Request Timestamp
+
 moex_spectra_orderentry_twime_v9_12_0.request_timestamp = {}
 
 -- Size: Request Timestamp
@@ -1169,19 +1241,21 @@ moex_spectra_orderentry_twime_v9_12_0.request_timestamp.dissect = function(buffe
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Request Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message scheme ID
+
 moex_spectra_orderentry_twime_v9_12_0.schema_id = {}
 
 -- Size: Schema Id
@@ -1206,12 +1280,14 @@ moex_spectra_orderentry_twime_v9_12_0.schema_id.dissect = function(buffer, offse
   local value = moex_spectra_orderentry_twime_v9_12_0.schema_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 moex_spectra_orderentry_twime_v9_12_0.security_group = {}
 
 -- Size: Security Group
@@ -1245,12 +1321,14 @@ moex_spectra_orderentry_twime_v9_12_0.security_group.dissect = function(buffer, 
 
   local display = moex_spectra_orderentry_twime_v9_12_0.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_group, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 moex_spectra_orderentry_twime_v9_12_0.security_id = {}
 
 -- Size: Security Id
@@ -1276,12 +1354,14 @@ moex_spectra_orderentry_twime_v9_12_0.security_id.dissect = function(buffer, off
   local value = moex_spectra_orderentry_twime_v9_12_0.security_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Reject Reason
+
 moex_spectra_orderentry_twime_v9_12_0.session_reject_reason = {}
 
 -- Size: Session Reject Reason
@@ -1309,12 +1389,14 @@ moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.dissect = function(b
   local value = moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_reason, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 moex_spectra_orderentry_twime_v9_12_0.side = {}
 
 -- Size: Side
@@ -1341,12 +1423,14 @@ moex_spectra_orderentry_twime_v9_12_0.side.dissect = function(buffer, offset, pa
   local value = moex_spectra_orderentry_twime_v9_12_0.side.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.side, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message ID
+
 moex_spectra_orderentry_twime_v9_12_0.template_id = {}
 
 -- Size: Template Id
@@ -1398,12 +1482,14 @@ moex_spectra_orderentry_twime_v9_12_0.template_id.dissect = function(buffer, off
   local value = moex_spectra_orderentry_twime_v9_12_0.template_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Termination Code
+
 moex_spectra_orderentry_twime_v9_12_0.termination_code = {}
 
 -- Size: Termination Code
@@ -1439,12 +1525,14 @@ moex_spectra_orderentry_twime_v9_12_0.termination_code.dissect = function(buffer
   local value = moex_spectra_orderentry_twime_v9_12_0.termination_code.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.termination_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.termination_code, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.termination_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 moex_spectra_orderentry_twime_v9_12_0.time_in_force = {}
 
 -- Size: Time In Force
@@ -1473,12 +1561,14 @@ moex_spectra_orderentry_twime_v9_12_0.time_in_force.dissect = function(buffer, o
   local value = moex_spectra_orderentry_twime_v9_12_0.time_in_force.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 moex_spectra_orderentry_twime_v9_12_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1499,19 +1589,21 @@ moex_spectra_orderentry_twime_v9_12_0.timestamp.dissect = function(buffer, offse
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Total Affected Orders
+
 moex_spectra_orderentry_twime_v9_12_0.total_affected_orders = {}
 
 -- Size: Total Affected Orders
@@ -1537,12 +1629,14 @@ moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.dissect = function(b
   local value = moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.total_affected_orders, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.total_affected_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Event
+
 moex_spectra_orderentry_twime_v9_12_0.trad_ses_event = {}
 
 -- Size: Trad Ses Event
@@ -1573,12 +1667,14 @@ moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.dissect = function(buffer, 
   local value = moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trad_ses_event, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.trad_ses_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 moex_spectra_orderentry_twime_v9_12_0.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -1604,12 +1700,14 @@ moex_spectra_orderentry_twime_v9_12_0.trading_session_id.dissect = function(buff
   local value = moex_spectra_orderentry_twime_v9_12_0.trading_session_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trd Match Id
+
 moex_spectra_orderentry_twime_v9_12_0.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -1635,12 +1733,14 @@ moex_spectra_orderentry_twime_v9_12_0.trd_match_id.dissect = function(buffer, of
   local value = moex_spectra_orderentry_twime_v9_12_0.trd_match_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message scheme version
+
 moex_spectra_orderentry_twime_v9_12_0.version = {}
 
 -- Size: Version
@@ -1665,7 +1765,7 @@ moex_spectra_orderentry_twime_v9_12_0.version.dissect = function(buffer, offset,
   local value = moex_spectra_orderentry_twime_v9_12_0.version.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.version, range, value, display)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1675,7 +1775,9 @@ end
 -- Dissect Moex Spectra OrderEntry Twime 9.12.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- System Event Message
+
 moex_spectra_orderentry_twime_v9_12_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -1713,12 +1815,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.system_event_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1727,7 +1829,9 @@ moex_spectra_orderentry_twime_v9_12_0.system_event_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Empty Book Message
+
 moex_spectra_orderentry_twime_v9_12_0.empty_book_message = {}
 
 -- Size: Empty Book Message
@@ -1757,12 +1861,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.empty_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.empty_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.empty_book_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.empty_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.empty_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1771,7 +1875,9 @@ moex_spectra_orderentry_twime_v9_12_0.empty_book_message.dissect = function(buff
   end
 end
 
--- Flags 2
+-- ***********************************************************************
+-- Flags 2: Flags2Set bit set
+
 moex_spectra_orderentry_twime_v9_12_0.flags_2 = {}
 
 -- Size: Flags 2
@@ -1796,10 +1902,10 @@ end
 moex_spectra_orderentry_twime_v9_12_0.flags_2.bits = function(range, value, packet, parent)
 
   -- Zero: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.zero, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.zero, range, value)
 
   -- Reserved 2 To 64: 63 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_2_to_64, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_2_to_64, range, value)
 end
 
 -- Dissect: Flags 2
@@ -1808,7 +1914,7 @@ moex_spectra_orderentry_twime_v9_12_0.flags_2.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local value = moex_spectra_orderentry_twime_v9_12_0.flags_2.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.flags_2.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags_2, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags_2, range, display)
 
   if show.structs then
     moex_spectra_orderentry_twime_v9_12_0.flags_2.bits(range, value, packet, element)
@@ -1817,7 +1923,9 @@ moex_spectra_orderentry_twime_v9_12_0.flags_2.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: FlagsSet bit set
+
 moex_spectra_orderentry_twime_v9_12_0.flags = {}
 
 -- Size: Flags
@@ -1950,127 +2058,127 @@ end
 moex_spectra_orderentry_twime_v9_12_0.flags.bits = function(range, value, packet, parent)
 
   -- Day: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.day, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.day, range, value)
 
   -- Ioc: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ioc, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ioc, range, value)
 
   -- Otc: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.otc, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.otc, range, value)
 
   -- Pos Transfer: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.pos_transfer, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.pos_transfer, range, value)
 
   -- Collateral: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.collateral, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.collateral, range, value)
 
   -- Unused Bits 6 To 9: 4 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_6_to_9, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_6_to_9, range, value)
 
   -- Dont Check Limits: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.dont_check_limits, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.dont_check_limits, range, value)
 
   -- Unused Bits 11 To 13: 3 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_11_to_13, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_11_to_13, range, value)
 
   -- Due To Cross Cancel: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.due_to_cross_cancel, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.due_to_cross_cancel, range, value)
 
   -- Unused Bits 15 To 19: 5 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_15_to_19, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_15_to_19, range, value)
 
   -- Fok: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.fok, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.fok, range, value)
 
   -- Replace: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.replace, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.replace, range, value)
 
   -- Cancel: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cancel, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.cancel, range, value)
 
   -- Mass Cancel: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.mass_cancel, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.mass_cancel, range, value)
 
   -- Unused Bits 24 To 25: 2 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_24_to_25, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_24_to_25, range, value)
 
   -- Clearing: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.clearing, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.clearing, range, value)
 
   -- Negotiated: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.negotiated, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.negotiated, range, value)
 
   -- Multileg: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.multileg, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.multileg, range, value)
 
   -- Unused Bit 29: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_29, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_29, range, value)
 
   -- Cross Trade: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cross_trade, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.cross_trade, range, value)
 
   -- Unused Bit 31: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_31, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_31, range, value)
 
   -- Negotiated Match By Ref: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.negotiated_match_by_ref, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.negotiated_match_by_ref, range, value)
 
   -- Cod: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cod, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.cod, range, value)
 
   -- Unused Bits 34 To 37: 4 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_34_to_37, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_34_to_37, range, value)
 
   -- Uks: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.uks, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.uks, range, value)
 
   -- Ncc Request: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc_request, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc_request, range, value)
 
   -- Ncc: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc, range, value)
 
   -- Liq Netting Rf: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.liq_netting_rf, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.liq_netting_rf, range, value)
 
   -- Active Side: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.active_side, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.active_side, range, value)
 
   -- Passive Side: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.passive_side, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.passive_side, range, value)
 
   -- Unused Bits 44 To 45: 2 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_44_to_45, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_44_to_45, range, value)
 
   -- Synthetic: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.synthetic, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.synthetic, range, value)
 
   -- Unused Bit 47: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_47, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_47, range, value)
 
   -- Iceberg: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.iceberg, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.iceberg, range, value)
 
   -- Unused Bits 49 To 53: 5 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_49_to_53, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_49_to_53, range, value)
 
   -- Disclosed Iceberg: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.disclosed_iceberg, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.disclosed_iceberg, range, value)
 
   -- Unused Bits 55 To 60: 6 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_55_to_60, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bits_55_to_60, range, value)
 
   -- Boc: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.boc, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.boc, range, value)
 
   -- Unused Bit 62: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_62, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.unused_bit_62, range, value)
 
   -- During Discrete Auction: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.during_discrete_auction, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.during_discrete_auction, range, value)
 
   -- Reserved 64: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_64, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_64, range, value)
 end
 
 -- Dissect: Flags
@@ -2079,7 +2187,7 @@ moex_spectra_orderentry_twime_v9_12_0.flags.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = moex_spectra_orderentry_twime_v9_12_0.flags.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags, range, display)
 
   if show.structs then
     moex_spectra_orderentry_twime_v9_12_0.flags.bits(range, value, packet, element)
@@ -2088,7 +2196,9 @@ moex_spectra_orderentry_twime_v9_12_0.flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Execution Multileg Report Message
+
 moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message = {}
 
 -- Size: Execution Multileg Report Message
@@ -2166,12 +2276,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.execution_multileg_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.execution_multileg_report_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2180,7 +2290,9 @@ moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Execution Single Report Message
+
 moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message = {}
 
 -- Size: Execution Single Report Message
@@ -2254,12 +2366,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.execution_single_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.execution_single_report_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2268,7 +2380,9 @@ moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Order Mass Cancel Response Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message = {}
 
 -- Size: Order Mass Cancel Response Message
@@ -2302,12 +2416,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_response_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2316,7 +2430,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Order Replace Response Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message = {}
 
 -- Size: Order Replace Response Message
@@ -2382,12 +2498,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_replace_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_replace_response_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2396,7 +2512,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Response Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message = {}
 
 -- Size: Order Cancel Response Message
@@ -2450,12 +2568,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_cancel_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_cancel_response_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2464,7 +2582,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- New Order Iceberg Response Message
+
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message = {}
 
 -- Size: New Order Iceberg Response Message
@@ -2550,12 +2670,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_response_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2564,7 +2684,9 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Response Message
+
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message = {}
 
 -- Size: New Order Single Response Message
@@ -2638,12 +2760,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_single_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_single_response_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2652,7 +2774,9 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Business Message Reject Message
+
 moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message = {}
 
 -- Size: Business Message Reject Message
@@ -2686,12 +2810,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.business_message_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.business_message_reject_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2700,7 +2824,9 @@ moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Session Reject Message
+
 moex_spectra_orderentry_twime_v9_12_0.session_reject_message = {}
 
 -- Size: Session Reject Message
@@ -2734,12 +2860,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.session_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.session_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.session_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2748,7 +2874,9 @@ moex_spectra_orderentry_twime_v9_12_0.session_reject_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Flood Reject Message
+
 moex_spectra_orderentry_twime_v9_12_0.flood_reject_message = {}
 
 -- Size: Flood Reject Message
@@ -2782,12 +2910,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.flood_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.flood_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.flood_reject_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.flood_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.flood_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2796,7 +2924,9 @@ moex_spectra_orderentry_twime_v9_12_0.flood_reject_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Sequence Message
+
 moex_spectra_orderentry_twime_v9_12_0.sequence_message = {}
 
 -- Size: Sequence Message
@@ -2822,12 +2952,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.sequence_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.sequence_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.sequence_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.sequence_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.sequence_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2836,7 +2966,9 @@ moex_spectra_orderentry_twime_v9_12_0.sequence_message.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Retransmission Message
+
 moex_spectra_orderentry_twime_v9_12_0.retransmission_message = {}
 
 -- Size: Retransmission Message
@@ -2870,12 +3002,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.retransmission_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.retransmission_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.retransmission_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.retransmission_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.retransmission_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2884,7 +3016,9 @@ moex_spectra_orderentry_twime_v9_12_0.retransmission_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Terminate Message
+
 moex_spectra_orderentry_twime_v9_12_0.terminate_message = {}
 
 -- Size: Terminate Message
@@ -2910,12 +3044,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.terminate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.terminate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.terminate_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.terminate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.terminate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2924,7 +3058,9 @@ moex_spectra_orderentry_twime_v9_12_0.terminate_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Establishment Reject Message
+
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message = {}
 
 -- Size: Establishment Reject Message
@@ -2954,12 +3090,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_reject_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2968,7 +3104,9 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Establishment Ack Message
+
 moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message = {}
 
 -- Size: Establishment Ack Message
@@ -3002,12 +3140,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_ack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_ack_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3016,7 +3154,9 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message.dissect = functi
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Twime message body sent by the gateway
+
 moex_spectra_orderentry_twime_v9_12_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -3050,7 +3190,9 @@ moex_spectra_orderentry_twime_v9_12_0.server_payload.dissect = function(buffer, 
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Message body length, message id, message scheme id and message scheme version
+
 moex_spectra_orderentry_twime_v9_12_0.sbe_header = {}
 
 -- Size: Sbe Header
@@ -3088,12 +3230,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.sbe_header, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3102,7 +3244,9 @@ moex_spectra_orderentry_twime_v9_12_0.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: One Sbe message sent by the gateway: the unit the Tcp stream repeats
+
 moex_spectra_orderentry_twime_v9_12_0.server_message = {}
 
 -- Display: Server Message
@@ -3135,16 +3279,16 @@ moex_spectra_orderentry_twime_v9_12_0.server_message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
-    parent:set_len(size_of_server_message)
+    tree.set_len(parent, size_of_server_message)
     local display = moex_spectra_orderentry_twime_v9_12_0.server_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3181,7 +3325,9 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Moex Twime Messages Sent By The Gateway
+
 moex_spectra_orderentry_twime_v9_12_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3219,7 +3365,9 @@ moex_spectra_orderentry_twime_v9_12_0.server_packet.dissect = function(buffer, p
   return index
 end
 
+-- ***********************************************************************
 -- Order Mass Cancel By Bf Limit Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_message = {}
 
 -- Size: Order Mass Cancel By Bf Limit Request Message
@@ -3249,12 +3397,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_by_bf_limit_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_by_bf_limit_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3263,7 +3411,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_mess
   end
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: SecurityTypeSet bit set
+
 moex_spectra_orderentry_twime_v9_12_0.security_type = {}
 
 -- Size: Security Type
@@ -3296,16 +3446,16 @@ end
 moex_spectra_orderentry_twime_v9_12_0.security_type.bits = function(range, value, packet, parent)
 
   -- Future: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.future, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.future, range, value)
 
   -- Option: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.option, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.option, range, value)
 
   -- Multileg Security Type: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.multileg_security_type, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.multileg_security_type, range, value)
 
   -- Reserved 4 To 8: 5 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_4_to_8, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_4_to_8, range, value)
 end
 
 -- Dissect: Security Type
@@ -3314,7 +3464,7 @@ moex_spectra_orderentry_twime_v9_12_0.security_type.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = moex_spectra_orderentry_twime_v9_12_0.security_type.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.security_type.display(range, value, packet, parent)
-  local element = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_type, range, display)
+  local element = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_type, range, display)
 
   if show.structs then
     moex_spectra_orderentry_twime_v9_12_0.security_type.bits(range, value, packet, element)
@@ -3323,7 +3473,9 @@ moex_spectra_orderentry_twime_v9_12_0.security_type.dissect = function(buffer, o
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Order Mass Cancel Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message = {}
 
 -- Size: Order Mass Cancel Request Message
@@ -3373,12 +3525,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_mass_cancel_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3387,7 +3539,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message.dissect 
   end
 end
 
--- Client Flags
+-- ***********************************************************************
+-- Client Flags: ClientFlagsSet bit set
+
 moex_spectra_orderentry_twime_v9_12_0.client_flags = {}
 
 -- Size: Client Flags
@@ -3416,13 +3570,13 @@ end
 moex_spectra_orderentry_twime_v9_12_0.client_flags.bits = function(range, value, packet, parent)
 
   -- Dont Check Limits Client Flags: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.dont_check_limits_client_flags, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.dont_check_limits_client_flags, range, value)
 
   -- Ncc Request Client Flags: 1 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc_request_client_flags, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.ncc_request_client_flags, range, value)
 
   -- Reserved 3 To 8: 6 Bit
-  parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_3_to_8, range, value)
+  tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.reserved_3_to_8, range, value)
 end
 
 -- Dissect: Client Flags
@@ -3431,7 +3585,7 @@ moex_spectra_orderentry_twime_v9_12_0.client_flags.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = moex_spectra_orderentry_twime_v9_12_0.client_flags.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.client_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_flags, range, display)
+  local element = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_flags, range, display)
 
   if show.structs then
     moex_spectra_orderentry_twime_v9_12_0.client_flags.bits(range, value, packet, element)
@@ -3440,7 +3594,9 @@ moex_spectra_orderentry_twime_v9_12_0.client_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Order Iceberg Replace Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message = {}
 
 -- Size: Order Iceberg Replace Request Message
@@ -3494,12 +3650,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_iceberg_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_iceberg_replace_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3508,7 +3664,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Order Replace Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message = {}
 
 -- Size: Order Replace Request Message
@@ -3570,12 +3728,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_replace_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3584,7 +3742,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Order Iceberg Cancel Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message = {}
 
 -- Size: Order Iceberg Cancel Request Message
@@ -3626,12 +3786,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_iceberg_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_iceberg_cancel_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3640,7 +3800,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Order Cancel Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message = {}
 
 -- Size: Order Cancel Request Message
@@ -3682,12 +3844,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_cancel_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3696,7 +3858,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- New Order Iceberg X Message
+
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message = {}
 
 -- Size: New Order Iceberg X Message
@@ -3770,12 +3934,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_x_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_x_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3784,7 +3948,9 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- New Order Iceberg Message
+
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message = {}
 
 -- Size: New Order Iceberg Message
@@ -3854,12 +4020,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_iceberg_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3868,7 +4034,9 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- New Order Single Message
+
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_message = {}
 
 -- Size: New Order Single Message
@@ -3934,12 +4102,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.new_order_single_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.new_order_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.new_order_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3948,7 +4116,9 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_single_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Retransmit Request Message
+
 moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message = {}
 
 -- Size: Retransmit Request Message
@@ -3982,12 +4152,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.retransmit_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.retransmit_request_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3996,7 +4166,9 @@ moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Establish Message
+
 moex_spectra_orderentry_twime_v9_12_0.establish_message = {}
 
 -- Size: Establish Message
@@ -4030,12 +4202,12 @@ end
 moex_spectra_orderentry_twime_v9_12_0.establish_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.establish_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.establish_message, buffer(offset, 0))
     local index = moex_spectra_orderentry_twime_v9_12_0.establish_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_orderentry_twime_v9_12_0.establish_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4044,7 +4216,9 @@ moex_spectra_orderentry_twime_v9_12_0.establish_message.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Twime message body sent by the firm
+
 moex_spectra_orderentry_twime_v9_12_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -4074,7 +4248,9 @@ moex_spectra_orderentry_twime_v9_12_0.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: One Sbe message sent by the firm: the unit the Tcp stream repeats
+
 moex_spectra_orderentry_twime_v9_12_0.client_message = {}
 
 -- Display: Client Message
@@ -4107,16 +4283,16 @@ moex_spectra_orderentry_twime_v9_12_0.client_message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
-    parent:set_len(size_of_client_message)
+    tree.set_len(parent, size_of_client_message)
     local display = moex_spectra_orderentry_twime_v9_12_0.client_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4153,7 +4329,9 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Moex Twime Messages Sent By The Firm
+
 moex_spectra_orderentry_twime_v9_12_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4292,12 +4470,12 @@ function omi_moex_spectra_orderentry_twime_v9_12_0.dissector(buffer, packet, par
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0, buffer(), omi_moex_spectra_orderentry_twime_v9_12_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0, buffer(), omi_moex_spectra_orderentry_twime_v9_12_0.description, "("..buffer:len().." Bytes)")
     return moex_spectra_orderentry_twime_v9_12_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0, buffer(), omi_moex_spectra_orderentry_twime_v9_12_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_spectra_orderentry_twime_v9_12_0, buffer(), omi_moex_spectra_orderentry_twime_v9_12_0.description, "("..buffer:len().." Bytes)")
   return moex_spectra_orderentry_twime_v9_12_0.server_packet.dissect(buffer, packet, protocol)
 end
 

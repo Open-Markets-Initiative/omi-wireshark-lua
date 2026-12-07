@@ -69,6 +69,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -85,7 +99,9 @@ end
 -- Miax OnyxFutures HeaderOnly Mach 1.0 Fields
 -----------------------------------------------------------------------
 
--- Data
+-- ***********************************************************************
+-- Data: Raw message data
+
 miax_onyxfutures_headeronly_mach_v1_0.data = {}
 
 -- Display: Data
@@ -99,12 +115,14 @@ miax_onyxfutures_headeronly_mach_v1_0.data.dissect = function(buffer, offset, pa
   local value = range:bytes():tohex(false, " ")
   local display = miax_onyxfutures_headeronly_mach_v1_0.data.display(value, packet, parent, size)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.data, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.data, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_onyxfutures_headeronly_mach_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -125,12 +143,14 @@ miax_onyxfutures_headeronly_mach_v1_0.message_type.dissect = function(buffer, of
   local value = miax_onyxfutures_headeronly_mach_v1_0.message_type.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_onyxfutures_headeronly_mach_v1_0.packet_length = {}
 
 -- Size: Packet Length
@@ -151,12 +171,14 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_length.dissect = function(buffer, o
   local value = miax_onyxfutures_headeronly_mach_v1_0.packet_length.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_onyxfutures_headeronly_mach_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -184,12 +206,14 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_type.dissect = function(buffer, off
   local value = miax_onyxfutures_headeronly_mach_v1_0.packet_type.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this data packet
+
 miax_onyxfutures_headeronly_mach_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -210,12 +234,14 @@ miax_onyxfutures_headeronly_mach_v1_0.sequence_number.dissect = function(buffer,
   local value = miax_onyxfutures_headeronly_mach_v1_0.sequence_number.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_onyxfutures_headeronly_mach_v1_0.session_number = {}
 
 -- Size: Session Number
@@ -236,7 +262,7 @@ miax_onyxfutures_headeronly_mach_v1_0.session_number.dissect = function(buffer, 
   local value = miax_onyxfutures_headeronly_mach_v1_0.session_number.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.session_number, range, value, display)
 
   return offset + length, value
 end
@@ -246,7 +272,9 @@ end
 -- Dissect Miax OnyxFutures HeaderOnly Mach 1.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session packet, closing the session it names
+
 miax_onyxfutures_headeronly_mach_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -263,7 +291,9 @@ miax_onyxfutures_headeronly_mach_v1_0.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach start of session packet, opening the session it names
+
 miax_onyxfutures_headeronly_mach_v1_0.start_of_session = {}
 
 -- Display: Start Of Session
@@ -280,7 +310,9 @@ miax_onyxfutures_headeronly_mach_v1_0.start_of_session.dissect = function(buffer
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet, sent when no message has been for a second
+
 miax_onyxfutures_headeronly_mach_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -297,7 +329,9 @@ miax_onyxfutures_headeronly_mach_v1_0.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_onyxfutures_headeronly_mach_v1_0.application_message = {}
 
 -- Read runtime size of: Application Message
@@ -341,11 +375,11 @@ miax_onyxfutures_headeronly_mach_v1_0.application_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.application_message, buffer(offset, 0))
     local current = miax_onyxfutures_headeronly_mach_v1_0.application_message.fields(buffer, offset, packet, parent, size_of_application_message)
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_onyxfutures_headeronly_mach_v1_0.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -356,7 +390,9 @@ miax_onyxfutures_headeronly_mach_v1_0.application_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_onyxfutures_headeronly_mach_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -377,7 +413,9 @@ miax_onyxfutures_headeronly_mach_v1_0.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -415,12 +453,12 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -429,7 +467,9 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_onyxfutures_headeronly_mach_v1_0.mach_message = {}
 
 -- Display: Mach Message
@@ -462,16 +502,16 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_onyxfutures_headeronly_mach_v1_0.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_onyxfutures_headeronly_mach_v1_0.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -487,7 +527,9 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_message.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Packet
+
 miax_onyxfutures_headeronly_mach_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -550,7 +592,7 @@ function omi_miax_onyxfutures_headeronly_mach_v1_0.dissector(buffer, packet, par
   packet.cols.protocol = omi_miax_onyxfutures_headeronly_mach_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0, buffer(), omi_miax_onyxfutures_headeronly_mach_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_onyxfutures_headeronly_mach_v1_0, buffer(), omi_miax_onyxfutures_headeronly_mach_v1_0.description, "("..buffer:len().." Bytes)")
   return miax_onyxfutures_headeronly_mach_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

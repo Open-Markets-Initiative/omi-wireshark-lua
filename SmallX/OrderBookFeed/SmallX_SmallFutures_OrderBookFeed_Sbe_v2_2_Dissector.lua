@@ -238,6 +238,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -254,7 +268,9 @@ end
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Side
+-- ***********************************************************************
+-- Aggressor Side: Trade aggressor side
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -295,12 +311,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.aggressor_side.dissect = function(buf
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length = {}
 
 -- Size: Block Length
@@ -321,12 +339,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.block_length, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Order Id
+-- ***********************************************************************
+-- Buy Order Id: Id of the 'buy' order. Order id here is the same as reported in FIX protocol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id = {}
 
 -- Size: Buy Order Id
@@ -352,12 +372,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.buy_order_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.buy_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi Code
+-- ***********************************************************************
+-- Cfi Code: ISO 10962 instrument 6-character classification code
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.cfi_code = {}
 
 -- Size: Cfi Code
@@ -391,12 +413,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.cfi_code.dissect = function(buffer, o
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.cfi_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifier of Market Data Channel distributing data for a group of instruments
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id = {}
 
 -- Size: Channel Id
@@ -417,12 +441,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.dissect = function(buffer,
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.channel_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: Closing price for the summary date. In the Index Snapshot Message, the last index
+-- value for the day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price = {}
 
 -- Size: Close Price
@@ -459,12 +486,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.dissect = function(buffer
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.close_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: ISO 4217 instrument currency code. For instance "USD"
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.currency = {}
 
 -- Size: Currency
@@ -498,12 +527,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.currency.dissect = function(buffer, o
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.currency, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery
+-- ***********************************************************************
+-- Delivery: Delivery style
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.delivery = {}
 
 -- Size: Delivery
@@ -541,12 +572,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.delivery.dissect = function(buffer, o
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.delivery.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.delivery, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.delivery, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Instrument text description
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.description = {}
 
 -- Size: Description
@@ -580,12 +613,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.description.dissect = function(buffer
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.description, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Style
+-- ***********************************************************************
+-- Exercise Style: Option exercise style
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.exercise_style = {}
 
 -- Size: Exercise Style
@@ -626,12 +661,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.exercise_style.dissect = function(buf
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.exercise_style, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.exercise_style, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Day of instrument final expiration settlement price calculation. For multi-leg
+-- instruments is usually defined as the nearest expiration date from all legs
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date = {}
 
 -- Size: Expiration Date
@@ -652,12 +690,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.dissect = function(bu
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiration Style
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_style = {}
 
 -- Size: Expiration Style
@@ -701,12 +741,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_style.dissect = function(b
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.expiration_style, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.expiration_style, range, value, display)
 
   return offset + length, value
 end
 
--- First Trading Session Date
+-- ***********************************************************************
+-- First Trading Session Date: Instrument first trading business day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date = {}
 
 -- Size: First Trading Session Date
@@ -727,12 +769,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.dissect = 
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.first_trading_session_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.first_trading_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Frame Length
+-- ***********************************************************************
+-- Frame Length: Total message size in bytes including this header length
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length = {}
 
 -- Size: Frame Length
@@ -753,12 +797,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.frame_length, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.frame_length, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest traded price for the session. In the Index Snapshot Message, the highest
+-- index value for the day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price = {}
 
 -- Size: High Price
@@ -795,12 +842,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.dissect = function(buffer,
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.high_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Incarnation
+-- ***********************************************************************
+-- Incarnation: Incarnation of the Market Data Channel
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation = {}
 
 -- Size: Incarnation
@@ -821,12 +870,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.dissect = function(buffer
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incarnation, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incarnation, range, value, display)
 
   return offset + length, value
 end
 
--- Index Count
+-- ***********************************************************************
+-- Index Count: Total number of indices in the line publishing cycle
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count = {}
 
 -- Size: Index Count
@@ -847,12 +898,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.dissect = function(buffer
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_count, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Symbol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_symbol = {}
 
 -- Size: Index Symbol
@@ -886,12 +939,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_symbol.dissect = function(buffe
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_symbol, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Unique numeric identifier of the instrument, or of the index in the Index Snapshot
+-- Message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id = {}
 
 -- Size: Instrument Id
@@ -912,12 +968,17 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Message No
+-- ***********************************************************************
+-- Instrument Message No: Number of incremental message for the instrument. Starts with 1 on
+-- instrument creation and monotonically increases with each message sent for the instrument. In
+-- snapshot messages, the number of the instrument incremental message the snapshot reflects the
+-- instrument data for
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no = {}
 
 -- Size: Instrument Message No
@@ -938,12 +999,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.dissect = funct
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_message_no, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_message_no, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Trading Status
+-- ***********************************************************************
+-- Instrument Trading Status: Trading session status of the instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status = {}
 
 -- Size: Instrument Trading Status
@@ -993,12 +1056,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status.dissect = f
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_trading_status, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Type
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_type = {}
 
 -- Size: Instrument Type
@@ -1039,12 +1104,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_type.dissect = function(bu
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Update Action
+-- ***********************************************************************
+-- Instrument Update Action: Type of instrument update action
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_update_action = {}
 
 -- Size: Instrument Update Action
@@ -1085,12 +1152,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_update_action.dissect = fu
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_update_action, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Last Incremental Message Seq
+-- ***********************************************************************
+-- Last Incremental Message Seq: Last incremental message sequence in this incarnation related to
+-- this instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq = {}
 
 -- Size: Last Incremental Message Seq
@@ -1111,12 +1181,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.dissect 
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_incremental_message_seq, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_incremental_message_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Last traded price for the instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -1153,12 +1225,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.dissect = function(b
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size
+-- ***********************************************************************
+-- Last Trade Size: Size of the last trade
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size = {}
 
 -- Size: Last Trade Size
@@ -1195,12 +1269,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.dissect = function(bu
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_size, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Timestamp of the session last trade
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -1221,19 +1297,21 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.dissect = function(bu
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Last Trade Time Optional
+-- ***********************************************************************
+-- Last Trade Time Optional: Timestamp of the last trade for the day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional = {}
 
 -- Size: Last Trade Time Optional
@@ -1254,19 +1332,21 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.dissect = fu
 
   if value == Int64(0x00000000, 0x80000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time Optional: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Last Trading Session Date
+-- ***********************************************************************
+-- Last Trading Session Date: Instrument last trading business day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date = {}
 
 -- Size: Last Trading Session Date
@@ -1287,12 +1367,16 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.dissect = f
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trading_session_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trading_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Id
+-- ***********************************************************************
+-- Leg Instrument Id: Unique numeric ID of the leg instrument. The ID is used to reference
+-- instrument definition message of the leg transmitted in the snapshot line for getting details and
+-- all information data fields from it
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -1313,12 +1397,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.dissect = function(
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Product
+-- ***********************************************************************
+-- Leg Product: Leg instrument product
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_product = {}
 
 -- Size: Leg Product
@@ -1352,12 +1438,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_product.dissect = function(buffer
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_product, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_product, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Quantity
+-- ***********************************************************************
+-- Leg Ratio Quantity: Leg quantity in a single quantity of the multi-leg instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity = {}
 
 -- Size: Leg Ratio Quantity
@@ -1384,12 +1472,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.dissect = function
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_ratio_quantity, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_ratio_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Side
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_side = {}
 
 -- Size: Leg Side
@@ -1427,12 +1517,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_side.dissect = function(buffer, o
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_side, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Leg instrument symbol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1466,12 +1558,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_symbol.dissect = function(buffer,
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest trade price for the summary date. In the Index Snapshot Message, the lowest
+-- index value for the day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price = {}
 
 -- Size: Low Price
@@ -1508,12 +1603,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.dissect = function(buffer, 
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.low_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Instrument maturity date. For multi-leg instruments is usually defined as the
+-- nearest maturity date from all legs
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date = {}
 
 -- Size: Maturity Date
@@ -1534,12 +1632,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in the packet
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count = {}
 
 -- Size: Message Count
@@ -1560,12 +1660,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_count, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence
+-- ***********************************************************************
+-- Message Sequence: Sequence of the first message in this packet
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence = {}
 
 -- Size: Message Sequence
@@ -1591,12 +1693,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.dissect = function(b
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_sequence, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group = {}
 
 -- Size: Num In Group
@@ -1617,12 +1721,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Contract open interest. Total number of long (and equally short) contract
+-- positions. Published for single instruments only
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest = {}
 
 -- Size: Open Interest
@@ -1659,12 +1766,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_interest, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: The session opening price; can be indicative. In the Index Snapshot Message, the
+-- first index value calculated for a day
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price = {}
 
 -- Size: Open Price
@@ -1701,12 +1811,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.dissect = function(buffer,
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Open Price Type
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price_type = {}
 
 -- Size: Open Price Type
@@ -1747,12 +1859,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price_type.dissect = function(bu
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_price_type, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.open_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique numeric order identifier. Order id here is the same as reported in FIX protocol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id = {}
 
 -- Size: Order Id
@@ -1773,12 +1887,17 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.dissect = function(buffer, o
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority
+-- ***********************************************************************
+-- Order Priority: Order priority assigned to all orders in a book. This field can be used to
+-- compare order priority in a queue across all orders on the same price level: an order with lower
+-- field value has higher priority. Implied orders have maximum value of order priority
+-- (0x7fffffffffffffff) so that they always have less priority than any direct order
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority = {}
 
 -- Size: Order Priority
@@ -1799,12 +1918,17 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.dissect = function(buf
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Optional
+-- ***********************************************************************
+-- Order Priority Optional: Order priority assigned to all orders in a book. This field can be used
+-- to compare order priority in a queue across all orders on the same price level: an order with
+-- lower field value has higher priority. Implied orders have maximum value of order priority
+-- (0x7fffffffffffffff) so that they always have less priority than any direct order
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional = {}
 
 -- Size: Order Priority Optional
@@ -1830,12 +1954,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.dissect = fun
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority_optional, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Update Action
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_update_action = {}
 
 -- Size: Order Update Action
@@ -1876,12 +2002,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_update_action.dissect = functio
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_update_action, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price, or the order price in the Order Book Snapshot Message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price = {}
 
 -- Size: Price
@@ -1908,12 +2036,16 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price.dissect = function(buffer, offs
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Increment
+-- ***********************************************************************
+-- Price Increment: Instrument price increment. Positive number; price increment of 0.01 is
+-- represented as 100000 field value. All prices for the instrument order and trade messages are a
+-- multiple of the price increment
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment = {}
 
 -- Size: Price Increment
@@ -1940,12 +2072,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.dissect = function(bu
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_increment, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Price Multiplier
+-- ***********************************************************************
+-- Price Multiplier: Ratio between contract price and its value expressed in instrument's currency
+-- amount
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier = {}
 
 -- Size: Price Multiplier
@@ -1972,12 +2107,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.dissect = function(b
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_multiplier, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Price Optional
+-- ***********************************************************************
+-- Price Optional: Order price. For modified order represents a price after modification
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional = {}
 
 -- Size: Price Optional
@@ -2014,12 +2151,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.dissect = function(buf
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_optional, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.price_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Product
+-- ***********************************************************************
+-- Product: Instrument product
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.product = {}
 
 -- Size: Product
@@ -2053,12 +2192,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.product.dissect = function(buffer, of
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.product, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.product, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Option put/call flag
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.put_or_call = {}
 
 -- Size: Put Or Call
@@ -2099,12 +2240,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.put_or_call.dissect = function(buffer
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id = {}
 
 -- Size: Schema Id
@@ -2129,12 +2272,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.dissect = function(buffer, 
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.schema_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Order Id
+-- ***********************************************************************
+-- Sell Order Id: Id of the 'sell' order. Order id here is the same as reported in FIX protocol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id = {}
 
 -- Size: Sell Order Id
@@ -2160,12 +2305,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sell_order_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sell_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Date
+-- ***********************************************************************
+-- Session Date: Index session date
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date = {}
 
 -- Size: Session Date
@@ -2186,12 +2333,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.session_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Price
+-- ***********************************************************************
+-- Settlement Price: Settlement price for the session day. Published for single instruments only
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price = {}
 
 -- Size: Settlement Price
@@ -2228,12 +2377,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.dissect = function(b
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price Type
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price_type = {}
 
 -- Size: Settlement Price Type
@@ -2274,12 +2425,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price_type.dissect = funct
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.settlement_price_type, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.settlement_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Per Contract
+-- ***********************************************************************
+-- Shares Per Contract: Option number of shares per contract
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract = {}
 
 -- Size: Shares Per Contract
@@ -2316,12 +2469,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.dissect = functio
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.shares_per_contract, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.shares_per_contract, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Order side
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.side = {}
 
 -- Size: Side
@@ -2359,12 +2514,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.side.dissect = function(buffer, offse
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.side, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Trade quantity, or the order quantity in order book messages
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.size = {}
 
 -- Size: Size
@@ -2391,12 +2548,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.size.dissect = function(buffer, offse
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.size, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Instruments Count
+-- ***********************************************************************
+-- Snapshot Instruments Count: Total number of instruments in the Snapshot line publishing cycle.
+-- The number may increase within a single publishing cycle in case any instruments are created
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count = {}
 
 -- Size: Snapshot Instruments Count
@@ -2417,12 +2577,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.dissect = 
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_instruments_count, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_instruments_count, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Packet source line type
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.source = {}
 
 -- Size: Source
@@ -2443,12 +2605,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.source.dissect = function(buffer, off
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.source.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.source, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Spread Symbol
+-- ***********************************************************************
+-- Spread Symbol: Multi-leg instrument symbol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.spread_symbol = {}
 
 -- Size: Spread Symbol
@@ -2482,12 +2646,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.spread_symbol.dissect = function(buff
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.spread_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.spread_symbol, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.spread_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Type
+-- ***********************************************************************
+-- Strategy Type: Type of multi-leg strategy
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type = {}
 
 -- Size: Strategy Type
@@ -2523,12 +2689,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.dissect = function(buff
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.strategy_type, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.strategy_type, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Option strike price
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price = {}
 
 -- Size: Strike Price
@@ -2565,12 +2733,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Instrument symbol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.symbol = {}
 
 -- Size: Symbol
@@ -2604,12 +2774,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.symbol.dissect = function(buffer, off
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id = {}
 
 -- Size: Template Id
@@ -2646,12 +2818,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.dissect = function(buffer
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.template_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Trade timestamp, or the order timestamp in the Order Book Snapshot Message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.time = {}
 
 -- Size: Time
@@ -2672,12 +2846,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.time.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total day traded volume for the instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume = {}
 
 -- Size: Total Volume
@@ -2704,12 +2880,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.dissect = function(buffe
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.total_volume, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume Optional
+-- ***********************************************************************
+-- Total Volume Optional: Total traded volume for the instrument session
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional = {}
 
 -- Size: Total Volume Optional
@@ -2746,12 +2924,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.dissect = funct
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.total_volume_optional, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.total_volume_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique numeric trade identifier
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id = {}
 
 -- Size: Trade Id
@@ -2772,12 +2952,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.dissect = function(buffer, o
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Optional
+-- ***********************************************************************
+-- Trade Id Optional: Id of the trade if this order update is caused by a trade
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional = {}
 
 -- Size: Trade Id Optional
@@ -2803,12 +2985,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.dissect = function(
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id_optional, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Update Action
+-- ***********************************************************************
+-- Trade Update Action: Trade update type
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_update_action = {}
 
 -- Size: Trade Update Action
@@ -2846,12 +3030,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_update_action.dissect = functio
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_update_action, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Date
+-- ***********************************************************************
+-- Trading Session Date: Trading session business date
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date = {}
 
 -- Size: Trading Session Date
@@ -2872,12 +3058,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.dissect = functi
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trading_session_date, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trading_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Message event timestamp; in snapshot messages, the last instrument incremental
+-- message event timestamp; in the Index Snapshot Message, the index value calculation time
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time = {}
 
 -- Size: Transact Time
@@ -2898,12 +3087,15 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Underlying Instrument Id
+-- ***********************************************************************
+-- Underlying Instrument Id: Option underlying ID. The ID is used to reference instrument definition
+-- message of the underlying transmitted in the snapshot line for getting underlying details from it
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id = {}
 
 -- Size: Underlying Instrument Id
@@ -2924,12 +3116,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.dissect = fu
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.underlying_instrument_id, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.underlying_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Option underlying symbol
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2963,12 +3157,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_symbol.dissect = function(
 
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Last index value
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.value = {}
 
 -- Size: Value
@@ -3005,12 +3201,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.value.dissect = function(buffer, offs
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.value, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.version = {}
 
 -- Size: Version
@@ -3035,7 +3233,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.version.dissect = function(buffer, of
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.version.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.version, range, value, display)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3045,7 +3243,9 @@ end
 -- Dissect SmallX SmallFutures OrderBookFeed Sbe 2.2
 -----------------------------------------------------------------------
 
--- Legs Group
+-- ***********************************************************************
+-- Legs Group: NoLegs
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group = {}
 
 -- Size: Legs Group
@@ -3067,8 +3267,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.fields = function(buffer, 
 
   -- Implicit Legs Group Index
   if legs_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_group_index, legs_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_group_index, legs_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Instrument Id: InstrumentId
@@ -3093,12 +3293,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.dissect = function(buffer, offset, packet, parent, legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3107,7 +3307,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Group Dimension
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension = {}
 
 -- Size: Group Dimension
@@ -3137,12 +3339,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.group_dimension, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.group_dimension, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3151,7 +3353,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension.dissect = function(bu
   end
 end
 
--- Legs Groups
+-- ***********************************************************************
+-- Legs Groups: Legs repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups = {}
 
 -- Calculate size of: Legs Groups
@@ -3194,12 +3398,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.legs_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3208,7 +3412,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups.dissect = function(buffer
   end
 end
 
--- Snapshot Message Instructions
+-- ***********************************************************************
+-- Snapshot Message Instructions: Bit set of snapshot line message flags
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions = {}
 
 -- Size: Snapshot Message Instructions
@@ -3253,31 +3459,31 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.bits = function(range, value, packet, parent)
 
   -- Unused Bits 1 To 2: 2 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.unused_bits_1_to_2, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.unused_bits_1_to_2, range, value)
 
   -- Instrument Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_begin, range, value)
 
   -- Instrument End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_end, range, value)
 
   -- Book Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_begin, range, value)
 
   -- Book End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_end, range, value)
 
   -- Unused Bit 7: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.unused_bit_7, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.unused_bit_7, range, value)
 
   -- Snapshot Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_begin, range, value)
 
   -- Snapshot End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_end, range, value)
 
   -- Reserved 10 To 16: 7 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_10_to_16, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_10_to_16, range, value)
 end
 
 -- Dissect: Snapshot Message Instructions
@@ -3286,7 +3492,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.dissect
   local range = buffer(offset, size)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_message_instructions, range, display)
+  local element = tree.add_le(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_message_instructions, range, display)
 
   if show.structs then
     smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.bits(range, value, packet, element)
@@ -3295,7 +3501,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.dissect
   return offset + size, value
 end
 
--- Multileg Definition Snapshot V 2 Message
+-- ***********************************************************************
+-- Multileg Definition Snapshot V 2 Message: Multi-leg instrument definition for futures or option
+-- strategies
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_message = {}
 
 -- Calculate size of: Multileg Definition Snapshot V 2 Message
@@ -3426,12 +3635,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.multileg_definition_snapshot_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.multileg_definition_snapshot_v_2_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3440,7 +3649,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_mess
   end
 end
 
--- Single Instrument Definition Snapshot V 2 Message
+-- ***********************************************************************
+-- Single Instrument Definition Snapshot V 2 Message: Single futures or option instrument definition
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot_v_2_message = {}
 
 -- Size: Single Instrument Definition Snapshot V 2 Message
@@ -3574,12 +3785,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot_v_2_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.single_instrument_definition_snapshot_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.single_instrument_definition_snapshot_v_2_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot_v_2_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot_v_2_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3588,7 +3799,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot
   end
 end
 
--- Incremental Message Instructions
+-- ***********************************************************************
+-- Incremental Message Instructions: Incremental message handling instructions flags
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions = {}
 
 -- Size: Incremental Message Instructions
@@ -3637,28 +3850,28 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.bits = function(range, value, packet, parent)
 
   -- Transaction Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transaction_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transaction_begin, range, value)
 
   -- Transaction End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transaction_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transaction_end, range, value)
 
   -- Instrument Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_begin, range, value)
 
   -- Instrument End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_end, range, value)
 
   -- Book Begin: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_begin, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_begin, range, value)
 
   -- Book End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_end, range, value)
 
   -- Book Reset: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_reset, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.book_reset, range, value)
 
   -- Reserved 8 To 16: 9 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_8_to_16, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_8_to_16, range, value)
 end
 
 -- Dissect: Incremental Message Instructions
@@ -3667,7 +3880,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.diss
   local range = buffer(offset, size)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_message_instructions, range, display)
+  local element = tree.add_le(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_message_instructions, range, display)
 
   if show.structs then
     smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.bits(range, value, packet, element)
@@ -3676,7 +3889,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.diss
   return offset + size, value
 end
 
--- Multileg Definition Incremental V 2 Message
+-- ***********************************************************************
+-- Multileg Definition Incremental V 2 Message: Sent on added/updated/deleted multi-leg instrument
+-- on the market. Multi-leg instruments with up to 4 legs and ratio from 1 to 5 are supported
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_message = {}
 
 -- Calculate size of: Multileg Definition Incremental V 2 Message
@@ -3802,12 +4018,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.multileg_definition_incremental_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.multileg_definition_incremental_v_2_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3816,7 +4032,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_m
   end
 end
 
--- Single Instrument Definition Incremental V 2 Message
+-- ***********************************************************************
+-- Single Instrument Definition Incremental V 2 Message: Sent on added/updated/deleted futures or
+-- option instrument on the market
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremental_v_2_message = {}
 
 -- Size: Single Instrument Definition Incremental V 2 Message
@@ -3946,12 +4165,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremental_v_2_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.single_instrument_definition_incremental_v_2_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.single_instrument_definition_incremental_v_2_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremental_v_2_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremental_v_2_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3960,7 +4179,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremen
   end
 end
 
--- Index Value Snapshot Message
+-- ***********************************************************************
+-- Index Value Snapshot Message: Contains the last calculated index value and the most recent
+-- Open-High-Low-Close values
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message = {}
 
 -- Size: Index Value Snapshot Message
@@ -4026,12 +4248,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_value_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_value_snapshot_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4040,7 +4262,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Market Summary Snapshot Message
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message = {}
 
 -- Size: Market Summary Snapshot Message
@@ -4142,12 +4366,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.market_summary_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.market_summary_snapshot_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4156,7 +4380,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message.disse
   end
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Bit set of order attribute flags
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes = {}
 
 -- Size: Order Attributes
@@ -4181,10 +4407,10 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.bits = function(range, value, packet, parent)
 
   -- Implied: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.implied, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.implied, range, value)
 
   -- Reserved 2 To 16: 15 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_2_to_16, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_2_to_16, range, value)
 end
 
 -- Dissect: Order Attributes
@@ -4193,7 +4419,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.dissect = function(b
   local range = buffer(offset, size)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.display(range, value, packet, parent)
-  local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_attributes, range, display)
+  local element = tree.add_le(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_attributes, range, display)
 
   if show.structs then
     smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.bits(range, value, packet, element)
@@ -4202,7 +4428,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.dissect = function(b
   return offset + size, value
 end
 
--- Snapshot Orders Group
+-- ***********************************************************************
+-- Snapshot Orders Group: NoOrders
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group = {}
 
 -- Size: Snapshot Orders Group
@@ -4226,8 +4454,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.fields = functi
 
   -- Implicit Snapshot Orders Group Index
   if snapshot_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_group_index, snapshot_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_group_index, snapshot_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Id: OrderId
@@ -4258,12 +4486,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.dissect = function(buffer, offset, packet, parent, snapshot_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.fields(buffer, offset, packet, parent, snapshot_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4272,7 +4500,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.dissect = funct
   end
 end
 
--- Snapshot Orders Groups
+-- ***********************************************************************
+-- Snapshot Orders Groups: Orders repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups = {}
 
 -- Calculate size of: Snapshot Orders Groups
@@ -4315,12 +4545,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4329,7 +4559,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups.dissect = func
   end
 end
 
--- Order Book Snapshot Message
+-- ***********************************************************************
+-- Order Book Snapshot Message: Reflects a snapshot of instrument order book
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message = {}
 
 -- Calculate size of: Order Book Snapshot Message
@@ -4400,12 +4632,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_book_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_book_snapshot_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4414,7 +4646,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message.dissect =
   end
 end
 
--- Market Summary Incremental Message
+-- ***********************************************************************
+-- Market Summary Incremental Message: Reflects trading session updated summary information of an
+-- instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message = {}
 
 -- Size: Market Summary Incremental Message
@@ -4492,12 +4727,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.market_summary_incremental_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.market_summary_incremental_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4506,7 +4741,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message.di
   end
 end
 
--- Incremental Orders Group
+-- ***********************************************************************
+-- Incremental Orders Group: NoOrders
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group = {}
 
 -- Size: Incremental Orders Group
@@ -4531,8 +4768,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.fields = fun
 
   -- Implicit Incremental Orders Group Index
   if incremental_orders_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_group_index, incremental_orders_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_group_index, incremental_orders_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Order Update Action: OrderUpdateAction
@@ -4566,12 +4803,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.dissect = function(buffer, offset, packet, parent, incremental_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.fields(buffer, offset, packet, parent, incremental_orders_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4580,7 +4817,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.dissect = fu
   end
 end
 
--- Incremental Orders Groups
+-- ***********************************************************************
+-- Incremental Orders Groups: Orders repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups = {}
 
 -- Calculate size of: Incremental Orders Groups
@@ -4623,12 +4862,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_orders_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4637,7 +4876,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups.dissect = f
   end
 end
 
--- Order Book Incremental Message
+-- ***********************************************************************
+-- Order Book Incremental Message: Reflects updated orders in an instrument central limit order book
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message = {}
 
 -- Calculate size of: Order Book Incremental Message
@@ -4698,12 +4939,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_book_incremental_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_book_incremental_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4712,7 +4953,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message.dissec
   end
 end
 
--- Trade Conditions
+-- ***********************************************************************
+-- Trade Conditions: Bit set of trade condition flags
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions = {}
 
 -- Size: Trade Conditions
@@ -4741,13 +4984,13 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.bits = function(range, value, packet, parent)
 
   -- Synthetic: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.synthetic, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.synthetic, range, value)
 
   -- Auction: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.auction, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.auction, range, value)
 
   -- Reserved 3 To 16: 14 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_3_to_16, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_3_to_16, range, value)
 end
 
 -- Dissect: Trade Conditions
@@ -4756,7 +4999,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.dissect = function(b
   local range = buffer(offset, size)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_conditions, range, display)
+  local element = tree.add_le(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_conditions, range, display)
 
   if show.structs then
     smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.bits(range, value, packet, element)
@@ -4765,7 +5008,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.dissect = function(b
   return offset + size, value
 end
 
--- Trade Bust Group
+-- ***********************************************************************
+-- Trade Bust Group: NoTrades
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group = {}
 
 -- Size: Trade Bust Group
@@ -4790,8 +5035,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.fields = function(bu
 
   -- Implicit Trade Bust Group Index
   if trade_bust_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_group_index, trade_bust_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_group_index, trade_bust_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Trade Id: TradeId
@@ -4825,12 +5070,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.dissect = function(buffer, offset, packet, parent, trade_bust_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.fields(buffer, offset, packet, parent, trade_bust_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4839,7 +5084,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.dissect = function(b
   end
 end
 
--- Trade Bust Groups
+-- ***********************************************************************
+-- Trade Bust Groups: Busted trades repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups = {}
 
 -- Calculate size of: Trade Bust Groups
@@ -4882,12 +5129,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4896,7 +5143,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups.dissect = function(
   end
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: Represents information about one or more busted trades for an instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message = {}
 
 -- Calculate size of: Trade Bust Message
@@ -4977,12 +5226,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4991,7 +5240,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message.dissect = function
   end
 end
 
--- Trade Correct Group
+-- ***********************************************************************
+-- Trade Correct Group: NoTrades
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group = {}
 
 -- Size: Trade Correct Group
@@ -5017,8 +5268,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.fields = function
 
   -- Implicit Trade Correct Group Index
   if trade_correct_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group_index, trade_correct_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group_index, trade_correct_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Trade Update Action: TradeUpdateAction
@@ -5055,12 +5306,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.dissect = function(buffer, offset, packet, parent, trade_correct_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.fields(buffer, offset, packet, parent, trade_correct_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5069,7 +5320,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.dissect = functio
   end
 end
 
--- Trade Correct Groups
+-- ***********************************************************************
+-- Trade Correct Groups: Trades update repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups = {}
 
 -- Calculate size of: Trade Correct Groups
@@ -5112,12 +5365,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5126,7 +5379,11 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups.dissect = functi
   end
 end
 
--- Trade Correct Message
+-- ***********************************************************************
+-- Trade Correct Message: Represents trade correct message for an instrument. In the repeating group
+-- there are always 2 trade update records: data for a busted/deleted trade and data for a new
+-- correcting trade
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message = {}
 
 -- Calculate size of: Trade Correct Message
@@ -5207,12 +5464,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5221,7 +5478,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message.dissect = funct
   end
 end
 
--- Incremental Trade Group
+-- ***********************************************************************
+-- Incremental Trade Group: NoTrades
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group = {}
 
 -- Size: Incremental Trade Group
@@ -5245,8 +5504,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.fields = func
 
   -- Implicit Incremental Trade Group Index
   if incremental_trade_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_group_index, incremental_trade_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_group_index, incremental_trade_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Trade Id: TradeId
@@ -5277,12 +5536,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.dissect = function(buffer, offset, packet, parent, incremental_trade_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_group, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.fields(buffer, offset, packet, parent, incremental_trade_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5291,7 +5550,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.dissect = fun
   end
 end
 
--- Incremental Trade Groups
+-- ***********************************************************************
+-- Incremental Trade Groups: Trades repeating group
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups = {}
 
 -- Calculate size of: Incremental Trade Groups
@@ -5334,12 +5595,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_trade_groups, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5348,7 +5609,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups.dissect = fu
   end
 end
 
--- Trades Incremental Message
+-- ***********************************************************************
+-- Trades Incremental Message: Represents a set of trades for a single instrument resulting from a
+-- business event processing
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message = {}
 
 -- Calculate size of: Trades Incremental Message
@@ -5429,12 +5693,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trades_incremental_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trades_incremental_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5443,7 +5707,10 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message.dissect = 
   end
 end
 
--- Instrument Trading Status Incremental Message
+-- ***********************************************************************
+-- Instrument Trading Status Incremental Message: Sent on updated instrument trading session status
+-- individually for every instrument
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental_message = {}
 
 -- Size: Instrument Trading Status Incremental Message
@@ -5489,12 +5756,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_trading_status_incremental_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_trading_status_incremental_message, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5503,7 +5770,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.payload = {}
 
 -- Dispatch: Payload
@@ -5533,7 +5802,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.payload.dissect = function(buffer, of
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: SmallX Sbe message header
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header = {}
 
 -- Size: Message Header
@@ -5571,12 +5842,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_header, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5585,7 +5856,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Sbe Frame
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame = {}
 
 -- Display: Sbe Frame
@@ -5599,8 +5872,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields = function(buffer, o
 
   -- Implicit Sbe Frame Index
   if sbe_frame_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sbe_frame_index, sbe_frame_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sbe_frame_index, sbe_frame_index)
+    tree.set_generated(iteration)
   end
 
   -- Frame Length: 2 Byte Unsigned Fixed Width Integer
@@ -5627,16 +5900,16 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sbe_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sbe_frame, buffer(offset, 0))
     local decoded, failure = pcall(smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields, bounded, offset, packet, parent, size_of_sbe_frame, sbe_frame_index)
     if not decoded then
       undecoded(failure, parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
     end
-    parent:set_len(size_of_sbe_frame)
+    tree.set_len(parent, size_of_sbe_frame)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5652,7 +5925,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Flags
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags = {}
 
 -- Size: Packet Flags
@@ -5685,16 +5960,16 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.bits = function(range, value, packet, parent)
 
   -- Incarnation End: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incarnation_end, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incarnation_end, range, value)
 
   -- Retransmission: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.retransmission, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.retransmission, range, value)
 
   -- Administrative: 1 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.administrative, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.administrative, range, value)
 
   -- Reserved 5: 5 Bit
-  parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_5, range, value)
+  tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.reserved_5, range, value)
 end
 
 -- Dissect: Packet Flags
@@ -5703,7 +5978,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.packet_flags, range, display)
+  local element = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.packet_flags, range, display)
 
   if show.structs then
     smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.bits(range, value, packet, element)
@@ -5712,7 +5987,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Order Book Feed PacketHeader Header
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header = {}
 
 -- Size: Packet Header
@@ -5758,12 +6035,12 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.packet_header, buffer(offset, 0))
     local index = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5772,7 +6049,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Order Book Feed Packet
+
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet = {}
 
 -- Verify required size of Udp packet
@@ -5818,7 +6097,7 @@ function omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.dissector(buffer, packet
   packet.cols.protocol = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2, buffer(), omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2, buffer(), omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.description, "("..buffer:len().." Bytes)")
   return smallx_smallfutures_orderbookfeed_sbe_v2_2.packet.dissect(buffer, packet, protocol)
 end
 

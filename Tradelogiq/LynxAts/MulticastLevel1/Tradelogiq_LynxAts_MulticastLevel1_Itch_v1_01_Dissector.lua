@@ -168,6 +168,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -187,7 +201,9 @@ end
 -- Tradelogiq LynxAts MulticastLevel1 Itch 1.01 Fields
 -----------------------------------------------------------------------
 
--- Best Ask Price
+-- ***********************************************************************
+-- Best Ask Price: Denotes best ask price on Tradelogiq's order books either OMEGA or LYNX
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -214,12 +230,15 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_price.dissect = function(
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_price.translate(raw)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Ask Size
+-- ***********************************************************************
+-- Best Ask Size: Denotes the total number of shares available for display on Tradelogiq's order
+-- books at the best ask price
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_size = {}
 
 -- Size: Best Ask Size
@@ -240,12 +259,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_size.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_ask_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Price
+-- ***********************************************************************
+-- Best Bid Price: Denotes best bid price on Tradelogiq's books either OMEGA or LYNX
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -272,12 +293,15 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_price.dissect = function(
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_price.translate(raw)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Size
+-- ***********************************************************************
+-- Best Bid Size: Denotes the total number of shares available for display on Tradelogiq's order
+-- books at the best bid price
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_size = {}
 
 -- Size: Best Bid Size
@@ -298,12 +322,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_size.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_bid_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Indicates a board lot size
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -324,12 +350,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.board_lot_size.dissect = function(
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.board_lot_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Broker
+-- ***********************************************************************
+-- Buy Broker: Buy Side Broker Number or 1 for Anonymous
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.buy_broker = {}
 
 -- Size: Buy Broker
@@ -350,12 +378,15 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.buy_broker.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.buy_broker.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.buy_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.buy_broker, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.buy_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Conditions
+-- ***********************************************************************
+-- Conditions: Trade condition codes, W for Bypass, X for Internal Cross and E for Odd Lot. Note:
+-- Field may be blank
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.conditions = {}
 
 -- Size: Conditions
@@ -373,12 +404,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.conditions.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.conditions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.conditions, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.conditions, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price
+-- ***********************************************************************
+-- Corrected Trade Price: Price associated with the trade correction reported
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
@@ -405,12 +438,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_price.dissect = fu
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_price.translate(raw)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.corrected_trade_price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.corrected_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Size
+-- ***********************************************************************
+-- Corrected Trade Size: Number of shares with the trade correction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_size = {}
 
 -- Size: Corrected Trade Size
@@ -431,12 +466,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_size.dissect = fun
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.corrected_trade_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.corrected_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Indicates currency for the symbol
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.currency = {}
 
 -- Size: Currency
@@ -459,12 +496,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.currency.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.currency, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of Security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.description = {}
 
 -- Size: Description
@@ -482,12 +521,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.description.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.description, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Dividend Indicator
+-- ***********************************************************************
+-- Dividend Indicator: Dividend frequency of the security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.dividend_indicator = {}
 
 -- Size: Dividend Indicator
@@ -515,12 +556,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.dividend_indicator.dissect = funct
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.dividend_indicator.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.dividend_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.dividend_indicator, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See Below For codes
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.event_code = {}
 
 -- Size: Event Code
@@ -552,12 +595,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.event_code.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.event_code.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.event_code, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Date of expiry in the format YYYYMMDD
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.expiry_date = {}
 
 -- Size: Expiry Date
@@ -579,12 +624,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.expiry_date.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Frequency
+-- ***********************************************************************
+-- Frequency: Dividend frequency of the security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.frequency = {}
 
 -- Size: Frequency
@@ -612,12 +659,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.frequency.dissect = function(buffe
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.frequency.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.frequency, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.frequency, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Internal instrument identifier for Omega ATS and Lynx ATS
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.instrument_id = {}
 
 -- Size: Instrument Id
@@ -638,12 +687,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.instrument_id.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.instrument_id.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market
+-- ***********************************************************************
+-- Market: Indicates the listing market of security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.market = {}
 
 -- Size: Market
@@ -673,12 +724,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.market.dissect = function(buffer, 
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.market.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.market, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.market, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The count of messages contained in this packet
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_count = {}
 
 -- Size: Message Count
@@ -699,12 +752,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_count.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_count.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_count, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: The length in bytes of the message contained in this message block
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_length = {}
 
 -- Size: Message Length
@@ -725,12 +780,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_length.dissect = function(
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_length.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_length, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_type = {}
 
 -- Size: Message Type
@@ -762,12 +819,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_type.dissect = function(bu
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_type.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Id
+-- ***********************************************************************
+-- Original Trade Id: Original internal number of the given trade transaction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_id = {}
 
 -- Size: Original Trade Id
@@ -788,12 +847,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_id.dissect = functi
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_id.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_id, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price
+-- ***********************************************************************
+-- Original Trade Price: Original price associated with the trade transaction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_price = {}
 
 -- Size: Original Trade Price
@@ -820,12 +881,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_price.dissect = fun
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_price.translate(raw)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Size
+-- ***********************************************************************
+-- Original Trade Size: Trade Size reported on the original trade transaction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_size = {}
 
 -- Size: Original Trade Size
@@ -846,12 +909,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_size.dissect = func
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.original_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.original_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason the security is halted. Note: Field may be blank
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.reason = {}
 
 -- Size: Reason
@@ -874,12 +939,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.reason.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reason, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Request Sequence Number
+-- ***********************************************************************
+-- Request Sequence Number: First requested sequence number
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_sequence_number = {}
 
 -- Size: Request Sequence Number
@@ -900,12 +967,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_sequence_number.dissect = 
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_sequence_number.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.request_sequence_number, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.request_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Request Session
+-- ***********************************************************************
+-- Request Session: Indicates the session to which this belongs
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_session = {}
 
 -- Size: Request Session
@@ -923,12 +992,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_session.dissect = function
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.request_session, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.request_session, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Message Count
+-- ***********************************************************************
+-- Requested Message Count: The number of messages requested for retransmission
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.requested_message_count = {}
 
 -- Size: Requested Message Count
@@ -949,12 +1020,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.requested_message_count.dissect = 
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.requested_message_count.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.requested_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.requested_message_count, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.requested_message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -975,12 +1048,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_1.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_1.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1001,12 +1076,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_2.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_2.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1027,12 +1104,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_3.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_3.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: Reserved for future use
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -1053,12 +1132,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_9.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_9.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Instrument class of the security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.security_type = {}
 
 -- Size: Security Type
@@ -1086,12 +1167,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.security_type.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.security_type.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.security_type, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Broker
+-- ***********************************************************************
+-- Sell Broker: Sell Side Broker Number or 1 for Anonymous
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.sell_broker = {}
 
 -- Size: Sell Broker
@@ -1112,12 +1195,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.sell_broker.dissect = function(buf
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.sell_broker.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.sell_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.sell_broker, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.sell_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message in the packet
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1138,12 +1223,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.sequence_number.dissect = function
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.sequence_number.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Indicates the session to which the packet belongs
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.session = {}
 
 -- Size: Session
@@ -1161,12 +1248,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.session.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.session, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shortable
+-- ***********************************************************************
+-- Shortable: Indicates the short status of a security
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.shortable = {}
 
 -- Size: Shortable
@@ -1193,12 +1282,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.shortable.dissect = function(buffe
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.shortable.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.shortable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.shortable, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.shortable, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol on Omega ATS and Lynx ATS
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock = {}
 
 -- Size: Stock
@@ -1216,12 +1307,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol
+-- ***********************************************************************
+-- Stock Symbol: Stock Identifier for which BBO quotation message is being generated
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_symbol = {}
 
 -- Size: Stock Symbol
@@ -1239,12 +1332,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_symbol, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since midnight.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.timestamp = {}
 
 -- Size: Timestamp
@@ -1289,12 +1384,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.timestamp.dissect = function(buffe
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.timestamp.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.timestamp, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Indicates the internal number of the given trade transaction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_id = {}
 
 -- Size: Trade Id
@@ -1315,12 +1412,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_id.dissect = function(buffer
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_id.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_id, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: The price associated with the trade transaction being reported.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_price = {}
 
 -- Size: Trade Price
@@ -1347,12 +1446,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_price.dissect = function(buf
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_price.translate(raw)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_price, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Size
+-- ***********************************************************************
+-- Trade Size: Number of shares on the trade transaction
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_size = {}
 
 -- Size: Trade Size
@@ -1373,12 +1474,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_size.dissect = function(buff
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_size.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_size, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: The current trading state for the issue
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trading_state = {}
 
 -- Size: Trading State
@@ -1404,7 +1507,7 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trading_state.dissect = function(b
   local value = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trading_state.parse(range)
   local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trading_state, range, value, display)
+  tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
@@ -1414,7 +1517,10 @@ end
 -- Dissect Tradelogiq LynxAts MulticastLevel1 Itch 1.01
 -----------------------------------------------------------------------
 
--- Request Packet
+-- ***********************************************************************
+-- Request Packet: Sent to a Re-request server to request the retransmission of a particular message
+-- or group of messages
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_packet = {}
 
 -- Verify required size of Udp packet
@@ -1438,7 +1544,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_packet.dissect = function(
   return index
 end
 
--- Stock Status Message
+-- ***********************************************************************
+-- Stock Status Message: This message indicates the current trading status of a stock.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_status_message = {}
 
 -- Size: Stock Status Message
@@ -1476,12 +1584,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_status_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1490,7 +1598,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_status_message.dissect = fun
   end
 end
 
--- Extended Stock Directory Message
+-- ***********************************************************************
+-- Extended Stock Directory Message: Extended Stock Directory are for Special stock symbols eg
+-- warrants debentures rights.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.extended_stock_directory_message = {}
 
 -- Size: Extended Stock Directory Message
@@ -1572,12 +1683,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.extended_stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.extended_stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.extended_stock_directory_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.extended_stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.extended_stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1586,7 +1697,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.extended_stock_directory_message.d
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: At start of each trading day, OSI disseminates stock directory messages
+-- for supported securities.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -1648,12 +1762,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.stock_directory_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1662,7 +1776,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.stock_directory_message.dissect = 
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message is used to signal a market or a data feed handler
+-- event.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.system_event_message = {}
 
 -- Size: System Event Message
@@ -1700,12 +1817,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.system_event_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1714,7 +1831,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.system_event_message.dissect = fun
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Trade amendments during the day will send this message.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -1772,12 +1891,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_correction_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1786,7 +1905,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_correction_message.dissect =
   end
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If trade is cancelled or busted during the day Trade Bust Message will be
+-- sent.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -1828,12 +1950,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_bust_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1842,7 +1964,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_bust_message.dissect = funct
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: Relays all transactions available from or reported by Tradelogiq's two
+-- trading books for the current business day.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -1896,12 +2021,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.trade_report_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1910,7 +2035,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.trade_report_message.dissect = fun
   end
 end
 
--- Quote Message
+-- ***********************************************************************
+-- Quote Message: Tradelogiq's BBO will broadcast real-time updates every time Tradelogiq's top of
+-- book changes.
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.quote_message = {}
 
 -- Size: Quote Message
@@ -1964,12 +2092,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.quote_message, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1978,7 +2106,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.quote_message.dissect = function(b
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.payload = {}
 
 -- Dispatch: Payload
@@ -2003,7 +2133,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.payload.dissect = function(buffer,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Tradelogiq Qtp Message Block Header
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_header = {}
 
 -- Size: Message Header
@@ -2033,12 +2165,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_header, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2047,7 +2179,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message_header.dissect = function(
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Tradelogiq Qtp Message Block
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.message = {}
 
 -- Read runtime size of: Message
@@ -2071,14 +2205,14 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message.fields = function(buffer, 
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_sequence ~= nil then
-    local sequence = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_sequence_number, UInt64.new(tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message_sequence_number, UInt64.new(tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2100,11 +2234,11 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.message, buffer(offset, 0))
     local current = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2115,7 +2249,10 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.message.dissect = function(buffer,
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Sent periodically so receivers can sense packet loss during times of low traffic,
+-- carrying the next expected sequence number
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2132,7 +2269,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.heartbeat.dissect = function(buffe
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.messages = {}
 
 -- Dispatch: Messages
@@ -2161,7 +2300,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.messages.dissect = function(buffer
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Tradelogiq Qtp Downstream Packet Header
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_header = {}
 
 -- Size: Packet Header
@@ -2198,12 +2339,12 @@ end
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.fields.packet_header, buffer(offset, 0))
     local index = tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2212,7 +2353,9 @@ tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet_header.dissect = function(b
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Tradelogiq Qtp Downstream Packet
+
 tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet = {}
 
 -- Verify required size of Udp packet
@@ -2360,12 +2503,12 @@ function omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.dissector(buffer, pac
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
     return tradelogiq_lynxats_multicastlevel1_itch_v1_01.request_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_lynxats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
   return tradelogiq_lynxats_multicastlevel1_itch_v1_01.packet.dissect(buffer, packet, protocol)
 end
 

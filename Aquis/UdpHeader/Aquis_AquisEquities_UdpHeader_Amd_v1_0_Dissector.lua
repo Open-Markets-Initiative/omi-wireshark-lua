@@ -70,6 +70,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -86,7 +100,9 @@ end
 -- Aquis AquisEquities UdpHeader Amd 1.0 Fields
 -----------------------------------------------------------------------
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages (n) in this packet
+
 aquis_aquisequities_udpheader_amd_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -107,12 +123,14 @@ aquis_aquisequities_udpheader_amd_v1_0.message_count.dissect = function(buffer, 
   local value = aquis_aquisequities_udpheader_amd_v1_0.message_count.parse(range)
   local display = aquis_aquisequities_udpheader_amd_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 aquis_aquisequities_udpheader_amd_v1_0.msg_length = {}
 
 -- Size: Msg Length
@@ -133,12 +151,14 @@ aquis_aquisequities_udpheader_amd_v1_0.msg_length.dissect = function(buffer, off
   local value = aquis_aquisequities_udpheader_amd_v1_0.msg_length.parse(range)
   local display = aquis_aquisequities_udpheader_amd_v1_0.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.msg_length, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 aquis_aquisequities_udpheader_amd_v1_0.msg_type = {}
 
 -- Size: Msg Type
@@ -159,12 +179,14 @@ aquis_aquisequities_udpheader_amd_v1_0.msg_type.dissect = function(buffer, offse
   local value = aquis_aquisequities_udpheader_amd_v1_0.msg_type.parse(range)
   local display = aquis_aquisequities_udpheader_amd_v1_0.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.msg_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Payload
+
 aquis_aquisequities_udpheader_amd_v1_0.payload = {}
 
 -- Size: Payload
@@ -185,12 +207,14 @@ aquis_aquisequities_udpheader_amd_v1_0.payload.dissect = function(buffer, offset
   local value = aquis_aquisequities_udpheader_amd_v1_0.payload.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_udpheader_amd_v1_0.payload.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.payload, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 aquis_aquisequities_udpheader_amd_v1_0.seq_no = {}
 
 -- Size: Seq No
@@ -211,7 +235,7 @@ aquis_aquisequities_udpheader_amd_v1_0.seq_no.dissect = function(buffer, offset,
   local value = aquis_aquisequities_udpheader_amd_v1_0.seq_no.parse(range)
   local display = aquis_aquisequities_udpheader_amd_v1_0.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
@@ -221,7 +245,9 @@ end
 -- Dissect Aquis AquisEquities UdpHeader Amd 1.0
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis market data message header
+
 aquis_aquisequities_udpheader_amd_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -255,12 +281,12 @@ end
 aquis_aquisequities_udpheader_amd_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_header, buffer(offset, 0))
     local index = aquis_aquisequities_udpheader_amd_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_udpheader_amd_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -269,7 +295,9 @@ aquis_aquisequities_udpheader_amd_v1_0.message_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Amd Message
+
 aquis_aquisequities_udpheader_amd_v1_0.message = {}
 
 -- Display: Message
@@ -283,8 +311,8 @@ aquis_aquisequities_udpheader_amd_v1_0.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -305,16 +333,16 @@ aquis_aquisequities_udpheader_amd_v1_0.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisequities_udpheader_amd_v1_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_aquis_aquisequities_udpheader_amd_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aquis_aquisequities_udpheader_amd_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = aquis_aquisequities_udpheader_amd_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -330,7 +358,9 @@ aquis_aquisequities_udpheader_amd_v1_0.message.dissect = function(buffer, offset
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Aquis udp packet header
+
 aquis_aquisequities_udpheader_amd_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -356,12 +386,12 @@ end
 aquis_aquisequities_udpheader_amd_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0.fields.packet_header, buffer(offset, 0))
     local index = aquis_aquisequities_udpheader_amd_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisequities_udpheader_amd_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -370,7 +400,9 @@ aquis_aquisequities_udpheader_amd_v1_0.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Udp Packet
+
 aquis_aquisequities_udpheader_amd_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -416,7 +448,7 @@ function omi_aquis_aquisequities_udpheader_amd_v1_0.dissector(buffer, packet, pa
   packet.cols.protocol = omi_aquis_aquisequities_udpheader_amd_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_aquis_aquisequities_udpheader_amd_v1_0, buffer(), omi_aquis_aquisequities_udpheader_amd_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_aquis_aquisequities_udpheader_amd_v1_0, buffer(), omi_aquis_aquisequities_udpheader_amd_v1_0.description, "("..buffer:len().." Bytes)")
   return aquis_aquisequities_udpheader_amd_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

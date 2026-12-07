@@ -172,6 +172,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -221,7 +235,9 @@ end
 -- Biva BivaEquities TotalView Itch 1.12 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Participant Id
+-- ***********************************************************************
+-- Aggressor Participant Id: Unique participant firm identifier for the aggressor order
+
 biva_bivaequities_totalview_itch_v1_12.aggressor_participant_id = {}
 
 -- Size: Aggressor Participant Id
@@ -242,12 +258,14 @@ biva_bivaequities_totalview_itch_v1_12.aggressor_participant_id.dissect = functi
   local value = biva_bivaequities_totalview_itch_v1_12.aggressor_participant_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.aggressor_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.aggressor_participant_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.aggressor_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: The current best buy price
+
 biva_bivaequities_totalview_itch_v1_12.best_bid = {}
 
 -- Size: Best Bid
@@ -268,12 +286,14 @@ biva_bivaequities_totalview_itch_v1_12.best_bid.dissect = function(buffer, offse
   local value = biva_bivaequities_totalview_itch_v1_12.best_bid.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.best_bid, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: The current best sell price
+
 biva_bivaequities_totalview_itch_v1_12.best_offer = {}
 
 -- Size: Best Offer
@@ -294,12 +314,14 @@ biva_bivaequities_totalview_itch_v1_12.best_offer.dissect = function(buffer, off
   local value = biva_bivaequities_totalview_itch_v1_12.best_offer.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.best_offer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.best_offer, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Broken Trade Reason
+-- ***********************************************************************
+-- Broken Trade Reason: The reason the trade was broken
+
 biva_bivaequities_totalview_itch_v1_12.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
@@ -324,12 +346,14 @@ biva_bivaequities_totalview_itch_v1_12.broken_trade_reason.dissect = function(bu
   local value = biva_bivaequities_totalview_itch_v1_12.broken_trade_reason.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.broken_trade_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.broken_trade_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Participant Id
+-- ***********************************************************************
+-- Buy Participant Id: Unique participant firm identifier for the buyer
+
 biva_bivaequities_totalview_itch_v1_12.buy_participant_id = {}
 
 -- Size: Buy Participant Id
@@ -350,12 +374,14 @@ biva_bivaequities_totalview_itch_v1_12.buy_participant_id.dissect = function(buf
   local value = biva_bivaequities_totalview_itch_v1_12.buy_participant_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.buy_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.buy_participant_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.buy_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Participant Id
+-- ***********************************************************************
+-- Counterparty Participant Id: Unique participant firm identifier for the aggressor order
+
 biva_bivaequities_totalview_itch_v1_12.counterparty_participant_id = {}
 
 -- Size: Counterparty Participant Id
@@ -376,12 +402,14 @@ biva_bivaequities_totalview_itch_v1_12.counterparty_participant_id.dissect = fun
   local value = biva_bivaequities_totalview_itch_v1_12.counterparty_participant_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.counterparty_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.counterparty_participant_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.counterparty_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Cross type code
+
 biva_bivaequities_totalview_itch_v1_12.cross_type = {}
 
 -- Size: Cross Type
@@ -407,12 +435,14 @@ biva_bivaequities_totalview_itch_v1_12.cross_type.dissect = function(buffer, off
   local value = biva_bivaequities_totalview_itch_v1_12.cross_type.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.cross_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency
+
 biva_bivaequities_totalview_itch_v1_12.currency = {}
 
 -- Size: Currency
@@ -430,12 +460,14 @@ biva_bivaequities_totalview_itch_v1_12.currency.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.currency, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Or Maturity Date
+-- ***********************************************************************
+-- Delisting Or Maturity Date: Yyyymmdd, 0 represents no delisting date
+
 biva_bivaequities_totalview_itch_v1_12.delisting_or_maturity_date = {}
 
 -- Size: Delisting Or Maturity Date
@@ -459,12 +491,14 @@ biva_bivaequities_totalview_itch_v1_12.delisting_or_maturity_date.dissect = func
   local value = biva_bivaequities_totalview_itch_v1_12.delisting_or_maturity_date.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.delisting_or_maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.delisting_or_maturity_date, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.delisting_or_maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Time
+-- ***********************************************************************
+-- Delisting Time: Hhmmss, ignore if delisting date is 0
+
 biva_bivaequities_totalview_itch_v1_12.delisting_time = {}
 
 -- Size: Delisting Time
@@ -489,12 +523,14 @@ biva_bivaequities_totalview_itch_v1_12.delisting_time.dissect = function(buffer,
   local value = biva_bivaequities_totalview_itch_v1_12.delisting_time.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.delisting_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.delisting_time, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.delisting_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 biva_bivaequities_totalview_itch_v1_12.event_code = {}
 
 -- Size: Event Code
@@ -528,12 +564,14 @@ biva_bivaequities_totalview_itch_v1_12.event_code.dissect = function(buffer, off
   local value = biva_bivaequities_totalview_itch_v1_12.event_code.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.event_code, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The number of shares executed
+
 biva_bivaequities_totalview_itch_v1_12.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -554,12 +592,14 @@ biva_bivaequities_totalview_itch_v1_12.executed_quantity.dissect = function(buff
   local value = biva_bivaequities_totalview_itch_v1_12.executed_quantity.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The price at which the execution occurred
+
 biva_bivaequities_totalview_itch_v1_12.execution_price = {}
 
 -- Size: Execution Price
@@ -580,12 +620,14 @@ biva_bivaequities_totalview_itch_v1_12.execution_price.dissect = function(buffer
   local value = biva_bivaequities_totalview_itch_v1_12.execution_price.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.execution_price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Id for symbol grouping Board level only
+
 biva_bivaequities_totalview_itch_v1_12.group = {}
 
 -- Size: Group
@@ -613,12 +655,14 @@ biva_bivaequities_totalview_itch_v1_12.group.dissect = function(buffer, offset, 
     display = "Group: No Value"
   end
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.group, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: The instrument name
+
 biva_bivaequities_totalview_itch_v1_12.instrument = {}
 
 -- Size: Instrument
@@ -636,12 +680,14 @@ biva_bivaequities_totalview_itch_v1_12.instrument.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.instrument, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: Isin code
+
 biva_bivaequities_totalview_itch_v1_12.isin = {}
 
 -- Size: Isin
@@ -659,12 +705,14 @@ biva_bivaequities_totalview_itch_v1_12.isin.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.isin, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Exchange
+-- ***********************************************************************
+-- Listing Exchange: Identifies the security listing exchange
+
 biva_bivaequities_totalview_itch_v1_12.listing_exchange = {}
 
 -- Size: Listing Exchange
@@ -682,12 +730,14 @@ biva_bivaequities_totalview_itch_v1_12.listing_exchange.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.listing_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.listing_exchange, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.listing_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Type
+-- ***********************************************************************
+-- Listing Type: Regular or Sub-Rm securities
+
 biva_bivaequities_totalview_itch_v1_12.listing_type = {}
 
 -- Size: Listing Type
@@ -713,12 +763,14 @@ biva_bivaequities_totalview_itch_v1_12.listing_type.dissect = function(buffer, o
   local value = biva_bivaequities_totalview_itch_v1_12.listing_type.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.listing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.listing_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.listing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The unique match identifier
+
 biva_bivaequities_totalview_itch_v1_12.match_number = {}
 
 -- Size: Match Number
@@ -739,12 +791,14 @@ biva_bivaequities_totalview_itch_v1_12.match_number.dissect = function(buffer, o
   local value = biva_bivaequities_totalview_itch_v1_12.match_number.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.match_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 biva_bivaequities_totalview_itch_v1_12.message_count = {}
 
 -- Size: Message Count
@@ -765,12 +819,14 @@ biva_bivaequities_totalview_itch_v1_12.message_count.dissect = function(buffer, 
   local value = biva_bivaequities_totalview_itch_v1_12.message_count.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_count, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 biva_bivaequities_totalview_itch_v1_12.message_length = {}
 
 -- Size: Message Length
@@ -791,12 +847,14 @@ biva_bivaequities_totalview_itch_v1_12.message_length.dissect = function(buffer,
   local value = biva_bivaequities_totalview_itch_v1_12.message_length.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_length, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 biva_bivaequities_totalview_itch_v1_12.message_type = {}
 
 -- Size: Message Type
@@ -836,12 +894,14 @@ biva_bivaequities_totalview_itch_v1_12.message_type.dissect = function(buffer, o
   local value = biva_bivaequities_totalview_itch_v1_12.message_type.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Quantity
+
 biva_bivaequities_totalview_itch_v1_12.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -862,12 +922,14 @@ biva_bivaequities_totalview_itch_v1_12.minimum_quantity.dissect = function(buffe
   local value = biva_bivaequities_totalview_itch_v1_12.minimum_quantity.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds since last Time Stamp seconds message
+
 biva_bivaequities_totalview_itch_v1_12.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -888,12 +950,14 @@ biva_bivaequities_totalview_itch_v1_12.nanoseconds.dissect = function(buffer, of
   local value = biva_bivaequities_totalview_itch_v1_12.nanoseconds.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: The new reference number for the order at the time of replacement
+
 biva_bivaequities_totalview_itch_v1_12.new_order_number = {}
 
 -- Size: New Order Number
@@ -914,12 +978,15 @@ biva_bivaequities_totalview_itch_v1_12.new_order_number.dissect = function(buffe
   local value = biva_bivaequities_totalview_itch_v1_12.new_order_number.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: Unique reference number assigned to the new order, zero indicates a reference price
+-- update
+
 biva_bivaequities_totalview_itch_v1_12.order_number = {}
 
 -- Size: Order Number
@@ -940,12 +1007,14 @@ biva_bivaequities_totalview_itch_v1_12.order_number.dissect = function(buffer, o
   local value = biva_bivaequities_totalview_itch_v1_12.order_number.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: Buy or Sell, blank if reference price update
+
 biva_bivaequities_totalview_itch_v1_12.order_verb = {}
 
 -- Size: Order Verb
@@ -981,12 +1050,14 @@ biva_bivaequities_totalview_itch_v1_12.order_verb.dissect = function(buffer, off
     display = "Order Verb: No Value"
   end
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_verb, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Used to identify if the event applies to a single orderbook within the Group
+
 biva_bivaequities_totalview_itch_v1_12.orderbook = {}
 
 -- Size: Orderbook
@@ -1007,12 +1078,14 @@ biva_bivaequities_totalview_itch_v1_12.orderbook.dissect = function(buffer, offs
   local value = biva_bivaequities_totalview_itch_v1_12.orderbook.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: The original order number of the order being replaced
+
 biva_bivaequities_totalview_itch_v1_12.original_order_number = {}
 
 -- Size: Original Order Number
@@ -1033,12 +1106,14 @@ biva_bivaequities_totalview_itch_v1_12.original_order_number.dissect = function(
   local value = biva_bivaequities_totalview_itch_v1_12.original_order_number.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Code
+-- ***********************************************************************
+-- Participant Code: Company participant code
+
 biva_bivaequities_totalview_itch_v1_12.participant_code = {}
 
 -- Size: Participant Code
@@ -1056,12 +1131,14 @@ biva_bivaequities_totalview_itch_v1_12.participant_code.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.participant_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_code, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_code, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Unique identifier for the market participant
+
 biva_bivaequities_totalview_itch_v1_12.participant_id = {}
 
 -- Size: Participant Id
@@ -1082,12 +1159,14 @@ biva_bivaequities_totalview_itch_v1_12.participant_id.dissect = function(buffer,
   local value = biva_bivaequities_totalview_itch_v1_12.participant_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the new order, 0x7FFFFFFF for a market order
+
 biva_bivaequities_totalview_itch_v1_12.price = {}
 
 -- Size: Price
@@ -1108,12 +1187,14 @@ biva_bivaequities_totalview_itch_v1_12.price.dissect = function(buffer, offset, 
   local value = biva_bivaequities_totalview_itch_v1_12.price.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Decimals
+
 biva_bivaequities_totalview_itch_v1_12.price_decimals = {}
 
 -- Size: Price Decimals
@@ -1134,12 +1215,14 @@ biva_bivaequities_totalview_itch_v1_12.price_decimals.dissect = function(buffer,
   local value = biva_bivaequities_totalview_itch_v1_12.price_decimals.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of price for this tick size
+
 biva_bivaequities_totalview_itch_v1_12.price_start = {}
 
 -- Size: Price Start
@@ -1160,12 +1243,14 @@ biva_bivaequities_totalview_itch_v1_12.price_start.dissect = function(buffer, of
   local value = biva_bivaequities_totalview_itch_v1_12.price_start.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_start, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Tick Size
+
 biva_bivaequities_totalview_itch_v1_12.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -1186,12 +1271,14 @@ biva_bivaequities_totalview_itch_v1_12.price_tick_size.dissect = function(buffer
   local value = biva_bivaequities_totalview_itch_v1_12.price_tick_size.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price tick size table cross reference
+
 biva_bivaequities_totalview_itch_v1_12.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -1212,12 +1299,14 @@ biva_bivaequities_totalview_itch_v1_12.price_tick_size_table_id.dissect = functi
   local value = biva_bivaequities_totalview_itch_v1_12.price_tick_size_table_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Reference price type
+
 biva_bivaequities_totalview_itch_v1_12.price_type = {}
 
 -- Size: Price Type
@@ -1245,12 +1334,14 @@ biva_bivaequities_totalview_itch_v1_12.price_type.dissect = function(buffer, off
   local value = biva_bivaequities_totalview_itch_v1_12.price_type.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_type, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected in volume calculations
+
 biva_bivaequities_totalview_itch_v1_12.printable = {}
 
 -- Size: Printable
@@ -1276,12 +1367,14 @@ biva_bivaequities_totalview_itch_v1_12.printable.dissect = function(buffer, offs
   local value = biva_bivaequities_totalview_itch_v1_12.printable.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.printable, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Total quantity of the order being added to the book
+
 biva_bivaequities_totalview_itch_v1_12.quantity = {}
 
 -- Size: Quantity
@@ -1302,12 +1395,14 @@ biva_bivaequities_totalview_itch_v1_12.quantity.dissect = function(buffer, offse
   local value = biva_bivaequities_totalview_itch_v1_12.quantity.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Decimals
+
 biva_bivaequities_totalview_itch_v1_12.quantity_decimals = {}
 
 -- Size: Quantity Decimals
@@ -1328,12 +1423,14 @@ biva_bivaequities_totalview_itch_v1_12.quantity_decimals.dissect = function(buff
   local value = biva_bivaequities_totalview_itch_v1_12.quantity_decimals.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.quantity_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_decimals, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Start
+-- ***********************************************************************
+-- Quantity Start: Start of quantity for this tick size
+
 biva_bivaequities_totalview_itch_v1_12.quantity_start = {}
 
 -- Size: Quantity Start
@@ -1354,12 +1451,14 @@ biva_bivaequities_totalview_itch_v1_12.quantity_start.dissect = function(buffer,
   local value = biva_bivaequities_totalview_itch_v1_12.quantity_start.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.quantity_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_start, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Tick Size
+
 biva_bivaequities_totalview_itch_v1_12.quantity_tick_size = {}
 
 -- Size: Quantity Tick Size
@@ -1380,12 +1479,14 @@ biva_bivaequities_totalview_itch_v1_12.quantity_tick_size.dissect = function(buf
   local value = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Size Table Id
+-- ***********************************************************************
+-- Quantity Tick Size Table Id: Quantity tick size table cross reference
+
 biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_table_id = {}
 
 -- Size: Quantity Tick Size Table Id
@@ -1406,12 +1507,14 @@ biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_table_id.dissect = fun
   local value = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_table_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quotation Basis
+-- ***********************************************************************
+-- Quotation Basis: Quotation basis indicator, blank if not set
+
 biva_bivaequities_totalview_itch_v1_12.quotation_basis = {}
 
 -- Size: Quotation Basis
@@ -1439,12 +1542,14 @@ biva_bivaequities_totalview_itch_v1_12.quotation_basis.dissect = function(buffer
     display = "Quotation Basis: No Value"
   end
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quotation_basis, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quotation_basis, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Price
+-- ***********************************************************************
+-- Reference Price: The reference price, 0x7FFFFFFF when unavailable
+
 biva_bivaequities_totalview_itch_v1_12.reference_price = {}
 
 -- Size: Reference Price
@@ -1465,12 +1570,14 @@ biva_bivaequities_totalview_itch_v1_12.reference_price.dissect = function(buffer
   local value = biva_bivaequities_totalview_itch_v1_12.reference_price.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Reason
+
 biva_bivaequities_totalview_itch_v1_12.reference_price_reason = {}
 
 -- Size: Reference Price Reason
@@ -1495,12 +1602,14 @@ biva_bivaequities_totalview_itch_v1_12.reference_price_reason.dissect = function
   local value = biva_bivaequities_totalview_itch_v1_12.reference_price_reason.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.reference_price_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Sec Code
+-- ***********************************************************************
+-- Sec Code: Security code
+
 biva_bivaequities_totalview_itch_v1_12.sec_code = {}
 
 -- Size: Sec Code
@@ -1518,12 +1627,14 @@ biva_bivaequities_totalview_itch_v1_12.sec_code.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.sec_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.sec_code, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.sec_code, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight of the first day of the system cycle
+
 biva_bivaequities_totalview_itch_v1_12.second = {}
 
 -- Size: Second
@@ -1538,8 +1649,8 @@ biva_bivaequities_totalview_itch_v1_12.second.current = nil
 -- Generated: Second
 biva_bivaequities_totalview_itch_v1_12.second.generated = function(value, range, packet, parent)
   local display = biva_bivaequities_totalview_itch_v1_12.second.display(value)
-  local second = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1554,12 +1665,14 @@ biva_bivaequities_totalview_itch_v1_12.second.dissect = function(buffer, offset,
   local value = biva_bivaequities_totalview_itch_v1_12.second.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.second, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Participant Id
+-- ***********************************************************************
+-- Sell Participant Id: Unique participant firm identifier for the seller
+
 biva_bivaequities_totalview_itch_v1_12.sell_participant_id = {}
 
 -- Size: Sell Participant Id
@@ -1580,12 +1693,14 @@ biva_bivaequities_totalview_itch_v1_12.sell_participant_id.dissect = function(bu
   local value = biva_bivaequities_totalview_itch_v1_12.sell_participant_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.sell_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.sell_participant_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.sell_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 biva_bivaequities_totalview_itch_v1_12.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1606,12 +1721,14 @@ biva_bivaequities_totalview_itch_v1_12.sequence_number.dissect = function(buffer
   local value = biva_bivaequities_totalview_itch_v1_12.sequence_number.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 biva_bivaequities_totalview_itch_v1_12.session = {}
 
 -- Size: Session
@@ -1645,12 +1762,14 @@ biva_bivaequities_totalview_itch_v1_12.session.dissect = function(buffer, offset
 
   local display = biva_bivaequities_totalview_itch_v1_12.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.session, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Stat Update
+-- ***********************************************************************
+-- Stat Update: Indicates which stats are updated by this trade
+
 biva_bivaequities_totalview_itch_v1_12.stat_update = {}
 
 -- Size: Stat Update
@@ -1679,12 +1798,14 @@ biva_bivaequities_totalview_itch_v1_12.stat_update.dissect = function(buffer, of
   local value = biva_bivaequities_totalview_itch_v1_12.stat_update.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.stat_update.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.stat_update, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.stat_update, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Price
+-- ***********************************************************************
+-- Theoretical Opening Price: The current opening price for this orderbook
+
 biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price = {}
 
 -- Size: Theoretical Opening Price
@@ -1705,12 +1826,15 @@ biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.dissect = funct
   local value = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.theoretical_opening_price, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.theoretical_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Quantity
+-- ***********************************************************************
+-- Theoretical Opening Quantity: Total quantity eligible to be matched at the current Theoretical
+-- Opening Price
+
 biva_bivaequities_totalview_itch_v1_12.theoretical_opening_quantity = {}
 
 -- Size: Theoretical Opening Quantity
@@ -1731,12 +1855,14 @@ biva_bivaequities_totalview_itch_v1_12.theoretical_opening_quantity.dissect = fu
   local value = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_quantity.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.theoretical_opening_quantity, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.theoretical_opening_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size Table Id
+-- ***********************************************************************
+-- Tick Size Table Id: Indicates the Tick Size Table id
+
 biva_bivaequities_totalview_itch_v1_12.tick_size_table_id = {}
 
 -- Size: Tick Size Table Id
@@ -1757,12 +1883,14 @@ biva_bivaequities_totalview_itch_v1_12.tick_size_table_id.dissect = function(buf
   local value = biva_bivaequities_totalview_itch_v1_12.tick_size_table_id.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.tick_size_table_id, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Indicator
+-- ***********************************************************************
+-- Trade Indicator: Regular trade or unintentional self-cross
+
 biva_bivaequities_totalview_itch_v1_12.trade_indicator = {}
 
 -- Size: Trade Indicator
@@ -1791,12 +1919,14 @@ biva_bivaequities_totalview_itch_v1_12.trade_indicator.dissect = function(buffer
   local value = biva_bivaequities_totalview_itch_v1_12.trade_indicator.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.trade_indicator, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Action Reason
+
 biva_bivaequities_totalview_itch_v1_12.trading_action_reason = {}
 
 -- Size: Trading Action Reason
@@ -1832,12 +1962,14 @@ biva_bivaequities_totalview_itch_v1_12.trading_action_reason.dissect = function(
   local value = biva_bivaequities_totalview_itch_v1_12.trading_action_reason.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.trading_action_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.trading_action_reason, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.trading_action_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state for orderbook
+
 biva_bivaequities_totalview_itch_v1_12.trading_state = {}
 
 -- Size: Trading State
@@ -1863,12 +1995,14 @@ biva_bivaequities_totalview_itch_v1_12.trading_state.dissect = function(buffer, 
   local value = biva_bivaequities_totalview_itch_v1_12.trading_state.parse(range)
   local display = biva_bivaequities_totalview_itch_v1_12.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.trading_state, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover Ratio
+-- ***********************************************************************
+-- Turnover Ratio: High, Medium or Low, blank if Opel-W
+
 biva_bivaequities_totalview_itch_v1_12.turnover_ratio = {}
 
 -- Size: Turnover Ratio
@@ -1904,12 +2038,14 @@ biva_bivaequities_totalview_itch_v1_12.turnover_ratio.dissect = function(buffer,
     display = "Turnover Ratio: No Value"
   end
 
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.turnover_ratio, range, value, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.turnover_ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 biva_bivaequities_totalview_itch_v1_12.timestamp = {}
 
 -- Translate: Timestamp
@@ -1953,12 +2089,12 @@ biva_bivaequities_totalview_itch_v1_12.timestamp.composite = function(buffer, of
   local nanoseconds = range:uint()
   local value = biva_bivaequities_totalview_itch_v1_12.timestamp.translate(nanoseconds, stored_second)
   local display = biva_bivaequities_totalview_itch_v1_12.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.timestamp, range, value, display)
 
   biva_bivaequities_totalview_itch_v1_12.second.generated(stored_second, range, packet, parent)
 
   display = biva_bivaequities_totalview_itch_v1_12.nanoseconds.display(nanoseconds)
-  parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1981,7 +2117,9 @@ end
 -- Dissect Biva BivaEquities TotalView Itch 1.12
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Indicative Price Quantity Message
+
 biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message = {}
 
 -- Size: Indicative Price Quantity Message
@@ -2031,12 +2169,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.indicative_price_quantity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.indicative_price_quantity_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2045,7 +2183,9 @@ biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.dissect
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: Updated order
+
 biva_bivaequities_totalview_itch_v1_12.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2087,12 +2227,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_replace_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2101,7 +2241,9 @@ biva_bivaequities_totalview_itch_v1_12.order_replace_message.dissect = function(
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Delete order
+
 biva_bivaequities_totalview_itch_v1_12.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2131,12 +2273,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_delete_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2145,7 +2287,9 @@ biva_bivaequities_totalview_itch_v1_12.order_delete_message.dissect = function(b
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: Busted trade message
+
 biva_bivaequities_totalview_itch_v1_12.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2179,12 +2323,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.broken_trade_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2193,7 +2337,9 @@ biva_bivaequities_totalview_itch_v1_12.broken_trade_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Trade Message
+
 biva_bivaequities_totalview_itch_v1_12.trade_message = {}
 
 -- Size: Trade Message
@@ -2255,12 +2401,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.trade_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2269,7 +2415,9 @@ biva_bivaequities_totalview_itch_v1_12.trade_message.dissect = function(buffer, 
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: Order executed with price
+
 biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2327,12 +2475,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2341,7 +2489,9 @@ biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message.dissect
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order executed
+
 biva_bivaequities_totalview_itch_v1_12.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2391,12 +2541,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.order_executed_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2405,7 +2555,9 @@ biva_bivaequities_totalview_itch_v1_12.order_executed_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Add Order Message
+
 biva_bivaequities_totalview_itch_v1_12.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2455,12 +2607,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.add_order_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2469,7 +2621,9 @@ biva_bivaequities_totalview_itch_v1_12.add_order_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Orderbook Reference Price Message
+
 biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message = {}
 
 -- Size: Orderbook Reference Price Message
@@ -2511,12 +2665,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_reference_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_reference_price_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2525,7 +2679,9 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message.dissect
   end
 end
 
--- Orderbook Trading Action Message
+-- ***********************************************************************
+-- Orderbook Trading Action Message: Trading action message
+
 biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message = {}
 
 -- Size: Orderbook Trading Action Message
@@ -2563,12 +2719,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_trading_action_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2577,7 +2733,9 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message.dissect 
   end
 end
 
--- Participant Directory Message
+-- ***********************************************************************
+-- Participant Directory Message: Participant directory
+
 biva_bivaequities_totalview_itch_v1_12.participant_directory_message = {}
 
 -- Size: Participant Directory Message
@@ -2611,12 +2769,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.participant_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.participant_directory_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.participant_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.participant_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2625,7 +2783,9 @@ biva_bivaequities_totalview_itch_v1_12.participant_directory_message.dissect = f
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Orderbook directory
+
 biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -2719,12 +2879,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook_directory_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2733,7 +2893,9 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.dissect = fun
   end
 end
 
--- Quantity Tick Size Message
+-- ***********************************************************************
+-- Quantity Tick Size Message: Orderbook quantity tick table
+
 biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_message = {}
 
 -- Size: Quantity Tick Size Message
@@ -2771,12 +2933,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.quantity_tick_size_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2785,7 +2947,9 @@ biva_bivaequities_totalview_itch_v1_12.quantity_tick_size_message.dissect = func
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: Orderbook price tick table
+
 biva_bivaequities_totalview_itch_v1_12.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -2823,12 +2987,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_tick_size_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2837,7 +3001,9 @@ biva_bivaequities_totalview_itch_v1_12.price_tick_size_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- System Event Message
+
 biva_bivaequities_totalview_itch_v1_12.system_event_message = {}
 
 -- Size: System Event Message
@@ -2875,12 +3041,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.system_event_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2889,7 +3055,9 @@ biva_bivaequities_totalview_itch_v1_12.system_event_message.dissect = function(b
   end
 end
 
--- Time Stamp Seconds Message
+-- ***********************************************************************
+-- Time Stamp Seconds Message: Itch timestamp, number of seconds since midnight of the system start
+
 biva_bivaequities_totalview_itch_v1_12.time_stamp_seconds_message = {}
 
 -- Size: Time Stamp Seconds Message
@@ -2922,12 +3090,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.time_stamp_seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.time_stamp_seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.time_stamp_seconds_message, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.time_stamp_seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.time_stamp_seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2936,7 +3104,9 @@ biva_bivaequities_totalview_itch_v1_12.time_stamp_seconds_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 biva_bivaequities_totalview_itch_v1_12.payload = {}
 
 -- Dispatch: Payload
@@ -2969,7 +3139,9 @@ biva_bivaequities_totalview_itch_v1_12.payload.dissect = function(buffer, offset
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 biva_bivaequities_totalview_itch_v1_12.message_header = {}
 
 -- Size: Message Header
@@ -2999,12 +3171,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_header, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3013,7 +3185,9 @@ biva_bivaequities_totalview_itch_v1_12.message_header.dissect = function(buffer,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 biva_bivaequities_totalview_itch_v1_12.message = {}
 
 -- Read runtime size of: Message
@@ -3037,14 +3211,14 @@ biva_bivaequities_totalview_itch_v1_12.message.fields = function(buffer, offset,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and biva_bivaequities_totalview_itch_v1_12.packet_sequence ~= nil then
-    local sequence = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message_sequence_number, UInt64.new(biva_bivaequities_totalview_itch_v1_12.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message_sequence_number, UInt64.new(biva_bivaequities_totalview_itch_v1_12.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3066,11 +3240,11 @@ biva_bivaequities_totalview_itch_v1_12.message.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.message, buffer(offset, 0))
     local current = biva_bivaequities_totalview_itch_v1_12.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = biva_bivaequities_totalview_itch_v1_12.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3081,7 +3255,9 @@ biva_bivaequities_totalview_itch_v1_12.message.dissect = function(buffer, offset
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 biva_bivaequities_totalview_itch_v1_12.end_of_session = {}
 
 -- Display: End Of Session
@@ -3098,7 +3274,9 @@ biva_bivaequities_totalview_itch_v1_12.end_of_session.dissect = function(buffer,
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 biva_bivaequities_totalview_itch_v1_12.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3115,7 +3293,9 @@ biva_bivaequities_totalview_itch_v1_12.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 biva_bivaequities_totalview_itch_v1_12.messages = {}
 
 -- Dispatch: Messages
@@ -3145,7 +3325,9 @@ biva_bivaequities_totalview_itch_v1_12.messages.dissect = function(buffer, offse
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 biva_bivaequities_totalview_itch_v1_12.packet_header = {}
 
 -- Size: Packet Header
@@ -3182,12 +3364,12 @@ end
 biva_bivaequities_totalview_itch_v1_12.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.packet_header, buffer(offset, 0))
     local index = biva_bivaequities_totalview_itch_v1_12.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = biva_bivaequities_totalview_itch_v1_12.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3196,7 +3378,9 @@ biva_bivaequities_totalview_itch_v1_12.packet_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 biva_bivaequities_totalview_itch_v1_12.packet = {}
 
 -- Verify required size of Udp packet
@@ -3246,7 +3430,7 @@ function omi_biva_bivaequities_totalview_itch_v1_12.dissector(buffer, packet, pa
   packet.cols.protocol = omi_biva_bivaequities_totalview_itch_v1_12.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_biva_bivaequities_totalview_itch_v1_12, buffer(), omi_biva_bivaequities_totalview_itch_v1_12.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12, buffer(), omi_biva_bivaequities_totalview_itch_v1_12.description, "("..buffer:len().." Bytes)")
   return biva_bivaequities_totalview_itch_v1_12.packet.dissect(buffer, packet, protocol)
 end
 

@@ -301,6 +301,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -317,7 +331,9 @@ end
 -- Bme BmeEquities Replay BmeGate 1.6 Fields
 -----------------------------------------------------------------------
 
--- Admission Requested By Issuer
+-- ***********************************************************************
+-- Admission Requested By Issuer: Security request for admission to trading by the issuer
+
 bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer = {}
 
 -- Size: Admission Requested By Issuer
@@ -348,12 +364,14 @@ bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.dissect = func
   local value = bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Adnt
+-- ***********************************************************************
+-- Adnt: Average Daily Number of Trades
+
 bme_bmeequities_replay_bmegate_v1_6.adnt = {}
 
 -- Size: Adnt
@@ -380,12 +398,14 @@ bme_bmeequities_replay_bmegate_v1_6.adnt.dissect = function(buffer, offset, pack
   local value = bme_bmeequities_replay_bmegate_v1_6.adnt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.adnt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.adnt, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.adnt, range, value, display)
 
   return offset + length, value
 end
 
--- Adt
+-- ***********************************************************************
+-- Adt: Average Daily Turnover
+
 bme_bmeequities_replay_bmegate_v1_6.adt = {}
 
 -- Size: Adt
@@ -412,12 +432,14 @@ bme_bmeequities_replay_bmegate_v1_6.adt.dissect = function(buffer, offset, packe
   local value = bme_bmeequities_replay_bmegate_v1_6.adt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.adt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.adt, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.adt, range, value, display)
 
   return offset + length, value
 end
 
--- Algo Flag
+-- ***********************************************************************
+-- Algo Flag: Algorithmic flag indicator
+
 bme_bmeequities_replay_bmegate_v1_6.algo_flag = {}
 
 -- Size: Algo Flag
@@ -448,12 +470,14 @@ bme_bmeequities_replay_bmegate_v1_6.algo_flag.dissect = function(buffer, offset,
   local value = bme_bmeequities_replay_bmegate_v1_6.algo_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.algo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.algo_flag, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.algo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Amended Trade Date
+-- ***********************************************************************
+-- Amended Trade Date: Date of the amended/cancelled trade
+
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_date = {}
 
 -- Size: Amended Trade Date
@@ -474,12 +498,14 @@ bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Amended Trade Type
+-- ***********************************************************************
+-- Amended Trade Type: Trade type of the amended/cancelled trade
+
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_type = {}
 
 -- Size: Amended Trade Type
@@ -538,12 +564,14 @@ bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Orders 1
+-- ***********************************************************************
+-- Ask Orders 1: Sell number of orders
+
 bme_bmeequities_replay_bmegate_v1_6.ask_orders_1 = {}
 
 -- Size: Ask Orders 1
@@ -564,12 +592,14 @@ bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_orders_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_orders_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px 1
+-- ***********************************************************************
+-- Ask Px 1: Sell price
+
 bme_bmeequities_replay_bmegate_v1_6.ask_px_1 = {}
 
 -- Size: Ask Px 1
@@ -606,12 +636,14 @@ bme_bmeequities_replay_bmegate_v1_6.ask_px_1.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 1
+-- ***********************************************************************
+-- Ask Size 1: Sell volume
+
 bme_bmeequities_replay_bmegate_v1_6.ask_size_1 = {}
 
 -- Size: Ask Size 1
@@ -632,12 +664,14 @@ bme_bmeequities_replay_bmegate_v1_6.ask_size_1.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.ask_size_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_size_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_size_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_size_1, range, value, display)
 
   return offset + length, value
 end
 
--- Auction End Time
+-- ***********************************************************************
+-- Auction End Time: Actual UTC time for the end of the auction
+
 bme_bmeequities_replay_bmegate_v1_6.auction_end_time = {}
 
 -- Size: Auction End Time
@@ -658,12 +692,14 @@ bme_bmeequities_replay_bmegate_v1_6.auction_end_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Auction Origin
+-- ***********************************************************************
+-- Auction Origin: Auction type
+
 bme_bmeequities_replay_bmegate_v1_6.auction_origin = {}
 
 -- Size: Auction Origin
@@ -693,12 +729,14 @@ bme_bmeequities_replay_bmegate_v1_6.auction_origin.dissect = function(buffer, of
   local value = bme_bmeequities_replay_bmegate_v1_6.auction_origin.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.auction_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_origin, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_origin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Auction Trigger Price
+
 bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price = {}
 
 -- Size: Auction Trigger Price
@@ -725,12 +763,14 @@ bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_trigger_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_trigger_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Automatic Expiration
+
 bme_bmeequities_replay_bmegate_v1_6.automatic_expiration = {}
 
 -- Size: Automatic Expiration
@@ -761,12 +801,14 @@ bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.dissect = function(buff
   local value = bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.automatic_expiration, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.automatic_expiration, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Average Quarterly Turnover
+
 bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover = {}
 
 -- Size: Average Quarterly Turnover
@@ -793,12 +835,14 @@ bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.dissect = functio
   local value = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.average_quarterly_turnover, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.average_quarterly_turnover, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Barrier
+
 bme_bmeequities_replay_bmegate_v1_6.barrier = {}
 
 -- Size: Barrier
@@ -825,12 +869,14 @@ bme_bmeequities_replay_bmegate_v1_6.barrier.dissect = function(buffer, offset, p
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier, range, value, display)
 
   return offset + length, value
 end
 
--- Barrier 2
+-- ***********************************************************************
+-- Barrier 2: Second Barrier
+
 bme_bmeequities_replay_bmegate_v1_6.barrier_2 = {}
 
 -- Size: Barrier 2
@@ -857,12 +903,14 @@ bme_bmeequities_replay_bmegate_v1_6.barrier_2.dissect = function(buffer, offset,
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier_2.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Barrier Return
+
 bme_bmeequities_replay_bmegate_v1_6.barrier_return = {}
 
 -- Size: Barrier Return
@@ -889,12 +937,14 @@ bme_bmeequities_replay_bmegate_v1_6.barrier_return.dissect = function(buffer, of
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier_return.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier_return.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier_return, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.barrier_return, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Base Product
+
 bme_bmeequities_replay_bmegate_v1_6.base_product = {}
 
 -- Size: Base Product
@@ -928,12 +978,14 @@ bme_bmeequities_replay_bmegate_v1_6.base_product.dissect = function(buffer, offs
 
   local display = bme_bmeequities_replay_bmegate_v1_6.base_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.base_product, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.base_product, range, value, display)
 
   return offset + length, value
 end
 
--- Benc Rfpt Flag
+-- ***********************************************************************
+-- Benc Rfpt Flag: Benchmark or Reference Price Indicator MMT
+
 bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag = {}
 
 -- Size: Benc Rfpt Flag
@@ -970,12 +1022,14 @@ bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.dissect = function(buffer, of
   local value = bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Orders 1
+-- ***********************************************************************
+-- Bid Orders 1: Buy number of orders
+
 bme_bmeequities_replay_bmegate_v1_6.bid_orders_1 = {}
 
 -- Size: Bid Orders 1
@@ -996,12 +1050,14 @@ bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_orders_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_orders_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px 1
+-- ***********************************************************************
+-- Bid Px 1: Buy price
+
 bme_bmeequities_replay_bmegate_v1_6.bid_px_1 = {}
 
 -- Size: Bid Px 1
@@ -1038,12 +1094,14 @@ bme_bmeequities_replay_bmegate_v1_6.bid_px_1.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_px_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_px_1, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 1
+-- ***********************************************************************
+-- Bid Size 1: Buy volume
+
 bme_bmeequities_replay_bmegate_v1_6.bid_size_1 = {}
 
 -- Size: Bid Size 1
@@ -1064,12 +1122,14 @@ bme_bmeequities_replay_bmegate_v1_6.bid_size_1.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.bid_size_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_size_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_size_1, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_size_1, range, value, display)
 
   return offset + length, value
 end
 
--- Block Oscilation Percentage
+-- ***********************************************************************
+-- Block Oscilation Percentage: Price fluctuation on bid/ask spread midpoint for agreed blocks
+
 bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage = {}
 
 -- Size: Block Oscilation Percentage
@@ -1096,12 +1156,14 @@ bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.dissect = functi
   local value = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.block_oscilation_percentage, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.block_oscilation_percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Block Static Range
+-- ***********************************************************************
+-- Block Static Range: Static range for parametrised blocks
+
 bme_bmeequities_replay_bmegate_v1_6.block_static_range = {}
 
 -- Size: Block Static Range
@@ -1128,12 +1190,14 @@ bme_bmeequities_replay_bmegate_v1_6.block_static_range.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.block_static_range.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.block_static_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.block_static_range, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.block_static_range, range, value, display)
 
   return offset + length, value
 end
 
--- Bonus Warrants With Active Bonus
+-- ***********************************************************************
+-- Bonus Warrants With Active Bonus: Indicates whether the bonus is active or not (bonus)
+
 bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus = {}
 
 -- Size: Bonus Warrants With Active Bonus
@@ -1164,12 +1228,14 @@ bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.dissect = f
   local value = bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bonus_warrants_with_active_bonus, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.bonus_warrants_with_active_bonus, range, value, display)
 
   return offset + length, value
 end
 
--- Buyer Bolsa Code
+-- ***********************************************************************
+-- Buyer Bolsa Code: Stock Exchange code of the buyer
+
 bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code = {}
 
 -- Size: Buyer Bolsa Code
@@ -1197,12 +1263,14 @@ bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.dissect = function(buffer, 
   local value = bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.buyer_bolsa_code, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.buyer_bolsa_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cfi Code
+
 bme_bmeequities_replay_bmegate_v1_6.cfi_code = {}
 
 -- Size: Cfi Code
@@ -1236,12 +1304,14 @@ bme_bmeequities_replay_bmegate_v1_6.cfi_code.dissect = function(buffer, offset, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.cfi_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.cfi_code, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.cfi_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Commodity Derivative Indicator
+
 bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator = {}
 
 -- Size: Commodity Derivative Indicator
@@ -1268,12 +1338,14 @@ bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.dissect = fun
   local value = bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.commodity_derivative_indicator, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.commodity_derivative_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Conversion factor between price units and monetary units
+
 bme_bmeequities_replay_bmegate_v1_6.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -1300,12 +1372,14 @@ bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Cp Reg Type
+-- ***********************************************************************
+-- Cp Reg Type: Indicates if it is an institutional security or not
+
 bme_bmeequities_replay_bmegate_v1_6.cp_reg_type = {}
 
 -- Size: Cp Reg Type
@@ -1336,12 +1410,14 @@ bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.cp_reg_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.cp_reg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency code
+
 bme_bmeequities_replay_bmegate_v1_6.currency = {}
 
 -- Size: Currency
@@ -1375,12 +1451,14 @@ bme_bmeequities_replay_bmegate_v1_6.currency.dissect = function(buffer, offset, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.currency, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Data Code
+-- ***********************************************************************
+-- Data Code: Data field code
+
 bme_bmeequities_replay_bmegate_v1_6.data_code = {}
 
 -- Size: Data Code
@@ -1427,12 +1505,14 @@ bme_bmeequities_replay_bmegate_v1_6.data_code.dissect = function(buffer, offset,
   local value = bme_bmeequities_replay_bmegate_v1_6.data_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_code, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_code, range, value, display)
 
   return offset + length, value
 end
 
--- Data Count
+-- ***********************************************************************
+-- Data Count: Number of data values
+
 bme_bmeequities_replay_bmegate_v1_6.data_count = {}
 
 -- Size: Data Count
@@ -1453,12 +1533,17 @@ bme_bmeequities_replay_bmegate_v1_6.data_count.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.data_count.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_count, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_count, range, value, display)
 
   return offset + length, value
 end
 
--- Data Value
+-- ***********************************************************************
+-- Data Value: Data field value. Its type follows DataCode: P (price, 6 implicit decimals) for D, d,
+-- G, H, h, M, Q, Z, z, j, k and n; V (volume, 6 implicit decimals) for J, V, v and W; A (amount, 4
+-- implicit decimals) for E and e; R (rate, 4 implicit decimals) for l, m and R; U (unsigned
+-- integer) for f (0 if not end of session) and N
+
 bme_bmeequities_replay_bmegate_v1_6.data_value = {}
 
 -- Size: Data Value
@@ -1479,12 +1564,14 @@ bme_bmeequities_replay_bmegate_v1_6.data_value.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.data_value.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_value, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Deferral Waiver
+
 bme_bmeequities_replay_bmegate_v1_6.deferral_waiver = {}
 
 -- Size: Deferral Waiver
@@ -1509,12 +1596,14 @@ bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.deferral_waiver, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.deferral_waiver, range, value, display)
 
   return offset + length, value
 end
 
--- Designation
+-- ***********************************************************************
+-- Designation: Trade situation
+
 bme_bmeequities_replay_bmegate_v1_6.designation = {}
 
 -- Size: Designation
@@ -1547,12 +1636,14 @@ bme_bmeequities_replay_bmegate_v1_6.designation.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.designation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.designation, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.designation, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Visible pending volume
+
 bme_bmeequities_replay_bmegate_v1_6.display_qty = {}
 
 -- Size: Display Qty
@@ -1573,12 +1664,14 @@ bme_bmeequities_replay_bmegate_v1_6.display_qty.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.display_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty 2
+-- ***********************************************************************
+-- Display Qty 2: Visible pending volume
+
 bme_bmeequities_replay_bmegate_v1_6.display_qty_2 = {}
 
 -- Size: Display Qty 2
@@ -1599,12 +1692,14 @@ bme_bmeequities_replay_bmegate_v1_6.display_qty_2.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.display_qty_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.display_qty_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Double Volume Cap Reached
+
 bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached = {}
 
 -- Size: Double Volume Cap Reached
@@ -1635,12 +1730,14 @@ bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.dissect = function
   local value = bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.double_volume_cap_reached, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.double_volume_cap_reached, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Price Oscilation Percentage
+-- ***********************************************************************
+-- Dynamic Price Oscilation Percentage: Percentage of dynamic range
+
 bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage = {}
 
 -- Size: Dynamic Price Oscilation Percentage
@@ -1667,12 +1764,14 @@ bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.dissect 
   local value = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.dynamic_price_oscilation_percentage, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.dynamic_price_oscilation_percentage, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dynamic Range Multiplier
+
 bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier = {}
 
 -- Size: Dynamic Range Multiplier
@@ -1693,12 +1792,14 @@ bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.dissect = function(
   local value = bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.dynamic_range_multiplier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.dynamic_range_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Amount Filters Routed Orders
+-- ***********************************************************************
+-- Effective Amount Filters Routed Orders: Effective amount for filters for routed orders
+
 bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders = {}
 
 -- Size: Effective Amount Filters Routed Orders
@@ -1725,12 +1826,14 @@ bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.disse
   local value = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.effective_amount_filters_routed_orders, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.effective_amount_filters_routed_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Date
+-- ***********************************************************************
+-- Entry Date: System order entry date (when System Order Number was assigned)
+
 bme_bmeequities_replay_bmegate_v1_6.entry_date = {}
 
 -- Size: Entry Date
@@ -1751,12 +1854,14 @@ bme_bmeequities_replay_bmegate_v1_6.entry_date.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.entry_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.entry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Entry Date 2
+-- ***********************************************************************
+-- Entry Date 2: System order entry date (when System Order Number was assigned)
+
 bme_bmeequities_replay_bmegate_v1_6.entry_date_2 = {}
 
 -- Size: Entry Date 2
@@ -1777,12 +1882,14 @@ bme_bmeequities_replay_bmegate_v1_6.entry_date_2.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.entry_date_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.entry_date_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date_2, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Environment Code
+
 bme_bmeequities_replay_bmegate_v1_6.environment_code = {}
 
 -- Size: Environment Code
@@ -1816,12 +1923,14 @@ bme_bmeequities_replay_bmegate_v1_6.environment_code.dissect = function(buffer, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.environment_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.environment_code, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.environment_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Ref Id
+-- ***********************************************************************
+-- Exec Ref Id: System Trade Number of the amended/cancelled trade
+
 bme_bmeequities_replay_bmegate_v1_6.exec_ref_id = {}
 
 -- Size: Exec Ref Id
@@ -1842,12 +1951,14 @@ bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exec_ref_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.exec_ref_id, range, value, display)
 
   return offset + length, value
 end
 
--- Exemption Situation
+-- ***********************************************************************
+-- Exemption Situation: Type of exemption
+
 bme_bmeequities_replay_bmegate_v1_6.exemption_situation = {}
 
 -- Size: Exemption Situation
@@ -1875,12 +1986,14 @@ bme_bmeequities_replay_bmegate_v1_6.exemption_situation.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.exemption_situation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exemption_situation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exemption_situation, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.exemption_situation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exercise Style
+
 bme_bmeequities_replay_bmegate_v1_6.exercise_style = {}
 
 -- Size: Exercise Style
@@ -1908,12 +2021,14 @@ bme_bmeequities_replay_bmegate_v1_6.exercise_style.dissect = function(buffer, of
   local value = bme_bmeequities_replay_bmegate_v1_6.exercise_style.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exercise_style, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.exercise_style, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Sequence Number
+-- ***********************************************************************
+-- Expected Sequence Number: Requested sequence number
+
 bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number = {}
 
 -- Size: Expected Sequence Number
@@ -1934,12 +2049,14 @@ bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.dissect = function(
   local value = bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fee Type
+
 bme_bmeequities_replay_bmegate_v1_6.fee_type = {}
 
 -- Size: Fee Type
@@ -1973,12 +2090,14 @@ bme_bmeequities_replay_bmegate_v1_6.fee_type.dissect = function(buffer, offset, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.fee_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.fee_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.fee_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- First Trading Date
+
 bme_bmeequities_replay_bmegate_v1_6.first_trading_date = {}
 
 -- Size: First Trading Date
@@ -1999,12 +2118,14 @@ bme_bmeequities_replay_bmegate_v1_6.first_trading_date.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.first_trading_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.first_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.first_trading_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.first_trading_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Fisn
+
 bme_bmeequities_replay_bmegate_v1_6.fisn = {}
 
 -- Size: Fisn
@@ -2038,12 +2159,14 @@ bme_bmeequities_replay_bmegate_v1_6.fisn.dissect = function(buffer, offset, pack
 
   local display = bme_bmeequities_replay_bmegate_v1_6.fisn.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.fisn, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.fisn, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Further Sub Product
+
 bme_bmeequities_replay_bmegate_v1_6.further_sub_product = {}
 
 -- Size: Further Sub Product
@@ -2077,12 +2200,14 @@ bme_bmeequities_replay_bmegate_v1_6.further_sub_product.dissect = function(buffe
 
   local display = bme_bmeequities_replay_bmegate_v1_6.further_sub_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.further_sub_product, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.further_sub_product, range, value, display)
 
   return offset + length, value
 end
 
--- Gross Trade Amt
+-- ***********************************************************************
+-- Gross Trade Amt: Premium / Trade amount
+
 bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt = {}
 
 -- Size: Gross Trade Amt
@@ -2109,12 +2234,15 @@ bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.gross_trade_amt, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.gross_trade_amt, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Interval at which messages are sent to verify the connection (Heartbeat message)
+-- expressed in seconds
+
 bme_bmeequities_replay_bmegate_v1_6.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -2135,12 +2263,14 @@ bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Price
+
 bme_bmeequities_replay_bmegate_v1_6.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -2167,12 +2297,14 @@ bme_bmeequities_replay_bmegate_v1_6.high_limit_price.dissect = function(buffer, 
   local value = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Category
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_category = {}
 
 -- Size: Investment Fund Category
@@ -2206,12 +2338,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_category.dissect = function(
 
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_category, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Class
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_class = {}
 
 -- Size: Investment Fund Class
@@ -2242,12 +2376,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_class, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_class, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Cut Off Time
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time = {}
 
 -- Size: Investment Fund Cut Off Time
@@ -2268,12 +2404,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.dissect = funct
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Investment Fund Depository
+-- ***********************************************************************
+-- Investment Fund Depository: Investment Fund Depository Entity Name
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_depository = {}
 
 -- Size: Investment Fund Depository
@@ -2307,12 +2445,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_depository.dissect = functio
 
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_depository.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_depository, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_depository, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Fund Management Company
+-- ***********************************************************************
+-- Investment Fund Management Company: Investment Fund Management Company Name
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_management_company = {}
 
 -- Size: Investment Fund Management Company
@@ -2346,12 +2486,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_management_company.dissect =
 
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_management_company.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_management_company, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_management_company, range, value, display)
 
   return offset + length, value
 end
 
--- Investment Fund Manager
+-- ***********************************************************************
+-- Investment Fund Manager: Investment Fund Manager Denomination
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_manager = {}
 
 -- Size: Investment Fund Manager
@@ -2385,12 +2527,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_manager.dissect = function(b
 
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_manager.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_manager, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_manager, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Minimum Maintenance Amount
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount = {}
 
 -- Size: Investment Fund Minimum Maintenance Amount
@@ -2417,12 +2561,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.d
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_minimum_maintenance_amount, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_minimum_maintenance_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Minimum Subscription Amount
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount = {}
 
 -- Size: Investment Fund Minimum Subscription Amount
@@ -2449,12 +2595,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_minimum_subscription_amount, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_minimum_subscription_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Investment Fund Number Of Decimals
+
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals = {}
 
 -- Size: Investment Fund Number Of Decimals
@@ -2475,12 +2623,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.dissect =
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_number_of_decimals, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_number_of_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Date
+-- ***********************************************************************
+-- Issue Date: Date security issued
+
 bme_bmeequities_replay_bmegate_v1_6.issue_date = {}
 
 -- Size: Issue Date
@@ -2501,12 +2651,14 @@ bme_bmeequities_replay_bmegate_v1_6.issue_date.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.issue_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.issue_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issuer
+
 bme_bmeequities_replay_bmegate_v1_6.issuer = {}
 
 -- Size: Issuer
@@ -2540,12 +2692,14 @@ bme_bmeequities_replay_bmegate_v1_6.issuer.dissect = function(buffer, offset, pa
 
   local display = bme_bmeequities_replay_bmegate_v1_6.issuer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.issuer, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issuer Lei
+
 bme_bmeequities_replay_bmegate_v1_6.issuer_lei = {}
 
 -- Size: Issuer Lei
@@ -2579,12 +2733,14 @@ bme_bmeequities_replay_bmegate_v1_6.issuer_lei.dissect = function(buffer, offset
 
   local display = bme_bmeequities_replay_bmegate_v1_6.issuer_lei.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.issuer_lei, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.issuer_lei, range, value, display)
 
   return offset + length, value
 end
 
--- Last Admission Date
+-- ***********************************************************************
+-- Last Admission Date: Last Trading Date
+
 bme_bmeequities_replay_bmegate_v1_6.last_admission_date = {}
 
 -- Size: Last Admission Date
@@ -2605,12 +2761,14 @@ bme_bmeequities_replay_bmegate_v1_6.last_admission_date.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.last_admission_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_admission_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_admission_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_admission_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Change Flag
+-- ***********************************************************************
+-- Last Change Flag: Indicates if this trade changes the instrument Last price
+
 bme_bmeequities_replay_bmegate_v1_6.last_change_flag = {}
 
 -- Size: Last Change Flag
@@ -2641,12 +2799,14 @@ bme_bmeequities_replay_bmegate_v1_6.last_change_flag.dissect = function(buffer, 
   local value = bme_bmeequities_replay_bmegate_v1_6.last_change_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_change_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_change_flag, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_change_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Trade price
+
 bme_bmeequities_replay_bmegate_v1_6.last_px = {}
 
 -- Size: Last Px
@@ -2673,12 +2833,14 @@ bme_bmeequities_replay_bmegate_v1_6.last_px.dissect = function(buffer, offset, p
   local value = bme_bmeequities_replay_bmegate_v1_6.last_px.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_px, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Current trade volume
+
 bme_bmeequities_replay_bmegate_v1_6.last_qty = {}
 
 -- Size: Last Qty
@@ -2699,12 +2861,14 @@ bme_bmeequities_replay_bmegate_v1_6.last_qty.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.last_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_qty, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Trading Day
+
 bme_bmeequities_replay_bmegate_v1_6.last_trading_day = {}
 
 -- Size: Last Trading Day
@@ -2725,12 +2889,14 @@ bme_bmeequities_replay_bmegate_v1_6.last_trading_day.dissect = function(buffer, 
   local value = bme_bmeequities_replay_bmegate_v1_6.last_trading_day.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_trading_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_trading_day, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_trading_day, range, value, display)
 
   return offset + length, value
 end
 
--- Li Spost
+-- ***********************************************************************
+-- Li Spost: LIS posttransparency threshold
+
 bme_bmeequities_replay_bmegate_v1_6.li_spost = {}
 
 -- Size: Li Spost
@@ -2757,12 +2923,14 @@ bme_bmeequities_replay_bmegate_v1_6.li_spost.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.li_spost.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.li_spost.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.li_spost, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.li_spost, range, value, display)
 
   return offset + length, value
 end
 
--- Li Spre
+-- ***********************************************************************
+-- Li Spre: LIS pretransparency threshold
+
 bme_bmeequities_replay_bmegate_v1_6.li_spre = {}
 
 -- Size: Li Spre
@@ -2789,12 +2957,14 @@ bme_bmeequities_replay_bmegate_v1_6.li_spre.dissect = function(buffer, offset, p
   local value = bme_bmeequities_replay_bmegate_v1_6.li_spre.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.li_spre.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.li_spre, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.li_spre, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquid Instrument
+
 bme_bmeequities_replay_bmegate_v1_6.liquid_instrument = {}
 
 -- Size: Liquid Instrument
@@ -2825,12 +2995,14 @@ bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquid_instrument, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquid_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidative Value
+-- ***********************************************************************
+-- Liquidative Value: Net Asset Value
+
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value = {}
 
 -- Size: Liquidative Value
@@ -2857,12 +3029,14 @@ bme_bmeequities_replay_bmegate_v1_6.liquidative_value.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquidative_value, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquidative_value, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidative Value Date
+-- ***********************************************************************
+-- Liquidative Value Date: Date of the Net Asset Value
+
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date = {}
 
 -- Size: Liquidative Value Date
@@ -2883,12 +3057,14 @@ bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.dissect = function(bu
   local value = bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquidative_value_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquidative_value_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logout Reason
+
 bme_bmeequities_replay_bmegate_v1_6.logout_reason = {}
 
 -- Size: Logout Reason
@@ -2920,12 +3096,14 @@ bme_bmeequities_replay_bmegate_v1_6.logout_reason.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.logout_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Price
+
 bme_bmeequities_replay_bmegate_v1_6.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -2952,12 +3130,14 @@ bme_bmeequities_replay_bmegate_v1_6.low_limit_price.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Operating MIC Code
+
 bme_bmeequities_replay_bmegate_v1_6.market_id = {}
 
 -- Size: Market Id
@@ -2990,12 +3170,14 @@ bme_bmeequities_replay_bmegate_v1_6.market_id.dissect = function(buffer, offset,
 
   local display = bme_bmeequities_replay_bmegate_v1_6.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Mechanism
+
 bme_bmeequities_replay_bmegate_v1_6.market_mechanism = {}
 
 -- Size: Market Mechanism
@@ -3023,12 +3205,14 @@ bme_bmeequities_replay_bmegate_v1_6.market_mechanism.dissect = function(buffer, 
   local value = bme_bmeequities_replay_bmegate_v1_6.market_mechanism.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_mechanism, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Segment MIC Code
+
 bme_bmeequities_replay_bmegate_v1_6.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -3069,12 +3253,14 @@ bme_bmeequities_replay_bmegate_v1_6.market_segment_id.dissect = function(buffer,
 
   local display = bme_bmeequities_replay_bmegate_v1_6.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Master Fund Name
+
 bme_bmeequities_replay_bmegate_v1_6.master_fund_name = {}
 
 -- Size: Master Fund Name
@@ -3108,12 +3294,14 @@ bme_bmeequities_replay_bmegate_v1_6.master_fund_name.dissect = function(buffer, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.master_fund_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.master_fund_name, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.master_fund_name, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Expiration date
+
 bme_bmeequities_replay_bmegate_v1_6.maturity_date = {}
 
 -- Size: Maturity Date
@@ -3134,12 +3322,14 @@ bme_bmeequities_replay_bmegate_v1_6.maturity_date.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.maturity_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Month Year
+-- ***********************************************************************
+-- Maturity Month Year: Maturity
+
 bme_bmeequities_replay_bmegate_v1_6.maturity_month_year = {}
 
 -- Size: Maturity Month Year
@@ -3173,12 +3363,14 @@ bme_bmeequities_replay_bmegate_v1_6.maturity_month_year.dissect = function(buffe
 
   local display = bme_bmeequities_replay_bmegate_v1_6.maturity_month_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.maturity_month_year, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.maturity_month_year, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of message, including this field
+
 bme_bmeequities_replay_bmegate_v1_6.message_size = {}
 
 -- Size: Message Size
@@ -3199,12 +3391,16 @@ bme_bmeequities_replay_bmegate_v1_6.message_size.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.message_size.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_size, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Message type. Section 3.3 assigns the message code of the equivalent Fix protocol
+-- message where there is one, so Logon is 0x41, and gives the rest a hexadecimal value below 0x20
+-- or at or above 0x80
+
 bme_bmeequities_replay_bmegate_v1_6.message_type = {}
 
 -- Size: Message Type
@@ -3301,12 +3497,14 @@ bme_bmeequities_replay_bmegate_v1_6.message_type.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.message_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Min Trade Vol
+-- ***********************************************************************
+-- Min Trade Vol: Minimum Tradeable Volume
+
 bme_bmeequities_replay_bmegate_v1_6.min_trade_vol = {}
 
 -- Size: Min Trade Vol
@@ -3327,12 +3525,14 @@ bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.min_trade_vol, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.min_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Authorized Shares
+
 bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares = {}
 
 -- Size: Minimum Authorized Shares
@@ -3353,12 +3553,14 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.dissect = function
   local value = bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_authorized_shares, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_authorized_shares, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Capital
+
 bme_bmeequities_replay_bmegate_v1_6.minimum_capital = {}
 
 -- Size: Minimum Capital
@@ -3385,12 +3587,14 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_capital.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_capital, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_capital, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Display Qty
+-- ***********************************************************************
+-- Minimum Display Qty: Minimum Display Volume
+
 bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty = {}
 
 -- Size: Minimum Display Qty
@@ -3411,12 +3615,15 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_display_qty, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modality Mask B 4
+-- ***********************************************************************
+-- Modality Mask B 4: Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the
+-- TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
+
 bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4 = {}
 
 -- Size: Modality Mask B 4
@@ -3437,12 +3644,14 @@ bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Rejected Reference
+-- ***********************************************************************
+-- Msg Rejected Reference: Provides the seven first bytes of the message being rejected
+
 bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference = {}
 
 -- Size: Msg Rejected Reference
@@ -3463,12 +3672,14 @@ bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.dissect = function(bu
   local value = bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.parse(range):tohex(false, " ")
   local display = bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.msg_rejected_reference, range, range:raw(), display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.msg_rejected_reference, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Nav Communication Term
+-- ***********************************************************************
+-- Nav Communication Term: Net Asset Value Communication Term
+
 bme_bmeequities_replay_bmegate_v1_6.nav_communication_term = {}
 
 -- Size: Nav Communication Term
@@ -3495,12 +3706,14 @@ bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.dissect = function(bu
   local value = bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.nav_communication_term, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.nav_communication_term, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Asset Value Identifier
+
 bme_bmeequities_replay_bmegate_v1_6.net_asset_value_identifier = {}
 
 -- Size: Net Asset Value Identifier
@@ -3534,12 +3747,14 @@ bme_bmeequities_replay_bmegate_v1_6.net_asset_value_identifier.dissect = functio
 
   local display = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.net_asset_value_identifier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.net_asset_value_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Net Asset Value Indicator
+
 bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator = {}
 
 -- Size: Net Asset Value Indicator
@@ -3570,12 +3785,14 @@ bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.dissect = function
   local value = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.net_asset_value_indicator, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.net_asset_value_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Network Status Value
+-- ***********************************************************************
+-- Network Status Value: Connection status
+
 bme_bmeequities_replay_bmegate_v1_6.network_status_value = {}
 
 -- Size: Network Status Value
@@ -3603,12 +3820,14 @@ bme_bmeequities_replay_bmegate_v1_6.network_status_value.dissect = function(buff
   local value = bme_bmeequities_replay_bmegate_v1_6.network_status_value.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.network_status_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.network_status_value, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.network_status_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- News Text
+
 bme_bmeequities_replay_bmegate_v1_6.news_text = {}
 
 -- Size: News Text
@@ -3642,12 +3861,14 @@ bme_bmeequities_replay_bmegate_v1_6.news_text.dissect = function(buffer, offset,
 
   local display = bme_bmeequities_replay_bmegate_v1_6.news_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.news_text, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.news_text, range, value, display)
 
   return offset + length, value
 end
 
--- Non Availability Reason
+-- ***********************************************************************
+-- Non Availability Reason: Reason security halted
+
 bme_bmeequities_replay_bmegate_v1_6.non_availability_reason = {}
 
 -- Size: Non Availability Reason
@@ -3676,12 +3897,14 @@ bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.dissect = function(b
   local value = bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.non_availability_reason, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.non_availability_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Nt Position Limit
+-- ***********************************************************************
+-- Nt Position Limit: Volume of listed securities (Near Term Position Limit)
+
 bme_bmeequities_replay_bmegate_v1_6.nt_position_limit = {}
 
 -- Size: Nt Position Limit
@@ -3702,12 +3925,14 @@ bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.nt_position_limit, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.nt_position_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Decimals
+
 bme_bmeequities_replay_bmegate_v1_6.number_of_decimals = {}
 
 -- Size: Number Of Decimals
@@ -3728,12 +3953,14 @@ bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_decimals, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Holders
+
 bme_bmeequities_replay_bmegate_v1_6.number_of_holders = {}
 
 -- Size: Number Of Holders
@@ -3754,12 +3981,14 @@ bme_bmeequities_replay_bmegate_v1_6.number_of_holders.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.number_of_holders.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.number_of_holders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_holders, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_holders, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number Of Decimals
+-- ***********************************************************************
+-- Order Number Of Decimals: Number of Decimals in Order Entry
+
 bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals = {}
 
 -- Size: Order Number Of Decimals
@@ -3780,12 +4009,14 @@ bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.dissect = function(
   local value = bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Order Static Range
+-- ***********************************************************************
+-- Order Static Range: Percentage of static range
+
 bme_bmeequities_replay_bmegate_v1_6.order_static_range = {}
 
 -- Size: Order Static Range
@@ -3812,12 +4043,14 @@ bme_bmeequities_replay_bmegate_v1_6.order_static_range.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.order_static_range.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.order_static_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_static_range, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_static_range, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Outstanding Capital
+
 bme_bmeequities_replay_bmegate_v1_6.outstanding_capital = {}
 
 -- Size: Outstanding Capital
@@ -3844,12 +4077,14 @@ bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.outstanding_capital, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.outstanding_capital, range, value, display)
 
   return offset + length, value
 end
 
--- Outstanding Shares
+-- ***********************************************************************
+-- Outstanding Shares: Outstanding Number of Shares
+
 bme_bmeequities_replay_bmegate_v1_6.outstanding_shares = {}
 
 -- Size: Outstanding Shares
@@ -3870,12 +4105,14 @@ bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.outstanding_shares, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.outstanding_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: User password
+
 bme_bmeequities_replay_bmegate_v1_6.password = {}
 
 -- Size: Password
@@ -3909,12 +4146,14 @@ bme_bmeequities_replay_bmegate_v1_6.password.dissect = function(buffer, offset, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.password, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Position Limit
+-- ***********************************************************************
+-- Position Limit: Capital of listed securities
+
 bme_bmeequities_replay_bmegate_v1_6.position_limit = {}
 
 -- Size: Position Limit
@@ -3941,12 +4180,14 @@ bme_bmeequities_replay_bmegate_v1_6.position_limit.dissect = function(buffer, of
   local value = bme_bmeequities_replay_bmegate_v1_6.position_limit.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.position_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.position_limit, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.position_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Trade Transparency Waiver
+-- ***********************************************************************
+-- Pre Trade Transparency Waiver: Pre-trade transparency waiver
+
 bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver = {}
 
 -- Size: Pre Trade Transparency Waiver
@@ -3973,12 +4214,14 @@ bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.dissect = func
   local value = bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price
+
 bme_bmeequities_replay_bmegate_v1_6.price = {}
 
 -- Size: Price
@@ -4005,12 +4248,14 @@ bme_bmeequities_replay_bmegate_v1_6.price.dissect = function(buffer, offset, pac
   local value = bme_bmeequities_replay_bmegate_v1_6.price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Limit price
+
 bme_bmeequities_replay_bmegate_v1_6.price_2 = {}
 
 -- Size: Price 2
@@ -4037,12 +4282,14 @@ bme_bmeequities_replay_bmegate_v1_6.price_2.dissect = function(buffer, offset, p
   local value = bme_bmeequities_replay_bmegate_v1_6.price_2.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.price_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Rule
+-- ***********************************************************************
+-- Price Tick Rule: Price Tick rules for security
+
 bme_bmeequities_replay_bmegate_v1_6.price_tick_rule = {}
 
 -- Size: Price Tick Rule
@@ -4073,12 +4320,14 @@ bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.price_tick_rule, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.price_tick_rule, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Priority
+
 bme_bmeequities_replay_bmegate_v1_6.priority = {}
 
 -- Size: Priority
@@ -4099,12 +4348,14 @@ bme_bmeequities_replay_bmegate_v1_6.priority.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.priority.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority, range, value, display)
 
   return offset + length, value
 end
 
--- Priority 2
+-- ***********************************************************************
+-- Priority 2: Priority
+
 bme_bmeequities_replay_bmegate_v1_6.priority_2 = {}
 
 -- Size: Priority 2
@@ -4125,12 +4376,14 @@ bme_bmeequities_replay_bmegate_v1_6.priority_2.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.priority_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.priority_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority_2, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Identification of the binary protocol version
+
 bme_bmeequities_replay_bmegate_v1_6.protocol_version = {}
 
 -- Size: Protocol Version
@@ -4172,12 +4425,14 @@ bme_bmeequities_replay_bmegate_v1_6.protocol_version.dissect = function(buffer, 
     display = "Protocol Version: No Value"
   end
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Publish Date And Time
+-- ***********************************************************************
+-- Publish Date And Time: Publication Date and Time in nanoseconds since 1-jan-1970 UTC
+
 bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time = {}
 
 -- Size: Publish Date And Time
@@ -4198,12 +4453,14 @@ bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.dissect = function(buf
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Indicates whether the contract is a put or a call
+
 bme_bmeequities_replay_bmegate_v1_6.put_or_call = {}
 
 -- Size: Put Or Call
@@ -4230,12 +4487,14 @@ bme_bmeequities_replay_bmegate_v1_6.put_or_call.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.put_or_call.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price
+
 bme_bmeequities_replay_bmegate_v1_6.reference_price = {}
 
 -- Size: Reference Price
@@ -4262,12 +4521,14 @@ bme_bmeequities_replay_bmegate_v1_6.reference_price.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.reference_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.reference_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.reference_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Trading Venue
+
 bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue = {}
 
 -- Size: Reference Trading Venue
@@ -4295,12 +4556,14 @@ bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.dissect = function(b
   local value = bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.reference_trading_venue, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.reference_trading_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: Request ID (for application feedback)
+
 bme_bmeequities_replay_bmegate_v1_6.request_id = {}
 
 -- Size: Request Id
@@ -4321,12 +4584,14 @@ bme_bmeequities_replay_bmegate_v1_6.request_id.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.request_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.request_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Flag
+-- ***********************************************************************
+-- Retail Flag: Order/Quote only for retailers
+
 bme_bmeequities_replay_bmegate_v1_6.retail_flag = {}
 
 -- Size: Retail Flag
@@ -4357,12 +4622,14 @@ bme_bmeequities_replay_bmegate_v1_6.retail_flag.dissect = function(buffer, offse
   local value = bme_bmeequities_replay_bmegate_v1_6.retail_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Flag 2
+-- ***********************************************************************
+-- Retail Flag 2: Order/Quote only for retailers
+
 bme_bmeequities_replay_bmegate_v1_6.retail_flag_2 = {}
 
 -- Size: Retail Flag 2
@@ -4393,12 +4660,14 @@ bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag_2, range, value, display)
 
   return offset + length, value
 end
 
--- Retail Service Flag
+-- ***********************************************************************
+-- Retail Service Flag: Availability of Retail Service for the security
+
 bme_bmeequities_replay_bmegate_v1_6.retail_service_flag = {}
 
 -- Size: Retail Service Flag
@@ -4429,12 +4698,14 @@ bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_service_flag, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_service_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot
+-- ***********************************************************************
+-- Round Lot: Lot Size
+
 bme_bmeequities_replay_bmegate_v1_6.round_lot = {}
 
 -- Size: Round Lot
@@ -4455,12 +4726,14 @@ bme_bmeequities_replay_bmegate_v1_6.round_lot.dissect = function(buffer, offset,
   local value = bme_bmeequities_replay_bmegate_v1_6.round_lot.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.round_lot, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: System Order Number
+
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -4481,12 +4754,14 @@ bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Order Id 2
+-- ***********************************************************************
+-- Secondary Order Id 2: System Order Number
+
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2 = {}
 
 -- Size: Secondary Order Id 2
@@ -4507,12 +4782,14 @@ bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.dissect = function(buff
   local value = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
 
   return offset + length, value
 end
 
--- Security Code
+-- ***********************************************************************
+-- Security Code: Instrument (or Book) code
+
 bme_bmeequities_replay_bmegate_v1_6.security_code = {}
 
 -- Size: Security Code
@@ -4538,12 +4815,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_code.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.security_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_code, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Description
+
 bme_bmeequities_replay_bmegate_v1_6.security_description = {}
 
 -- Size: Security Description
@@ -4577,12 +4856,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_description.dissect = function(buff
 
   local display = bme_bmeequities_replay_bmegate_v1_6.security_description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_description, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_description, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 bme_bmeequities_replay_bmegate_v1_6.security_group = {}
 
 -- Size: Security Group
@@ -4634,12 +4915,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_group.dissect = function(buffer, of
 
   local display = bme_bmeequities_replay_bmegate_v1_6.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_group, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Name
+
 bme_bmeequities_replay_bmegate_v1_6.security_name = {}
 
 -- Size: Security Name
@@ -4673,12 +4956,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_name.dissect = function(buffer, off
 
   local display = bme_bmeequities_replay_bmegate_v1_6.security_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_name, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Status
+
 bme_bmeequities_replay_bmegate_v1_6.security_status = {}
 
 -- Size: Security Status
@@ -4704,12 +4989,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_status.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.security_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_status, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Sub Type
+-- ***********************************************************************
+-- Security Sub Type: Subtype
+
 bme_bmeequities_replay_bmegate_v1_6.security_sub_type = {}
 
 -- Size: Security Sub Type
@@ -4765,12 +5052,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_sub_type.dissect = function(buffer,
 
   local display = bme_bmeequities_replay_bmegate_v1_6.security_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_sub_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_sub_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Status
+
 bme_bmeequities_replay_bmegate_v1_6.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -4802,12 +5091,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_trading_status.dissect = function(b
   local value = bme_bmeequities_replay_bmegate_v1_6.security_trading_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Type
+
 bme_bmeequities_replay_bmegate_v1_6.security_type = {}
 
 -- Size: Security Type
@@ -4868,12 +5159,14 @@ bme_bmeequities_replay_bmegate_v1_6.security_type.dissect = function(buffer, off
 
   local display = bme_bmeequities_replay_bmegate_v1_6.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Self Match Prevention
+-- ***********************************************************************
+-- Self Match Prevention: Indicates whether the security admits self- match prevention
+
 bme_bmeequities_replay_bmegate_v1_6.self_match_prevention = {}
 
 -- Size: Self Match Prevention
@@ -4904,12 +5197,14 @@ bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.self_match_prevention, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.self_match_prevention, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Message sequence number
+
 bme_bmeequities_replay_bmegate_v1_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -4930,12 +5225,14 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number From
+-- ***********************************************************************
+-- Sequence Number From: Sequence number of first message to be replayed
+
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_from = {}
 
 -- Size: Sequence Number From
@@ -4956,12 +5253,14 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.dissect = function(buff
   local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_from, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_from, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number To
+-- ***********************************************************************
+-- Sequence Number To: Actual sequence number corresponding to the Snapshot
+
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_to = {}
 
 -- Size: Sequence Number To
@@ -4982,12 +5281,14 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_to, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_to, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Date
+
 bme_bmeequities_replay_bmegate_v1_6.session_date = {}
 
 -- Size: Session Date
@@ -5008,12 +5309,14 @@ bme_bmeequities_replay_bmegate_v1_6.session_date.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.session_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Session Reject Reason
+-- ***********************************************************************
+-- Session Reject Reason: Code indicating the rejection motive
+
 bme_bmeequities_replay_bmegate_v1_6.session_reject_reason = {}
 
 -- Size: Session Reject Reason
@@ -5042,12 +5345,14 @@ bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_reject_reason, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Date
+-- ***********************************************************************
+-- Settl Date: Settlement date
+
 bme_bmeequities_replay_bmegate_v1_6.settl_date = {}
 
 -- Size: Settl Date
@@ -5068,12 +5373,14 @@ bme_bmeequities_replay_bmegate_v1_6.settl_date.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.settl_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.settl_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.settl_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement System
+
 bme_bmeequities_replay_bmegate_v1_6.settlement_system = {}
 
 -- Size: Settlement System
@@ -5099,12 +5406,14 @@ bme_bmeequities_replay_bmegate_v1_6.settlement_system.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.settlement_system.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.settlement_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.settlement_system, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.settlement_system, range, value, display)
 
   return offset + length, value
 end
 
--- Sicav Counterparty Member
+-- ***********************************************************************
+-- Sicav Counterparty Member: SICAV/Fund Counterparty Member
+
 bme_bmeequities_replay_bmegate_v1_6.sicav_counterparty_member = {}
 
 -- Size: Sicav Counterparty Member
@@ -5138,12 +5447,15 @@ bme_bmeequities_replay_bmegate_v1_6.sicav_counterparty_member.dissect = function
 
   local display = bme_bmeequities_replay_bmegate_v1_6.sicav_counterparty_member.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sicav_counterparty_member, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sicav_counterparty_member, range, value, display)
 
   return offset + length, value
 end
 
--- Sicav Fund Counterparty Side
+-- ***********************************************************************
+-- Sicav Fund Counterparty Side: Indicates the side of the Counterparty member in a SICAV or Mutual
+-- Fund
+
 bme_bmeequities_replay_bmegate_v1_6.sicav_fund_counterparty_side = {}
 
 -- Size: Sicav Fund Counterparty Side
@@ -5179,12 +5491,14 @@ bme_bmeequities_replay_bmegate_v1_6.sicav_fund_counterparty_side.dissect = funct
 
   local display = bme_bmeequities_replay_bmegate_v1_6.sicav_fund_counterparty_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sicav_fund_counterparty_side, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sicav_fund_counterparty_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 bme_bmeequities_replay_bmegate_v1_6.side = {}
 
 -- Size: Side
@@ -5223,12 +5537,14 @@ bme_bmeequities_replay_bmegate_v1_6.side.dissect = function(buffer, offset, pack
 
   local display = bme_bmeequities_replay_bmegate_v1_6.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.side, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Software Name
+-- ***********************************************************************
+-- Software Name: Descriptive string of the software name used
+
 bme_bmeequities_replay_bmegate_v1_6.software_name = {}
 
 -- Size: Software Name
@@ -5262,12 +5578,14 @@ bme_bmeequities_replay_bmegate_v1_6.software_name.dissect = function(buffer, off
 
   local display = bme_bmeequities_replay_bmegate_v1_6.software_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.software_name, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.software_name, range, value, display)
 
   return offset + length, value
 end
 
--- Sst Ipost
+-- ***********************************************************************
+-- Sst Ipost: SSTI posttransparency threshold
+
 bme_bmeequities_replay_bmegate_v1_6.sst_ipost = {}
 
 -- Size: Sst Ipost
@@ -5294,12 +5612,14 @@ bme_bmeequities_replay_bmegate_v1_6.sst_ipost.dissect = function(buffer, offset,
   local value = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sst_ipost, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sst_ipost, range, value, display)
 
   return offset + length, value
 end
 
--- Sst Ipre
+-- ***********************************************************************
+-- Sst Ipre: SSTI pretransparency threshold
+
 bme_bmeequities_replay_bmegate_v1_6.sst_ipre = {}
 
 -- Size: Sst Ipre
@@ -5326,12 +5646,14 @@ bme_bmeequities_replay_bmegate_v1_6.sst_ipre.dissect = function(buffer, offset, 
   local value = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sst_ipre, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sst_ipre, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Static Price
+
 bme_bmeequities_replay_bmegate_v1_6.static_price = {}
 
 -- Size: Static Price
@@ -5358,12 +5680,14 @@ bme_bmeequities_replay_bmegate_v1_6.static_price.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.static_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.static_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.static_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.static_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Static Range Type
+
 bme_bmeequities_replay_bmegate_v1_6.static_range_type = {}
 
 -- Size: Static Range Type
@@ -5389,12 +5713,14 @@ bme_bmeequities_replay_bmegate_v1_6.static_range_type.dissect = function(buffer,
   local value = bme_bmeequities_replay_bmegate_v1_6.static_range_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.static_range_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.static_range_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.static_range_type, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: 0x00 = Rejected/NAck
+
 bme_bmeequities_replay_bmegate_v1_6.status = {}
 
 -- Size: Status
@@ -5425,12 +5751,14 @@ bme_bmeequities_replay_bmegate_v1_6.status.dissect = function(buffer, offset, pa
   local value = bme_bmeequities_replay_bmegate_v1_6.status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.status, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Exercise price. Only present for warrants
+
 bme_bmeequities_replay_bmegate_v1_6.strike_price = {}
 
 -- Size: Strike Price
@@ -5457,12 +5785,14 @@ bme_bmeequities_replay_bmegate_v1_6.strike_price.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.strike_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.strike_price, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Value
+-- ***********************************************************************
+-- Strike Value: Trading Unit. Number of shares for each security
+
 bme_bmeequities_replay_bmegate_v1_6.strike_value = {}
 
 -- Size: Strike Value
@@ -5489,12 +5819,14 @@ bme_bmeequities_replay_bmegate_v1_6.strike_value.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.strike_value.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.strike_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.strike_value, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.strike_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sub Product
+
 bme_bmeequities_replay_bmegate_v1_6.sub_product = {}
 
 -- Size: Sub Product
@@ -5528,12 +5860,20 @@ bme_bmeequities_replay_bmegate_v1_6.sub_product.dissect = function(buffer, offse
 
   local display = bme_bmeequities_replay_bmegate_v1_6.sub_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sub_product, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.sub_product, range, value, display)
 
   return offset + length, value
 end
 
--- Subscriptions
+-- ***********************************************************************
+-- Subscriptions: Bit mask: 0: Snapshot mode (only relevant in the Market and Order channel) 1:
+-- Public orders (only relevant in the Market & Order channel) 2: Public trades (only relevant in
+-- the Market & Order channel) 3: RFQ information (only relevant in the Market & Order channel) and
+-- Indications of Interest (relevant in the Market & Order channel and in the Order channel) 4:
+-- Security List (only relevant in the Order channel) 5: Trading Session Status and News (only
+-- relevant in the Order channel) 6: Security Status / Family Status (only relevant in the Order
+-- channel) 7: Statistics (only relevant in the Order channel)
+
 bme_bmeequities_replay_bmegate_v1_6.subscriptions = {}
 
 -- Size: Subscriptions
@@ -5554,12 +5894,14 @@ bme_bmeequities_replay_bmegate_v1_6.subscriptions.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.subscriptions.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.subscriptions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.subscriptions, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.subscriptions, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 bme_bmeequities_replay_bmegate_v1_6.symbol = {}
 
 -- Size: Symbol
@@ -5593,12 +5935,14 @@ bme_bmeequities_replay_bmegate_v1_6.symbol.dissect = function(buffer, offset, pa
 
   local display = bme_bmeequities_replay_bmegate_v1_6.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.symbol, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Isin
+-- ***********************************************************************
+-- Symbol Isin: Instrument ISIN
+
 bme_bmeequities_replay_bmegate_v1_6.symbol_isin = {}
 
 -- Size: Symbol Isin
@@ -5632,12 +5976,14 @@ bme_bmeequities_replay_bmegate_v1_6.symbol_isin.dissect = function(buffer, offse
 
   local display = bme_bmeequities_replay_bmegate_v1_6.symbol_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.symbol_isin, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.symbol_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Test Production Ind
+-- ***********************************************************************
+-- Test Production Ind: T: Test P: Production
+
 bme_bmeequities_replay_bmegate_v1_6.test_production_ind = {}
 
 -- Size: Test Production Ind
@@ -5663,12 +6009,14 @@ bme_bmeequities_replay_bmegate_v1_6.test_production_ind.dissect = function(buffe
   local value = bme_bmeequities_replay_bmegate_v1_6.test_production_ind.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.test_production_ind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.test_production_ind, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.test_production_ind, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Explanation of rejection
+
 bme_bmeequities_replay_bmegate_v1_6.text = {}
 
 -- Size: Text
@@ -5702,12 +6050,14 @@ bme_bmeequities_replay_bmegate_v1_6.text.dissect = function(buffer, offset, pack
 
   local display = bme_bmeequities_replay_bmegate_v1_6.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.text, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Ses Status
+-- ***********************************************************************
+-- Trad Ses Status: Trading session status
+
 bme_bmeequities_replay_bmegate_v1_6.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -5737,12 +6087,14 @@ bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Trade date and time
+
 bme_bmeequities_replay_bmegate_v1_6.trade_date = {}
 
 -- Size: Trade Date
@@ -5763,12 +6115,14 @@ bme_bmeequities_replay_bmegate_v1_6.trade_date.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Price Condition
+-- ***********************************************************************
+-- Trade Price Condition: MMT 3.8
+
 bme_bmeequities_replay_bmegate_v1_6.trade_price_condition = {}
 
 -- Size: Trade Price Condition
@@ -5799,12 +6153,14 @@ bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_price_condition, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_price_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Session Date
+
 bme_bmeequities_replay_bmegate_v1_6.trade_session_date = {}
 
 -- Size: Trade Session Date
@@ -5825,12 +6181,14 @@ bme_bmeequities_replay_bmegate_v1_6.trade_session_date.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.trade_session_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_session_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_session_date, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_session_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 bme_bmeequities_replay_bmegate_v1_6.trade_type = {}
 
 -- Size: Trade Type
@@ -5889,12 +6247,15 @@ bme_bmeequities_replay_bmegate_v1_6.trade_type.dissect = function(buffer, offset
   local value = bme_bmeequities_replay_bmegate_v1_6.trade_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_type, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Obligation
+-- ***********************************************************************
+-- Trading Obligation: Trading obligation. Indicates whether the security has to be traded in a
+-- regulated exchange
+
 bme_bmeequities_replay_bmegate_v1_6.trading_obligation = {}
 
 -- Size: Trading Obligation
@@ -5925,12 +6286,14 @@ bme_bmeequities_replay_bmegate_v1_6.trading_obligation.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.trading_obligation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_obligation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_obligation, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_obligation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Scope
+
 bme_bmeequities_replay_bmegate_v1_6.trading_scope = {}
 
 -- Size: Trading Scope
@@ -5997,12 +6360,14 @@ bme_bmeequities_replay_bmegate_v1_6.trading_scope.dissect = function(buffer, off
   local value = bme_bmeequities_replay_bmegate_v1_6.trading_scope.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_scope, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_scope, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Trading mode
+
 bme_bmeequities_replay_bmegate_v1_6.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -6033,12 +6398,14 @@ bme_bmeequities_replay_bmegate_v1_6.trading_session_id.dissect = function(buffer
   local value = bme_bmeequities_replay_bmegate_v1_6.trading_session_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sub Id
+-- ***********************************************************************
+-- Trading Session Sub Id: Session phase
+
 bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -6075,12 +6442,14 @@ bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.dissect = function(bu
   local value = bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Category
+
 bme_bmeequities_replay_bmegate_v1_6.transaction_category = {}
 
 -- Size: Transaction Category
@@ -6108,12 +6477,14 @@ bme_bmeequities_replay_bmegate_v1_6.transaction_category.dissect = function(buff
   local value = bme_bmeequities_replay_bmegate_v1_6.transaction_category.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.transaction_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_category, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_category, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Date And Time
+-- ***********************************************************************
+-- Transaction Date And Time: Transaction Date and Time in nanoseconds since 1-jan-1970 UTC
+
 bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time = {}
 
 -- Size: Transaction Date And Time
@@ -6134,12 +6505,14 @@ bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Match Id
+-- ***********************************************************************
+-- Trd Match Id: System Trade Number
+
 bme_bmeequities_replay_bmegate_v1_6.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -6160,12 +6533,14 @@ bme_bmeequities_replay_bmegate_v1_6.trd_match_id.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.trd_match_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trigger Barrier
+-- ***********************************************************************
+-- Trigger Barrier: Trigger Lower Barrier
+
 bme_bmeequities_replay_bmegate_v1_6.trigger_barrier = {}
 
 -- Size: Trigger Barrier
@@ -6192,12 +6567,14 @@ bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.dissect = function(buffer, o
   local value = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trigger_barrier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trigger_barrier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trigger Upper Barrier
+
 bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier = {}
 
 -- Size: Trigger Upper Barrier
@@ -6224,12 +6601,14 @@ bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.dissect = function(buf
   local value = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trigger_upper_barrier, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trigger_upper_barrier, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Currency
+-- ***********************************************************************
+-- Underlying Currency: Underlying Strike Currency
+
 bme_bmeequities_replay_bmegate_v1_6.underlying_currency = {}
 
 -- Size: Underlying Currency
@@ -6263,12 +6642,14 @@ bme_bmeequities_replay_bmegate_v1_6.underlying_currency.dissect = function(buffe
 
   local display = bme_bmeequities_replay_bmegate_v1_6.underlying_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_currency, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Isin
+-- ***********************************************************************
+-- Underlying Isin: Underlying ISIN Code
+
 bme_bmeequities_replay_bmegate_v1_6.underlying_isin = {}
 
 -- Size: Underlying Isin
@@ -6302,12 +6683,14 @@ bme_bmeequities_replay_bmegate_v1_6.underlying_isin.dissect = function(buffer, o
 
   local display = bme_bmeequities_replay_bmegate_v1_6.underlying_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_isin, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_isin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol
+
 bme_bmeequities_replay_bmegate_v1_6.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -6341,12 +6724,14 @@ bme_bmeequities_replay_bmegate_v1_6.underlying_symbol.dissect = function(buffer,
 
   local display = bme_bmeequities_replay_bmegate_v1_6.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Identifier of the user as assigned by BME
+
 bme_bmeequities_replay_bmegate_v1_6.username = {}
 
 -- Size: Username
@@ -6380,12 +6765,14 @@ bme_bmeequities_replay_bmegate_v1_6.username.dissect = function(buffer, offset, 
 
   local display = bme_bmeequities_replay_bmegate_v1_6.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.username, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volume Float
+-- ***********************************************************************
+-- Volume Float: Volume with decimal places
+
 bme_bmeequities_replay_bmegate_v1_6.volume_float = {}
 
 -- Size: Volume Float
@@ -6412,7 +6799,7 @@ bme_bmeequities_replay_bmegate_v1_6.volume_float.dissect = function(buffer, offs
   local value = bme_bmeequities_replay_bmegate_v1_6.volume_float.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.volume_float.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.volume_float, range, value, display)
+  tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.volume_float, range, value, display)
 
   return offset + length, value
 end
@@ -6422,7 +6809,11 @@ end
 -- Dissect Bme BmeEquities Replay BmeGate 1.6
 -----------------------------------------------------------------------
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Used by the UDP Servers to communicate Top-of-book price information during
+-- auctions. When there is an indicative match price, the fields BidPx1 and AskPx1 will have the
+-- same value
+
 bme_bmeequities_replay_bmegate_v1_6.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -6480,12 +6871,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.top_of_book_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6494,7 +6885,11 @@ bme_bmeequities_replay_bmegate_v1_6.top_of_book_message.dissect = function(buffe
   end
 end
 
--- Trade Market Post Transparency Information Full Depth Message
+-- ***********************************************************************
+-- Trade Market Post Transparency Information Full Depth Message: Used by the server to communicate
+-- trade information related to trades resulting from order matching. The message also contains the
+-- situation in which the relevant orders will remain in the books
+
 bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message = {}
 
 -- Size: Trade Market Post Transparency Information Full Depth Message
@@ -6628,12 +7023,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_market_post_transparency_information_full_depth_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_market_post_transparency_information_full_depth_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_full_depth_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6642,7 +7037,12 @@ bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_f
   end
 end
 
--- Trade Trade Amendment Or Cancellation Message
+-- ***********************************************************************
+-- Trade Trade Amendment Or Cancellation Message: Sent by the server to inform about a trade
+-- produced due to any reason other than order matching, also to inform about trades produced due to
+-- order matching in a Dark pool. In this message, all fields with the suffix 2 refer to the sell
+-- order, and the ones without the suffix refer either to both legs or the buy order
+
 bme_bmeequities_replay_bmegate_v1_6.trade_trade_amendment_or_cancellation_message = {}
 
 -- Size: Trade Trade Amendment Or Cancellation Message
@@ -6780,12 +7180,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_trade_amendment_or_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_trade_amendment_or_cancellation_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.trade_trade_amendment_or_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6794,7 +7194,12 @@ bme_bmeequities_replay_bmegate_v1_6.trade_trade_amendment_or_cancellation_messag
   end
 end
 
--- Trade Market Post Transparency Information Top Of Book Message
+-- ***********************************************************************
+-- Trade Market Post Transparency Information Top Of Book Message: Used by the server to communicate
+-- trade information related to trades resulting from order matching in channels C/D and E/F. It is
+-- also used in channels A/B when the trade is the result of order matching at the end of an auction
+-- period (where only top-of-book information is shown)
+
 bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message = {}
 
 -- Size: Trade Market Post Transparency Information Top Of Book Message
@@ -6880,12 +7285,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_market_post_transparency_information_top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_market_post_transparency_information_top_of_book_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6894,7 +7299,12 @@ bme_bmeequities_replay_bmegate_v1_6.trade_market_post_transparency_information_t
   end
 end
 
--- Quote Cancellation Market Member Message
+-- ***********************************************************************
+-- Quote Cancellation Market Member Message: Used by the Server to communicate information about
+-- quote cancellation. The same message is used in Full-Depth data feeds (for quote cancellations of
+-- any user), in the Order Entry Server (for cancellations of user quotes) and in the Market & Order
+-- Server (for quote cancellations of any user)
+
 bme_bmeequities_replay_bmegate_v1_6.quote_cancellation_market_member_message = {}
 
 -- Size: Quote Cancellation Market Member Message
@@ -6940,12 +7350,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.quote_cancellation_market_member_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.quote_cancellation_market_member_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.quote_cancellation_market_member_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.quote_cancellation_market_member_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.quote_cancellation_market_member_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6954,7 +7364,12 @@ bme_bmeequities_replay_bmegate_v1_6.quote_cancellation_market_member_message.dis
   end
 end
 
--- Order Cancellation Market Member Message
+-- ***********************************************************************
+-- Order Cancellation Market Member Message: Used by the Server to communicate information order
+-- cancellation. The same message is used in Full-Depth data feeds (for order cancellations of any
+-- user), in the Order Entry Server (for cancellations of user orders) and in the Market & Order
+-- Server (for order cancellations of any user)
+
 bme_bmeequities_replay_bmegate_v1_6.order_cancellation_market_member_message = {}
 
 -- Size: Order Cancellation Market Member Message
@@ -7000,12 +7415,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.order_cancellation_market_member_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_cancellation_market_member_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_cancellation_market_member_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.order_cancellation_market_member_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.order_cancellation_market_member_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7014,7 +7429,11 @@ bme_bmeequities_replay_bmegate_v1_6.order_cancellation_market_member_message.dis
   end
 end
 
--- Quote Market Pre Transparency Information Message
+-- ***********************************************************************
+-- Quote Market Pre Transparency Information Message: Used by the Server to communicate information
+-- about active quotes. In a session, a Quote is univoquely identified by its two orders:
+-- SecurityCode and SecondaryOrderID (buy order) and SecondaryOrderID2 (sell order)
+
 bme_bmeequities_replay_bmegate_v1_6.quote_market_pre_transparency_information_message = {}
 
 -- Size: Quote Market Pre Transparency Information Message
@@ -7084,12 +7503,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.quote_market_pre_transparency_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.quote_market_pre_transparency_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.quote_market_pre_transparency_information_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.quote_market_pre_transparency_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.quote_market_pre_transparency_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7098,7 +7517,11 @@ bme_bmeequities_replay_bmegate_v1_6.quote_market_pre_transparency_information_me
   end
 end
 
--- Order Market Pre Transparency Information Message
+-- ***********************************************************************
+-- Order Market Pre Transparency Information Message: Used by the Server to communicate information
+-- about all active visible orders. During a session, any order is uniquely identified by the
+-- SecondaryOrderID
+
 bme_bmeequities_replay_bmegate_v1_6.order_market_pre_transparency_information_message = {}
 
 -- Size: Order Market Pre Transparency Information Message
@@ -7160,12 +7583,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.order_market_pre_transparency_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_market_pre_transparency_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_market_pre_transparency_information_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.order_market_pre_transparency_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.order_market_pre_transparency_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7174,7 +7597,11 @@ bme_bmeequities_replay_bmegate_v1_6.order_market_pre_transparency_information_me
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Message sent by the UDP full-depth server whenever the information
+-- about order prices must be reset. In particular, it is sent by the server when the trading mode
+-- changes from auction to open market and vice versa
+
 bme_bmeequities_replay_bmegate_v1_6.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -7208,12 +7635,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_book_clear_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7222,7 +7649,9 @@ bme_bmeequities_replay_bmegate_v1_6.order_book_clear_message.dissect = function(
   end
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: Message sent by the server to inform on the status of one security
+
 bme_bmeequities_replay_bmegate_v1_6.security_status_message = {}
 
 -- Size: Security Status Message
@@ -7332,12 +7761,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_status_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7346,7 +7775,10 @@ bme_bmeequities_replay_bmegate_v1_6.security_status_message.dissect = function(b
   end
 end
 
--- Security List Update Report Message
+-- ***********************************************************************
+-- Security List Update Report Message: Message sent by the server for reporting updates, during the
+-- session, to the security definition
+
 bme_bmeequities_replay_bmegate_v1_6.security_list_update_report_message = {}
 
 -- Size: Security List Update Report Message
@@ -7720,12 +8152,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_list_update_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_update_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_update_report_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.security_list_update_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.security_list_update_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7734,7 +8166,11 @@ bme_bmeequities_replay_bmegate_v1_6.security_list_update_report_message.dissect 
   end
 end
 
--- Security List Message
+-- ***********************************************************************
+-- Security List Message: Message sent by the server to provide the definition of one security. It
+-- shares the same layout as the Security List Update Report message, but with a different Message
+-- Type
+
 bme_bmeequities_replay_bmegate_v1_6.security_list_message = {}
 
 -- Size: Security List Message
@@ -8108,12 +8544,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_list_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.security_list_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.security_list_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8122,7 +8558,10 @@ bme_bmeequities_replay_bmegate_v1_6.security_list_message.dissect = function(buf
   end
 end
 
--- Statistics Repeating Group
+-- ***********************************************************************
+-- Statistics Repeating Group: Repeating group of the Statistics message, one entry per data value,
+-- DataCount entries
+
 bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group = {}
 
 -- Size: Statistics Repeating Group
@@ -8141,8 +8580,8 @@ bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group.fields = function
 
   -- Implicit Statistics Repeating Group Index
   if statistics_repeating_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_repeating_group_index, statistics_repeating_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_repeating_group_index, statistics_repeating_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Data Code: C
@@ -8158,12 +8597,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group.dissect = function(buffer, offset, packet, parent, statistics_repeating_group_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_repeating_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_repeating_group, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group.fields(buffer, offset, packet, parent, statistics_repeating_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8172,7 +8611,10 @@ bme_bmeequities_replay_bmegate_v1_6.statistics_repeating_group.dissect = functio
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Message sent by the server to inform about closing prices and other
+-- statistics
+
 bme_bmeequities_replay_bmegate_v1_6.statistics_message = {}
 
 -- Calculate size of: Statistics Message
@@ -8227,12 +8669,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8241,7 +8683,10 @@ bme_bmeequities_replay_bmegate_v1_6.statistics_message.dissect = function(buffer
   end
 end
 
--- Security List Cancellation Report Message
+-- ***********************************************************************
+-- Security List Cancellation Report Message: Message sent by the server for cancelling previously
+-- defined securities
+
 bme_bmeequities_replay_bmegate_v1_6.security_list_cancellation_report_message = {}
 
 -- Size: Security List Cancellation Report Message
@@ -8287,12 +8732,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_list_cancellation_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_cancellation_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_list_cancellation_report_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.security_list_cancellation_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.security_list_cancellation_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8301,7 +8746,9 @@ bme_bmeequities_replay_bmegate_v1_6.security_list_cancellation_report_message.di
   end
 end
 
--- News Message
+-- ***********************************************************************
+-- News Message: Used by the Server to communicate a Market Surveillance or system-wide text message
+
 bme_bmeequities_replay_bmegate_v1_6.news_message = {}
 
 -- Size: News Message
@@ -8331,12 +8778,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.news_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.news_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.news_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.news_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.news_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8345,7 +8792,10 @@ bme_bmeequities_replay_bmegate_v1_6.news_message.dissect = function(buffer, offs
   end
 end
 
--- Trading Session Status Message
+-- ***********************************************************************
+-- Trading Session Status Message: Sent by the server to inform about the session status in each
+-- Trading Mode
+
 bme_bmeequities_replay_bmegate_v1_6.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -8387,12 +8837,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_status_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8401,7 +8851,10 @@ bme_bmeequities_replay_bmegate_v1_6.trading_session_status_message.dissect = fun
   end
 end
 
--- Replay Request Ack Nack Message
+-- ***********************************************************************
+-- Replay Request Ack Nack Message: Message sent by the Replay Server as an inmediate answer to a
+-- Replay Request (Msg Type = 0x09). In this message the sequence number will always be 0
+
 bme_bmeequities_replay_bmegate_v1_6.replay_request_ack_nack_message = {}
 
 -- Size: Replay Request Ack Nack Message
@@ -8443,12 +8896,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.replay_request_ack_nack_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.replay_request_ack_nack_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.replay_request_ack_nack_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.replay_request_ack_nack_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.replay_request_ack_nack_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8457,7 +8910,10 @@ bme_bmeequities_replay_bmegate_v1_6.replay_request_ack_nack_message.dissect = fu
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: Message sent by the client application to request the replay of some
+-- specific UDP messages through the TCP Replay channel
+
 bme_bmeequities_replay_bmegate_v1_6.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -8491,12 +8947,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.replay_request_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8505,7 +8961,11 @@ bme_bmeequities_replay_bmegate_v1_6.replay_request_message.dissect = function(bu
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: It may be sent by the server to inform about the rejection of an unsupported or
+-- syntactically incorrect message. In the Reject message, the SequenceNumber of the previously
+-- received message will be repeated
+
 bme_bmeequities_replay_bmegate_v1_6.reject_message = {}
 
 -- Size: Reject Message
@@ -8543,12 +9003,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.reject_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8557,7 +9017,10 @@ bme_bmeequities_replay_bmegate_v1_6.reject_message.dissect = function(buffer, of
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: The Logout message is used by the client application to request the end of a
+-- session
+
 bme_bmeequities_replay_bmegate_v1_6.logout_message = {}
 
 -- Display: Logout Message
@@ -8574,7 +9037,9 @@ bme_bmeequities_replay_bmegate_v1_6.logout_message.dissect = function(buffer, of
   return offset
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: The Logon message is used to start a session by the client application
+
 bme_bmeequities_replay_bmegate_v1_6.logon_message = {}
 
 -- Size: Logon Message
@@ -8620,12 +9085,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.logon_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8634,7 +9099,11 @@ bme_bmeequities_replay_bmegate_v1_6.logon_message.dissect = function(buffer, off
   end
 end
 
--- Network Status Message
+-- ***********************************************************************
+-- Network Status Message: Message sent by the server with information about the connectivity
+-- between the Server and the central systems. In the Network Status message, the SequenceNumber of
+-- the previously received message will be repeated
+
 bme_bmeequities_replay_bmegate_v1_6.network_status_message = {}
 
 -- Size: Network Status Message
@@ -8664,12 +9133,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.network_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.network_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.network_status_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.network_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.network_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8678,7 +9147,11 @@ bme_bmeequities_replay_bmegate_v1_6.network_status_message.dissect = function(bu
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message is used by the Server to indicate that the communication
+-- is active. In the Heartbeat message, the SequenceNumber of the previously received message will
+-- be repeated
+
 bme_bmeequities_replay_bmegate_v1_6.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -8704,12 +9177,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.heartbeat_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8718,7 +9191,11 @@ bme_bmeequities_replay_bmegate_v1_6.heartbeat_message.dissect = function(buffer,
   end
 end
 
--- Logout Response Message
+-- ***********************************************************************
+-- Logout Response Message: The Logout message is used by the Server to notify the end of a session,
+-- whether it is solicited or unsolicited. It may also be the answer to a failed logon attempt (see
+-- Logon message)
+
 bme_bmeequities_replay_bmegate_v1_6.logout_response_message = {}
 
 -- Size: Logout Response Message
@@ -8748,12 +9225,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.logout_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.logout_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.logout_response_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.logout_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.logout_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8762,7 +9239,10 @@ bme_bmeequities_replay_bmegate_v1_6.logout_response_message.dissect = function(b
   end
 end
 
--- Logon Response Message
+-- ***********************************************************************
+-- Logon Response Message: The Logon Response message is used by the Server to accept a new session.
+-- In this message the sequence number will always be 0
+
 bme_bmeequities_replay_bmegate_v1_6.logon_response_message = {}
 
 -- Size: Logon Response Message
@@ -8816,12 +9296,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.logon_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.logon_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.logon_response_message, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.logon_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.logon_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8830,7 +9310,9 @@ bme_bmeequities_replay_bmegate_v1_6.logon_response_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bme_bmeequities_replay_bmegate_v1_6.payload = {}
 
 -- Dissect: Payload
@@ -8939,7 +9421,13 @@ bme_bmeequities_replay_bmegate_v1_6.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: What every message carries, in either direction: its length and its type. Section
+-- 2.1 gives a published message a third field, the sequence number that lets a listener continue an
+-- interrupted session without gaps and without repeated messages, and the message tables state it
+-- as the message's own first field - which is where it is declared, since a client's Logon, Replay
+-- Request and Logout do not carry one
+
 bme_bmeequities_replay_bmegate_v1_6.message_header = {}
 
 -- Size: Message Header
@@ -8969,12 +9457,12 @@ end
 bme_bmeequities_replay_bmegate_v1_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_header, buffer(offset, 0))
     local index = bme_bmeequities_replay_bmegate_v1_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bme_bmeequities_replay_bmegate_v1_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8983,7 +9471,9 @@ bme_bmeequities_replay_bmegate_v1_6.message_header.dissect = function(buffer, of
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Bme BmeGate Message
+
 bme_bmeequities_replay_bmegate_v1_6.message = {}
 
 -- Display: Message
@@ -9016,16 +9506,16 @@ bme_bmeequities_replay_bmegate_v1_6.message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(bme_bmeequities_replay_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_bme_bmeequities_replay_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bme_bmeequities_replay_bmegate_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = bme_bmeequities_replay_bmegate_v1_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9041,7 +9531,11 @@ bme_bmeequities_replay_bmegate_v1_6.message.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A Bme binary feed carries no packet header of its own: section 2.1 states that every feed
+-- is a series of sequenced messages, each stating its own length, so a segment holds whole messages
+-- to its end
+
 bme_bmeequities_replay_bmegate_v1_6.packet = {}
 
 -- Verify required size of Tcp packet
@@ -9104,7 +9598,7 @@ function omi_bme_bmeequities_replay_bmegate_v1_6.dissector(buffer, packet, paren
   packet.cols.protocol = omi_bme_bmeequities_replay_bmegate_v1_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bme_bmeequities_replay_bmegate_v1_6, buffer(), omi_bme_bmeequities_replay_bmegate_v1_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bme_bmeequities_replay_bmegate_v1_6, buffer(), omi_bme_bmeequities_replay_bmegate_v1_6.description, "("..buffer:len().." Bytes)")
   return bme_bmeequities_replay_bmegate_v1_6.packet.dissect(buffer, packet, protocol)
 end
 

@@ -246,6 +246,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -273,7 +287,9 @@ end
 -- Miax PearlEquities ExpressOrders Meo 2.1.c Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Optional customer ID provided by the Firm
+
 miax_pearlequities_expressorders_meo_v2_1_c.account = {}
 
 -- Size: Account
@@ -307,12 +323,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.account.dissect = function(buffer, o
 
   local display = miax_pearlequities_expressorders_meo_v2_1_c.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.account, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Action
+-- ***********************************************************************
+-- Action: ‘B’ – Block only The system will reject all new
+
 miax_pearlequities_expressorders_meo_v2_1_c.action = {}
 
 -- Size: Action
@@ -340,12 +358,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.action.dissect = function(buffer, of
   local value = miax_pearlequities_expressorders_meo_v2_1_c.action.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.action, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_pearlequities_expressorders_meo_v2_1_c.application_protocol = {}
 
 -- Size: Application Protocol
@@ -363,12 +383,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.application_protocol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -415,12 +437,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.cancel_reason.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.cancel_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Status
+
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_status = {}
 
 -- Size: Cancel Status
@@ -490,12 +514,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.cancel_status.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.cancel_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.cancel_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Capacity
+
 miax_pearlequities_expressorders_meo_v2_1_c.capacity = {}
 
 -- Size: Capacity
@@ -522,12 +548,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.capacity.dissect = function(buffer, 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.capacity.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.capacity, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Account
+-- ***********************************************************************
+-- Clearing Account: Optional supplemental order identifier
+
 miax_pearlequities_expressorders_meo_v2_1_c.clearing_account = {}
 
 -- Size: Clearing Account
@@ -561,12 +589,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.clearing_account.dissect = function(
 
   local display = miax_pearlequities_expressorders_meo_v2_1_c.clearing_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.clearing_account, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.clearing_account, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Firm specified unique order Id
+
 miax_pearlequities_expressorders_meo_v2_1_c.client_order_id = {}
 
 -- Size: Client Order Id
@@ -600,12 +630,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.client_order_id.dissect = function(b
 
   local display = miax_pearlequities_expressorders_meo_v2_1_c.client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format Eg:
+
 miax_pearlequities_expressorders_meo_v2_1_c.closing_time = {}
 
 -- Size: Closing Time
@@ -623,12 +655,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.closing_time.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_pearlequities_expressorders_meo_v2_1_c.computer_id = {}
 
 -- Size: Computer Id
@@ -646,12 +680,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.computer_id.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number
+
 miax_pearlequities_expressorders_meo_v2_1_c.correction_number = {}
 
 -- Size: Correction Number
@@ -672,12 +708,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.correction_number.dissect = function
   local value = miax_pearlequities_expressorders_meo_v2_1_c.correction_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Display size of the Reserve order after replenishment
+
 miax_pearlequities_expressorders_meo_v2_1_c.display_qty = {}
 
 -- Size: Display Qty
@@ -698,12 +736,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.display_qty.dissect = function(buffe
   local value = miax_pearlequities_expressorders_meo_v2_1_c.display_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.display_qty, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Display Range Qty
+-- ***********************************************************************
+-- Display Range Qty: Used for random replenishment of Reserve orders
+
 miax_pearlequities_expressorders_meo_v2_1_c.display_range_qty = {}
 
 -- Size: Display Range Qty
@@ -724,12 +764,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.display_range_qty.dissect = function
   local value = miax_pearlequities_expressorders_meo_v2_1_c.display_range_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.display_range_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.display_range_qty, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.display_range_qty, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_pearlequities_expressorders_meo_v2_1_c.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -750,12 +792,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.end_sequence_number.dissect = functi
   local value = miax_pearlequities_expressorders_meo_v2_1_c.end_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Packet Length
+-- ***********************************************************************
+-- Esesm Packet Length: The length of rest of the packet
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_length = {}
 
 -- Size: Esesm Packet Length
@@ -776,12 +820,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_length.dissect = functi
   local value = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_length.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Packet Type
+-- ***********************************************************************
+-- Esesm Packet Type: ESesM protocol packet type
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_type = {}
 
 -- Size: Esesm Packet Type
@@ -817,12 +863,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_type.dissect = function
   local value = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Esesm Version
+-- ***********************************************************************
+-- Esesm Version: Protocol version
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_version = {}
 
 -- Size: Esesm Version
@@ -840,12 +888,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_version.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.esesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_version, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Exchange
+-- ***********************************************************************
+-- Executing Exchange: Exchange at which trade was executed
+
 miax_pearlequities_expressorders_meo_v2_1_c.executing_exchange = {}
 
 -- Size: Executing Exchange
@@ -886,12 +936,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.executing_exchange.dissect = functio
   local value = miax_pearlequities_expressorders_meo_v2_1_c.executing_exchange.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.executing_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.executing_exchange, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.executing_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Exchange assigned unique Execution ID See notes
+
 miax_pearlequities_expressorders_meo_v2_1_c.execution_id = {}
 
 -- Size: Execution Id
@@ -912,12 +964,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.execution_id.dissect = function(buff
   local value = miax_pearlequities_expressorders_meo_v2_1_c.execution_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: GoodBye Packet Reason
+
 miax_pearlequities_expressorders_meo_v2_1_c.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -944,12 +998,15 @@ miax_pearlequities_expressorders_meo_v2_1_c.goodbye_reason.dissect = function(bu
   local value = miax_pearlequities_expressorders_meo_v2_1_c.goodbye_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number the server currently has for the client from
+-- the Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -970,12 +1027,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.highest_sequence_number.dissect = fu
   local value = miax_pearlequities_expressorders_meo_v2_1_c.highest_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Match price if the order had not been prevented
+
 miax_pearlequities_expressorders_meo_v2_1_c.last_price = {}
 
 -- Size: Last Price
@@ -1002,12 +1061,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.last_price.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.last_price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.last_price, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Size
+-- ***********************************************************************
+-- Last Size: Number of shares that would have matched if the
+
 miax_pearlequities_expressorders_meo_v2_1_c.last_size = {}
 
 -- Size: Last Size
@@ -1028,12 +1089,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.last_size.dissect = function(buffer,
   local value = miax_pearlequities_expressorders_meo_v2_1_c.last_size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.last_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.last_size, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.last_size, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Size of the order that is still open, includes size on
+
 miax_pearlequities_expressorders_meo_v2_1_c.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1054,12 +1117,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.leaves_qty.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.leaves_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Please refer to MIAX Pearl Equities Liquidity Indicator
+
 miax_pearlequities_expressorders_meo_v2_1_c.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1093,12 +1158,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.liquidity_indicator.dissect = functi
 
   local display = miax_pearlequities_expressorders_meo_v2_1_c.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_pearlequities_expressorders_meo_v2_1_c.login_status = {}
 
 -- Size: Login Status
@@ -1147,12 +1214,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.login_status.dissect = function(buff
   local value = miax_pearlequities_expressorders_meo_v2_1_c.login_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_pearlequities_expressorders_meo_v2_1_c.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1186,12 +1255,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.logout_reason.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.logout_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_pearlequities_expressorders_meo_v2_1_c.logout_text = {}
 
 -- Display: Logout Text
@@ -1205,12 +1276,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.logout_text.dissect = function(buffe
   local value = range:string()
   local display = miax_pearlequities_expressorders_meo_v2_1_c.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Round Lot size in shares
+
 miax_pearlequities_expressorders_meo_v2_1_c.lot_size = {}
 
 -- Size: Lot Size
@@ -1231,12 +1304,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.lot_size.dissect = function(buffer, 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.lot_size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.lot_size, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -1257,12 +1332,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_id.dissect = functio
   local value = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Status
+-- ***********************************************************************
+-- Matching Engine Status: Status response for the Mass Cancel Request from the Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_status = {}
 
 -- Size: Matching Engine Status
@@ -1317,12 +1394,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_status.dissect = fun
   local value = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_status, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Time
+-- ***********************************************************************
+-- Matching Engine Time: Time at which this message was generated by the Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_time = {}
 
 -- Size: Matching Engine Time
@@ -1343,12 +1422,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.matching_engine_time.dissect = funct
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Max Floor Qty
+-- ***********************************************************************
+-- Max Floor Qty: Number of shares of the order to display
+
 miax_pearlequities_expressorders_meo_v2_1_c.max_floor_qty = {}
 
 -- Size: Max Floor Qty
@@ -1369,12 +1450,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.max_floor_qty.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.max_floor_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.max_floor_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.max_floor_qty, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.max_floor_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Meo Version
+-- ***********************************************************************
+-- Meo Version: MEO interface version Eg: MEO1 0
+
 miax_pearlequities_expressorders_meo_v2_1_c.meo_version = {}
 
 -- Size: Meo Version
@@ -1392,12 +1475,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.meo_version.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.meo_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.meo_version, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.meo_version, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum fill quantity
+
 miax_pearlequities_expressorders_meo_v2_1_c.min_qty = {}
 
 -- Size: Min Qty
@@ -1418,12 +1503,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.min_qty.dissect = function(buffer, o
   local value = miax_pearlequities_expressorders_meo_v2_1_c.min_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.min_qty, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Modify Status
+
 miax_pearlequities_expressorders_meo_v2_1_c.modify_status = {}
 
 -- Size: Modify Status
@@ -1544,12 +1631,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_status.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.modify_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.modify_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_status, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Four character NSCC MPID of the Firm
+
 miax_pearlequities_expressorders_meo_v2_1_c.mpid = {}
 
 -- Size: Mpid
@@ -1567,12 +1656,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.mpid.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mpid, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Time
+-- ***********************************************************************
+-- Notification Time: Time at which this message was generated by the MEO interface
+
 miax_pearlequities_expressorders_meo_v2_1_c.notification_time = {}
 
 -- Size: Notification Time
@@ -1593,12 +1684,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.notification_time.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: 24 This is the number of Matching Engines in
+
 miax_pearlequities_expressorders_meo_v2_1_c.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -1619,12 +1712,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.number_of_matching_engines.dissect =
   local value = miax_pearlequities_expressorders_meo_v2_1_c.number_of_matching_engines.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format Eg:
+
 miax_pearlequities_expressorders_meo_v2_1_c.opening_time = {}
 
 -- Size: Opening Time
@@ -1642,12 +1737,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.opening_time.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Exchanged assigned unique order ID when order is accepted
+
 miax_pearlequities_expressorders_meo_v2_1_c.order_id = {}
 
 -- Size: Order Id
@@ -1668,12 +1765,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_id.dissect = function(buffer, 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.order_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Status
+
 miax_pearlequities_expressorders_meo_v2_1_c.order_status = {}
 
 -- Size: Order Status
@@ -1854,12 +1953,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_status.dissect = function(buff
   local value = miax_pearlequities_expressorders_meo_v2_1_c.order_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 miax_pearlequities_expressorders_meo_v2_1_c.order_type = {}
 
 -- Size: Order Type
@@ -1887,12 +1988,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_type.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.order_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Client Order Id
+-- ***********************************************************************
+-- Original Client Order Id: Target Client Order ID that is being modified
+
 miax_pearlequities_expressorders_meo_v2_1_c.original_client_order_id = {}
 
 -- Size: Original Client Order Id
@@ -1926,12 +2029,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.original_client_order_id.dissect = f
 
   local display = miax_pearlequities_expressorders_meo_v2_1_c.original_client_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.original_client_order_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Cancel Status
+-- ***********************************************************************
+-- Pending Cancel Status: Status for Pending Cancel Request
+
 miax_pearlequities_expressorders_meo_v2_1_c.pending_cancel_status = {}
 
 -- Size: Pending Cancel Status
@@ -1962,12 +2067,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.pending_cancel_status.dissect = func
   local value = miax_pearlequities_expressorders_meo_v2_1_c.pending_cancel_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.pending_cancel_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_cancel_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_cancel_status, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Modify Status
+-- ***********************************************************************
+-- Pending Modify Status: Modification request status
+
 miax_pearlequities_expressorders_meo_v2_1_c.pending_modify_status = {}
 
 -- Size: Pending Modify Status
@@ -1998,12 +2105,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.pending_modify_status.dissect = func
   local value = miax_pearlequities_expressorders_meo_v2_1_c.pending_modify_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.pending_modify_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_modify_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_modify_status, range, value, display)
 
   return offset + length, value
 end
 
--- Pending Reject Reason
+-- ***********************************************************************
+-- Pending Reject Reason: Pending replace reject reason
+
 miax_pearlequities_expressorders_meo_v2_1_c.pending_reject_reason = {}
 
 -- Size: Pending Reject Reason
@@ -2031,12 +2140,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.pending_reject_reason.dissect = func
   local value = miax_pearlequities_expressorders_meo_v2_1_c.pending_reject_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.pending_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_reject_reason, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.pending_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order
+
 miax_pearlequities_expressorders_meo_v2_1_c.price = {}
 
 -- Size: Price
@@ -2063,12 +2174,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.price.dissect = function(buffer, off
   local value = miax_pearlequities_expressorders_meo_v2_1_c.price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.price, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Sliding And Reprice Frequency
+
 miax_pearlequities_expressorders_meo_v2_1_c.price_sliding_and_reprice_frequency = {}
 
 -- Size: Price Sliding And Reprice Frequency
@@ -2097,12 +2210,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.price_sliding_and_reprice_frequency.
   local value = miax_pearlequities_expressorders_meo_v2_1_c.price_sliding_and_reprice_frequency.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.price_sliding_and_reprice_frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.price_sliding_and_reprice_frequency, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.price_sliding_and_reprice_frequency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Primary Market Code
+
 miax_pearlequities_expressorders_meo_v2_1_c.primary_market_code = {}
 
 -- Size: Primary Market Code
@@ -2143,12 +2258,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.primary_market_code.dissect = functi
   local value = miax_pearlequities_expressorders_meo_v2_1_c.primary_market_code.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.primary_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.primary_market_code, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.primary_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number for the Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2169,12 +2286,15 @@ miax_pearlequities_expressorders_meo_v2_1_c.requested_sequence_number.dissect = 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.requested_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the Matching Engine trading session the client would like
+-- to log into, or zero to log into the currently active trading session
+
 miax_pearlequities_expressorders_meo_v2_1_c.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -2195,12 +2315,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.requested_trading_session_id.dissect
   local value = miax_pearlequities_expressorders_meo_v2_1_c.requested_trading_session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2221,12 +2343,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_1.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -2247,12 +2371,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_10.dissect = function(buffe
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_10.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -2273,12 +2399,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_12.dissect = function(buffe
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_12.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 30
+-- ***********************************************************************
+-- Reserved 30: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_30 = {}
 
 -- Size: Reserved 30
@@ -2299,12 +2427,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_30.dissect = function(buffe
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_30.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_30.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_30, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_30, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -2325,12 +2455,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_32.dissect = function(buffe
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_32.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2351,12 +2483,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_8.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -2377,12 +2511,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserved_9.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.reserved_9.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scope
+
 miax_pearlequities_expressorders_meo_v2_1_c.scope = {}
 
 -- Size: Scope
@@ -2407,12 +2543,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.scope.dissect = function(buffer, off
   local value = miax_pearlequities_expressorders_meo_v2_1_c.scope.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.scope, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use
+
 miax_pearlequities_expressorders_meo_v2_1_c.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -2433,12 +2571,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.second_reserved_1.dissect = function
   local value = miax_pearlequities_expressorders_meo_v2_1_c.second_reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_1_c.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Secondary Order Id
+-- ***********************************************************************
+-- Secondary Order Id: Secondary Order ID used to publish the display
+
 miax_pearlequities_expressorders_meo_v2_1_c.secondary_order_id = {}
 
 -- Size: Secondary Order Id
@@ -2459,12 +2599,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.secondary_order_id.dissect = functio
   local value = miax_pearlequities_expressorders_meo_v2_1_c.secondary_order_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.secondary_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.secondary_order_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.secondary_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Protection Group
+-- ***********************************************************************
+-- Self Trade Protection Group: Customer specified protection group
+
 miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group = {}
 
 -- Size: Self Trade Protection Group
@@ -2500,12 +2642,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.dissect 
     display = "Self Trade Protection Group: No Value"
   end
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_group, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_group, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_pearlequities_expressorders_meo_v2_1_c.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2526,12 +2670,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.sequence_number.dissect = function(b
   local value = miax_pearlequities_expressorders_meo_v2_1_c.sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: ESesM sequenced message type
+
 miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2566,12 +2712,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message_type.dissect = fun
   local value = miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: MIAX Pearl Equities assigned ID for the current
+
 miax_pearlequities_expressorders_meo_v2_1_c.session_id = {}
 
 -- Size: Session Id
@@ -2592,12 +2740,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.session_id.dissect = function(buffer
   local value = miax_pearlequities_expressorders_meo_v2_1_c.session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of shares to buy/sell
+
 miax_pearlequities_expressorders_meo_v2_1_c.size = {}
 
 -- Size: Size
@@ -2618,12 +2768,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.size.dissect = function(buffer, offs
   local value = miax_pearlequities_expressorders_meo_v2_1_c.size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.size, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_pearlequities_expressorders_meo_v2_1_c.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2644,12 +2796,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.start_sequence_number.dissect = func
   local value = miax_pearlequities_expressorders_meo_v2_1_c.start_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol ID mapped to a given symbol
+
 miax_pearlequities_expressorders_meo_v2_1_c.symbol_id = {}
 
 -- Size: Symbol Id
@@ -2670,12 +2824,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.symbol_id.dissect = function(buffer,
   local value = miax_pearlequities_expressorders_meo_v2_1_c.symbol_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Status
+
 miax_pearlequities_expressorders_meo_v2_1_c.system_status = {}
 
 -- Size: System Status
@@ -2703,12 +2859,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.system_status.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.system_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Test Security Indicator
+
 miax_pearlequities_expressorders_meo_v2_1_c.test_security_indicator = {}
 
 -- Size: Test Security Indicator
@@ -2734,12 +2892,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.test_security_indicator.dissect = fu
   local value = miax_pearlequities_expressorders_meo_v2_1_c.test_security_indicator.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.test_security_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_security_indicator, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_security_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_pearlequities_expressorders_meo_v2_1_c.test_text = {}
 
 -- Display: Test Text
@@ -2753,12 +2913,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.test_text.dissect = function(buffer,
   local value = range:string()
   local display = miax_pearlequities_expressorders_meo_v2_1_c.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Ticker Symbol
+-- ***********************************************************************
+-- Ticker Symbol: Ticker symbol for the security in NASDAQ
+
 miax_pearlequities_expressorders_meo_v2_1_c.ticker_symbol = {}
 
 -- Size: Ticker Symbol
@@ -2776,12 +2938,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.ticker_symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.ticker_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.ticker_symbol, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.ticker_symbol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 miax_pearlequities_expressorders_meo_v2_1_c.time_in_force = {}
 
 -- Size: Time In Force
@@ -2807,12 +2971,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.time_in_force.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.time_in_force.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Exchange assigned unique Trade ID See notes
+
 miax_pearlequities_expressorders_meo_v2_1_c.trade_id = {}
 
 -- Size: Trade Id
@@ -2833,12 +2999,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.trade_id.dissect = function(buffer, 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.trade_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Status
+-- ***********************************************************************
+-- Trade Status: Possible values:
+
 miax_pearlequities_expressorders_meo_v2_1_c.trade_status = {}
 
 -- Size: Trade Status
@@ -2865,12 +3033,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.trade_status.dissect = function(buff
   local value = miax_pearlequities_expressorders_meo_v2_1_c.trade_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.trade_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trade_status, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trade_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Collar Dollar Value
+-- ***********************************************************************
+-- Trading Collar Dollar Value: Market Order Custom Dollar Value Trading Collar Protection
+
 miax_pearlequities_expressorders_meo_v2_1_c.trading_collar_dollar_value = {}
 
 -- Size: Trading Collar Dollar Value
@@ -2897,12 +3067,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.trading_collar_dollar_value.dissect 
   local value = miax_pearlequities_expressorders_meo_v2_1_c.trading_collar_dollar_value.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.trading_collar_dollar_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_collar_dollar_value, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_collar_dollar_value, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2923,12 +3095,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.trading_session_id.dissect = functio
   local value = miax_pearlequities_expressorders_meo_v2_1_c.trading_session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: ESesM unsequenced message type
+
 miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2962,12 +3136,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message_type.dissect = f
   local value = miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_pearlequities_expressorders_meo_v2_1_c.username = {}
 
 -- Size: Username
@@ -2985,12 +3161,14 @@ miax_pearlequities_expressorders_meo_v2_1_c.username.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = miax_pearlequities_expressorders_meo_v2_1_c.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.username, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Working Price
+-- ***********************************************************************
+-- Working Price: Current Working Price of the order
+
 miax_pearlequities_expressorders_meo_v2_1_c.working_price = {}
 
 -- Size: Working Price
@@ -3017,7 +3195,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.working_price.dissect = function(buf
   local value = miax_pearlequities_expressorders_meo_v2_1_c.working_price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.working_price, range, value, display)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.working_price, range, value, display)
 
   return offset + length, value
 end
@@ -3027,7 +3205,10 @@ end
 -- Dissect Miax PearlEquities ExpressOrders Meo 2.1.c
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_pearlequities_expressorders_meo_v2_1_c.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -3066,12 +3247,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.test_packet, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3080,7 +3261,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.test_packet.dissect = function(buffe
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The ESesM client sends a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_pearlequities_expressorders_meo_v2_1_c.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3097,7 +3281,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.client_heartbeat.dissect = function(
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The ESesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_pearlequities_expressorders_meo_v2_1_c.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3114,7 +3301,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.server_heartbeat.dissect = function(
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The ESesM server sends a Trading Session Update packet to inform the
+-- client that a new trading session is starting on the specified Matching Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.trading_session_update = {}
 
 -- Size: Trading Session Update
@@ -3144,12 +3334,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.trading_session_update.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_session_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.trading_session_update, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.trading_session_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.trading_session_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3158,7 +3348,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.trading_session_update.dissect = fun
   end
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_pearlequities_expressorders_meo_v2_1_c.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -3202,12 +3395,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3216,7 +3409,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.goodbye_packet.dissect = function(bu
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_pearlequities_expressorders_meo_v2_1_c.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -3260,12 +3456,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.logout_request, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3274,7 +3470,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.logout_request.dissect = function(bu
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The ESesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_pearlequities_expressorders_meo_v2_1_c.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -3304,12 +3503,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.retransmission_request, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3318,7 +3517,11 @@ miax_pearlequities_expressorders_meo_v2_1_c.retransmission_request.dissect = fun
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The ESesM server sends a Synchronization complete packet when it is
+-- done replaying all the old packets and is ready to start sending new packets from the Matching
+-- Engine
+
 miax_pearlequities_expressorders_meo_v2_1_c.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -3344,12 +3547,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3358,7 +3561,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.synchronization_complete.dissect = f
   end
 end
 
--- Login Matching Engine
+-- ***********************************************************************
+-- Login Matching Engine: The login status, trading session and highest sequence number of one
+-- matching engine, repeated once for each the login response counts
+
 miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine = {}
 
 -- Size: Login Matching Engine
@@ -3378,8 +3584,8 @@ miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine.fields = funct
 
   -- Implicit Login Matching Engine Index
   if login_matching_engine_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_matching_engine_index, login_matching_engine_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_matching_engine_index, login_matching_engine_index)
+    tree.set_generated(iteration)
   end
 
   -- Login Status: 1 Byte Ascii String Enum with 9 values
@@ -3398,12 +3604,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine.dissect = function(buffer, offset, packet, parent, login_matching_engine_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_matching_engine, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_matching_engine, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine.fields(buffer, offset, packet, parent, login_matching_engine_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3412,7 +3618,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.login_matching_engine.dissect = func
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The ESesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_pearlequities_expressorders_meo_v2_1_c.login_response = {}
 
 -- Calculate size of: Login Response
@@ -3452,12 +3661,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_response, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3466,7 +3675,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.login_response.dissect = function(bu
   end
 end
 
--- Requested Matching Engine
+-- ***********************************************************************
+-- Requested Matching Engine: The trading session and sequence number the client asks of one
+-- matching engine, repeated once for each the login request counts
+
 miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine = {}
 
 -- Size: Requested Matching Engine
@@ -3485,8 +3697,8 @@ miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine.fields = f
 
   -- Implicit Requested Matching Engine Index
   if requested_matching_engine_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_matching_engine_index, requested_matching_engine_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_matching_engine_index, requested_matching_engine_index)
+    tree.set_generated(iteration)
   end
 
   -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
@@ -3502,12 +3714,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine.dissect = function(buffer, offset, packet, parent, requested_matching_engine_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_matching_engine, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.requested_matching_engine, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine.fields(buffer, offset, packet, parent, requested_matching_engine_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3516,7 +3728,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.requested_matching_engine.dissect = 
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The ESesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_pearlequities_expressorders_meo_v2_1_c.login_request = {}
 
 -- Calculate size of: Login Request
@@ -3576,12 +3791,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.login_request, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3590,7 +3805,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.login_request.dissect = function(buf
   end
 end
 
--- Order Execution Instructions
+-- ***********************************************************************
+-- Order Execution Instructions: Order Exucution Instructions
+
 miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions = {}
 
 -- Size: Order Execution Instructions
@@ -3615,10 +3832,10 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.bits = function(range, value, packet, parent)
 
   -- Side: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.side, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.side, range, value)
 
   -- Unused 15: 15 Bit
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_15, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_15, range, value)
 end
 
 -- Dissect: Order Execution Instructions
@@ -3627,7 +3844,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.dissect
   local range = buffer(offset, size)
   local value = miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_execution_instructions, range, display)
+  local element = tree.add_le(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_execution_instructions, range, display)
 
   if show.structs then
     miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.bits(range, value, packet, element)
@@ -3636,7 +3853,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_execution_instructions.dissect
   return offset + size, value
 end
 
--- Execution Notification
+-- ***********************************************************************
+-- Execution Notification: This message format will be used to notify the firms of their order
+-- executions, trade corrections and cancellations
+
 miax_pearlequities_expressorders_meo_v2_1_c.execution_notification = {}
 
 -- Size: Execution Notification
@@ -3730,12 +3950,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.execution_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3744,7 +3964,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.execution_notification.dissect = fun
   end
 end
 
--- Reserve Order Replenishment Notification
+-- ***********************************************************************
+-- Reserve Order Replenishment Notification: This is the message format that will be used to notify
+-- firms of their Reserve order replenishment events
+
 miax_pearlequities_expressorders_meo_v2_1_c.reserve_order_replenishment_notification = {}
 
 -- Size: Reserve Order Replenishment Notification
@@ -3794,12 +4017,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.reserve_order_replenishment_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserve_order_replenishment_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.reserve_order_replenishment_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.reserve_order_replenishment_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.reserve_order_replenishment_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3808,7 +4031,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.reserve_order_replenishment_notifica
   end
 end
 
--- Matching Engine
+-- ***********************************************************************
+-- Matching Engine: Status response for the Mass Cancel Request from each Matching Engine, in
+-- sequential order
+
 miax_pearlequities_expressorders_meo_v2_1_c.matching_engine = {}
 
 -- Size: Matching Engine
@@ -3826,8 +4052,8 @@ miax_pearlequities_expressorders_meo_v2_1_c.matching_engine.fields = function(bu
 
   -- Implicit Matching Engine Index
   if matching_engine_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_index, matching_engine_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine_index, matching_engine_index)
+    tree.set_generated(iteration)
   end
 
   -- Matching Engine Status: Alphanumeric
@@ -3840,12 +4066,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.matching_engine.dissect = function(buffer, offset, packet, parent, matching_engine_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.matching_engine, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine.fields(buffer, offset, packet, parent, matching_engine_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.matching_engine.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3854,7 +4080,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.matching_engine.dissect = function(b
   end
 end
 
--- Mass Cancel Response
+-- ***********************************************************************
+-- Mass Cancel Response: This message format will be used to inform the Firm about the status of
+-- their previous Mass Cancel Request
+
 miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_response = {}
 
 -- Calculate size of: Mass Cancel Response
@@ -3918,12 +4147,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mass_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mass_cancel_response, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3932,7 +4161,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_response.dissect = funct
   end
 end
 
--- Mass Cancel Request
+-- ***********************************************************************
+-- Mass Cancel Request: Firms can use this message format to request the cancellation of all orders
+-- for an MPID
+
 miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_request = {}
 
 -- Size: Mass Cancel Request
@@ -3986,12 +4218,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mass_cancel_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.mass_cancel_request, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4000,7 +4232,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.mass_cancel_request.dissect = functi
   end
 end
 
--- Cancel Order Response
+-- ***********************************************************************
+-- Cancel Order Response: This message format provides response to an Order Cancel Request
+
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_response = {}
 
 -- Size: Cancel Order Response
@@ -4062,12 +4296,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_order_response, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4076,7 +4310,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_response.dissect = func
   end
 end
 
--- Cancel Order Request
+-- ***********************************************************************
+-- Cancel Order Request: Firms can use this format to send a cancel request for a resting order
+
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_request = {}
 
 -- Size: Cancel Order Request
@@ -4130,12 +4366,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_order_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_order_request, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4144,7 +4380,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.cancel_order_request.dissect = funct
   end
 end
 
--- Modify Order Response
+-- ***********************************************************************
+-- Modify Order Response: This message format provides acknowledgement for a Modify Order Request
+-- accepted by MIAX Pearl Equities
+
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_response = {}
 
 -- Size: Modify Order Response
@@ -4210,12 +4449,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_response, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4224,7 +4463,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_order_response.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Modify Order Instructions
+
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions = {}
 
 -- Size: Modify Order Instructions
@@ -4249,13 +4490,13 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.bits = function(range, value, packet, parent)
 
   -- Short Sale Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.short_sale_indicator, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.short_sale_indicator, range, value)
 
   -- Locate Required: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.locate_required, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.locate_required, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_5, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_5, range, value)
 end
 
 -- Dissect: Modify Order Instructions
@@ -4264,7 +4505,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.dissect = 
   local range = buffer(offset, size)
   local value = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_instructions, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_instructions, range, display)
 
   if show.structs then
     miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.bits(range, value, packet, element)
@@ -4273,7 +4514,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_order_instructions.dissect = 
   return offset + size, value
 end
 
--- Modify Order Request Message
+-- ***********************************************************************
+-- Modify Order Request Message: Firms can use this format to send a request to modify a resting
+-- order
+
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_request_message = {}
 
 -- Size: Modify Order Request Message
@@ -4347,12 +4591,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_request_message, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4361,7 +4605,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_order_request_message.dissect
   end
 end
 
--- New Order Response Message
+-- ***********************************************************************
+-- New Order Response Message: provides an acknowledgement for a New Order Request accepted by MIAX
+-- Pearl Equities
+
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_response_message = {}
 
 -- Size: New Order Response Message
@@ -4423,12 +4670,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_response_message, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.new_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.new_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4437,7 +4684,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.new_order_response_message.dissect =
   end
 end
 
--- Routing
+-- ***********************************************************************
+-- Routing: Routing Flags
+
 miax_pearlequities_expressorders_meo_v2_1_c.routing = {}
 
 -- Size: Routing
@@ -4462,10 +4711,10 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.routing.bits = function(range, value, packet, parent)
 
   -- Routing Instruction: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing_instruction, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing_instruction, range, value)
 
   -- Routing Strategy: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing_strategy, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing_strategy, range, value)
 end
 
 -- Dissect: Routing
@@ -4474,7 +4723,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.routing.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = miax_pearlequities_expressorders_meo_v2_1_c.routing.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.routing.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.routing, range, display)
 
   if show.structs then
     miax_pearlequities_expressorders_meo_v2_1_c.routing.bits(range, value, packet, element)
@@ -4483,7 +4732,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.routing.dissect = function(buffer, o
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Self Trade Protection
+
 miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection = {}
 
 -- Size: Self Trade Protection
@@ -4508,13 +4759,13 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.bits = function(range, value, packet, parent)
 
   -- Self Trade Protection Level: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_level, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_level, range, value)
 
   -- Self Trade Protection Instruction: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_instruction, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_instruction, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_2, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_2, range, value)
 end
 
 -- Dissect: Self Trade Protection
@@ -4523,7 +4774,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.dissect = func
   local range = buffer(offset, size)
   local value = miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection, range, display)
+  local element = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection, range, display)
 
   if show.structs then
     miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.bits(range, value, packet, element)
@@ -4532,7 +4783,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection.dissect = func
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- New Order Instructions
+
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions = {}
 
 -- Size: New Order Instructions
@@ -4577,34 +4830,34 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.bits = function(range, value, packet, parent)
 
   -- Side: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.side, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.side, range, value)
 
   -- Short Sale Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.short_sale_indicator, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.short_sale_indicator, range, value)
 
   -- Displayed: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.displayed, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.displayed, range, value)
 
   -- Post Only: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.post_only, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.post_only, range, value)
 
   -- Locate Required: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.locate_required, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.locate_required, range, value)
 
   -- Iso: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.iso, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.iso, range, value)
 
   -- Retail Order: 1 Bit Enum with 2 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.retail_order, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.retail_order, range, value)
 
   -- Attributable Order: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.attributable_order, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.attributable_order, range, value)
 
   -- Min Qty Exec Type: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.min_qty_exec_type, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.min_qty_exec_type, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_4, range, value)
+  tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unused_4, range, value)
 end
 
 -- Dissect: New Order Instructions
@@ -4613,7 +4866,7 @@ miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.dissect = fun
   local range = buffer(offset, size)
   local value = miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_instructions, range, display)
+  local element = tree.add_le(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_instructions, range, display)
 
   if show.structs then
     miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.bits(range, value, packet, element)
@@ -4622,7 +4875,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.new_order_instructions.dissect = fun
   return offset + size, value
 end
 
--- New Order Request Message
+-- ***********************************************************************
+-- New Order Request Message: Firms can use this format to send a single New Order Request
+
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_request_message = {}
 
 -- Size: New Order Request Message
@@ -4736,12 +4991,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_request_message, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.new_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.new_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4750,7 +5005,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.new_order_request_message.dissect = 
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -4777,7 +5034,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_message.dissect = functi
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4815,11 +5075,11 @@ miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_data_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4830,7 +5090,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.unsequenced_data_packet.dissect = fu
   end
 end
 
--- Order Price Update Notification
+-- ***********************************************************************
+-- Order Price Update Notification: This is the message format that will be used to notify firms
+-- about order reprices
+
 miax_pearlequities_expressorders_meo_v2_1_c.order_price_update_notification = {}
 
 -- Size: Order Price Update Notification
@@ -4876,12 +5139,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.order_price_update_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_price_update_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.order_price_update_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.order_price_update_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.order_price_update_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4890,7 +5153,11 @@ miax_pearlequities_expressorders_meo_v2_1_c.order_price_update_notification.diss
   end
 end
 
--- Cancel Reduce Size Order Notification
+-- ***********************************************************************
+-- Cancel Reduce Size Order Notification: This is the message format that will be used when Cancel
+-- Order Request is accepted by MIAX Pearl Equities or when unsolicited order cancels or order size
+-- reductions are to be notified to firms
+
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_reduce_size_order_notification = {}
 
 -- Size: Cancel Reduce Size Order Notification
@@ -4964,12 +5231,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.cancel_reduce_size_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_reduce_size_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.cancel_reduce_size_order_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.cancel_reduce_size_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.cancel_reduce_size_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4978,7 +5245,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.cancel_reduce_size_order_notificatio
   end
 end
 
--- Modify Order Notification
+-- ***********************************************************************
+-- Modify Order Notification: This message is published whenever a Modify Order Request is accepted
+-- by MIAX Pearl Equities
+
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_notification = {}
 
 -- Size: Modify Order Notification
@@ -5064,12 +5334,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.modify_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.modify_order_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.modify_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5078,7 +5348,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.modify_order_notification.dissect = 
   end
 end
 
--- New Order Notification
+-- ***********************************************************************
+-- New Order Notification: This message is published whenever New Order Request is accepted by MIAX
+-- Pearl Equities exchange
+
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_notification = {}
 
 -- Size: New Order Notification
@@ -5192,12 +5465,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.new_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.new_order_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.new_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.new_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5206,7 +5479,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.new_order_notification.dissect = fun
   end
 end
 
--- System State Notification
+-- ***********************************************************************
+-- System State Notification: This message is published whenever system state events take place
+
 miax_pearlequities_expressorders_meo_v2_1_c.system_state_notification = {}
 
 -- Size: System State Notification
@@ -5252,12 +5527,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.system_state_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.system_state_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.system_state_notification, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.system_state_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.system_state_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5266,7 +5541,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.system_state_notification.dissect = 
   end
 end
 
--- Symbol Update Message
+-- ***********************************************************************
+-- Symbol Update Message: used to disseminate all security symbols traded on MIAX Pearl Equities for
+-- the current session
+
 miax_pearlequities_expressorders_meo_v2_1_c.symbol_update_message = {}
 
 -- Size: Symbol Update Message
@@ -5344,12 +5622,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.symbol_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.symbol_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.symbol_update_message, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.symbol_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.symbol_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5358,7 +5636,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.symbol_update_message.dissect = func
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -5386,7 +5666,10 @@ miax_pearlequities_expressorders_meo_v2_1_c.sequenced_message.dissect = function
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The ESesM server uses Sequenced data packets to send all messages that
+-- must be recoverable by the client in case of a connection loss
+
 miax_pearlequities_expressorders_meo_v2_1_c.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -5430,11 +5713,11 @@ miax_pearlequities_expressorders_meo_v2_1_c.sequenced_data_packet.dissect = func
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_pearlequities_expressorders_meo_v2_1_c.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5445,7 +5728,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.sequenced_data_packet.dissect = func
   end
 end
 
--- Esesm Payload
+-- ***********************************************************************
+-- Esesm Payload: Branch
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_payload = {}
 
 -- Dispatch: Esesm Payload
@@ -5474,7 +5759,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_payload.dissect = function(buf
   return offset
 end
 
+-- ***********************************************************************
 -- Esesm Packet Header
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_header = {}
 
 -- Size: Esesm Packet Header
@@ -5504,12 +5791,12 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_packet_header, buffer(offset, 0))
     local index = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5518,7 +5805,9 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_packet_header.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Esesm Tcp Packet
+
 miax_pearlequities_expressorders_meo_v2_1_c.esesm_tcp_packet = {}
 
 -- Display: Esesm Tcp Packet
@@ -5551,16 +5840,16 @@ miax_pearlequities_expressorders_meo_v2_1_c.esesm_tcp_packet.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.esesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_expressorders_meo_v2_1_c.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_pearlequities_expressorders_meo_v2_1_c.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_pearlequities_expressorders_meo_v2_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_esesm_tcp_packet)
+    tree.set_len(parent, size_of_esesm_tcp_packet)
     local display = miax_pearlequities_expressorders_meo_v2_1_c.esesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5597,7 +5886,9 @@ local esesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: ESesM Packet
+
 miax_pearlequities_expressorders_meo_v2_1_c.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5656,7 +5947,7 @@ function omi_miax_pearlequities_expressorders_meo_v2_1_c.dissector(buffer, packe
   packet.cols.protocol = omi_miax_pearlequities_expressorders_meo_v2_1_c.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c, buffer(), omi_miax_pearlequities_expressorders_meo_v2_1_c.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_1_c, buffer(), omi_miax_pearlequities_expressorders_meo_v2_1_c.description, "("..buffer:len().." Bytes)")
   return miax_pearlequities_expressorders_meo_v2_1_c.packet.dissect(buffer, packet, protocol)
 end
 

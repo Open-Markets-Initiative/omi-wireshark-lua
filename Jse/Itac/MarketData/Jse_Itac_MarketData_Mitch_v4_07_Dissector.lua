@@ -264,6 +264,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -321,7 +335,9 @@ end
 -- Jse Itac MarketData Mitch 4.07 Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Whether the update revises or removes the price level.
+
 jse_itac_marketdata_mitch_v4_07.action = {}
 
 -- Size: Action
@@ -347,12 +363,14 @@ jse_itac_marketdata_mitch_v4_07.action.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.action.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.action, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Action Type
+-- ***********************************************************************
+-- Action Type: Whether the message reports a trade or the cancellation of one.
+
 jse_itac_marketdata_mitch_v4_07.action_type = {}
 
 -- Size: Action Type
@@ -378,12 +396,14 @@ jse_itac_marketdata_mitch_v4_07.action_type.dissect = function(buffer, offset, p
   local value = jse_itac_marketdata_mitch_v4_07.action_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.action_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: Identity of the firm that submitted the order.
+
 jse_itac_marketdata_mitch_v4_07.attribution = {}
 
 -- Size: Attribution
@@ -401,12 +421,14 @@ jse_itac_marketdata_mitch_v4_07.attribution.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.attribution, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Type of auction that produced the trade.
+
 jse_itac_marketdata_mitch_v4_07.auction_type = {}
 
 -- Size: Auction Type
@@ -447,12 +469,14 @@ jse_itac_marketdata_mitch_v4_07.auction_type.dissect = function(buffer, offset, 
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.auction_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Book Level
+-- ***********************************************************************
+-- Book Level: Whether the book being cleared is order by order or top of book.
+
 jse_itac_marketdata_mitch_v4_07.book_level = {}
 
 -- Size: Book Level
@@ -478,12 +502,14 @@ jse_itac_marketdata_mitch_v4_07.book_level.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.book_level.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.book_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.book_level, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.book_level, range, value, display)
 
   return offset + length, value
 end
 
--- Book Type
+-- ***********************************************************************
+-- Book Type: Order book the status applies to.
+
 jse_itac_marketdata_mitch_v4_07.book_type = {}
 
 -- Size: Book Type
@@ -512,12 +538,15 @@ jse_itac_marketdata_mitch_v4_07.book_type.dissect = function(buffer, offset, pac
   local value = jse_itac_marketdata_mitch_v4_07.book_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.book_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: Multiplier of the instrument. Zero if the instrument has no contract
+-- multiplier. Derivative market data groups only.
+
 jse_itac_marketdata_mitch_v4_07.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -544,12 +573,14 @@ jse_itac_marketdata_mitch_v4_07.contract_multiplier.dissect = function(buffer, o
   local value = jse_itac_marketdata_mitch_v4_07.contract_multiplier.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Corporate Action
+-- ***********************************************************************
+-- Corporate Action: Ex marker and annotation information associated with the instrument, if any.
+
 jse_itac_marketdata_mitch_v4_07.corporate_action = {}
 
 -- Size: Corporate Action
@@ -567,12 +598,14 @@ jse_itac_marketdata_mitch_v4_07.corporate_action.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.corporate_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.corporate_action, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.corporate_action, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to be resent.
+
 jse_itac_marketdata_mitch_v4_07.count = {}
 
 -- Size: Count
@@ -593,12 +626,15 @@ jse_itac_marketdata_mitch_v4_07.count.dissect = function(buffer, offset, packet,
   local value = jse_itac_marketdata_mitch_v4_07.count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.count, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Coupon
+-- ***********************************************************************
+-- Coupon: Rate of interest applied to the face value, as a percentage where 0.05 represents five
+-- percent. Zero if the instrument is not a fixed income instrument.
+
 jse_itac_marketdata_mitch_v4_07.coupon = {}
 
 -- Size: Coupon
@@ -625,12 +661,14 @@ jse_itac_marketdata_mitch_v4_07.coupon.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.coupon.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.coupon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.coupon, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.coupon, range, value, display)
 
   return offset + length, value
 end
 
--- Delta
+-- ***********************************************************************
+-- Delta: Delta value of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.delta = {}
 
 -- Size: Delta
@@ -657,12 +695,14 @@ jse_itac_marketdata_mitch_v4_07.delta.dissect = function(buffer, offset, packet,
   local value = jse_itac_marketdata_mitch_v4_07.delta.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.delta, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.delta, range, value, display)
 
   return offset + length, value
 end
 
--- Display Quantity
+-- ***********************************************************************
+-- Display Quantity: Displayed quantity of the order after the execution.
+
 jse_itac_marketdata_mitch_v4_07.display_quantity = {}
 
 -- Size: Display Quantity
@@ -683,12 +723,14 @@ jse_itac_marketdata_mitch_v4_07.display_quantity.dissect = function(buffer, offs
   local value = jse_itac_marketdata_mitch_v4_07.display_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.display_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.display_quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.display_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system event being signalled.
+
 jse_itac_marketdata_mitch_v4_07.event_code = {}
 
 -- Size: Event Code
@@ -714,12 +756,14 @@ jse_itac_marketdata_mitch_v4_07.event_code.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.event_code.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.event_code, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Quantity executed.
+
 jse_itac_marketdata_mitch_v4_07.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -740,12 +784,15 @@ jse_itac_marketdata_mitch_v4_07.executed_quantity.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.executed_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Style
+-- ***********************************************************************
+-- Exercise Style: Exercise style of an options instrument. Contains a space if the instrument is
+-- not an option. Derivative market data groups only.
+
 jse_itac_marketdata_mitch_v4_07.exercise_style = {}
 
 -- Size: Exercise Style
@@ -776,12 +823,15 @@ jse_itac_marketdata_mitch_v4_07.exercise_style.dissect = function(buffer, offset
   local value = jse_itac_marketdata_mitch_v4_07.exercise_style.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.exercise_style, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.exercise_style, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date the instrument expires or matures. Contains only spaces if the instrument
+-- is not a derivative or fixed income instrument.
+
 jse_itac_marketdata_mitch_v4_07.expiration_date = {}
 
 -- Size: Expiration Date
@@ -813,12 +863,14 @@ jse_itac_marketdata_mitch_v4_07.expiration_date.dissect = function(buffer, offse
     display = "Expiration Date: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- First Message
+-- ***********************************************************************
+-- First Message: Sequence number of the first message in the range to be retransmitted.
+
 jse_itac_marketdata_mitch_v4_07.first_message = {}
 
 -- Size: First Message
@@ -839,12 +891,14 @@ jse_itac_marketdata_mitch_v4_07.first_message.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.first_message.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.first_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.first_message, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.first_message, range, value, display)
 
   return offset + length, value
 end
 
--- Gamma
+-- ***********************************************************************
+-- Gamma: Gamma value of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.gamma = {}
 
 -- Size: Gamma
@@ -871,12 +925,14 @@ jse_itac_marketdata_mitch_v4_07.gamma.dissect = function(buffer, offset, packet,
   local value = jse_itac_marketdata_mitch_v4_07.gamma.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.gamma.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.gamma, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.gamma, range, value, display)
 
   return offset + length, value
 end
 
--- Headline
+-- ***********************************************************************
+-- Headline: Headline or subject of the announcement.
+
 jse_itac_marketdata_mitch_v4_07.headline = {}
 
 -- Size: Headline
@@ -894,12 +950,14 @@ jse_itac_marketdata_mitch_v4_07.headline.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.headline.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.headline, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.headline, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: High price of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.high_price = {}
 
 -- Size: High Price
@@ -926,12 +984,15 @@ jse_itac_marketdata_mitch_v4_07.high_price.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.high_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.high_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Direction of the imbalance, or that there are insufficient orders for the
+-- auction.
+
 jse_itac_marketdata_mitch_v4_07.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -956,12 +1017,14 @@ jse_itac_marketdata_mitch_v4_07.imbalance_direction.dissect = function(buffer, o
   local value = jse_itac_marketdata_mitch_v4_07.imbalance_direction.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Bid Price
+-- ***********************************************************************
+-- Indicative Bid Price: Indicative price of the quotes on the buy side for the request for quote.
+
 jse_itac_marketdata_mitch_v4_07.indicative_bid_price = {}
 
 -- Size: Indicative Bid Price
@@ -988,12 +1051,15 @@ jse_itac_marketdata_mitch_v4_07.indicative_bid_price.dissect = function(buffer, 
   local value = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_bid_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Offer Price
+-- ***********************************************************************
+-- Indicative Offer Price: Indicative price of the quotes on the sell side for the request for
+-- quote.
+
 jse_itac_marketdata_mitch_v4_07.indicative_offer_price = {}
 
 -- Size: Indicative Offer Price
@@ -1020,12 +1086,15 @@ jse_itac_marketdata_mitch_v4_07.indicative_offer_price.dissect = function(buffer
   local value = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_offer_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Instrument the request relates to. Contains only spaces if it does not relate to
+-- an instrument and the Segment field is populated.
+
 jse_itac_marketdata_mitch_v4_07.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1046,12 +1115,15 @@ jse_itac_marketdata_mitch_v4_07.instrument_id.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.instrument_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Sub Category
+-- ***********************************************************************
+-- Instrument Sub Category: Instrument sub category the instrument belongs to. Derivative market
+-- data groups only.
+
 jse_itac_marketdata_mitch_v4_07.instrument_sub_category = {}
 
 -- Size: Instrument Sub Category
@@ -1069,12 +1141,14 @@ jse_itac_marketdata_mitch_v4_07.instrument_sub_category.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.instrument_sub_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.instrument_sub_category, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.instrument_sub_category, range, value, display)
 
   return offset + length, value
 end
 
--- Instruments
+-- ***********************************************************************
+-- Instruments: Pipe separated list of the instruments the announcement was sent for.
+
 jse_itac_marketdata_mitch_v4_07.instruments = {}
 
 -- Size: Instruments
@@ -1092,12 +1166,14 @@ jse_itac_marketdata_mitch_v4_07.instruments.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.instruments, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.instruments, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: International Securities Identifying Number.
+
 jse_itac_marketdata_mitch_v4_07.isin = {}
 
 -- Size: Isin
@@ -1115,12 +1191,15 @@ jse_itac_marketdata_mitch_v4_07.isin.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.isin, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Date
+-- ***********************************************************************
+-- Issue Date: Date the instrument was issued. Contains all spaces if the instrument is not a fixed
+-- income instrument.
+
 jse_itac_marketdata_mitch_v4_07.issue_date = {}
 
 -- Size: Issue Date
@@ -1152,12 +1231,15 @@ jse_itac_marketdata_mitch_v4_07.issue_date.dissect = function(buffer, offset, pa
     display = "Issue Date: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.issue_date, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
--- Issuer
+-- ***********************************************************************
+-- Issuer: Issuer of the instrument. Contains all spaces if the instrument is not a fixed income
+-- instrument.
+
 jse_itac_marketdata_mitch_v4_07.issuer = {}
 
 -- Size: Issuer
@@ -1185,12 +1267,15 @@ jse_itac_marketdata_mitch_v4_07.issuer.dissect = function(buffer, offset, packet
     display = "Issuer: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.issuer, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.issuer, range, value, display)
 
   return offset + length, value
 end
 
--- Last Opt Px
+-- ***********************************************************************
+-- Last Opt Px: Converted price of the executed volatility of the options instrument. Blank for
+-- equity instruments.
+
 jse_itac_marketdata_mitch_v4_07.last_opt_px = {}
 
 -- Size: Last Opt Px
@@ -1217,12 +1302,15 @@ jse_itac_marketdata_mitch_v4_07.last_opt_px.dissect = function(buffer, offset, p
   local value = jse_itac_marketdata_mitch_v4_07.last_opt_px.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.last_opt_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.last_opt_px, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.last_opt_px, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 1 Symbol
+-- ***********************************************************************
+-- Leg 1 Symbol: Symbol of the leg 1 instrument. Contains only spaces if the instrument is not multi
+-- legged. Derivative market data groups only.
+
 jse_itac_marketdata_mitch_v4_07.leg_1_symbol = {}
 
 -- Size: Leg 1 Symbol
@@ -1250,12 +1338,15 @@ jse_itac_marketdata_mitch_v4_07.leg_1_symbol.dissect = function(buffer, offset, 
     display = "Leg 1 Symbol: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.leg_1_symbol, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.leg_1_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg 2 Symbol
+-- ***********************************************************************
+-- Leg 2 Symbol: Symbol of the leg 2 instrument. Contains only spaces if the instrument is not multi
+-- legged. Derivative market data groups only.
+
 jse_itac_marketdata_mitch_v4_07.leg_2_symbol = {}
 
 -- Size: Leg 2 Symbol
@@ -1283,12 +1374,14 @@ jse_itac_marketdata_mitch_v4_07.leg_2_symbol.dissect = function(buffer, offset, 
     display = "Leg 2 Symbol: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.leg_2_symbol, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.leg_2_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 jse_itac_marketdata_mitch_v4_07.length = {}
 
 -- Size: Length
@@ -1309,12 +1402,14 @@ jse_itac_marketdata_mitch_v4_07.length.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.length.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.length, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Low price of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.low_price = {}
 
 -- Size: Low Price
@@ -1341,12 +1436,14 @@ jse_itac_marketdata_mitch_v4_07.low_price.dissect = function(buffer, offset, pac
   local value = jse_itac_marketdata_mitch_v4_07.low_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.low_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the replay request relates to.
+
 jse_itac_marketdata_mitch_v4_07.market_data_group = {}
 
 -- Size: Market Data Group
@@ -1367,12 +1464,14 @@ jse_itac_marketdata_mitch_v4_07.market_data_group.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.market_data_group.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Market Order Quantity
+-- ***********************************************************************
+-- Market Order Quantity: Cumulative visible size of market orders.
+
 jse_itac_marketdata_mitch_v4_07.market_order_quantity = {}
 
 -- Size: Market Order Quantity
@@ -1393,12 +1492,14 @@ jse_itac_marketdata_mitch_v4_07.market_order_quantity.dissect = function(buffer,
   local value = jse_itac_marketdata_mitch_v4_07.market_order_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.market_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.market_order_quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.market_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that follow the header. Zero marks a heartbeat
+
 jse_itac_marketdata_mitch_v4_07.message_count = {}
 
 -- Size: Message Count
@@ -1419,12 +1520,14 @@ jse_itac_marketdata_mitch_v4_07.message_count.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.message_count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_count, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 jse_itac_marketdata_mitch_v4_07.message_length = {}
 
 -- Size: Message Length
@@ -1445,12 +1548,14 @@ jse_itac_marketdata_mitch_v4_07.message_length.dissect = function(buffer, offset
   local value = jse_itac_marketdata_mitch_v4_07.message_length.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_length, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 jse_itac_marketdata_mitch_v4_07.message_type = {}
 
 -- Size: Message Type
@@ -1559,12 +1664,14 @@ jse_itac_marketdata_mitch_v4_07.message_type.dissect = function(buffer, offset, 
   local value = jse_itac_marketdata_mitch_v4_07.message_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanosecond
+-- ***********************************************************************
+-- Nanosecond: Nanoseconds since the last Time message.
+
 jse_itac_marketdata_mitch_v4_07.nanosecond = {}
 
 -- Size: Nanosecond
@@ -1585,12 +1692,15 @@ jse_itac_marketdata_mitch_v4_07.nanosecond.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.nanosecond.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.nanosecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.nanosecond, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.nanosecond, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New session end time in local server time, formatted HH:MM:SS:sss. Contains only
+-- spaces when Session Change Reason is scheduled transition or unavailable.
+
 jse_itac_marketdata_mitch_v4_07.new_end_time = {}
 
 -- Size: New End Time
@@ -1611,12 +1721,14 @@ jse_itac_marketdata_mitch_v4_07.new_end_time.dissect = function(buffer, offset, 
   local value = jse_itac_marketdata_mitch_v4_07.new_end_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.new_end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- New Price
+-- ***********************************************************************
+-- New Price: New limit price of the order.
+
 jse_itac_marketdata_mitch_v4_07.new_price = {}
 
 -- Size: New Price
@@ -1643,12 +1755,14 @@ jse_itac_marketdata_mitch_v4_07.new_price.dissect = function(buffer, offset, pac
   local value = jse_itac_marketdata_mitch_v4_07.new_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.new_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.new_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.new_price, range, value, display)
 
   return offset + length, value
 end
 
--- New Quantity
+-- ***********************************************************************
+-- New Quantity: New displayed quantity of the order.
+
 jse_itac_marketdata_mitch_v4_07.new_quantity = {}
 
 -- Size: New Quantity
@@ -1669,12 +1783,15 @@ jse_itac_marketdata_mitch_v4_07.new_quantity.dissect = function(buffer, offset, 
   local value = jse_itac_marketdata_mitch_v4_07.new_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.new_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.new_quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.new_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Delta Exposure
+-- ***********************************************************************
+-- Notional Delta Exposure: Notional exposure updated by the delta of the option based on trade
+-- executions, carrying four implied decimal places rather than eight.
+
 jse_itac_marketdata_mitch_v4_07.notional_delta_exposure = {}
 
 -- Size: Notional Delta Exposure
@@ -1701,12 +1818,14 @@ jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.dissect = function(buffe
   local value = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.notional_delta_exposure, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.notional_delta_exposure, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Exposure
+-- ***********************************************************************
+-- Notional Exposure: Notional exposure, carrying four implied decimal places rather than eight.
+
 jse_itac_marketdata_mitch_v4_07.notional_exposure = {}
 
 -- Size: Notional Exposure
@@ -1733,12 +1852,14 @@ jse_itac_marketdata_mitch_v4_07.notional_exposure.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.notional_exposure.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.notional_exposure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.notional_exposure, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.notional_exposure, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Number of trades for this instrument.
+
 jse_itac_marketdata_mitch_v4_07.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -1759,12 +1880,15 @@ jse_itac_marketdata_mitch_v4_07.number_of_trades.dissect = function(buffer, offs
   local value = jse_itac_marketdata_mitch_v4_07.number_of_trades.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Off Book Rfq Trade Type
+-- ***********************************************************************
+-- Off Book Rfq Trade Type: Type of off book or request for quote trade. Contains only spaces for on
+-- book trades.
+
 jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type = {}
 
 -- Size: Off Book Rfq Trade Type
@@ -1792,12 +1916,14 @@ jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.dissect = function(buffe
     display = "Off Book Rfq Trade Type: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_rfq_trade_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_rfq_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Off Book Trade Type
+-- ***********************************************************************
+-- Off Book Trade Type: Type of off book trade.
+
 jse_itac_marketdata_mitch_v4_07.off_book_trade_type = {}
 
 -- Size: Off Book Trade Type
@@ -1839,12 +1965,14 @@ jse_itac_marketdata_mitch_v4_07.off_book_trade_type.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.off_book_trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_trade_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: How the opening or closing price was derived.
+
 jse_itac_marketdata_mitch_v4_07.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -1881,12 +2009,14 @@ jse_itac_marketdata_mitch_v4_07.open_close_indicator.dissect = function(buffer, 
   local value = jse_itac_marketdata_mitch_v4_07.open_close_indicator.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Open interest of the specified instrument.
+
 jse_itac_marketdata_mitch_v4_07.open_interest = {}
 
 -- Size: Open Interest
@@ -1913,12 +2043,15 @@ jse_itac_marketdata_mitch_v4_07.open_interest.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.open_interest.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.open_interest, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Whether the instrument is a call or a put. Contains a space if the instrument is not
+-- an option.
+
 jse_itac_marketdata_mitch_v4_07.option_type = {}
 
 -- Size: Option Type
@@ -1949,12 +2082,15 @@ jse_itac_marketdata_mitch_v4_07.option_type.dissect = function(buffer, offset, p
   local value = jse_itac_marketdata_mitch_v4_07.option_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.option_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Number of orders that will be transmitted. Zero if Status is not A, and ignored if
+-- Snapshot Type is not Order Book.
+
 jse_itac_marketdata_mitch_v4_07.order_count = {}
 
 -- Size: Order Count
@@ -1975,12 +2111,14 @@ jse_itac_marketdata_mitch_v4_07.order_count.dissect = function(buffer, offset, p
   local value = jse_itac_marketdata_mitch_v4_07.order_count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_count, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 jse_itac_marketdata_mitch_v4_07.order_id = {}
 
 -- Size: Order Id
@@ -2001,12 +2139,14 @@ jse_itac_marketdata_mitch_v4_07.order_id.dissect = function(buffer, offset, pack
   local value = jse_itac_marketdata_mitch_v4_07.order_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_id, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Quantity
+-- ***********************************************************************
+-- Paired Quantity: Quantity that will be matched at the indicative price.
+
 jse_itac_marketdata_mitch_v4_07.paired_quantity = {}
 
 -- Size: Paired Quantity
@@ -2027,12 +2167,14 @@ jse_itac_marketdata_mitch_v4_07.paired_quantity.dissect = function(buffer, offse
   local value = jse_itac_marketdata_mitch_v4_07.paired_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.paired_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.paired_quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.paired_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned to the CompID.
+
 jse_itac_marketdata_mitch_v4_07.password = {}
 
 -- Size: Password
@@ -2050,12 +2192,14 @@ jse_itac_marketdata_mitch_v4_07.password.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.password, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Close Price
+-- ***********************************************************************
+-- Previous Close Price: Previous close price of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.previous_close_price = {}
 
 -- Size: Previous Close Price
@@ -2082,12 +2226,14 @@ jse_itac_marketdata_mitch_v4_07.previous_close_price.dissect = function(buffer, 
   local value = jse_itac_marketdata_mitch_v4_07.previous_close_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.previous_close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.previous_close_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.previous_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 jse_itac_marketdata_mitch_v4_07.price = {}
 
 -- Size: Price
@@ -2114,12 +2260,14 @@ jse_itac_marketdata_mitch_v4_07.price.dissect = function(buffer, offset, packet,
   local value = jse_itac_marketdata_mitch_v4_07.price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Whether the execution should be included in trade statistics.
+
 jse_itac_marketdata_mitch_v4_07.printable = {}
 
 -- Size: Printable
@@ -2145,12 +2293,15 @@ jse_itac_marketdata_mitch_v4_07.printable.dissect = function(buffer, offset, pac
   local value = jse_itac_marketdata_mitch_v4_07.printable.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.printable, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Amendment Flag
+-- ***********************************************************************
+-- Pt Amendment Flag: Indicates the trade represented by the message has been amended. Carries AMND
+-- when set.
+
 jse_itac_marketdata_mitch_v4_07.pt_amendment_flag = {}
 
 -- Size: Pt Amendment Flag
@@ -2168,12 +2319,15 @@ jse_itac_marketdata_mitch_v4_07.pt_amendment_flag.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.pt_amendment_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.pt_amendment_flag, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.pt_amendment_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Pt Cancellation Flag
+-- ***********************************************************************
+-- Pt Cancellation Flag: Indicates the trade represented by the message has been cancelled. Carries
+-- CANC when set.
+
 jse_itac_marketdata_mitch_v4_07.pt_cancellation_flag = {}
 
 -- Size: Pt Cancellation Flag
@@ -2191,12 +2345,14 @@ jse_itac_marketdata_mitch_v4_07.pt_cancellation_flag.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.pt_cancellation_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.pt_cancellation_flag, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.pt_cancellation_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Displayed quantity of the order.
+
 jse_itac_marketdata_mitch_v4_07.quantity = {}
 
 -- Size: Quantity
@@ -2217,12 +2373,14 @@ jse_itac_marketdata_mitch_v4_07.quantity.dissect = function(buffer, offset, pack
   local value = jse_itac_marketdata_mitch_v4_07.quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.quantity, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reason code for the change in session. Contains only spaces if the reason is unknown.
+
 jse_itac_marketdata_mitch_v4_07.reason = {}
 
 -- Size: Reason
@@ -2240,12 +2398,15 @@ jse_itac_marketdata_mitch_v4_07.reason.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reason, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Recover From Time
+-- ***********************************************************************
+-- Recover From Time: Sending time of the last processed trade in local server time for Trades, or
+-- the last received announcement for News. Ignored for any other snapshot type.
+
 jse_itac_marketdata_mitch_v4_07.recover_from_time = {}
 
 -- Size: Recover From Time
@@ -2266,12 +2427,15 @@ jse_itac_marketdata_mitch_v4_07.recover_from_time.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.recover_from_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.recover_from_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.recover_from_time, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.recover_from_time, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: Optional identifier used by the client to track requests sent on the recovery
+-- channel.
+
 jse_itac_marketdata_mitch_v4_07.request_id = {}
 
 -- Size: Request Id
@@ -2292,12 +2456,14 @@ jse_itac_marketdata_mitch_v4_07.request_id.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.request_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.request_id, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserve Field
+-- ***********************************************************************
+-- Reserve Field: Reserved for future use.
+
 jse_itac_marketdata_mitch_v4_07.reserve_field = {}
 
 -- Size: Reserve Field
@@ -2318,12 +2484,14 @@ jse_itac_marketdata_mitch_v4_07.reserve_field.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.reserve_field.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.reserve_field.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserve_field, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserve_field, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 jse_itac_marketdata_mitch_v4_07.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2344,12 +2512,14 @@ jse_itac_marketdata_mitch_v4_07.reserved_2.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.reserved_2.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved field.
+
 jse_itac_marketdata_mitch_v4_07.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2370,12 +2540,14 @@ jse_itac_marketdata_mitch_v4_07.reserved_4.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.reserved_4.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 jse_itac_marketdata_mitch_v4_07.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2396,12 +2568,14 @@ jse_itac_marketdata_mitch_v4_07.reserved_8.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.reserved_8.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved A
+-- ***********************************************************************
+-- Reserved A: Reserved field.
+
 jse_itac_marketdata_mitch_v4_07.reserved_a = {}
 
 -- Size: Reserved A
@@ -2422,12 +2596,14 @@ jse_itac_marketdata_mitch_v4_07.reserved_a.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.reserved_a.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_a.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_a, range, range:raw(), display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_a, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved B
+-- ***********************************************************************
+-- Reserved B: Reserved field.
+
 jse_itac_marketdata_mitch_v4_07.reserved_b = {}
 
 -- Size: Reserved B
@@ -2448,12 +2624,14 @@ jse_itac_marketdata_mitch_v4_07.reserved_b.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.reserved_b.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_b.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_b, range, range:raw(), display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_b, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rfq Id
+-- ***********************************************************************
+-- Rfq Id: Unique identifier assigned to each request for quote in the system.
+
 jse_itac_marketdata_mitch_v4_07.rfq_id = {}
 
 -- Size: Rfq Id
@@ -2471,12 +2649,14 @@ jse_itac_marketdata_mitch_v4_07.rfq_id.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.rfq_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.rfq_id, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.rfq_id, range, value, display)
 
   return offset + length, value
 end
 
--- Rho
+-- ***********************************************************************
+-- Rho: Rho value of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.rho = {}
 
 -- Size: Rho
@@ -2503,12 +2683,14 @@ jse_itac_marketdata_mitch_v4_07.rho.dissect = function(buffer, offset, packet, p
   local value = jse_itac_marketdata_mitch_v4_07.rho.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.rho.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.rho, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.rho, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since midnight, in local server time rather than Utc.
+
 jse_itac_marketdata_mitch_v4_07.seconds = {}
 
 -- Size: Seconds
@@ -2523,8 +2705,8 @@ jse_itac_marketdata_mitch_v4_07.seconds.current = nil
 -- Generated: Seconds
 jse_itac_marketdata_mitch_v4_07.seconds.generated = function(value, range, packet, parent)
   local display = jse_itac_marketdata_mitch_v4_07.seconds.display(value)
-  local seconds = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.seconds, range, value, display)
-  seconds:set_generated()
+  local seconds = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.seconds, range, value, display)
+  tree.set_generated(seconds)
 end
 
 -- Display: Seconds
@@ -2539,12 +2721,14 @@ jse_itac_marketdata_mitch_v4_07.seconds.dissect = function(buffer, offset, packe
   local value = jse_itac_marketdata_mitch_v4_07.seconds.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.seconds, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the request relates to. Contains only spaces if it does not relate to a segment.
+
 jse_itac_marketdata_mitch_v4_07.segment = {}
 
 -- Size: Segment
@@ -2572,12 +2756,14 @@ jse_itac_marketdata_mitch_v4_07.segment.dissect = function(buffer, offset, packe
     display = "Segment: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.segment, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number the snapshot should be synchronised with.
+
 jse_itac_marketdata_mitch_v4_07.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2598,12 +2784,14 @@ jse_itac_marketdata_mitch_v4_07.sequence_number.dissect = function(buffer, offse
   local value = jse_itac_marketdata_mitch_v4_07.sequence_number.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Why the session changed.
+
 jse_itac_marketdata_mitch_v4_07.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -2634,12 +2822,15 @@ jse_itac_marketdata_mitch_v4_07.session_change_reason.dissect = function(buffer,
   local value = jse_itac_marketdata_mitch_v4_07.session_change_reason.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Method
+-- ***********************************************************************
+-- Settlement Method: Settlement method of the underlying contract. Contains only spaces if the
+-- instrument has no settlement method. Derivative market data groups only.
+
 jse_itac_marketdata_mitch_v4_07.settlement_method = {}
 
 -- Size: Settlement Method
@@ -2670,12 +2861,14 @@ jse_itac_marketdata_mitch_v4_07.settlement_method.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.settlement_method.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.settlement_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.settlement_method, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.settlement_method, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Whether the order is a buy or a sell.
+
 jse_itac_marketdata_mitch_v4_07.side = {}
 
 -- Size: Side
@@ -2701,12 +2894,14 @@ jse_itac_marketdata_mitch_v4_07.side.dissect = function(buffer, offset, packet, 
   local value = jse_itac_marketdata_mitch_v4_07.side.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.side, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Snapshot Type
+-- ***********************************************************************
+-- Snapshot Type: Type of snapshot being requested.
+
 jse_itac_marketdata_mitch_v4_07.snapshot_type = {}
 
 -- Size: Snapshot Type
@@ -2737,12 +2932,15 @@ jse_itac_marketdata_mitch_v4_07.snapshot_type.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.snapshot_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.snapshot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Splits
+-- ***********************************************************************
+-- Splits: Cumulative visible orders at the best price, including all market orders during auctions.
+-- Zero on a delete action.
+
 jse_itac_marketdata_mitch_v4_07.splits = {}
 
 -- Size: Splits
@@ -2763,12 +2961,14 @@ jse_itac_marketdata_mitch_v4_07.splits.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.splits.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.splits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.splits, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.splits, range, value, display)
 
   return offset + length, value
 end
 
--- Statistic Type
+-- ***********************************************************************
+-- Statistic Type: Whether the price is an opening or a closing price.
+
 jse_itac_marketdata_mitch_v4_07.statistic_type = {}
 
 -- Size: Statistic Type
@@ -2794,12 +2994,14 @@ jse_itac_marketdata_mitch_v4_07.statistic_type.dissect = function(buffer, offset
   local value = jse_itac_marketdata_mitch_v4_07.statistic_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.statistic_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.statistic_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.statistic_type, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Status of the login request.
+
 jse_itac_marketdata_mitch_v4_07.status = {}
 
 -- Size: Status
@@ -2820,12 +3022,14 @@ jse_itac_marketdata_mitch_v4_07.status.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.status, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price of an option. Zero if the instrument is not an option.
+
 jse_itac_marketdata_mitch_v4_07.strike_price = {}
 
 -- Size: Strike Price
@@ -2852,12 +3056,14 @@ jse_itac_marketdata_mitch_v4_07.strike_price.dissect = function(buffer, offset, 
   local value = jse_itac_marketdata_mitch_v4_07.strike_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.strike_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Book
+-- ***********************************************************************
+-- Sub Book: Order book to be cleared.
+
 jse_itac_marketdata_mitch_v4_07.sub_book = {}
 
 -- Size: Sub Book
@@ -2886,12 +3092,14 @@ jse_itac_marketdata_mitch_v4_07.sub_book.dissect = function(buffer, offset, pack
   local value = jse_itac_marketdata_mitch_v4_07.sub_book.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sub_book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.symbol = {}
 
 -- Size: Symbol
@@ -2909,12 +3117,14 @@ jse_itac_marketdata_mitch_v4_07.symbol.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Status
+-- ***********************************************************************
+-- Symbol Status: Status of the instrument. Contains a space when the instrument is active.
+
 jse_itac_marketdata_mitch_v4_07.symbol_status = {}
 
 -- Size: Symbol Status
@@ -2948,12 +3158,14 @@ jse_itac_marketdata_mitch_v4_07.symbol_status.dissect = function(buffer, offset,
   local value = jse_itac_marketdata_mitch_v4_07.symbol_status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Text of the announcement.
+
 jse_itac_marketdata_mitch_v4_07.text = {}
 
 -- Size: Text
@@ -2971,12 +3183,14 @@ jse_itac_marketdata_mitch_v4_07.text.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.text, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Price
+-- ***********************************************************************
+-- Theoretical Price: Theoretical price of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.theoretical_price = {}
 
 -- Size: Theoretical Price
@@ -3003,12 +3217,14 @@ jse_itac_marketdata_mitch_v4_07.theoretical_price.dissect = function(buffer, off
   local value = jse_itac_marketdata_mitch_v4_07.theoretical_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.theoretical_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.theoretical_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.theoretical_price, range, value, display)
 
   return offset + length, value
 end
 
--- Theta
+-- ***********************************************************************
+-- Theta: Theta value of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.theta = {}
 
 -- Size: Theta
@@ -3035,12 +3251,15 @@ jse_itac_marketdata_mitch_v4_07.theta.dissect = function(buffer, offset, packet,
   local value = jse_itac_marketdata_mitch_v4_07.theta.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.theta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.theta, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.theta, range, value, display)
 
   return offset + length, value
 end
 
--- Tidm
+-- ***********************************************************************
+-- Tidm: Tradable Instrument Display Mnemonic. The revision history records that this field is
+-- reclassified as reserved at release 7.8.
+
 jse_itac_marketdata_mitch_v4_07.tidm = {}
 
 -- Size: Tidm
@@ -3058,12 +3277,14 @@ jse_itac_marketdata_mitch_v4_07.tidm.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.tidm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.tidm, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.tidm, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Time the announcement was published, in local server time rather than Utc.
+
 jse_itac_marketdata_mitch_v4_07.time = {}
 
 -- Size: Time
@@ -3084,12 +3305,14 @@ jse_itac_marketdata_mitch_v4_07.time.dissect = function(buffer, offset, packet, 
   local value = jse_itac_marketdata_mitch_v4_07.time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.time, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Date the off book trade was agreed between the firms.
+
 jse_itac_marketdata_mitch_v4_07.trade_date = {}
 
 -- Size: Trade Date
@@ -3121,12 +3344,14 @@ jse_itac_marketdata_mitch_v4_07.trade_date.dissect = function(buffer, offset, pa
     display = "Trade Date: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_date, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 jse_itac_marketdata_mitch_v4_07.trade_id = {}
 
 -- Size: Trade Id
@@ -3147,12 +3372,15 @@ jse_itac_marketdata_mitch_v4_07.trade_id.dissect = function(buffer, offset, pack
   local value = jse_itac_marketdata_mitch_v4_07.trade_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_id, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Sub Type
+-- ***********************************************************************
+-- Trade Sub Type: Type of request for quote trade. Applicable only when Sub Book is negotiated
+-- trades.
+
 jse_itac_marketdata_mitch_v4_07.trade_sub_type = {}
 
 -- Size: Trade Sub Type
@@ -3177,12 +3405,14 @@ jse_itac_marketdata_mitch_v4_07.trade_sub_type.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.trade_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_sub_type, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Time
+-- ***********************************************************************
+-- Trade Time: Time the off book trade was agreed between the firms, in local server time.
+
 jse_itac_marketdata_mitch_v4_07.trade_time = {}
 
 -- Size: Trade Time
@@ -3203,12 +3433,15 @@ jse_itac_marketdata_mitch_v4_07.trade_time.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.trade_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_time, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Indicated only when the message is sent as a book level complete and the Snapshot
+-- Type is Order Book or Statistics.
+
 jse_itac_marketdata_mitch_v4_07.trading_status = {}
 
 -- Size: Trading Status
@@ -3251,12 +3484,14 @@ jse_itac_marketdata_mitch_v4_07.trading_status.dissect = function(buffer, offset
   local value = jse_itac_marketdata_mitch_v4_07.trading_status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trading_status, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of the instrument, carrying four implied decimal places rather than eight.
+
 jse_itac_marketdata_mitch_v4_07.turnover = {}
 
 -- Size: Turnover
@@ -3283,12 +3518,15 @@ jse_itac_marketdata_mitch_v4_07.turnover.dissect = function(buffer, offset, pack
   local value = jse_itac_marketdata_mitch_v4_07.turnover.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.turnover, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Symbol of the underlying instrument. Contains only spaces if the instrument is not a
+-- derivative.
+
 jse_itac_marketdata_mitch_v4_07.underlying = {}
 
 -- Size: Underlying
@@ -3316,12 +3554,15 @@ jse_itac_marketdata_mitch_v4_07.underlying.dissect = function(buffer, offset, pa
     display = "Underlying: No Value"
   end
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.underlying, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Reference Price
+-- ***********************************************************************
+-- Underlying Reference Price: Underlying reference price related to the converted value calculated
+-- upon an options instrument trade execution. Blank for equity instruments.
+
 jse_itac_marketdata_mitch_v4_07.underlying_reference_price = {}
 
 -- Size: Underlying Reference Price
@@ -3348,12 +3589,14 @@ jse_itac_marketdata_mitch_v4_07.underlying_reference_price.dissect = function(bu
   local value = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.underlying_reference_price, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.underlying_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Underlyings
+-- ***********************************************************************
+-- Underlyings: Pipe separated list of the symbols of the underlyings the announcement relates to.
+
 jse_itac_marketdata_mitch_v4_07.underlyings = {}
 
 -- Size: Underlyings
@@ -3371,12 +3614,14 @@ jse_itac_marketdata_mitch_v4_07.underlyings.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.underlyings.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.underlyings, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.underlyings, range, value, display)
 
   return offset + length, value
 end
 
--- Urgency
+-- ***********************************************************************
+-- Urgency: Priority of the announcement.
+
 jse_itac_marketdata_mitch_v4_07.urgency = {}
 
 -- Size: Urgency
@@ -3403,12 +3648,14 @@ jse_itac_marketdata_mitch_v4_07.urgency.dissect = function(buffer, offset, packe
   local value = jse_itac_marketdata_mitch_v4_07.urgency.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.urgency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.urgency, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.urgency, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 jse_itac_marketdata_mitch_v4_07.username = {}
 
 -- Size: Username
@@ -3426,12 +3673,14 @@ jse_itac_marketdata_mitch_v4_07.username.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.username, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Vega
+-- ***********************************************************************
+-- Vega: Vega value of the options trade.
+
 jse_itac_marketdata_mitch_v4_07.vega = {}
 
 -- Size: Vega
@@ -3458,12 +3707,15 @@ jse_itac_marketdata_mitch_v4_07.vega.dissect = function(buffer, offset, packet, 
   local value = jse_itac_marketdata_mitch_v4_07.vega.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.vega.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.vega, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.vega, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Of Execution
+-- ***********************************************************************
+-- Venue Of Execution: Identification of the venue where the trade was executed, derived from the
+-- instrument level parameter Security Exchange.
+
 jse_itac_marketdata_mitch_v4_07.venue_of_execution = {}
 
 -- Size: Venue Of Execution
@@ -3481,12 +3733,15 @@ jse_itac_marketdata_mitch_v4_07.venue_of_execution.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.venue_of_execution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.venue_of_execution, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
 end
 
--- Volatility
+-- ***********************************************************************
+-- Volatility: Converted volatility of the executed price of the options instrument. Blank for
+-- equity instruments.
+
 jse_itac_marketdata_mitch_v4_07.volatility = {}
 
 -- Size: Volatility
@@ -3513,12 +3768,14 @@ jse_itac_marketdata_mitch_v4_07.volatility.dissect = function(buffer, offset, pa
   local value = jse_itac_marketdata_mitch_v4_07.volatility.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.volatility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.volatility, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.volatility, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Volume of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.volume = {}
 
 -- Size: Volume
@@ -3539,12 +3796,14 @@ jse_itac_marketdata_mitch_v4_07.volume.dissect = function(buffer, offset, packet
   local value = jse_itac_marketdata_mitch_v4_07.volume.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.volume, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price of the instrument.
+
 jse_itac_marketdata_mitch_v4_07.vwap = {}
 
 -- Size: Vwap
@@ -3571,12 +3830,14 @@ jse_itac_marketdata_mitch_v4_07.vwap.dissect = function(buffer, offset, packet, 
   local value = jse_itac_marketdata_mitch_v4_07.vwap.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.vwap, range, value, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 jse_itac_marketdata_mitch_v4_07.timestamp = {}
 
 -- Translate: Timestamp
@@ -3620,12 +3881,12 @@ jse_itac_marketdata_mitch_v4_07.timestamp.composite = function(buffer, offset, s
   local nanosecond = range:le_uint()
   local value = jse_itac_marketdata_mitch_v4_07.timestamp.translate(nanosecond, stored_seconds)
   local display = jse_itac_marketdata_mitch_v4_07.timestamp.display(nanosecond, stored_seconds, packet)
-  parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.timestamp, range, value, display)
 
   jse_itac_marketdata_mitch_v4_07.seconds.generated(stored_seconds, range, packet, parent)
 
   display = jse_itac_marketdata_mitch_v4_07.nanosecond.display(nanosecond)
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.nanosecond, range, nanosecond, display)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.nanosecond, range, nanosecond, display)
 
   return offset + length, value
 end
@@ -3648,7 +3909,9 @@ end
 -- Dissect Jse Itac MarketData Mitch 4.07
 -----------------------------------------------------------------------
 
--- Indicative Quote Info Message
+-- ***********************************************************************
+-- Indicative Quote Info Message: Disseminates the indicative bid and offer of a request for quote.
+
 jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message = {}
 
 -- Size: Indicative Quote Info Message
@@ -3690,12 +3953,12 @@ end
 jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_quote_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_quote_info_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3704,7 +3967,11 @@ jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message.dissect = function
   end
 end
 
--- Sub Book Flags
+-- ***********************************************************************
+-- Sub Book Flags: Order books a message relates to, as a bitmask. The document labels this field
+-- Sub Book, the same label it gives the single valued order book code on the trade and statistics
+-- messages; the two are different encodings. Bit 0 is the rightmost bit of the byte.
+
 jse_itac_marketdata_mitch_v4_07.sub_book_flags = {}
 
 -- Size: Sub Book Flags
@@ -3745,22 +4012,22 @@ end
 jse_itac_marketdata_mitch_v4_07.sub_book_flags.bits = function(range, value, packet, parent)
 
   -- Regular: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.regular, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.regular, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.off_book, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.off_book, range, value)
 
   -- Unused 3: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_3, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_3, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
 
   -- Negotiated Trades: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.negotiated_trades, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.negotiated_trades, range, value)
 
   -- Fx Auction: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.fx_auction, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.fx_auction, range, value)
 end
 
 -- Dissect: Sub Book Flags
@@ -3769,7 +4036,7 @@ jse_itac_marketdata_mitch_v4_07.sub_book_flags.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.sub_book_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sub_book_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.sub_book_flags.bits(range, value, packet, element)
@@ -3778,7 +4045,10 @@ jse_itac_marketdata_mitch_v4_07.sub_book_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Disseminates the best price on one side of an instrument for recipients that
+-- do not maintain an order by order book.
+
 jse_itac_marketdata_mitch_v4_07.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -3848,12 +4118,12 @@ end
 jse_itac_marketdata_mitch_v4_07.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.top_of_book_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3862,7 +4132,9 @@ jse_itac_marketdata_mitch_v4_07.top_of_book_message.dissect = function(buffer, o
   end
 end
 
--- News Message
+-- ***********************************************************************
+-- News Message: Carries an exchange announcement and the instruments it relates to.
+
 jse_itac_marketdata_mitch_v4_07.news_message = {}
 
 -- Size: News Message
@@ -3912,12 +4184,12 @@ end
 jse_itac_marketdata_mitch_v4_07.news_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.news_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.news_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.news_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.news_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3926,7 +4198,11 @@ jse_itac_marketdata_mitch_v4_07.news_message.dissect = function(buffer, offset, 
   end
 end
 
--- Extended Statistics Message
+-- ***********************************************************************
+-- Extended Statistics Message: Disseminates the intraday statistics of an instrument. Values that
+-- are not set or have been withdrawn are negative, except Volume and Number of Trades which are
+-- zero.
+
 jse_itac_marketdata_mitch_v4_07.extended_statistics_message = {}
 
 -- Size: Extended Statistics Message
@@ -4032,12 +4308,12 @@ end
 jse_itac_marketdata_mitch_v4_07.extended_statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.extended_statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.extended_statistics_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.extended_statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.extended_statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4046,7 +4322,9 @@ jse_itac_marketdata_mitch_v4_07.extended_statistics_message.dissect = function(b
   end
 end
 
--- Statistics Message
+-- ***********************************************************************
+-- Statistics Message: Disseminates the opening or closing price of an instrument.
+
 jse_itac_marketdata_mitch_v4_07.statistics_message = {}
 
 -- Size: Statistics Message
@@ -4108,12 +4386,12 @@ end
 jse_itac_marketdata_mitch_v4_07.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.statistics_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4122,7 +4400,10 @@ jse_itac_marketdata_mitch_v4_07.statistics_message.dissect = function(buffer, of
   end
 end
 
--- Auction Info Message
+-- ***********************************************************************
+-- Auction Info Message: Disseminates the indicative price and paired quantity of an instrument in
+-- an auction call.
+
 jse_itac_marketdata_mitch_v4_07.auction_info_message = {}
 
 -- Size: Auction Info Message
@@ -4192,12 +4473,12 @@ end
 jse_itac_marketdata_mitch_v4_07.auction_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.auction_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.auction_info_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.auction_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.auction_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4206,7 +4487,9 @@ jse_itac_marketdata_mitch_v4_07.auction_info_message.dissect = function(buffer, 
   end
 end
 
--- Recovery Trade Flags
+-- ***********************************************************************
+-- Recovery Trade Flags: Trade level flags carried on the Recovery Trade message.
+
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags = {}
 
 -- Size: Recovery Trade Flags
@@ -4235,13 +4518,13 @@ end
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Condition Flag: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_condition_flag, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_condition_flag, range, value)
 
   -- Crossed Order: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.crossed_order, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.crossed_order, range, value)
 
   -- Unused 6: 6 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_6, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_6, range, value)
 end
 
 -- Dissect: Recovery Trade Flags
@@ -4250,7 +4533,7 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.bits(range, value, packet, element)
@@ -4259,7 +4542,10 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Recovery Trade Message
+-- ***********************************************************************
+-- Recovery Trade Message: Sent on the recovery channel in place of the individual trade messages,
+-- carrying every trade shape in one layout.
+
 jse_itac_marketdata_mitch_v4_07.recovery_trade_message = {}
 
 -- Size: Recovery Trade Message
@@ -4369,12 +4655,12 @@ end
 jse_itac_marketdata_mitch_v4_07.recovery_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.recovery_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.recovery_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4383,7 +4669,10 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_message.dissect = function(buffer
   end
 end
 
--- Off Book Trade Message
+-- ***********************************************************************
+-- Off Book Trade Message: Sent for a trade agreed away from the order book and reported to the
+-- exchange.
+
 jse_itac_marketdata_mitch_v4_07.off_book_trade_message = {}
 
 -- Size: Off Book Trade Message
@@ -4469,12 +4758,12 @@ end
 jse_itac_marketdata_mitch_v4_07.off_book_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_trade_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.off_book_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.off_book_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4483,7 +4772,9 @@ jse_itac_marketdata_mitch_v4_07.off_book_trade_message.dissect = function(buffer
   end
 end
 
--- Auction Trade Message
+-- ***********************************************************************
+-- Auction Trade Message: Sent for a trade that results from an auction uncrossing.
+
 jse_itac_marketdata_mitch_v4_07.auction_trade_message = {}
 
 -- Size: Auction Trade Message
@@ -4569,12 +4860,12 @@ end
 jse_itac_marketdata_mitch_v4_07.auction_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.auction_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.auction_trade_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.auction_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.auction_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4583,7 +4874,9 @@ jse_itac_marketdata_mitch_v4_07.auction_trade_message.dissect = function(buffer,
   end
 end
 
--- Trade Flags
+-- ***********************************************************************
+-- Trade Flags: Trade level flags carried on the Trade message.
+
 jse_itac_marketdata_mitch_v4_07.trade_flags = {}
 
 -- Size: Trade Flags
@@ -4616,16 +4909,16 @@ end
 jse_itac_marketdata_mitch_v4_07.trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Condition Flag: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_condition_flag, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_condition_flag, range, value)
 
   -- Crossed Order Trade: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.crossed_order_trade, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.crossed_order_trade, range, value)
 
   -- Fx Auction Trade: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.fx_auction_trade, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.fx_auction_trade, range, value)
 
   -- Unused 5: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_5, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_5, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -4634,7 +4927,7 @@ jse_itac_marketdata_mitch_v4_07.trade_flags.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.trade_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.trade_flags.bits(range, value, packet, element)
@@ -4643,7 +4936,10 @@ jse_itac_marketdata_mitch_v4_07.trade_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent for a trade that does not result from an order resting on a displayed order
+-- book.
+
 jse_itac_marketdata_mitch_v4_07.trade_message = {}
 
 -- Size: Trade Message
@@ -4737,12 +5033,12 @@ end
 jse_itac_marketdata_mitch_v4_07.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.trade_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4751,7 +5047,10 @@ jse_itac_marketdata_mitch_v4_07.trade_message.dissect = function(buffer, offset,
   end
 end
 
--- Order Executed With Price Size Message
+-- ***********************************************************************
+-- Order Executed With Price Size Message: Sent when an order on the book executes at a price other
+-- than its display price, or when the execution is not printable.
+
 jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message = {}
 
 -- Size: Order Executed With Price Size Message
@@ -4817,12 +5116,12 @@ end
 jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_with_price_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_with_price_size_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4831,7 +5130,10 @@ jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message.dissect =
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent when an order on the book executes in full or in part at its display
+-- price.
+
 jse_itac_marketdata_mitch_v4_07.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -4885,12 +5187,12 @@ end
 jse_itac_marketdata_mitch_v4_07.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4899,7 +5201,10 @@ jse_itac_marketdata_mitch_v4_07.order_executed_message.dissect = function(buffer
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct the recipient to discard every order held for an
+-- instrument on the named book.
+
 jse_itac_marketdata_mitch_v4_07.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -4937,12 +5242,12 @@ end
 jse_itac_marketdata_mitch_v4_07.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_book_clear_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4951,7 +5256,9 @@ jse_itac_marketdata_mitch_v4_07.order_book_clear_message.dissect = function(buff
   end
 end
 
--- Order Modified Flags
+-- ***********************************************************************
+-- Order Modified Flags: Whether the modified order retained its priority.
+
 jse_itac_marketdata_mitch_v4_07.order_modified_flags = {}
 
 -- Size: Order Modified Flags
@@ -4976,10 +5283,10 @@ end
 jse_itac_marketdata_mitch_v4_07.order_modified_flags.bits = function(range, value, packet, parent)
 
   -- Priority Flag: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.priority_flag, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.priority_flag, range, value)
 
   -- Unused 7: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
 end
 
 -- Dissect: Order Modified Flags
@@ -4988,7 +5295,7 @@ jse_itac_marketdata_mitch_v4_07.order_modified_flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.order_modified_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_modified_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.order_modified_flags.bits(range, value, packet, element)
@@ -4997,7 +5304,9 @@ jse_itac_marketdata_mitch_v4_07.order_modified_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Order Modified Message
+-- ***********************************************************************
+-- Order Modified Message: Sent when the quantity or price of an order on the book changes.
+
 jse_itac_marketdata_mitch_v4_07.order_modified_message = {}
 
 -- Size: Order Modified Message
@@ -5039,12 +5348,12 @@ end
 jse_itac_marketdata_mitch_v4_07.order_modified_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.order_modified_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.order_modified_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5053,7 +5362,9 @@ jse_itac_marketdata_mitch_v4_07.order_modified_message.dissect = function(buffer
   end
 end
 
--- Order Deleted Message
+-- ***********************************************************************
+-- Order Deleted Message: Sent when an order is removed from the order book.
+
 jse_itac_marketdata_mitch_v4_07.order_deleted_message = {}
 
 -- Size: Order Deleted Message
@@ -5083,12 +5394,12 @@ end
 jse_itac_marketdata_mitch_v4_07.order_deleted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_deleted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.order_deleted_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.order_deleted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.order_deleted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5097,7 +5408,9 @@ jse_itac_marketdata_mitch_v4_07.order_deleted_message.dissect = function(buffer,
   end
 end
 
--- Add Attributed Order Flags
+-- ***********************************************************************
+-- Add Attributed Order Flags: Order level flags carried on the Add Attributed Order message.
+
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags = {}
 
 -- Size: Add Attributed Order Flags
@@ -5126,16 +5439,16 @@ end
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.bits = function(range, value, packet, parent)
 
   -- Regular: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.regular, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.regular, range, value)
 
   -- Unused 4: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
 
   -- Unused 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
 end
 
 -- Dissect: Add Attributed Order Flags
@@ -5144,7 +5457,7 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.dissect = function(bu
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_attributed_order_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.add_attributed_order_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.bits(range, value, packet, element)
@@ -5153,7 +5466,10 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.dissect = function(bu
   return offset + size, value
 end
 
--- Add Attributed Order Message
+-- ***********************************************************************
+-- Add Attributed Order Message: Sent when an order carrying the identity of the submitting firm is
+-- added to the order book.
+
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_message = {}
 
 -- Size: Add Attributed Order Message
@@ -5207,12 +5523,12 @@ end
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_attributed_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.add_attributed_order_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.add_attributed_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.add_attributed_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5221,7 +5537,9 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_message.dissect = function(
   end
 end
 
--- Add Order Flags
+-- ***********************************************************************
+-- Add Order Flags: Order level flags carried on the Add Order message.
+
 jse_itac_marketdata_mitch_v4_07.add_order_flags = {}
 
 -- Size: Add Order Flags
@@ -5250,16 +5568,16 @@ end
 jse_itac_marketdata_mitch_v4_07.add_order_flags.bits = function(range, value, packet, parent)
 
   -- Unused 4: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
 
   -- Market Order: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.market_order, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.market_order, range, value)
 
   -- Bulletin Board: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
 
   -- Unused 2: 2 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
 end
 
 -- Dissect: Add Order Flags
@@ -5268,7 +5586,7 @@ jse_itac_marketdata_mitch_v4_07.add_order_flags.dissect = function(buffer, offse
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.add_order_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.add_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_order_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.add_order_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.add_order_flags.bits(range, value, packet, element)
@@ -5277,7 +5595,9 @@ jse_itac_marketdata_mitch_v4_07.add_order_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: Sent when an order is added to the order book.
+
 jse_itac_marketdata_mitch_v4_07.add_order_message = {}
 
 -- Size: Add Order Message
@@ -5347,12 +5667,12 @@ end
 jse_itac_marketdata_mitch_v4_07.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.add_order_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5361,7 +5681,9 @@ jse_itac_marketdata_mitch_v4_07.add_order_message.dissect = function(buffer, off
   end
 end
 
--- Symbol Status Flags
+-- ***********************************************************************
+-- Symbol Status Flags: Reserved for future use.
+
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags = {}
 
 -- Size: Symbol Status Flags
@@ -5384,7 +5706,7 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.bits = function(range, value, packet, parent)
 
   -- Unused 8: 8 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_8, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_8, range, value)
 end
 
 -- Dissect: Symbol Status Flags
@@ -5393,7 +5715,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.symbol_status_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_status_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.symbol_status_flags.bits(range, value, packet, element)
@@ -5402,7 +5724,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Symbol Status Message
+-- ***********************************************************************
+-- Symbol Status Message: Disseminates a change in the trading status of an instrument.
+
 jse_itac_marketdata_mitch_v4_07.symbol_status_message = {}
 
 -- Size: Symbol Status Message
@@ -5472,12 +5796,12 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.symbol_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.symbol_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5486,7 +5810,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_message.dissect = function(buffer,
   end
 end
 
--- Symbol Directory Flags
+-- ***********************************************************************
+-- Symbol Directory Flags: Instrument level flags carried on the Symbol Directory message.
+
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags = {}
 
 -- Size: Symbol Directory Flags
@@ -5511,10 +5837,10 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.bits = function(range, value, packet, parent)
 
   -- Inverse Order Book: 1 Bit
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.inverse_order_book, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.inverse_order_book, range, value)
 
   -- Unused 7: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
+  tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
 end
 
 -- Dissect: Symbol Directory Flags
@@ -5523,7 +5849,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.dissect = function(buffer
   local range = buffer(offset, size)
   local value = jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_flags, range, display)
+  local element = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_flags, range, display)
 
   if show.structs then
     jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.bits(range, value, packet, element)
@@ -5532,7 +5858,11 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- Symbol Directory Message
+-- ***********************************************************************
+-- Symbol Directory Message: Disseminates the reference data of each instrument carried on the feed.
+-- The six fields from Leg 1 Symbol onward are published only on the derivative market data groups;
+-- on the equity market data groups the message ends after Corporate Action.
+
 jse_itac_marketdata_mitch_v4_07.symbol_directory_message = {}
 
 -- Calculate size of: Symbol Directory Message
@@ -5765,12 +6095,12 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.symbol_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.symbol_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5779,7 +6109,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_message.dissect = function(buff
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to signal the start and end of the trading day.
+
 jse_itac_marketdata_mitch_v4_07.system_event_message = {}
 
 -- Size: System Event Message
@@ -5809,12 +6141,12 @@ end
 jse_itac_marketdata_mitch_v4_07.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.system_event_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5823,7 +6155,10 @@ jse_itac_marketdata_mitch_v4_07.system_event_message.dissect = function(buffer, 
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: Sent for every second in which at least one application message is generated. All
+-- subsequent messages carry a nanosecond offset from this time.
+
 jse_itac_marketdata_mitch_v4_07.time_message = {}
 
 -- Size: Time Message
@@ -5856,12 +6191,12 @@ end
 jse_itac_marketdata_mitch_v4_07.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.time_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5870,7 +6205,9 @@ jse_itac_marketdata_mitch_v4_07.time_message.dissect = function(buffer, offset, 
   end
 end
 
--- Snapshot Complete Message
+-- ***********************************************************************
+-- Snapshot Complete Message: Sent by the server to mark the end of a snapshot.
+
 jse_itac_marketdata_mitch_v4_07.snapshot_complete_message = {}
 
 -- Size: Snapshot Complete Message
@@ -5928,12 +6265,12 @@ end
 jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_complete_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5942,7 +6279,9 @@ jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.dissect = function(buf
   end
 end
 
--- Snapshot Response Message
+-- ***********************************************************************
+-- Snapshot Response Message: Sent by the server in response to a Snapshot Request.
+
 jse_itac_marketdata_mitch_v4_07.snapshot_response_message = {}
 
 -- Size: Snapshot Response Message
@@ -5984,12 +6323,12 @@ end
 jse_itac_marketdata_mitch_v4_07.snapshot_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.snapshot_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5998,7 +6337,9 @@ jse_itac_marketdata_mitch_v4_07.snapshot_response_message.dissect = function(buf
   end
 end
 
--- Replay Response Message
+-- ***********************************************************************
+-- Replay Response Message: Sent by the server in response to a Replay Request.
+
 jse_itac_marketdata_mitch_v4_07.replay_response_message = {}
 
 -- Size: Replay Response Message
@@ -6036,12 +6377,12 @@ end
 jse_itac_marketdata_mitch_v4_07.replay_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.replay_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.replay_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.replay_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.replay_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6050,7 +6391,9 @@ jse_itac_marketdata_mitch_v4_07.replay_response_message.dissect = function(buffe
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Sent by the server in response to a Login Request.
+
 jse_itac_marketdata_mitch_v4_07.login_response_message = {}
 
 -- Size: Login Response Message
@@ -6076,12 +6419,12 @@ end
 jse_itac_marketdata_mitch_v4_07.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.login_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6090,7 +6433,10 @@ jse_itac_marketdata_mitch_v4_07.login_response_message.dissect = function(buffer
   end
 end
 
--- Logout Request Message
+-- ***********************************************************************
+-- Logout Request Message: Sent by the client to log out of the market data gateway. Carries no
+-- fields beyond the message header.
+
 jse_itac_marketdata_mitch_v4_07.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -6107,7 +6453,10 @@ jse_itac_marketdata_mitch_v4_07.logout_request_message.dissect = function(buffer
   return offset
 end
 
--- Snapshot Request Message
+-- ***********************************************************************
+-- Snapshot Request Message: Sent by the client on the recovery channel to request a snapshot of
+-- current state.
+
 jse_itac_marketdata_mitch_v4_07.snapshot_request_message = {}
 
 -- Size: Snapshot Request Message
@@ -6173,12 +6522,12 @@ end
 jse_itac_marketdata_mitch_v4_07.snapshot_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.snapshot_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6187,7 +6536,10 @@ jse_itac_marketdata_mitch_v4_07.snapshot_request_message.dissect = function(buff
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: Sent by the client on the replay channel to request retransmission of a
+-- range of messages.
+
 jse_itac_marketdata_mitch_v4_07.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -6221,12 +6573,12 @@ end
 jse_itac_marketdata_mitch_v4_07.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.replay_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6235,7 +6587,9 @@ jse_itac_marketdata_mitch_v4_07.replay_request_message.dissect = function(buffer
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Sent by the client to log in to the market data gateway.
+
 jse_itac_marketdata_mitch_v4_07.login_request_message = {}
 
 -- Size: Login Request Message
@@ -6265,12 +6619,12 @@ end
 jse_itac_marketdata_mitch_v4_07.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.login_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6279,7 +6633,9 @@ jse_itac_marketdata_mitch_v4_07.login_request_message.dissect = function(buffer,
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 jse_itac_marketdata_mitch_v4_07.payload = {}
 
 -- Dissect: Payload
@@ -6404,7 +6760,9 @@ jse_itac_marketdata_mitch_v4_07.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Jse Mitch Udp Message Header
+
 jse_itac_marketdata_mitch_v4_07.message_header = {}
 
 -- Size: Message Header
@@ -6434,12 +6792,12 @@ end
 jse_itac_marketdata_mitch_v4_07.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message_header, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6448,7 +6806,9 @@ jse_itac_marketdata_mitch_v4_07.message_header.dissect = function(buffer, offset
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Jse Mitch Udp Message
+
 jse_itac_marketdata_mitch_v4_07.message = {}
 
 -- Display: Message
@@ -6462,8 +6822,8 @@ jse_itac_marketdata_mitch_v4_07.message.fields = function(buffer, offset, packet
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -6487,16 +6847,16 @@ jse_itac_marketdata_mitch_v4_07.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(jse_itac_marketdata_mitch_v4_07.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = jse_itac_marketdata_mitch_v4_07.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6512,7 +6872,9 @@ jse_itac_marketdata_mitch_v4_07.message.dissect = function(buffer, offset, packe
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Jse Mitch Udp Unit Header
+
 jse_itac_marketdata_mitch_v4_07.unit_header = {}
 
 -- Size: Unit Header
@@ -6550,12 +6912,12 @@ end
 jse_itac_marketdata_mitch_v4_07.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unit_header, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = jse_itac_marketdata_mitch_v4_07.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6564,7 +6926,9 @@ jse_itac_marketdata_mitch_v4_07.unit_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Jse Mitch Udp Packet
+
 jse_itac_marketdata_mitch_v4_07.packet = {}
 
 -- Verify required size of Udp packet
@@ -6646,7 +7010,7 @@ function omi_jse_itac_marketdata_mitch_v4_07.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_jse_itac_marketdata_mitch_v4_07.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jse_itac_marketdata_mitch_v4_07, buffer(), omi_jse_itac_marketdata_mitch_v4_07.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07, buffer(), omi_jse_itac_marketdata_mitch_v4_07.description, "("..buffer:len().." Bytes)")
   return jse_itac_marketdata_mitch_v4_07.packet.dissect(buffer, packet, protocol)
 end
 

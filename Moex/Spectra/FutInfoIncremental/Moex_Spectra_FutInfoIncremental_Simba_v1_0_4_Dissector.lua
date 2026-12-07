@@ -121,10 +121,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Moex Spectra FutInfoIncremental Simba 1.0.4 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Block Length
+
 moex_spectra_futinfoincremental_simba_v1_0_4.block_length = {}
 
 -- Size: Block Length
@@ -145,12 +161,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.block_length.dissect = function(buf
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.block_length.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Trading Session Id Int 32 Null Optional
+-- ***********************************************************************
+-- Exchange Trading Session Id Int 32 Null Optional: ExchangeTradingSessionID
+
 moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_int_32_null_optional = {}
 
 -- Size: Exchange Trading Session Id Int 32 Null Optional
@@ -176,12 +194,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_int_32_
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_int_32_null_optional.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_int_32_null_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.exchange_trading_session_id_int_32_null_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.exchange_trading_session_id_int_32_null_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Trading Session Id Optional
+-- ***********************************************************************
+-- Exchange Trading Session Id Optional: ExchangeTradingSessionID
+
 moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_optional = {}
 
 -- Size: Exchange Trading Session Id Optional
@@ -207,12 +227,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_optiona
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_optional.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.exchange_trading_session_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.exchange_trading_session_id_optional, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.exchange_trading_session_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Limit Px
+
 moex_spectra_futinfoincremental_simba_v1_0_4.high_limit_px = {}
 
 -- Size: High Limit Px
@@ -249,12 +271,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.high_limit_px.dissect = function(bu
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.high_limit_px.translate(raw)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.high_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.high_limit_px, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.high_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin On Buy
+
 moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_buy = {}
 
 -- Size: Initial Margin On Buy
@@ -291,12 +315,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_buy.dissect = fun
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_buy.translate(raw)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_buy.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_on_buy, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_on_buy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin On Sell
+
 moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_sell = {}
 
 -- Size: Initial Margin On Sell
@@ -333,12 +359,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_sell.dissect = fu
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_sell.translate(raw)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_on_sell.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_on_sell, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_on_sell, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Margin Syntetic
+
 moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_syntetic = {}
 
 -- Size: Initial Margin Syntetic
@@ -375,12 +403,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_syntetic.dissect = f
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_syntetic.translate(raw)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.initial_margin_syntetic.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_syntetic, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.initial_margin_syntetic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Limit Px
+
 moex_spectra_futinfoincremental_simba_v1_0_4.low_limit_px = {}
 
 -- Size: Low Limit Px
@@ -417,12 +447,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.low_limit_px.dissect = function(buf
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.low_limit_px.translate(raw)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.low_limit_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.low_limit_px, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.low_limit_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Segment Id
+
 moex_spectra_futinfoincremental_simba_v1_0_4.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -457,12 +489,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.market_segment_id.dissect = functio
 
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 moex_spectra_futinfoincremental_simba_v1_0_4.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -483,12 +517,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.msg_seq_num.dissect = function(buff
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.msg_seq_num.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Size
+
 moex_spectra_futinfoincremental_simba_v1_0_4.msg_size = {}
 
 -- Size: Msg Size
@@ -509,12 +545,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.msg_size.dissect = function(buffer,
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.msg_size.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_size, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Seq No
+
 moex_spectra_futinfoincremental_simba_v1_0_4.new_seq_no = {}
 
 -- Size: New Seq No
@@ -535,12 +573,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.new_seq_no.dissect = function(buffe
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.new_seq_no.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message schema identifier
+
 moex_spectra_futinfoincremental_simba_v1_0_4.schema_id = {}
 
 -- Size: Schema Id
@@ -565,12 +605,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.schema_id.dissect = function(buffer
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.schema_id.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 moex_spectra_futinfoincremental_simba_v1_0_4.security_id = {}
 
 -- Size: Security Id
@@ -591,12 +633,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.security_id.dissect = function(buff
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.security_id.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Trading Status
+
 moex_spectra_futinfoincremental_simba_v1_0_4.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -625,12 +669,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.security_trading_status.dissect = f
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.security_trading_status.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.sending_time = {}
 
 -- Size: Sending Time
@@ -651,12 +697,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.sending_time.dissect = function(buf
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 moex_spectra_futinfoincremental_simba_v1_0_4.symbol = {}
 
 -- Size: Symbol
@@ -690,12 +738,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.symbol.dissect = function(buffer, o
 
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.symbol, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message template identifier
+
 moex_spectra_futinfoincremental_simba_v1_0_4.template_id = {}
 
 -- Size: Template Id
@@ -734,12 +784,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.template_id.dissect = function(buff
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.template_id.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Close Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_close_time = {}
 
 -- Size: Trad Ses Close Time
@@ -768,7 +820,7 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_close_time.dissect = funct
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Close Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -783,12 +835,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_close_time.dissect = funct
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Event
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_event = {}
 
 -- Size: Trad Ses Event
@@ -815,12 +869,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_event.dissect = function(b
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_event.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_event, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Interm Clearing End Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_end_time = {}
 
 -- Size: Trad Ses Interm Clearing End Time
@@ -846,12 +902,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_end_time.d
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_end_time.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_end_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_interm_clearing_end_time, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_interm_clearing_end_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Interm Clearing Start Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_start_time = {}
 
 -- Size: Trad Ses Interm Clearing Start Time
@@ -877,12 +935,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_start_time
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_start_time.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_interm_clearing_start_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_interm_clearing_start_time, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_interm_clearing_start_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trad Ses Open Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_open_time = {}
 
 -- Size: Trad Ses Open Time
@@ -911,7 +971,7 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_open_time.dissect = functi
   local second = civil % 100
 
   if month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Open Time: " .. tostring(packed))
     return offset + length, packed
   end
@@ -926,12 +986,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_open_time.dissect = functi
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = millis * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, packed
 end
 
+-- ***********************************************************************
 -- Trad Ses Status
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -959,12 +1021,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_status.dissect = function(
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_status.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -991,12 +1055,14 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_id.dissect = functi
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_id.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 moex_spectra_futinfoincremental_simba_v1_0_4.transact_time = {}
 
 -- Size: Transact Time
@@ -1017,19 +1083,21 @@ moex_spectra_futinfoincremental_simba_v1_0_4.transact_time.dissect = function(bu
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message schema version
+
 moex_spectra_futinfoincremental_simba_v1_0_4.version = {}
 
 -- Size: Version
@@ -1054,7 +1122,7 @@ moex_spectra_futinfoincremental_simba_v1_0_4.version.dissect = function(buffer, 
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.version.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.version, range, value, display)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1064,7 +1132,9 @@ end
 -- Dissect Moex Spectra FutInfoIncremental Simba 1.0.4
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Trading Session Status Message
+
 moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_status_message = {}
 
 -- Size: Trading Session Status Message
@@ -1122,12 +1192,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trading_session_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.trading_session_status_message, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1136,7 +1206,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.trading_session_status_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Security Status Message
+
 moex_spectra_futinfoincremental_simba_v1_0_4.security_status_message = {}
 
 -- Size: Security Status Message
@@ -1190,12 +1262,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.security_status_message, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1204,7 +1276,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.security_status_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Sequence Reset Message
+
 moex_spectra_futinfoincremental_simba_v1_0_4.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -1230,12 +1304,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.sequence_reset_message, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1244,7 +1318,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.sequence_reset_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 moex_spectra_futinfoincremental_simba_v1_0_4.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1261,7 +1337,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.heartbeat_message.dissect = functio
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 moex_spectra_futinfoincremental_simba_v1_0_4.payload = {}
 
 -- Dispatch: Payload
@@ -1282,7 +1360,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.payload.dissect = function(buffer, 
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Root block length, message template id, message schema id and schema version
+
 moex_spectra_futinfoincremental_simba_v1_0_4.sbe_header = {}
 
 -- Size: Sbe Header
@@ -1320,12 +1400,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.sbe_header, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1334,7 +1414,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.sbe_header.dissect = function(buffe
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Moex Simba Market Data Message
+
 moex_spectra_futinfoincremental_simba_v1_0_4.message = {}
 
 -- Calculate size of: Message
@@ -1376,12 +1458,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.message, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1390,7 +1472,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.message.dissect = function(buffer, 
   end
 end
 
--- Incremental Packet Header
+-- ***********************************************************************
+-- Incremental Packet Header: MarketDataDummyMessage
+
 moex_spectra_futinfoincremental_simba_v1_0_4.incremental_packet_header = {}
 
 -- Size: Incremental Packet Header
@@ -1420,12 +1504,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.incremental_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.incremental_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.incremental_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1434,7 +1518,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.incremental_packet_header.dissect =
   end
 end
 
--- Msg Flags
+-- ***********************************************************************
+-- Msg Flags: MsgFlagsSet bit set
+
 moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags = {}
 
 -- Size: Msg Flags
@@ -1475,22 +1561,22 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.bits = function(range, value, packet, parent)
 
   -- Last Fragment: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.last_fragment, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.last_fragment, range, value)
 
   -- Start Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.start_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.start_of_snapshot, range, value)
 
   -- End Of Snapshot: 1 Bit
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.end_of_snapshot, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.end_of_snapshot, range, value)
 
   -- Incremental Packet: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.incremental_packet, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.incremental_packet, range, value)
 
   -- Poss Dup Flag: 1 Bit Enum with 2 values
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.poss_dup_flag, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.poss_dup_flag, range, value)
 
   -- Reserved 6 To 16: 11 Bit
-  parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.reserved_6_to_16, range, value)
+  tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.reserved_6_to_16, range, value)
 end
 
 -- Dissect: Msg Flags
@@ -1499,7 +1585,7 @@ moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.dissect = function(buffer
   local range = buffer(offset, size)
   local value = moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.parse(range)
   local display = moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.msg_flags, range, display)
 
   if show.structs then
     moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.bits(range, value, packet, element)
@@ -1508,7 +1594,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.msg_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: MarketDataDummyMessage
+
 moex_spectra_futinfoincremental_simba_v1_0_4.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -1546,12 +1634,12 @@ end
 moex_spectra_futinfoincremental_simba_v1_0_4.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v1_0_4.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_spectra_futinfoincremental_simba_v1_0_4.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1560,7 +1648,9 @@ moex_spectra_futinfoincremental_simba_v1_0_4.market_data_packet_header.dissect =
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Moex Simba Incremental Packet
+
 moex_spectra_futinfoincremental_simba_v1_0_4.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -1612,7 +1702,7 @@ function omi_moex_spectra_futinfoincremental_simba_v1_0_4.dissector(buffer, pack
   packet.cols.protocol = omi_moex_spectra_futinfoincremental_simba_v1_0_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_spectra_futinfoincremental_simba_v1_0_4, buffer(), omi_moex_spectra_futinfoincremental_simba_v1_0_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v1_0_4, buffer(), omi_moex_spectra_futinfoincremental_simba_v1_0_4.description, "("..buffer:len().." Bytes)")
   return moex_spectra_futinfoincremental_simba_v1_0_4.udp_packet.dissect(buffer, packet, protocol)
 end
 

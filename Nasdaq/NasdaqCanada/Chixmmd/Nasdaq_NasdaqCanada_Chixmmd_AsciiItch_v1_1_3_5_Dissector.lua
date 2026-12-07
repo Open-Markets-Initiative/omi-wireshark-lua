@@ -143,6 +143,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -244,7 +258,9 @@ end
 -- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Fields
 -----------------------------------------------------------------------
 
--- Board Lot Size
+-- ***********************************************************************
+-- Board Lot Size: Board Lot Size in Shares
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size = {}
 
 -- Size: Board Lot Size
@@ -264,25 +280,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, "Board Lot Size: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, "Board Lot Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, "Board Lot Size: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, "Board Lot Size: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Board Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Broker
+-- ***********************************************************************
+-- Broker: The three digit numeric TSX Broker Number or 001 for anonymous.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker = {}
 
 -- Size: Broker
@@ -302,25 +320,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, "Broker: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, "Broker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, "Broker: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, "Broker: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell Indicator
+-- ***********************************************************************
+-- Buy Sell Indicator: B = Buy Order; S = Sell Order
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
@@ -346,12 +366,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.dissect = func
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.buy_sell_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Shares
+-- ***********************************************************************
+-- Canceled Shares: Number of shares cancelled
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares = {}
 
 -- Size: Canceled Shares
@@ -371,25 +393,28 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, "Canceled Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, "Canceled Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: The three digit numeric TSX Broker Number of the contra order or 001 for
+-- anonymous.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_broker = {}
 
 -- Size: Contra Broker
@@ -409,25 +434,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_broker.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, "Contra Broker: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, "Contra Broker: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, "Contra Broker: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, "Contra Broker: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Order Reference
+-- ***********************************************************************
+-- Contra Order Reference: The reference key of the contra-order that was executed.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference = {}
 
 -- Size: Contra Order Reference
@@ -447,25 +474,28 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference.dissect = 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, "Contra Order Reference: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, "Contra Order Reference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, "Contra Order Reference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, "Contra Order Reference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Order Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: I = Internal; B = Basis; C = Contingent; V = VWAP; X = Intentional Cross; D =
+-- Derivative Related; N = Net Asset Value
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type = {}
 
 -- Size: Cross Type
@@ -496,12 +526,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.dissect = function(buf
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: CAD = Canadian Dollars, USD = US Dollars
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.currency = {}
 
 -- Size: Currency
@@ -524,12 +556,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.currency.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.currency, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: System event code, see Event Code values
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code = {}
 
 -- Size: Event Code
@@ -561,12 +595,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.dissect = function(buf
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Shares
+-- ***********************************************************************
+-- Executed Shares: The number of shares executed on this trade
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares = {}
 
 -- Size: Executed Shares
@@ -586,25 +622,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, "Executed Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, "Executed Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Gef Eligible
+-- ***********************************************************************
+-- Gef Eligible: Y = GEF Eligible, N = Not GEF Eligible
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible = {}
 
 -- Size: Gef Eligible
@@ -630,12 +668,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.dissect = function(b
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.gef_eligible, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.gef_eligible, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the market data message, not including this field
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length = {}
 
 -- Size: Length
@@ -656,12 +696,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.dissect = function(buffer,
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.length, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: T = TSX, V = Venture, C = CSE, N = Neo
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market = {}
 
 -- Size: Listing Market
@@ -689,12 +731,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.dissect = function
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.listing_market, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Long Canceled Shares
+-- ***********************************************************************
+-- Long Canceled Shares: Number of shares cancelled
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares = {}
 
 -- Size: Long Canceled Shares
@@ -714,25 +758,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, "Long Canceled Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, "Long Canceled Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, "Long Canceled Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, "Long Canceled Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Long Executed Shares
+-- ***********************************************************************
+-- Long Executed Shares: The number of shares executed on this trade
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares = {}
 
 -- Size: Long Executed Shares
@@ -752,25 +798,28 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, "Long Executed Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, "Long Executed Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, "Long Executed Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, "Long Executed Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Long Price
+-- ***********************************************************************
+-- Long Price: The display price of the order. Long form price: 12 whole number places followed by 7
+-- implied decimal digits.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price = {}
 
 -- Size: Long Price
@@ -796,13 +845,13 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, "Long Price: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, "Long Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, "Long Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, "Long Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -810,12 +859,15 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price.dissect = function(buf
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, display)
 
   return offset + length, value
 end
 
--- Long Shares
+-- ***********************************************************************
+-- Long Shares: Total number of shares being added to the book (may be less than the number of
+-- shares entered because part of the order may trade before being posted to the book).
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_shares = {}
 
 -- Size: Long Shares
@@ -835,25 +887,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_shares.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, "Long Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, "Long Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, "Long Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, "Long Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in the packet, zero on a heartbeat
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count = {}
 
 -- Size: Message Count
@@ -874,12 +928,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.dissect = function(
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type = {}
 
 -- Size: Message Type
@@ -914,12 +970,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.dissect = function(b
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference
+-- ***********************************************************************
+-- Order Reference: Day unique order reference number
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference = {}
 
 -- Size: Order Reference
@@ -939,25 +997,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, "Order Reference: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, "Order Reference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, "Order Reference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, "Order Reference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Order Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the order.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price = {}
 
 -- Size: Price
@@ -983,13 +1043,13 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price.dissect = function(buffer, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, "Price: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, "Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -997,12 +1057,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price.dissect = function(buffer, 
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1023,12 +1085,15 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.dissect = function(buf
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence number of the first message, or on a heartbeat the sequence number of the next
+-- market data message
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence = {}
 
 -- Size: Sequence
@@ -1049,12 +1114,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.dissect = function(buffe
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.sequence, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Current session of the market data stream
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.session = {}
 
 -- Size: Session
@@ -1072,12 +1139,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.session.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Terms
+-- ***********************************************************************
+-- Settlement Terms: T = Cash Today; D = Delayed Delivery
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms = {}
 
 -- Size: Settlement Terms
@@ -1103,12 +1172,15 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.dissect = functi
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.settlement_terms, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.settlement_terms, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Total number of shares being added to the book (may be less than the number of shares
+-- entered because part of the order may trade before being posted to the book).
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.shares = {}
 
 -- Size: Shares
@@ -1128,25 +1200,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.shares.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, "Shares: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, "Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, "Shares: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, "Shares: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Stock symbol right padded with spaces.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock = {}
 
 -- Size: Stock
@@ -1164,12 +1238,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Milliseconds past midnight local time the message was generated
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp = {}
 
 -- Size: Timestamp
@@ -1227,25 +1303,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Attribute
+-- ***********************************************************************
+-- Trade Attribute: C = Market On Close
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute = {}
 
 -- Size: Trade Attribute
@@ -1273,12 +1351,14 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.dissect = functio
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_attribute, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_attribute, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Reference
+-- ***********************************************************************
+-- Trade Reference: Day unique trade reference number
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference = {}
 
 -- Size: Trade Reference
@@ -1298,25 +1378,27 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, "Trade Reference: No Value")
+    tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, "Trade Reference: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, "Trade Reference: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, "Trade Reference: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Trade Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: H = Halted, T = Trading
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state = {}
 
 -- Size: Trading State
@@ -1342,7 +1424,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.dissect = function(
   local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
@@ -1352,7 +1434,12 @@ end
 -- Dissect Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5
 -----------------------------------------------------------------------
 
--- Stock Status Message
+-- ***********************************************************************
+-- Stock Status Message: This message indicates the current trading status of a stock. At the start
+-- of day, the feed will send out a stock status message for each of the symbols trading on CXC, CX2
+-- and CXD. Subsequently, stock status messages will be sent when a stock is halted or is released
+-- for trading.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message = {}
 
 -- Size: Stock Status Message
@@ -1402,12 +1489,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.stock_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.stock_status_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1416,7 +1503,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message.dissect = fu
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to indicate a market state event.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message = {}
 
 -- Size: System Event Message
@@ -1442,12 +1531,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1456,7 +1545,10 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message.dissect = fu
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: A Broken Trade message is sent whenever an execution is broken. A Broken
+-- Trade is final; once a trade is broken it cannot be reinstated.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -1482,12 +1574,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1496,7 +1588,12 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message.dissect = fu
   end
 end
 
--- Long Form Trade Message
+-- ***********************************************************************
+-- Long Form Trade Message: A Trade Message is sent when a trade occurs against order quantity not
+-- visible on the book (i.e. a fully or partially hidden order). They do not affect the book. The
+-- Order Reference is always 0 and the Buy/Sell indicator B. Long form messages are used when either
+-- the price or size is larger than the standard messages can permit.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message = {}
 
 -- Size: Long Form Trade Message
@@ -1566,12 +1663,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_trade_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1580,7 +1677,11 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message.dissect =
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: A Trade Message is sent when a trade occurs against order quantity not visible on
+-- the book (i.e. a fully or partially hidden order). They do not affect the book. The Order
+-- Reference is always 0 and the Buy/Sell indicator B.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message = {}
 
 -- Size: Trade Message
@@ -1650,12 +1751,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1664,7 +1765,12 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message.dissect = function(
   end
 end
 
--- Long Form Order Cancel Message
+-- ***********************************************************************
+-- Long Form Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is
+-- fully canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to
+-- CXD. Long form messages are used when either the price or size is larger than the standard
+-- messages can permit.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message = {}
 
 -- Size: Long Form Order Cancel Message
@@ -1694,12 +1800,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_order_cancel_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1708,7 +1814,10 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message.di
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is fully
+-- canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to CXD.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -1738,12 +1847,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_cancel_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1752,7 +1861,11 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message.dissect = fu
   end
 end
 
--- Long Form Order Execution Message
+-- ***********************************************************************
+-- Long Form Order Execution Message: An Order Execution Message is sent whenever an order on the
+-- book is executed in whole or in part. Not applicable to CXD. Long form messages are used when
+-- either the price or size is larger than the standard messages can permit.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message = {}
 
 -- Size: Long Form Order Execution Message
@@ -1802,12 +1915,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_order_execution_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1816,7 +1929,10 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message
   end
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: An Order Execution Message is sent whenever an order on the book is
+-- executed in whole or in part. Not applicable to CXD.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -1866,12 +1982,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_execution_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1880,7 +1996,13 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message.dissect =
   end
 end
 
--- Long Form Add Order Message
+-- ***********************************************************************
+-- Long Form Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a
+-- visible order into the book. It includes a day-unique Order Reference key assigned to the order.
+-- The issuing of an Add Order Message is not necessarily always for a new order (see Modification
+-- of Existing Orders). Not applicable to CXD. Long form messages are used when either the price or
+-- size is larger than the standard messages can permit.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message = {}
 
 -- Size: Long Form Add Order Message
@@ -1926,12 +2048,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_form_add_order_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1940,7 +2062,12 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message.disse
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a visible order
+-- into the book. It includes a day-unique Order Reference key assigned to the order. The issuing of
+-- an Add Order Message is not necessarily always for a new order (see Modification of Existing
+-- Orders). Not applicable to CXD.
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message = {}
 
 -- Size: Add Order Message
@@ -1986,12 +2113,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.add_order_message, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2000,7 +2127,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message.dissect = funct
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.payload = {}
 
 -- Dispatch: Payload
@@ -2028,7 +2157,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.payload.dissect = function(buffer
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Length of the market data message, then its timestamp and type
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header = {}
 
 -- Size: Message Header
@@ -2062,12 +2193,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2076,7 +2207,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.dissect = function
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: CHIXMMD data message
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message = {}
 
 -- Read runtime size of: Message
@@ -2100,8 +2233,8 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.fields = function(buffer,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -2123,11 +2256,11 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message, buffer(offset, 0))
     local current = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2138,7 +2271,10 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.dissect = function(buffer
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: The heartbeat carries the current session of the market data stream, to be used in the
+-- Login Request of the recovery service
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat = {}
 
 -- Size: Heartbeat
@@ -2164,12 +2300,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.heartbeat, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2178,7 +2314,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat.dissect = function(buff
   end
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.messages = {}
 
 -- Dispatch: Messages
@@ -2207,7 +2345,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.messages.dissect = function(buffe
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: CHIXMMD multicast packet header
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header = {}
 
 -- Size: Packet Header
@@ -2237,12 +2377,12 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2251,7 +2391,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header.dissect = function(
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: CHIXMMD multicast packet
+
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet = {}
 
 -- Verify required size of Udp packet
@@ -2290,7 +2432,7 @@ function omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.dissector(buffer, pa
   packet.cols.protocol = omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5, buffer(), omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5, buffer(), omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.description, "("..buffer:len().." Bytes)")
   return nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet.dissect(buffer, packet, protocol)
 end
 

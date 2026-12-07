@@ -154,6 +154,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -170,7 +184,9 @@ end
 -- Iex IexOptions Session Sbe 1.01 Fields
 -----------------------------------------------------------------------
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the message root before repeating groups or variable-length fields
+
 iex_iexoptions_session_sbe_v1_01.block_length = {}
 
 -- Size: Block Length
@@ -191,12 +207,14 @@ iex_iexoptions_session_sbe_v1_01.block_length.dissect = function(buffer, offset,
   local value = iex_iexoptions_session_sbe_v1_01.block_length.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.block_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 iex_iexoptions_session_sbe_v1_01.block_length_short = {}
 
 -- Size: Block Length Short
@@ -217,12 +235,14 @@ iex_iexoptions_session_sbe_v1_01.block_length_short.dissect = function(buffer, o
   local value = iex_iexoptions_session_sbe_v1_01.block_length_short.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Sequence
+
 iex_iexoptions_session_sbe_v1_01.end_sequence = {}
 
 -- Size: End Sequence
@@ -243,12 +263,14 @@ iex_iexoptions_session_sbe_v1_01.end_sequence.dissect = function(buffer, offset,
   local value = iex_iexoptions_session_sbe_v1_01.end_sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.end_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.end_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.end_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Joined
+
 iex_iexoptions_session_sbe_v1_01.joined = {}
 
 -- Size: Joined
@@ -274,12 +296,14 @@ iex_iexoptions_session_sbe_v1_01.joined.dissect = function(buffer, offset, packe
   local value = iex_iexoptions_session_sbe_v1_01.joined.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.joined.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.joined, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.joined, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Keep Alive
+
 iex_iexoptions_session_sbe_v1_01.keep_alive = {}
 
 -- Size: Keep Alive
@@ -305,12 +329,14 @@ iex_iexoptions_session_sbe_v1_01.keep_alive.dissect = function(buffer, offset, p
   local value = iex_iexoptions_session_sbe_v1_01.keep_alive.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.keep_alive.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.keep_alive, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.keep_alive, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Logon Id
+
 iex_iexoptions_session_sbe_v1_01.logon_id = {}
 
 -- Size: Logon Id
@@ -344,12 +370,14 @@ iex_iexoptions_session_sbe_v1_01.logon_id.dissect = function(buffer, offset, pac
 
   local display = iex_iexoptions_session_sbe_v1_01.logon_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.logon_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.logon_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Seq No
+
 iex_iexoptions_session_sbe_v1_01.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -370,12 +398,14 @@ iex_iexoptions_session_sbe_v1_01.next_seq_no.dissect = function(buffer, offset, 
   local value = iex_iexoptions_session_sbe_v1_01.next_seq_no.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 iex_iexoptions_session_sbe_v1_01.num_in_group = {}
 
 -- Size: Num In Group
@@ -396,12 +426,14 @@ iex_iexoptions_session_sbe_v1_01.num_in_group.dissect = function(buffer, offset,
   local value = iex_iexoptions_session_sbe_v1_01.num_in_group.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Number of bytes after this field until the next packet
+
 iex_iexoptions_session_sbe_v1_01.packet_length = {}
 
 -- Size: Packet Length
@@ -422,12 +454,14 @@ iex_iexoptions_session_sbe_v1_01.packet_length.dissect = function(buffer, offset
   local value = iex_iexoptions_session_sbe_v1_01.packet_length.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.packet_length, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reason
+
 iex_iexoptions_session_sbe_v1_01.reason = {}
 
 -- Size: Reason
@@ -469,12 +503,15 @@ iex_iexoptions_session_sbe_v1_01.reason.dissect = function(buffer, offset, packe
   local value = iex_iexoptions_session_sbe_v1_01.reason.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.reason, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message (10000 market data, 20000 session,
+-- 20001 order entry business)
+
 iex_iexoptions_session_sbe_v1_01.schema_id = {}
 
 -- Size: Schema Id
@@ -499,12 +536,14 @@ iex_iexoptions_session_sbe_v1_01.schema_id.dissect = function(buffer, offset, pa
   local value = iex_iexoptions_session_sbe_v1_01.schema_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.schema_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence
+
 iex_iexoptions_session_sbe_v1_01.sequence = {}
 
 -- Size: Sequence
@@ -525,12 +564,14 @@ iex_iexoptions_session_sbe_v1_01.sequence.dissect = function(buffer, offset, pac
   local value = iex_iexoptions_session_sbe_v1_01.sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Sequence
+
 iex_iexoptions_session_sbe_v1_01.start_sequence = {}
 
 -- Size: Start Sequence
@@ -551,12 +592,14 @@ iex_iexoptions_session_sbe_v1_01.start_sequence.dissect = function(buffer, offse
   local value = iex_iexoptions_session_sbe_v1_01.start_sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.start_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.start_sequence, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.start_sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status
+
 iex_iexoptions_session_sbe_v1_01.status = {}
 
 -- Size: Status
@@ -598,12 +641,14 @@ iex_iexoptions_session_sbe_v1_01.status.dissect = function(buffer, offset, packe
   local value = iex_iexoptions_session_sbe_v1_01.status.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.status, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsession Id
+
 iex_iexoptions_session_sbe_v1_01.subsession_id = {}
 
 -- Size: Subsession Id
@@ -624,12 +669,14 @@ iex_iexoptions_session_sbe_v1_01.subsession_id.dissect = function(buffer, offset
   local value = iex_iexoptions_session_sbe_v1_01.subsession_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.subsession_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Subsession Type
+
 iex_iexoptions_session_sbe_v1_01.subsession_type = {}
 
 -- Size: Subsession Type
@@ -656,12 +703,14 @@ iex_iexoptions_session_sbe_v1_01.subsession_type.dissect = function(buffer, offs
   local value = iex_iexoptions_session_sbe_v1_01.subsession_type.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.subsession_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_type, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_type, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 iex_iexoptions_session_sbe_v1_01.template_id = {}
 
 -- Size: Template Id
@@ -696,12 +745,14 @@ iex_iexoptions_session_sbe_v1_01.template_id.dissect = function(buffer, offset, 
   local value = iex_iexoptions_session_sbe_v1_01.template_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.template_id, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 iex_iexoptions_session_sbe_v1_01.timestamp = {}
 
 -- Size: Timestamp
@@ -722,12 +773,14 @@ iex_iexoptions_session_sbe_v1_01.timestamp.dissect = function(buffer, offset, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Token
+
 iex_iexoptions_session_sbe_v1_01.token = {}
 
 -- Size: Token
@@ -761,12 +814,14 @@ iex_iexoptions_session_sbe_v1_01.token.dissect = function(buffer, offset, packet
 
   local display = iex_iexoptions_session_sbe_v1_01.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.token, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 iex_iexoptions_session_sbe_v1_01.version = {}
 
 -- Size: Version
@@ -791,7 +846,7 @@ iex_iexoptions_session_sbe_v1_01.version.dissect = function(buffer, offset, pack
   local value = iex_iexoptions_session_sbe_v1_01.version.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.version, range, value, display)
+  tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -801,7 +856,9 @@ end
 -- Dissect Iex IexOptions Session Sbe 1.01
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Subsession Leave Response Message
+
 iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message = {}
 
 -- Size: Subsession Leave Response Message
@@ -831,12 +888,12 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_leave_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_leave_response_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -845,7 +902,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Subsession Join Response Message
+
 iex_iexoptions_session_sbe_v1_01.subsession_join_response_message = {}
 
 -- Size: Subsession Join Response Message
@@ -875,12 +934,12 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_join_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_join_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_join_response_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.subsession_join_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.subsession_join_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -889,7 +948,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_join_response_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Sequenced Message Header Message
+
 iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message = {}
 
 -- Size: Sequenced Message Header Message
@@ -923,12 +984,12 @@ end
 iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sequenced_message_header_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.sequenced_message_header_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -937,7 +998,9 @@ iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Terminate Message
+
 iex_iexoptions_session_sbe_v1_01.terminate_message = {}
 
 -- Size: Terminate Message
@@ -963,12 +1026,12 @@ end
 iex_iexoptions_session_sbe_v1_01.terminate_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.terminate_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.terminate_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.terminate_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.terminate_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -977,7 +1040,9 @@ iex_iexoptions_session_sbe_v1_01.terminate_message.dissect = function(buffer, of
   end
 end
 
--- Sub Sessions Group
+-- ***********************************************************************
+-- Sub Sessions Group: SubSessions
+
 iex_iexoptions_session_sbe_v1_01.sub_sessions_group = {}
 
 -- Size: Sub Sessions Group
@@ -998,8 +1063,8 @@ iex_iexoptions_session_sbe_v1_01.sub_sessions_group.fields = function(buffer, of
 
   -- Implicit Sub Sessions Group Index
   if sub_sessions_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_group_index, sub_sessions_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_group_index, sub_sessions_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Subsession Type: Subsession
@@ -1021,12 +1086,12 @@ end
 iex_iexoptions_session_sbe_v1_01.sub_sessions_group.dissect = function(buffer, offset, packet, parent, sub_sessions_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_group, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.sub_sessions_group.fields(buffer, offset, packet, parent, sub_sessions_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.sub_sessions_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1035,7 +1100,9 @@ iex_iexoptions_session_sbe_v1_01.sub_sessions_group.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Session Info Group Encoding
+
 iex_iexoptions_session_sbe_v1_01.session_info_group_encoding = {}
 
 -- Size: Session Info Group Encoding
@@ -1065,12 +1132,12 @@ end
 iex_iexoptions_session_sbe_v1_01.session_info_group_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.session_info_group_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.session_info_group_encoding, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.session_info_group_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.session_info_group_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1079,7 +1146,9 @@ iex_iexoptions_session_sbe_v1_01.session_info_group_encoding.dissect = function(
   end
 end
 
--- Sub Sessions Groups
+-- ***********************************************************************
+-- Sub Sessions Groups: SubSessions Block
+
 iex_iexoptions_session_sbe_v1_01.sub_sessions_groups = {}
 
 -- Calculate size of: Sub Sessions Groups
@@ -1122,12 +1191,12 @@ end
 iex_iexoptions_session_sbe_v1_01.sub_sessions_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_groups, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.sub_sessions_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.sub_sessions_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1136,7 +1205,9 @@ iex_iexoptions_session_sbe_v1_01.sub_sessions_groups.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Gateway Heartbeat Message
+
 iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message = {}
 
 -- Calculate size of: Gateway Heartbeat Message
@@ -1172,12 +1243,12 @@ end
 iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.gateway_heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.gateway_heartbeat_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1186,7 +1257,9 @@ iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Login Response Message
+
 iex_iexoptions_session_sbe_v1_01.login_response_message = {}
 
 -- Size: Login Response Message
@@ -1216,12 +1289,12 @@ end
 iex_iexoptions_session_sbe_v1_01.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.login_response_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1230,7 +1303,9 @@ iex_iexoptions_session_sbe_v1_01.login_response_message.dissect = function(buffe
   end
 end
 
--- Server Session Payload
+-- ***********************************************************************
+-- Server Session Payload: Branch
+
 iex_iexoptions_session_sbe_v1_01.server_session_payload = {}
 
 -- Dispatch: Server Session Payload
@@ -1253,7 +1328,9 @@ iex_iexoptions_session_sbe_v1_01.server_session_payload.dissect = function(buffe
   return offset
 end
 
--- Server Session Message
+-- ***********************************************************************
+-- Server Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
+
 iex_iexoptions_session_sbe_v1_01.server_session_message = {}
 
 -- Calculate size of: Server Session Message
@@ -1290,15 +1367,15 @@ end
 iex_iexoptions_session_sbe_v1_01.server_session_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.server_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.server_session_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.server_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_session_sbe_v1_01.server_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1307,7 +1384,9 @@ iex_iexoptions_session_sbe_v1_01.server_session_message.dissect = function(buffe
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 iex_iexoptions_session_sbe_v1_01.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -1325,7 +1404,9 @@ iex_iexoptions_session_sbe_v1_01.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Iex Options Sbe message header — message identifiers and length of message root
+
 iex_iexoptions_session_sbe_v1_01.message_header = {}
 
 -- Size: Message Header
@@ -1363,12 +1444,12 @@ end
 iex_iexoptions_session_sbe_v1_01.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.message_header, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1377,7 +1458,9 @@ iex_iexoptions_session_sbe_v1_01.message_header.dissect = function(buffer, offse
   end
 end
 
--- Server Sbe Message
+-- ***********************************************************************
+-- Server Sbe Message: Iex Options length-framed Sbe Message sent by Iex Options to the User
+
 iex_iexoptions_session_sbe_v1_01.server_sbe_message = {}
 
 -- Display: Server Sbe Message
@@ -1413,16 +1496,16 @@ iex_iexoptions_session_sbe_v1_01.server_sbe_message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.server_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.server_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_session_sbe_v1_01.server_sbe_message.fields, bounded, offset, packet, parent, size_of_server_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_iex_iexoptions_session_sbe_v1_01.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_iex_iexoptions_session_sbe_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
     end
-    parent:set_len(size_of_server_sbe_message)
+    tree.set_len(parent, size_of_server_sbe_message)
     local display = iex_iexoptions_session_sbe_v1_01.server_sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1459,7 +1542,9 @@ local server_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Iex Options Binary Session Tcp Packet sent by Iex Options to the User
+
 iex_iexoptions_session_sbe_v1_01.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1503,7 +1588,9 @@ iex_iexoptions_session_sbe_v1_01.server_packet.dissect = function(buffer, packet
   return index
 end
 
+-- ***********************************************************************
 -- Subsession Leave Message
+
 iex_iexoptions_session_sbe_v1_01.subsession_leave_message = {}
 
 -- Size: Subsession Leave Message
@@ -1529,12 +1616,12 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_leave_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_leave_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_leave_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.subsession_leave_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.subsession_leave_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1543,7 +1630,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_leave_message.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Subsession Join Message
+
 iex_iexoptions_session_sbe_v1_01.subsession_join_message = {}
 
 -- Size: Subsession Join Message
@@ -1577,12 +1666,12 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_join_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_join_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_join_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.subsession_join_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.subsession_join_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1591,7 +1680,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_join_message.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Logout Request Message
+
 iex_iexoptions_session_sbe_v1_01.logout_request_message = {}
 
 -- Display: Logout Request Message
@@ -1608,7 +1699,9 @@ iex_iexoptions_session_sbe_v1_01.logout_request_message.dissect = function(buffe
   return offset
 end
 
+-- ***********************************************************************
 -- Client Heartbeat Message
+
 iex_iexoptions_session_sbe_v1_01.client_heartbeat_message = {}
 
 -- Display: Client Heartbeat Message
@@ -1625,7 +1718,9 @@ iex_iexoptions_session_sbe_v1_01.client_heartbeat_message.dissect = function(buf
   return offset
 end
 
+-- ***********************************************************************
 -- Login Request Message
+
 iex_iexoptions_session_sbe_v1_01.login_request_message = {}
 
 -- Size: Login Request Message
@@ -1655,12 +1750,12 @@ end
 iex_iexoptions_session_sbe_v1_01.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.login_request_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = iex_iexoptions_session_sbe_v1_01.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1669,7 +1764,9 @@ iex_iexoptions_session_sbe_v1_01.login_request_message.dissect = function(buffer
   end
 end
 
--- Client Session Payload
+-- ***********************************************************************
+-- Client Session Payload: Branch
+
 iex_iexoptions_session_sbe_v1_01.client_session_payload = {}
 
 -- Dispatch: Client Session Payload
@@ -1692,7 +1789,9 @@ iex_iexoptions_session_sbe_v1_01.client_session_payload.dissect = function(buffe
   return offset
 end
 
--- Client Session Message
+-- ***********************************************************************
+-- Client Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
+
 iex_iexoptions_session_sbe_v1_01.client_session_message = {}
 
 -- Calculate size of: Client Session Message
@@ -1729,15 +1828,15 @@ end
 iex_iexoptions_session_sbe_v1_01.client_session_message.dissect = function(buffer, offset, packet, parent)
   if show.schema_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.client_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.client_session_message, buffer(offset, 0))
     local index = iex_iexoptions_session_sbe_v1_01.client_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     if length == 0 then
       parent:set_hidden(true)
     end
     local display = iex_iexoptions_session_sbe_v1_01.client_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1746,7 +1845,9 @@ iex_iexoptions_session_sbe_v1_01.client_session_message.dissect = function(buffe
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 iex_iexoptions_session_sbe_v1_01.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -1764,7 +1865,9 @@ iex_iexoptions_session_sbe_v1_01.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- Client Sbe Message
+-- ***********************************************************************
+-- Client Sbe Message: Iex Options length-framed Sbe Message sent by the User to Iex Options
+
 iex_iexoptions_session_sbe_v1_01.client_sbe_message = {}
 
 -- Display: Client Sbe Message
@@ -1800,16 +1903,16 @@ iex_iexoptions_session_sbe_v1_01.client_sbe_message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.client_sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01.fields.client_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_session_sbe_v1_01.client_sbe_message.fields, bounded, offset, packet, parent, size_of_client_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_iex_iexoptions_session_sbe_v1_01.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_iex_iexoptions_session_sbe_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
     end
-    parent:set_len(size_of_client_sbe_message)
+    tree.set_len(parent, size_of_client_sbe_message)
     local display = iex_iexoptions_session_sbe_v1_01.client_sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1846,7 +1949,9 @@ local client_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Iex Options Binary Session Tcp Packet sent by the User to Iex Options
+
 iex_iexoptions_session_sbe_v1_01.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1991,12 +2096,12 @@ function omi_iex_iexoptions_session_sbe_v1_01.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_iex_iexoptions_session_sbe_v1_01, buffer(), omi_iex_iexoptions_session_sbe_v1_01.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01, buffer(), omi_iex_iexoptions_session_sbe_v1_01.description, "("..buffer:len().." Bytes)")
     return iex_iexoptions_session_sbe_v1_01.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_iex_iexoptions_session_sbe_v1_01, buffer(), omi_iex_iexoptions_session_sbe_v1_01.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_iex_iexoptions_session_sbe_v1_01, buffer(), omi_iex_iexoptions_session_sbe_v1_01.description, "("..buffer:len().." Bytes)")
   return iex_iexoptions_session_sbe_v1_01.server_packet.dissect(buffer, packet, protocol)
 end
 

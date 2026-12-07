@@ -235,6 +235,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -262,7 +276,9 @@ end
 -- Miax MiaxOptions ExpressInterface Mei 1.4 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Action
+
 miax_miaxoptions_expressinterface_mei_v1_4.action = {}
 
 -- Size: Action
@@ -288,12 +304,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.action.dissect = function(buffer, off
   local value = miax_miaxoptions_expressinterface_mei_v1_4.action.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.action, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Active On Miax
+-- ***********************************************************************
+-- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session
+
 miax_miaxoptions_expressinterface_mei_v1_4.active_on_miax = {}
 
 -- Size: Active On Miax
@@ -319,12 +337,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.active_on_miax.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.active_on_miax.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.active_on_miax.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.active_on_miax, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.active_on_miax, range, value, display)
 
   return offset + length, value
 end
 
--- Allowable Engagement Percentage
+-- ***********************************************************************
+-- Allowable Engagement Percentage: Percentage of quote size at which the Market Maker wants MIAX to
+-- trigger ARM protection for this underlying. Please refer to the rules for details of ARM. Minimum
+-- value is 100 (100%). Maximum is 65,535 (65,535%).
+
 miax_miaxoptions_expressinterface_mei_v1_4.allowable_engagement_percentage = {}
 
 -- Size: Allowable Engagement Percentage
@@ -345,12 +367,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.allowable_engagement_percentage.disse
   local value = miax_miaxoptions_expressinterface_mei_v1_4.allowable_engagement_percentage.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.allowable_engagement_percentage.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.allowable_engagement_percentage, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.allowable_engagement_percentage, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
+
 miax_miaxoptions_expressinterface_mei_v1_4.application_protocol = {}
 
 -- Size: Application Protocol
@@ -368,12 +392,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.application_protocol.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Arm Settings Update Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_status = {}
 
 -- Size: Arm Settings Update Status
@@ -422,12 +448,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_status.dissect = 
   local value = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_status, range, value, display)
 
   return offset + length, value
 end
 
--- Attributable Id
+-- ***********************************************************************
+-- Attributable Id: MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it
+-- is space filled.
+
 miax_miaxoptions_expressinterface_mei_v1_4.attributable_id = {}
 
 -- Size: Attributable Id
@@ -455,12 +484,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.attributable_id.dissect = function(bu
     display = "Attributable Id: No Value"
   end
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.attributable_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.attributable_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Quote Index
+-- ***********************************************************************
+-- Bulk Quote Index: Bulk Quote Index assigned by MIAX to each quote in bulk quote (quote position
+-- in the bulk quote); 0 if status is not for a bulk quote
+
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_index = {}
 
 -- Size: Bulk Quote Index
@@ -481,12 +513,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_index.dissect = function(b
   local value = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_index.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_index, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bulk Quote Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_status = {}
 
 -- Size: Bulk Quote Status
@@ -517,12 +551,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_status.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_status, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_miaxoptions_expressinterface_mei_v1_4.call_or_put = {}
 
 -- Size: Call Or Put
@@ -548,12 +584,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.call_or_put.dissect = function(buffer
   local value = miax_miaxoptions_expressinterface_mei_v1_4.call_or_put.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 miax_miaxoptions_expressinterface_mei_v1_4.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -587,12 +625,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.cancel_reason.dissect = function(buff
   local value = miax_miaxoptions_expressinterface_mei_v1_4.cancel_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Id
+-- ***********************************************************************
+-- Client Message Id: Unique message ID assigned by the firm
+
 miax_miaxoptions_expressinterface_mei_v1_4.client_message_id = {}
 
 -- Size: Client Message Id
@@ -613,12 +653,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.client_message_id.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.client_message_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.client_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.client_message_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.client_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
+
 miax_miaxoptions_expressinterface_mei_v1_4.closing_time = {}
 
 -- Size: Closing Time
@@ -636,12 +678,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.closing_time.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: ID issued by MIAX during initial setup
+
 miax_miaxoptions_expressinterface_mei_v1_4.computer_id = {}
 
 -- Size: Computer Id
@@ -659,12 +703,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.computer_id.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counting Period
+-- ***********************************************************************
+-- Counting Period: Duration (in number of milliseconds) in which Engagement percentage is
+-- calculated in order to determine if the MPID should be put on ARM protection for this underlying.
+-- Allowable Range: 100 to 15,000 milliseconds Must be a multiple of 100 milliseconds.
+
 miax_miaxoptions_expressinterface_mei_v1_4.counting_period = {}
 
 -- Size: Counting Period
@@ -685,12 +733,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.counting_period.dissect = function(bu
   local value = miax_miaxoptions_expressinterface_mei_v1_4.counting_period.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.counting_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.counting_period, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.counting_period, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- E Quote Action
+
 miax_miaxoptions_expressinterface_mei_v1_4.e_quote_action = {}
 
 -- Size: E Quote Action
@@ -717,12 +767,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.e_quote_action.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_action.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_action, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_action, range, value, display)
 
   return offset + length, value
 end
 
--- E Quote Id
+-- ***********************************************************************
+-- E Quote Id: MIAX assigned ID for eQuote if accepted; Zero if eQuote was rejected. Replaced eQuote
+-- will have the same eQuote ID as original.
+
 miax_miaxoptions_expressinterface_mei_v1_4.e_quote_id = {}
 
 -- Size: E Quote Id
@@ -743,12 +796,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.e_quote_id.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- E Quote Request Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.e_quote_request_status = {}
 
 -- Size: E Quote Request Status
@@ -827,12 +882,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.e_quote_request_status.dissect = func
   local value = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_request_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_request_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_request_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_request_status, range, value, display)
 
   return offset + length, value
 end
 
--- E Quote Type
+-- ***********************************************************************
+-- E Quote Type: Type of eQuote
+
 miax_miaxoptions_expressinterface_mei_v1_4.e_quote_type = {}
 
 -- Size: E Quote Type
@@ -861,12 +918,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.e_quote_type.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.e_quote_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.e_quote_type, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_miaxoptions_expressinterface_mei_v1_4.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -887,12 +946,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.end_sequence_number.dissect = functio
   local value = miax_miaxoptions_expressinterface_mei_v1_4.end_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Engine Sequence Number
+-- ***********************************************************************
+-- Engine Sequence Number: MIAX Engine sequence number of this cancel
+
 miax_miaxoptions_expressinterface_mei_v1_4.engine_sequence_number = {}
 
 -- Size: Engine Sequence Number
@@ -913,12 +974,18 @@ miax_miaxoptions_expressinterface_mei_v1_4.engine_sequence_number.dissect = func
   local value = miax_miaxoptions_expressinterface_mei_v1_4.engine_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.engine_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.engine_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.engine_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Id
+-- ***********************************************************************
+-- Event Id: When eQuote Type = “A”: - For Opening event, Event ID must be zero. Otherwise, eQuote
+-- will be rejected. - For other Auction/Timer events, Event ID must match the Event ID of the event
+-- in progress (MIAX Event ID that was published in the Liquidity seeking event notification) When
+-- eQuote Type is other than “A”: MIAX will ignore Event ID. Firms can send an Event ID of zero.
+-- This can be changed in a replacement eQuote.
+
 miax_miaxoptions_expressinterface_mei_v1_4.event_id = {}
 
 -- Size: Event Id
@@ -939,12 +1006,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.event_id.dissect = function(buffer, o
   local value = miax_miaxoptions_expressinterface_mei_v1_4.event_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.event_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.event_id, range, value, display)
 
   return offset + length, value
 end
 
--- Event Type
+-- ***********************************************************************
+-- Event Type: Type of Event: ‘L’: Liquidity Refresh Mechanism ‘O’: Opening/Reopening Imbalance
+-- Mechanism ‘R’: Route Mechanism
+
 miax_miaxoptions_expressinterface_mei_v1_4.event_type = {}
 
 -- Size: Event Type
@@ -965,12 +1035,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.event_type.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.event_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.event_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.event_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.event_type, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: MIAX execution ID
+
 miax_miaxoptions_expressinterface_mei_v1_4.execution_id = {}
 
 -- Size: Execution Id
@@ -991,12 +1063,17 @@ miax_miaxoptions_expressinterface_mei_v1_4.execution_id.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.execution_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time
+-- ***********************************************************************
+-- Expected Event Time: Expected time of start of the event as specified below: When trading
+-- status=”H”, this will be 0 (zero). When trading status =”C”, this will be the time at which
+-- Closing rotation will start for this Product When trading status = “R”, this will be the time at
+-- which the reopening process will start for this Product
+
 miax_miaxoptions_expressinterface_mei_v1_4.expected_event_time = {}
 
 -- Size: Expected Event Time
@@ -1048,12 +1125,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.expected_event_time.dissect = functio
   local value = miax_miaxoptions_expressinterface_mei_v1_4.expected_event_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.expected_event_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.expected_event_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.expected_event_time, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_miaxoptions_expressinterface_mei_v1_4.expiration_date = {}
 
 -- Size: Expiration Date
@@ -1075,12 +1154,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.expiration_date.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Goodbye Reason
+-- ***********************************************************************
+-- Goodbye Reason: Reason
+
 miax_miaxoptions_expressinterface_mei_v1_4.goodbye_reason = {}
 
 -- Size: Goodbye Reason
@@ -1107,12 +1188,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.goodbye_reason.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.goodbye_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.goodbye_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.goodbye_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.goodbye_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
+
 miax_miaxoptions_expressinterface_mei_v1_4.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -1133,12 +1216,17 @@ miax_miaxoptions_expressinterface_mei_v1_4.highest_sequence_number.dissect = fun
   local value = miax_miaxoptions_expressinterface_mei_v1_4.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: This is the side of the excess liquidity that is waiting to get matched. Usage:
+-- When Event Type is ‘O’: Imbalance Side. When Event Type is ‘R’: Side that will be routed. When
+-- Event Type is ‘L’: Side of oversized order initiating liquidity refresh. Please refer to Appendix
+-- D for details.
+
 miax_miaxoptions_expressinterface_mei_v1_4.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -1164,12 +1252,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.imbalance_side.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.imbalance_side.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Invalid Quote Count
+-- ***********************************************************************
+-- Invalid Quote Count: Number of quotes that were rejected (quotes with status other than “ “)
+
 miax_miaxoptions_expressinterface_mei_v1_4.invalid_quote_count = {}
 
 -- Size: Invalid Quote Count
@@ -1190,12 +1280,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.invalid_quote_count.dissect = functio
   local value = miax_miaxoptions_expressinterface_mei_v1_4.invalid_quote_count.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.invalid_quote_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.invalid_quote_count, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.invalid_quote_count, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Price of this execution
+
 miax_miaxoptions_expressinterface_mei_v1_4.last_price = {}
 
 -- Size: Last Price
@@ -1222,12 +1314,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.last_price.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.last_price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.last_price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Size
+-- ***********************************************************************
+-- Last Size: Number of contracts executed (not cumulative)
+
 miax_miaxoptions_expressinterface_mei_v1_4.last_size = {}
 
 -- Size: Last Size
@@ -1248,12 +1342,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.last_size.dissect = function(buffer, 
   local value = miax_miaxoptions_expressinterface_mei_v1_4.last_size.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.last_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.last_size, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.last_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidity Type
+
 miax_miaxoptions_expressinterface_mei_v1_4.liquidity_type = {}
 
 -- Size: Liquidity Type
@@ -1279,12 +1375,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.liquidity_type.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.liquidity_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.liquidity_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.liquidity_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.liquidity_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.login_status = {}
 
 -- Size: Login Status
@@ -1327,12 +1425,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.login_status.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.login_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Reason
+
 miax_miaxoptions_expressinterface_mei_v1_4.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1366,12 +1466,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.logout_reason.dissect = function(buff
   local value = miax_miaxoptions_expressinterface_mei_v1_4.logout_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
+
 miax_miaxoptions_expressinterface_mei_v1_4.logout_text = {}
 
 -- Display: Logout Text
@@ -1385,12 +1488,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.logout_text.dissect = function(buffer
   local value = range:string()
   local display = miax_miaxoptions_expressinterface_mei_v1_4.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Long Term Option
+
 miax_miaxoptions_expressinterface_mei_v1_4.long_term_option = {}
 
 -- Size: Long Term Option
@@ -1416,12 +1521,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.long_term_option.dissect = function(b
   local value = miax_miaxoptions_expressinterface_mei_v1_4.long_term_option.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Long Term Option Multiplier
+-- ***********************************************************************
+-- Long Term Option Multiplier: Multiplier of the maximum quote width (specified in the previous
+-- field) for this range applicable for Long Term Options.
+
 miax_miaxoptions_expressinterface_mei_v1_4.long_term_option_multiplier = {}
 
 -- Size: Long Term Option Multiplier
@@ -1448,12 +1556,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.long_term_option_multiplier.dissect =
   local value = miax_miaxoptions_expressinterface_mei_v1_4.long_term_option_multiplier.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.long_term_option_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.long_term_option_multiplier, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.long_term_option_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Low End Of Applicable Range
+-- ***********************************************************************
+-- Low End Of Applicable Range: Low end of the price range for which this valid width is applicable.
+-- The high end of the price range is up to, but not including the low end of next row or infinity
+-- for last row.
+
 miax_miaxoptions_expressinterface_mei_v1_4.low_end_of_applicable_range = {}
 
 -- Size: Low End Of Applicable Range
@@ -1480,12 +1592,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.low_end_of_applicable_range.dissect =
   local value = miax_miaxoptions_expressinterface_mei_v1_4.low_end_of_applicable_range.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.low_end_of_applicable_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.low_end_of_applicable_range, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.low_end_of_applicable_range, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mass Quote Cancel Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_status = {}
 
 -- Size: Mass Quote Cancel Status
@@ -1534,12 +1648,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_status.dissect = fu
   local value = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_status, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Quote Width
+-- ***********************************************************************
+-- Maximum Quote Width: Quote width applicable for this range for Options that are not Long Term
+-- Options.
+
 miax_miaxoptions_expressinterface_mei_v1_4.maximum_quote_width = {}
 
 -- Size: Maximum Quote Width
@@ -1566,12 +1683,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.maximum_quote_width.dissect = functio
   local value = miax_miaxoptions_expressinterface_mei_v1_4.maximum_quote_width.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.maximum_quote_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.maximum_quote_width, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.maximum_quote_width, range, value, display)
 
   return offset + length, value
 end
 
--- Mei Version
+-- ***********************************************************************
+-- Mei Version: Eg:MEI1.02
+
 miax_miaxoptions_expressinterface_mei_v1_4.mei_version = {}
 
 -- Size: Mei Version
@@ -1589,12 +1708,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.mei_version.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.mei_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mei_version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mei_version, range, value, display)
 
   return offset + length, value
 end
 
--- Miax Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by MIAX
+
 miax_miaxoptions_expressinterface_mei_v1_4.miax_bbo_posting_increment_indicator = {}
 
 -- Size: Miax Bbo Posting Increment Indicator
@@ -1621,12 +1743,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.miax_bbo_posting_increment_indicator.
   local value = miax_miaxoptions_expressinterface_mei_v1_4.miax_bbo_posting_increment_indicator.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.miax_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.miax_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.miax_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: MIAX assigned ID of the Market Maker
+
 miax_miaxoptions_expressinterface_mei_v1_4.mpid = {}
 
 -- Size: Mpid
@@ -1644,12 +1768,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.mpid.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mpid, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Class
+-- ***********************************************************************
+-- Mpv Class: This valid width record is applicable for Options in this MPV class
+
 miax_miaxoptions_expressinterface_mei_v1_4.mpv_class = {}
 
 -- Size: Mpv Class
@@ -1676,12 +1802,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.mpv_class.dissect = function(buffer, 
   local value = miax_miaxoptions_expressinterface_mei_v1_4.mpv_class.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.mpv_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mpv_class, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mpv_class, range, value, display)
 
   return offset + length, value
 end
 
--- Notification Time
+-- ***********************************************************************
+-- Notification Time: Time at which this was generated by MIAX system.
+
 miax_miaxoptions_expressinterface_mei_v1_4.notification_time = {}
 
 -- Size: Notification Time
@@ -1733,12 +1861,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.notification_time.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.notification_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.notification_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.notification_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.notification_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_miaxoptions_expressinterface_mei_v1_4.opening_time = {}
 
 -- Size: Opening Time
@@ -1756,12 +1886,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.opening_time.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_miaxoptions_expressinterface_mei_v1_4.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1802,12 +1935,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.opening_underlying_market_code.dissec
   local value = miax_miaxoptions_expressinterface_mei_v1_4.opening_underlying_market_code.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price up to which the Market Maker is willing to match. Max Price: 99,999.999 This can be
+-- changed in a replacement eQuote. This is ignored for eQuote cancels.
+
 miax_miaxoptions_expressinterface_mei_v1_4.price = {}
 
 -- Size: Price
@@ -1834,12 +1970,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.price.dissect = function(buffer, offs
   local value = miax_miaxoptions_expressinterface_mei_v1_4.price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Quote Width
+-- ***********************************************************************
+-- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
+-- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
+
 miax_miaxoptions_expressinterface_mei_v1_4.priority_quote_width = {}
 
 -- Size: Priority Quote Width
@@ -1866,12 +2005,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.priority_quote_width.dissect = functi
   local value = miax_miaxoptions_expressinterface_mei_v1_4.priority_quote_width.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.priority_quote_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.priority_quote_width, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.priority_quote_width, range, value, display)
 
   return offset + length, value
 end
 
--- Product Add Update Time
+-- ***********************************************************************
+-- Product Add Update Time: Time at which this product is added/updated on MIAX system today.
+
 miax_miaxoptions_expressinterface_mei_v1_4.product_add_update_time = {}
 
 -- Size: Product Add Update Time
@@ -1923,12 +2064,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.product_add_update_time.dissect = fun
   local value = miax_miaxoptions_expressinterface_mei_v1_4.product_add_update_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.product_add_update_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.product_add_update_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.product_add_update_time, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
+-- valid for that session.
+
 miax_miaxoptions_expressinterface_mei_v1_4.product_id = {}
 
 -- Size: Product Id
@@ -1949,12 +2093,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.product_id.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.product_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 1
+-- ***********************************************************************
+-- Quantity 1: Usage: When Event Type is ‘O’, ‘L’ or ‘R’: MatchQty - Number of contracts ready to be
+-- matched (both buyers and sellers already present). Other Event Types: 0 (zero) Please refer to
+-- Appendix D for details.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quantity_1 = {}
 
 -- Size: Quantity 1
@@ -1975,12 +2123,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.quantity_1.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quantity_1.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quantity_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_1, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_1, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 2
+-- ***********************************************************************
+-- Quantity 2: Usage: When Event Type is ‘O’, ‘L’ or ‘R’: Routable Quantity. Number of contracts
+-- that may be routed. Other Event Types: 0 (zero) Please refer to Appendix D for details.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quantity_2 = {}
 
 -- Size: Quantity 2
@@ -2001,12 +2152,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.quantity_2.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quantity_2.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quantity_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_2, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 3
+-- ***********************************************************************
+-- Quantity 3: Usage: When Event Type is ‘O’,‘L’ or ‘R’: Imbalance Quantity. Number of contracts on
+-- the Imbalance Side that cannot be matched. Other Event Types: 0 (zero) Please refer to Appendix D
+-- for details.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quantity_3 = {}
 
 -- Size: Quantity 3
@@ -2027,12 +2182,17 @@ miax_miaxoptions_expressinterface_mei_v1_4.quantity_3.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quantity_3.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quantity_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_3, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_3, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 4
+-- ***********************************************************************
+-- Quantity 4: Usage: When Event Type is ‘O’, ‘L’ or ‘R’: Must Fill Quantity. Number of contracts,
+-- on the provided Side, that must be matched at the provided Price. These contracts are crossing
+-- the provided Price and MIAX is seeking liquidity for these contracts. Other Event Types: 0 (zero)
+-- Please refer to Appendix D for details.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quantity_4 = {}
 
 -- Size: Quantity 4
@@ -2053,12 +2213,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.quantity_4.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quantity_4.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quantity_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quantity_4, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Acceptance Increment Indicator
+-- ***********************************************************************
+-- Quote Acceptance Increment Indicator: This is the Minimum Price Variation for Quote acceptance as
+-- per MIAX rules
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_acceptance_increment_indicator = {}
 
 -- Size: Quote Acceptance Increment Indicator
@@ -2085,12 +2248,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_acceptance_increment_indicator.
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quote_acceptance_increment_indicator.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Ack Time
+-- ***********************************************************************
+-- Quote Ack Time: Time at which MIAX engine generated this response.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_ack_time = {}
 
 -- Size: Quote Ack Time
@@ -2142,12 +2307,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_ack_time.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quote_ack_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_ack_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_ack_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_ack_time, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Count
+-- ***********************************************************************
+-- Quote Count: Number of quotes in this bulk quote message.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_count = {}
 
 -- Size: Quote Count
@@ -2168,12 +2335,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_count.dissect = function(buffer
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quote_count.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_count, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_count, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Protection Reset Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_status = {}
 
 -- Size: Quote Protection Reset Status
@@ -2219,12 +2388,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_status.dissect
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_status = {}
 
 -- Size: Quote Status
@@ -2282,12 +2453,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_status.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quote_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_status, range, value, display)
 
   return offset + length, value
 end
 
--- Quotee Quote Side
+-- ***********************************************************************
+-- Quotee Quote Side: This is the side of the liquidity that is being canceled
+
 miax_miaxoptions_expressinterface_mei_v1_4.quotee_quote_side = {}
 
 -- Size: Quotee Quote Side
@@ -2313,12 +2486,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.quotee_quote_side.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.quotee_quote_side.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.quotee_quote_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quotee_quote_side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quotee_quote_side, range, value, display)
 
   return offset + length, value
 end
 
--- Relief Multiplier
+-- ***********************************************************************
+-- Relief Multiplier: Relief is the multiplier times the regular acceptable quote width. Eg: For a
+-- series with quote width of $0.25, a relief multiplier of 2 implies that the acceptable quote
+-- width is $0.50.
+
 miax_miaxoptions_expressinterface_mei_v1_4.relief_multiplier = {}
 
 -- Size: Relief Multiplier
@@ -2345,12 +2522,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.relief_multiplier.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.relief_multiplier.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.relief_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.relief_multiplier, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.relief_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
+
 miax_miaxoptions_expressinterface_mei_v1_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2371,12 +2552,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.requested_sequence_number.dissect = f
   local value = miax_miaxoptions_expressinterface_mei_v1_4.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
+
 miax_miaxoptions_expressinterface_mei_v1_4.requested_session = {}
 
 -- Size: Requested Session
@@ -2397,12 +2581,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.requested_session.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.requested_session.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: * Reserved for future use *
+
 miax_miaxoptions_expressinterface_mei_v1_4.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2423,12 +2609,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.reserved_1.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.reserved_1.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_expressinterface_mei_v1_4.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: ** Reserved for future use **
+
 miax_miaxoptions_expressinterface_mei_v1_4.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2449,12 +2637,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.reserved_8.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.reserved_8.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_expressinterface_mei_v1_4.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Restricted Option
+
 miax_miaxoptions_expressinterface_mei_v1_4.restricted_option = {}
 
 -- Size: Restricted Option
@@ -2480,12 +2670,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.restricted_option.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.restricted_option.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_miaxoptions_expressinterface_mei_v1_4.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2503,12 +2695,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.security_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_miaxoptions_expressinterface_mei_v1_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2529,12 +2723,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.sequence_number.dissect = function(bu
   local value = miax_miaxoptions_expressinterface_mei_v1_4.sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
+
 miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2567,12 +2763,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message_type.dissect = func
   local value = miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -2593,12 +2791,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_length.dissect = function
   local value = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -2634,12 +2834,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_type.dissect = function(b
   local value = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: 1.0 (right padded with spaces)
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_version = {}
 
 -- Size: Sesm Version
@@ -2657,12 +2859,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_version.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: MIAX assigned ID for the current trading session
+
 miax_miaxoptions_expressinterface_mei_v1_4.session_id = {}
 
 -- Size: Session Id
@@ -2683,12 +2887,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.session_id.dissect = function(buffer,
   local value = miax_miaxoptions_expressinterface_mei_v1_4.session_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of this eQuote
+
 miax_miaxoptions_expressinterface_mei_v1_4.side = {}
 
 -- Size: Side
@@ -2715,12 +2921,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.side.dissect = function(buffer, offse
   local value = miax_miaxoptions_expressinterface_mei_v1_4.side.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of contracts. Max Size: 999,999 This can be changed in a replacement eQuote. Not
+-- applicable for eQuote cancel because eQuote cancel request will result in entire remaining size
+-- to be canceled.
+
 miax_miaxoptions_expressinterface_mei_v1_4.size = {}
 
 -- Size: Size
@@ -2741,12 +2951,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.size.dissect = function(buffer, offse
   local value = miax_miaxoptions_expressinterface_mei_v1_4.size.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.size, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Source
+
 miax_miaxoptions_expressinterface_mei_v1_4.source = {}
 
 -- Size: Source
@@ -2772,12 +2984,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.source.dissect = function(buffer, off
   local value = miax_miaxoptions_expressinterface_mei_v1_4.source.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.source, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_miaxoptions_expressinterface_mei_v1_4.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2798,12 +3012,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.start_sequence_number.dissect = funct
   local value = miax_miaxoptions_expressinterface_mei_v1_4.start_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_miaxoptions_expressinterface_mei_v1_4.strike_price = {}
 
 -- Size: Strike Price
@@ -2830,12 +3046,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.strike_price.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.strike_price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.system_status = {}
 
 -- Size: System Status
@@ -2866,12 +3084,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.system_status.dissect = function(buff
   local value = miax_miaxoptions_expressinterface_mei_v1_4.system_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Target Message Id
+-- ***********************************************************************
+-- Target Message Id: Zero if this is a new request. Otherwise, Client Message ID of the pending
+-- eQuote that is being replaced.
+
 miax_miaxoptions_expressinterface_mei_v1_4.target_message_id = {}
 
 -- Size: Target Message Id
@@ -2892,12 +3113,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.target_message_id.dissect = function(
   local value = miax_miaxoptions_expressinterface_mei_v1_4.target_message_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.target_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.target_message_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.target_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_miaxoptions_expressinterface_mei_v1_4.test_text = {}
 
 -- Display: Test Text
@@ -2911,12 +3134,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.test_text.dissect = function(buffer, 
   local value = range:string()
   local display = miax_miaxoptions_expressinterface_mei_v1_4.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: MIAX Trade ID
+
 miax_miaxoptions_expressinterface_mei_v1_4.trade_id = {}
 
 -- Size: Trade Id
@@ -2937,12 +3162,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.trade_id.dissect = function(buffer, o
   local value = miax_miaxoptions_expressinterface_mei_v1_4.trade_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.trade_status = {}
 
 -- Size: Trade Status
@@ -2967,12 +3194,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.trade_status.dissect = function(buffe
   local value = miax_miaxoptions_expressinterface_mei_v1_4.trade_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.trade_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trade_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trade_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Status
+
 miax_miaxoptions_expressinterface_mei_v1_4.trading_status = {}
 
 -- Size: Trading Status
@@ -2999,12 +3228,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.trading_status.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.trading_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trigger Reason
+
 miax_miaxoptions_expressinterface_mei_v1_4.trigger_reason = {}
 
 -- Size: Trigger Reason
@@ -3032,12 +3263,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.trigger_reason.dissect = function(buf
   local value = miax_miaxoptions_expressinterface_mei_v1_4.trigger_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.trigger_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trigger_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trigger_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_miaxoptions_expressinterface_mei_v1_4.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3055,12 +3288,15 @@ miax_miaxoptions_expressinterface_mei_v1_4.underlying_symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Message type of the application message the unsequenced data packet
+-- carries
+
 miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3096,12 +3332,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message_type.dissect = fu
   local value = miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username issued by MIAX during initial setup
+
 miax_miaxoptions_expressinterface_mei_v1_4.username = {}
 
 -- Size: Username
@@ -3119,7 +3357,7 @@ miax_miaxoptions_expressinterface_mei_v1_4.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_expressinterface_mei_v1_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.username, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -3129,7 +3367,10 @@ end
 -- Dissect Miax MiaxOptions ExpressInterface Mei 1.4
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
+
 miax_miaxoptions_expressinterface_mei_v1_4.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -3168,12 +3409,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.test_packet, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3182,7 +3423,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.test_packet.dissect = function(buffer
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
+
 miax_miaxoptions_expressinterface_mei_v1_4.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3199,7 +3443,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.client_heartbeat.dissect = function(b
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_miaxoptions_expressinterface_mei_v1_4.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3216,7 +3463,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.server_heartbeat.dissect = function(b
   return offset
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The server will send an End of Session packet to denote that the current session
+-- is finished
+
 miax_miaxoptions_expressinterface_mei_v1_4.end_of_session = {}
 
 -- Display: End Of Session
@@ -3233,7 +3483,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.end_of_session.dissect = function(buf
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_miaxoptions_expressinterface_mei_v1_4.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -3277,12 +3530,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3291,7 +3544,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.goodbye_packet.dissect = function(buf
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_miaxoptions_expressinterface_mei_v1_4.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -3335,12 +3591,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.logout_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3349,7 +3605,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.logout_request.dissect = function(buf
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
+
 miax_miaxoptions_expressinterface_mei_v1_4.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -3379,12 +3638,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.retransmission_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3393,7 +3652,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.retransmission_request.dissect = func
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
+
 miax_miaxoptions_expressinterface_mei_v1_4.synchronization_complete = {}
 
 -- Display: Synchronization Complete
@@ -3410,7 +3672,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.synchronization_complete.dissect = fu
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
+
 miax_miaxoptions_expressinterface_mei_v1_4.login_response = {}
 
 -- Size: Login Response
@@ -3444,12 +3709,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.login_response.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3458,7 +3723,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.login_response.dissect = function(buf
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
+
 miax_miaxoptions_expressinterface_mei_v1_4.login_request = {}
 
 -- Size: Login Request
@@ -3504,12 +3772,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.login_request.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.login_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3518,7 +3786,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.login_request.dissect = function(buff
   end
 end
 
--- Cancel Notification
+-- ***********************************************************************
+-- Cancel Notification: This is the message format that will be used to notify firms about system
+-- generated or firm requested quote and eQuote cancels.
+
 miax_miaxoptions_expressinterface_mei_v1_4.cancel_notification = {}
 
 -- Size: Cancel Notification
@@ -3580,12 +3851,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.cancel_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.cancel_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.cancel_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.cancel_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.cancel_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3594,7 +3865,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.cancel_notification.dissect = functio
   end
 end
 
--- Liquidity Seeking Event Notification
+-- ***********************************************************************
+-- Liquidity Seeking Event Notification: This message format will be used to notify firms of opening
+-- imbalances and auction initiation.
+
 miax_miaxoptions_expressinterface_mei_v1_4.liquidity_seeking_event_notification = {}
 
 -- Size: Liquidity Seeking Event Notification
@@ -3668,12 +3942,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.liquidity_seeking_event_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.liquidity_seeking_event_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.liquidity_seeking_event_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.liquidity_seeking_event_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.liquidity_seeking_event_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3682,7 +3956,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.liquidity_seeking_event_notification.
   end
 end
 
--- Quote Protection Trigger Notification
+-- ***********************************************************************
+-- Quote Protection Trigger Notification: This message format will be used to notify firms when an
+-- MPID is placed under quote protection. Quote protection can be triggered due to any one of the
+-- reasons listed in the message below.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_trigger_notification = {}
 
 -- Size: Quote Protection Trigger Notification
@@ -3720,12 +3998,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_trigger_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_trigger_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_trigger_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_trigger_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_trigger_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3734,7 +4012,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_trigger_notification
   end
 end
 
--- Quote Protection Reset Response
+-- ***********************************************************************
+-- Quote Protection Reset Response: This message format is used to inform the firms of the status of
+-- their Quote Protection Reset request.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_response = {}
 
 -- Size: Quote Protection Reset Response
@@ -3768,12 +4049,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3782,7 +4063,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_response.disse
   end
 end
 
--- Quote Protection Reset Request
+-- ***********************************************************************
+-- Quote Protection Reset Request: Following a quote protection being engaged for a given MPID and
+-- underlying, firms must use this message format to reset their Quote Protection in order to start
+-- quoting for any option of the specified underlying.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_request = {}
 
 -- Size: Quote Protection Reset Request
@@ -3816,12 +4101,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_protection_reset_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3830,7 +4115,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_protection_reset_request.dissec
   end
 end
 
--- Mass Quote Cancel Response
+-- ***********************************************************************
+-- Mass Quote Cancel Response: This message format will be used to inform the firm about the status
+-- of their previous mass quote cancel request.
+
 miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_response = {}
 
 -- Size: Mass Quote Cancel Response
@@ -3864,12 +4152,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3878,7 +4166,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_response.dissect = 
   end
 end
 
--- Mass Quote Cancel Request
+-- ***********************************************************************
+-- Mass Quote Cancel Request: Firms can use this message format to request the cancelation of all
+-- quotes and eQuotes for an MPID, or all quotes and eQuotes for an MPID for all series for an
+-- underlying
+
 miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_request = {}
 
 -- Size: Mass Quote Cancel Request
@@ -3912,12 +4204,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.mass_quote_cancel_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3926,7 +4218,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.mass_quote_cancel_request.dissect = f
   end
 end
 
--- Enhanced Quote E Quote Message
+-- ***********************************************************************
+-- Enhanced Quote E Quote Message: This is the format for an eQuote message that can be sent either
+-- to match with orders and quotes on the MIAX book or when responding to a liquidity seeking event.
+
 miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_message = {}
 
 -- Size: Enhanced Quote E Quote Message
@@ -3988,12 +4283,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.enhanced_quote_e_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.enhanced_quote_e_quote_message, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4002,7 +4297,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_message.dissec
   end
 end
 
--- Single Side Quote Response
+-- ***********************************************************************
+-- Single Side Quote Response: 1 to 50 single-side quote responses
+
 miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response = {}
 
 -- Size: Single Side Quote Response
@@ -4021,8 +4318,8 @@ miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response.fields = f
 
   -- Implicit Single Side Quote Response Index
   if single_side_quote_response_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_response_index, single_side_quote_response_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_response_index, single_side_quote_response_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Status: Alphanumeric
@@ -4038,12 +4335,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response.dissect = function(buffer, offset, packet, parent, single_side_quote_response_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response.fields(buffer, offset, packet, parent, single_side_quote_response_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4052,7 +4349,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote_response.dissect = 
   end
 end
 
--- Bulk Quote Response
+-- ***********************************************************************
+-- Bulk Quote Response: This message format will be used to inform the firm of the status of quotes
+-- sent in the bulk quote request.
+
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_response = {}
 
 -- Calculate size of: Bulk Quote Response
@@ -4117,12 +4417,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4131,7 +4431,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_response.dissect = functio
   end
 end
 
--- Single Side Quote
+-- ***********************************************************************
+-- Single Side Quote: 1 to 50 single-side quotes
+
 miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote = {}
 
 -- Size: Single Side Quote
@@ -4152,8 +4454,8 @@ miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote.fields = function(b
 
   -- Implicit Single Side Quote Index
   if single_side_quote_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_index, single_side_quote_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote_index, single_side_quote_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -4175,12 +4477,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote.dissect = function(buffer, offset, packet, parent, single_side_quote_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.single_side_quote, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote.fields(buffer, offset, packet, parent, single_side_quote_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4189,7 +4491,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.single_side_quote.dissect = function(
   end
 end
 
--- Bulk Quote Message
+-- ***********************************************************************
+-- Bulk Quote Message: Firms can use this message format to send up to 50 single sided quotes.
+-- Single sided quotes enables the firms to prioritize the update of more important quotes and sides
+-- ahead of other quotes.
+
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_message = {}
 
 -- Calculate size of: Bulk Quote Message
@@ -4239,12 +4545,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.bulk_quote_message, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4253,7 +4559,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.bulk_quote_message.dissect = function
   end
 end
 
--- Arm Settings Update Response
+-- ***********************************************************************
+-- Arm Settings Update Response: MIAX uses this format to respond to the firm with a status of their
+-- ARM protection settings request.
+
 miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_response = {}
 
 -- Size: Arm Settings Update Response
@@ -4291,12 +4600,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4305,7 +4614,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_response.dissect 
   end
 end
 
--- Arm Settings Update Request
+-- ***********************************************************************
+-- Arm Settings Update Request: Firms can use this message format to set up their ARM protection
+-- settings for each session. Changes to these settings can be made throughout the day.
+
 miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_request = {}
 
 -- Size: Arm Settings Update Request
@@ -4351,12 +4663,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_settings_update_request, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4365,7 +4677,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.arm_settings_update_request.dissect =
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -4394,7 +4708,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_message.dissect = functio
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-level protocol
+
 miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4432,11 +4749,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4447,7 +4764,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Execution Notification
+-- ***********************************************************************
+-- Execution Notification: This message format will be used to notify the firms of executions of
+-- their quotes and eQuotes.
+
 miax_miaxoptions_expressinterface_mei_v1_4.execution_notification = {}
 
 -- Size: Execution Notification
@@ -4529,12 +4849,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.execution_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4543,7 +4863,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.execution_notification.dissect = func
   end
 end
 
--- Arm Protection Settings Notification
+-- ***********************************************************************
+-- Arm Protection Settings Notification: This message format will be used to notify firms of their
+-- ARM settings. All the ARM settings will be published upon system initialization and each
+-- subsequent change will also be published.
+
 miax_miaxoptions_expressinterface_mei_v1_4.arm_protection_settings_notification = {}
 
 -- Size: Arm Protection Settings Notification
@@ -4593,12 +4917,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.arm_protection_settings_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_protection_settings_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.arm_protection_settings_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.arm_protection_settings_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.arm_protection_settings_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4607,7 +4931,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.arm_protection_settings_notification.
   end
 end
 
--- Quote Width Relief Notification
+-- ***********************************************************************
+-- Quote Width Relief Notification: This message format will be used to notify the firms if and when
+-- MIAX grants relief to the valid quote width parameters for Opening as specified in the rules and
+-- regulatory circulars of MIAX Options market.
+
 miax_miaxoptions_expressinterface_mei_v1_4.quote_width_relief_notification = {}
 
 -- Size: Quote Width Relief Notification
@@ -4641,12 +4969,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.quote_width_relief_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_width_relief_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.quote_width_relief_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.quote_width_relief_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.quote_width_relief_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4655,7 +4983,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.quote_width_relief_notification.disse
   end
 end
 
--- Trading Status Notification
+-- ***********************************************************************
+-- Trading Status Notification: This message format will be used to notify the firms of changes to
+-- the trading status of an option or trigger of market-wide circuit breakers on the MIAX Options
+-- market.
+
 miax_miaxoptions_expressinterface_mei_v1_4.trading_status_notification = {}
 
 -- Size: Trading Status Notification
@@ -4693,12 +5025,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.trading_status_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trading_status_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.trading_status_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.trading_status_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.trading_status_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4707,7 +5039,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.trading_status_notification.dissect =
   end
 end
 
--- System State Notification
+-- ***********************************************************************
+-- System State Notification: This message format is used to notify the firms of the state changes
+-- of the system. This is an exchange-wide notification and not a symbol or member based
+-- notification.
+
 miax_miaxoptions_expressinterface_mei_v1_4.system_state_notification = {}
 
 -- Size: System State Notification
@@ -4745,12 +5081,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.system_state_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.system_state_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.system_state_notification, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.system_state_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.system_state_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4759,7 +5095,12 @@ miax_miaxoptions_expressinterface_mei_v1_4.system_state_notification.dissect = f
   end
 end
 
--- Enhanced Quote E Quote Response
+-- ***********************************************************************
+-- Enhanced Quote E Quote Response: This message indicates if the eQuote was accepted or rejected.
+-- Note that this message does not report executions. For executions, please refer to the Execution
+-- notification. For the unexecuted part that gets canceled, please refer to the Cancel
+-- notification.
+
 miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_response = {}
 
 -- Size: Enhanced Quote E Quote Response
@@ -4797,12 +5138,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.enhanced_quote_e_quote_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.enhanced_quote_e_quote_response, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4811,7 +5152,14 @@ miax_miaxoptions_expressinterface_mei_v1_4.enhanced_quote_e_quote_response.disse
   end
 end
 
--- Valid Quote Width For Opening
+-- ***********************************************************************
+-- Valid Quote Width For Opening: This message format will be used to convey to the firms the Valid
+-- Quote Width settings applicable to the Opening process of MIAX Options market. Each message
+-- describes a row of the Valid Quote Width table with a low end of the applicable price range and
+-- corresponding maximum quote width. The high end of the applicable price range is up to, but not
+-- including the next row's low end applicable price range if provided or infinity for the last row.
+-- If the table has to be reloaded, all rows will be resent. Refer to Appendix C for an example.
+
 miax_miaxoptions_expressinterface_mei_v1_4.valid_quote_width_for_opening = {}
 
 -- Size: Valid Quote Width For Opening
@@ -4853,12 +5201,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.valid_quote_width_for_opening.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.valid_quote_width_for_opening, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.valid_quote_width_for_opening, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.valid_quote_width_for_opening.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.valid_quote_width_for_opening.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4867,7 +5215,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.valid_quote_width_for_opening.dissect
   end
 end
 
--- Series Update
+-- ***********************************************************************
+-- Series Update: This is the message format that will be used to disseminate all Option series
+-- traded on MIAX for the current session on the cloud associated for this connection.
+
 miax_miaxoptions_expressinterface_mei_v1_4.series_update = {}
 
 -- Size: Series Update
@@ -4961,12 +5312,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.series_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.series_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.series_update, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.series_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.series_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4975,7 +5326,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.series_update.dissect = function(buff
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -5001,7 +5354,10 @@ miax_miaxoptions_expressinterface_mei_v1_4.sequenced_message.dissect = function(
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
+
 miax_miaxoptions_expressinterface_mei_v1_4.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -5042,11 +5398,11 @@ miax_miaxoptions_expressinterface_mei_v1_4.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_expressinterface_mei_v1_4.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5057,7 +5413,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.sequenced_data_packet.dissect = funct
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -5086,7 +5444,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_payload.dissect = function(buffe
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -5116,12 +5476,12 @@ end
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5130,7 +5490,9 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_packet_header.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_miaxoptions_expressinterface_mei_v1_4.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -5163,16 +5525,16 @@ miax_miaxoptions_expressinterface_mei_v1_4.sesm_tcp_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_expressinterface_mei_v1_4.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_expressinterface_mei_v1_4.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_expressinterface_mei_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_miaxoptions_expressinterface_mei_v1_4.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5209,7 +5571,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: SesM Packet
+
 miax_miaxoptions_expressinterface_mei_v1_4.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5268,7 +5632,7 @@ function omi_miax_miaxoptions_expressinterface_mei_v1_4.dissector(buffer, packet
   packet.cols.protocol = omi_miax_miaxoptions_expressinterface_mei_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_4, buffer(), omi_miax_miaxoptions_expressinterface_mei_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v1_4, buffer(), omi_miax_miaxoptions_expressinterface_mei_v1_4.description, "("..buffer:len().." Bytes)")
   return miax_miaxoptions_expressinterface_mei_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

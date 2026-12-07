@@ -142,6 +142,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -199,7 +213,9 @@ end
 -- Miax MiaxOptions Mpf Mach 1.0 Fields
 -----------------------------------------------------------------------
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_miaxoptions_mpf_mach_v1_0.application_protocol = {}
 
 -- Size: Application Protocol
@@ -217,12 +233,14 @@ miax_miaxoptions_mpf_mach_v1_0.application_protocol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_mpf_mach_v1_0.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Futures Exchange during initial setup
+
 miax_miaxoptions_mpf_mach_v1_0.computer_id = {}
 
 -- Size: Computer Id
@@ -240,12 +258,14 @@ miax_miaxoptions_mpf_mach_v1_0.computer_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_mpf_mach_v1_0.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_miaxoptions_mpf_mach_v1_0.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -266,12 +286,14 @@ miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.dissect = function(buffer, of
   local value = miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -292,12 +314,14 @@ miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.dissect = function(buffer
   local value = miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_miaxoptions_mpf_mach_v1_0.login_status = {}
 
 -- Size: Login Status
@@ -343,12 +367,14 @@ miax_miaxoptions_mpf_mach_v1_0.login_status.dissect = function(buffer, offset, p
   local value = miax_miaxoptions_mpf_mach_v1_0.login_status.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_miaxoptions_mpf_mach_v1_0.logout_reason = {}
 
 -- Size: Logout Reason
@@ -382,12 +408,14 @@ miax_miaxoptions_mpf_mach_v1_0.logout_reason.dissect = function(buffer, offset, 
   local value = miax_miaxoptions_mpf_mach_v1_0.logout_reason.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_miaxoptions_mpf_mach_v1_0.logout_text = {}
 
 -- Display: Logout Text
@@ -401,12 +429,14 @@ miax_miaxoptions_mpf_mach_v1_0.logout_text.dissect = function(buffer, offset, pa
   local value = range:string()
   local display = miax_miaxoptions_mpf_mach_v1_0.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_miaxoptions_mpf_mach_v1_0.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -427,12 +457,14 @@ miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.dissect = function(buffer, off
   local value = miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_miaxoptions_mpf_mach_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -458,12 +490,14 @@ miax_miaxoptions_mpf_mach_v1_0.message_type.dissect = function(buffer, offset, p
   local value = miax_miaxoptions_mpf_mach_v1_0.message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this index value was calculated.
+
 miax_miaxoptions_mpf_mach_v1_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -484,12 +518,14 @@ miax_miaxoptions_mpf_mach_v1_0.nanoseconds.dissect = function(buffer, offset, pa
   local value = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -510,12 +546,14 @@ miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.dissect = function(buf
   local value = miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_miaxoptions_mpf_mach_v1_0.packet_length = {}
 
 -- Size: Packet Length
@@ -536,12 +574,14 @@ miax_miaxoptions_mpf_mach_v1_0.packet_length.dissect = function(buffer, offset, 
   local value = miax_miaxoptions_mpf_mach_v1_0.packet_length.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_miaxoptions_mpf_mach_v1_0.packet_type = {}
 
 -- Size: Packet Type
@@ -569,12 +609,14 @@ miax_miaxoptions_mpf_mach_v1_0.packet_type.dissect = function(buffer, offset, pa
   local value = miax_miaxoptions_mpf_mach_v1_0.packet_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Refresh Message Type
+-- ***********************************************************************
+-- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
+
 miax_miaxoptions_mpf_mach_v1_0.refresh_message_type = {}
 
 -- Size: Refresh Message Type
@@ -600,12 +642,14 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.dissect = function(buffer, o
   local value = miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -626,12 +670,15 @@ miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.dissect = function(buff
   local value = miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
+-- log into the currently active session
+
 miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -652,12 +699,15 @@ miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.dissect = function(b
   local value = miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_miaxoptions_mpf_mach_v1_0.seconds = {}
 
 -- Size: Seconds
@@ -674,8 +724,8 @@ miax_miaxoptions_mpf_mach_v1_0.seconds.generated = function(value, range, packet
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_mpf_mach_v1_0.fields.seconds
   if miax_miaxoptions_mpf_mach_v1_0.timestamp_format == 3 then field = omi_miax_miaxoptions_mpf_mach_v1_0.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -690,12 +740,14 @@ miax_miaxoptions_mpf_mach_v1_0.seconds.dissect = function(buffer, offset, packet
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Original sequence number from the live feed.
+
 miax_miaxoptions_mpf_mach_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -716,12 +768,15 @@ miax_miaxoptions_mpf_mach_v1_0.sequence_number.dissect = function(buffer, offset
   local value = miax_miaxoptions_mpf_mach_v1_0.sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
+-- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
+
 miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -742,12 +797,14 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.dissect = function(buffer,
   local value = miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -768,12 +825,14 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.dissect = function(buffer, off
   local value = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -809,12 +868,14 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.dissect = function(buffer, offse
   local value = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: Protocol version
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_version = {}
 
 -- Size: Sesm Version
@@ -832,12 +893,14 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_version.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_mpf_mach_v1_0.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_miaxoptions_mpf_mach_v1_0.session_number = {}
 
 -- Size: Session Number
@@ -858,12 +921,14 @@ miax_miaxoptions_mpf_mach_v1_0.session_number.dissect = function(buffer, offset,
   local value = miax_miaxoptions_mpf_mach_v1_0.session_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_miaxoptions_mpf_mach_v1_0.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -884,12 +949,14 @@ miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.dissect = function(buffer, 
   local value = miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Index or Settlement Symbol
+
 miax_miaxoptions_mpf_mach_v1_0.symbol = {}
 
 -- Size: Symbol
@@ -907,12 +974,14 @@ miax_miaxoptions_mpf_mach_v1_0.symbol.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_mpf_mach_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_miaxoptions_mpf_mach_v1_0.test_text = {}
 
 -- Display: Test Text
@@ -926,12 +995,14 @@ miax_miaxoptions_mpf_mach_v1_0.test_text.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = miax_miaxoptions_mpf_mach_v1_0.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_miaxoptions_mpf_mach_v1_0.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -952,12 +1023,15 @@ miax_miaxoptions_mpf_mach_v1_0.trading_session_id.dissect = function(buffer, off
   local value = miax_miaxoptions_mpf_mach_v1_0.trading_session_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
+-- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -984,12 +1058,14 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.dissect = function(buffe
   local value = miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_miaxoptions_mpf_mach_v1_0.username = {}
 
 -- Size: Username
@@ -1007,12 +1083,14 @@ miax_miaxoptions_mpf_mach_v1_0.username.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_mpf_mach_v1_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.username, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Index or Settlement Value
+
 miax_miaxoptions_mpf_mach_v1_0.value = {}
 
 -- Size: Value
@@ -1039,12 +1117,14 @@ miax_miaxoptions_mpf_mach_v1_0.value.dissect = function(buffer, offset, packet, 
   local value = miax_miaxoptions_mpf_mach_v1_0.value.translate(raw)
   local display = miax_miaxoptions_mpf_mach_v1_0.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.value, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_miaxoptions_mpf_mach_v1_0.timestamp = {}
 
 -- Translate: Timestamp
@@ -1069,12 +1149,12 @@ miax_miaxoptions_mpf_mach_v1_0.timestamp.composite = function(buffer, offset, st
   local nanoseconds = range:le_uint()
   local value = miax_miaxoptions_mpf_mach_v1_0.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_miaxoptions_mpf_mach_v1_0.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.timestamp, range, value, display)
 
   miax_miaxoptions_mpf_mach_v1_0.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1097,7 +1177,10 @@ end
 -- Dissect Miax MiaxOptions Mpf Mach 1.0
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_miaxoptions_mpf_mach_v1_0.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -1136,12 +1219,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.test_packet, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1150,7 +1233,10 @@ miax_miaxoptions_mpf_mach_v1_0.test_packet.dissect = function(buffer, offset, pa
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_miaxoptions_mpf_mach_v1_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -1167,7 +1253,10 @@ miax_miaxoptions_mpf_mach_v1_0.client_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_miaxoptions_mpf_mach_v1_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -1184,7 +1273,10 @@ miax_miaxoptions_mpf_mach_v1_0.server_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- session is finished
+
 miax_miaxoptions_mpf_mach_v1_0.trading_session_update = {}
 
 -- Display: Trading Session Update
@@ -1201,7 +1293,10 @@ miax_miaxoptions_mpf_mach_v1_0.trading_session_update.dissect = function(buffer,
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_miaxoptions_mpf_mach_v1_0.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -1245,12 +1340,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1259,7 +1354,10 @@ miax_miaxoptions_mpf_mach_v1_0.goodbye_packet.dissect = function(buffer, offset,
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_miaxoptions_mpf_mach_v1_0.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -1303,12 +1401,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_request, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1317,7 +1415,10 @@ miax_miaxoptions_mpf_mach_v1_0.logout_request.dissect = function(buffer, offset,
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_miaxoptions_mpf_mach_v1_0.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -1347,12 +1448,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.retransmission_request, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1361,7 +1462,10 @@ miax_miaxoptions_mpf_mach_v1_0.retransmission_request.dissect = function(buffer,
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_miaxoptions_mpf_mach_v1_0.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -1387,12 +1491,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1401,7 +1505,10 @@ miax_miaxoptions_mpf_mach_v1_0.synchronization_complete.dissect = function(buffe
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_miaxoptions_mpf_mach_v1_0.login_response = {}
 
 -- Size: Login Response
@@ -1439,12 +1546,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_response, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1453,7 +1560,10 @@ miax_miaxoptions_mpf_mach_v1_0.login_response.dissect = function(buffer, offset,
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_miaxoptions_mpf_mach_v1_0.login_request = {}
 
 -- Size: Login Request
@@ -1499,12 +1609,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_request, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1513,7 +1623,10 @@ miax_miaxoptions_mpf_mach_v1_0.login_request.dissect = function(buffer, offset, 
   end
 end
 
--- End Of Refresh Notification Message
+-- ***********************************************************************
+-- End Of Refresh Notification Message: Sent by MIAX Options over the MPF Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
 miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message = {}
 
 -- Size: End Of Refresh Notification Message
@@ -1539,12 +1652,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.end_of_refresh_notification_message, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1666,11 @@ miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message.dissect = fun
   end
 end
 
--- Index Value Message
+-- ***********************************************************************
+-- Index Value Message: This is the message format that will be used to disseminate current index
+-- value. The index value may be the index cash value or the index settlement value, as identified
+-- by the Index Symbol.
+
 miax_miaxoptions_mpf_mach_v1_0.index_value_message = {}
 
 -- Size: Index Value Message
@@ -1587,12 +1704,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.index_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.index_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.index_value_message, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.index_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.index_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1601,7 +1718,10 @@ miax_miaxoptions_mpf_mach_v1_0.index_value_message.dissect = function(buffer, of
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the “seconds”
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_miaxoptions_mpf_mach_v1_0.system_time_message = {}
 
 -- Size: System Time Message
@@ -1634,12 +1754,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.system_time_message, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1648,7 +1768,9 @@ miax_miaxoptions_mpf_mach_v1_0.system_time_message.dissect = function(buffer, of
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_miaxoptions_mpf_mach_v1_0.data = {}
 
 -- Dispatch: Data
@@ -1667,7 +1789,9 @@ miax_miaxoptions_mpf_mach_v1_0.data.dissect = function(buffer, offset, packet, p
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_miaxoptions_mpf_mach_v1_0.application_message = {}
 
 -- Display: Application Message
@@ -1697,16 +1821,16 @@ miax_miaxoptions_mpf_mach_v1_0.application_message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.application_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_mpf_mach_v1_0.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_mpf_mach_v1_0.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_mpf_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_miaxoptions_mpf_mach_v1_0.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1722,7 +1846,13 @@ miax_miaxoptions_mpf_mach_v1_0.application_message.dissect = function(buffer, of
   end
 end
 
--- Refresh Response Message
+-- ***********************************************************************
+-- Refresh Response Message: Sent by MIAX Options over the MPF Retransmission Interface (SesM
+-- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
+-- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
+-- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
+-- case-distinct discrimination.
+
 miax_miaxoptions_mpf_mach_v1_0.refresh_response_message = {}
 
 -- Calculate size of: Refresh Response Message
@@ -1766,12 +1896,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.refresh_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_response_message, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.refresh_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.refresh_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1780,7 +1910,11 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_response_message.dissect = function(buffe
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by the firm over the MPF Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
+
 miax_miaxoptions_mpf_mach_v1_0.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -1806,12 +1940,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_request_message, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1820,7 +1954,9 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_request_message.dissect = function(buffer
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -1840,7 +1976,10 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -1878,11 +2017,11 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1893,7 +2032,10 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet.dissect = function(buffer
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -1937,11 +2079,11 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1952,7 +2094,9 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet.dissect = function(buffer, 
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -1981,7 +2125,9 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_payload.dissect = function(buffer, offset, p
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -2011,12 +2157,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2025,7 +2171,9 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_miaxoptions_mpf_mach_v1_0.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -2058,16 +2206,16 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_tcp_packet.dissect = function(buffer, offset
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_mpf_mach_v1_0.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_mpf_mach_v1_0.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_mpf_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_miaxoptions_mpf_mach_v1_0.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2104,7 +2252,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: SesM Packet
+
 miax_miaxoptions_mpf_mach_v1_0.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2156,7 +2306,9 @@ miax_miaxoptions_mpf_mach_v1_0.tcp_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_miaxoptions_mpf_mach_v1_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -2173,7 +2325,9 @@ miax_miaxoptions_mpf_mach_v1_0.end_of_session.dissect = function(buffer, offset,
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_miaxoptions_mpf_mach_v1_0.start_of_session = {}
 
 -- Display: Start Of Session
@@ -2190,7 +2344,9 @@ miax_miaxoptions_mpf_mach_v1_0.start_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_miaxoptions_mpf_mach_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2207,7 +2363,9 @@ miax_miaxoptions_mpf_mach_v1_0.heartbeat.dissect = function(buffer, offset, pack
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_miaxoptions_mpf_mach_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -2228,7 +2386,9 @@ miax_miaxoptions_mpf_mach_v1_0.payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_miaxoptions_mpf_mach_v1_0.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -2266,12 +2426,12 @@ end
 miax_miaxoptions_mpf_mach_v1_0.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_mpf_mach_v1_0.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_mpf_mach_v1_0.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2280,7 +2440,9 @@ miax_miaxoptions_mpf_mach_v1_0.mach_packet_header.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_miaxoptions_mpf_mach_v1_0.mach_message = {}
 
 -- Display: Mach Message
@@ -2313,16 +2475,16 @@ miax_miaxoptions_mpf_mach_v1_0.mach_message.dissect = function(buffer, offset, p
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_mpf_mach_v1_0.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_mpf_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_mpf_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_miaxoptions_mpf_mach_v1_0.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2338,7 +2500,9 @@ miax_miaxoptions_mpf_mach_v1_0.mach_message.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Udp Packet
+
 miax_miaxoptions_mpf_mach_v1_0.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -2413,13 +2577,13 @@ function omi_miax_miaxoptions_mpf_mach_v1_0.dissector(buffer, packet, parent)
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0, buffer(), omi_miax_miaxoptions_mpf_mach_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0, buffer(), omi_miax_miaxoptions_mpf_mach_v1_0.description, "("..buffer:len().." Bytes)")
     return miax_miaxoptions_mpf_mach_v1_0.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_miaxoptions_mpf_mach_v1_0, buffer(), omi_miax_miaxoptions_mpf_mach_v1_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_miaxoptions_mpf_mach_v1_0, buffer(), omi_miax_miaxoptions_mpf_mach_v1_0.description, "("..buffer:len().." Bytes)")
     return miax_miaxoptions_mpf_mach_v1_0.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

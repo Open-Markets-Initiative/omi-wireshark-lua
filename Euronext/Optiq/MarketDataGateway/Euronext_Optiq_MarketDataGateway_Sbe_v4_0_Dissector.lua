@@ -557,6 +557,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -641,7 +655,9 @@ end
 -- Euronext Optiq MarketDataGateway Sbe 4.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Action Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.action_type = {}
 
 -- Size: Action Type
@@ -673,12 +689,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.action_type.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.action_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.action_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Amount Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.amount_decimals = {}
 
 -- Size: Amount Decimals
@@ -704,12 +722,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.amount_decimals.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.amount_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.amount_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.amount_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.amount_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Offer Date Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time = {}
 
 -- Size: Bid Offer Date Time
@@ -730,12 +750,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Bid Offer Date Time Optional
+-- ***********************************************************************
+-- Bid Offer Date Time Optional: bidOfferDateTime
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time_optional = {}
 
 -- Size: Bid Offer Date Time Optional
@@ -761,12 +783,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time_optional.dissect =
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.bid_offer_date_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bid_offer_date_time_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bid_offer_date_time_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bid_price = {}
 
 -- Size: Bid Price
@@ -792,12 +816,15 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bid_price.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.bid_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bid_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 euronext_optiq_marketdatagateway_sbe_v4_0.block_length = {}
 
 -- Size: Block Length
@@ -818,12 +845,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.block_length.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.block_length.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
--- Block Length Short
+-- ***********************************************************************
+-- Block Length Short: blockLength
+
 euronext_optiq_marketdatagateway_sbe_v4_0.block_length_short = {}
 
 -- Size: Block Length Short
@@ -844,12 +873,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.block_length_short.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.block_length_short.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.block_length_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_length_short, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_length_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Trade Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.block_trade_code = {}
 
 -- Size: Block Trade Code
@@ -898,12 +929,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.block_trade_code.dissect = function(bu
     display = "Block Trade Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_trade_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.block_trade_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book State
+
 euronext_optiq_marketdatagateway_sbe_v4_0.book_state = {}
 
 -- Size: Book State
@@ -955,12 +988,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.book_state.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.book_state.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.book_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.book_state, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.book_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cfi
+
 euronext_optiq_marketdatagateway_sbe_v4_0.cfi = {}
 
 -- Size: Cfi
@@ -994,12 +1029,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.cfi.dissect = function(buffer, offset,
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.cfi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.cfi, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.cfi, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi Optional
+-- ***********************************************************************
+-- Cfi Optional: cFI
+
 euronext_optiq_marketdatagateway_sbe_v4_0.cfi_optional = {}
 
 -- Size: Cfi Optional
@@ -1038,12 +1075,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.cfi_optional.dissect = function(buffer
     display = "Cfi Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.cfi_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.cfi_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Change Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.change_type = {}
 
 -- Size: Change Type
@@ -1070,12 +1109,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.change_type.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.change_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.change_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.change_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.change_type, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Identifies the channel
+
 euronext_optiq_marketdatagateway_sbe_v4_0.channel_id = {}
 
 -- Size: Channel Id
@@ -1096,12 +1137,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.channel_id.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.channel_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.channel_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.closing_price = {}
 
 -- Size: Closing Price
@@ -1127,12 +1170,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.closing_price.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.closing_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.closing_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Reference Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_level = {}
 
 -- Size: Closing Reference Level
@@ -1153,12 +1198,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_level.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.closing_reference_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.closing_reference_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Closing Reference Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_time = {}
 
 -- Size: Closing Reference Time
@@ -1179,12 +1226,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.closing_reference_time.dissect = funct
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Expansion Factor
+
 euronext_optiq_marketdatagateway_sbe_v4_0.collar_expansion_factor = {}
 
 -- Size: Collar Expansion Factor
@@ -1210,12 +1259,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.collar_expansion_factor.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.collar_expansion_factor.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.collar_expansion_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_expansion_factor, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_expansion_factor, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Max Unhalt Nb
+
 euronext_optiq_marketdatagateway_sbe_v4_0.collar_max_unhalt_nb = {}
 
 -- Size: Collar Max Unhalt Nb
@@ -1241,12 +1292,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.collar_max_unhalt_nb.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.collar_max_unhalt_nb.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.collar_max_unhalt_nb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_max_unhalt_nb, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_max_unhalt_nb, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Collar Unhalt Delay
+
 euronext_optiq_marketdatagateway_sbe_v4_0.collar_unhalt_delay = {}
 
 -- Size: Collar Unhalt Delay
@@ -1272,12 +1325,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.collar_unhalt_delay.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.collar_unhalt_delay.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.collar_unhalt_delay.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_unhalt_delay, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.collar_unhalt_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Confirmed Reference Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_level = {}
 
 -- Size: Confirmed Reference Level
@@ -1303,12 +1358,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_level.dissect = fu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.confirmed_reference_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.confirmed_reference_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Confirmed Reference Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_time = {}
 
 -- Size: Confirmed Reference Time
@@ -1329,19 +1386,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.confirmed_reference_time.dissect = fun
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Confirmed Reference Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Event Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_event_date = {}
 
 -- Size: Contract Event Date
@@ -1367,12 +1426,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_event_date.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.contract_event_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_event_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_event_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_event_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_name = {}
 
 -- Size: Contract Name
@@ -1406,12 +1467,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_name.dissect = function(buffe
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Symbol Index
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_symbol_index = {}
 
 -- Size: Contract Symbol Index
@@ -1432,12 +1495,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_symbol_index.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.contract_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Trading Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_trading_type = {}
 
 -- Size: Contract Trading Type
@@ -1465,12 +1530,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_trading_type.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.contract_trading_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_trading_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_trading_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_trading_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Contract Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_type = {}
 
 -- Size: Contract Type
@@ -1519,12 +1586,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_type.dissect = function(buffe
     display = "Contract Type: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Country Of Exchange
+
 euronext_optiq_marketdatagateway_sbe_v4_0.country_of_exchange = {}
 
 -- Size: Country Of Exchange
@@ -1558,12 +1627,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.country_of_exchange.dissect = function
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.country_of_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.country_of_exchange, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.country_of_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Country Of Exchange Optional
+-- ***********************************************************************
+-- Country Of Exchange Optional: countryOfExchange
+
 euronext_optiq_marketdatagateway_sbe_v4_0.country_of_exchange_optional = {}
 
 -- Size: Country Of Exchange Optional
@@ -1602,12 +1673,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.country_of_exchange_optional.dissect =
     display = "Country Of Exchange Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.country_of_exchange_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.country_of_exchange_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Coupon
+
 euronext_optiq_marketdatagateway_sbe_v4_0.coupon = {}
 
 -- Size: Coupon
@@ -1633,12 +1706,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.coupon.dissect = function(buffer, offs
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.coupon.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.coupon.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.coupon, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.coupon, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.currency = {}
 
 -- Size: Currency
@@ -1672,12 +1747,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.currency.dissect = function(buffer, of
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Currency Coefficient
+
 euronext_optiq_marketdatagateway_sbe_v4_0.currency_coefficient = {}
 
 -- Size: Currency Coefficient
@@ -1703,12 +1780,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.currency_coefficient.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.currency_coefficient.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.currency_coefficient.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency_coefficient, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency_coefficient, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Optional
+-- ***********************************************************************
+-- Currency Optional: currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.currency_optional = {}
 
 -- Size: Currency Optional
@@ -1747,12 +1826,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.currency_optional.dissect = function(b
     display = "Currency Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.currency_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dark Eligibility
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dark_eligibility = {}
 
 -- Size: Dark Eligibility
@@ -1778,12 +1859,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dark_eligibility.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dark_eligibility.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dark_eligibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_eligibility, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_eligibility, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dark Lis Threshold
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dark_lis_threshold = {}
 
 -- Size: Dark Lis Threshold
@@ -1809,12 +1892,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dark_lis_threshold.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dark_lis_threshold.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dark_lis_threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_lis_threshold, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_lis_threshold, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dark Min Quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dark_min_quantity = {}
 
 -- Size: Dark Min Quantity
@@ -1840,12 +1925,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dark_min_quantity.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dark_min_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dark_min_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_min_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dark_min_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Date Of Initial Listing
+
 euronext_optiq_marketdatagateway_sbe_v4_0.date_of_initial_listing = {}
 
 -- Size: Date Of Initial Listing
@@ -1871,12 +1958,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.date_of_initial_listing.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.date_of_initial_listing.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.date_of_initial_listing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.date_of_initial_listing, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.date_of_initial_listing, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Date Of Last Trade
+
 euronext_optiq_marketdatagateway_sbe_v4_0.date_of_last_trade = {}
 
 -- Size: Date Of Last Trade
@@ -1902,12 +1991,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.date_of_last_trade.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.date_of_last_trade.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.date_of_last_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.date_of_last_trade, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.date_of_last_trade, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Days To Expiry
+
 euronext_optiq_marketdatagateway_sbe_v4_0.days_to_expiry = {}
 
 -- Size: Days To Expiry
@@ -1933,12 +2024,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.days_to_expiry.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.days_to_expiry.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.days_to_expiry.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.days_to_expiry, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.days_to_expiry, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Depositary List
+
 euronext_optiq_marketdatagateway_sbe_v4_0.depositary_list = {}
 
 -- Size: Depositary List
@@ -1977,12 +2070,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.depositary_list.dissect = function(buf
     display = "Depositary List: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.depositary_list, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.depositary_list, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Derivatives Instrument Trading Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_trading_code = {}
 
 -- Size: Derivatives Instrument Trading Code
@@ -2016,12 +2111,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_trading_code.di
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_trading_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_trading_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_trading_code, range, value, display)
 
   return offset + length, value
 end
 
--- Derivatives Instrument Trading Code Optional
+-- ***********************************************************************
+-- Derivatives Instrument Trading Code Optional: derivativesInstrumentTradingCode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_trading_code_optional = {}
 
 -- Size: Derivatives Instrument Trading Code Optional
@@ -2060,12 +2157,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_trading_code_op
     display = "Derivatives Instrument Trading Code Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_trading_code_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_trading_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Derivatives Instrument Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_type = {}
 
 -- Size: Derivatives Instrument Type
@@ -2105,12 +2204,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_type.dissect = 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_instrument_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Derivatives Market Model
+
 euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_market_model = {}
 
 -- Size: Derivatives Market Model
@@ -2144,12 +2245,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_market_model.dissect = fun
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_market_model.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.derivatives_market_model.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_market_model, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.derivatives_market_model, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dividend Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dividend_currency = {}
 
 -- Size: Dividend Currency
@@ -2188,12 +2291,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dividend_currency.dissect = function(b
     display = "Dividend Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dividend Payment Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dividend_payment_date = {}
 
 -- Size: Dividend Payment Date
@@ -2219,12 +2324,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dividend_payment_date.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_payment_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_payment_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_payment_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dividend Rate
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dividend_rate = {}
 
 -- Size: Dividend Rate
@@ -2250,12 +2357,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dividend_rate.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_rate.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_rate, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_rate, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dividend Record Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dividend_record_date = {}
 
 -- Size: Dividend Record Date
@@ -2281,12 +2390,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dividend_record_date.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_record_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dividend_record_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_record_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dividend_record_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Dynamic Collar Logic
+
 euronext_optiq_marketdatagateway_sbe_v4_0.dynamic_collar_logic = {}
 
 -- Size: Dynamic Collar Logic
@@ -2320,12 +2431,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.dynamic_collar_logic.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.dynamic_collar_logic.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.dynamic_collar_logic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dynamic_collar_logic, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.dynamic_collar_logic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Edsp Tick Size
+
 euronext_optiq_marketdatagateway_sbe_v4_0.edsp_tick_size = {}
 
 -- Size: Edsp Tick Size
@@ -2351,12 +2464,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.edsp_tick_size.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.edsp_tick_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.edsp_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.edsp_tick_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.edsp_tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Effective Date Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.effective_date_indicator = {}
 
 -- Size: Effective Date Indicator
@@ -2387,12 +2502,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.effective_date_indicator.dissect = fun
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.effective_date_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.effective_date_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.effective_date_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.effective_date_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Agency Cross Trade Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_agency_cross_trade_indicator = {}
 
 -- Size: Efficient Mmt Agency Cross Trade Indicator
@@ -2438,12 +2555,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_agency_cross_trade_indic
     display = "Efficient Mmt Agency Cross Trade Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_agency_cross_trade_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_agency_cross_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Algorithmic Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_algorithmic_indicator = {}
 
 -- Size: Efficient Mmt Algorithmic Indicator
@@ -2489,12 +2608,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_algorithmic_indicator.di
     display = "Efficient Mmt Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Benchmark Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_benchmark_indicator = {}
 
 -- Size: Efficient Mmt Benchmark Indicator
@@ -2543,12 +2664,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_benchmark_indicator.diss
     display = "Efficient Mmt Benchmark Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_benchmark_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_benchmark_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Contributionto Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_contributionto_price = {}
 
 -- Size: Efficient Mmt Contributionto Price
@@ -2600,12 +2723,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_contributionto_price.dis
     display = "Efficient Mmt Contributionto Price: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_contributionto_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_contributionto_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Duplicative Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_duplicative_indicator = {}
 
 -- Size: Efficient Mmt Duplicative Indicator
@@ -2651,12 +2776,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_duplicative_indicator.di
     display = "Efficient Mmt Duplicative Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_duplicative_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Market Mechanism
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_market_mechanism = {}
 
 -- Size: Efficient Mmt Market Mechanism
@@ -2702,12 +2829,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_market_mechanism.dissect
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_market_mechanism.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_market_mechanism, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Modification Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_modification_indicator = {}
 
 -- Size: Efficient Mmt Modification Indicator
@@ -2756,12 +2885,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_modification_indicator.d
     display = "Efficient Mmt Modification Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_modification_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Negotiation Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_negotiation_indicator = {}
 
 -- Size: Efficient Mmt Negotiation Indicator
@@ -2825,12 +2956,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_negotiation_indicator.di
     display = "Efficient Mmt Negotiation Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_negotiation_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Off Book Automated Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_off_book_automated_indicator = {}
 
 -- Size: Efficient Mmt Off Book Automated Indicator
@@ -2879,12 +3012,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_off_book_automated_indic
     display = "Efficient Mmt Off Book Automated Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Post Trade Deferral
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_post_trade_deferral = {}
 
 -- Size: Efficient Mmt Post Trade Deferral
@@ -2960,12 +3095,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_post_trade_deferral.diss
     display = "Efficient Mmt Post Trade Deferral: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_post_trade_deferral, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_post_trade_deferral, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Publication Mode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_publication_mode = {}
 
 -- Size: Efficient Mmt Publication Mode
@@ -3026,12 +3163,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_publication_mode.dissect
     display = "Efficient Mmt Publication Mode: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_publication_mode, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_publication_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Special Dividend Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_special_dividend_indicator = {}
 
 -- Size: Efficient Mmt Special Dividend Indicator
@@ -3077,12 +3216,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_special_dividend_indicat
     display = "Efficient Mmt Special Dividend Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Trading Mode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_trading_mode = {}
 
 -- Size: Efficient Mmt Trading Mode
@@ -3155,12 +3296,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_trading_mode.dissect = f
     display = "Efficient Mmt Trading Mode: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_trading_mode, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_trading_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Efficient Mmt Transaction Category
+
 euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_transaction_category = {}
 
 -- Size: Efficient Mmt Transaction Category
@@ -3215,12 +3358,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.efficient_mmt_transaction_category.dis
     display = "Efficient Mmt Transaction Category: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_transaction_category, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.efficient_mmt_transaction_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Emm
+
 euronext_optiq_marketdatagateway_sbe_v4_0.emm = {}
 
 -- Size: Emm
@@ -3254,12 +3399,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.emm.dissect = function(buffer, offset,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.emm.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.emm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm, range, value, display)
 
   return offset + length, value
 end
 
--- Emm Optional
+-- ***********************************************************************
+-- Emm Optional: eMM
+
 euronext_optiq_marketdatagateway_sbe_v4_0.emm_optional = {}
 
 -- Size: Emm Optional
@@ -3314,12 +3461,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.emm_optional.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.emm_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.emm_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- End Time Vwap
+
 euronext_optiq_marketdatagateway_sbe_v4_0.end_time_vwap = {}
 
 -- Size: End Time Vwap
@@ -3345,12 +3494,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.end_time_vwap.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.end_time_vwap.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.end_time_vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_time_vwap, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_time_vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Evaluated Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.evaluated_price = {}
 
 -- Size: Evaluated Price
@@ -3376,12 +3527,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.evaluated_price.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.evaluated_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.evaluated_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.evaluated_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.evaluated_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.event_time = {}
 
 -- Size: Event Time
@@ -3402,12 +3555,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.event_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Event Time Optional
+-- ***********************************************************************
+-- Event Time Optional: eventTime
+
 euronext_optiq_marketdatagateway_sbe_v4_0.event_time_optional = {}
 
 -- Size: Event Time Optional
@@ -3433,12 +3588,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.event_time_optional.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.event_time_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.event_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.event_time_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.event_time_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ex Dividend Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.ex_dividend_date = {}
 
 -- Size: Ex Dividend Date
@@ -3464,12 +3621,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.ex_dividend_date.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.ex_dividend_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.ex_dividend_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ex_dividend_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ex_dividend_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.exchange_code = {}
 
 -- Size: Exchange Code
@@ -3555,12 +3714,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.exchange_code.dissect = function(buffe
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exer Style
+
 euronext_optiq_marketdatagateway_sbe_v4_0.exer_style = {}
 
 -- Size: Exer Style
@@ -3600,12 +3761,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.exer_style.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.exer_style.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.exer_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exer_style, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exer_style, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Cycle Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.expiry_cycle_type = {}
 
 -- Size: Expiry Cycle Type
@@ -3639,12 +3802,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.expiry_cycle_type.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.expiry_cycle_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.expiry_cycle_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.expiry_cycle_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.expiry_cycle_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Expiry Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.expiry_date = {}
 
 -- Size: Expiry Date
@@ -3687,12 +3852,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.expiry_date.dissect = function(buffer,
     display = "Expiry Date: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- First Settlement Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.first_settlement_date = {}
 
 -- Size: First Settlement Date
@@ -3718,12 +3885,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.first_settlement_date.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.first_settlement_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.first_settlement_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.first_settlement_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.first_settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Total bytes of packet including this header
+
 euronext_optiq_marketdatagateway_sbe_v4_0.frame = {}
 
 -- Size: Frame
@@ -3744,12 +3913,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.frame.dissect = function(buffer, offse
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.frame.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.frame.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.frame, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.frame, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Full Instrument Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.full_instrument_name = {}
 
 -- Size: Full Instrument Name
@@ -3788,12 +3959,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.full_instrument_name.dissect = functio
     display = "Full Instrument Name: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.full_instrument_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.full_instrument_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Dividend In Euros
+
 euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_in_euros = {}
 
 -- Size: Gross Dividend In Euros
@@ -3819,12 +3992,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_in_euros.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_in_euros.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_in_euros.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_dividend_in_euros, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_dividend_in_euros, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Dividend Payable Per Unit
+
 euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_payable_per_unit = {}
 
 -- Size: Gross Dividend Payable Per Unit
@@ -3850,12 +4025,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_payable_per_unit.dissec
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_payable_per_unit.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.gross_dividend_payable_per_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_dividend_payable_per_unit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_dividend_payable_per_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Gross Of Cdsc Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.gross_of_cdsc_indicator = {}
 
 -- Size: Gross Of Cdsc Indicator
@@ -3901,12 +4078,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.gross_of_cdsc_indicator.dissect = func
     display = "Gross Of Cdsc Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_of_cdsc_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.gross_of_cdsc_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Guarantee Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.guarantee_indicator = {}
 
 -- Size: Guarantee Indicator
@@ -3943,12 +4122,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.guarantee_indicator.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.guarantee_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.guarantee_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guarantee_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guarantee_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.high_level = {}
 
 -- Size: High Level
@@ -3969,12 +4150,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.high_level.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.high_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.high_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.high_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.high_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- High Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.high_time = {}
 
 -- Size: High Time
@@ -3995,12 +4178,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.high_time.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Icb
+
 euronext_optiq_marketdatagateway_sbe_v4_0.icb = {}
 
 -- Size: Icb
@@ -4039,12 +4224,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.icb.dissect = function(buffer, offset,
     display = "Icb: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.icb, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.icb, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Icb Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.icb_code = {}
 
 -- Size: Icb Code
@@ -4083,12 +4270,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.icb_code.dissect = function(buffer, of
     display = "Icb Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.icb_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.icb_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Imbalance Qty
+
 euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty = {}
 
 -- Size: Imbalance Qty
@@ -4114,12 +4303,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.imbalance_qty, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Imbalance Qty Side
+
 euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty_side = {}
 
 -- Size: Imbalance Qty Side
@@ -4153,12 +4344,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty_side.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.imbalance_qty_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.imbalance_qty_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.imbalance_qty_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.index_level = {}
 
 -- Size: Index Level
@@ -4179,12 +4372,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.index_level.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.index_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.index_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Level Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.index_level_type = {}
 
 -- Size: Index Level Type
@@ -4216,12 +4411,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.index_level_type.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.index_level_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.index_level_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_level_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_level_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Price Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.index_price_code = {}
 
 -- Size: Index Price Code
@@ -4252,12 +4449,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.index_price_code.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.index_price_code.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.index_price_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_price_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_price_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Inst Unit Exp
+
 euronext_optiq_marketdatagateway_sbe_v4_0.inst_unit_exp = {}
 
 -- Size: Inst Unit Exp
@@ -4300,12 +4499,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.inst_unit_exp.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.inst_unit_exp.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.inst_unit_exp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.inst_unit_exp, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.inst_unit_exp, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Category
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_category = {}
 
 -- Size: Instrument Category
@@ -4340,12 +4541,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_category.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_category.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_category, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Event Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_event_date = {}
 
 -- Size: Instrument Event Date
@@ -4366,12 +4569,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_event_date.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_event_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_event_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_event_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_event_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Group Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_group_code = {}
 
 -- Size: Instrument Group Code
@@ -4405,12 +4610,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_group_code.dissect = functi
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_group_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_group_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_name = {}
 
 -- Size: Instrument Name
@@ -4444,12 +4651,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_name.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument State
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_state = {}
 
 -- Size: Instrument State
@@ -4531,12 +4740,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_state.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_state.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.instrument_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_state, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Trading Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.instrument_trading_code = {}
 
 -- Size: Instrument Trading Code
@@ -4575,12 +4786,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.instrument_trading_code.dissect = func
     display = "Instrument Trading Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_trading_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.instrument_trading_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Interest Payment Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date = {}
 
 -- Size: Interest Payment Date
@@ -4601,12 +4814,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Isin Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.isin_code = {}
 
 -- Size: Isin Code
@@ -4640,12 +4855,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.isin_code.dissect = function(buffer, o
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.isin_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code Optional
+-- ***********************************************************************
+-- Isin Code Optional: iSINCode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.isin_code_optional = {}
 
 -- Size: Isin Code Optional
@@ -4684,12 +4901,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.isin_code_optional.dissect = function(
     display = "Isin Code Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.isin_code_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.isin_code_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.issue_date = {}
 
 -- Size: Issue Date
@@ -4715,12 +4934,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.issue_date.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.issue_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.issue_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.issue_price = {}
 
 -- Size: Issue Price
@@ -4746,12 +4967,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.issue_price.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.issue_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.issue_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issue Price Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.issue_price_decimals = {}
 
 -- Size: Issue Price Decimals
@@ -4777,12 +5000,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.issue_price_decimals.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.issue_price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.issue_price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_price_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issue_price_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Issuing Country
+
 euronext_optiq_marketdatagateway_sbe_v4_0.issuing_country = {}
 
 -- Size: Issuing Country
@@ -4821,12 +5046,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.issuing_country.dissect = function(buf
     display = "Issuing Country: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issuing_country, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.issuing_country, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Adjusted Closing Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.last_adjusted_closing_price = {}
 
 -- Size: Last Adjusted Closing Price
@@ -4852,12 +5079,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.last_adjusted_closing_price.dissect = 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.last_adjusted_closing_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.last_adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_adjusted_closing_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_adjusted_closing_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Md Seq Num
+
 euronext_optiq_marketdatagateway_sbe_v4_0.last_md_seq_num = {}
 
 -- Size: Last Md Seq Num
@@ -4883,12 +5112,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.last_md_seq_num.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.last_md_seq_num.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.last_md_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_md_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_md_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Nav Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.last_nav_price = {}
 
 -- Size: Last Nav Price
@@ -4914,12 +5145,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.last_nav_price.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.last_nav_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.last_nav_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_nav_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_nav_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Trading Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.last_trading_date = {}
 
 -- Size: Last Trading Date
@@ -4945,12 +5178,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.last_trading_date.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.last_trading_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.last_trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_trading_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.last_trading_date, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Buy Sell
+
 euronext_optiq_marketdatagateway_sbe_v4_0.leg_buy_sell = {}
 
 -- Size: Leg Buy Sell
@@ -4988,12 +5223,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.leg_buy_sell.dissect = function(buffer
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.leg_buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_buy_sell, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_buy_sell, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.leg_price = {}
 
 -- Size: Leg Price
@@ -5019,12 +5256,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.leg_price.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.leg_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 euronext_optiq_marketdatagateway_sbe_v4_0.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -5045,12 +5284,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.leg_ratio.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.leg_ratio.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Symbol Index
+
 euronext_optiq_marketdatagateway_sbe_v4_0.leg_symbol_index = {}
 
 -- Size: Leg Symbol Index
@@ -5071,12 +5312,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.leg_symbol_index.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.leg_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.leg_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.leg_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lei Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.lei_code = {}
 
 -- Size: Lei Code
@@ -5110,12 +5353,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.lei_code.dissect = function(buffer, of
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.lei_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lei_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lei_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquid Instrument Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.liquid_instrument_indicator = {}
 
 -- Size: Liquid Instrument Indicator
@@ -5141,12 +5386,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.liquid_instrument_indicator.dissect = 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.liquid_instrument_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.liquid_instrument_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.liquid_instrument_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.liquid_instrument_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidation Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_level = {}
 
 -- Size: Liquidation Level
@@ -5172,12 +5419,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_level.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.liquidation_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.liquidation_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Liquidation Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_time = {}
 
 -- Size: Liquidation Time
@@ -5198,19 +5447,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.liquidation_time.dissect = function(bu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Liquidation Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Instrument Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.long_instrument_name = {}
 
 -- Size: Long Instrument Name
@@ -5249,12 +5500,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.long_instrument_name.dissect = functio
     display = "Long Instrument Name: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_instrument_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_instrument_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Issuer Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.long_issuer_name = {}
 
 -- Size: Long Issuer Name
@@ -5293,12 +5546,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.long_issuer_name.dissect = function(bu
     display = "Long Issuer Name: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_issuer_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_issuer_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Trade Reference
+
 euronext_optiq_marketdatagateway_sbe_v4_0.long_trade_reference = {}
 
 -- Size: Long Trade Reference
@@ -5337,12 +5592,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.long_trade_reference.dissect = functio
     display = "Long Trade Reference: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_trade_reference, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.long_trade_reference, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Size
+
 euronext_optiq_marketdatagateway_sbe_v4_0.lot_size = {}
 
 -- Size: Lot Size
@@ -5363,12 +5620,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.lot_size.dissect = function(buffer, of
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.lot_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lot_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Optional
+-- ***********************************************************************
+-- Lot Size Optional: lotSize
+
 euronext_optiq_marketdatagateway_sbe_v4_0.lot_size_optional = {}
 
 -- Size: Lot Size Optional
@@ -5394,12 +5653,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.lot_size_optional.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.lot_size_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.lot_size_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lot_size_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lot_size_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.low_level = {}
 
 -- Size: Low Level
@@ -5420,12 +5681,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.low_level.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.low_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.low_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.low_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.low_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Low Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.low_time = {}
 
 -- Size: Low Time
@@ -5446,12 +5709,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.low_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Main Depositary
+
 euronext_optiq_marketdatagateway_sbe_v4_0.main_depositary = {}
 
 -- Size: Main Depositary
@@ -5490,12 +5755,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.main_depositary.dissect = function(buf
     display = "Main Depositary: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.main_depositary, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.main_depositary, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Model
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_model = {}
 
 -- Size: Market Model
@@ -5538,12 +5805,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_model.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.market_model.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_model.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_model, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_model, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Market Of Reference Mic
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_of_reference_mic = {}
 
 -- Size: Market Of Reference Mic
@@ -5582,12 +5851,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_of_reference_mic.dissect = func
     display = "Market Of Reference Mic: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_of_reference_mic, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_of_reference_mic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maturity Date
+
 euronext_optiq_marketdatagateway_sbe_v4_0.maturity_date = {}
 
 -- Size: Maturity Date
@@ -5620,12 +5891,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.maturity_date.dissect = function(buffe
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date Optional
+-- ***********************************************************************
+-- Maturity Date Optional: maturityDate
+
 euronext_optiq_marketdatagateway_sbe_v4_0.maturity_date_optional = {}
 
 -- Size: Maturity Date Optional
@@ -5668,12 +5941,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.maturity_date_optional.dissect = funct
     display = "Maturity Date Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maturity_date_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maturity_date_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Maximum Decimals In Quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.maximum_decimals_in_quantity = {}
 
 -- Size: Maximum Decimals In Quantity
@@ -5699,12 +5974,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.maximum_decimals_in_quantity.dissect =
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.maximum_decimals_in_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.maximum_decimals_in_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maximum_decimals_in_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.maximum_decimals_in_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Seq Num
+
 euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num = {}
 
 -- Size: Md Seq Num
@@ -5725,12 +6002,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.md_seq_num, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.md_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Md Seq Num Optional
+-- ***********************************************************************
+-- Md Seq Num Optional: mDSeqNum
+
 euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num_optional = {}
 
 -- Size: Md Seq Num Optional
@@ -5756,12 +6035,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num_optional.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.md_seq_num_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.md_seq_num_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.md_seq_num_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Price Notation
+
 euronext_optiq_marketdatagateway_sbe_v4_0.message_price_notation = {}
 
 -- Size: Message Price Notation
@@ -5795,12 +6076,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.message_price_notation.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.message_price_notation.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.message_price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.message_price_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.message_price_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mic
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mic = {}
 
 -- Size: Mic
@@ -5834,12 +6117,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mic.dissect = function(buffer, offset,
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mic List
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mic_list = {}
 
 -- Size: Mic List
@@ -5878,12 +6163,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mic_list.dissect = function(buffer, of
     display = "Mic List: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic_list, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic_list, range, value, display)
 
   return offset + length, value
 end
 
--- Mic Optional
+-- ***********************************************************************
+-- Mic Optional: mIC
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mic_optional = {}
 
 -- Size: Mic Optional
@@ -5922,12 +6209,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mic_optional.dissect = function(buffer
     display = "Mic Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mic_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Clearing Flag
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_clearing_flag = {}
 
 -- Size: Mifid Clearing Flag
@@ -5966,12 +6255,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_clearing_flag.dissect = function
     display = "Mifid Clearing Flag: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_clearing_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_clearing_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_currency = {}
 
 -- Size: Mifid Currency
@@ -6010,12 +6301,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_currency.dissect = function(buff
     display = "Mifid Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Emission Allowance Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_emission_allowance_type = {}
 
 -- Size: Mifid Emission Allowance Type
@@ -6054,12 +6347,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_emission_allowance_type.dissect 
     display = "Mifid Emission Allowance Type: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_emission_allowance_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_emission_allowance_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Execution Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_execution_id = {}
 
 -- Size: Mifid Execution Id
@@ -6093,12 +6388,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_execution_id.dissect = function(
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_execution_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_execution_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Instrument Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id = {}
 
 -- Size: Mifid Instrument Id
@@ -6132,12 +6429,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id.dissect = function
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Instrument Id Optional
+-- ***********************************************************************
+-- Mifid Instrument Id Optional: mifidInstrumentID
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_optional = {}
 
 -- Size: Mifid Instrument Id Optional
@@ -6176,12 +6475,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_optional.dissect =
     display = "Mifid Instrument Id Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Instrument Id Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_type = {}
 
 -- Size: Mifid Instrument Id Type
@@ -6215,12 +6516,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_type.dissect = fun
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Instrument Id Type Optional
+-- ***********************************************************************
+-- Mifid Instrument Id Type Optional: mifidInstrumentIdType
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_type_optional = {}
 
 -- Size: Mifid Instrument Id Type Optional
@@ -6259,12 +6562,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_instrument_id_type_optional.diss
     display = "Mifid Instrument Id Type Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_type_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_instrument_id_type_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Notional Amount
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_notional_amount = {}
 
 -- Size: Mifid Notional Amount
@@ -6303,12 +6608,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_notional_amount.dissect = functi
     display = "Mifid Notional Amount: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_notional_amount, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_notional_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price = {}
 
 -- Size: Mifid Price
@@ -6342,12 +6649,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price.dissect = function(buffer,
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Price Notation
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price_notation = {}
 
 -- Size: Mifid Price Notation
@@ -6386,12 +6695,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price_notation.dissect = functio
     display = "Mifid Price Notation: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Mifid Price Optional
+-- ***********************************************************************
+-- Mifid Price Optional: mifidPrice
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price_optional = {}
 
 -- Size: Mifid Price Optional
@@ -6430,12 +6741,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_price_optional.dissect = functio
     display = "Mifid Price Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_price_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Qty In Msrmt Unit Notation
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_qty_in_msrmt_unit_notation = {}
 
 -- Size: Mifid Qty In Msrmt Unit Notation
@@ -6474,12 +6787,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_qty_in_msrmt_unit_notation.disse
     display = "Mifid Qty In Msrmt Unit Notation: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_qty_in_msrmt_unit_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_qty_in_msrmt_unit_notation, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_quantity = {}
 
 -- Size: Mifid Quantity
@@ -6513,12 +6828,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_quantity.dissect = function(buff
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Quantity Measurement Unit
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_quantity_measurement_unit = {}
 
 -- Size: Mifid Quantity Measurement Unit
@@ -6557,12 +6874,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_quantity_measurement_unit.dissec
     display = "Mifid Quantity Measurement Unit: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_quantity_measurement_unit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_quantity_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifid Transaction Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifid_transaction_id = {}
 
 -- Size: Mifid Transaction Id
@@ -6596,12 +6915,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifid_transaction_id.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifid_transaction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_transaction_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifid_transaction_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mifidii Liquid Flag
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mifidii_liquid_flag = {}
 
 -- Size: Mifidii Liquid Flag
@@ -6622,12 +6943,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mifidii_liquid_flag.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.mifidii_liquid_flag.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mifidii_liquid_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifidii_liquid_flag, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mifidii_liquid_flag, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Amount
+
 euronext_optiq_marketdatagateway_sbe_v4_0.minimum_amount = {}
 
 -- Size: Minimum Amount
@@ -6648,12 +6971,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.minimum_amount.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.minimum_amount.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.minimum_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.minimum_amount, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.minimum_amount, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Agency Cross Trade Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_agency_cross_trade_indicator = {}
 
 -- Size: Mmt Agency Cross Trade Indicator
@@ -6692,12 +7017,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_agency_cross_trade_indicator.disse
     display = "Mmt Agency Cross Trade Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_agency_cross_trade_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_agency_cross_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Algorithmic Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_algorithmic_indicator = {}
 
 -- Size: Mmt Algorithmic Indicator
@@ -6736,12 +7063,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_algorithmic_indicator.dissect = fu
     display = "Mmt Algorithmic Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_algorithmic_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_algorithmic_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Benchmark Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_benchmark_indicator = {}
 
 -- Size: Mmt Benchmark Indicator
@@ -6780,12 +7109,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_benchmark_indicator.dissect = func
     display = "Mmt Benchmark Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_benchmark_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_benchmark_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Contributionto Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_contributionto_price = {}
 
 -- Size: Mmt Contributionto Price
@@ -6824,12 +7155,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_contributionto_price.dissect = fun
     display = "Mmt Contributionto Price: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_contributionto_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_contributionto_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Duplicative Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_duplicative_indicator = {}
 
 -- Size: Mmt Duplicative Indicator
@@ -6868,12 +7201,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_duplicative_indicator.dissect = fu
     display = "Mmt Duplicative Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_duplicative_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_duplicative_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Market Mechanism
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_market_mechanism = {}
 
 -- Size: Mmt Market Mechanism
@@ -6916,12 +7251,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_market_mechanism.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.mmt_market_mechanism.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_market_mechanism, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_market_mechanism, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Modification Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_modification_indicator = {}
 
 -- Size: Mmt Modification Indicator
@@ -6955,12 +7292,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_modification_indicator.dissect = f
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mmt_modification_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_modification_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_modification_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mmt Modification Indicator Optional
+-- ***********************************************************************
+-- Mmt Modification Indicator Optional: mMTModificationIndicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_modification_indicator_optional = {}
 
 -- Size: Mmt Modification Indicator Optional
@@ -6999,12 +7338,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_modification_indicator_optional.di
     display = "Mmt Modification Indicator Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_modification_indicator_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_modification_indicator_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Negotiation Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_negotiation_indicator = {}
 
 -- Size: Mmt Negotiation Indicator
@@ -7043,12 +7384,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_negotiation_indicator.dissect = fu
     display = "Mmt Negotiation Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_negotiation_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_negotiation_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Off Book Automated Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_off_book_automated_indicator = {}
 
 -- Size: Mmt Off Book Automated Indicator
@@ -7097,12 +7440,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_off_book_automated_indicator.disse
     display = "Mmt Off Book Automated Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_off_book_automated_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_off_book_automated_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Post Trade Deferral
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_post_trade_deferral = {}
 
 -- Size: Mmt Post Trade Deferral
@@ -7141,12 +7486,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_post_trade_deferral.dissect = func
     display = "Mmt Post Trade Deferral: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_post_trade_deferral, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_post_trade_deferral, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Publication Mode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_publication_mode = {}
 
 -- Size: Mmt Publication Mode
@@ -7185,12 +7532,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_publication_mode.dissect = functio
     display = "Mmt Publication Mode: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_publication_mode, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_publication_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Special Dividend Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_special_dividend_indicator = {}
 
 -- Size: Mmt Special Dividend Indicator
@@ -7229,12 +7578,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_special_dividend_indicator.dissect
     display = "Mmt Special Dividend Indicator: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_special_dividend_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_special_dividend_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Trading Mode
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_trading_mode = {}
 
 -- Size: Mmt Trading Mode
@@ -7307,12 +7658,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_trading_mode.dissect = function(bu
     display = "Mmt Trading Mode: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_trading_mode, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_trading_mode, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mmt Transaction Category
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mmt_transaction_category = {}
 
 -- Size: Mmt Transaction Category
@@ -7351,12 +7704,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mmt_transaction_category.dissect = fun
     display = "Mmt Transaction Category: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_transaction_category, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mmt_transaction_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mnemonic
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mnemonic = {}
 
 -- Size: Mnemonic
@@ -7395,12 +7750,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mnemonic.dissect = function(buffer, of
     display = "Mnemonic: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mnemonic, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mnemonic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Mother Stock Isin
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mother_stock_isin = {}
 
 -- Size: Mother Stock Isin
@@ -7439,12 +7796,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mother_stock_isin.dissect = function(b
     display = "Mother Stock Isin: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mother_stock_isin, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mother_stock_isin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nav Bid Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.nav_bid_price = {}
 
 -- Size: Nav Bid Price
@@ -7470,12 +7829,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.nav_bid_price.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.nav_bid_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.nav_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_bid_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nav Offer Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.nav_offer_price = {}
 
 -- Size: Nav Offer Price
@@ -7501,12 +7862,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.nav_offer_price.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.nav_offer_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.nav_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_offer_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_offer_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nav Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.nav_price = {}
 
 -- Size: Nav Price
@@ -7527,12 +7890,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.nav_price.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.nav_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.nav_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Next Meeting
+
 euronext_optiq_marketdatagateway_sbe_v4_0.next_meeting = {}
 
 -- Size: Next Meeting
@@ -7571,12 +7936,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.next_meeting.dissect = function(buffer
     display = "Next Meeting: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.next_meeting, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.next_meeting, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.nominal_currency = {}
 
 -- Size: Nominal Currency
@@ -7615,12 +7982,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.nominal_currency.dissect = function(bu
     display = "Nominal Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nominal_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nominal_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notional Amount Traded
+
 euronext_optiq_marketdatagateway_sbe_v4_0.notional_amount_traded = {}
 
 -- Size: Notional Amount Traded
@@ -7646,12 +8015,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.notional_amount_traded.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.notional_amount_traded.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.notional_amount_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.notional_amount_traded, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.notional_amount_traded, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Notional Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.notional_currency = {}
 
 -- Size: Notional Currency
@@ -7690,12 +8061,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.notional_currency.dissect = function(b
     display = "Notional Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 euronext_optiq_marketdatagateway_sbe_v4_0.num_in_group = {}
 
 -- Size: Num In Group
@@ -7716,12 +8089,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.num_in_group.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.num_in_group.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num Traded Instruments
+
 euronext_optiq_marketdatagateway_sbe_v4_0.num_traded_instruments = {}
 
 -- Size: Num Traded Instruments
@@ -7747,12 +8122,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.num_traded_instruments.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.num_traded_instruments.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.num_traded_instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.num_traded_instruments, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.num_traded_instruments, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Instrument Circulating
+
 euronext_optiq_marketdatagateway_sbe_v4_0.number_instrument_circulating = {}
 
 -- Size: Number Instrument Circulating
@@ -7778,12 +8155,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.number_instrument_circulating.dissect 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.number_instrument_circulating.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.number_instrument_circulating.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.number_instrument_circulating, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.number_instrument_circulating, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Number Of Orders
+
 euronext_optiq_marketdatagateway_sbe_v4_0.number_of_orders = {}
 
 -- Size: Number Of Orders
@@ -7809,12 +8188,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.number_of_orders.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.number_of_orders.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.number_of_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.number_of_orders, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.number_of_orders, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Offer Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.offer_price = {}
 
 -- Size: Offer Price
@@ -7840,12 +8221,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.offer_price.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.offer_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.offer_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opened Closed Fund
+
 euronext_optiq_marketdatagateway_sbe_v4_0.opened_closed_fund = {}
 
 -- Size: Opened Closed Fund
@@ -7891,12 +8274,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.opened_closed_fund.dissect = function(
     display = "Opened Closed Fund: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.opened_closed_fund, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.opened_closed_fund, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Level
+
 euronext_optiq_marketdatagateway_sbe_v4_0.opening_level = {}
 
 -- Size: Opening Level
@@ -7917,12 +8302,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.opening_level.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.opening_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.opening_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.opening_level, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.opening_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Opening Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.opening_time = {}
 
 -- Size: Opening Time
@@ -7943,12 +8330,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.opening_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Option Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.option_type = {}
 
 -- Size: Option Type
@@ -7979,12 +8368,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.option_type.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.option_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.option_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Optiq Segment
+
 euronext_optiq_marketdatagateway_sbe_v4_0.optiq_segment = {}
 
 -- Size: Optiq Segment
@@ -8024,12 +8415,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.optiq_segment.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.optiq_segment.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.optiq_segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.optiq_segment, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.optiq_segment, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Entry Qualifier
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_entry_qualifier = {}
 
 -- Size: Order Entry Qualifier
@@ -8066,12 +8459,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_entry_qualifier.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_entry_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_entry_qualifier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_entry_qualifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Priority
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_priority = {}
 
 -- Size: Order Priority
@@ -8097,12 +8492,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_priority.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_priority.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Px
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_px = {}
 
 -- Size: Order Px
@@ -8128,12 +8525,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_px.dissect = function(buffer, of
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_px.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_px, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_quantity = {}
 
 -- Size: Order Quantity
@@ -8159,12 +8558,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_quantity.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Side
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_side = {}
 
 -- Size: Order Side
@@ -8198,12 +8599,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_side.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_type = {}
 
 -- Size: Order Type
@@ -8258,12 +8661,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_type.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Report Timestamp
+
 euronext_optiq_marketdatagateway_sbe_v4_0.original_report_timestamp = {}
 
 -- Size: Original Report Timestamp
@@ -8284,19 +8689,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.original_report_timestamp.dissect = fu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Original Report Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: Each channel has its own PSN sequence
+
 euronext_optiq_marketdatagateway_sbe_v4_0.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -8317,12 +8724,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.packet_sequence_number.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.packet_sequence_number.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Time
+-- ***********************************************************************
+-- Packet Time: Time when the packet is pushed to the clients
+
 euronext_optiq_marketdatagateway_sbe_v4_0.packet_time = {}
 
 -- Size: Packet Time
@@ -8343,12 +8752,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.packet_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Par Value
+
 euronext_optiq_marketdatagateway_sbe_v4_0.par_value = {}
 
 -- Size: Par Value
@@ -8374,12 +8785,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.par_value.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.par_value.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.par_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.par_value, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.par_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Partition Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.partition_id = {}
 
 -- Size: Partition Id
@@ -8400,12 +8813,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.partition_id.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.partition_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.partition_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pattern Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.pattern_id = {}
 
 -- Size: Pattern Id
@@ -8431,12 +8846,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.pattern_id.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.pattern_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.pattern_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pattern_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pattern_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Payment Frequency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.payment_frequency = {}
 
 -- Size: Payment Frequency
@@ -8485,12 +8902,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.payment_frequency.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.payment_frequency.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.payment_frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.payment_frequency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.payment_frequency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pctg Of Capitalization
+
 euronext_optiq_marketdatagateway_sbe_v4_0.pctg_of_capitalization = {}
 
 -- Size: Pctg Of Capitalization
@@ -8516,12 +8935,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.pctg_of_capitalization.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.pctg_of_capitalization.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.pctg_of_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pctg_of_capitalization, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pctg_of_capitalization, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Peg Offset
+
 euronext_optiq_marketdatagateway_sbe_v4_0.peg_offset = {}
 
 -- Size: Peg Offset
@@ -8547,12 +8968,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.peg_offset.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.peg_offset.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.peg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.peg_offset, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.peg_offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Phase Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.phase_id = {}
 
 -- Size: Phase Id
@@ -8582,12 +9005,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.phase_id.dissect = function(buffer, of
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.phase_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.phase_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Phase Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.phase_time = {}
 
 -- Size: Phase Time
@@ -8618,12 +9043,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.phase_time.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.phase_time.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.phase_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Prct Varfrom Prev Close
+
 euronext_optiq_marketdatagateway_sbe_v4_0.prct_varfrom_prev_close = {}
 
 -- Size: Prct Varfrom Prev Close
@@ -8644,12 +9071,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.prct_varfrom_prev_close.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.prct_varfrom_prev_close.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.prct_varfrom_prev_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.prct_varfrom_prev_close, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.prct_varfrom_prev_close, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Previous Priority
+
 euronext_optiq_marketdatagateway_sbe_v4_0.previous_priority = {}
 
 -- Size: Previous Priority
@@ -8675,12 +9104,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.previous_priority.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.previous_priority.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.previous_priority.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.previous_priority, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.previous_priority, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price = {}
 
 -- Size: Price
@@ -8706,12 +9137,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price.dissect = function(buffer, offse
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals = {}
 
 -- Size: Price Decimals
@@ -8732,12 +9165,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals Optional
+-- ***********************************************************************
+-- Price Decimals Optional: priceDecimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals_optional = {}
 
 -- Size: Price Decimals Optional
@@ -8763,12 +9198,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals_optional.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_decimals_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_decimals_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_decimals_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Index Level Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_index_level_decimals = {}
 
 -- Size: Price Index Level Decimals
@@ -8794,12 +9231,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_index_level_decimals.dissect = f
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_index_level_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_index_level_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_index_level_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_index_level_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Limits
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_limits = {}
 
 -- Size: Price Limits
@@ -8836,12 +9275,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_limits.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_limits.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_limits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_limits, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_limits, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Multiplier
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier = {}
 
 -- Size: Price Multiplier
@@ -8867,12 +9308,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_multiplier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Multiplier Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier_decimals = {}
 
 -- Size: Price Multiplier Decimals
@@ -8898,12 +9341,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier_decimals.dissect = fu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_multiplier_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_multiplier_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_multiplier_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_type = {}
 
 -- Size: Price Type
@@ -8949,12 +9394,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_type.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.price_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Pricing Algorithm
+
 euronext_optiq_marketdatagateway_sbe_v4_0.pricing_algorithm = {}
 
 -- Size: Pricing Algorithm
@@ -8981,12 +9428,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.pricing_algorithm.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.pricing_algorithm.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.pricing_algorithm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pricing_algorithm, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pricing_algorithm, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Product Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.product_code = {}
 
 -- Size: Product Code
@@ -9020,12 +9469,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.product_code.dissect = function(buffer
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.product_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Publication Date Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.publication_date_time = {}
 
 -- Size: Publication Date Time
@@ -9064,12 +9515,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.publication_date_time.dissect = functi
     display = "Publication Date Time: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.publication_date_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.publication_date_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quantity = {}
 
 -- Size: Quantity
@@ -9090,12 +9543,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quantity.dissect = function(buffer, of
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quantity_decimals = {}
 
 -- Size: Quantity Decimals
@@ -9121,12 +9576,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quantity_decimals.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.quantity_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.quantity_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Notation
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quantity_notation = {}
 
 -- Size: Quantity Notation
@@ -9165,12 +9622,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quantity_notation.dissect = function(b
     display = "Quantity Notation: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_notation, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Optional
+-- ***********************************************************************
+-- Quantity Optional: quantity
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quantity_optional = {}
 
 -- Size: Quantity Optional
@@ -9196,12 +9655,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quantity_optional.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.quantity_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.quantity_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quantity_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Spread Multiplier
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quote_spread_multiplier = {}
 
 -- Size: Quote Spread Multiplier
@@ -9235,12 +9696,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quote_spread_multiplier.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.quote_spread_multiplier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.quote_spread_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quote_spread_multiplier, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quote_spread_multiplier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quote Update Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.quote_update_type = {}
 
 -- Size: Quote Update Type
@@ -9268,12 +9731,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.quote_update_type.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.quote_update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.quote_update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quote_update_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.quote_update_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ratio Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals = {}
 
 -- Size: Ratio Decimals
@@ -9294,12 +9759,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Ratio Decimals Optional
+-- ***********************************************************************
+-- Ratio Decimals Optional: ratioDecimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals_optional = {}
 
 -- Size: Ratio Decimals Optional
@@ -9325,12 +9792,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals_optional.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_decimals_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_decimals_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_decimals_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ratio Multiplier Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.ratio_multiplier_decimals = {}
 
 -- Size: Ratio Multiplier Decimals
@@ -9356,12 +9825,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.ratio_multiplier_decimals.dissect = fu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_multiplier_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.ratio_multiplier_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_multiplier_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ratio_multiplier_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Rebroadcast Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.rebroadcast_indicator = {}
 
 -- Size: Rebroadcast Indicator
@@ -9382,12 +9853,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.rebroadcast_indicator.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.rebroadcast_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.rebroadcast_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.rebroadcast_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.rebroadcast_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Origin In Continuous
+
 euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_continuous = {}
 
 -- Size: Reference Price Origin In Continuous
@@ -9433,12 +9906,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_continuous.d
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_continuous.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_continuous.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_continuous, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_continuous, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Origin In Opening Call
+
 euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_opening_call = {}
 
 -- Size: Reference Price Origin In Opening Call
@@ -9484,12 +9959,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_opening_call
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_opening_call.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_opening_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_opening_call, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_opening_call, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Price Origin In Trading Interruption
+
 euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_trading_interruption = {}
 
 -- Size: Reference Price Origin In Trading Interruption
@@ -9535,12 +10012,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_trading_inte
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_trading_interruption.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.reference_price_origin_in_trading_interruption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_trading_interruption, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_price_origin_in_trading_interruption, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reference Spread Table Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.reference_spread_table_id = {}
 
 -- Size: Reference Spread Table Id
@@ -9566,12 +10045,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.reference_spread_table_id.dissect = fu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.reference_spread_table_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.reference_spread_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_spread_table_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reference_spread_table_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Repo Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.repo_indicator = {}
 
 -- Size: Repo Indicator
@@ -9617,12 +10098,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.repo_indicator.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.repo_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.repo_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.repo_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.repo_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Retransmission End Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.retransmission_end_time = {}
 
 -- Size: Retransmission End Time
@@ -9643,19 +10126,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.retransmission_end_time.dissect = func
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Retransmission End Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Retransmission Start Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.retransmission_start_time = {}
 
 -- Size: Retransmission Start Time
@@ -9676,19 +10161,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.retransmission_start_time.dissect = fu
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Retransmission Start Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scheduled Event
+
 euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event = {}
 
 -- Size: Scheduled Event
@@ -9758,12 +10245,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.scheduled_event, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.scheduled_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scheduled Event Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event_time = {}
 
 -- Size: Scheduled Event Time
@@ -9784,19 +10273,21 @@ euronext_optiq_marketdatagateway_sbe_v4_0.scheduled_event_time.dissect = functio
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Event Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.schema_id = {}
 
 -- Size: Schema Id
@@ -9821,12 +10312,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.schema_id.dissect = function(buffer, o
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.schema_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Second Notional Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.second_notional_currency = {}
 
 -- Size: Second Notional Currency
@@ -9865,12 +10358,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.second_notional_currency.dissect = fun
     display = "Second Notional Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.second_notional_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.second_notional_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Condition
+
 euronext_optiq_marketdatagateway_sbe_v4_0.security_condition = {}
 
 -- Size: Security Condition
@@ -9931,12 +10426,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.security_condition.dissect = function(
     display = "Security Condition: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.security_condition, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.security_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sedol Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.sedol_code = {}
 
 -- Size: Sedol Code
@@ -9975,12 +10472,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.sedol_code.dissect = function(buffer, 
     display = "Sedol Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.sedol_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.sedol_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session
+
 euronext_optiq_marketdatagateway_sbe_v4_0.session = {}
 
 -- Size: Session
@@ -10014,12 +10513,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.session.dissect = function(buffer, off
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.session.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.session, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Session Trading Day
+
 euronext_optiq_marketdatagateway_sbe_v4_0.session_trading_day = {}
 
 -- Size: Session Trading Day
@@ -10040,12 +10541,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.session_trading_day.dissect = function
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.session_trading_day.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.session_trading_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.session_trading_day, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.session_trading_day, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Delay
+
 euronext_optiq_marketdatagateway_sbe_v4_0.settlement_delay = {}
 
 -- Size: Settlement Delay
@@ -10084,12 +10587,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.settlement_delay.dissect = function(bu
     display = "Settlement Delay: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_delay, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_delay, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Method
+
 euronext_optiq_marketdatagateway_sbe_v4_0.settlement_method = {}
 
 -- Size: Settlement Method
@@ -10125,12 +10630,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.settlement_method.dissect = function(b
     display = "Settlement Method: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_method, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_method, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Tick Size
+
 euronext_optiq_marketdatagateway_sbe_v4_0.settlement_tick_size = {}
 
 -- Size: Settlement Tick Size
@@ -10156,12 +10663,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.settlement_tick_size.dissect = functio
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.settlement_tick_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.settlement_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_tick_size, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.settlement_tick_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Share Amount In Issue
+
 euronext_optiq_marketdatagateway_sbe_v4_0.share_amount_in_issue = {}
 
 -- Size: Share Amount In Issue
@@ -10187,12 +10696,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.share_amount_in_issue.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.share_amount_in_issue.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.share_amount_in_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.share_amount_in_issue, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.share_amount_in_issue, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Snapshot Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.snapshot_time = {}
 
 -- Size: Snapshot Time
@@ -10213,12 +10724,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.snapshot_time.dissect = function(buffe
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Start Time Vwap
+
 euronext_optiq_marketdatagateway_sbe_v4_0.start_time_vwap = {}
 
 -- Size: Start Time Vwap
@@ -10244,12 +10757,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.start_time_vwap.dissect = function(buf
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.start_time_vwap.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.start_time_vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_time_vwap, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_time_vwap, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stats Update Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_type = {}
 
 -- Size: Stats Update Type
@@ -10288,12 +10803,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_type.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stats_update_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stats_update_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Stats Update Value
+
 euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_value = {}
 
 -- Size: Stats Update Value
@@ -10319,12 +10836,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_value.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_value.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.stats_update_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stats_update_value, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stats_update_value, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Status Reason
+
 euronext_optiq_marketdatagateway_sbe_v4_0.status_reason = {}
 
 -- Size: Status Reason
@@ -10391,12 +10910,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.status_reason.dissect = function(buffe
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.status_reason.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.status_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.status_reason, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.status_reason, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strategy Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_code = {}
 
 -- Size: Strategy Code
@@ -10572,12 +11093,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_code.dissect = function(buffe
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency = {}
 
 -- Size: Strike Currency
@@ -10616,12 +11139,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency.dissect = function(buf
     display = "Strike Currency: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Currency Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency_indicator = {}
 
 -- Size: Strike Currency Indicator
@@ -10652,12 +11177,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency_indicator.dissect = fu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_currency_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strike_price = {}
 
 -- Size: Strike Price
@@ -10683,12 +11210,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strike_price.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Decimals
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals = {}
 
 -- Size: Strike Price Decimals
@@ -10714,12 +11243,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price_decimals, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price_decimals, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Strike Price Decimals Ratio
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals_ratio = {}
 
 -- Size: Strike Price Decimals Ratio
@@ -10745,12 +11276,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals_ratio.dissect = 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals_ratio.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strike_price_decimals_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price_decimals_ratio, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strike_price_decimals_ratio, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Index
+
 euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index = {}
 
 -- Size: Symbol Index
@@ -10771,12 +11304,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index Optional
+-- ***********************************************************************
+-- Symbol Index Optional: symbolIndex
+
 euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index_optional = {}
 
 -- Size: Symbol Index Optional
@@ -10802,12 +11337,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index_optional.dissect = functi
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.symbol_index_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.symbol_index_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.symbol_index_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tax Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.tax_code = {}
 
 -- Size: Tax Code
@@ -10841,12 +11378,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.tax_code.dissect = function(buffer, of
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.tax_code.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.tax_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tax_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tax_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tax Description Attaching To A Dividend
+
 euronext_optiq_marketdatagateway_sbe_v4_0.tax_description_attaching_to_a_dividend = {}
 
 -- Size: Tax Description Attaching To A Dividend
@@ -10889,12 +11428,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.tax_description_attaching_to_a_dividen
     display = "Tax Description Attaching To A Dividend: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tax_description_attaching_to_a_dividend, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tax_description_attaching_to_a_dividend, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Technical Notification Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_type = {}
 
 -- Size: Technical Notification Type
@@ -10921,12 +11462,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_type.dissect = 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.technical_notification_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.technical_notification_type, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.template_id = {}
 
 -- Size: Template Id
@@ -10977,12 +11520,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.template_id.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.template_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Lis Post Trade 120mn
+
 euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_120mn = {}
 
 -- Size: Threshold Lis Post Trade 120mn
@@ -11008,12 +11553,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_120mn.dissect
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_120mn.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_120mn.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_120mn, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_120mn, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Lis Post Trade 60mn
+
 euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_60mn = {}
 
 -- Size: Threshold Lis Post Trade 60mn
@@ -11039,12 +11586,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_60mn.dissect 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_60mn.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_60mn.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_60mn, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_60mn, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Threshold Lis Post Trade Eod
+
 euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_eod = {}
 
 -- Size: Threshold Lis Post Trade Eod
@@ -11070,12 +11619,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_eod.dissect =
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_eod.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.threshold_lis_post_trade_eod.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_eod, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.threshold_lis_post_trade_eod, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Tick Size Index Id
+
 euronext_optiq_marketdatagateway_sbe_v4_0.tick_size_index_id = {}
 
 -- Size: Tick Size Index Id
@@ -11101,12 +11652,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.tick_size_index_id.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.tick_size_index_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.tick_size_index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tick_size_index_id, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.tick_size_index_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Reference
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trade_reference = {}
 
 -- Size: Trade Reference
@@ -11145,12 +11698,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trade_reference.dissect = function(buf
     display = "Trade Reference: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_reference, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_reference, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trade_type = {}
 
 -- Size: Trade Type
@@ -11217,12 +11772,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trade_type.dissect = function(buffer, 
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trade_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency = {}
 
 -- Size: Trading Currency
@@ -11256,12 +11813,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency.dissect = function(bu
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_indicator = {}
 
 -- Size: Trading Currency Indicator
@@ -11292,12 +11851,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_indicator.dissect = f
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency Optional
+-- ***********************************************************************
+-- Trading Currency Optional: tradingCurrency
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_optional = {}
 
 -- Size: Trading Currency Optional
@@ -11336,12 +11897,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_currency_optional.dissect = fu
     display = "Trading Currency Optional: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_currency_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Date Time
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_date_time = {}
 
 -- Size: Trading Date Time
@@ -11375,12 +11938,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_date_time.dissect = function(b
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_date_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_date_time, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_date_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Period
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_period = {}
 
 -- Size: Trading Period
@@ -11407,12 +11972,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_period.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_period.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_period.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_period, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_period, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Period Optional
+-- ***********************************************************************
+-- Trading Period Optional: tradingPeriod
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_period_optional = {}
 
 -- Size: Trading Period Optional
@@ -11446,12 +12013,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_period_optional.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_period_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_period_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_period_optional, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_period_optional, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Policy
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_policy = {}
 
 -- Size: Trading Policy
@@ -11482,12 +12051,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_policy.dissect = function(buff
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_policy.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_policy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_policy, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_policy, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Side
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_side = {}
 
 -- Size: Trading Side
@@ -11524,12 +12095,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_side.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_side, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_side, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Unit
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trading_unit = {}
 
 -- Size: Trading Unit
@@ -11555,12 +12128,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trading_unit.dissect = function(buffer
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trading_unit.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trading_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_unit, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_unit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transaction Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.transaction_type = {}
 
 -- Size: Transaction Type
@@ -11609,12 +12184,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.transaction_type.dissect = function(bu
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.transaction_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.transaction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.transaction_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.transaction_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transparency Indicator
+
 euronext_optiq_marketdatagateway_sbe_v4_0.transparency_indicator = {}
 
 -- Size: Transparency Indicator
@@ -11648,12 +12225,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.transparency_indicator.dissect = funct
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.transparency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.transparency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.transparency_indicator, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.transparency_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Corporate Event
+
 euronext_optiq_marketdatagateway_sbe_v4_0.type_of_corporate_event = {}
 
 -- Size: Type Of Corporate Event
@@ -11692,12 +12271,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.type_of_corporate_event.dissect = func
     display = "Type Of Corporate Event: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.type_of_corporate_event, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.type_of_corporate_event, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Market Admission
+
 euronext_optiq_marketdatagateway_sbe_v4_0.type_of_market_admission = {}
 
 -- Size: Type Of Market Admission
@@ -11785,12 +12366,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.type_of_market_admission.dissect = fun
     display = "Type Of Market Admission: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.type_of_market_admission, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.type_of_market_admission, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Derivatives Instrument Trading Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_derivatives_instrument_trading_code = {}
 
 -- Size: Underlying Derivatives Instrument Trading Code
@@ -11829,12 +12412,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_derivatives_instrument_trad
     display = "Underlying Derivatives Instrument Trading Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_derivatives_instrument_trading_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_derivatives_instrument_trading_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Expiry
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_expiry = {}
 
 -- Size: Underlying Expiry
@@ -11860,12 +12445,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_expiry.dissect = function(b
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_expiry.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_expiry.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_expiry, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_expiry, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Index Name
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_index_name = {}
 
 -- Size: Underlying Index Name
@@ -11904,12 +12491,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_index_name.dissect = functi
     display = "Underlying Index Name: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_index_name, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_index_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Index Term
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_index_term = {}
 
 -- Size: Underlying Index Term
@@ -11948,12 +12537,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_index_term.dissect = functi
     display = "Underlying Index Term: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_index_term, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_index_term, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Isin Code
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_isin_code = {}
 
 -- Size: Underlying Isin Code
@@ -11992,12 +12583,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_isin_code.dissect = functio
     display = "Underlying Isin Code: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_isin_code, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_isin_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Mic
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_mic = {}
 
 -- Size: Underlying Mic
@@ -12036,12 +12629,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_mic.dissect = function(buff
     display = "Underlying Mic: No Value"
   end
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_mic, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_mic, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Subtype
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_subtype = {}
 
 -- Size: Underlying Subtype
@@ -12144,12 +12739,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_subtype.dissect = function(
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_subtype.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_subtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_subtype, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_subtype, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Symbol Index
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_symbol_index = {}
 
 -- Size: Underlying Symbol Index
@@ -12175,12 +12772,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_symbol_index.dissect = func
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_symbol_index, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_symbol_index, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.underlying_type = {}
 
 -- Size: Underlying Type
@@ -12227,12 +12826,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.underlying_type.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.underlying_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.underlying_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Update Type
+
 euronext_optiq_marketdatagateway_sbe_v4_0.update_type = {}
 
 -- Size: Update Type
@@ -12345,12 +12946,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.update_type.dissect = function(buffer,
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.update_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.update_type, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.update_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Venue
+
 euronext_optiq_marketdatagateway_sbe_v4_0.venue = {}
 
 -- Size: Venue
@@ -12384,12 +12987,14 @@ euronext_optiq_marketdatagateway_sbe_v4_0.venue.dissect = function(buffer, offse
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.venue, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.venue, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 euronext_optiq_marketdatagateway_sbe_v4_0.version = {}
 
 -- Size: Version
@@ -12414,7 +13019,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.version.dissect = function(buffer, off
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.version.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.version, range, value, display)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -12424,7 +13029,9 @@ end
 -- Dissect Euronext Optiq MarketDataGateway Sbe 4.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- End Of Snapshot Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.end_of_snapshot_message = {}
 
 -- Size: End Of Snapshot Message
@@ -12454,12 +13061,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_of_snapshot_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.end_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.end_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12468,7 +13075,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.end_of_snapshot_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Start Of Snapshot Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.start_of_snapshot_message = {}
 
 -- Size: Start Of Snapshot Message
@@ -12498,12 +13107,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.start_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_of_snapshot_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.start_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.start_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12512,7 +13121,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.start_of_snapshot_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Bf Instrument Suspension Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_suspension_message = {}
 
 -- Size: Bf Instrument Suspension Message
@@ -12554,12 +13165,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_suspension_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_instrument_suspension_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_instrument_suspension_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_suspension_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_suspension_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12568,7 +13179,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_suspension_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Bfnav Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bfnav_message = {}
 
 -- Size: Bfnav Message
@@ -12630,12 +13243,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.bfnav_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bfnav_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bfnav_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.bfnav_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.bfnav_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12644,7 +13257,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bfnav_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Bf Trade Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_trade_message = {}
 
 -- Size: Bf Trade Message
@@ -12742,12 +13357,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_trade_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.bf_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.bf_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12756,7 +13371,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bf_trade_message.dissect = function(bu
   end
 end
 
--- Interest Payment Date Rep Group
+-- ***********************************************************************
+-- Interest Payment Date Rep Group: InterestPaymentDateRep
+
 euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group = {}
 
 -- Size: Interest Payment Date Rep Group
@@ -12774,8 +13391,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group.fields
 
   -- Implicit Interest Payment Date Rep Group Index
   if interest_payment_date_rep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_group_index, interest_payment_date_rep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_group_index, interest_payment_date_rep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Interest Payment Date: uint16_t
@@ -12788,12 +13405,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group.dissect = function(buffer, offset, packet, parent, interest_payment_date_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group.fields(buffer, offset, packet, parent, interest_payment_date_rep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12802,7 +13419,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_group.dissec
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 euronext_optiq_marketdatagateway_sbe_v4_0.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -12832,12 +13451,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.group_size_encoding, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12846,7 +13465,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.group_size_encoding.dissect = function
   end
 end
 
--- Interest Payment Date Rep Groups
+-- ***********************************************************************
+-- Interest Payment Date Rep Groups: InterestPaymentDateRep Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_groups = {}
 
 -- Calculate size of: Interest Payment Date Rep Groups
@@ -12889,12 +13510,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.interest_payment_date_rep_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12903,7 +13524,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.interest_payment_date_rep_groups.disse
   end
 end
 
+-- ***********************************************************************
 -- Bf Instrument Reference Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_reference_message = {}
 
 -- Calculate size of: Bf Instrument Reference Message
@@ -13129,12 +13752,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_instrument_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bf_instrument_reference_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13143,7 +13766,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.bf_instrument_reference_message.dissec
   end
 end
 
+-- ***********************************************************************
 -- Apa Full Trade Information Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_full_trade_information_message = {}
 
 -- Size: Apa Full Trade Information Message
@@ -13325,12 +13950,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_full_trade_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_full_trade_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_full_trade_information_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.apa_full_trade_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.apa_full_trade_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13339,7 +13964,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.apa_full_trade_information_message.dis
   end
 end
 
+-- ***********************************************************************
 -- Apa Standing Data Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_standing_data_message = {}
 
 -- Size: Apa Standing Data Message
@@ -13441,12 +14068,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_standing_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_standing_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_standing_data_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.apa_standing_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.apa_standing_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13455,7 +14082,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.apa_standing_data_message.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Apa Quotes Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_quotes_message = {}
 
 -- Size: Apa Quotes Message
@@ -13521,12 +14150,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.apa_quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.apa_quotes_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.apa_quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.apa_quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13535,7 +14164,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.apa_quotes_message.dissect = function(
   end
 end
 
--- Package Components Group
+-- ***********************************************************************
+-- Package Components Group: PackageComponents
+
 euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group = {}
 
 -- Size: Package Components Group
@@ -13554,8 +14185,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group.fields = func
 
   -- Implicit Package Components Group Index
   if package_components_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_group_index, package_components_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_group_index, package_components_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Index: uint32_t
@@ -13571,12 +14202,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group.dissect = function(buffer, offset, packet, parent, package_components_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group.fields(buffer, offset, packet, parent, package_components_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13585,7 +14216,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.package_components_group.dissect = fun
   end
 end
 
--- Package Components Groups
+-- ***********************************************************************
+-- Package Components Groups: PackageComponents Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.package_components_groups = {}
 
 -- Calculate size of: Package Components Groups
@@ -13628,12 +14261,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.package_components_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.package_components_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.package_components_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.package_components_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13642,7 +14275,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.package_components_groups.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Lis Package Structure Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.lis_package_structure_message = {}
 
 -- Calculate size of: Lis Package Structure Message
@@ -13708,12 +14343,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.lis_package_structure_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lis_package_structure_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.lis_package_structure_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.lis_package_structure_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.lis_package_structure_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13722,7 +14357,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.lis_package_structure_message.dissect 
   end
 end
 
--- Outright Rep Group
+-- ***********************************************************************
+-- Outright Rep Group: OutrightRep
+
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group = {}
 
 -- Size: Outright Rep Group
@@ -13740,8 +14377,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group.fields = function(b
 
   -- Implicit Outright Rep Group Index
   if outright_rep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_group_index, outright_rep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_group_index, outright_rep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Emm: EMM_enum
@@ -13754,12 +14391,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group.dissect = function(buffer, offset, packet, parent, outright_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group.fields(buffer, offset, packet, parent, outright_rep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13768,7 +14405,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_group.dissect = function(
   end
 end
 
--- Outright Rep Groups
+-- ***********************************************************************
+-- Outright Rep Groups: OutrightRep Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_groups = {}
 
 -- Calculate size of: Outright Rep Groups
@@ -13811,12 +14450,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_rep_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13825,7 +14464,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.outright_rep_groups.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Outright Standing Data Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_standing_data_message = {}
 
 -- Calculate size of: Outright Standing Data Message
@@ -13946,12 +14587,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.outright_standing_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_standing_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.outright_standing_data_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.outright_standing_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.outright_standing_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -13960,7 +14601,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.outright_standing_data_message.dissect
   end
 end
 
--- Strategy Authorized
+-- ***********************************************************************
+-- Strategy Authorized: StrategyAuthorized_set bit set
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized = {}
 
 -- Size: Strategy Authorized
@@ -14173,151 +14816,151 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.bits = function(range, value, packet, parent)
 
   -- Jelly Roll: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.jelly_roll, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.jelly_roll, range, value)
 
   -- Butterfly: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.butterfly, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.butterfly, range, value)
 
   -- Call Or Put Cabinet: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_cabinet, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_cabinet, range, value)
 
   -- Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.spread, range, value)
 
   -- Calendar Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.calendar_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.calendar_spread, range, value)
 
   -- Diagonal Calendar Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_calendar_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_calendar_spread, range, value)
 
   -- Guts: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guts, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guts, range, value)
 
   -- Two By One Ratio Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.two_by_one_ratio_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.two_by_one_ratio_spread, range, value)
 
   -- Iron Butterfly: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_butterfly, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_butterfly, range, value)
 
   -- Combo: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.combo, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.combo, range, value)
 
   -- Strangle: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strangle, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strangle, range, value)
 
   -- Ladder: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ladder, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ladder, range, value)
 
   -- Strip: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strip, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strip, range, value)
 
   -- Straddle Calendar Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_calendar_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_calendar_spread, range, value)
 
   -- Pack: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pack, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.pack, range, value)
 
   -- Diagonal Straddle Calendar Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_straddle_calendar_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_straddle_calendar_spread, range, value)
 
   -- Simple Inter Commodity Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.simple_inter_commodity_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.simple_inter_commodity_spread, range, value)
 
   -- Conversion Reversal: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.conversion_reversal, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.conversion_reversal, range, value)
 
   -- Straddle: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle, range, value)
 
   -- Volatility Trade: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.volatility_trade, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.volatility_trade, range, value)
 
   -- Condor: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.condor, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.condor, range, value)
 
   -- Box: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.box, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.box, range, value)
 
   -- Bundle: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bundle, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.bundle, range, value)
 
   -- Reduced Tick Spread: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reduced_tick_spread, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reduced_tick_spread, range, value)
 
   -- Ladder Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ladder_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.ladder_versus_underlying, range, value)
 
   -- Butterfly Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.butterfly_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.butterfly_versus_underlying, range, value)
 
   -- Call Spread Versus Put Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_spread_versus_put_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_spread_versus_put_versus_underlying, range, value)
 
   -- Call Or Put Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_spread_versus_underlying, range, value)
 
   -- Call Or Put Calendar Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_calendar_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_or_put_calendar_spread_versus_underlying, range, value)
 
   -- Call Put Diagonal Calendar Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_put_diagonal_calendar_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_put_diagonal_calendar_spread_versus_underlying, range, value)
 
   -- Guts Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guts_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.guts_versus_underlying, range, value)
 
   -- Two By One Call Or Put Ratio Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.two_by_one_call_or_put_ratio_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.two_by_one_call_or_put_ratio_spread_versus_underlying, range, value)
 
   -- Iron Butterfly Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_butterfly_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_butterfly_versus_underlying, range, value)
 
   -- Combo Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.combo_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.combo_versus_underlying, range, value)
 
   -- Strangle Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strangle_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strangle_versus_underlying, range, value)
 
   -- Exchange For Physical: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exchange_for_physical, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.exchange_for_physical, range, value)
 
   -- Straddle Calendar Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_calendar_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_calendar_spread_versus_underlying, range, value)
 
   -- Put Spread Versus Call Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_spread_versus_call_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_spread_versus_call_versus_underlying, range, value)
 
   -- Diagonal Straddle Calendar Spread Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_straddle_calendar_spread_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.diagonal_straddle_calendar_spread_versus_underlying, range, value)
 
   -- Synthetic: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.synthetic, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.synthetic, range, value)
 
   -- Straddle Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.straddle_versus_underlying, range, value)
 
   -- Condor Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.condor_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.condor_versus_underlying, range, value)
 
   -- Buy Write: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.buy_write, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.buy_write, range, value)
 
   -- Iron Condor Versus Underlying: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_condor_versus_underlying, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_condor_versus_underlying, range, value)
 
   -- Iron Condor: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_condor, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.iron_condor, range, value)
 
   -- Call Spread Versus Sell A Put: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_spread_versus_sell_a_put, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_spread_versus_sell_a_put, range, value)
 
   -- Put Spread Versus Sell A Call: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_spread_versus_sell_a_call, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_spread_versus_sell_a_call, range, value)
 
   -- Put Straddle Versus Sell A Call Or A Put: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_straddle_versus_sell_a_call_or_a_put, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.put_straddle_versus_sell_a_call_or_a_put, range, value)
 
   -- Reserved 49 To 64: 16 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_49_to_64, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_49_to_64, range, value)
 end
 
 -- Dissect: Strategy Authorized
@@ -14326,7 +14969,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.dissect = function
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_authorized, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_authorized, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.bits(range, value, packet, element)
@@ -14335,7 +14978,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_authorized.dissect = function
   return offset + size, value
 end
 
--- Contract Emm Properties Group
+-- ***********************************************************************
+-- Contract Emm Properties Group: ContractEMMProperties
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group = {}
 
 -- Size: Contract Emm Properties Group
@@ -14360,8 +15005,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group.fields =
 
   -- Implicit Contract Emm Properties Group Index
   if contract_emm_properties_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_group_index, contract_emm_properties_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_group_index, contract_emm_properties_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Emm Optional: EMM_enum
@@ -14395,12 +15040,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group.dissect = function(buffer, offset, packet, parent, contract_emm_properties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group.fields(buffer, offset, packet, parent, contract_emm_properties_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14409,7 +15054,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_group.dissect 
   end
 end
 
--- Contract Emm Properties Groups
+-- ***********************************************************************
+-- Contract Emm Properties Groups: ContractEMMProperties Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_groups = {}
 
 -- Calculate size of: Contract Emm Properties Groups
@@ -14452,12 +15099,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_emm_properties_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14466,7 +15113,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_emm_properties_groups.dissect
   end
 end
 
--- Mm Protections
+-- ***********************************************************************
+-- Mm Protections: MMProtections_set bit set
+
 euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections = {}
 
 -- Size: Mm Protections
@@ -14495,13 +15144,13 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.bits = function(range, value, packet, parent)
 
   -- Delta: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.delta, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.delta, range, value)
 
   -- Volume: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.volume, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.volume, range, value)
 
   -- Reserved 3 To 8: 6 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_3_to_8, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_3_to_8, range, value)
 end
 
 -- Dissect: Mm Protections
@@ -14510,7 +15159,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.dissect = function(buff
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mm_protections, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mm_protections, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.bits(range, value, packet, element)
@@ -14519,7 +15168,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.mm_protections.dissect = function(buff
   return offset + size, value
 end
 
--- Order Type Rules
+-- ***********************************************************************
+-- Order Type Rules: OrderTypeRules_set bit set
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules = {}
 
 -- Size: Order Type Rules
@@ -14564,25 +15215,25 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.bits = function(range, value, packet, parent)
 
   -- Market: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market, range, value)
 
   -- Limit: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.limit, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.limit, range, value)
 
   -- Stop Stop Loss: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stop_stop_loss, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stop_stop_loss, range, value)
 
   -- Stop Limit: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stop_limit, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.stop_limit, range, value)
 
   -- Market On Open Moo: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_on_open_moo, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_on_open_moo, range, value)
 
   -- Trade At Settlement: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_at_settlement, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_at_settlement, range, value)
 
   -- Reserved 7 To 16: 10 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_7_to_16, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_7_to_16, range, value)
 end
 
 -- Dissect: Order Type Rules
@@ -14591,7 +15242,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.dissect = function(bu
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_type_rules, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_type_rules, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.bits(range, value, packet, element)
@@ -14600,7 +15251,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_type_rules.dissect = function(bu
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Contract Standing Data Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_standing_data_message = {}
 
 -- Calculate size of: Contract Standing Data Message
@@ -14851,12 +15504,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.contract_standing_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_standing_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.contract_standing_data_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.contract_standing_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.contract_standing_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14865,7 +15518,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.contract_standing_data_message.dissect
   end
 end
 
--- Strategy Standing Data Group
+-- ***********************************************************************
+-- Strategy Standing Data Group: StrategyStandingDatarep1
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group = {}
 
 -- Size: Strategy Standing Data Group
@@ -14886,8 +15541,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group.fields = 
 
   -- Implicit Strategy Standing Data Group Index
   if strategy_standing_data_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_group_index, strategy_standing_data_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_group_index, strategy_standing_data_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Symbol Index: uint32_t
@@ -14909,12 +15564,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group.dissect = function(buffer, offset, packet, parent, strategy_standing_data_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group.fields(buffer, offset, packet, parent, strategy_standing_data_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14923,7 +15578,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_group.dissect =
   end
 end
 
--- Strategy Standing Data Groups
+-- ***********************************************************************
+-- Strategy Standing Data Groups: StrategyStandingDatarep1 Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_groups = {}
 
 -- Calculate size of: Strategy Standing Data Groups
@@ -14966,12 +15623,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -14980,7 +15637,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_groups.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Strategy Standing Data Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_message = {}
 
 -- Calculate size of: Strategy Standing Data Message
@@ -15061,12 +15720,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.strategy_standing_data_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15075,7 +15734,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.strategy_standing_data_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Index Summary Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.index_summary_message = {}
 
 -- Size: Index Summary Message
@@ -15169,12 +15830,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.index_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.index_summary_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.index_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.index_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15183,7 +15844,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.index_summary_message.dissect = functi
   end
 end
 
--- New Stats Group
+-- ***********************************************************************
+-- New Stats Group: NewStats
+
 euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group = {}
 
 -- Size: New Stats Group
@@ -15202,8 +15865,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group.fields = function(buff
 
   -- Implicit New Stats Group Index
   if new_stats_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_group_index, new_stats_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_group_index, new_stats_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Stats Update Type: StatsUpdateType_enum
@@ -15219,12 +15882,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group.dissect = function(buffer, offset, packet, parent, new_stats_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group.fields(buffer, offset, packet, parent, new_stats_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15233,7 +15896,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_group.dissect = function(buf
   end
 end
 
--- New Stats Groups
+-- ***********************************************************************
+-- New Stats Groups: NewStats Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_groups = {}
 
 -- Calculate size of: New Stats Groups
@@ -15276,12 +15941,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.new_stats_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15290,7 +15955,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.new_stats_groups.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Statistics Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.statistics_message = {}
 
 -- Calculate size of: Statistics Message
@@ -15336,12 +16003,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.statistics_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.statistics_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.statistics_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.statistics_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.statistics_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15350,7 +16017,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.statistics_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Real Time Index Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.real_time_index_message = {}
 
 -- Size: Real Time Index Message
@@ -15416,12 +16085,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.real_time_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.real_time_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.real_time_index_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.real_time_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.real_time_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15430,7 +16099,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.real_time_index_message.dissect = func
   end
 end
 
--- Emm Pattern Rep Group
+-- ***********************************************************************
+-- Emm Pattern Rep Group: EMMPatternRep
+
 euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group = {}
 
 -- Size: Emm Pattern Rep Group
@@ -15453,8 +16124,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group.fields = functio
 
   -- Implicit Emm Pattern Rep Group Index
   if emm_pattern_rep_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_group_index, emm_pattern_rep_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_group_index, emm_pattern_rep_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Emm: EMM_enum
@@ -15482,12 +16153,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group.dissect = function(buffer, offset, packet, parent, emm_pattern_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group.fields(buffer, offset, packet, parent, emm_pattern_rep_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15496,7 +16167,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_group.dissect = functi
   end
 end
 
--- Emm Pattern Rep Groups
+-- ***********************************************************************
+-- Emm Pattern Rep Groups: EMMPatternRep Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_groups = {}
 
 -- Calculate size of: Emm Pattern Rep Groups
@@ -15539,12 +16212,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.emm_pattern_rep_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15553,7 +16226,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.emm_pattern_rep_groups.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Standing Data Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.standing_data_message = {}
 
 -- Calculate size of: Standing Data Message
@@ -15889,12 +16564,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.standing_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.standing_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.standing_data_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.standing_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.standing_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -15903,7 +16578,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.standing_data_message.dissect = functi
   end
 end
 
--- Phase Qualifier
+-- ***********************************************************************
+-- Phase Qualifier: PhaseQualifier_set bit set
+
 euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier = {}
 
 -- Size: Phase Qualifier
@@ -15948,25 +16625,25 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.bits = function(range, value, packet, parent)
 
   -- No Qualifier: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.no_qualifier, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.no_qualifier, range, value)
 
   -- Call Bbo Only: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_bbo_only, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.call_bbo_only, range, value)
 
   -- Trading At Last: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_at_last, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trading_at_last, range, value)
 
   -- Random Uncrossing: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.random_uncrossing, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.random_uncrossing, range, value)
 
   -- Suspended: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.suspended, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.suspended, range, value)
 
   -- Wholesale Allowed: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.wholesale_allowed, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.wholesale_allowed, range, value)
 
   -- Reserved 7 To 16: 10 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_7_to_16, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_7_to_16, range, value)
 end
 
 -- Dissect: Phase Qualifier
@@ -15975,7 +16652,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.dissect = function(buf
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_qualifier, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.phase_qualifier, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.bits(range, value, packet, element)
@@ -15984,7 +16661,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.phase_qualifier.dissect = function(buf
   return offset + size, value
 end
 
--- Timetables Group
+-- ***********************************************************************
+-- Timetables Group: Timetables
+
 euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group = {}
 
 -- Size: Timetables Group
@@ -16008,8 +16687,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group.fields = function(buf
 
   -- Implicit Timetables Group Index
   if timetables_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_group_index, timetables_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_group_index, timetables_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Phase Time: uint64_t
@@ -16040,12 +16719,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group.dissect = function(buffer, offset, packet, parent, timetables_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group.fields(buffer, offset, packet, parent, timetables_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16054,7 +16733,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.timetables_group.dissect = function(bu
   end
 end
 
--- Timetables Groups
+-- ***********************************************************************
+-- Timetables Groups: Timetables Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.timetables_groups = {}
 
 -- Calculate size of: Timetables Groups
@@ -16097,12 +16778,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.timetables_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetables_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.timetables_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.timetables_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16111,7 +16792,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.timetables_groups.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Timetable Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.timetable_message = {}
 
 -- Calculate size of: Timetable Message
@@ -16167,12 +16850,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.timetable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.timetable_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.timetable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.timetable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16181,7 +16864,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.timetable_message.dissect = function(b
   end
 end
 
--- Market States Group
+-- ***********************************************************************
+-- Market States Group: MarketStates
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group = {}
 
 -- Size: Market States Group
@@ -16213,8 +16898,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group.fields = function(
 
   -- Implicit Market States Group Index
   if market_states_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_group_index, market_states_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_group_index, market_states_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Change Type: MarketDataChangeType_enum
@@ -16269,12 +16954,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group.dissect = function(buffer, offset, packet, parent, market_states_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group.fields(buffer, offset, packet, parent, market_states_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16283,7 +16968,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_states_group.dissect = function
   end
 end
 
--- Market States Groups
+-- ***********************************************************************
+-- Market States Groups: MarketStates Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_states_groups = {}
 
 -- Calculate size of: Market States Groups
@@ -16326,12 +17013,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_states_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_states_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_states_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_states_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16340,7 +17027,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_states_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Market Status Change Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_status_change_message = {}
 
 -- Calculate size of: Market Status Change Message
@@ -16386,12 +17075,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_status_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_status_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_status_change_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_status_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_status_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16400,7 +17089,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_status_change_message.dissect =
   end
 end
 
--- Not Used Groups
+-- ***********************************************************************
+-- Not Used Groups: NotUsedGroup1 Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.not_used_groups = {}
 
 -- Calculate size of: Not Used Groups
@@ -16447,12 +17138,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.not_used_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.not_used_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.not_used_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.not_used_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.not_used_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16461,7 +17152,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.not_used_groups.dissect = function(buf
   end
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: TradeQualifier_set bit set
+
 euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -16514,28 +17207,28 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.bits = function(range, value, packet, parent)
 
   -- Uncrossing Trade: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.uncrossing_trade, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.uncrossing_trade, range, value)
 
   -- First Trade Price: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.first_trade_price, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.first_trade_price, range, value)
 
   -- Passive Order: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.passive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.passive_order, range, value)
 
   -- Aggressive Order: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.aggressive_order, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.aggressive_order, range, value)
 
   -- Trade Creation By Market Operations: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_creation_by_market_operations, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_creation_by_market_operations, range, value)
 
   -- Nav Trade Expressed In Bps: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_trade_expressed_in_bps, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_trade_expressed_in_bps, range, value)
 
   -- Nav Trade Expressed In Price Currency: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_trade_expressed_in_price_currency, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.nav_trade_expressed_in_price_currency, range, value)
 
   -- Deferred Publication: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.deferred_publication, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.deferred_publication, range, value)
 end
 
 -- Dissect: Trade Qualifier
@@ -16544,7 +17237,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.dissect = function(buf
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.display(range, value, packet, parent)
-  local element = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_qualifier, range, display)
+  local element = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.trade_qualifier, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.bits(range, value, packet, element)
@@ -16553,7 +17246,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.trade_qualifier.dissect = function(buf
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Full Trade Information Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.full_trade_information_message = {}
 
 -- Calculate size of: Full Trade Information Message
@@ -16839,12 +17534,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.full_trade_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.full_trade_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.full_trade_information_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.full_trade_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.full_trade_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16853,7 +17548,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.full_trade_information_message.dissect
   end
 end
 
--- Price Updates Group
+-- ***********************************************************************
+-- Price Updates Group: Prices
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group = {}
 
 -- Size: Price Updates Group
@@ -16876,8 +17573,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group.fields = function(
 
   -- Implicit Price Updates Group Index
   if price_updates_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_group_index, price_updates_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_group_index, price_updates_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price Type: MarketDataPriceType_enum
@@ -16905,12 +17602,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group.dissect = function(buffer, offset, packet, parent, price_updates_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group.fields(buffer, offset, packet, parent, price_updates_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16919,7 +17616,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_group.dissect = function
   end
 end
 
--- Price Updates Groups
+-- ***********************************************************************
+-- Price Updates Groups: Prices Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_groups = {}
 
 -- Calculate size of: Price Updates Groups
@@ -16962,12 +17661,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_updates_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -16976,7 +17675,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_updates_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Price Update Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.price_update_message = {}
 
 -- Calculate size of: Price Update Message
@@ -17027,12 +17728,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.price_update_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17041,7 +17742,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.price_update_message.dissect = functio
   end
 end
 
--- Order Updates Group
+-- ***********************************************************************
+-- Order Updates Group: Orders
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group = {}
 
 -- Size: Order Updates Group
@@ -17067,8 +17770,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group.fields = function(
 
   -- Implicit Order Updates Group Index
   if order_updates_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_group_index, order_updates_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_group_index, order_updates_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Symbol Index: uint32_t
@@ -17105,12 +17808,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group.dissect = function(buffer, offset, packet, parent, order_updates_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group.fields(buffer, offset, packet, parent, order_updates_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17119,7 +17822,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_group.dissect = function
   end
 end
 
--- Order Updates Groups
+-- ***********************************************************************
+-- Order Updates Groups: Orders Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_groups = {}
 
 -- Calculate size of: Order Updates Groups
@@ -17162,12 +17867,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_updates_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17176,7 +17881,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_updates_groups.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Order Update Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.order_update_message = {}
 
 -- Calculate size of: Order Update Message
@@ -17227,12 +17934,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.order_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.order_update_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.order_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.order_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17241,7 +17948,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.order_update_message.dissect = functio
   end
 end
 
--- Market Updates Group
+-- ***********************************************************************
+-- Market Updates Group: Updates
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group = {}
 
 -- Size: Market Updates Group
@@ -17263,8 +17972,8 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group.fields = function
 
   -- Implicit Market Updates Group Index
   if market_updates_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_group_index, market_updates_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_group_index, market_updates_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Update Type: MarketDataUpdateType_enum
@@ -17289,12 +17998,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group.dissect = function(buffer, offset, packet, parent, market_updates_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_group, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group.fields(buffer, offset, packet, parent, market_updates_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17303,7 +18012,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_group.dissect = functio
   end
 end
 
--- Market Updates Groups
+-- ***********************************************************************
+-- Market Updates Groups: Updates Block
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_groups = {}
 
 -- Calculate size of: Market Updates Groups
@@ -17346,12 +18057,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_updates_groups, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17360,7 +18071,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_updates_groups.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Market Update Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_update_message = {}
 
 -- Calculate size of: Market Update Message
@@ -17411,12 +18124,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_update_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17425,7 +18138,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_update_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Technical Notification Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_message = {}
 
 -- Size: Technical Notification Message
@@ -17471,12 +18186,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.technical_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.technical_notification_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17485,7 +18200,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.technical_notification_message.dissect
   end
 end
 
+-- ***********************************************************************
 -- Health Status Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.health_status_message = {}
 
 -- Size: Health Status Message
@@ -17515,12 +18232,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.health_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.health_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.health_status_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.health_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.health_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17529,7 +18246,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.health_status_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- End Of Day Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.end_of_day_message = {}
 
 -- Size: End Of Day Message
@@ -17559,12 +18278,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.end_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.end_of_day_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.end_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.end_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17573,7 +18292,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.end_of_day_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Start Of Day Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.start_of_day_message = {}
 
 -- Size: Start Of Day Message
@@ -17603,12 +18324,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.start_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.start_of_day_message, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.start_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.start_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17617,7 +18338,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.start_of_day_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 euronext_optiq_marketdatagateway_sbe_v4_0.payload = {}
 
 -- Dispatch: Payload
@@ -17661,7 +18384,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Optiq Sbe message header — message identifiers and length of message root
+
 euronext_optiq_marketdatagateway_sbe_v4_0.message_header = {}
 
 -- Size: Message Header
@@ -17699,12 +18424,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.message_header, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17713,7 +18438,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.message_header.dissect = function(buff
   end
 end
 
--- Optiq Message
+-- ***********************************************************************
+-- Optiq Message: Optiq Udp Message
+
 euronext_optiq_marketdatagateway_sbe_v4_0.optiq_message = {}
 
 -- Display: Optiq Message
@@ -17749,16 +18476,16 @@ euronext_optiq_marketdatagateway_sbe_v4_0.optiq_message.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.optiq_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.optiq_message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_marketdatagateway_sbe_v4_0.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
       undecoded(failure, parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_euronext_optiq_marketdatagateway_sbe_v4_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
-    parent:set_len(size_of_optiq_message)
+    tree.set_len(parent, size_of_optiq_message)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.optiq_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17774,7 +18501,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.optiq_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Packet Flags
+
 euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags = {}
 
 -- Size: Packet Flags
@@ -17811,25 +18540,25 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.bits = function(range, value, packet, parent)
 
   -- Compression: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.compression, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.compression, range, value)
 
   -- Mdg Restart Count: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mdg_restart_count, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.mdg_restart_count, range, value)
 
   -- Psn High Weight: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.psn_high_weight, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.psn_high_weight, range, value)
 
   -- Has Start Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_start_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_start_of_day_snapshot, range, value)
 
   -- Has End Of Day Snapshot: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_end_of_day_snapshot, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_end_of_day_snapshot, range, value)
 
   -- Has Status Message: 1 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_status_message, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.has_status_message, range, value)
 
   -- Reserved Bits: 6 Bit
-  parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_bits, range, value)
+  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Packet Flags
@@ -17838,7 +18567,7 @@ euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.dissect = function(buffer
   local range = buffer(offset, size)
   local value = euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.packet_flags, range, display)
+  local element = tree.add_le(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.packet_flags, range, display)
 
   if show.structs then
     euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.bits(range, value, packet, element)
@@ -17847,7 +18576,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.packet_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: Optiq Udp Market Data Packet Header
+
 euronext_optiq_marketdatagateway_sbe_v4_0.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -17885,12 +18616,12 @@ end
 euronext_optiq_marketdatagateway_sbe_v4_0.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0.fields.market_data_packet_header, buffer(offset, 0))
     local index = euronext_optiq_marketdatagateway_sbe_v4_0.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = euronext_optiq_marketdatagateway_sbe_v4_0.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -17899,7 +18630,9 @@ euronext_optiq_marketdatagateway_sbe_v4_0.market_data_packet_header.dissect = fu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Optiq Udp Packet
+
 euronext_optiq_marketdatagateway_sbe_v4_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -17984,7 +18717,7 @@ function omi_euronext_optiq_marketdatagateway_sbe_v4_0.dissector(buffer, packet,
   packet.cols.protocol = omi_euronext_optiq_marketdatagateway_sbe_v4_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_0, buffer(), omi_euronext_optiq_marketdatagateway_sbe_v4_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v4_0, buffer(), omi_euronext_optiq_marketdatagateway_sbe_v4_0.description, "("..buffer:len().." Bytes)")
   return euronext_optiq_marketdatagateway_sbe_v4_0.packet.dissect(buffer, packet, protocol)
 end
 

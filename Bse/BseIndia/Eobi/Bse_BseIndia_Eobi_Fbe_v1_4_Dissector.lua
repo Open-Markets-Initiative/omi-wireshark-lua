@@ -201,6 +201,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -217,7 +231,9 @@ end
 -- Bse BseIndia Eobi Fbe 1.4 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Side
+-- ***********************************************************************
+-- Aggressor Side: Side of the incoming order.
+
 bse_bseindia_eobi_fbe_v1_4.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -243,12 +259,14 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_side.dissect = function(buffer, offset, pac
   local value = bse_bseindia_eobi_fbe_v1_4.aggressor_side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
--- Aggressor Timestamp
+-- ***********************************************************************
+-- Aggressor Timestamp: Always identical to the matching engine in timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp = {}
 
 -- Size: Aggressor Timestamp
@@ -269,19 +287,21 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.dissect = function(buffer, offset
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Aggressor Timestamp: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Appl Seq Num
+-- ***********************************************************************
+-- Appl Seq Num: Packet sequence number, contiguous and incremented per multicast address and port
+
 bse_bseindia_eobi_fbe_v1_4.appl_seq_num = {}
 
 -- Size: Appl Seq Num
@@ -302,12 +322,15 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_num.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eobi_fbe_v1_4.appl_seq_num.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.appl_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Appl Seq Reset Indicator
+-- ***********************************************************************
+-- Appl Seq Reset Indicator: Set in the first packet header after a market data fail over or
+-- restart, 0 No Reset and 1 Reset
+
 bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator = {}
 
 -- Size: Appl Seq Reset Indicator
@@ -328,12 +351,14 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.dissect = function(buffer, o
   local value = bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_reset_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_reset_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px
+-- ***********************************************************************
+-- Bid Px: Bid price/rate.
+
 bse_bseindia_eobi_fbe_v1_4.bid_px = {}
 
 -- Size: Bid Px
@@ -370,12 +395,14 @@ bse_bseindia_eobi_fbe_v1_4.bid_px.dissect = function(buffer, offset, packet, par
   local value = bse_bseindia_eobi_fbe_v1_4.bid_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.bid_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.bid_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
--- Body Len
+-- ***********************************************************************
+-- Body Len: Number of bytes for the message, including this field
+
 bse_bseindia_eobi_fbe_v1_4.body_len = {}
 
 -- Size: Body Len
@@ -396,12 +423,14 @@ bse_bseindia_eobi_fbe_v1_4.body_len.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eobi_fbe_v1_4.body_len.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.body_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.body_len, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.body_len, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Close Price
+
 bse_bseindia_eobi_fbe_v1_4.close_price = {}
 
 -- Size: Close Price
@@ -438,12 +467,15 @@ bse_bseindia_eobi_fbe_v1_4.close_price.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.close_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.close_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.close_price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Completion Indicator
+-- ***********************************************************************
+-- Completion Indicator: Indicates whether a unit of work fits into a single datagram, 0 Incomplete
+-- and 1 Complete
+
 bse_bseindia_eobi_fbe_v1_4.completion_indicator = {}
 
 -- Size: Completion Indicator
@@ -464,12 +496,14 @@ bse_bseindia_eobi_fbe_v1_4.completion_indicator.dissect = function(buffer, offse
   local value = bse_bseindia_eobi_fbe_v1_4.completion_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.completion_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.completion_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.completion_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Display Qty
+-- ***********************************************************************
+-- Display Qty: Quantity.
+
 bse_bseindia_eobi_fbe_v1_4.display_qty = {}
 
 -- Size: Display Qty
@@ -490,12 +524,14 @@ bse_bseindia_eobi_fbe_v1_4.display_qty.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.display_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.display_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Id
+-- ***********************************************************************
+-- Exec Id: Matching timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.exec_id = {}
 
 -- Size: Exec Id
@@ -516,12 +552,14 @@ bse_bseindia_eobi_fbe_v1_4.exec_id.dissect = function(buffer, offset, packet, pa
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Fast Market Indicator
+-- ***********************************************************************
+-- Fast Market Indicator: Indicates if product is in the state Fast Market.
+
 bse_bseindia_eobi_fbe_v1_4.fast_market_indicator = {}
 
 -- Size: Fast Market Indicator
@@ -547,12 +585,15 @@ bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.dissect = function(buffer, offs
   local value = bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.fast_market_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.fast_market_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Implied Market Indicator
+-- ***********************************************************************
+-- Implied Market Indicator: Indicates that an implied market to be created for either the legs of a
+-- multi-leg instrument or for the multi-leg instrument based on the existence of the legs.
+
 bse_bseindia_eobi_fbe_v1_4.implied_market_indicator = {}
 
 -- Size: Implied Market Indicator
@@ -578,12 +619,14 @@ bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.dissect = function(buffer, o
   local value = bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.implied_market_indicator, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.implied_market_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Last Msg Seq Num Processed
+-- ***********************************************************************
+-- Last Msg Seq Num Processed: Last Message Sequence number that was processed.
+
 bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
@@ -604,12 +647,14 @@ bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.dissect = function(buffer,
   local value = bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.last_msg_seq_num_processed, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.last_msg_seq_num_processed, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Indicating the potential Auction price for a crossed order book.
+
 bse_bseindia_eobi_fbe_v1_4.last_px = {}
 
 -- Size: Last Px
@@ -636,12 +681,14 @@ bse_bseindia_eobi_fbe_v1_4.last_px.dissect = function(buffer, offset, packet, pa
   local value = bse_bseindia_eobi_fbe_v1_4.last_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.last_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: The potential matchable quantity for the auction.
+
 bse_bseindia_eobi_fbe_v1_4.last_qty = {}
 
 -- Size: Last Qty
@@ -662,12 +709,14 @@ bse_bseindia_eobi_fbe_v1_4.last_qty.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eobi_fbe_v1_4.last_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.last_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Time
+-- ***********************************************************************
+-- Last Update Time: Last update time of the corresponding order book.
+
 bse_bseindia_eobi_fbe_v1_4.last_update_time = {}
 
 -- Size: Last Update Time
@@ -688,12 +737,15 @@ bse_bseindia_eobi_fbe_v1_4.last_update_time.dissect = function(buffer, offset, p
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multi-leg
+-- security.
+
 bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -719,12 +771,14 @@ bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Id
+-- ***********************************************************************
+-- Leg Security Id: Instrument identifier of the leg security.
+
 bse_bseindia_eobi_fbe_v1_4.leg_security_id = {}
 
 -- Size: Leg Security Id
@@ -745,12 +799,14 @@ bse_bseindia_eobi_fbe_v1_4.leg_security_id.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.leg_security_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of the individual leg of a strategy as defined in signature.
+
 bse_bseindia_eobi_fbe_v1_4.leg_side = {}
 
 -- Size: Leg Side
@@ -776,12 +832,14 @@ bse_bseindia_eobi_fbe_v1_4.leg_side.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eobi_fbe_v1_4.leg_side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Ckt Limit
+-- ***********************************************************************
+-- Lower Ckt Limit: Lower Circuit Limit Price
+
 bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit = {}
 
 -- Size: Lower Ckt Limit
@@ -818,12 +876,14 @@ bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.lower_ckt_limit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.lower_ckt_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Exec Limit
+-- ***********************************************************************
+-- Lower Exec Limit: Lower Limit Execution Price
+
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit = {}
 
 -- Size: Lower Exec Limit
@@ -850,12 +910,14 @@ bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.dissect = function(buffer, offset, p
   local value = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.lower_exec_limit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.lower_exec_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: Product identifier
+
 bse_bseindia_eobi_fbe_v1_4.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -876,12 +938,14 @@ bse_bseindia_eobi_fbe_v1_4.market_segment_id.dissect = function(buffer, offset, 
   local value = bse_bseindia_eobi_fbe_v1_4.market_segment_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px
+-- ***********************************************************************
+-- Md Entry Px: Price.
+
 bse_bseindia_eobi_fbe_v1_4.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -918,12 +982,14 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_px.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.md_entry_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Size
+-- ***********************************************************************
+-- Md Entry Size: Quantity.
+
 bse_bseindia_eobi_fbe_v1_4.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -949,12 +1015,14 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_size.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eobi_fbe_v1_4.md_entry_size.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Type of market data entry.
+
 bse_bseindia_eobi_fbe_v1_4.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -993,12 +1061,14 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_type.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eobi_fbe_v1_4.md_entry_type.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: Message sequence number, incremented per product across all message types
+
 bse_bseindia_eobi_fbe_v1_4.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -1019,12 +1089,14 @@ bse_bseindia_eobi_fbe_v1_4.msg_seq_num.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.msg_seq_num.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Legs
+-- ***********************************************************************
+-- No Legs: Number of Legs repeating group instances.
+
 bse_bseindia_eobi_fbe_v1_4.no_legs = {}
 
 -- Size: No Legs
@@ -1045,12 +1117,14 @@ bse_bseindia_eobi_fbe_v1_4.no_legs.dissect = function(buffer, offset, packet, pa
   local value = bse_bseindia_eobi_fbe_v1_4.no_legs.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_legs, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.no_legs, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of entries in Market Data message for MDEntryGrp.
+
 bse_bseindia_eobi_fbe_v1_4.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -1071,12 +1145,14 @@ bse_bseindia_eobi_fbe_v1_4.no_md_entries.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eobi_fbe_v1_4.no_md_entries.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- No Of Trades
+-- ***********************************************************************
+-- No Of Trades: Total number of trades.
+
 bse_bseindia_eobi_fbe_v1_4.no_of_trades = {}
 
 -- Size: No Of Trades
@@ -1097,12 +1173,14 @@ bse_bseindia_eobi_fbe_v1_4.no_of_trades.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eobi_fbe_v1_4.no_of_trades.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_of_trades, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.no_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Px
+-- ***********************************************************************
+-- Offer Px: Offer price/rate.
+
 bse_bseindia_eobi_fbe_v1_4.offer_px = {}
 
 -- Size: Offer Px
@@ -1139,12 +1217,14 @@ bse_bseindia_eobi_fbe_v1_4.offer_px.dissect = function(buffer, offset, packet, p
   local value = bse_bseindia_eobi_fbe_v1_4.offer_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.offer_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.offer_px, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
--- Pad 1
+-- ***********************************************************************
+-- Pad 1: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_1 = {}
 
 -- Size: Pad 1
@@ -1165,12 +1245,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_1.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_1.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_1, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pad 3
+-- ***********************************************************************
+-- Pad 3: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_3 = {}
 
 -- Size: Pad 3
@@ -1191,12 +1273,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_3.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_3.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_3, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pad 4
+-- ***********************************************************************
+-- Pad 4: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_4 = {}
 
 -- Size: Pad 4
@@ -1217,12 +1301,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_4.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_4.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_4, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pad 5
+-- ***********************************************************************
+-- Pad 5: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_5 = {}
 
 -- Size: Pad 5
@@ -1243,12 +1329,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_5.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_5.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_5, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pad 6
+-- ***********************************************************************
+-- Pad 6: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_6 = {}
 
 -- Size: Pad 6
@@ -1269,12 +1357,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_6.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_6.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_6, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Pad 7
+-- ***********************************************************************
+-- Pad 7: not used
+
 bse_bseindia_eobi_fbe_v1_4.pad_7 = {}
 
 -- Size: Pad 7
@@ -1295,12 +1385,14 @@ bse_bseindia_eobi_fbe_v1_4.pad_7.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.pad_7.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_7, range, range:raw(), display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: Grouping of Bse products
+
 bse_bseindia_eobi_fbe_v1_4.partition_id = {}
 
 -- Size: Partition Id
@@ -1321,12 +1413,14 @@ bse_bseindia_eobi_fbe_v1_4.partition_id.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eobi_fbe_v1_4.partition_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.partition_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.partition_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Close Price
+-- ***********************************************************************
+-- Prev Close Price: Previous Close Price
+
 bse_bseindia_eobi_fbe_v1_4.prev_close_price = {}
 
 -- Size: Prev Close Price
@@ -1363,12 +1457,14 @@ bse_bseindia_eobi_fbe_v1_4.prev_close_price.dissect = function(buffer, offset, p
   local value = bse_bseindia_eobi_fbe_v1_4.prev_close_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_close_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_close_price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Display Qty
+-- ***********************************************************************
+-- Prev Display Qty: Previous display quantity
+
 bse_bseindia_eobi_fbe_v1_4.prev_display_qty = {}
 
 -- Size: Prev Display Qty
@@ -1389,12 +1485,14 @@ bse_bseindia_eobi_fbe_v1_4.prev_display_qty.dissect = function(buffer, offset, p
   local value = bse_bseindia_eobi_fbe_v1_4.prev_display_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_display_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_display_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_display_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Price
+-- ***********************************************************************
+-- Prev Price: Previous order price.
+
 bse_bseindia_eobi_fbe_v1_4.prev_price = {}
 
 -- Size: Prev Price
@@ -1421,12 +1519,14 @@ bse_bseindia_eobi_fbe_v1_4.prev_price.dissect = function(buffer, offset, packet,
   local value = bse_bseindia_eobi_fbe_v1_4.prev_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Reserved for future use.
+
 bse_bseindia_eobi_fbe_v1_4.price = {}
 
 -- Size: Price
@@ -1453,12 +1553,14 @@ bse_bseindia_eobi_fbe_v1_4.price.dissect = function(buffer, offset, packet, pare
   local value = bse_bseindia_eobi_fbe_v1_4.price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Product Complex
+-- ***********************************************************************
+-- Product Complex: This field qualifies an instrument type on BSE.
+
 bse_bseindia_eobi_fbe_v1_4.product_complex = {}
 
 -- Size: Product Complex
@@ -1483,12 +1585,14 @@ bse_bseindia_eobi_fbe_v1_4.product_complex.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.product_complex.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.product_complex.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.product_complex, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.product_complex, range, value, display)
 
   return offset + length, value
 end
 
--- Resting Hidden Qty
+-- ***********************************************************************
+-- Resting Hidden Qty: Quantity of matched passive orders that is not displayed to the market.
+
 bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty = {}
 
 -- Size: Resting Hidden Qty
@@ -1514,12 +1618,14 @@ bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.dissect = function(buffer, offset,
   local value = bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.resting_hidden_qty, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.resting_hidden_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Unique instrument identifier.
+
 bse_bseindia_eobi_fbe_v1_4.security_id = {}
 
 -- Size: Security Id
@@ -1540,12 +1646,14 @@ bse_bseindia_eobi_fbe_v1_4.security_id.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.security_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: Instrument status.
+
 bse_bseindia_eobi_fbe_v1_4.security_status = {}
 
 -- Size: Security Status
@@ -1573,12 +1681,14 @@ bse_bseindia_eobi_fbe_v1_4.security_status.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.security_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Sub Type
+-- ***********************************************************************
+-- Security Sub Type: Strategy Type.
+
 bse_bseindia_eobi_fbe_v1_4.security_sub_type = {}
 
 -- Size: Security Sub Type
@@ -1604,12 +1714,14 @@ bse_bseindia_eobi_fbe_v1_4.security_sub_type.dissect = function(buffer, offset, 
   local value = bse_bseindia_eobi_fbe_v1_4.security_sub_type.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_sub_type, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.security_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Trading Status
+-- ***********************************************************************
+-- Security Trading Status: Instrument state status.
+
 bse_bseindia_eobi_fbe_v1_4.security_trading_status = {}
 
 -- Size: Security Trading Status
@@ -1645,12 +1757,14 @@ bse_bseindia_eobi_fbe_v1_4.security_trading_status.dissect = function(buffer, of
   local value = bse_bseindia_eobi_fbe_v1_4.security_trading_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_trading_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.security_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order.
+
 bse_bseindia_eobi_fbe_v1_4.side = {}
 
 -- Size: Side
@@ -1676,12 +1790,14 @@ bse_bseindia_eobi_fbe_v1_4.side.dissect = function(buffer, offset, packet, paren
   local value = bse_bseindia_eobi_fbe_v1_4.side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.side, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Unique identifier for a Bse Eobi message layout
+
 bse_bseindia_eobi_fbe_v1_4.template_id = {}
 
 -- Size: Template Id
@@ -1727,12 +1843,14 @@ bse_bseindia_eobi_fbe_v1_4.template_id.dissect = function(buffer, offset, packet
   local value = bse_bseindia_eobi_fbe_v1_4.template_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.template_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tot No Orders
+-- ***********************************************************************
+-- Tot No Orders: Corresponding number of orders for this instrument.
+
 bse_bseindia_eobi_fbe_v1_4.tot_no_orders = {}
 
 -- Size: Tot No Orders
@@ -1753,12 +1871,14 @@ bse_bseindia_eobi_fbe_v1_4.tot_no_orders.dissect = function(buffer, offset, pack
   local value = bse_bseindia_eobi_fbe_v1_4.tot_no_orders.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.tot_no_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.tot_no_orders, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.tot_no_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Ses Status
+-- ***********************************************************************
+-- Trad Ses Status: Miscellaneous state information.
+
 bse_bseindia_eobi_fbe_v1_4.trad_ses_status = {}
 
 -- Size: Trad Ses Status
@@ -1785,12 +1905,14 @@ bse_bseindia_eobi_fbe_v1_4.trad_ses_status.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.trad_ses_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trad_ses_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trad_ses_status, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trad_ses_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Indicates whether a synthetic match is occured.
+
 bse_bseindia_eobi_fbe_v1_4.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1818,12 +1940,14 @@ bse_bseindia_eobi_fbe_v1_4.trade_condition.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.trade_condition.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume
+-- ***********************************************************************
+-- Trade Volume: Cumulative volume of units traded in the day.
+
 bse_bseindia_eobi_fbe_v1_4.trade_volume = {}
 
 -- Size: Trade Volume
@@ -1844,12 +1968,14 @@ bse_bseindia_eobi_fbe_v1_4.trade_volume.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eobi_fbe_v1_4.trade_volume.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: Miscellaneous state information.
+
 bse_bseindia_eobi_fbe_v1_4.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -1877,12 +2003,14 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_id.dissect = function(buffer, offset,
   local value = bse_bseindia_eobi_fbe_v1_4.trading_session_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Sub Id
+-- ***********************************************************************
+-- Trading Session Sub Id: Product state information.
+
 bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
@@ -1912,12 +2040,14 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.dissect = function(buffer, off
   local value = bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_sub_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Transaction timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.transact_time = {}
 
 -- Size: Transact Time
@@ -1938,12 +2068,14 @@ bse_bseindia_eobi_fbe_v1_4.transact_time.dissect = function(buffer, offset, pack
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Match Id
+-- ***********************************************************************
+-- Trd Match Id: Unique identifier for each price level of a match event.
+
 bse_bseindia_eobi_fbe_v1_4.trd_match_id = {}
 
 -- Size: Trd Match Id
@@ -1964,12 +2096,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_match_id.dissect = function(buffer, offset, packe
   local value = bse_bseindia_eobi_fbe_v1_4.trd_match_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trd_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_match_id, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trd Reg Ts Execution Time
+-- ***********************************************************************
+-- Trd Reg Ts Execution Time: Last matching execution timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time = {}
 
 -- Size: Trd Reg Ts Execution Time
@@ -1990,19 +2124,21 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.dissect = function(buffer, 
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Execution Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Reg Ts Prev Time Priority
+-- ***********************************************************************
+-- Trd Reg Ts Prev Time Priority: Previous order priority timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority = {}
 
 -- Size: Trd Reg Ts Prev Time Priority
@@ -2023,12 +2159,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Reg Ts Time In
+-- ***********************************************************************
+-- Trd Reg Ts Time In: Matching engine In timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in = {}
 
 -- Size: Trd Reg Ts Time In
@@ -2049,19 +2187,21 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.dissect = function(buffer, offset,
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time In: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trd Reg Ts Time Priority
+-- ***********************************************************************
+-- Trd Reg Ts Time Priority: Priority timestamp.
+
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority = {}
 
 -- Size: Trd Reg Ts Time Priority
@@ -2082,12 +2222,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.dissect = function(buffer, o
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Upper Ckt Limit
+-- ***********************************************************************
+-- Upper Ckt Limit: Upper Circuit Limit Price
+
 bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit = {}
 
 -- Size: Upper Ckt Limit
@@ -2124,12 +2266,14 @@ bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.dissect = function(buffer, offset, pa
   local value = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.upper_ckt_limit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.upper_ckt_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Exec Limit
+-- ***********************************************************************
+-- Upper Exec Limit: Upper Limit Execution Price
+
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit = {}
 
 -- Size: Upper Exec Limit
@@ -2156,7 +2300,7 @@ bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.dissect = function(buffer, offset, p
   local value = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.upper_exec_limit, range, value, display)
+  tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.upper_exec_limit, range, value, display)
 
   return offset + length, value
 end
@@ -2166,7 +2310,9 @@ end
 -- Dissect Bse BseIndia Eobi Fbe 1.4
 -----------------------------------------------------------------------
 
--- Instrmt Leg Grp
+-- ***********************************************************************
+-- Instrmt Leg Grp: Leg definitions repeated NoLegs times in the Add Complex Instrument Message.
+
 bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp = {}
 
 -- Size: Instrmt Leg Grp
@@ -2187,14 +2333,14 @@ bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.fields = function(buffer, offset, pac
 
   -- Implicit Instrmt Leg Grp Index
   if instrmt_leg_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.instrmt_leg_grp_index, instrmt_leg_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.instrmt_leg_grp_index, instrmt_leg_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Entries beyond No Legs are filler the record carries
   if instrmt_leg_grp_index ~= nil and instrmt_leg_grp_index > no_legs then
-    local unused = parent:add("Unused: beyond No Legs")
-    unused:set_generated()
+    local unused = tree.add(parent, "Unused: beyond No Legs")
+    tree.set_generated(unused)
   end
 
   -- Leg Security Id: signed int
@@ -2220,12 +2366,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.dissect = function(buffer, offset, packet, parent, instrmt_leg_grp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.instrmt_leg_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.instrmt_leg_grp, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.fields(buffer, offset, packet, parent, instrmt_leg_grp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2234,7 +2380,10 @@ bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.dissect = function(buffer, offset, pa
   end
 end
 
--- Add Complex Instrument Message
+-- ***********************************************************************
+-- Add Complex Instrument Message: Published whenever a new complex instrument is created intraday
+-- or an existing complex instrument is modified.
+
 bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message = {}
 
 -- Size: Add Complex Instrument Message
@@ -2294,12 +2443,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.add_complex_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.add_complex_instrument_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2308,7 +2457,9 @@ bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message.dissect = function(buf
   end
 end
 
--- Instrument State Change Message
+-- ***********************************************************************
+-- Instrument State Change Message: Provides state information for a single instrument.
+
 bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message = {}
 
 -- Size: Instrument State Change Message
@@ -2358,12 +2509,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_state_change_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2372,7 +2523,10 @@ bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message.dissect = function(bu
   end
 end
 
--- Product State Change Message
+-- ***********************************************************************
+-- Product State Change Message: Provides updates on the trading state for all instruments in a
+-- particular product.
+
 bse_bseindia_eobi_fbe_v1_4.product_state_change_message = {}
 
 -- Size: Product State Change Message
@@ -2422,12 +2576,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.product_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.product_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.product_state_change_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.product_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.product_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2436,7 +2590,10 @@ bse_bseindia_eobi_fbe_v1_4.product_state_change_message.dissect = function(buffe
   end
 end
 
--- Lpp Range Message
+-- ***********************************************************************
+-- Lpp Range Message: Published whenever there is a change in the limit price protection range of
+-- the instrument.
+
 bse_bseindia_eobi_fbe_v1_4.lpp_range_message = {}
 
 -- Size: Lpp Range Message
@@ -2470,12 +2627,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.lpp_range_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.lpp_range_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.lpp_range_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.lpp_range_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.lpp_range_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2484,7 +2641,10 @@ bse_bseindia_eobi_fbe_v1_4.lpp_range_message.dissect = function(buffer, offset, 
   end
 end
 
--- Instrument Info Message
+-- ***********************************************************************
+-- Instrument Info Message: Published whenever there is a change in the daily price range of the
+-- instrument.
+
 bse_bseindia_eobi_fbe_v1_4.instrument_info_message = {}
 
 -- Size: Instrument Info Message
@@ -2526,12 +2686,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.instrument_info_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_info_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_info_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.instrument_info_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.instrument_info_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2540,7 +2700,10 @@ bse_bseindia_eobi_fbe_v1_4.instrument_info_message.dissect = function(buffer, of
   end
 end
 
--- Execution Summary Message
+-- ***********************************************************************
+-- Execution Summary Message: Published whenever an incoming order is executed, carrying information
+-- on the execution of that incoming order.
+
 bse_bseindia_eobi_fbe_v1_4.execution_summary_message = {}
 
 -- Size: Execution Summary Message
@@ -2602,12 +2765,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.execution_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.execution_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.execution_summary_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.execution_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.execution_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2616,7 +2779,9 @@ bse_bseindia_eobi_fbe_v1_4.execution_summary_message.dissect = function(buffer, 
   end
 end
 
--- Md Trade Entry Grp
+-- ***********************************************************************
+-- Md Trade Entry Grp: Trade statistics repeated NoMDEntries times in the Trade Reversal Message.
+
 bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp = {}
 
 -- Size: Md Trade Entry Grp
@@ -2637,14 +2802,14 @@ bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.fields = function(buffer, offset, 
 
   -- Implicit Md Trade Entry Grp Index
   if md_trade_entry_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp_index, md_trade_entry_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp_index, md_trade_entry_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Entries beyond No Md Entries are filler the record carries
   if md_trade_entry_grp_index ~= nil and md_trade_entry_grp_index > no_md_entries then
-    local unused = parent:add("Unused: beyond No Md Entries")
-    unused:set_generated()
+    local unused = tree.add(parent, "Unused: beyond No Md Entries")
+    tree.set_generated(unused)
   end
 
   -- Md Entry Px: PriceType
@@ -2670,12 +2835,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.dissect = function(buffer, offset, packet, parent, md_trade_entry_grp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.fields(buffer, offset, packet, parent, md_trade_entry_grp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2684,7 +2849,9 @@ bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.dissect = function(buffer, offset,
   end
 end
 
--- Trade Reversal Message
+-- ***********************************************************************
+-- Trade Reversal Message: Published when a trade is reversed.
+
 bse_bseindia_eobi_fbe_v1_4.trade_reversal_message = {}
 
 -- Size: Trade Reversal Message
@@ -2756,12 +2923,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.trade_reversal_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_reversal_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_reversal_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.trade_reversal_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.trade_reversal_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2770,7 +2937,10 @@ bse_bseindia_eobi_fbe_v1_4.trade_reversal_message.dissect = function(buffer, off
   end
 end
 
--- Full Order Execution Message
+-- ***********************************************************************
+-- Full Order Execution Message: Published whenever a visible order is fully executed at its
+-- displayed price.
+
 bse_bseindia_eobi_fbe_v1_4.full_order_execution_message = {}
 
 -- Size: Full Order Execution Message
@@ -2836,12 +3006,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.full_order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.full_order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.full_order_execution_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.full_order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.full_order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2850,7 +3020,10 @@ bse_bseindia_eobi_fbe_v1_4.full_order_execution_message.dissect = function(buffe
   end
 end
 
--- Partial Order Execution Message
+-- ***********************************************************************
+-- Partial Order Execution Message: Published whenever a visible order is partially executed at its
+-- displayed price.
+
 bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message = {}
 
 -- Size: Partial Order Execution Message
@@ -2916,12 +3089,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.partial_order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.partial_order_execution_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2930,7 +3103,9 @@ bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message.dissect = function(bu
   end
 end
 
--- Order Mass Delete Message
+-- ***********************************************************************
+-- Order Mass Delete Message: Published when the order book is expected to be emptied.
+
 bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message = {}
 
 -- Size: Order Mass Delete Message
@@ -2960,12 +3135,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_mass_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_mass_delete_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2974,7 +3149,9 @@ bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Order Details
+
 bse_bseindia_eobi_fbe_v1_4.order_details = {}
 
 -- Size: Order Details
@@ -3020,12 +3197,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_details.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_details, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_details, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_details.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_details.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3034,7 +3211,9 @@ bse_bseindia_eobi_fbe_v1_4.order_details.dissect = function(buffer, offset, pack
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Published whenever an existing order is deleted from the order book.
+
 bse_bseindia_eobi_fbe_v1_4.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -3072,12 +3251,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_delete_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3086,7 +3265,10 @@ bse_bseindia_eobi_fbe_v1_4.order_delete_message.dissect = function(buffer, offse
   end
 end
 
--- Order Modify Same Priority Message
+-- ***********************************************************************
+-- Order Modify Same Priority Message: Published if the time priority of an existing order is not
+-- changed.
+
 bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message = {}
 
 -- Size: Order Modify Same Priority Message
@@ -3128,12 +3310,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_modify_same_priority_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_modify_same_priority_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3142,7 +3324,10 @@ bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message.dissect = function
   end
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: Published if an existing order in the book is modified, whereby the new
+-- parameters might cause a change in time priority.
+
 bse_bseindia_eobi_fbe_v1_4.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -3188,12 +3373,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_modify_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3202,7 +3387,9 @@ bse_bseindia_eobi_fbe_v1_4.order_modify_message.dissect = function(buffer, offse
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: Published for each new order that was entered in the order book.
+
 bse_bseindia_eobi_fbe_v1_4.order_add_message = {}
 
 -- Size: Order Add Message
@@ -3236,12 +3423,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.order_add_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3250,7 +3437,9 @@ bse_bseindia_eobi_fbe_v1_4.order_add_message.dissect = function(buffer, offset, 
   end
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Carries the best bid and offer of an order book outside continuous trading.
+
 bse_bseindia_eobi_fbe_v1_4.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -3288,12 +3477,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.top_of_book_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3302,7 +3491,10 @@ bse_bseindia_eobi_fbe_v1_4.top_of_book_message.dissect = function(buffer, offset
   end
 end
 
--- Auction Clearing Price Message
+-- ***********************************************************************
+-- Auction Clearing Price Message: Published for a crossed order book in an auction, indicating the
+-- potential auction price.
+
 bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message = {}
 
 -- Size: Auction Clearing Price Message
@@ -3340,12 +3532,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.auction_clearing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.auction_clearing_price_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3354,7 +3546,10 @@ bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message.dissect = function(buf
   end
 end
 
--- Auction Best Bid Offer Message
+-- ***********************************************************************
+-- Auction Best Bid Offer Message: Carries the best bid and offer of a non crossed order book during
+-- an auction call phase.
+
 bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message = {}
 
 -- Size: Auction Best Bid Offer Message
@@ -3392,12 +3587,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.auction_best_bid_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.auction_best_bid_offer_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3406,7 +3601,10 @@ bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message.dissect = function(buf
   end
 end
 
--- Md Instrument Entry Grp
+-- ***********************************************************************
+-- Md Instrument Entry Grp: Instrument trade statistics repeated NoMDEntries times in the Instrument
+-- Summary Message. The group is not cut off by design.
+
 bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp = {}
 
 -- Size: Md Instrument Entry Grp
@@ -3427,14 +3625,14 @@ bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.fields = function(buffer, off
 
   -- Implicit Md Instrument Entry Grp Index
   if md_instrument_entry_grp_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_instrument_entry_grp_index, md_instrument_entry_grp_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_instrument_entry_grp_index, md_instrument_entry_grp_index)
+    tree.set_generated(iteration)
   end
 
   -- Entries beyond No Md Entries are filler the record carries
   if md_instrument_entry_grp_index ~= nil and md_instrument_entry_grp_index > no_md_entries then
-    local unused = parent:add("Unused: beyond No Md Entries")
-    unused:set_generated()
+    local unused = tree.add(parent, "Unused: beyond No Md Entries")
+    tree.set_generated(unused)
   end
 
   -- Md Entry Px: PriceType
@@ -3460,12 +3658,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.dissect = function(buffer, offset, packet, parent, md_instrument_entry_grp_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_instrument_entry_grp, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.md_instrument_entry_grp, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.fields(buffer, offset, packet, parent, md_instrument_entry_grp_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3474,7 +3672,10 @@ bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.dissect = function(buffer, of
   end
 end
 
--- Instrument Summary Message
+-- ***********************************************************************
+-- Instrument Summary Message: Published for each instrument in one snapshot cycle, carrying
+-- instrument state information and trade statistics.
+
 bse_bseindia_eobi_fbe_v1_4.instrument_summary_message = {}
 
 -- Size: Instrument Summary Message
@@ -3550,12 +3751,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.instrument_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.instrument_summary_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.instrument_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.instrument_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3564,7 +3765,10 @@ bse_bseindia_eobi_fbe_v1_4.instrument_summary_message.dissect = function(buffer,
   end
 end
 
--- Snapshot Order Message
+-- ***********************************************************************
+-- Snapshot Order Message: Represents each individual order or quote in a snapshot cycle on the
+-- snapshot channel.
+
 bse_bseindia_eobi_fbe_v1_4.snapshot_order_message = {}
 
 -- Size: Snapshot Order Message
@@ -3590,12 +3794,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.snapshot_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.snapshot_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.snapshot_order_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.snapshot_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.snapshot_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3604,7 +3808,10 @@ bse_bseindia_eobi_fbe_v1_4.snapshot_order_message.dissect = function(buffer, off
   end
 end
 
--- Product Summary Message
+-- ***********************************************************************
+-- Product Summary Message: Published once each snapshot cycle, carrying attributes that are equal
+-- for all instruments in the product.
+
 bse_bseindia_eobi_fbe_v1_4.product_summary_message = {}
 
 -- Size: Product Summary Message
@@ -3646,12 +3853,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.product_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.product_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.product_summary_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.product_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.product_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3660,7 +3867,10 @@ bse_bseindia_eobi_fbe_v1_4.product_summary_message.dissect = function(buffer, of
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Published regularly when there is no activity on the snapshot or the
+-- incremental channel.
+
 bse_bseindia_eobi_fbe_v1_4.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -3694,12 +3904,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.heartbeat_message, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3708,7 +3918,9 @@ bse_bseindia_eobi_fbe_v1_4.heartbeat_message.dissect = function(buffer, offset, 
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bse_bseindia_eobi_fbe_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -3746,7 +3958,10 @@ bse_bseindia_eobi_fbe_v1_4.payload.dissect = function(buffer, offset, packet, pa
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Body Len, Template Id, and Msg Seq Num opening every message behind the Packet
+-- Header
+
 bse_bseindia_eobi_fbe_v1_4.message_header = {}
 
 -- Size: Message Header
@@ -3780,12 +3995,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.message_header, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3794,7 +4009,9 @@ bse_bseindia_eobi_fbe_v1_4.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Bse Eobi Message
+
 bse_bseindia_eobi_fbe_v1_4.message = {}
 
 -- Display: Message
@@ -3827,16 +4044,16 @@ bse_bseindia_eobi_fbe_v1_4.message.dissect = function(buffer, offset, packet, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(bse_bseindia_eobi_fbe_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = bse_bseindia_eobi_fbe_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3852,7 +4069,9 @@ bse_bseindia_eobi_fbe_v1_4.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- Eobi Header
+-- ***********************************************************************
+-- Eobi Header: Body Len, Template Id, and Msg Seq Num opening the Packet Header
+
 bse_bseindia_eobi_fbe_v1_4.eobi_header = {}
 
 -- Size: Eobi Header
@@ -3886,12 +4105,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.eobi_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.eobi_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.eobi_header, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.eobi_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.eobi_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3900,7 +4119,10 @@ bse_bseindia_eobi_fbe_v1_4.eobi_header.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Technical header delivered in every Udp datagram, identifying the product, the
+-- partition, and the send time
+
 bse_bseindia_eobi_fbe_v1_4.packet_header = {}
 
 -- Size: Packet Header
@@ -3958,12 +4180,12 @@ end
 bse_bseindia_eobi_fbe_v1_4.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4.fields.packet_header, buffer(offset, 0))
     local index = bse_bseindia_eobi_fbe_v1_4.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bse_bseindia_eobi_fbe_v1_4.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3972,7 +4194,9 @@ bse_bseindia_eobi_fbe_v1_4.packet_header.dissect = function(buffer, offset, pack
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Bse Eobi Packet
+
 bse_bseindia_eobi_fbe_v1_4.packet = {}
 
 -- Verify required size of Udp packet
@@ -4038,7 +4262,7 @@ function omi_bse_bseindia_eobi_fbe_v1_4.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_bse_bseindia_eobi_fbe_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bse_bseindia_eobi_fbe_v1_4, buffer(), omi_bse_bseindia_eobi_fbe_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bse_bseindia_eobi_fbe_v1_4, buffer(), omi_bse_bseindia_eobi_fbe_v1_4.description, "("..buffer:len().." Bytes)")
   return bse_bseindia_eobi_fbe_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

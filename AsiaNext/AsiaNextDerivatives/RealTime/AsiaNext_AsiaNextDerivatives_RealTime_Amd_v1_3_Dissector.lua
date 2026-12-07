@@ -176,6 +176,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -192,7 +206,10 @@ end
 -- AsiaNext AsiaNextDerivatives RealTime Amd 1.3 Fields
 -----------------------------------------------------------------------
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: The contract size by which a price must be adjusted to determine the nominal value
+-- of a futures contract
+
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size = {}
 
 -- Size: Contract Size
@@ -213,12 +230,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size.dissect = function(
   local value = asianext_asianextderivatives_realtime_amd_v1_3.contract_size.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size Decimals
+-- ***********************************************************************
+-- Contract Size Decimals: Number of decimal places implied in contractSize
+
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals = {}
 
 -- Size: Contract Size Decimals
@@ -239,12 +258,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals.dissect = 
   local value = asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size_decimals, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency for the security
+
 asianext_asianextderivatives_realtime_amd_v1_3.currency = {}
 
 -- Size: Currency
@@ -278,12 +299,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.currency.dissect = function(buffe
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.currency, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Symbol
+-- ***********************************************************************
+-- Exchange Symbol: Exchange symbol for the security
+
 asianext_asianextderivatives_realtime_amd_v1_3.exchange_symbol = {}
 
 -- Size: Exchange Symbol
@@ -317,12 +340,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.exchange_symbol.dissect = functio
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.exchange_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.exchange_symbol, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.exchange_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Exercise Style
+-- ***********************************************************************
+-- Exercise Style: The exercise style of the contract
+
 asianext_asianextderivatives_realtime_amd_v1_3.exercise_style = {}
 
 -- Size: Exercise Style
@@ -350,12 +375,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.exercise_style.dissect = function
   local value = asianext_asianextderivatives_realtime_amd_v1_3.exercise_style.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.exercise_style, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.exercise_style, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN for the security. This is not applicable to AsiaNext
+
 asianext_asianextderivatives_realtime_amd_v1_3.isin = {}
 
 -- Size: Isin
@@ -389,12 +416,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.isin.dissect = function(buffer, o
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.isin, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Lot Size for the security
+
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size = {}
 
 -- Size: Lot Size
@@ -415,12 +444,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size.dissect = function(buffe
   local value = asianext_asianextderivatives_realtime_amd_v1_3.lot_size.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Decimal
+-- ***********************************************************************
+-- Lot Size Decimal: Number of decimals implied in lotSize
+
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal = {}
 
 -- Size: Lot Size Decimal
@@ -441,12 +472,16 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal.dissect = functi
   local value = asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size_decimal, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size_decimal, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: The date and time a futures instrument will expire. Maturity date is not
+-- applicable for perpetual futures. The value is defaulted to 7956835200000000000 in Timestamp
+-- format, ie, 2222-02-22T00:00:00.0000000Z
+
 asianext_asianextderivatives_realtime_amd_v1_3.maturity_date = {}
 
 -- Size: Maturity Date
@@ -467,12 +502,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.maturity_date.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages (n) in this packet
+
 asianext_asianextderivatives_realtime_amd_v1_3.message_count = {}
 
 -- Size: Message Count
@@ -493,12 +530,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.message_count.dissect = function(
   local value = asianext_asianextderivatives_realtime_amd_v1_3.message_count.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: MIC for the security's market of listing
+
 asianext_asianextderivatives_realtime_amd_v1_3.mic = {}
 
 -- Size: Mic
@@ -532,12 +571,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.mic.dissect = function(buffer, of
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mic, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 asianext_asianextderivatives_realtime_amd_v1_3.msg_length = {}
 
 -- Size: Msg Length
@@ -558,12 +599,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.msg_length.dissect = function(buf
   local value = asianext_asianextderivatives_realtime_amd_v1_3.msg_length.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.msg_length, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 asianext_asianextderivatives_realtime_amd_v1_3.msg_type = {}
 
 -- Size: Msg Type
@@ -599,12 +642,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.msg_type.dissect = function(buffe
   local value = asianext_asianextderivatives_realtime_amd_v1_3.msg_type.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.msg_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Name
+-- ***********************************************************************
+-- Name: Short name
+
 asianext_asianextderivatives_realtime_amd_v1_3.name = {}
 
 -- Size: Name
@@ -638,12 +683,15 @@ asianext_asianextderivatives_realtime_amd_v1_3.name.dissect = function(buffer, o
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.name, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.name, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq No
+-- ***********************************************************************
+-- Next Seq No: Sequence number of the next message published following this message. This value
+-- will always be 1
+
 asianext_asianextderivatives_realtime_amd_v1_3.next_seq_no = {}
 
 -- Size: Next Seq No
@@ -664,12 +712,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.next_seq_no.dissect = function(bu
   local value = asianext_asianextderivatives_realtime_amd_v1_3.next_seq_no.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.next_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.next_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.next_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: The option type of the contract
+
 asianext_asianextderivatives_realtime_amd_v1_3.option_type = {}
 
 -- Size: Option Type
@@ -695,12 +745,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.option_type.dissect = function(bu
   local value = asianext_asianextderivatives_realtime_amd_v1_3.option_type.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.option_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Unique order reference number for the session
+
 asianext_asianextderivatives_realtime_amd_v1_3.order_ref = {}
 
 -- Size: Order Ref
@@ -721,12 +773,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_ref.dissect = function(buff
   local value = asianext_asianextderivatives_realtime_amd_v1_3.order_ref.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the order
+
 asianext_asianextderivatives_realtime_amd_v1_3.price = {}
 
 -- Size: Price
@@ -753,12 +807,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.price.dissect = function(buffer, 
   local value = asianext_asianextderivatives_realtime_amd_v1_3.price.translate(raw)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.price, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of contracts being added to the book
+
 asianext_asianextderivatives_realtime_amd_v1_3.quantity = {}
 
 -- Size: Quantity
@@ -779,12 +835,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.quantity.dissect = function(buffe
   local value = asianext_asianextderivatives_realtime_amd_v1_3.quantity.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.quantity, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Numeric identifier of the relevant security
+
 asianext_asianextderivatives_realtime_amd_v1_3.security_id = {}
 
 -- Size: Security Id
@@ -805,12 +863,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_id.dissect = function(bu
   local value = asianext_asianextderivatives_realtime_amd_v1_3.security_id.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 asianext_asianextderivatives_realtime_amd_v1_3.seq_no = {}
 
 -- Size: Seq No
@@ -831,12 +891,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.seq_no.dissect = function(buffer,
   local value = asianext_asianextderivatives_realtime_amd_v1_3.seq_no.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Settlement type of the instrument
+
 asianext_asianextderivatives_realtime_amd_v1_3.settlement_type = {}
 
 -- Size: Settlement Type
@@ -862,12 +924,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.settlement_type.dissect = functio
   local value = asianext_asianextderivatives_realtime_amd_v1_3.settlement_type.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: 1 = Buy Order, 2 = Sell Order
+
 asianext_asianextderivatives_realtime_amd_v1_3.side = {}
 
 -- Size: Side
@@ -893,12 +957,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.side.dissect = function(buffer, o
   local value = asianext_asianextderivatives_realtime_amd_v1_3.side.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.side, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: The strike price of the contract
+
 asianext_asianextderivatives_realtime_amd_v1_3.strike_price = {}
 
 -- Size: Strike Price
@@ -919,12 +985,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.strike_price.dissect = function(b
   local value = asianext_asianextderivatives_realtime_amd_v1_3.strike_price.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.strike_price, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold
+-- ***********************************************************************
+-- Threshold: The price threshold at which this tick data applies
+
 asianext_asianextderivatives_realtime_amd_v1_3.threshold = {}
 
 -- Size: Threshold
@@ -951,12 +1019,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.threshold.dissect = function(buff
   local value = asianext_asianextderivatives_realtime_amd_v1_3.threshold.translate(raw)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.threshold, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: The tick size (price increment)
+
 asianext_asianextderivatives_realtime_amd_v1_3.tick_size = {}
 
 -- Size: Tick Size
@@ -983,12 +1053,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_size.dissect = function(buff
   local value = asianext_asianextderivatives_realtime_amd_v1_3.tick_size.translate(raw)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_size, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Table Id
+-- ***********************************************************************
+-- Tick Table Id: Numeric identifier for this tick table or static tick
+
 asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id = {}
 
 -- Size: Tick Table Id
@@ -1009,12 +1081,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id.dissect = function(
   local value = asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_table_id, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of this market data event
+
 asianext_asianextderivatives_realtime_amd_v1_3.timestamp = {}
 
 -- Size: Timestamp
@@ -1035,12 +1109,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.timestamp.dissect = function(buff
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade Ref
+-- ***********************************************************************
+-- Trade Ref: Trade reference number
+
 asianext_asianextderivatives_realtime_amd_v1_3.trade_ref = {}
 
 -- Size: Trade Ref
@@ -1061,12 +1137,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_ref.dissect = function(buff
   local value = asianext_asianextderivatives_realtime_amd_v1_3.trade_ref.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.trade_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_ref, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: 1 = a trade against visible order quantity in the continuous trading order book
+
 asianext_asianextderivatives_realtime_amd_v1_3.trade_type = {}
 
 -- Size: Trade Type
@@ -1091,12 +1169,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_type.dissect = function(buf
   local value = asianext_asianextderivatives_realtime_amd_v1_3.trade_type.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Phase
+-- ***********************************************************************
+-- Trading Phase: 1= Continuous trading
+
 asianext_asianextderivatives_realtime_amd_v1_3.trading_phase = {}
 
 -- Size: Trading Phase
@@ -1121,12 +1201,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.trading_phase.dissect = function(
   local value = asianext_asianextderivatives_realtime_amd_v1_3.trading_phase.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.trading_phase.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_phase, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_phase, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Possible values: 1 = Active, 2 = Halted, 3 = Suspended
+
 asianext_asianextderivatives_realtime_amd_v1_3.trading_status = {}
 
 -- Size: Trading Status
@@ -1153,12 +1235,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.trading_status.dissect = function
   local value = asianext_asianextderivatives_realtime_amd_v1_3.trading_status.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_status, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Umtf
+-- ***********************************************************************
+-- Umtf: This is used to represent the exchange Symbol
+
 asianext_asianextderivatives_realtime_amd_v1_3.umtf = {}
 
 -- Size: Umtf
@@ -1192,12 +1276,14 @@ asianext_asianextderivatives_realtime_amd_v1_3.umtf.dissect = function(buffer, o
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.umtf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.umtf, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.umtf, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: The asset or security on which the contract is based
+
 asianext_asianextderivatives_realtime_amd_v1_3.underlying = {}
 
 -- Size: Underlying
@@ -1231,7 +1317,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.underlying.dissect = function(buf
 
   local display = asianext_asianextderivatives_realtime_amd_v1_3.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying, range, value, display)
 
   return offset + length, value
 end
@@ -1241,7 +1327,9 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives RealTime Amd 1.3
 -----------------------------------------------------------------------
 
--- Market Flags
+-- ***********************************************************************
+-- Market Flags: Market status flags
+
 asianext_asianextderivatives_realtime_amd_v1_3.market_flags = {}
 
 -- Size: Market Flags
@@ -1274,16 +1362,16 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.market_flags.bits = function(range, value, packet, parent)
 
   -- Trading: 1 Bit Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading, range, value)
 
   -- Mac Open: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_open, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_open, range, value)
 
   -- Mac Run: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_run, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_run, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_5, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_5, range, value)
 end
 
 -- Dissect: Market Flags
@@ -1292,7 +1380,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.market_flags.dissect = function(b
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_realtime_amd_v1_3.market_flags.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.market_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.market_flags, range, display)
+  local element = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.market_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_realtime_amd_v1_3.market_flags.bits(range, value, packet, element)
@@ -1301,7 +1389,11 @@ asianext_asianextderivatives_realtime_amd_v1_3.market_flags.dissect = function(b
   return offset + size, value
 end
 
--- Security Status Message
+-- ***********************************************************************
+-- Security Status Message: The Security Status message is published when the trading status of a
+-- security changes or when there is a change to the status of the market on AsiaNext to which the
+-- security belongs.
+
 asianext_asianextderivatives_realtime_amd_v1_3.security_status_message = {}
 
 -- Size: Security Status Message
@@ -1343,12 +1435,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.security_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_status_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.security_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.security_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1357,7 +1449,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_status_message.dissect =
   end
 end
 
--- Contract Size Composite
+-- ***********************************************************************
+-- Contract Size Composite: Contract size scaled at runtime by contractSizeDecimals
+
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite = {}
 
 -- Size: Contract Size Composite
@@ -1394,12 +1488,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size_composite, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.contract_size_composite, buffer(offset, 0))
     local index, value = asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1408,7 +1502,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite.dissect =
   end
 end
 
--- Lot Size Composite
+-- ***********************************************************************
+-- Lot Size Composite: Lot size scaled at runtime by lotSizeDecimal
+
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite = {}
 
 -- Size: Lot Size Composite
@@ -1445,12 +1541,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size_composite, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.lot_size_composite, buffer(offset, 0))
     local index, value = asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1459,7 +1555,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite.dissect = func
   end
 end
 
--- Options Flags
+-- ***********************************************************************
+-- Options Flags: Options security flags
+
 asianext_asianextderivatives_realtime_amd_v1_3.options_flags = {}
 
 -- Size: Options Flags
@@ -1500,28 +1598,28 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.options_flags.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_1, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_1, range, value)
 
   -- Test Stock: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
 
   -- Illiquid: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
 
   -- Live: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
 
   -- Second Unused 1: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.second_unused_1, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.second_unused_1, range, value)
 
   -- Underlying Flag: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying_flag, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying_flag, range, value)
 
   -- Rfq Only: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.rfq_only, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.rfq_only, range, value)
 
   -- Unused 9: 9 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_9, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_9, range, value)
 end
 
 -- Dissect: Options Flags
@@ -1530,7 +1628,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.options_flags.dissect = function(
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_realtime_amd_v1_3.options_flags.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.options_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.options_flags, range, display)
+  local element = tree.add_le(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.options_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_realtime_amd_v1_3.options_flags.bits(range, value, packet, element)
@@ -1539,7 +1637,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.options_flags.dissect = function(
   return offset + size, value
 end
 
--- Security Definition Options Message
+-- ***********************************************************************
+-- Security Definition Options Message: Security Definition messages are published to identify the
+-- Option securities traded on AsiaNext.
+
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_message = {}
 
 -- Size: Security Definition Options Message
@@ -1625,12 +1726,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_options_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_options_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1639,7 +1740,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_messa
   end
 end
 
--- Futures Flags
+-- ***********************************************************************
+-- Futures Flags: Futures security flags
+
 asianext_asianextderivatives_realtime_amd_v1_3.futures_flags = {}
 
 -- Size: Futures Flags
@@ -1684,28 +1787,28 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.bits = function(range, value, packet, parent)
 
   -- Mac Enabled: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_enabled, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_enabled, range, value)
 
   -- Test Stock: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
 
   -- Illiquid: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
 
   -- Live: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_1, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_1, range, value)
 
   -- Underlying Flag: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying_flag, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.underlying_flag, range, value)
 
   -- Rfq Only: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.rfq_only, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.rfq_only, range, value)
 
   -- Unused 9: 9 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_9, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_9, range, value)
 end
 
 -- Dissect: Futures Flags
@@ -1714,7 +1817,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.dissect = function(
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.futures_flags, range, display)
+  local element = tree.add_le(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.futures_flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.bits(range, value, packet, element)
@@ -1723,7 +1826,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.dissect = function(
   return offset + size, value
 end
 
--- Security Definition Futures Message
+-- ***********************************************************************
+-- Security Definition Futures Message: Security Definition messages are published to identify the
+-- Futures securities traded on AsiaNext.
+
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_message = {}
 
 -- Size: Security Definition Futures Message
@@ -1797,12 +1903,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_futures_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_futures_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1811,7 +1917,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_messa
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: Security flags
+
 asianext_asianextderivatives_realtime_amd_v1_3.flags = {}
 
 -- Size: Flags
@@ -1852,22 +1960,22 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.flags.bits = function(range, value, packet, parent)
 
   -- Mac Enabled: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_enabled, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.mac_enabled, range, value)
 
   -- Test Stock: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.test_stock, range, value)
 
   -- Illiquid: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.illiquid, range, value)
 
   -- Live: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.live, range, value)
 
   -- Aod Enabled: 1 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.aod_enabled, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.aod_enabled, range, value)
 
   -- Unused 11: 11 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_11, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_11, range, value)
 end
 
 -- Dissect: Flags
@@ -1876,7 +1984,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.flags.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_realtime_amd_v1_3.flags.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.flags, range, display)
+  local element = tree.add_le(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.flags, range, display)
 
   if show.structs then
     asianext_asianextderivatives_realtime_amd_v1_3.flags.bits(range, value, packet, element)
@@ -1885,7 +1993,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- Security Definition Message
+-- ***********************************************************************
+-- Security Definition Message: Security Definition messages are published to identify the
+-- securities traded on AsiaNext.
+
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message = {}
 
 -- Size: Security Definition Message
@@ -1943,12 +2054,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.security_definition_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1957,7 +2068,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message.disse
   end
 end
 
--- Tick Table Data Message
+-- ***********************************************************************
+-- Tick Table Data Message: A series of Tick Table Data messages are published to specify the
+-- dynamic tick tables and static ticks that apply to the securities traded on AsiaNext.
+
 asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message = {}
 
 -- Size: Tick Table Data Message
@@ -1995,12 +2109,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_table_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.tick_table_data_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2009,7 +2123,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message.dissect =
   end
 end
 
--- Binary Mmt
+-- ***********************************************************************
+-- Binary Mmt: MMT flags
+
 asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt = {}
 
 -- Size: Binary Mmt
@@ -2050,49 +2166,49 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.bits = function(range, value, packet, parent)
 
   -- Market Mechanism: 3 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.market_mechanism, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.market_mechanism, range, value)
 
   -- Trading Mode: 4 Bit Unsigned Fixed Width Integer Enum with 11 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_mode, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trading_mode, range, value)
 
   -- Transaction Category: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.transaction_category, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.transaction_category, range, value)
 
   -- Negotiation Indicator Or Pre Trade Transparency Waiver: 3 Bit Unsigned Fixed Width Integer Enum with 8 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.negotiation_indicator_or_pre_trade_transparency_waiver, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.negotiation_indicator_or_pre_trade_transparency_waiver, range, value)
 
   -- Crossing Trade: 1 Bit Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.crossing_trade, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.crossing_trade, range, value)
 
   -- Modification Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.modification_indicator, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.modification_indicator, range, value)
 
   -- Benchmark Reference Price Indicator: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.benchmark_reference_price_indicator, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.benchmark_reference_price_indicator, range, value)
 
   -- Dividend: 1 Bit Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.dividend, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.dividend, range, value)
 
   -- Off Book Automation: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.off_book_automation, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.off_book_automation, range, value)
 
   -- Price Formation Discovery Process: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.price_formation_discovery_process, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.price_formation_discovery_process, range, value)
 
   -- Algorithmic Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.algorithmic_indicator, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.algorithmic_indicator, range, value)
 
   -- Publication Mode Post Trade Deferral: 3 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.publication_mode_post_trade_deferral, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.publication_mode_post_trade_deferral, range, value)
 
   -- Deferral Type: 1 Bit Enum with 1 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.deferral_type, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.deferral_type, range, value)
 
   -- Duplicative Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.duplicative_indicator, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.duplicative_indicator, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_2, range, value)
+  tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.unused_2, range, value)
 end
 
 -- Dissect: Binary Mmt
@@ -2101,7 +2217,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.dissect = function(buf
   local range = buffer(offset, size)
   local value = asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.parse(range)
   local display = asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.display(range, value, packet, parent)
-  local element = parent:add_le(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.binary_mmt, range, display)
+  local element = tree.add_le(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.binary_mmt, range, display)
 
   if show.structs then
     asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.bits(range, value, packet, element)
@@ -2110,7 +2226,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.dissect = function(buf
   return offset + size, value
 end
 
--- Trade Bust Message
+-- ***********************************************************************
+-- Trade Bust Message: If a trade has been declared erroneous by AsiaNext then a Trade Bust message
+-- is published.
+
 asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message = {}
 
 -- Size: Trade Bust Message
@@ -2156,12 +2275,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_bust_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_bust_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2170,7 +2289,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message.dissect = func
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
+
 asianext_asianextderivatives_realtime_amd_v1_3.trade_message = {}
 
 -- Size: Trade Message
@@ -2224,12 +2345,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.trade_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2238,7 +2359,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_message.dissect = function(
   end
 end
 
--- Order Modify Message
+-- ***********************************************************************
+-- Order Modify Message: The Order Modify message is published when a visible order is modified by
+-- the client (change of price and/or quantity).
+
 asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message = {}
 
 -- Size: Order Modify Message
@@ -2280,12 +2404,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_modify_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_modify_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2294,7 +2418,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message.dissect = fu
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
+-- the book.
+
 asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2328,12 +2455,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_cancel_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2342,7 +2469,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message.dissect = fu
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: The Order Add message is published when order quantity is posted to the order
+-- book for a particular security.
+
 asianext_asianextderivatives_realtime_amd_v1_3.order_add_message = {}
 
 -- Size: Order Add Message
@@ -2388,12 +2518,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.order_add_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2402,7 +2532,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_add_message.dissect = funct
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: The Sequence Number Reset is published when AsiaNext initiates a
+-- seqNo reset.
+
 asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -2428,12 +2561,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2442,7 +2575,10 @@ asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message.dis
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
+-- msgType of 1.
+
 asianext_asianextderivatives_realtime_amd_v1_3.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -2459,7 +2595,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.heartbeat_message.dissect = funct
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 asianext_asianextderivatives_realtime_amd_v1_3.payload = {}
 
 -- Dispatch: Payload
@@ -2488,7 +2626,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.payload.dissect = function(buffer
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis market data message header
+
 asianext_asianextderivatives_realtime_amd_v1_3.message_header = {}
 
 -- Size: Message Header
@@ -2522,12 +2662,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_header, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2536,7 +2676,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.message_header.dissect = function
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Amd Message
+
 asianext_asianextderivatives_realtime_amd_v1_3.message = {}
 
 -- Display: Message
@@ -2550,8 +2692,8 @@ asianext_asianextderivatives_realtime_amd_v1_3.message.fields = function(buffer,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -2575,16 +2717,16 @@ asianext_asianextderivatives_realtime_amd_v1_3.message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_realtime_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_asianext_asianextderivatives_realtime_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2600,7 +2742,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.message.dissect = function(buffer
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Aquis udp packet header
+
 asianext_asianextderivatives_realtime_amd_v1_3.packet_header = {}
 
 -- Size: Packet Header
@@ -2626,12 +2770,12 @@ end
 asianext_asianextderivatives_realtime_amd_v1_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.packet_header, buffer(offset, 0))
     local index = asianext_asianextderivatives_realtime_amd_v1_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_realtime_amd_v1_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2640,7 +2784,9 @@ asianext_asianextderivatives_realtime_amd_v1_3.packet_header.dissect = function(
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Udp Packet
+
 asianext_asianextderivatives_realtime_amd_v1_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -2686,7 +2832,7 @@ function omi_asianext_asianextderivatives_realtime_amd_v1_3.dissector(buffer, pa
   packet.cols.protocol = omi_asianext_asianextderivatives_realtime_amd_v1_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_asianext_asianextderivatives_realtime_amd_v1_3, buffer(), omi_asianext_asianextderivatives_realtime_amd_v1_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_asianext_asianextderivatives_realtime_amd_v1_3, buffer(), omi_asianext_asianextderivatives_realtime_amd_v1_3.description, "("..buffer:len().." Bytes)")
   return asianext_asianextderivatives_realtime_amd_v1_3.packet.dissect(buffer, packet, protocol)
 end
 

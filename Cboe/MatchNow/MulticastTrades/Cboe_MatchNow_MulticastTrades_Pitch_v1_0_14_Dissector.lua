@@ -124,6 +124,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -143,7 +157,9 @@ end
 -- Cboe MatchNow MulticastTrades Pitch 1.0.14 Fields
 -----------------------------------------------------------------------
 
--- Buy Broker Number
+-- ***********************************************************************
+-- Buy Broker Number: Broker number of the buyer of the trade (or 1 for anonymous).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number = {}
 
 -- Size: Buy Broker Number
@@ -164,12 +180,15 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number.dissect = function
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.buy_broker_number, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.buy_broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: MATCHNow generated day-unique execution identifier of this execution. Execution Id
+-- is also referenced in the Trade Break message (Trade Condition 'X').
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.execution_id = {}
 
 -- Size: Execution Id
@@ -190,12 +209,15 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.execution_id.dissect = function(buff
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.execution_id.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.length = {}
 
 -- Size: Length
@@ -216,12 +238,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.length.dissect = function(buffer, of
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.length.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Exchange
+-- ***********************************************************************
+-- Listing Exchange: Exchange codes of the listing exchange.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.listing_exchange = {}
 
 -- Size: Listing Exchange
@@ -246,12 +270,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.listing_exchange.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.listing_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.listing_exchange, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.listing_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count = {}
 
 -- Size: Message Count
@@ -272,12 +298,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count.dissect = function(buf
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length = {}
 
 -- Size: Message Length
@@ -298,12 +326,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length.dissect = function(bu
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type = {}
 
 -- Size: Message Type
@@ -337,12 +367,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type.dissect = function(buff
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the trade.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.price = {}
 
 -- Size: Price
@@ -369,12 +401,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.price.dissect = function(buffer, off
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.price.translate(raw)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.price, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Incremental number of shares executed or reported (see Trade Condition).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity = {}
 
 -- Size: Quantity
@@ -395,12 +429,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity.dissect = function(buffer, 
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.quantity, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved (undefined).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -421,12 +457,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2.dissect = function(buffer
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved (undefined).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -447,12 +485,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3.dissect = function(buffer
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved (undefined).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -473,12 +513,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4.dissect = function(buffer
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sell Broker Number
+-- ***********************************************************************
+-- Sell Broker Number: Broker number of the seller of the trade (or 1 for anonymous).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number = {}
 
 -- Size: Sell Broker Number
@@ -499,12 +541,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number.dissect = functio
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.sell_broker_number, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.sell_broker_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence = {}
 
 -- Size: Sequence
@@ -525,12 +569,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence.dissect = function(buffer, 
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol (right padded with spaces).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.symbol = {}
 
 -- Size: Symbol
@@ -548,12 +594,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.symbol.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.timestamp = {}
 
 -- Size: Timestamp
@@ -574,12 +622,15 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.timestamp.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of shares traded in this symbol during the current trading session
+-- (may decrease if the Trade Condition field indicates a trade break).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.total_volume = {}
 
 -- Size: Total Volume
@@ -600,12 +651,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.total_volume.dissect = function(buff
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.total_volume.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Trade condition code.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition = {}
 
 -- Size: Trade Condition
@@ -633,12 +686,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition.dissect = function(b
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current trading status code.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status = {}
 
 -- Size: Trading Status
@@ -666,12 +721,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status.dissect = function(bu
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.unit = {}
 
 -- Size: Unit
@@ -692,7 +749,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.unit.dissect = function(buffer, offs
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.unit.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -702,7 +759,10 @@ end
 -- Dissect Cboe MatchNow MulticastTrades Pitch 1.0.14
 -----------------------------------------------------------------------
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
+-- messages will be delivered for this unit, but heartbeats from the unit may be received.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -732,12 +792,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -746,7 +806,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message.dissect = fun
   end
 end
 
--- Trade Flags
+-- ***********************************************************************
+-- Trade Flags: Trade flags.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags = {}
 
 -- Size: Trade Flags
@@ -775,13 +837,13 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.bits = function(range, value, packet, parent)
 
   -- Conditional: 1 Bit
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.conditional, range, value)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.conditional, range, value)
 
   -- Odd Lot: 1 Bit
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.odd_lot, range, value)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.odd_lot, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unused_6, range, value)
+  tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -790,7 +852,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_flags, range, display)
 
   if show.structs then
     cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.bits(range, value, packet, element)
@@ -799,7 +861,12 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sends the trade price, trade quantity, execution id, and trade condition of a
+-- trade as well as the cumulative volume for the trading session. A Trade message will be sent for
+-- each execution, but not every Trade message indicates a trade. Trade Condition = X (Trade Break)
+-- is sent whenever an execution is broken.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message = {}
 
 -- Size: Trade Message
@@ -869,12 +936,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trade_message, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -883,7 +950,11 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message.dissect = function(buf
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Indicates the current trading status of a security in the MATCHNow system
+-- (9:30 a.m. - 4:00 p.m. ET). Sequenced Trading Status messages are sent upon system startup for
+-- all active securities with Trading Status = S (suspended).
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -929,12 +1000,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -943,7 +1014,11 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message.dissect = fun
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: Instructs feed recipients to clear all orders for the Cboe Canada order book
+-- in the unit specified in the Sequenced Unit Header. Distributed in rare recovery events such as a
+-- data center fail-over.
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -973,12 +1048,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -987,7 +1062,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.payload = {}
 
 -- Dissect: Payload
@@ -1012,7 +1089,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.payload.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header = {}
 
 -- Size: Message Header
@@ -1042,12 +1121,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_header, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1056,7 +1135,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message = {}
 
 -- Read runtime size of: Message
@@ -1080,14 +1161,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message.fields = function(buffer, of
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_sequence_number, UInt64.new(cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message_sequence_number, UInt64.new(cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1109,11 +1190,11 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.message, buffer(offset, 0))
     local current = cboe_matchnow_multicasttrades_pitch_v1_0_14.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1124,7 +1205,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message.dissect = function(buffer, o
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1141,7 +1224,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.messages = {}
 
 -- Dispatch: Messages
@@ -1167,7 +1252,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.messages.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header = {}
 
 -- Size: Packet Header
@@ -1208,12 +1295,12 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.fields.packet_header, buffer(offset, 0))
     local index = cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1222,7 +1309,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_matchnow_multicasttrades_pitch_v1_0_14.packet = {}
 
 -- Verify required size of Udp packet
@@ -1261,7 +1350,7 @@ function omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.dissector(buffer, packe
   packet.cols.protocol = omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_14, buffer(), omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_matchnow_multicasttrades_pitch_v1_0_14, buffer(), omi_cboe_matchnow_multicasttrades_pitch_v1_0_14.description, "("..buffer:len().." Bytes)")
   return cboe_matchnow_multicasttrades_pitch_v1_0_14.packet.dissect(buffer, packet, protocol)
 end
 

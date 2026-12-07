@@ -223,6 +223,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -255,7 +269,10 @@ end
 -- Siac Cts Input Cta 2.8.b Fields
 -----------------------------------------------------------------------
 
--- Auction Collar Lower Threshold Price
+-- ***********************************************************************
+-- Auction Collar Lower Threshold Price: Latest lower threshold price of the Auction Collar. Implied
+-- 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.auction_collar_lower_threshold_price = {}
 
 -- Size: Auction Collar Lower Threshold Price
@@ -282,12 +299,15 @@ siac_cts_input_cta_v2_8_b.auction_collar_lower_threshold_price.dissect = functio
   local value = siac_cts_input_cta_v2_8_b.auction_collar_lower_threshold_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.auction_collar_lower_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_lower_threshold_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_lower_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Collar Reference Price
+-- ***********************************************************************
+-- Auction Collar Reference Price: Price used by the exchange to establish the Auction Collar.
+-- Implied 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.auction_collar_reference_price = {}
 
 -- Size: Auction Collar Reference Price
@@ -314,12 +334,15 @@ siac_cts_input_cta_v2_8_b.auction_collar_reference_price.dissect = function(buff
   local value = siac_cts_input_cta_v2_8_b.auction_collar_reference_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.auction_collar_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_reference_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Collar Upper Threshold Price
+-- ***********************************************************************
+-- Auction Collar Upper Threshold Price: Latest upper threshold price of the Auction Collar. Implied
+-- 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.auction_collar_upper_threshold_price = {}
 
 -- Size: Auction Collar Upper Threshold Price
@@ -346,12 +369,15 @@ siac_cts_input_cta_v2_8_b.auction_collar_upper_threshold_price.dissect = functio
   local value = siac_cts_input_cta_v2_8_b.auction_collar_upper_threshold_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.auction_collar_upper_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_upper_threshold_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.auction_collar_upper_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Index Value
+-- ***********************************************************************
+-- Bid Index Value: Index value (not a price) representing the index's calculation formula using
+-- current Bid values of the component securities. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.bid_index_value = {}
 
 -- Size: Bid Index Value
@@ -378,12 +404,15 @@ siac_cts_input_cta_v2_8_b.bid_index_value.dissect = function(buffer, offset, pac
   local value = siac_cts_input_cta_v2_8_b.bid_index_value.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.bid_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.bid_index_value, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.bid_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Block Checksum
+-- ***********************************************************************
+-- Block Checksum: Lower 2 bytes of the 4-byte sum of all bytes in the block, excluding this Block
+-- Checksum field
+
 siac_cts_input_cta_v2_8_b.block_checksum = {}
 
 -- Size: Block Checksum
@@ -404,7 +433,7 @@ siac_cts_input_cta_v2_8_b.block_checksum.dissect = function(buffer, offset, pack
   local value = siac_cts_input_cta_v2_8_b.block_checksum.parse(range)
   local display = siac_cts_input_cta_v2_8_b.block_checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_checksum, range, value, display)
+  local item = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if siac_cts_input_cta_v2_8_b.verify_checksums then
@@ -412,21 +441,24 @@ siac_cts_input_cta_v2_8_b.block_checksum.dissect = function(buffer, offset, pack
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 65536)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_siac_cts_input_cta_v2_8_b.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Block Pad Byte
+-- ***********************************************************************
+-- Block Pad Byte: Binary zero pad byte present when the block would otherwise be an odd number of
+-- bytes
+
 siac_cts_input_cta_v2_8_b.block_pad_byte = {}
 
 -- Size: Block Pad Byte
@@ -447,12 +479,15 @@ siac_cts_input_cta_v2_8_b.block_pad_byte.dissect = function(buffer, offset, pack
   local value = siac_cts_input_cta_v2_8_b.block_pad_byte.parse(range)
   local display = siac_cts_input_cta_v2_8_b.block_pad_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_pad_byte, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_pad_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Block Separator
+-- ***********************************************************************
+-- Block Separator: Fixed 2-byte sequence 0xA5 0x5A that precedes every block. Not included in Block
+-- Size.
+
 siac_cts_input_cta_v2_8_b.block_separator = {}
 
 -- Size: Block Separator
@@ -473,12 +508,14 @@ siac_cts_input_cta_v2_8_b.block_separator.dissect = function(buffer, offset, pac
   local value = siac_cts_input_cta_v2_8_b.block_separator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.block_separator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_separator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_separator, range, value, display)
 
   return offset + length, value
 end
 
--- Block Sequence Number
+-- ***********************************************************************
+-- Block Sequence Number: Sequential block sequence number; rolls over after 4,294,967,295
+
 siac_cts_input_cta_v2_8_b.block_sequence_number = {}
 
 -- Size: Block Sequence Number
@@ -499,12 +536,14 @@ siac_cts_input_cta_v2_8_b.block_sequence_number.dissect = function(buffer, offse
   local value = siac_cts_input_cta_v2_8_b.block_sequence_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.block_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_sequence_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Block Size
+-- ***********************************************************************
+-- Block Size: Size in bytes of the entire transmission block
+
 siac_cts_input_cta_v2_8_b.block_size = {}
 
 -- Size: Block Size
@@ -525,12 +564,15 @@ siac_cts_input_cta_v2_8_b.block_size.dissect = function(buffer, offset, packet, 
   local value = siac_cts_input_cta_v2_8_b.block_size.parse(range)
   local display = siac_cts_input_cta_v2_8_b.block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_size, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_size, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Volume
+-- ***********************************************************************
+-- Buy Volume: Reported imbalance of buy orders without matching sell orders for the security for a
+-- Participant. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.buy_volume = {}
 
 -- Size: Buy Volume
@@ -551,12 +593,14 @@ siac_cts_input_cta_v2_8_b.buy_volume.dissect = function(buffer, offset, packet, 
   local value = siac_cts_input_cta_v2_8_b.buy_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.buy_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.buy_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.buy_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Error Action
+-- ***********************************************************************
+-- Cancel Error Action: Denotes whether the referenced transaction is to be cancelled or errored
+
 siac_cts_input_cta_v2_8_b.cancel_error_action = {}
 
 -- Size: Cancel Error Action
@@ -582,12 +626,15 @@ siac_cts_input_cta_v2_8_b.cancel_error_action.dissect = function(buffer, offset,
   local value = siac_cts_input_cta_v2_8_b.cancel_error_action.parse(range)
   local display = siac_cts_input_cta_v2_8_b.cancel_error_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.cancel_error_action, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.cancel_error_action, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Fractional Trade Volume
+-- ***********************************************************************
+-- Corrected Fractional Trade Volume: Corrected total number of shares (represented in fraction)
+-- traded. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.corrected_fractional_trade_volume = {}
 
 -- Size: Corrected Fractional Trade Volume
@@ -614,12 +661,15 @@ siac_cts_input_cta_v2_8_b.corrected_fractional_trade_volume.dissect = function(b
   local value = siac_cts_input_cta_v2_8_b.corrected_fractional_trade_volume.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.corrected_fractional_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_fractional_trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_fractional_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Sale Condition
+-- ***********************************************************************
+-- Corrected Sale Condition: Corrected Sale Condition. Four positional Category levels per Sale
+-- Condition table
+
 siac_cts_input_cta_v2_8_b.corrected_sale_condition = {}
 
 -- Size: Corrected Sale Condition
@@ -637,12 +687,15 @@ siac_cts_input_cta_v2_8_b.corrected_sale_condition.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.corrected_sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_sale_condition, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Sellers Sale Days
+-- ***********************************************************************
+-- Corrected Sellers Sale Days: Corrected Seller's Sale Days. Allowed values 2 through 60. Optional
+-- set to zero
+
 siac_cts_input_cta_v2_8_b.corrected_sellers_sale_days = {}
 
 -- Size: Corrected Sellers Sale Days
@@ -663,12 +716,14 @@ siac_cts_input_cta_v2_8_b.corrected_sellers_sale_days.dissect = function(buffer,
   local value = siac_cts_input_cta_v2_8_b.corrected_sellers_sale_days.parse(range)
   local display = siac_cts_input_cta_v2_8_b.corrected_sellers_sale_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_sellers_sale_days, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_sellers_sale_days, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corrected Short Sale Restriction Indicator
+
 siac_cts_input_cta_v2_8_b.corrected_short_sale_restriction_indicator = {}
 
 -- Size: Corrected Short Sale Restriction Indicator
@@ -689,12 +744,14 @@ siac_cts_input_cta_v2_8_b.corrected_short_sale_restriction_indicator.dissect = f
   local value = siac_cts_input_cta_v2_8_b.corrected_short_sale_restriction_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.corrected_short_sale_restriction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_short_sale_restriction_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_short_sale_restriction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corrected Stop Stock Indicator
+
 siac_cts_input_cta_v2_8_b.corrected_stop_stock_indicator = {}
 
 -- Size: Corrected Stop Stock Indicator
@@ -715,12 +772,14 @@ siac_cts_input_cta_v2_8_b.corrected_stop_stock_indicator.dissect = function(buff
   local value = siac_cts_input_cta_v2_8_b.corrected_stop_stock_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.corrected_stop_stock_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_stop_stock_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_stop_stock_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price
+-- ***********************************************************************
+-- Corrected Trade Price: Corrected monetary value of an individual share. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
@@ -747,12 +806,14 @@ siac_cts_input_cta_v2_8_b.corrected_trade_price.dissect = function(buffer, offse
   local value = siac_cts_input_cta_v2_8_b.corrected_trade_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Corrected Trade Through Exempt Indicator
+
 siac_cts_input_cta_v2_8_b.corrected_trade_through_exempt_indicator = {}
 
 -- Size: Corrected Trade Through Exempt Indicator
@@ -773,12 +834,14 @@ siac_cts_input_cta_v2_8_b.corrected_trade_through_exempt_indicator.dissect = fun
   local value = siac_cts_input_cta_v2_8_b.corrected_trade_through_exempt_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.corrected_trade_through_exempt_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_through_exempt_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_through_exempt_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Volume
+-- ***********************************************************************
+-- Corrected Trade Volume: Corrected total number of shares traded
+
 siac_cts_input_cta_v2_8_b.corrected_trade_volume = {}
 
 -- Size: Corrected Trade Volume
@@ -799,12 +862,15 @@ siac_cts_input_cta_v2_8_b.corrected_trade_volume.dissect = function(buffer, offs
   local value = siac_cts_input_cta_v2_8_b.corrected_trade_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.corrected_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.corrected_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Crossing Session I Total Trades Volume
+-- ***********************************************************************
+-- Crossing Session I Total Trades Volume: Shares traded at the Participant's close price after the
+-- close of the Participant's regular session. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.crossing_session_i_total_trades_volume = {}
 
 -- Size: Crossing Session I Total Trades Volume
@@ -825,12 +891,15 @@ siac_cts_input_cta_v2_8_b.crossing_session_i_total_trades_volume.dissect = funct
   local value = siac_cts_input_cta_v2_8_b.crossing_session_i_total_trades_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.crossing_session_i_total_trades_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_i_total_trades_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_i_total_trades_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Crossing Session Ii Dollar Value
+-- ***********************************************************************
+-- Crossing Session Ii Dollar Value: Dollar Value traded after the close of the Participant's
+-- regular session. Implied 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.crossing_session_ii_dollar_value = {}
 
 -- Size: Crossing Session Ii Dollar Value
@@ -857,12 +926,15 @@ siac_cts_input_cta_v2_8_b.crossing_session_ii_dollar_value.dissect = function(bu
   local value = siac_cts_input_cta_v2_8_b.crossing_session_ii_dollar_value.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.crossing_session_ii_dollar_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_ii_dollar_value, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_ii_dollar_value, range, value, display)
 
   return offset + length, value
 end
 
--- Crossing Session Ii Total Trades Volume
+-- ***********************************************************************
+-- Crossing Session Ii Total Trades Volume: Shares traded after the close of the Participant's
+-- regular session. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.crossing_session_ii_total_trades_volume = {}
 
 -- Size: Crossing Session Ii Total Trades Volume
@@ -883,12 +955,15 @@ siac_cts_input_cta_v2_8_b.crossing_session_ii_total_trades_volume.dissect = func
   local value = siac_cts_input_cta_v2_8_b.crossing_session_ii_total_trades_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.crossing_session_ii_total_trades_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_ii_total_trades_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_ii_total_trades_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Current Block Sequence Number
+-- ***********************************************************************
+-- Current Block Sequence Number: Next expected Participant Block Sequence Number returned by CTS in
+-- a Sequence Information and Message Count Response
+
 siac_cts_input_cta_v2_8_b.current_block_sequence_number = {}
 
 -- Size: Current Block Sequence Number
@@ -909,12 +984,14 @@ siac_cts_input_cta_v2_8_b.current_block_sequence_number.dissect = function(buffe
   local value = siac_cts_input_cta_v2_8_b.current_block_sequence_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.current_block_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.current_block_sequence_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.current_block_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Data
+-- ***********************************************************************
+-- Data: All ASCII characters starting with hex 0 and ending hex FF, in sequential order
+
 siac_cts_input_cta_v2_8_b.data = {}
 
 -- Size: Data
@@ -932,12 +1009,15 @@ siac_cts_input_cta_v2_8_b.data.dissect = function(buffer, offset, packet, parent
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.data, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.data, range, value, display)
 
   return offset + length, value
 end
 
--- Dollar Value
+-- ***********************************************************************
+-- Dollar Value: Total dollar worth of the daily trade transactions. Implied 6 decimal places.
+-- Optional set to zero
+
 siac_cts_input_cta_v2_8_b.dollar_value = {}
 
 -- Size: Dollar Value
@@ -964,12 +1044,15 @@ siac_cts_input_cta_v2_8_b.dollar_value.dissect = function(buffer, offset, packet
   local value = siac_cts_input_cta_v2_8_b.dollar_value.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.dollar_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.dollar_value, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.dollar_value, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: Error code indicating the first error encountered while validating the rejected
+-- Participant input message
+
 siac_cts_input_cta_v2_8_b.error_code = {}
 
 -- Size: Error Code
@@ -990,12 +1073,15 @@ siac_cts_input_cta_v2_8_b.error_code.dissect = function(buffer, offset, packet, 
   local value = siac_cts_input_cta_v2_8_b.error_code.parse(range)
   local display = siac_cts_input_cta_v2_8_b.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.error_code, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Trade Volume
+-- ***********************************************************************
+-- Fractional Trade Volume: Total number of shares (represented in fraction) traded in a single
+-- transaction. Implied 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.fractional_trade_volume = {}
 
 -- Size: Fractional Trade Volume
@@ -1022,12 +1108,15 @@ siac_cts_input_cta_v2_8_b.fractional_trade_volume.dissect = function(buffer, off
   local value = siac_cts_input_cta_v2_8_b.fractional_trade_volume.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.fractional_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Trade Volume Short
+-- ***********************************************************************
+-- Fractional Trade Volume Short: Total number of shares (represented in fraction) traded in a
+-- single transaction (short form). Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.fractional_trade_volume_short = {}
 
 -- Size: Fractional Trade Volume Short
@@ -1054,12 +1143,14 @@ siac_cts_input_cta_v2_8_b.fractional_trade_volume_short.dissect = function(buffe
   local value = siac_cts_input_cta_v2_8_b.fractional_trade_volume_short.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.fractional_trade_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_volume_short, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Reason for a Trading Halt
+
 siac_cts_input_cta_v2_8_b.halt_reason = {}
 
 -- Size: Halt Reason
@@ -1132,12 +1223,16 @@ siac_cts_input_cta_v2_8_b.halt_reason.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.halt_reason.parse(range)
   local display = siac_cts_input_cta_v2_8_b.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- High Indication Price Upper Limit Price Band
+-- ***********************************************************************
+-- High Indication Price Upper Limit Price Band: High Indication Price for trading range or, when
+-- paired with LULD Trading Pause, the Upper Limit Price Band. Implied 6 decimal places. Optional
+-- set to zero
+
 siac_cts_input_cta_v2_8_b.high_indication_price_upper_limit_price_band = {}
 
 -- Size: High Indication Price Upper Limit Price Band
@@ -1164,12 +1259,14 @@ siac_cts_input_cta_v2_8_b.high_indication_price_upper_limit_price_band.dissect =
   local value = siac_cts_input_cta_v2_8_b.high_indication_price_upper_limit_price_band.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.high_indication_price_upper_limit_price_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.high_indication_price_upper_limit_price_band, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.high_indication_price_upper_limit_price_band, range, value, display)
 
   return offset + length, value
 end
 
--- Index Symbol
+-- ***********************************************************************
+-- Index Symbol: Left justified, space-filled. Contains the Index symbol
+
 siac_cts_input_cta_v2_8_b.index_symbol = {}
 
 -- Size: Index Symbol
@@ -1187,12 +1284,14 @@ siac_cts_input_cta_v2_8_b.index_symbol.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.index_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.index_symbol, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.index_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Index value (not a price) with implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.index_value = {}
 
 -- Size: Index Value
@@ -1219,12 +1318,14 @@ siac_cts_input_cta_v2_8_b.index_value.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.index_value.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.index_value, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: Identifies the instrument type relevant to the trade
+
 siac_cts_input_cta_v2_8_b.instrument_type = {}
 
 -- Size: Instrument Type
@@ -1252,12 +1353,15 @@ siac_cts_input_cta_v2_8_b.instrument_type.dissect = function(buffer, offset, pac
   local value = siac_cts_input_cta_v2_8_b.instrument_type.parse(range)
   local display = siac_cts_input_cta_v2_8_b.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Last Participant Reference Number
+-- ***********************************************************************
+-- Last Participant Reference Number: Last Participant Reference Number received by CTS on the
+-- individual line
+
 siac_cts_input_cta_v2_8_b.last_participant_reference_number = {}
 
 -- Size: Last Participant Reference Number
@@ -1278,12 +1382,16 @@ siac_cts_input_cta_v2_8_b.last_participant_reference_number.dissect = function(b
   local value = siac_cts_input_cta_v2_8_b.last_participant_reference_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.last_participant_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.last_participant_reference_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.last_participant_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price Opening Reopening Luld Reference Price
+-- ***********************************************************************
+-- Last Price Opening Reopening Luld Reference Price: Last price for a security; when Security
+-- Status is set to LULD Reference Price, contains the Opening (Reopening) LULD Reference Price
+-- reported by the listing exchange. Implied 6 decimal places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.last_price_opening_reopening_luld_reference_price = {}
 
 -- Size: Last Price Opening Reopening Luld Reference Price
@@ -1310,12 +1418,16 @@ siac_cts_input_cta_v2_8_b.last_price_opening_reopening_luld_reference_price.diss
   local value = siac_cts_input_cta_v2_8_b.last_price_opening_reopening_luld_reference_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.last_price_opening_reopening_luld_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.last_price_opening_reopening_luld_reference_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.last_price_opening_reopening_luld_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Low Indication Price Lower Limit Price Band
+-- ***********************************************************************
+-- Low Indication Price Lower Limit Price Band: Low Indication Price for trading range or, when
+-- paired with LULD Trading Pause, the Lower Limit Price Band. Implied 6 decimal places. Optional
+-- set to zero
+
 siac_cts_input_cta_v2_8_b.low_indication_price_lower_limit_price_band = {}
 
 -- Size: Low Indication Price Lower Limit Price Band
@@ -1342,12 +1454,15 @@ siac_cts_input_cta_v2_8_b.low_indication_price_lower_limit_price_band.dissect = 
   local value = siac_cts_input_cta_v2_8_b.low_indication_price_lower_limit_price_band.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.low_indication_price_lower_limit_price_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.low_indication_price_lower_limit_price_band, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.low_indication_price_lower_limit_price_band, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category
+-- ***********************************************************************
+-- Message Category: Message classification (Administrative, Control, Index, Market Status, Prior
+-- Day, Trade)
+
 siac_cts_input_cta_v2_8_b.message_category = {}
 
 -- Size: Message Category
@@ -1377,12 +1492,15 @@ siac_cts_input_cta_v2_8_b.message_category.dissect = function(buffer, offset, pa
   local value = siac_cts_input_cta_v2_8_b.message_category.parse(range)
   local display = siac_cts_input_cta_v2_8_b.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_category, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Count of messages received on the individual line since startup. Excludes Line
+-- Integrity and Sequence Information and Message Count Inquiry messages
+
 siac_cts_input_cta_v2_8_b.message_count = {}
 
 -- Size: Message Count
@@ -1403,12 +1521,15 @@ siac_cts_input_cta_v2_8_b.message_count.dissect = function(buffer, offset, packe
   local value = siac_cts_input_cta_v2_8_b.message_count.parse(range)
   local display = siac_cts_input_cta_v2_8_b.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_count, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message ID
+-- ***********************************************************************
+-- Message ID: Identifies the individual message within the block, beginning with one (1) and
+-- incremented for subsequent messages within a block
+
 siac_cts_input_cta_v2_8_b.message_id = {}
 
 -- Size: Message ID
@@ -1429,12 +1550,14 @@ siac_cts_input_cta_v2_8_b.message_id.dissect = function(buffer, offset, packet, 
   local value = siac_cts_input_cta_v2_8_b.message_id.parse(range)
   local display = siac_cts_input_cta_v2_8_b.message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_id, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total message length inclusive of the Message Header and Message Body
+
 siac_cts_input_cta_v2_8_b.message_length = {}
 
 -- Size: Message Length
@@ -1455,12 +1578,14 @@ siac_cts_input_cta_v2_8_b.message_length.dissect = function(buffer, offset, pack
   local value = siac_cts_input_cta_v2_8_b.message_length.parse(range)
   local display = siac_cts_input_cta_v2_8_b.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_length, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Together with Message Category identifies the message
+
 siac_cts_input_cta_v2_8_b.message_type = {}
 
 -- Size: Message Type
@@ -1481,12 +1606,14 @@ siac_cts_input_cta_v2_8_b.message_type.dissect = function(buffer, offset, packet
   local value = siac_cts_input_cta_v2_8_b.message_type.parse(range)
   local display = siac_cts_input_cta_v2_8_b.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_type, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Messages In Block
+-- ***********************************************************************
+-- Messages In Block: Number of messages contained in the block data
+
 siac_cts_input_cta_v2_8_b.messages_in_block = {}
 
 -- Size: Messages In Block
@@ -1507,12 +1634,14 @@ siac_cts_input_cta_v2_8_b.messages_in_block.dissect = function(buffer, offset, p
   local value = siac_cts_input_cta_v2_8_b.messages_in_block.parse(range)
   local display = siac_cts_input_cta_v2_8_b.messages_in_block.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.messages_in_block, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.messages_in_block, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanosecond portion of the timestamp
+
 siac_cts_input_cta_v2_8_b.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1533,12 +1662,15 @@ siac_cts_input_cta_v2_8_b.nanoseconds.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.nanoseconds.parse(range)
   local display = siac_cts_input_cta_v2_8_b.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Extensions
+-- ***********************************************************************
+-- Number Of Extensions: Number of manual or automatic extensions the applicable auction has
+-- received. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.number_of_extensions = {}
 
 -- Size: Number Of Extensions
@@ -1559,12 +1691,15 @@ siac_cts_input_cta_v2_8_b.number_of_extensions.dissect = function(buffer, offset
   local value = siac_cts_input_cta_v2_8_b.number_of_extensions.parse(range)
   local display = siac_cts_input_cta_v2_8_b.number_of_extensions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.number_of_extensions, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.number_of_extensions, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Index Value
+-- ***********************************************************************
+-- Offer Index Value: Index value (not a price) representing the index's calculation formula using
+-- current Offer values of the component securities. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.offer_index_value = {}
 
 -- Size: Offer Index Value
@@ -1591,12 +1726,15 @@ siac_cts_input_cta_v2_8_b.offer_index_value.dissect = function(buffer, offset, p
   local value = siac_cts_input_cta_v2_8_b.offer_index_value.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.offer_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.offer_index_value, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.offer_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Original Fractional Trade Volume
+-- ***********************************************************************
+-- Original Fractional Trade Volume: Original total number of shares (represented in fraction)
+-- traded. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.original_fractional_trade_volume = {}
 
 -- Size: Original Fractional Trade Volume
@@ -1623,12 +1761,15 @@ siac_cts_input_cta_v2_8_b.original_fractional_trade_volume.dissect = function(bu
   local value = siac_cts_input_cta_v2_8_b.original_fractional_trade_volume.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.original_fractional_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_fractional_trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_fractional_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Original Participant Reference Number
+-- ***********************************************************************
+-- Original Participant Reference Number: Participant Reference Number of the original transaction
+-- being corrected, cancelled or errored
+
 siac_cts_input_cta_v2_8_b.original_participant_reference_number = {}
 
 -- Size: Original Participant Reference Number
@@ -1649,12 +1790,15 @@ siac_cts_input_cta_v2_8_b.original_participant_reference_number.dissect = functi
   local value = siac_cts_input_cta_v2_8_b.original_participant_reference_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_participant_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_participant_reference_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_participant_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Original Sale Condition
+-- ***********************************************************************
+-- Original Sale Condition: Original Sale Condition. Four positional Category levels per Sale
+-- Condition table
+
 siac_cts_input_cta_v2_8_b.original_sale_condition = {}
 
 -- Size: Original Sale Condition
@@ -1672,12 +1816,15 @@ siac_cts_input_cta_v2_8_b.original_sale_condition.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.original_sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_sale_condition, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Original Sellers Sale Days
+-- ***********************************************************************
+-- Original Sellers Sale Days: Original Seller's Sale Days. Allowed values 2 through 60. Optional
+-- set to zero
+
 siac_cts_input_cta_v2_8_b.original_sellers_sale_days = {}
 
 -- Size: Original Sellers Sale Days
@@ -1698,12 +1845,14 @@ siac_cts_input_cta_v2_8_b.original_sellers_sale_days.dissect = function(buffer, 
   local value = siac_cts_input_cta_v2_8_b.original_sellers_sale_days.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_sellers_sale_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_sellers_sale_days, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_sellers_sale_days, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Short Sale Restriction Indicator
+
 siac_cts_input_cta_v2_8_b.original_short_sale_restriction_indicator = {}
 
 -- Size: Original Short Sale Restriction Indicator
@@ -1724,12 +1873,14 @@ siac_cts_input_cta_v2_8_b.original_short_sale_restriction_indicator.dissect = fu
   local value = siac_cts_input_cta_v2_8_b.original_short_sale_restriction_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_short_sale_restriction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_short_sale_restriction_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_short_sale_restriction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Stop Stock Indicator
+
 siac_cts_input_cta_v2_8_b.original_stop_stock_indicator = {}
 
 -- Size: Original Stop Stock Indicator
@@ -1750,12 +1901,14 @@ siac_cts_input_cta_v2_8_b.original_stop_stock_indicator.dissect = function(buffe
   local value = siac_cts_input_cta_v2_8_b.original_stop_stock_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_stop_stock_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_stop_stock_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_stop_stock_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price
+-- ***********************************************************************
+-- Original Trade Price: Original monetary value of an individual share. Implied 6 decimal places
+
 siac_cts_input_cta_v2_8_b.original_trade_price = {}
 
 -- Size: Original Trade Price
@@ -1782,12 +1935,14 @@ siac_cts_input_cta_v2_8_b.original_trade_price.dissect = function(buffer, offset
   local value = siac_cts_input_cta_v2_8_b.original_trade_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.original_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_trade_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Original Trade Through Exempt Indicator
+
 siac_cts_input_cta_v2_8_b.original_trade_through_exempt_indicator = {}
 
 -- Size: Original Trade Through Exempt Indicator
@@ -1808,12 +1963,14 @@ siac_cts_input_cta_v2_8_b.original_trade_through_exempt_indicator.dissect = func
   local value = siac_cts_input_cta_v2_8_b.original_trade_through_exempt_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_trade_through_exempt_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_trade_through_exempt_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_trade_through_exempt_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Volume
+-- ***********************************************************************
+-- Original Trade Volume: Original total number of shares traded
+
 siac_cts_input_cta_v2_8_b.original_trade_volume = {}
 
 -- Size: Original Trade Volume
@@ -1834,12 +1991,14 @@ siac_cts_input_cta_v2_8_b.original_trade_volume.dissect = function(buffer, offse
   local value = siac_cts_input_cta_v2_8_b.original_trade_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.original_trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.original_trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.original_trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Participant ID
+-- ***********************************************************************
+-- Participant ID: Identifies the Participant or Processor that generated the message
+
 siac_cts_input_cta_v2_8_b.participant_id = {}
 
 -- Size: Participant ID
@@ -1860,12 +2019,16 @@ siac_cts_input_cta_v2_8_b.participant_id.dissect = function(buffer, offset, pack
   local value = siac_cts_input_cta_v2_8_b.participant_id.parse(range)
   local display = siac_cts_input_cta_v2_8_b.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.participant_id, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Reference Number
+-- ***********************************************************************
+-- Participant Reference Number: Unique reference number per Participant ID, Trade Reporting
+-- Facility, and Security Symbol; encodes a 6-byte ASCII Regional Reference Number in the low 6
+-- bytes with the upper 2 bytes set to binary zero
+
 siac_cts_input_cta_v2_8_b.participant_reference_number = {}
 
 -- Size: Participant Reference Number
@@ -1886,12 +2049,14 @@ siac_cts_input_cta_v2_8_b.participant_reference_number.dissect = function(buffer
   local value = siac_cts_input_cta_v2_8_b.participant_reference_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.participant_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.participant_reference_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.participant_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Block Sequence Number
+-- ***********************************************************************
+-- Previous Block Sequence Number: Block Sequence Number prior to the gap that triggered the Warning
+
 siac_cts_input_cta_v2_8_b.previous_block_sequence_number = {}
 
 -- Size: Previous Block Sequence Number
@@ -1912,12 +2077,15 @@ siac_cts_input_cta_v2_8_b.previous_block_sequence_number.dissect = function(buff
   local value = siac_cts_input_cta_v2_8_b.previous_block_sequence_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.previous_block_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.previous_block_sequence_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.previous_block_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Participant Reference Number
+-- ***********************************************************************
+-- Previous Participant Reference Number: Participant Reference Number prior to the gap that
+-- triggered the Warning
+
 siac_cts_input_cta_v2_8_b.previous_participant_reference_number = {}
 
 -- Size: Previous Participant Reference Number
@@ -1938,12 +2106,14 @@ siac_cts_input_cta_v2_8_b.previous_participant_reference_number.dissect = functi
   local value = siac_cts_input_cta_v2_8_b.previous_participant_reference_number.parse(range)
   local display = siac_cts_input_cta_v2_8_b.previous_participant_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.previous_participant_reference_number, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.previous_participant_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for Future Use (TBD), space filled
+
 siac_cts_input_cta_v2_8_b.reserved = {}
 
 -- Size: Reserved
@@ -1964,12 +2134,14 @@ siac_cts_input_cta_v2_8_b.reserved.dissect = function(buffer, offset, packet, pa
   local value = siac_cts_input_cta_v2_8_b.reserved.parse(range):tohex(false, " ")
   local display = siac_cts_input_cta_v2_8_b.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use (TBD)
+
 siac_cts_input_cta_v2_8_b.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1990,12 +2162,14 @@ siac_cts_input_cta_v2_8_b.reserved_3.dissect = function(buffer, offset, packet, 
   local value = siac_cts_input_cta_v2_8_b.reserved_3.parse(range):tohex(false, " ")
   local display = siac_cts_input_cta_v2_8_b.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 62
+-- ***********************************************************************
+-- Reserved 62: Reserved for future use (TBD)
+
 siac_cts_input_cta_v2_8_b.reserved_62 = {}
 
 -- Size: Reserved 62
@@ -2016,12 +2190,15 @@ siac_cts_input_cta_v2_8_b.reserved_62.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.reserved_62.parse(range):tohex(false, " ")
   local display = siac_cts_input_cta_v2_8_b.reserved_62.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.reserved_62, range, range:raw(), display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.reserved_62, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sale Condition
+-- ***********************************************************************
+-- Sale Condition: Sale Condition for Long-form messages. Four positional Category levels per Sale
+-- Condition table
+
 siac_cts_input_cta_v2_8_b.sale_condition = {}
 
 -- Size: Sale Condition
@@ -2039,12 +2216,15 @@ siac_cts_input_cta_v2_8_b.sale_condition.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sale_condition, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Category
+-- ***********************************************************************
+-- Sale Condition Category: Identifies the Sale Condition Category level associated with a Short
+-- Trade
+
 siac_cts_input_cta_v2_8_b.sale_condition_category = {}
 
 -- Size: Sale Condition Category
@@ -2081,12 +2261,15 @@ siac_cts_input_cta_v2_8_b.sale_condition_category.dissect = function(buffer, off
   local value = siac_cts_input_cta_v2_8_b.sale_condition_category.parse(range)
   local display = siac_cts_input_cta_v2_8_b.sale_condition_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sale_condition_category, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sale_condition_category, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Short
+-- ***********************************************************************
+-- Sale Condition Short: Sale Condition for Short-form messages. Must belong to the Sale Condition
+-- Category given in the message
+
 siac_cts_input_cta_v2_8_b.sale_condition_short = {}
 
 -- Size: Sale Condition Short
@@ -2107,12 +2290,14 @@ siac_cts_input_cta_v2_8_b.sale_condition_short.dissect = function(buffer, offset
   local value = siac_cts_input_cta_v2_8_b.sale_condition_short.parse(range)
   local display = siac_cts_input_cta_v2_8_b.sale_condition_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sale_condition_short, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sale_condition_short, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number of seconds since Unix epoch 1/1/1970 00:00:00 UTC
+
 siac_cts_input_cta_v2_8_b.seconds = {}
 
 -- Size: Seconds
@@ -2133,12 +2318,14 @@ siac_cts_input_cta_v2_8_b.seconds.dissect = function(buffer, offset, packet, par
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: Trading action related to the transaction
+
 siac_cts_input_cta_v2_8_b.security_status = {}
 
 -- Size: Security Status
@@ -2199,12 +2386,15 @@ siac_cts_input_cta_v2_8_b.security_status.dissect = function(buffer, offset, pac
   local value = siac_cts_input_cta_v2_8_b.security_status.parse(range)
   local display = siac_cts_input_cta_v2_8_b.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.security_status, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Left justified, space-filled. Root symbol may be 1 to 6 characters with
+-- remaining characters available for possible suffixes
+
 siac_cts_input_cta_v2_8_b.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2222,12 +2412,15 @@ siac_cts_input_cta_v2_8_b.security_symbol.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol Short
+-- ***********************************************************************
+-- Security Symbol Short: Left justified, space-filled. Short form security symbol used in Short
+-- Trade messages
+
 siac_cts_input_cta_v2_8_b.security_symbol_short = {}
 
 -- Size: Security Symbol Short
@@ -2245,12 +2438,15 @@ siac_cts_input_cta_v2_8_b.security_symbol_short.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = siac_cts_input_cta_v2_8_b.security_symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.security_symbol_short, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.security_symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Volume
+-- ***********************************************************************
+-- Sell Volume: Reported imbalance of sell orders without matching buy orders for the security for a
+-- Participant
+
 siac_cts_input_cta_v2_8_b.sell_volume = {}
 
 -- Size: Sell Volume
@@ -2271,12 +2467,15 @@ siac_cts_input_cta_v2_8_b.sell_volume.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.sell_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.sell_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sell_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sell_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Sellers Sale Days
+-- ***********************************************************************
+-- Sellers Sale Days: Number of days that may elapse before delivery of the security. Allowed values
+-- 2 through 60. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.sellers_sale_days = {}
 
 -- Size: Sellers Sale Days
@@ -2297,12 +2496,15 @@ siac_cts_input_cta_v2_8_b.sellers_sale_days.dissect = function(buffer, offset, p
   local value = siac_cts_input_cta_v2_8_b.sellers_sale_days.parse(range)
   local display = siac_cts_input_cta_v2_8_b.sellers_sale_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sellers_sale_days, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sellers_sale_days, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction Indicator
+-- ***********************************************************************
+-- Short Sale Restriction Indicator: Identifies whether or not a Short Sale Restriction is in effect
+-- by the Primary Listing Market for a security
+
 siac_cts_input_cta_v2_8_b.short_sale_restriction_indicator = {}
 
 -- Size: Short Sale Restriction Indicator
@@ -2339,12 +2541,15 @@ siac_cts_input_cta_v2_8_b.short_sale_restriction_indicator.dissect = function(bu
   local value = siac_cts_input_cta_v2_8_b.short_sale_restriction_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.short_sale_restriction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.short_sale_restriction_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.short_sale_restriction_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Stock Indicator
+-- ***********************************************************************
+-- Stop Stock Indicator: Identifies whether a trade is considered a stop stock at the time of the
+-- trade
+
 siac_cts_input_cta_v2_8_b.stop_stock_indicator = {}
 
 -- Size: Stop Stock Indicator
@@ -2370,12 +2575,15 @@ siac_cts_input_cta_v2_8_b.stop_stock_indicator.dissect = function(buffer, offset
   local value = siac_cts_input_cta_v2_8_b.stop_stock_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.stop_stock_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.stop_stock_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.stop_stock_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Total Trades
+-- ***********************************************************************
+-- Total Trades: Total number of trade transactions executed from a Participant. Optional set to
+-- zero
+
 siac_cts_input_cta_v2_8_b.total_trades = {}
 
 -- Size: Total Trades
@@ -2396,12 +2604,15 @@ siac_cts_input_cta_v2_8_b.total_trades.dissect = function(buffer, offset, packet
   local value = siac_cts_input_cta_v2_8_b.total_trades.parse(range)
   local display = siac_cts_input_cta_v2_8_b.total_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.total_trades, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.total_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Monetary value of an individual share at the time of the trade. Implied 6 decimal
+-- places. Optional set to zero
+
 siac_cts_input_cta_v2_8_b.trade_price = {}
 
 -- Size: Trade Price
@@ -2428,12 +2639,15 @@ siac_cts_input_cta_v2_8_b.trade_price.dissect = function(buffer, offset, packet,
   local value = siac_cts_input_cta_v2_8_b.trade_price.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_price, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Short
+-- ***********************************************************************
+-- Trade Price Short: Monetary value of an individual share at the time of the trade (short form).
+-- Implied 2 decimal places
+
 siac_cts_input_cta_v2_8_b.trade_price_short = {}
 
 -- Size: Trade Price Short
@@ -2460,12 +2674,15 @@ siac_cts_input_cta_v2_8_b.trade_price_short.dissect = function(buffer, offset, p
   local value = siac_cts_input_cta_v2_8_b.trade_price_short.translate(raw)
   local display = siac_cts_input_cta_v2_8_b.trade_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_price_short, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Reporting Facility Id
+-- ***********************************************************************
+-- Trade Reporting Facility Id: Identifies the Participant with whom a Trade Reporting Facility
+-- (TRF) has been formed. Space-filled when TRF Not Applicable
+
 siac_cts_input_cta_v2_8_b.trade_reporting_facility_id = {}
 
 -- Size: Trade Reporting Facility Id
@@ -2502,12 +2719,15 @@ siac_cts_input_cta_v2_8_b.trade_reporting_facility_id.dissect = function(buffer,
   local value = siac_cts_input_cta_v2_8_b.trade_reporting_facility_id.parse(range)
   local display = siac_cts_input_cta_v2_8_b.trade_reporting_facility_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_reporting_facility_id, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_reporting_facility_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Through Exempt Indicator
+-- ***********************************************************************
+-- Trade Through Exempt Indicator: Denotes whether or not a trade is exempt (Rule 611) and, when
+-- used jointly with certain Sale Conditions, describes the characteristics of a particular trade
+
 siac_cts_input_cta_v2_8_b.trade_through_exempt_indicator = {}
 
 -- Size: Trade Through Exempt Indicator
@@ -2533,12 +2753,14 @@ siac_cts_input_cta_v2_8_b.trade_through_exempt_indicator.dissect = function(buff
   local value = siac_cts_input_cta_v2_8_b.trade_through_exempt_indicator.parse(range)
   local display = siac_cts_input_cta_v2_8_b.trade_through_exempt_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_through_exempt_indicator, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_through_exempt_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume
+-- ***********************************************************************
+-- Trade Volume: Total number of shares traded in a single transaction for an individual security
+
 siac_cts_input_cta_v2_8_b.trade_volume = {}
 
 -- Size: Trade Volume
@@ -2559,12 +2781,15 @@ siac_cts_input_cta_v2_8_b.trade_volume.dissect = function(buffer, offset, packet
   local value = siac_cts_input_cta_v2_8_b.trade_volume.parse(range)
   local display = siac_cts_input_cta_v2_8_b.trade_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_volume, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Volume Short
+-- ***********************************************************************
+-- Trade Volume Short: Total number of shares traded in a single transaction for an individual
+-- security (short form)
+
 siac_cts_input_cta_v2_8_b.trade_volume_short = {}
 
 -- Size: Trade Volume Short
@@ -2585,12 +2810,15 @@ siac_cts_input_cta_v2_8_b.trade_volume_short.dissect = function(buffer, offset, 
   local value = siac_cts_input_cta_v2_8_b.trade_volume_short.parse(range)
   local display = siac_cts_input_cta_v2_8_b.trade_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_volume_short, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status Id
+-- ***********************************************************************
+-- Trading Status Id: Unique identifier for each Trading Status Message; used to eliminate duplicate
+-- Trading Status messages received over CQS and CTS input lines
+
 siac_cts_input_cta_v2_8_b.trading_status_id = {}
 
 -- Size: Trading Status Id
@@ -2611,12 +2839,14 @@ siac_cts_input_cta_v2_8_b.trading_status_id.dissect = function(buffer, offset, p
   local value = siac_cts_input_cta_v2_8_b.trading_status_id.parse(range)
   local display = siac_cts_input_cta_v2_8_b.trading_status_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trading_status_id, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trading_status_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Designates the Cta binary protocol version
+
 siac_cts_input_cta_v2_8_b.version = {}
 
 -- Size: Version
@@ -2637,7 +2867,7 @@ siac_cts_input_cta_v2_8_b.version.dissect = function(buffer, offset, packet, par
   local value = siac_cts_input_cta_v2_8_b.version.parse(range)
   local display = siac_cts_input_cta_v2_8_b.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_input_cta_v2_8_b.fields.version, range, value, display)
+  tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2647,7 +2877,9 @@ end
 -- Dissect Siac Cts Input Cta 2.8.b
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Timestamp 2
+
 siac_cts_input_cta_v2_8_b.timestamp_2 = {}
 
 -- Size: Timestamp 2
@@ -2700,10 +2932,10 @@ siac_cts_input_cta_v2_8_b.timestamp_2.dissect = function(buffer, offset, packet,
     if siac_cts_input_cta_v2_8_b.timestamp_format == 2 then field = omi_siac_cts_input_cta_v2_8_b.fields.timestamp_2 end
     if seconds == 0 and nanoseconds == 0 then
       -- Null: keeps the field's type, reads as its name
-      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Timestamp 2: Not Applicable")
     else
-      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     end
     local index = siac_cts_input_cta_v2_8_b.timestamp_2.fields(buffer, offset, packet, parent)
 
@@ -2714,7 +2946,10 @@ siac_cts_input_cta_v2_8_b.timestamp_2.dissect = function(buffer, offset, packet,
   end
 end
 
--- Trade Cancel Error Message
+-- ***********************************************************************
+-- Trade Cancel Error Message: Allows a Participant to cancel or error trade reports for CTA
+-- eligible Equity, Local Issue or Bond originally reported using a fixed message format.
+
 siac_cts_input_cta_v2_8_b.trade_cancel_error_message = {}
 
 -- Size: Trade Cancel Error Message
@@ -2764,12 +2999,12 @@ end
 siac_cts_input_cta_v2_8_b.trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_cancel_error_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2778,7 +3013,11 @@ siac_cts_input_cta_v2_8_b.trade_cancel_error_message.dissect = function(buffer, 
   end
 end
 
--- Fractional Short Trade Message
+-- ***********************************************************************
+-- Fractional Short Trade Message: Reports trade information with fractional volume when the trade
+-- meets all criteria for the compact Short format; otherwise the Long Trade or Fractional Long
+-- Trade message is used.
+
 siac_cts_input_cta_v2_8_b.fractional_short_trade_message = {}
 
 -- Size: Fractional Short Trade Message
@@ -2828,12 +3067,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_short_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_short_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_short_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_short_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_short_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2842,7 +3081,11 @@ siac_cts_input_cta_v2_8_b.fractional_short_trade_message.dissect = function(buff
   end
 end
 
--- Short Trade Message
+-- ***********************************************************************
+-- Short Trade Message: Reports trade information for CTA eligible Equity, Local Issues or Bonds
+-- when the trade meets all criteria for the compact Short format; otherwise the Long Trade message
+-- is used.
+
 siac_cts_input_cta_v2_8_b.short_trade_message = {}
 
 -- Size: Short Trade Message
@@ -2892,12 +3135,12 @@ end
 siac_cts_input_cta_v2_8_b.short_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.short_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.short_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.short_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.short_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2906,7 +3149,11 @@ siac_cts_input_cta_v2_8_b.short_trade_message.dissect = function(buffer, offset,
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: Allows a Participant that is the listing exchange to notify CTS of
+-- Trading Halts, Resumes, Indications, Imbalances, Short Sale Restriction Indicators and LULD
+-- Reference Prices. Bidirectional.
+
 siac_cts_input_cta_v2_8_b.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2972,12 +3219,12 @@ end
 siac_cts_input_cta_v2_8_b.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trading_status_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2986,7 +3233,10 @@ siac_cts_input_cta_v2_8_b.trading_status_message.dissect = function(buffer, offs
   end
 end
 
--- Fractional Long Trade Message
+-- ***********************************************************************
+-- Fractional Long Trade Message: Used to report trade information for CTA eligible Equity, Local
+-- Issues or Bonds in fractional volume.
+
 siac_cts_input_cta_v2_8_b.fractional_long_trade_message = {}
 
 -- Size: Fractional Long Trade Message
@@ -3048,12 +3298,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_long_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_long_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_long_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_long_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_long_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3062,7 +3312,10 @@ siac_cts_input_cta_v2_8_b.fractional_long_trade_message.dissect = function(buffe
   end
 end
 
--- Long Trade Message
+-- ***********************************************************************
+-- Long Trade Message: Used to report trade information for CTA eligible Equity, Local Issue or
+-- Bonds.
+
 siac_cts_input_cta_v2_8_b.long_trade_message = {}
 
 -- Size: Long Trade Message
@@ -3124,12 +3377,12 @@ end
 siac_cts_input_cta_v2_8_b.long_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.long_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.long_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.long_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.long_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3138,7 +3391,10 @@ siac_cts_input_cta_v2_8_b.long_trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- Fractional Trade Correction Message
+-- ***********************************************************************
+-- Fractional Trade Correction Message: Used to correct a trade when the corrected Trade Volume is a
+-- fractional value.
+
 siac_cts_input_cta_v2_8_b.fractional_trade_correction_message = {}
 
 -- Size: Fractional Trade Correction Message
@@ -3208,12 +3464,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_trade_correction_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3222,7 +3478,10 @@ siac_cts_input_cta_v2_8_b.fractional_trade_correction_message.dissect = function
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Used to correct CTA eligible Equity, Local Issue or Bond trade
+-- information.
+
 siac_cts_input_cta_v2_8_b.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3292,12 +3551,12 @@ end
 siac_cts_input_cta_v2_8_b.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.trade_correction_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3306,7 +3565,10 @@ siac_cts_input_cta_v2_8_b.trade_correction_message.dissect = function(buffer, of
   end
 end
 
--- Auction Status Message
+-- ***********************************************************************
+-- Auction Status Message: Transmitted when a Participant in a CTA eligible security requires
+-- Auction Information. Initial Auction Collar is published after the LULD Trading Pause.
+
 siac_cts_input_cta_v2_8_b.auction_status_message = {}
 
 -- Size: Auction Status Message
@@ -3360,12 +3622,12 @@ end
 siac_cts_input_cta_v2_8_b.auction_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.auction_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.auction_status_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.auction_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.auction_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3374,7 +3636,9 @@ siac_cts_input_cta_v2_8_b.auction_status_message.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Prior Day Trade Date And Time
+
 siac_cts_input_cta_v2_8_b.prior_day_trade_date_and_time = {}
 
 -- Size: Prior Day Trade Date And Time
@@ -3427,10 +3691,10 @@ siac_cts_input_cta_v2_8_b.prior_day_trade_date_and_time.dissect = function(buffe
     if siac_cts_input_cta_v2_8_b.timestamp_format == 2 then field = omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
       -- Null: keeps the field's type, reads as its name
-      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Prior Day Trade Date And Time: Not Applicable")
     else
-      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     end
     local index = siac_cts_input_cta_v2_8_b.prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
@@ -3441,7 +3705,10 @@ siac_cts_input_cta_v2_8_b.prior_day_trade_date_and_time.dissect = function(buffe
   end
 end
 
--- Fractional Prior Day Trade Cancel Error Message
+-- ***********************************************************************
+-- Fractional Prior Day Trade Cancel Error Message: Reports the cancellation or error of a
+-- fractional trade or correction originally reported earlier than the current day.
+
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_cancel_error_message = {}
 
 -- Size: Fractional Prior Day Trade Cancel Error Message
@@ -3511,12 +3778,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_cancel_error_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3525,7 +3792,10 @@ siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_cancel_error_message.dissec
   end
 end
 
--- Prior Day Trade Cancel Error Message
+-- ***********************************************************************
+-- Prior Day Trade Cancel Error Message: Used to cancel or error a trade or correction originally
+-- reported earlier than the current day.
+
 siac_cts_input_cta_v2_8_b.prior_day_trade_cancel_error_message = {}
 
 -- Size: Prior Day Trade Cancel Error Message
@@ -3595,12 +3865,12 @@ end
 siac_cts_input_cta_v2_8_b.prior_day_trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_cancel_error_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.prior_day_trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.prior_day_trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3609,7 +3879,10 @@ siac_cts_input_cta_v2_8_b.prior_day_trade_cancel_error_message.dissect = functio
   end
 end
 
--- Fractional Prior Day Trade Message
+-- ***********************************************************************
+-- Fractional Prior Day Trade Message: Reports a trade with fractional volume which occurred earlier
+-- than the current trading day and was not reported.
+
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_message = {}
 
 -- Size: Fractional Prior Day Trade Message
@@ -3675,12 +3948,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3689,7 +3962,10 @@ siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_message.dissect = function(
   end
 end
 
--- Prior Day Trade Message
+-- ***********************************************************************
+-- Prior Day Trade Message: Reports a CTA eligible Equity, Local Issue or Bond transaction which
+-- occurred earlier than the current trading day and was not reported.
+
 siac_cts_input_cta_v2_8_b.prior_day_trade_message = {}
 
 -- Size: Prior Day Trade Message
@@ -3755,12 +4031,12 @@ end
 siac_cts_input_cta_v2_8_b.prior_day_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.prior_day_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.prior_day_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3769,7 +4045,9 @@ siac_cts_input_cta_v2_8_b.prior_day_trade_message.dissect = function(buffer, off
   end
 end
 
+-- ***********************************************************************
 -- Original Prior Day Trade Date And Time
+
 siac_cts_input_cta_v2_8_b.original_prior_day_trade_date_and_time = {}
 
 -- Size: Original Prior Day Trade Date And Time
@@ -3822,10 +4100,10 @@ siac_cts_input_cta_v2_8_b.original_prior_day_trade_date_and_time.dissect = funct
     if siac_cts_input_cta_v2_8_b.timestamp_format == 2 then field = omi_siac_cts_input_cta_v2_8_b.fields.original_prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
       -- Null: keeps the field's type, reads as its name
-      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Original Prior Day Trade Date And Time: Not Applicable")
     else
-      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     end
     local index = siac_cts_input_cta_v2_8_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
@@ -3836,7 +4114,9 @@ siac_cts_input_cta_v2_8_b.original_prior_day_trade_date_and_time.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Corrected Prior Day Trade Date And Time
+
 siac_cts_input_cta_v2_8_b.corrected_prior_day_trade_date_and_time = {}
 
 -- Size: Corrected Prior Day Trade Date And Time
@@ -3889,10 +4169,10 @@ siac_cts_input_cta_v2_8_b.corrected_prior_day_trade_date_and_time.dissect = func
     if siac_cts_input_cta_v2_8_b.timestamp_format == 2 then field = omi_siac_cts_input_cta_v2_8_b.fields.corrected_prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
       -- Null: keeps the field's type, reads as its name
-      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Corrected Prior Day Trade Date And Time: Not Applicable")
     else
-      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+      parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     end
     local index = siac_cts_input_cta_v2_8_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
@@ -3903,7 +4183,10 @@ siac_cts_input_cta_v2_8_b.corrected_prior_day_trade_date_and_time.dissect = func
   end
 end
 
--- Fractional Prior Day Trade Correction Message
+-- ***********************************************************************
+-- Fractional Prior Day Trade Correction Message: Used to correct a prior day transaction when
+-- either the original or corrected volume is a fractional value.
+
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_correction_message = {}
 
 -- Size: Fractional Prior Day Trade Correction Message
@@ -4001,12 +4284,12 @@ end
 siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.fractional_prior_day_trade_correction_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4015,7 +4298,10 @@ siac_cts_input_cta_v2_8_b.fractional_prior_day_trade_correction_message.dissect 
   end
 end
 
--- Prior Day Trade Correction Message
+-- ***********************************************************************
+-- Prior Day Trade Correction Message: Used to correct a transaction originally reported earlier
+-- than the current day.
+
 siac_cts_input_cta_v2_8_b.prior_day_trade_correction_message = {}
 
 -- Size: Prior Day Trade Correction Message
@@ -4113,12 +4399,12 @@ end
 siac_cts_input_cta_v2_8_b.prior_day_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.prior_day_trade_correction_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.prior_day_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.prior_day_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4127,7 +4413,10 @@ siac_cts_input_cta_v2_8_b.prior_day_trade_correction_message.dissect = function(
   end
 end
 
--- Crossing Session Message
+-- ***********************************************************************
+-- Crossing Session Message: Used to report the total volume and dollar value of trades transacted
+-- after the close of a Participant's regular session.
+
 siac_cts_input_cta_v2_8_b.crossing_session_message = {}
 
 -- Size: Crossing Session Message
@@ -4161,12 +4450,12 @@ end
 siac_cts_input_cta_v2_8_b.crossing_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.crossing_session_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.crossing_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.crossing_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4175,7 +4464,10 @@ siac_cts_input_cta_v2_8_b.crossing_session_message.dissect = function(buffer, of
   end
 end
 
--- Approximate Trades And Total Dollar Value Message
+-- ***********************************************************************
+-- Approximate Trades And Total Dollar Value Message: Allows a Participant to report the total
+-- trades and total dollar value of trades at their respective market centers.
+
 siac_cts_input_cta_v2_8_b.approximate_trades_and_total_dollar_value_message = {}
 
 -- Size: Approximate Trades And Total Dollar Value Message
@@ -4205,12 +4497,12 @@ end
 siac_cts_input_cta_v2_8_b.approximate_trades_and_total_dollar_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.approximate_trades_and_total_dollar_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.approximate_trades_and_total_dollar_value_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.approximate_trades_and_total_dollar_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.approximate_trades_and_total_dollar_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4219,7 +4511,9 @@ siac_cts_input_cta_v2_8_b.approximate_trades_and_total_dollar_value_message.diss
   end
 end
 
--- Bid And Offer Index Message
+-- ***********************************************************************
+-- Bid And Offer Index Message: Contains the Bid and Offer index values.
+
 siac_cts_input_cta_v2_8_b.bid_and_offer_index_message = {}
 
 -- Size: Bid And Offer Index Message
@@ -4253,12 +4547,12 @@ end
 siac_cts_input_cta_v2_8_b.bid_and_offer_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.bid_and_offer_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.bid_and_offer_index_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.bid_and_offer_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.bid_and_offer_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4267,7 +4561,9 @@ siac_cts_input_cta_v2_8_b.bid_and_offer_index_message.dissect = function(buffer,
   end
 end
 
--- Index Message
+-- ***********************************************************************
+-- Index Message: Contains the index and the index value.
+
 siac_cts_input_cta_v2_8_b.index_message = {}
 
 -- Size: Index Message
@@ -4297,12 +4593,12 @@ end
 siac_cts_input_cta_v2_8_b.index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.index_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4311,7 +4607,10 @@ siac_cts_input_cta_v2_8_b.index_message.dissect = function(buffer, offset, packe
   end
 end
 
--- Test Message
+-- ***********************************************************************
+-- Test Message: Generated by CTS or a Participant to exercise the line and verify transmission
+-- integrity. Transmitted as the only message in a block.
+
 siac_cts_input_cta_v2_8_b.test_message = {}
 
 -- Size: Test Message
@@ -4337,12 +4636,12 @@ end
 siac_cts_input_cta_v2_8_b.test_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.test_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.test_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.test_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.test_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4351,7 +4650,10 @@ siac_cts_input_cta_v2_8_b.test_message.dissect = function(buffer, offset, packet
   end
 end
 
--- End Of Day Message
+-- ***********************************************************************
+-- End Of Day Message: Sent by CTS to a Participant to indicate that the Participant should not
+-- transmit any further messages to CTS. Consists of the Message Header only.
+
 siac_cts_input_cta_v2_8_b.end_of_day_message = {}
 
 -- Display: End Of Day Message
@@ -4368,7 +4670,11 @@ siac_cts_input_cta_v2_8_b.end_of_day_message.dissect = function(buffer, offset, 
   return offset
 end
 
--- Line Integrity Message
+-- ***********************************************************************
+-- Line Integrity Message: Consists of the Message Header only. Bidirectional. Used for line
+-- keepalive; Block Sequence Number is not incremented for Participant-to-CTS Line Integrity
+-- messages.
+
 siac_cts_input_cta_v2_8_b.line_integrity_message = {}
 
 -- Display: Line Integrity Message
@@ -4385,7 +4691,11 @@ siac_cts_input_cta_v2_8_b.line_integrity_message.dissect = function(buffer, offs
   return offset
 end
 
--- Sequence Information And Message Count Response Message
+-- ***********************************************************************
+-- Sequence Information And Message Count Response Message: Generated by CTS to a Participant in
+-- response to a Sequence Information and Message Count Inquiry message. Transmitted in a separate
+-- block.
+
 siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_response_message = {}
 
 -- Size: Sequence Information And Message Count Response Message
@@ -4419,12 +4729,12 @@ end
 siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.sequence_information_and_message_count_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.sequence_information_and_message_count_response_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4433,7 +4743,11 @@ siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_response_messag
   end
 end
 
--- Sequence Information And Message Count Inquiry Message
+-- ***********************************************************************
+-- Sequence Information And Message Count Inquiry Message: Sent by Participants and the CTS
+-- processor to synchronize message sequence numbers. Consists of the Message Header only. Block
+-- Sequence Number must be set to Zero.
+
 siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_inquiry_message = {}
 
 -- Display: Sequence Information And Message Count Inquiry Message
@@ -4450,7 +4764,10 @@ siac_cts_input_cta_v2_8_b.sequence_information_and_message_count_inquiry_message
   return offset
 end
 
--- Start Of Day Message
+-- ***********************************************************************
+-- Start Of Day Message: Sent by CTS to a Participant to indicate CTS' readiness to accept data
+-- transmission. Consists of the Message Header only.
+
 siac_cts_input_cta_v2_8_b.start_of_day_message = {}
 
 -- Display: Start Of Day Message
@@ -4467,7 +4784,10 @@ siac_cts_input_cta_v2_8_b.start_of_day_message.dissect = function(buffer, offset
   return offset
 end
 
--- Warning Message
+-- ***********************************************************************
+-- Warning Message: Sent from CTS to a Participant in response to a Block Sequence Number Gap. The
+-- block will still be processed by CTS.
+
 siac_cts_input_cta_v2_8_b.warning_message = {}
 
 -- Size: Warning Message
@@ -4497,12 +4817,12 @@ end
 siac_cts_input_cta_v2_8_b.warning_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.warning_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.warning_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.warning_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.warning_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4511,7 +4831,10 @@ siac_cts_input_cta_v2_8_b.warning_message.dissect = function(buffer, offset, pac
   end
 end
 
--- Rejection Message
+-- ***********************************************************************
+-- Rejection Message: Used for all errors to notify a Participant that CTS has found an error in the
+-- Block Header, Message Header or Message body of a Participant Input message.
+
 siac_cts_input_cta_v2_8_b.rejection_message = {}
 
 -- Size: Rejection Message
@@ -4549,12 +4872,12 @@ end
 siac_cts_input_cta_v2_8_b.rejection_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.rejection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.rejection_message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.rejection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.rejection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4563,7 +4886,9 @@ siac_cts_input_cta_v2_8_b.rejection_message.dissect = function(buffer, offset, p
   end
 end
 
--- Message Payload
+-- ***********************************************************************
+-- Message Payload: Branch
+
 siac_cts_input_cta_v2_8_b.message_payload = {}
 
 -- Dissect: Message Payload
@@ -4680,7 +5005,9 @@ siac_cts_input_cta_v2_8_b.message_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Timestamp 1
+-- ***********************************************************************
+-- Timestamp 1: Participant-provided timestamp
+
 siac_cts_input_cta_v2_8_b.timestamp_1 = {}
 
 -- Size: Timestamp 1
@@ -4731,7 +5058,7 @@ siac_cts_input_cta_v2_8_b.timestamp_1.dissect = function(buffer, offset, packet,
     -- The preference picks the field declared in its time base
     local field = omi_siac_cts_input_cta_v2_8_b.fields.timestamp_1_utc
     if siac_cts_input_cta_v2_8_b.timestamp_format == 2 then field = omi_siac_cts_input_cta_v2_8_b.fields.timestamp_1 end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = siac_cts_input_cta_v2_8_b.timestamp_1.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4741,7 +5068,9 @@ siac_cts_input_cta_v2_8_b.timestamp_1.dissect = function(buffer, offset, packet,
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Cta participant input message header (26 bytes)
+
 siac_cts_input_cta_v2_8_b.message_header = {}
 
 -- Size: Message Header
@@ -4799,12 +5128,12 @@ end
 siac_cts_input_cta_v2_8_b.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_header, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4813,7 +5142,9 @@ siac_cts_input_cta_v2_8_b.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Cta participant input message
+
 siac_cts_input_cta_v2_8_b.message = {}
 
 -- Calculate size of: Message
@@ -4840,8 +5171,8 @@ siac_cts_input_cta_v2_8_b.message.fields = function(buffer, offset, packet, pare
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 8 fields
@@ -4860,12 +5191,12 @@ end
 siac_cts_input_cta_v2_8_b.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.message, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4874,7 +5205,9 @@ siac_cts_input_cta_v2_8_b.message.dissect = function(buffer, offset, packet, par
   end
 end
 
--- Block Header
+-- ***********************************************************************
+-- Block Header: Cta participant input block header
+
 siac_cts_input_cta_v2_8_b.block_header = {}
 
 -- Size: Block Header
@@ -4916,12 +5249,12 @@ end
 siac_cts_input_cta_v2_8_b.block_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cts_input_cta_v2_8_b.fields.block_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cts_input_cta_v2_8_b.fields.block_header, buffer(offset, 0))
     local index = siac_cts_input_cta_v2_8_b.block_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cts_input_cta_v2_8_b.block_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4930,7 +5263,9 @@ siac_cts_input_cta_v2_8_b.block_header.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Cta Tcp Participant Input Block
+
 siac_cts_input_cta_v2_8_b.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5012,9 +5347,9 @@ function omi_siac_cts_input_cta_v2_8_b.dissector(buffer, packet, parent)
       return length
     end
 
-    local protocol = parent:add(omi_siac_cts_input_cta_v2_8_b, buffer(index, size), omi_siac_cts_input_cta_v2_8_b.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_siac_cts_input_cta_v2_8_b, buffer(index, size), omi_siac_cts_input_cta_v2_8_b.description, "("..size.." Bytes)")
     siac_cts_input_cta_v2_8_b.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

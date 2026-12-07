@@ -142,6 +142,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -180,7 +194,9 @@ end
 -- Imperative IntelligentCross Snapshot Aspen 1.08 Fields
 -----------------------------------------------------------------------
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: Code identifying the TCPOut message sent by the client
+
 imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type = {}
 
 -- Size: Client Message Type
@@ -206,12 +222,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type.dissect = f
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Event
+-- ***********************************************************************
+-- Event: Event Values
+
 imperative_intelligentcross_snapshot_aspen_v1_08.event = {}
 
 -- Size: Event
@@ -240,12 +258,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.event.dissect = function(buffer
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.event.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.event, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.event, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Market Issued Unique Execution ID
+
 imperative_intelligentcross_snapshot_aspen_v1_08.execution_id = {}
 
 -- Size: Execution Id
@@ -266,12 +286,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.execution_id.dissect = function
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.execution_id.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.execution_id, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Identifier
+-- ***********************************************************************
+-- Feed Identifier: Unique code for feed
+
 imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier = {}
 
 -- Size: Feed Identifier
@@ -292,12 +314,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier.dissect = funct
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.feed_identifier, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.feed_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Info
+-- ***********************************************************************
+-- Info: optional text
+
 imperative_intelligentcross_snapshot_aspen_v1_08.info = {}
 
 -- Size: Info
@@ -315,12 +339,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.info.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.info.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.info, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.info, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message, this field included
+
 imperative_intelligentcross_snapshot_aspen_v1_08.length = {}
 
 -- Size: Length
@@ -341,12 +367,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.length.dissect = function(buffe
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.length.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.length, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Market
+-- ***********************************************************************
+-- Listing Market: Code identifying the primary listing market
+
 imperative_intelligentcross_snapshot_aspen_v1_08.listing_market = {}
 
 -- Size: Listing Market
@@ -379,12 +407,16 @@ imperative_intelligentcross_snapshot_aspen_v1_08.listing_market.dissect = functi
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.listing_market.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.listing_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.listing_market, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.listing_market, range, value, display)
 
   return offset + length, value
 end
 
--- Login Sequence
+-- ***********************************************************************
+-- Login Sequence: Requested starting sequence, or with Successful Login the sequence number of the
+-- next Binary Data message, in ASCII; 0 starts at the latest message and a snapshot connection must
+-- specify 1
+
 imperative_intelligentcross_snapshot_aspen_v1_08.login_sequence = {}
 
 -- Size: Login Sequence
@@ -404,25 +436,27 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_sequence.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, "Login Sequence: No Value")
+    tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, "Login Sequence: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, "Login Sequence: Not Applicable")
+    local item = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, "Login Sequence: Not Applicable")
     item:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Login Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.login_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Market Day Identifier
+-- ***********************************************************************
+-- Market Day Identifier: Unique identifier for trading day
+
 imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier = {}
 
 -- Size: Market Day Identifier
@@ -442,25 +476,27 @@ imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
+    local item = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
     item:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying the IQX message the Binary Data message carries
+
 imperative_intelligentcross_snapshot_aspen_v1_08.message_type = {}
 
 -- Size: Message Type
@@ -493,12 +529,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.message_type.dissect = function
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.message_type.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.message_type, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Market Issued Unique Order ID
+
 imperative_intelligentcross_snapshot_aspen_v1_08.order_id = {}
 
 -- Size: Order Id
@@ -519,12 +557,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_id.dissect = function(buf
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.order_id.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_id, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pass
+-- ***********************************************************************
+-- Pass: Password
+
 imperative_intelligentcross_snapshot_aspen_v1_08.pass = {}
 
 -- Size: Pass
@@ -542,12 +582,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.pass.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.pass.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.pass, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.pass, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price -6 implied decimals
+
 imperative_intelligentcross_snapshot_aspen_v1_08.price = {}
 
 -- Size: Price
@@ -574,12 +616,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.price.dissect = function(buffer
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.price.translate(raw)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.price, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Reject Reason
+
 imperative_intelligentcross_snapshot_aspen_v1_08.reason_code = {}
 
 -- Size: Reason Code
@@ -606,12 +650,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reason_code.dissect = function(
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.reason_code.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reason_code, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -632,12 +678,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1.dissect = function(b
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use
+
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -655,12 +703,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_2.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -678,12 +728,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_4.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_4, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.reserved_4, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: size of one round lot
+
 imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -704,12 +756,15 @@ imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size.dissect = functi
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence number of the IQX multicast output feed corresponding to the last message
+-- sent, the previous message to this one, where this snapshot ends
+
 imperative_intelligentcross_snapshot_aspen_v1_08.sequence = {}
 
 -- Size: Sequence
@@ -730,12 +785,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.sequence.dissect = function(buf
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.sequence.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.sequence, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Server Message Type
+-- ***********************************************************************
+-- Server Message Type: Code identifying the TCPOut message sent by the server
+
 imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type = {}
 
 -- Size: Server Message Type
@@ -763,12 +820,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type.dissect = f
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.server_message_type, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.server_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: Qty
+
 imperative_intelligentcross_snapshot_aspen_v1_08.shares = {}
 
 -- Size: Shares
@@ -789,12 +848,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.shares.dissect = function(buffe
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.shares.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.shares, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Canceled
+-- ***********************************************************************
+-- Shares Canceled: Number of shares cancelled
+
 imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled = {}
 
 -- Size: Shares Canceled
@@ -815,12 +876,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled.dissect = funct
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.shares_canceled, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.shares_canceled, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: 'B'/'S'
+
 imperative_intelligentcross_snapshot_aspen_v1_08.side = {}
 
 -- Size: Side
@@ -846,12 +909,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.side.dissect = function(buffer,
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.side.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.side, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State
+-- ***********************************************************************
+-- State: State Values
+
 imperative_intelligentcross_snapshot_aspen_v1_08.state = {}
 
 -- Size: State
@@ -879,12 +944,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.state.dissect = function(buffer
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.state.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.state, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.state, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Stock Symbol
+
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol = {}
 
 -- Size: Symbol
@@ -902,12 +969,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Symbol Index
+
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id = {}
 
 -- Size: Symbol Id
@@ -928,12 +997,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id.dissect = function(bu
   local value = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id.parse(range)
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds Since Epoch (UTC)
+
 imperative_intelligentcross_snapshot_aspen_v1_08.timestamp = {}
 
 -- Size: Timestamp
@@ -954,12 +1025,14 @@ imperative_intelligentcross_snapshot_aspen_v1_08.timestamp.dissect = function(bu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- User
+-- ***********************************************************************
+-- User: Username
+
 imperative_intelligentcross_snapshot_aspen_v1_08.user = {}
 
 -- Size: User
@@ -977,7 +1050,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.user.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = imperative_intelligentcross_snapshot_aspen_v1_08.user.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.user, range, value, display)
+  tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.user, range, value, display)
 
   return offset + length, value
 end
@@ -987,7 +1060,9 @@ end
 -- Dissect Imperative IntelligentCross Snapshot Aspen 1.08
 -----------------------------------------------------------------------
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent when a visible order is executed
+
 imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -1037,12 +1112,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_executed_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1051,7 +1126,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message.dissect 
   end
 end
 
--- Order Updated Message
+-- ***********************************************************************
+-- Order Updated Message: Order Updated
+
 imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message = {}
 
 -- Size: Order Updated Message
@@ -1093,12 +1170,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_updated_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_updated_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1107,7 +1184,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message.dissect =
   end
 end
 
--- Order Cancel All Message
+-- ***********************************************************************
+-- Order Cancel All Message: Order Cancel All
+
 imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message = {}
 
 -- Size: Order Cancel All Message
@@ -1141,12 +1220,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_cancel_all_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_cancel_all_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1155,7 +1234,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message.dissec
   end
 end
 
--- Order Partial Cancel Message
+-- ***********************************************************************
+-- Order Partial Cancel Message: Order Partial Cancel
+
 imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message = {}
 
 -- Size: Order Partial Cancel Message
@@ -1193,12 +1274,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_partial_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_partial_cancel_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1207,7 +1288,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message.di
   end
 end
 
--- New Order Add Message
+-- ***********************************************************************
+-- New Order Add Message: New Order Add
+
 imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message = {}
 
 -- Size: New Order Add Message
@@ -1261,12 +1344,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.new_order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.new_order_add_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1275,7 +1358,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message.dissect =
   end
 end
 
--- Symbol State Message
+-- ***********************************************************************
+-- Symbol State Message: Symbol State
+
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message = {}
 
 -- Size: Symbol State Message
@@ -1321,12 +1406,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_state_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1335,7 +1420,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message.dissect = 
   end
 end
 
--- Symbol Information Message
+-- ***********************************************************************
+-- Symbol Information Message: Symbol Information
+
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message = {}
 
 -- Size: Symbol Information Message
@@ -1381,12 +1468,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_information_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1395,7 +1482,10 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message.diss
   end
 end
 
--- Market Event Message
+-- ***********************************************************************
+-- Market Event Message: This message appears on all quote channels and indicates the beginning of a
+-- spin message cycle
+
 imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message = {}
 
 -- Size: Market Event Message
@@ -1429,12 +1519,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_event_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1443,7 +1533,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message.dissect = 
   end
 end
 
--- End Of Snapshot Message
+-- ***********************************************************************
+-- End Of Snapshot Message: Sent once the snapshot has completed
+
 imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message = {}
 
 -- Size: End Of Snapshot Message
@@ -1469,12 +1561,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.end_of_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.end_of_snapshot_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1483,7 +1575,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message.dissect
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 imperative_intelligentcross_snapshot_aspen_v1_08.payload = {}
 
 -- Dispatch: Payload
@@ -1509,7 +1603,10 @@ imperative_intelligentcross_snapshot_aspen_v1_08.payload.dissect = function(buff
   return offset
 end
 
--- Binary Data Message
+-- ***********************************************************************
+-- Binary Data Message: Carries one IQX feed message, or the End of Snapshot message, after its
+-- three byte header
+
 imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message = {}
 
 -- Calculate size of: Binary Data Message
@@ -1548,12 +1645,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.binary_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.binary_data_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1562,7 +1659,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message.dissect = f
   end
 end
 
--- Login Reject Message
+-- ***********************************************************************
+-- Login Reject Message: Sent by the server when the login is rejected
+
 imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message = {}
 
 -- Size: Login Reject Message
@@ -1588,12 +1687,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_reject_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1602,7 +1701,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message.dissect = 
   end
 end
 
--- Successful Login Message
+-- ***********************************************************************
+-- Successful Login Message: Sent by the server when the login succeeds
+
 imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message = {}
 
 -- Size: Successful Login Message
@@ -1636,12 +1737,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.successful_login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.successful_login_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1650,7 +1751,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message.dissec
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 imperative_intelligentcross_snapshot_aspen_v1_08.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -1670,7 +1773,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_payload.dissect = functi
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Header of a TCPOut message sent by the server
+
 imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -1700,12 +1805,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.server_packet_header, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1714,7 +1819,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.dissect = 
   end
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: TCPOut message sent by the server
+
 imperative_intelligentcross_snapshot_aspen_v1_08.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1738,7 +1845,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_packet.dissect = functio
   return index
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The client must login to the server before it will receive data
+
 imperative_intelligentcross_snapshot_aspen_v1_08.login_message = {}
 
 -- Size: Login Message
@@ -1780,12 +1889,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.login_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_message, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1794,7 +1903,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_message.dissect = functio
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 imperative_intelligentcross_snapshot_aspen_v1_08.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -1812,7 +1923,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_payload.dissect = functi
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Header of a TCPOut message sent by the client
+
 imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -1842,12 +1955,12 @@ end
 imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.client_packet_header, buffer(offset, 0))
     local index = imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1856,7 +1969,9 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.dissect = 
   end
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: TCPOut message sent by the client
+
 imperative_intelligentcross_snapshot_aspen_v1_08.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2008,9 +2123,9 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
         return length
       end
 
-      local protocol = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
       imperative_intelligentcross_snapshot_aspen_v1_08.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -2045,9 +2160,9 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
       return length
     end
 
-    local protocol = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
     imperative_intelligentcross_snapshot_aspen_v1_08.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

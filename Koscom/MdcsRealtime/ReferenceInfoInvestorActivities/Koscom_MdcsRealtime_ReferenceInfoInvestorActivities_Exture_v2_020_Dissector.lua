@@ -170,6 +170,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -255,7 +269,11 @@ end
 -- Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- A Designated Number For An Issue
+-- ***********************************************************************
+-- A Designated Number For An Issue: A designated number for each issue on a daily basis -
+-- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
+-- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.a_designated_number_for_an_issue = {}
 
 -- Size: A Designated Number For An Issue
@@ -275,25 +293,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.a_designated_n
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "A Designated Number For An Issue is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.a_designated_number_for_an_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Ask Trading Value
+-- ***********************************************************************
+-- Accumulated Ask Trading Value: Accumulated Ask Trading Value.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_value = {}
 
 -- Size: Accumulated Ask Trading Value
@@ -326,19 +346,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_as
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_value, range, value, "Accumulated Ask Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_value, range, value, "Accumulated Ask Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Ask Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Ask Trading Volume
+-- ***********************************************************************
+-- Accumulated Ask Trading Volume: Accumulated Ask Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_volume = {}
 
 -- Size: Accumulated Ask Trading Volume
@@ -358,25 +380,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_as
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Ask Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Bid Trading Value
+-- ***********************************************************************
+-- Accumulated Bid Trading Value: Accumulated Bid Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_value = {}
 
 -- Size: Accumulated Bid Trading Value
@@ -409,19 +433,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_value, range, value, "Accumulated Bid Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_value, range, value, "Accumulated Bid Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Bid Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Bid Trading Volume
+-- ***********************************************************************
+-- Accumulated Bid Trading Volume: Accumulated Bid Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_volume = {}
 
 -- Size: Accumulated Bid Trading Volume
@@ -441,25 +467,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Bid Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Cash
+-- ***********************************************************************
+-- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_cash = {}
 
 -- Size: Accumulated Cash
@@ -492,19 +520,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ca
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Value
+-- ***********************************************************************
+-- Accumulated Trading Value: Accumulated trading value of the index constituents (12 ASCII digits).
+-- Unit: Million KRW.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_trading_value = {}
 
 -- Size: Accumulated Trading Value
@@ -524,25 +555,28 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_tr
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Volume
+-- ***********************************************************************
+-- Accumulated Trading Volume: Accumulated trading volume of the index constituents (12 ASCII
+-- digits). Unit: 1,000 shares.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_trading_volume = {}
 
 -- Size: Accumulated Trading Volume
@@ -562,25 +596,29 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_tr
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Treasury Stock Declaration Id
+-- ***********************************************************************
+-- Ask Treasury Stock Declaration Id: Ask_Treasury Stock Declaration ID 0: N/A N: Treasury
+-- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
+-- sequence number).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.ask_treasury_stock_declaration_id = {}
 
 -- Size: Ask Treasury Stock Declaration Id
@@ -598,12 +636,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.ask_treasury_s
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.ask_treasury_stock_declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.ask_treasury_stock_declaration_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.ask_treasury_stock_declaration_id, range, value, display)
 
   return offset + length, value
 end
 
--- Average Convexity
+-- ***********************************************************************
+-- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_convexity = {}
 
 -- Size: Average Convexity
@@ -636,19 +677,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_convex
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Average Coupon Price
+-- ***********************************************************************
+-- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_coupon_price = {}
 
 -- Size: Average Coupon Price
@@ -681,19 +724,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_coupon
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Coupon Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_coupon_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_coupon_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_coupon_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Current Yield
+-- ***********************************************************************
+-- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_current_yield = {}
 
 -- Size: Average Current Yield
@@ -726,19 +771,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_curren
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Current Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_current_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_current_yield, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_current_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Average Duration
+-- ***********************************************************************
+-- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_duration = {}
 
 -- Size: Average Duration
@@ -771,19 +819,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_durati
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Average Forward Ytm
+-- ***********************************************************************
+-- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_forward_ytm = {}
 
 -- Size: Average Forward Ytm
@@ -816,19 +867,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_forwar
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_forward_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_forward_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_forward_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Average Remaining Maturity Price
+-- ***********************************************************************
+-- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
+-- decimal places). Unit: year.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_remaining_maturity_price = {}
 
 -- Size: Average Remaining Maturity Price
@@ -861,19 +915,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_remain
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Remaining Maturity Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_remaining_maturity_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread
+-- ***********************************************************************
+-- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread = {}
 
 -- Size: Average Spread
@@ -906,19 +962,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Spread is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread Sign
+-- ***********************************************************************
+-- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread_sign = {}
 
 -- Size: Average Spread Sign
@@ -949,12 +1007,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread_sign.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread_sign, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_spread_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Average Yld
+-- ***********************************************************************
+-- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_yld = {}
 
 -- Size: Average Yld
@@ -987,19 +1048,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_yld.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Yld is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_yld.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_yld, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_yld, range, value, display)
 
   return offset + length, value
 end
 
--- Average Ytm
+-- ***********************************************************************
+-- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
+-- percent.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_ytm = {}
 
 -- Size: Average Ytm
@@ -1032,19 +1096,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_ytm.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.average_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Base Date
+-- ***********************************************************************
+-- Base Date: Base date for the index calculation in YYYYMMDD format.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_date = {}
 
 -- Size: Base Date
@@ -1066,12 +1132,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_date.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.base_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.base_date, range, value, display)
 
   return offset + length, value
 end
 
--- Base Time
+-- ***********************************************************************
+-- Base Time: Base time for the index calculation in HHMMSS format.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time = {}
 
 -- Size: Base Time
@@ -1096,12 +1164,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time.diss
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.base_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.base_time, range, value, display)
 
   return offset + length, value
 end
 
--- Basis Price
+-- ***********************************************************************
+-- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.basis_price = {}
 
 -- Size: Basis Price
@@ -1134,19 +1204,23 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.basis_price.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Treasury Stock Declaration Id
+-- ***********************************************************************
+-- Bid Treasury Stock Declaration Id: Bid_Treasury Stock Declaration ID 0: N/A N: Treasury
+-- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
+-- sequence number).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bid_treasury_stock_declaration_id = {}
 
 -- Size: Bid Treasury Stock Declaration Id
@@ -1164,12 +1238,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bid_treasury_s
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bid_treasury_stock_declaration_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bid_treasury_stock_declaration_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bid_treasury_stock_declaration_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Index Id
+-- ***********************************************************************
+-- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_id = {}
 
 -- Size: Bond Index Id
@@ -1187,12 +1263,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_id.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: Business date for the index calculation in YYYYMMDD format.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.business_date = {}
 
 -- Size: Business Date
@@ -1214,12 +1292,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.business_date.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.business_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Buy In Type Code
+-- ***********************************************************************
+-- Buy In Type Code: Buy-in Type Code 1: Regular Buy-in 2: Same day Buy-in.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_code = {}
 
 -- Size: Buy In Type Code
@@ -1240,12 +1320,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_co
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_code.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Buy In Volume
+-- ***********************************************************************
+-- Buy In Volume: Buy-in Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_volume = {}
 
 -- Size: Buy In Volume
@@ -1265,25 +1347,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_volume.
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, "Buy In Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Buy In Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.buy_in_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Date
+-- ***********************************************************************
+-- Calculating Date: Calculation date in YYYYMMDD format.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_date = {}
 
 -- Size: Calculating Date
@@ -1305,12 +1389,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_da
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculating_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculating_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Time
+-- ***********************************************************************
+-- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_time = {}
 
 -- Size: Calculating Time
@@ -1332,12 +1418,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_ti
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculating_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculating_time, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Time
+-- ***********************************************************************
+-- Calculation Time: Calculation Time (HHMMSS).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_time = {}
 
 -- Size: Calculation Time
@@ -1362,12 +1450,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_ti
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculation_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.calculation_time, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re Investment Index Weight
+-- ***********************************************************************
+-- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_re_investment_index_weight = {}
 
 -- Size: Call Re Investment Index Weight
@@ -1400,19 +1491,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_re_invest
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Call Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Krx
+-- ***********************************************************************
+-- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestment_index_krx = {}
 
 -- Size: Call Re-Investment Index Krx
@@ -1445,19 +1539,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestm
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Ktb
+-- ***********************************************************************
+-- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestment_index_ktb = {}
 
 -- Size: Call Re-Investment Index Ktb
@@ -1490,19 +1587,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestm
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Inflow
+-- ***********************************************************************
+-- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
+-- places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.cash_inflow = {}
 
 -- Size: Cash Inflow
@@ -1535,19 +1635,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.cash_inflow.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Cash Inflow is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.cash_inflow.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.cash_inflow, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.cash_inflow, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price
+-- ***********************************************************************
+-- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price = {}
 
 -- Size: Clean Price
@@ -1580,19 +1682,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Clean Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Krx
+-- ***********************************************************************
+-- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_krx = {}
 
 -- Size: Clean Price Index Krx
@@ -1625,19 +1729,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Clean Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Ktb
+-- ***********************************************************************
+-- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_ktb = {}
 
 -- Size: Clean Price Index Ktb
@@ -1670,19 +1776,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Clean Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Weight
+-- ***********************************************************************
+-- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_weight = {}
 
 -- Size: Clean Price Index Weight
@@ -1715,19 +1824,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Clean Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.clean_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Convexity
+-- ***********************************************************************
+-- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.convexity = {}
 
 -- Size: Convexity
@@ -1760,19 +1871,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.convexity.diss
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Covered Short Selling Trading Value: Covered Short Selling_Trading Value.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_value = {}
 
 -- Size: Covered Short Selling Trading Value
@@ -1805,19 +1918,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_value, range, value, "Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_value, range, value, "Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Covered Short Selling Trading Volume: Covered Short Selling_Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_volume = {}
 
 -- Size: Covered Short Selling Trading Volume
@@ -1837,25 +1952,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code
+-- ***********************************************************************
+-- Currency Code: ISO 4217 currency code of the index value.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.currency_code = {}
 
 -- Size: Currency Code
@@ -1884,12 +2001,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.currency_code.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.currency_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.currency_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.currency_code, range, value, display)
 
   return offset + length, value
 end
 
--- Current Time
+-- ***********************************************************************
+-- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time = {}
 
 -- Size: Current Time
@@ -1921,12 +2040,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time.d
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.current_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.current_time, range, value, display)
 
   return offset + length, value
 end
 
--- Duration
+-- ***********************************************************************
+-- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.duration = {}
 
 -- Size: Duration
@@ -1959,19 +2080,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.duration.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.duration, range, value, display)
 
   return offset + length, value
 end
 
--- End Keyword
+-- ***********************************************************************
+-- End Keyword: End of text sentinel (0xFF).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword = {}
 
 -- Size: End Keyword
@@ -1996,12 +2119,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword.di
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.end_keyword, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.end_keyword, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 3
+-- ***********************************************************************
+-- Filler 3: Reserved filler. ASCII spaces.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3 = {}
 
 -- Size: Filler 3
@@ -2022,12 +2147,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3.disse
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.filler_3, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.filler_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 4
+-- ***********************************************************************
+-- Filler 4: Reserved filler. Always 4 ASCII space characters.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4 = {}
 
 -- Size: Filler 4
@@ -2048,12 +2175,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4.disse
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.filler_4, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Futures Basis Price
+-- ***********************************************************************
+-- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.futures_basis_price = {}
 
 -- Size: Futures Basis Price
@@ -2086,19 +2215,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.futures_basis_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.futures_basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.futures_basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.futures_basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Group Code
+-- ***********************************************************************
+-- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
+-- specific group.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.group_code = {}
 
 -- Size: Group Code
@@ -2116,12 +2248,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.group_code.dis
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.group_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index
+-- ***********************************************************************
+-- Index: Current index value (9 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index = {}
 
 -- Size: Index
@@ -2154,19 +2288,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Against The Previous Day
+-- ***********************************************************************
+-- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
+-- ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_against_the_previous_day = {}
 
 -- Size: Index Change Against The Previous Day
@@ -2199,19 +2336,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_a
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Index Change Against The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Sign Against The Previous Day
+-- ***********************************************************************
+-- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
+-- '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_sign_against_the_previous_day = {}
 
 -- Size: Index Change Sign Against The Previous Day
@@ -2242,12 +2382,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_s
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_sign_against_the_previous_day.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Constituent
+-- ***********************************************************************
+-- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
+-- are included in the ETF but not in the Index; '1' securities are included in the Index.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_constituent = {}
 
 -- Size: Index Constituent
@@ -2273,12 +2416,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_constitu
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_constituent.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_constituent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_constituent, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_constituent, range, value, display)
 
   return offset + length, value
 end
 
--- Index Id
+-- ***********************************************************************
+-- Index Id: Index ID comprising of 6 digits.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_id = {}
 
 -- Size: Index Id
@@ -2296,12 +2441,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_id.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Capitalization
+-- ***********************************************************************
+-- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
+-- digits). Unit: KRW.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_market_capitalization = {}
 
 -- Size: Index Market Capitalization
@@ -2321,25 +2469,28 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_market_c
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Index Market Capitalization is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_market_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_market_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Index Number Of Securities
+-- ***********************************************************************
+-- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
+-- digits).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_number_of_securities = {}
 
 -- Size: Index Number Of Securities
@@ -2359,25 +2510,29 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_number_o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Index Number Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_number_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.index_number_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Investor Code
+-- ***********************************************************************
+-- Investor Code: Investor Code 1000: Financial Investors 2000: Insurance Company 3000: Asset
+-- Management Company and Investment Trust Company 3100: Private Equity Fund 4000: Banks 5000: Other
+-- Financial Institutions 600.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.investor_code = {}
 
 -- Size: Investor Code
@@ -2395,12 +2550,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.investor_code.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.investor_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.investor_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.investor_code, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN Code.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.isin_code = {}
 
 -- Size: Isin Code
@@ -2418,12 +2575,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.isin_code.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.isin_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount
+-- ***********************************************************************
+-- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount = {}
 
 -- Size: Issued Amount
@@ -2443,25 +2602,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount.
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Issued Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount Weight
+-- ***********************************************************************
+-- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount_weight = {}
 
 -- Size: Issued Amount Weight
@@ -2494,19 +2655,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Issued Amount Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.issued_amount_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization Weight
+-- ***********************************************************************
+-- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_capitalization_weight = {}
 
 -- Size: Market Capitalization Weight
@@ -2539,19 +2703,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_capital
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Market Capitalization Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_capitalization_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_capitalization_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_capitalization_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Krx
+-- ***********************************************************************
+-- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_krx = {}
 
 -- Size: Market Price Index Krx
@@ -2584,19 +2750,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Market Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Ktb
+-- ***********************************************************************
+-- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_ktb = {}
 
 -- Size: Market Price Index Ktb
@@ -2629,19 +2797,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Market Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Weight
+-- ***********************************************************************
+-- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_weight = {}
 
 -- Size: Market Price Index Weight
@@ -2674,19 +2845,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Market Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.market_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Code
+-- ***********************************************************************
+-- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
+-- the specific maturity bucket.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.maturity_code = {}
 
 -- Size: Maturity Code
@@ -2704,12 +2878,16 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.maturity_code.
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.maturity_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.maturity_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.maturity_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
+-- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
+-- number is given by Information Ca.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -2737,12 +2915,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequen
     display = "Message Sequence Number: No Value"
   end
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reinvest Call Cash
+-- ***********************************************************************
+-- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.reinvest_call_cash = {}
 
 -- Size: Reinvest Call Cash
@@ -2775,19 +2956,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.reinvest_call_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Reinvest Call Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.reinvest_call_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.reinvest_call_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.reinvest_call_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Security Group Id
+-- ***********************************************************************
+-- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
+-- etc.).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.security_group_id = {}
 
 -- Size: Security Group Id
@@ -2805,12 +2989,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.security_group
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.security_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.security_group_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.security_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: A Session is a subordinate concept of a Board and each session follows different
+-- trading methods and rules.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.session_id = {}
 
 -- Size: Session Id
@@ -2828,12 +3015,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.session_id.dis
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.session_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index
+-- ***********************************************************************
+-- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings_index = {}
 
 -- Size: Total Earnings Index
@@ -2866,19 +3055,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Total Earnings Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index Weight
+-- ***********************************************************************
+-- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings_index_weight = {}
 
 -- Size: Total Earnings Index Weight
@@ -2911,19 +3103,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Total Earnings Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Total Profit Index
+-- ***********************************************************************
+-- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_profit_index = {}
 
 -- Size: Total Profit Index
@@ -2956,19 +3150,25 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_profit_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_profit_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_profit_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.total_profit_index, range, value, display)
 
   return offset + length, value
 end
 
--- Tr Code
+-- ***********************************************************************
+-- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
+-- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
+-- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
+-- (market/product variant, typically 2-digit information code plus 1-character market code, e.g.
+-- "01S" = Equities/KOSPI, "01F" = Derivatives, "000" = All Market).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.tr_code = {}
 
 -- Size: Tr Code
@@ -3027,12 +3227,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.tr_code.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.tr_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.tr_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.tr_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Price
+-- ***********************************************************************
+-- Trading Price: The price at which a security is currently selling in the market.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_price = {}
 
 -- Size: Trading Price
@@ -3058,19 +3260,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_price.
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume
+-- ***********************************************************************
+-- Trading Volume: Trading volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_volume = {}
 
 -- Size: Trading Volume
@@ -3090,25 +3294,27 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_volume
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Transmission Date
+-- ***********************************************************************
+-- Transmission Date: Transmission Date.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_date = {}
 
 -- Size: Transmission Date
@@ -3126,12 +3332,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_d
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.transmission_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.transmission_date, range, value, display)
 
   return offset + length, value
 end
 
--- Transmission Time
+-- ***********************************************************************
+-- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_time = {}
 
 -- Size: Transmission Time
@@ -3156,12 +3364,15 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_t
   local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.transmission_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.transmission_time, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Applied Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Uptick Rule Applied Covered Short Selling Trading Value: Uptick Rule Applied Covered Short
+-- Selling Trading Value.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_value = {}
 
 -- Size: Uptick Rule Applied Covered Short Selling Trading Value
@@ -3194,19 +3405,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_ap
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, "Uptick Rule Applied Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, "Uptick Rule Applied Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Uptick Rule Applied Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Applied Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Uptick Rule Applied Covered Short Selling Trading Volume: Uptick Rule Applied Covered Short
+-- Selling Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_volume = {}
 
 -- Size: Uptick Rule Applied Covered Short Selling Trading Volume
@@ -3226,25 +3440,28 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_ap
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Uptick Rule Applied Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_applied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Unapplied Covered Short Selling Trading Value
+-- ***********************************************************************
+-- Uptick Rule Unapplied Covered Short Selling Trading Value: Uptick Rule Unapplied Covered Short
+-- Selling Trading Value.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_value = {}
 
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Value
@@ -3277,19 +3494,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_un
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Uptick Rule Unapplied Covered Short Selling Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Uptick Rule Unapplied Covered Short Selling Trading Volume
+-- ***********************************************************************
+-- Uptick Rule Unapplied Covered Short Selling Trading Volume: Uptick Rule Unapplied Covered Short
+-- Selling Trading Volume.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_volume = {}
 
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Volume
@@ -3309,25 +3529,28 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_un
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Uptick Rule Unapplied Covered Short Selling Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_unapplied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Call Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Call Re Investment Index Value For Integrity Index Weight
@@ -3360,19 +3583,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_call
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Weight Of Call Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Clean Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
+-- index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Clean Index Value For Integrity Index Weight
@@ -3405,19 +3631,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_clea
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Weight Of Clean Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Sum Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
+-- value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Sum Index Value For Integrity Index Weight
@@ -3450,19 +3679,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_sum_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Weight Of Sum Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Zero Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Zero Re Investment Index Value For Integrity Index Weight
@@ -3495,19 +3727,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_zero
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Weight Of Zero Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re Investment Index Weight
+-- ***********************************************************************
+-- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_re_investment_index_weight = {}
 
 -- Size: Zero Re Investment Index Weight
@@ -3540,19 +3775,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_re_invest
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Zero Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Krx
+-- ***********************************************************************
+-- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestment_index_krx = {}
 
 -- Size: Zero Re-Investment Index Krx
@@ -3585,19 +3823,22 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestm
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Ktb
+-- ***********************************************************************
+-- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestment_index_ktb = {}
 
 -- Size: Zero Re-Investment Index Ktb
@@ -3630,14 +3871,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestm
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
@@ -3647,7 +3888,9 @@ end
 -- Dissect Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.020
 -----------------------------------------------------------------------
 
--- Securities Buy In Volume Message
+-- ***********************************************************************
+-- Securities Buy In Volume Message: Buy-in Volume reference.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy_in_volume_message = {}
 
 -- Size: Securities Buy In Volume Message
@@ -3697,12 +3940,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy_in_volume_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_buy_in_volume_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_buy_in_volume_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy_in_volume_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy_in_volume_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3711,7 +3954,10 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy
   end
 end
 
--- Securities Treasury Stocks Traded Message
+-- ***********************************************************************
+-- Securities Treasury Stocks Traded Message: Treasury Stocks Traded Information. Real-time
+-- treasury-stock trade dissemination per issue.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_treasury_stocks_traded_message = {}
 
 -- Size: Securities Treasury Stocks Traded Message
@@ -3765,12 +4011,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_treasury_stocks_traded_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_treasury_stocks_traded_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_treasury_stocks_traded_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_treasury_stocks_traded_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_treasury_stocks_traded_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3779,7 +4025,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_tre
   end
 end
 
--- Securities Short Selling Message
+-- ***********************************************************************
+-- Securities Short Selling Message: Short Selling activity per issue.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_short_selling_message = {}
 
 -- Size: Securities Short Selling Message
@@ -3833,12 +4081,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_short_selling_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_short_selling_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_short_selling_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_short_selling_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_short_selling_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3847,7 +4095,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_sho
   end
 end
 
--- Securities Investor Activities Per Commodities Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Commodities Message: Investor Activities per Commodities.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_commodities_message = {}
 
 -- Size: Securities Investor Activities Per Commodities Message
@@ -3897,12 +4147,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_commodities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_commodities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_commodities_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_commodities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_commodities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3911,7 +4161,10 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- Securities Investor Activities Per Issue Eod Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Issue Eod Message: Investor Activities per Issue EOD.
+-- Aggregated bid/ask volumes and values per investor category and ISIN at end-of-day.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_issue_eod_message = {}
 
 -- Size: Securities Investor Activities Per Issue Eod Message
@@ -3965,12 +4218,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_issue_eod_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_issue_eod_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_issue_eod_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_issue_eod_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_issue_eod_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3979,7 +4232,10 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- Securities Investor Activities Per Industry Message
+-- ***********************************************************************
+-- Securities Investor Activities Per Industry Message: Investor Activities per Industry. Aggregated
+-- bid/ask volumes and values per investor category and industry.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_industry_message = {}
 
 -- Size: Securities Investor Activities Per Industry Message
@@ -4045,12 +4301,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_industry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_industry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.securities_investor_activities_per_industry_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_industry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_industry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4059,7 +4315,12 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- Bond Index Krx Message
+-- ***********************************************************************
+-- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
+-- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
+-- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
+-- market capitalization, and accumulated cash flows for one Bond Index ID.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx_message = {}
 
 -- Size: Bond Index Krx Message
@@ -4217,12 +4478,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4231,7 +4492,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx
   end
 end
 
--- Bond Ktb Index Term Structure Message
+-- ***********************************************************************
+-- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
+-- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
+-- flag.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_term_structure_message = {}
 
 -- Size: Bond Ktb Index Term Structure Message
@@ -4289,12 +4554,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_term_structure_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_term_structure_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_term_structure_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4303,7 +4568,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index
   end
 end
 
--- Bond Ktb Index Message
+-- ***********************************************************************
+-- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
+-- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
+-- YTM for one KTB-based Bond Index ID.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_message = {}
 
 -- Size: Bond Ktb Index Message
@@ -4381,12 +4650,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4395,7 +4664,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index
   end
 end
 
--- Bond Prime Index Message
+-- ***********************************************************************
+-- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
+-- index values plus their weighted variants and average duration / convexity / yield for one Group
+-- Code and Maturity Code pair.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_index_message = {}
 
 -- Size: Bond Prime Index Message
@@ -4477,12 +4750,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4491,7 +4764,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_ind
   end
 end
 
--- Global Index Message
+-- ***********************************************************************
+-- Global Index Message: Global Index real-time message. Reports the current value of a foreign
+-- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
+-- currency.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_message = {}
 
 -- Size: Global Index Message
@@ -4557,12 +4834,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.global_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.global_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4571,7 +4848,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_m
   end
 end
 
--- Krx Estimated Index Message
+-- ***********************************************************************
+-- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
+-- value during the pre-opening simultaneous-trading window or during regular session estimation.
+-- Identical field layout to the Krx Index Message.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_index_message = {}
 
 -- Size: Krx Estimated Index Message
@@ -4637,12 +4918,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4651,7 +4932,12 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_
   end
 end
 
--- Krx Index Message
+-- ***********************************************************************
+-- Krx Index Message: Krx Index real-time message. Reports current index value, change against
+-- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
+-- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
+-- Derivatives) this record belongs to.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_message = {}
 
 -- Size: Krx Index Message
@@ -4717,12 +5003,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4731,7 +5017,10 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_mess
   end
 end
 
--- Polling Data Message
+-- ***********************************************************************
+-- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
+-- Carries Current Time as a heartbeat.
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_message = {}
 
 -- Size: Polling Data Message
@@ -4761,12 +5050,12 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4775,7 +5064,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_m
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.payload = {}
 
 -- Dispatch: Payload
@@ -4830,7 +5121,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.payload.dissec
   return offset
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Koscom MDCS Exture Udp Packet
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.packet = {}
 
 -- Verify required size of Udp packet
@@ -4872,7 +5165,7 @@ function omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.d
   packet.cols.protocol = omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.description, "("..buffer:len().." Bytes)")
   return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.packet.dissect(buffer, packet, protocol)
 end
 

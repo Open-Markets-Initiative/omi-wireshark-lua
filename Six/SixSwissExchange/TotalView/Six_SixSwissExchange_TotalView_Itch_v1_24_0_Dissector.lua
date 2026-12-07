@@ -188,6 +188,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -237,7 +251,9 @@ end
 -- Six SixSwissExchange TotalView Itch 1.24.0 Fields
 -----------------------------------------------------------------------
 
--- Aggressor Side
+-- ***********************************************************************
+-- Aggressor Side: Indicates if aggressor was a buyer or a seller
+
 six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side = {}
 
 -- Size: Aggressor Side
@@ -263,12 +279,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.aggressor_side, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.aggressor_side, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: The current best buy price
+
 six_sixswissexchange_totalview_itch_v1_24_0.best_bid = {}
 
 -- Size: Best Bid
@@ -294,12 +312,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_bid.dissect = function(buffer, 
   local value = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: The current best sell price
+
 six_sixswissexchange_totalview_itch_v1_24_0.best_offer = {}
 
 -- Size: Best Offer
@@ -325,12 +345,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_offer.dissect = function(buffer
   local value = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Book Condition
+-- ***********************************************************************
+-- Book Condition: Shows the SIX Swiss Exchange book condition
+
 six_sixswissexchange_totalview_itch_v1_24_0.book_condition = {}
 
 -- Size: Book Condition
@@ -365,12 +387,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_condition.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.book_condition.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.book_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_condition, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_condition, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Type
+
 six_sixswissexchange_totalview_itch_v1_24_0.book_type = {}
 
 -- Size: Book Type
@@ -399,12 +423,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_type.dissect = function(buffer,
   local value = six_sixswissexchange_totalview_itch_v1_24_0.book_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Cross type code
+
 six_sixswissexchange_totalview_itch_v1_24_0.cross_type = {}
 
 -- Size: Cross Type
@@ -431,12 +457,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.cross_type.dissect = function(buffer
   local value = six_sixswissexchange_totalview_itch_v1_24_0.cross_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.cross_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency
+
 six_sixswissexchange_totalview_itch_v1_24_0.currency = {}
 
 -- Size: Currency
@@ -454,12 +482,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.currency.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_totalview_itch_v1_24_0.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.currency, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Date
+-- ***********************************************************************
+-- Delisting Date: YYYYMMDD; 0 represents no delisting date
+
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_date = {}
 
 -- Size: Delisting Date
@@ -488,12 +518,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_date, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_date, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Time
+-- ***********************************************************************
+-- Delisting Time: HHMMSS; ignore if delisting date is 0
+
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_time = {}
 
 -- Size: Delisting Time
@@ -518,12 +550,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_time, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 six_sixswissexchange_totalview_itch_v1_24_0.event_code = {}
 
 -- Size: Event Code
@@ -587,12 +621,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.event_code.dissect = function(buffer
   local value = six_sixswissexchange_totalview_itch_v1_24_0.event_code.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The number of units executed
+
 six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -613,12 +649,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.dissect = function
   local value = six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The price at which the execution occurred
+
 six_sixswissexchange_totalview_itch_v1_24_0.execution_price = {}
 
 -- Size: Execution Price
@@ -639,12 +677,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_price.dissect = function(b
   local value = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Time
+-- ***********************************************************************
+-- Execution Time: In case of delayed trade publication the nanoseconds since epoch (UTC); 0 in case
+-- of immediate trade publication
+
 six_sixswissexchange_totalview_itch_v1_24_0.execution_time = {}
 
 -- Size: Execution Time
@@ -665,19 +706,21 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_time.dissect = function(bu
 
   if value == UInt64(0x00000000, 0x00000000) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Execution Time: Immediate Trade Publication")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Far Price
+-- ***********************************************************************
+-- Far Price: Worst price executed in the matching cycle in CLOB/QDM
+
 six_sixswissexchange_totalview_itch_v1_24_0.far_price = {}
 
 -- Size: Far Price
@@ -703,12 +746,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_price.dissect = function(buffer,
   local value = six_sixswissexchange_totalview_itch_v1_24_0.far_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, value, display)
 
   return offset + length, value
 end
 
--- Far Quantity Remaining
+-- ***********************************************************************
+-- Far Quantity Remaining: The CLOB/QDM quantity remaining at Far Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining = {}
 
 -- Size: Far Quantity Remaining
@@ -729,12 +774,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.dissect = fun
   local value = six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_quantity_remaining, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_quantity_remaining, range, value, display)
 
   return offset + length, value
 end
 
--- Far Side
+-- ***********************************************************************
+-- Far Side: Indicates the side of the CLOB/QDM orderbook for Far Price and Far Quantity Remaining
+
 six_sixswissexchange_totalview_itch_v1_24_0.far_side = {}
 
 -- Size: Far Side
@@ -765,12 +812,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_side.dissect = function(buffer, 
   local value = six_sixswissexchange_totalview_itch_v1_24_0.far_side.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_side, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_side, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Id for symbol grouping (board level only); left blank if at system level
+
 six_sixswissexchange_totalview_itch_v1_24_0.group = {}
 
 -- Size: Group
@@ -788,12 +837,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.group.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_totalview_itch_v1_24_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.group, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code
+
 six_sixswissexchange_totalview_itch_v1_24_0.isin = {}
 
 -- Size: Isin
@@ -811,12 +862,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.isin.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_totalview_itch_v1_24_0.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.isin, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The day unique match identifier
+
 six_sixswissexchange_totalview_itch_v1_24_0.match_number = {}
 
 -- Size: Match Number
@@ -837,12 +890,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.match_number.dissect = function(buff
   local value = six_sixswissexchange_totalview_itch_v1_24_0.match_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.match_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 six_sixswissexchange_totalview_itch_v1_24_0.message_count = {}
 
 -- Size: Message Count
@@ -863,12 +918,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_count.dissect = function(buf
   local value = six_sixswissexchange_totalview_itch_v1_24_0.message_count.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 six_sixswissexchange_totalview_itch_v1_24_0.message_length = {}
 
 -- Size: Message Length
@@ -889,12 +946,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_length.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.message_length.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 six_sixswissexchange_totalview_itch_v1_24_0.message_type = {}
 
 -- Size: Message Type
@@ -933,12 +992,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_type.dissect = function(buff
   local value = six_sixswissexchange_totalview_itch_v1_24_0.message_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Quantity
+
 six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -959,12 +1020,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.dissect = function(
   local value = six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Number
+-- ***********************************************************************
+-- New Order Number: The new reference number for the order at the time of replacement
+
 six_sixswissexchange_totalview_itch_v1_24_0.new_order_number = {}
 
 -- Size: New Order Number
@@ -985,12 +1048,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.dissect = function(
   local value = six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.new_order_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.new_order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Executions
+-- ***********************************************************************
+-- Number Of Executions: Total number of (partial) executions in CLOB/QDM, MPOB and EBBO book
+-- summarized in the message (1 or more)
+
 six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions = {}
 
 -- Size: Number Of Executions
@@ -1011,12 +1077,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.dissect = funct
   local value = six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.number_of_executions, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.number_of_executions, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: The day unique reference number assigned to the new order
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_number = {}
 
 -- Size: Order Number
@@ -1035,7 +1103,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_number.lookup = function(buffe
   if not show.records then
     six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.current = nil
     six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.current = nil
-    parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
+    tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
 
     return offset + length, value
   end
@@ -1064,12 +1132,12 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_number.lookup = function(buffe
     display = "Order Number: " .. tostring(record.orderbook) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
 
   if record ~= nil then
     if record.orderbook ~= nil then
-      local entry_orderbook = field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, record.orderbook)
-      entry_orderbook:set_generated()
+      local entry_orderbook = tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, record.orderbook)
+      tree.set_generated(entry_orderbook)
     end
   end
 
@@ -1088,12 +1156,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_number.dissect = function(buff
   local value = six_sixswissexchange_totalview_itch_v1_24_0.order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price
+-- ***********************************************************************
+-- Order Price: The price of the new order
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_price = {}
 
 -- Size: Order Price
@@ -1119,12 +1189,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_price.dissect = function(buffe
   local value = six_sixswissexchange_totalview_itch_v1_24_0.order_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: The total quantity of the order being added to the book; zero indicates a
+-- reference price update
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_quantity = {}
 
 -- Size: Order Quantity
@@ -1145,12 +1218,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: Buy or Sell; blank if reference price update
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_verb = {}
 
 -- Size: Order Verb
@@ -1181,12 +1256,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_verb.dissect = function(buffer
   local value = six_sixswissexchange_totalview_itch_v1_24_0.order_verb.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_verb, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Identifies whether the event applies to a single Orderbook within the Group; 0 if the
+-- event applies at Group level
+
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook = {}
 
 -- Size: Orderbook
@@ -1204,7 +1282,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook.lookup = function(buffer, 
 
   if not show.records then
     six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.current = nil
-    parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
+    tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
 
     return offset + length, value
   end
@@ -1223,16 +1301,16 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook.lookup = function(buffer, 
     display = "Orderbook: " .. tostring(record.isin) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
 
   if record ~= nil then
     if record.isin ~= nil then
-      local entry_isin = field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.isin, record.isin)
-      entry_isin:set_generated()
+      local entry_isin = tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.isin, record.isin)
+      tree.set_generated(entry_isin)
     end
     if record.price_decimals ~= nil then
-      local entry_price_decimals = field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_decimals, record.price_decimals)
-      entry_price_decimals:set_generated()
+      local entry_price_decimals = tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_decimals, record.price_decimals)
+      tree.set_generated(entry_price_decimals)
     end
   end
 
@@ -1251,12 +1329,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook.dissect = function(buffer,
   local value = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Number
+-- ***********************************************************************
+-- Original Order Number: The original order number of the order being replaced
+
 six_sixswissexchange_totalview_itch_v1_24_0.original_order_number = {}
 
 -- Size: Original Order Number
@@ -1275,7 +1355,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.lookup = funct
   if not show.records then
     six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.current = nil
     six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.current = nil
-    parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
+    tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
 
     return offset + length, value
   end
@@ -1304,12 +1384,12 @@ six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.lookup = funct
     display = "Original Order Number: " .. tostring(record.orderbook) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
 
   if record ~= nil then
     if record.orderbook ~= nil then
-      local entry_orderbook = field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, record.orderbook)
-      entry_orderbook:set_generated()
+      local entry_orderbook = tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, record.orderbook)
+      tree.set_generated(entry_orderbook)
     end
   end
 
@@ -1328,12 +1408,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.dissect = func
   local value = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Decimals
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_decimals = {}
 
 -- Size: Price Decimals
@@ -1354,12 +1436,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of Price for this Tick Size
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_start = {}
 
 -- Size: Price Start
@@ -1380,12 +1464,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_start.dissect = function(buffe
   local value = six_sixswissexchange_totalview_itch_v1_24_0.price_start.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_start, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Tick Size
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -1406,12 +1492,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.dissect = function(b
   local value = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Table Id
+-- ***********************************************************************
+-- Price Tick Table Id: Indicates the Tick Size Table Id
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id = {}
 
 -- Size: Price Tick Table Id
@@ -1432,12 +1520,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.dissect = functi
   local value = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_table_id, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Indicates U ('per unit' price type) or P (price as percentage)
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_type = {}
 
 -- Size: Price Type
@@ -1463,12 +1553,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_type.dissect = function(buffer
   local value = six_sixswissexchange_totalview_itch_v1_24_0.price_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected in volume calculations
+
 six_sixswissexchange_totalview_itch_v1_24_0.printable = {}
 
 -- Size: Printable
@@ -1494,12 +1586,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.printable.dissect = function(buffer,
   local value = six_sixswissexchange_totalview_itch_v1_24_0.printable.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.printable, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Qod Price Decimals
+-- ***********************************************************************
+-- Qod Price Decimals: Price Decimals for QOD book; 0x7FFFFFFF if the security has no QOD book
+
 six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals = {}
 
 -- Size: Qod Price Decimals
@@ -1525,12 +1619,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.dissect = functio
   local value = six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.qod_price_decimals, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.qod_price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Start
+-- ***********************************************************************
+-- Quantity Start: Start of Quantity for this Tick Size
+
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_start = {}
 
 -- Size: Quantity Start
@@ -1551,12 +1647,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.dissect = function(bu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_start, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Tick Size
+
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size = {}
 
 -- Size: Quantity Tick Size
@@ -1577,12 +1675,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.dissect = functio
   local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_size, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Table Id
+-- ***********************************************************************
+-- Quantity Tick Table Id: Indicates the Tick Size Table Id
+
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id = {}
 
 -- Size: Quantity Tick Table Id
@@ -1603,12 +1703,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.dissect = fun
   local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_table_id, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: The reason the trade was broken
+
 six_sixswissexchange_totalview_itch_v1_24_0.reason = {}
 
 -- Size: Reason
@@ -1634,12 +1736,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.reason.dissect = function(buffer, of
   local value = six_sixswissexchange_totalview_itch_v1_24_0.reason.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.reason, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Exchange
+-- ***********************************************************************
+-- Reference Exchange: MIC of the primary listing venue of the security; spaces unless an ETF
+-- multi-currency security trades in QOD
+
 six_sixswissexchange_totalview_itch_v1_24_0.reference_exchange = {}
 
 -- Size: Reference Exchange
@@ -1657,12 +1762,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.reference_exchange.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_totalview_itch_v1_24_0.reference_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.reference_exchange, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.reference_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Resting Cancelled Quantity
+-- ***********************************************************************
+-- Resting Cancelled Quantity: Sum of resting displayed CLOB/QDM quantity cancelled due to the
+-- matching cycle
+
 six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity = {}
 
 -- Size: Resting Cancelled Quantity
@@ -1683,12 +1791,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.dissect =
   local value = six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_cancelled_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_cancelled_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Resting Hidden Quantity
+-- ***********************************************************************
+-- Resting Hidden Quantity: Sum of quantity executed in CLOB/QDM which was hidden
+
 six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity = {}
 
 -- Size: Resting Hidden Quantity
@@ -1709,12 +1819,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.dissect = fu
   local value = six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_hidden_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_hidden_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight Central European Time (CET) or Central European Summer
+-- Time (CEST)
+
 six_sixswissexchange_totalview_itch_v1_24_0.second = {}
 
 -- Size: Second
@@ -1729,8 +1842,8 @@ six_sixswissexchange_totalview_itch_v1_24_0.second.current = nil
 -- Generated: Second
 six_sixswissexchange_totalview_itch_v1_24_0.second.generated = function(value, range, packet, parent)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.second.display(value)
-  local second = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1745,12 +1858,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.second.dissect = function(buffer, of
   local value = six_sixswissexchange_totalview_itch_v1_24_0.second.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.second, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: MIC of the SIX trading venue of the security
+
 six_sixswissexchange_totalview_itch_v1_24_0.security_exchange = {}
 
 -- Size: Security Exchange
@@ -1768,12 +1883,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.security_exchange.dissect = function
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_totalview_itch_v1_24_0.security_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 six_sixswissexchange_totalview_itch_v1_24_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1794,12 +1911,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.dissect = function(b
   local value = six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 six_sixswissexchange_totalview_itch_v1_24_0.session = {}
 
 -- Size: Session
@@ -1833,12 +1952,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.session.dissect = function(buffer, o
 
   local display = six_sixswissexchange_totalview_itch_v1_24_0.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.session, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Price
+-- ***********************************************************************
+-- Theoretical Opening Price: The current theoretical opening price for this Orderbook
+
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price = {}
 
 -- Size: Theoretical Opening Price
@@ -1864,12 +1985,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.dissect = 
   local value = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Quantity
+-- ***********************************************************************
+-- Theoretical Opening Quantity: The total quantity eligible to be matched at the current
+-- Theoretical Opening Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity = {}
 
 -- Size: Theoretical Opening Quantity
@@ -1890,12 +2014,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.dissect
   local value = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since last Time Stamp Seconds Message
+
 six_sixswissexchange_totalview_itch_v1_24_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1916,12 +2042,15 @@ six_sixswissexchange_totalview_itch_v1_24_0.timestamp.dissect = function(buffer,
   local value = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.timestamp, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Total Clobqdm Quantity
+-- ***********************************************************************
+-- Total Clobqdm Quantity: Sum of resting CLOB/QDM quantity executed in the matching cycle including
+-- resting hidden quantity
+
 six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity = {}
 
 -- Size: Total Clobqdm Quantity
@@ -1942,12 +2071,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.dissect = fun
   local value = six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_clobqdm_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_clobqdm_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Total Ebbo Book Quantity
+-- ***********************************************************************
+-- Total Ebbo Book Quantity: Sum of resting EBBO book quantity executed in the matching cycle
+
 six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity = {}
 
 -- Size: Total Ebbo Book Quantity
@@ -1968,12 +2099,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.dissect = f
   local value = six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_ebbo_book_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_ebbo_book_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Total Mpob Quantity
+-- ***********************************************************************
+-- Total Mpob Quantity: Sum of resting MPOB quantity executed in the matching cycle
+
 six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity = {}
 
 -- Size: Total Mpob Quantity
@@ -1994,12 +2127,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.dissect = functi
   local value = six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_mpob_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_mpob_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Session Id
+
 six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2028,12 +2163,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.dissect = functio
   local value = six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state for Orderbook
+
 six_sixswissexchange_totalview_itch_v1_24_0.trading_state = {}
 
 -- Size: Trading State
@@ -2067,12 +2204,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_state.dissect = function(buf
   local value = six_sixswissexchange_totalview_itch_v1_24_0.trading_state.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Best Bid
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid = {}
 
 -- Display: Scaled Best Bid
@@ -2087,23 +2226,23 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid.composite = function
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_bid, range, 0/0, "Scaled Best Bid: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_bid, range, 0/0, "Scaled Best Bid: Market Order")
     local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_bid, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_bid, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2120,7 +2259,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid.dissect = function(b
   return six_sixswissexchange_totalview_itch_v1_24_0.best_bid.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Offer
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer = {}
 
 -- Display: Scaled Best Offer
@@ -2135,23 +2276,23 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer.composite = functi
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_offer, range, 0/0, "Scaled Best Offer: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_offer, range, 0/0, "Scaled Best Offer: Market Order")
     local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_offer, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_offer, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2168,7 +2309,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer.dissect = function
   return six_sixswissexchange_totalview_itch_v1_24_0.best_offer.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Execution Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price = {}
 
 -- Display: Scaled Execution Price
@@ -2183,13 +2326,13 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price.composite = f
   local mantissa = range:uint()
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_execution_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_execution_price, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2206,7 +2349,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price.dissect = fun
   return six_sixswissexchange_totalview_itch_v1_24_0.execution_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Far Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price = {}
 
 -- Display: Scaled Far Price
@@ -2221,23 +2366,23 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price.composite = functio
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_far_price, range, 0/0, "Scaled Far Price: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_far_price, range, 0/0, "Scaled Far Price: Market Order")
     local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.far_price.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_far_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_far_price, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.far_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2254,7 +2399,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price.dissect = function(
   return six_sixswissexchange_totalview_itch_v1_24_0.far_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Order Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price = {}
 
 -- Display: Scaled Order Price
@@ -2269,23 +2416,23 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price.composite = funct
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_order_price, range, 0/0, "Scaled Order Price: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_order_price, range, 0/0, "Scaled Order Price: Market Order")
     local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.order_price.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_order_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_order_price, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.order_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2302,7 +2449,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price.dissect = functio
   return six_sixswissexchange_totalview_itch_v1_24_0.order_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Theoretical Opening Price
+
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price = {}
 
 -- Display: Scaled Theoretical Opening Price
@@ -2317,23 +2466,23 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price.com
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_theoretical_opening_price, range, 0/0, "Scaled Theoretical Opening Price: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_theoretical_opening_price, range, 0/0, "Scaled Theoretical Opening Price: Market Order")
     local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_theoretical_opening_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_theoretical_opening_price, range, value, display)
   local mantissa_display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -2350,7 +2499,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price.dis
   return six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Event Time
+
 six_sixswissexchange_totalview_itch_v1_24_0.event_time = {}
 
 -- Translate: Event Time
@@ -2394,12 +2545,12 @@ six_sixswissexchange_totalview_itch_v1_24_0.event_time.composite = function(buff
   local timestamp = range:uint()
   local value = six_sixswissexchange_totalview_itch_v1_24_0.event_time.translate(timestamp, stored_second)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.event_time.display(timestamp, stored_second, packet)
-  parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_time, range, value, display)
+  parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_time, range, value, display)
 
   six_sixswissexchange_totalview_itch_v1_24_0.second.generated(stored_second, range, packet, parent)
 
   display = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.display(timestamp)
-  parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.timestamp, range, timestamp, display)
+  tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.timestamp, range, timestamp, display)
 
   return offset + length, value
 end
@@ -2422,7 +2573,10 @@ end
 -- Dissect Six SixSwissExchange TotalView Itch 1.24.0
 -----------------------------------------------------------------------
 
--- Indicative Price Quantity Message
+-- ***********************************************************************
+-- Indicative Price Quantity Message: Sent during non-automatic matching periods telling the users
+-- what would happen if the book was uncrossed now
+
 six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message = {}
 
 -- Size: Indicative Price Quantity Message
@@ -2472,12 +2626,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.indicative_price_quantity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.indicative_price_quantity_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2486,7 +2640,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message.di
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: Sent whenever an order on the Orderbook has been cancel-replaced
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2540,12 +2696,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_replace_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2554,7 +2710,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message.dissect = func
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Sent whenever an order on the Orderbook is being cancelled
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2584,12 +2742,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_delete_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2598,7 +2756,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message.dissect = funct
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: Informs about a SIX Swiss Exchange mistrade decision
+
 six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2632,12 +2792,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.broken_trade_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2646,7 +2806,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message.dissect = funct
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Informs about a trade without pre-trade transparency
+
 six_sixswissexchange_totalview_itch_v1_24_0.trade_message = {}
 
 -- Size: Trade Message
@@ -2700,12 +2862,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trade_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2714,7 +2876,10 @@ six_sixswissexchange_totalview_itch_v1_24_0.trade_message.dissect = function(buf
   end
 end
 
--- Execution Summary Message
+-- ***********************************************************************
+-- Execution Summary Message: Sent prior to the individual order execution and trade messages for an
+-- incoming order that executes in the CLOB or QDM order book
+
 six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message = {}
 
 -- Size: Execution Summary Message
@@ -2784,12 +2949,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_summary_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2798,7 +2963,10 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message.dissect = 
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: An order on the book has been executed at a price different
+-- from its initial display price
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2844,12 +3012,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2858,7 +3026,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message.di
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: An order on the book has been executed in whole or in part
+
 six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2896,12 +3066,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_executed_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2910,7 +3080,10 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message.dissect = fun
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: A new order has been accepted and added to the book; an Order Number and
+-- Quantity of zero carries the reference price
+
 six_sixswissexchange_totalview_itch_v1_24_0.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2965,12 +3138,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.add_order_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2979,7 +3152,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.dissect = function
   end
 end
 
--- Orderbook Trading Action Message
+-- ***********************************************************************
+-- Orderbook Trading Action Message: Sent as a result of an Orderbook state or condition change
+
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message = {}
 
 -- Size: Orderbook Trading Action Message
@@ -3017,12 +3192,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook_trading_action_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3031,7 +3206,10 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message.dis
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Provides the basic reference data for the active Orderbooks for a
+-- specific OBM partition
+
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -3124,12 +3302,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook_directory_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3138,7 +3316,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.dissect 
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: Shows the Price Tick (Category) of a Security
+
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -3176,12 +3356,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_size_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3190,7 +3370,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message.dissect = fu
   end
 end
 
--- Quantity Tick Size Message
+-- ***********************************************************************
+-- Quantity Tick Size Message: Shows the Quantity Tick (Category) of a Security
+
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message = {}
 
 -- Size: Quantity Tick Size Message
@@ -3228,12 +3410,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_size_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3242,7 +3424,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message.dissect =
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent as a result of trade events at the system, group and Orderbook level
+
 six_sixswissexchange_totalview_itch_v1_24_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -3280,12 +3464,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.system_event_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3294,7 +3478,10 @@ six_sixswissexchange_totalview_itch_v1_24_0.system_event_message.dissect = funct
   end
 end
 
--- Time Stamp Seconds Message
+-- ***********************************************************************
+-- Time Stamp Seconds Message: Timestamp of seconds since midnight, used in combination with the
+-- nanoseconds timestamp of each message
+
 six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message = {}
 
 -- Size: Time Stamp Seconds Message
@@ -3327,12 +3514,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.time_stamp_seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.time_stamp_seconds_message, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3341,7 +3528,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message.dissect =
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 six_sixswissexchange_totalview_itch_v1_24_0.payload = {}
 
 -- Dispatch: Payload
@@ -3373,7 +3562,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.payload.dissect = function(buffer, o
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 six_sixswissexchange_totalview_itch_v1_24_0.message_header = {}
 
 -- Size: Message Header
@@ -3403,12 +3594,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_header, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3417,7 +3608,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_header.dissect = function(bu
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 six_sixswissexchange_totalview_itch_v1_24_0.message = {}
 
 -- Read runtime size of: Message
@@ -3441,14 +3634,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.message.fields = function(buffer, of
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and six_sixswissexchange_totalview_itch_v1_24_0.packet_sequence ~= nil then
-    local sequence = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_sequence_number, UInt64.new(six_sixswissexchange_totalview_itch_v1_24_0.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_sequence_number, UInt64.new(six_sixswissexchange_totalview_itch_v1_24_0.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3470,11 +3663,11 @@ six_sixswissexchange_totalview_itch_v1_24_0.message.dissect = function(buffer, o
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message, buffer(offset, 0))
     local current = six_sixswissexchange_totalview_itch_v1_24_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3485,7 +3678,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.message.dissect = function(buffer, o
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 six_sixswissexchange_totalview_itch_v1_24_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -3502,7 +3697,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.end_of_session.dissect = function(bu
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 six_sixswissexchange_totalview_itch_v1_24_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3519,7 +3716,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 six_sixswissexchange_totalview_itch_v1_24_0.messages = {}
 
 -- Dispatch: Messages
@@ -3549,7 +3748,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.messages.dissect = function(buffer, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 six_sixswissexchange_totalview_itch_v1_24_0.packet_header = {}
 
 -- Size: Packet Header
@@ -3586,12 +3787,12 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.packet_header, buffer(offset, 0))
     local index = six_sixswissexchange_totalview_itch_v1_24_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_totalview_itch_v1_24_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3600,7 +3801,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.packet_header.dissect = function(buf
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 six_sixswissexchange_totalview_itch_v1_24_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -3650,7 +3853,7 @@ function omi_six_sixswissexchange_totalview_itch_v1_24_0.dissector(buffer, packe
   packet.cols.protocol = omi_six_sixswissexchange_totalview_itch_v1_24_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0, buffer(), omi_six_sixswissexchange_totalview_itch_v1_24_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_six_sixswissexchange_totalview_itch_v1_24_0, buffer(), omi_six_sixswissexchange_totalview_itch_v1_24_0.description, "("..buffer:len().." Bytes)")
   return six_sixswissexchange_totalview_itch_v1_24_0.packet.dissect(buffer, packet, protocol)
 end
 

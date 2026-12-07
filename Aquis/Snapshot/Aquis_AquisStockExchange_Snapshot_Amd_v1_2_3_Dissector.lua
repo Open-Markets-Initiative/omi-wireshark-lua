@@ -117,6 +117,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -133,7 +147,9 @@ end
 -- Aquis AquisStockExchange Snapshot Amd 1.2.3 Fields
 -----------------------------------------------------------------------
 
--- Closing Buy Qty
+-- ***********************************************************************
+-- Closing Buy Qty: Total order quantity on the buy side during the closing market
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_buy_qty = {}
 
 -- Size: Closing Buy Qty
@@ -159,12 +175,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_buy_qty.dissect = function(
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_buy_qty.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.closing_buy_qty, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.closing_buy_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Sell Qty
+-- ***********************************************************************
+-- Closing Sell Qty: Total order quantity on the sell side during the closing market
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
@@ -190,12 +208,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_sell_qty.dissect = function
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_sell_qty.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.closing_sell_qty, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.closing_sell_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Entries
+-- ***********************************************************************
+-- Entries: Number of open orders in the book for this security
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.entries = {}
 
 -- Size: Entries
@@ -216,12 +236,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.entries.dissect = function(buffer, 
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.entries.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.entries, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.entries, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Price
+-- ***********************************************************************
+-- Indicative Price: Indicative auction price
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.indicative_price = {}
 
 -- Size: Indicative Price
@@ -248,12 +270,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.indicative_price.dissect = function
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.indicative_price.translate(raw)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.indicative_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.indicative_price, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.indicative_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: number of messages (n) in this packet
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_count = {}
 
 -- Size: Message Count
@@ -274,12 +298,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_count.dissect = function(bu
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_count.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_length = {}
 
 -- Size: Msg Length
@@ -300,12 +326,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_length.dissect = function(buffe
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_length.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.msg_length, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_type = {}
 
 -- Size: Msg Type
@@ -332,12 +360,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_type.dissect = function(buffer,
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_type.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.msg_type, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Ref
+-- ***********************************************************************
+-- Order Ref: Unique order reference number for the day
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.order_ref = {}
 
 -- Size: Order Ref
@@ -358,12 +388,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.order_ref.dissect = function(buffer
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.order_ref.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.order_ref.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.order_ref, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.order_ref, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the order
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.price = {}
 
 -- Size: Price
@@ -390,12 +422,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.price.dissect = function(buffer, of
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.price.translate(raw)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.price, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of open shares
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.quantity = {}
 
 -- Size: Quantity
@@ -416,12 +450,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.quantity.dissect = function(buffer,
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.quantity.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.quantity, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Security Count
+-- ***********************************************************************
+-- Security Count: Number of securities reported in this snapshot
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_count = {}
 
 -- Size: Security Count
@@ -442,12 +478,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_count.dissect = function(b
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_count.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.security_count, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.security_count, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Numeric identifier of the relevant security
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_id = {}
 
 -- Size: Security Id
@@ -468,12 +506,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_id.dissect = function(buff
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_id.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.security_id, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.seq_no = {}
 
 -- Size: Seq No
@@ -494,12 +534,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.seq_no.dissect = function(buffer, o
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.seq_no.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.side = {}
 
 -- Size: Side
@@ -525,12 +567,15 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.side.dissect = function(buffer, off
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.side.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.side, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Seq No
+-- ***********************************************************************
+-- Stream Seq No: The sequence number of the last message in the continuous stream which relates to
+-- this snapshot
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.stream_seq_no = {}
 
 -- Size: Stream Seq No
@@ -551,12 +596,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.stream_seq_no.dissect = function(bu
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.stream_seq_no.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.stream_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.stream_seq_no, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.stream_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Timestamp of this snapshot
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.timestamp = {}
 
 -- Size: Timestamp
@@ -577,12 +624,14 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.timestamp.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading status of the security
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.trading_status = {}
 
 -- Size: Trading Status
@@ -609,7 +658,7 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.trading_status.dissect = function(b
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.trading_status.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.trading_status, range, value, display)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
@@ -619,7 +668,11 @@ end
 -- Dissect Aquis AquisStockExchange Snapshot Amd 1.2.3
 -----------------------------------------------------------------------
 
--- Book Entry Message
+-- ***********************************************************************
+-- Book Entry Message: An appropriate number of Book Entry messages is published after each Book
+-- Status message to provide details of each order and allow the book to be built. This message is
+-- only applicable to continuous trading.
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_entry_message = {}
 
 -- Size: Book Entry Message
@@ -661,12 +714,12 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_entry_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.book_entry_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.book_entry_message, buffer(offset, 0))
     local index = aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_entry_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_entry_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -675,7 +728,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_entry_message.dissect = functi
   end
 end
 
--- Market Flags
+-- ***********************************************************************
+-- Market Flags: Market status flags
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags = {}
 
 -- Size: Market Flags
@@ -704,16 +759,16 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.bits = function(range, value, packet, parent)
 
   -- Trading: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.trading, range, value)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.trading, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.unused_2, range, value)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.unused_2, range, value)
 
   -- Pre Open Close: 1 Bit Enum with 2 values
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.pre_open_close, range, value)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.pre_open_close, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.unused_4, range, value)
+  tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.unused_4, range, value)
 end
 
 -- Dissect: Market Flags
@@ -722,7 +777,7 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.dissect = function(buf
   local range = buffer(offset, size)
   local value = aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.parse(range)
   local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.market_flags, range, display)
+  local element = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.market_flags, range, display)
 
   if show.structs then
     aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.bits(range, value, packet, element)
@@ -731,7 +786,11 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.market_flags.dissect = function(buf
   return offset + size, value
 end
 
--- Book Status Message
+-- ***********************************************************************
+-- Book Status Message: A Book Status message is published to report the trading and market status
+-- of each security and the number of open orders on the order book for the security at the time of
+-- the snapshot. This message is only applicable to continuous trading.
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_status_message = {}
 
 -- Size: Book Status Message
@@ -781,12 +840,12 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.book_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.book_status_message, buffer(offset, 0))
     local index = aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -795,7 +854,12 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.book_status_message.dissect = funct
   end
 end
 
--- Snapshot Start Message
+-- ***********************************************************************
+-- Snapshot Start Message: A Snapshot Start message is published as the first message in a snapshot
+-- to identify the sequence number in the continuous stream that this snapshot relates to. It also
+-- states the number of securities being reported in this snapshot. This message is only applicable
+-- to continuous trading.
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.snapshot_start_message = {}
 
 -- Size: Snapshot Start Message
@@ -829,12 +893,12 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.snapshot_start_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.snapshot_start_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.snapshot_start_message, buffer(offset, 0))
     local index = aquis_aquisstockexchange_snapshot_amd_v1_2_3.snapshot_start_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.snapshot_start_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -843,7 +907,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.snapshot_start_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.payload = {}
 
 -- Dispatch: Payload
@@ -863,7 +929,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.payload.dissect = function(buffer, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis market data message header
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_header = {}
 
 -- Size: Message Header
@@ -897,12 +965,12 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_header, buffer(offset, 0))
     local index = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -911,7 +979,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message_header.dissect = function(b
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Amd Message
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.message = {}
 
 -- Display: Message
@@ -925,8 +995,8 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields = function(buffer, o
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 3 fields
@@ -950,16 +1020,16 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -975,7 +1045,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Aquis udp packet header
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet_header = {}
 
 -- Size: Packet Header
@@ -1001,12 +1073,12 @@ end
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.packet_header, buffer(offset, 0))
     local index = aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1015,7 +1087,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet_header.dissect = function(bu
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Udp Packet
+
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -1061,7 +1135,7 @@ function omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.dissector(buffer, pack
   packet.cols.protocol = omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3, buffer(), omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3, buffer(), omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.description, "("..buffer:len().." Bytes)")
   return aquis_aquisstockexchange_snapshot_amd_v1_2_3.packet.dissect(buffer, packet, protocol)
 end
 

@@ -222,6 +222,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -279,7 +293,9 @@ end
 -- Miax SapphireOptions ComplexTopOfMarket Mach 1.0.a Fields
 -----------------------------------------------------------------------
 
--- Active On Sapphire
+-- ***********************************************************************
+-- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire = {}
 
 -- Size: Active On Sapphire
@@ -305,12 +321,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire.dissect =
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.active_on_sapphire, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.active_on_sapphire, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_protocol = {}
 
 -- Size: Application Protocol
@@ -328,12 +346,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_protocol.dissect
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Condition
+-- ***********************************************************************
+-- Bid Condition: Top of Strategy Market Quote Conditions
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition = {}
 
 -- Size: Bid Condition
@@ -363,12 +383,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_condition, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Sapphire Best Bid net price.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -395,12 +417,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long.dissect = fun
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Sapphire Best Bid net price.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -427,12 +451,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short.dissect = fu
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Priority Customer Size Long
+-- ***********************************************************************
+-- Bid Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best
+-- Bid Price for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_long = {}
 
 -- Size: Bid Priority Customer Size Long
@@ -453,12 +480,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_l
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_priority_customer_size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_priority_customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Priority Customer Size Short
+-- ***********************************************************************
+-- Bid Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire Best
+-- Bid Price for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_short = {}
 
 -- Size: Bid Priority Customer Size Short
@@ -479,12 +509,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_s
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_priority_customer_size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_priority_customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Long
+-- ***********************************************************************
+-- Bid Size Long: Aggregate size at Sapphire Best Bid Net Price
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long = {}
 
 -- Size: Bid Size Long
@@ -505,12 +537,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Short
+-- ***********************************************************************
+-- Bid Size Short: Aggregate size at Sapphire Best Bid Net Price
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short = {}
 
 -- Size: Bid Size Short
@@ -531,12 +565,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short.dissect = fun
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- C To M Version
+-- ***********************************************************************
+-- C To M Version: e.g.: CTOM01.01
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.c_to_m_version = {}
 
 -- Size: C To M Version
@@ -554,12 +590,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.c_to_m_version.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.c_to_m_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.c_to_m_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.c_to_m_version, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put = {}
 
 -- Size: Call Or Put
@@ -585,12 +623,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.closing_time = {}
 
 -- Size: Closing Time
@@ -608,12 +648,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.closing_time.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Sapphire Options Exchange during initial setup
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.computer_id = {}
 
 -- Size: Computer Id
@@ -631,12 +673,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.computer_id.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Condition
+-- ***********************************************************************
+-- Condition: Top of Strategy Market Quote Conditions
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition = {}
 
 -- Size: Condition
@@ -666,12 +710,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition.dissect = function
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.condition, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.condition, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -692,12 +738,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number.dissect 
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason
+-- ***********************************************************************
+-- Event Reason: Event Reason value
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason = {}
 
 -- Size: Event Reason
@@ -723,12 +771,16 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason.dissect = funct
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
+-- field.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_nano_seconds_part = {}
 
 -- Size: Expected Event Time Nano Seconds Part
@@ -749,12 +801,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_nano_sec
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
+-- in conjunction with the Nano-seconds part field.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_seconds_part = {}
 
 -- Size: Expected Event Time Seconds Part
@@ -775,19 +830,21 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_seconds_
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expiration_date = {}
 
 -- Size: Expiration Date
@@ -809,12 +866,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expiration_date.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -835,12 +894,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number.diss
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
+-- shares for this leg is: LegRatioQty * OrderQty
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -861,12 +923,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_ratio_qty.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_ratio_qty.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side = {}
 
 -- Size: Leg Side
@@ -892,12 +956,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side.dissect = function(
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per Sapphire rules
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -924,12 +991,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.liquidity_acceptance_increme
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status = {}
 
 -- Size: Login Status
@@ -975,12 +1044,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status.dissect = funct
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1014,12 +1085,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_text = {}
 
 -- Display: Logout Text
@@ -1033,12 +1106,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_text.dissect = functi
   local value = range:string()
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Long Term Option
+-- ***********************************************************************
+-- Long Term Option: Long Term Option value
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option = {}
 
 -- Size: Long Term Option
@@ -1064,12 +1139,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option.dissect = f
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -1090,12 +1167,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id.dissect =
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type = {}
 
 -- Size: Message Type
@@ -1131,12 +1210,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type.dissect = funct
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on Sapphire system today.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1157,12 +1238,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Net Price
+-- ***********************************************************************
+-- Net Price: The net transaction price of the complex package.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price = {}
 
 -- Size: Net Price
@@ -1189,12 +1272,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price.dissect = function
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.net_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.net_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Valid values: 2-12 (for Options only), 2-13 (for Stock-tied)
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1215,12 +1300,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs.dissect = fun
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -1241,12 +1328,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines.d
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Condition
+-- ***********************************************************************
+-- Offer Condition: Top of Strategy Market Quote Conditions
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition = {}
 
 -- Size: Offer Condition
@@ -1276,12 +1365,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition.dissect = fu
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_condition, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price Long
+-- ***********************************************************************
+-- Offer Price Long: Sapphire Best Offer net price.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long = {}
 
 -- Size: Offer Price Long
@@ -1308,12 +1399,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long.dissect = f
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_price_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price Short
+-- ***********************************************************************
+-- Offer Price Short: Sapphire Best Offer net price.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short = {}
 
 -- Size: Offer Price Short
@@ -1340,12 +1433,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short.dissect = 
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_price_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Priority Customer Size Long
+-- ***********************************************************************
+-- Offer Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best
+-- Offer Price for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_long = {}
 
 -- Size: Offer Priority Customer Size Long
@@ -1366,12 +1462,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_priority_customer_size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_priority_customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Priority Customer Size Short
+-- ***********************************************************************
+-- Offer Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire
+-- Best Offer Price for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_short = {}
 
 -- Size: Offer Priority Customer Size Short
@@ -1392,12 +1491,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_priority_customer_size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_priority_customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size Long
+-- ***********************************************************************
+-- Offer Size Long: Aggregate size at Sapphire Best Bid Net Price
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long = {}
 
 -- Size: Offer Size Long
@@ -1418,12 +1519,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long.dissect = fu
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size Short
+-- ***********************************************************************
+-- Offer Size Short: Aggregate size at Sapphire Best Bid Net Price
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short = {}
 
 -- Size: Offer Size Short
@@ -1444,12 +1547,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short.dissect = f
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.offer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_time = {}
 
 -- Size: Opening Time
@@ -1467,12 +1572,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_time.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1517,12 +1625,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_underlying_market_co
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_underlying_market_code.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length = {}
 
 -- Size: Packet Length
@@ -1543,12 +1653,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type = {}
 
 -- Size: Packet Type
@@ -1576,12 +1688,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Sapphire Best price at the time stated in Timestamp and side specified in Message
+-- Type. The net limit price for the strategy.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_long = {}
 
 -- Size: Price Long
@@ -1608,12 +1723,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_long.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_long.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.price_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Sapphire Best price at the time stated in Timestamp and side specified in Message
+-- Type. The net limit price for the strategy.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_short = {}
 
 -- Size: Price Short
@@ -1640,12 +1758,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_short.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_short.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.price_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Customer Size Long
+-- ***********************************************************************
+-- Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best Price
+-- for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_long = {}
 
 -- Size: Priority Customer Size Long
@@ -1666,12 +1787,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_long.
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.priority_customer_size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.priority_customer_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Customer Size Short
+-- ***********************************************************************
+-- Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire Best
+-- Price for the Complex Strategy
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_short = {}
 
 -- Size: Priority Customer Size Short
@@ -1692,12 +1816,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_short
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.priority_customer_size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.priority_customer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
+-- is valid for that session.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.product_id = {}
 
 -- Size: Product Id
@@ -1718,12 +1845,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.product_id.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.product_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Refresh Message Type
+-- ***********************************************************************
+-- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type = {}
 
 -- Size: Refresh Message Type
@@ -1752,12 +1881,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type.dissect
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1778,12 +1909,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number.di
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
+-- log into the currently active session
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -1804,12 +1938,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_trading_session_id
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_trading_session_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1830,12 +1966,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1856,12 +1994,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1882,12 +2022,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 17
+-- ***********************************************************************
+-- Reserved 17: Reserved for future use
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17 = {}
 
 -- Size: Reserved 17
@@ -1908,12 +2050,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_17, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_17, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1934,12 +2078,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restricted Option
+-- ***********************************************************************
+-- Restricted Option: Restricted Option value
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1965,12 +2111,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option.dissect = 
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Sapphire Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by Sapphire
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sapphire_bbo_posting_increment_indicator = {}
 
 -- Size: Sapphire Bbo Posting Increment Indicator
@@ -1997,12 +2146,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sapphire_bbo_posting_increme
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sapphire_bbo_posting_increment_indicator.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sapphire_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.seconds = {}
 
 -- Size: Seconds
@@ -2019,8 +2171,8 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.seconds.generated = function
   -- The preference picks the field declared in its time base
   local field = omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.seconds
   if miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp_format == 3 then field = omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -2035,12 +2187,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.seconds.dissect = function(b
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2058,12 +2212,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.security_symbol.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Original sequence number from the live feed.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2084,12 +2240,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number.dissect = fu
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
+-- channel (matches the MACH UDP Message Type byte; Miax Sapphire Options uses Ascii message codes)
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2110,12 +2269,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_message_type.disse
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_message_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -2136,12 +2297,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length.dissect =
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -2177,12 +2340,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type.dissect = f
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: Protocol version
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_version = {}
 
 -- Size: Sesm Version
@@ -2200,12 +2365,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_version.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Sapphire assigned ID for the current trading session
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id = {}
 
 -- Size: Session Id
@@ -2226,12 +2393,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number = {}
 
 -- Size: Session Number
@@ -2252,12 +2421,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number.dissect = fun
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Size Long
+-- ***********************************************************************
+-- Size Long: Aggregate size at Sapphire Best Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_long = {}
 
 -- Size: Size Long
@@ -2278,12 +2450,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_long.dissect = function
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_long.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.size_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Size Short
+-- ***********************************************************************
+-- Size Short: Aggregate size at Sapphire Best Price at the time stated in Timestamp and side
+-- specified in Message Type
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_short = {}
 
 -- Size: Size Short
@@ -2304,12 +2479,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_short.dissect = functio
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_short.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.size_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2330,12 +2507,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number.dissec
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id = {}
 
 -- Size: Strategy Id
@@ -2356,12 +2535,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id.dissect = functi
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price = {}
 
 -- Size: Strike Price
@@ -2388,12 +2569,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price.dissect = funct
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price.translate(raw)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status = {}
 
 -- Size: System Status
@@ -2421,12 +2604,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_text = {}
 
 -- Display: Test Text
@@ -2440,12 +2625,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_text.dissect = function
   local value = range:string()
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique Complex Trade ID assigned to every trade.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id = {}
 
 -- Size: Trade Id
@@ -2466,12 +2653,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id.dissect = function(
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2492,12 +2681,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id.dissect =
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status value
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status = {}
 
 -- Size: Trading Status
@@ -2524,12 +2715,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status.dissect = fun
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2547,12 +2740,15 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_symbol.dissect = 
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
+-- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2579,12 +2775,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message_type.dis
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message_type.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Reason
+-- ***********************************************************************
+-- Update Reason: Update Reason value
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason = {}
 
 -- Size: Update Reason
@@ -2610,12 +2808,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason.dissect = func
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason.parse(range)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.username = {}
 
 -- Size: Username
@@ -2633,12 +2833,14 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.username.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.username, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -2663,12 +2865,12 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp.composite = functi
   local nanoseconds = range:le_uint()
   local value = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.timestamp, range, value, display)
 
   miax_sapphireoptions_complextopofmarket_mach_v1_0_a.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2691,7 +2893,10 @@ end
 -- Dissect Miax SapphireOptions ComplexTopOfMarket Mach 1.0.a
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -2730,12 +2935,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2744,7 +2949,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet.dissect = functi
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2761,7 +2969,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.client_heartbeat.dissect = f
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2778,7 +2989,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.server_heartbeat.dissect = f
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- session is finished
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_update = {}
 
 -- Display: Trading Session Update
@@ -2795,7 +3009,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_update.disse
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -2839,12 +3056,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2853,7 +3070,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet.dissect = fun
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -2897,12 +3117,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2911,7 +3131,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request.dissect = fun
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -2941,12 +3164,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2955,7 +3178,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request.disse
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -2981,12 +3207,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2995,7 +3221,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete.dis
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response = {}
 
 -- Size: Login Response
@@ -3033,12 +3262,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_response, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3047,7 +3276,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response.dissect = fun
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request = {}
 
 -- Size: Login Request
@@ -3093,12 +3325,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.login_request, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3107,7 +3339,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request.dissect = func
   end
 end
 
--- End Of Refresh Notification Message
+-- ***********************************************************************
+-- End Of Refresh Notification Message: Sent by MIAX Sapphire over the cToM Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_message = {}
 
 -- Size: End Of Refresh Notification Message
@@ -3133,12 +3368,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3147,7 +3382,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_
   end
 end
 
--- Underlying Trading Status Notification Message
+-- ***********************************************************************
+-- Underlying Trading Status Notification Message: This message format will be used to notify firms
+-- of changes to the trading status of all the options of an underlying.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_notification_message = {}
 
 -- Size: Underlying Trading Status Notification Message
@@ -3193,12 +3431,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3207,7 +3445,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_no
   end
 end
 
--- Strategy Last Sale Message
+-- ***********************************************************************
+-- Strategy Last Sale Message: This is the message format that will be used to disseminate Trades
+-- that are resulting from executions on Sapphire during the current trading session.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message = {}
 
 -- Size: Strategy Last Sale Message
@@ -3257,12 +3498,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strategy_last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.strategy_last_sale_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3271,7 +3512,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message.d
   end
 end
 
--- Complex Double Sided Top Of Market Best Bid And Offer Wide Format Message
+-- ***********************************************************************
+-- Complex Double Sided Top Of Market Best Bid And Offer Wide Format Message: This is the message
+-- format that will be used to disseminate both sides of the Sapphire top of market for strategies
+-- (cSBBO) with net prices or aggregate sizes which cannot be specified in the compact format.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message = {}
 
 -- Size: Complex Double Sided Top Of Market Best Bid And Offer Wide Format Message
@@ -3333,12 +3578,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_wide_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3347,7 +3592,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_
   end
 end
 
--- Complex Double Sided Top Of Market Best Bid And Offer Compact Format Message
+-- ***********************************************************************
+-- Complex Double Sided Top Of Market Best Bid And Offer Compact Format Message: This is the message
+-- format that will be used to disseminate both sides of the Sapphire top of market for strategies
+-- (cSBBO) with low net price and small aggregate size.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message = {}
 
 -- Size: Complex Double Sided Top Of Market Best Bid And Offer Compact Format Message
@@ -3409,12 +3658,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3423,7 +3672,12 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_
   end
 end
 
--- Complex Top Of Market Best Bid Or Offer Wide Format Offer Message
+-- ***********************************************************************
+-- Complex Top Of Market Best Bid Or Offer Wide Format Offer Message: This is the message format
+-- that will be used to disseminate Sapphire Complex Top of Market for strategies with high net
+-- price or large aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex Top of Market
+-- on Offer side.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_offer_message = {}
 
 -- Size: Complex Top Of Market Best Bid Or Offer Wide Format Offer Message
@@ -3469,12 +3723,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_wide_format_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_wide_format_offer_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3483,7 +3737,12 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- Complex Top Of Market Best Bid Or Offer Wide Format Bid Message
+-- ***********************************************************************
+-- Complex Top Of Market Best Bid Or Offer Wide Format Bid Message: This is the message format that
+-- will be used to disseminate Sapphire Complex Top of Market for strategies with high net price or
+-- large aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex Top of Market on Bid
+-- side.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_bid_message = {}
 
 -- Size: Complex Top Of Market Best Bid Or Offer Wide Format Bid Message
@@ -3529,12 +3788,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_bid_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_wide_format_bid_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_wide_format_bid_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_bid_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_wide_format_bid_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3543,7 +3802,12 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- Complex Top Of Market Best Bid Or Offer Compact Format Offer Message
+-- ***********************************************************************
+-- Complex Top Of Market Best Bid Or Offer Compact Format Offer Message: This is the message format
+-- that will be used to disseminate each side of the Sapphire Complex Top of Market for strategies
+-- with low Net Price and small aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex
+-- Top of Market on Offer side.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_offer_message = {}
 
 -- Size: Complex Top Of Market Best Bid Or Offer Compact Format Offer Message
@@ -3589,12 +3853,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_compact_format_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_compact_format_offer_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3603,7 +3867,12 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- Complex Top Of Market Best Bid Or Offer Compact Format Bid Message
+-- ***********************************************************************
+-- Complex Top Of Market Best Bid Or Offer Compact Format Bid Message: This is the message format
+-- that will be used to disseminate each side of the Sapphire Complex Top of Market for strategies
+-- with low Net Price and small aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex
+-- Top of Market on Bid side.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_bid_message = {}
 
 -- Size: Complex Top Of Market Best Bid Or Offer Compact Format Bid Message
@@ -3649,12 +3918,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_bid_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_compact_format_bid_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_top_of_market_best_bid_or_offer_compact_format_bid_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_bid_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_bid_or_offer_compact_format_bid_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3663,7 +3932,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message = {}
 
 -- Size: System State Message
@@ -3701,12 +3974,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3715,7 +3988,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message.dissect
   end
 end
 
--- Leg Definition
+-- ***********************************************************************
+-- Leg Definition: Complex Strategy Number of Legs
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition = {}
 
 -- Size: Leg Definition
@@ -3736,8 +4011,8 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.fields = func
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -3763,12 +4038,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3777,7 +4052,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.dissect = fun
   end
 end
 
--- Complex Strategy Definition Message
+-- ***********************************************************************
+-- Complex Strategy Definition Message: This is the message format that will be used to disseminate
+-- stock option strategies traded on Sapphire for the current session.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_message = {}
 
 -- Calculate size of: Complex Strategy Definition Message
@@ -3860,12 +4138,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_strategy_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.complex_strategy_definition_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3874,7 +4152,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_
   end
 end
 
--- Simple Series Update Message
+-- ***********************************************************************
+-- Simple Series Update Message: This is the message format that will be used to disseminate all
+-- Option series traded on Sapphire for the current session.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message = {}
 
 -- Size: Simple Series Update Message
@@ -3964,12 +4245,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.simple_series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.simple_series_update_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3978,7 +4259,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the "seconds"
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message = {}
 
 -- Size: System Time Message
@@ -4011,12 +4295,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4025,7 +4309,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message.dissect 
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.data = {}
 
 -- Dispatch: Data
@@ -4054,7 +4340,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.data.dissect = function(buff
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message = {}
 
 -- Display: Application Message
@@ -4084,16 +4372,16 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message.dissect 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.application_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4109,7 +4397,13 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message.dissect 
   end
 end
 
--- Refresh Response Message
+-- ***********************************************************************
+-- Refresh Response Message: Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM
+-- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
+-- Request. Note: MIAX Sapphire PDF assigns Response Type "R" (uppercase) to this message, colliding
+-- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
+-- case-distinct discrimination.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message = {}
 
 -- Calculate size of: Refresh Response Message
@@ -4153,12 +4447,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4167,7 +4461,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message.dis
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by the firm over the cToM Retransmission Interface (SesM
+-- Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by
+-- Refresh Message Type.
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -4193,12 +4491,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4207,7 +4505,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message.diss
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -4227,7 +4527,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message.dissect 
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4265,11 +4568,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet.diss
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4280,7 +4583,10 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet.diss
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -4324,11 +4630,11 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet.dissec
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4339,7 +4645,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet.dissec
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -4368,7 +4676,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_payload.dissect = funct
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -4398,12 +4708,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4412,7 +4722,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -4445,16 +4757,16 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_tcp_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4491,7 +4803,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: SesM Packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4543,7 +4857,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.tcp_packet.dissect = functio
   return index
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -4560,7 +4876,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_session.dissect = fun
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_of_session = {}
 
 -- Display: Start Of Session
@@ -4577,7 +4895,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_of_session.dissect = f
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4594,7 +4914,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.heartbeat.dissect = function
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.payload = {}
 
 -- Dispatch: Payload
@@ -4615,7 +4937,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.payload.dissect = function(b
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -4653,12 +4977,12 @@ end
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4667,7 +4991,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message = {}
 
 -- Display: Mach Message
@@ -4700,16 +5026,16 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4725,7 +5051,9 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Udp Packet
+
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -4800,13 +5128,13 @@ function omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.dissector(buffe
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_sapphireoptions_complextopofmarket_mach_v1_0_a.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_complextopofmarket_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_sapphireoptions_complextopofmarket_mach_v1_0_a.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

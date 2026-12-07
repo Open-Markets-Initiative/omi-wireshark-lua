@@ -187,6 +187,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -244,7 +258,9 @@ end
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.2.b Fields
 -----------------------------------------------------------------------
 
--- Active On Miax
+-- ***********************************************************************
+-- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.active_on_miax = {}
 
 -- Size: Active On Miax
@@ -270,12 +286,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.active_on_miax.dissect = functio
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.active_on_miax.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.active_on_miax.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.active_on_miax, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.active_on_miax, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Condition
+-- ***********************************************************************
+-- Bid Condition: Top of Strategy Market Quote Conditions
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_condition = {}
 
 -- Size: Bid Condition
@@ -306,12 +324,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_condition.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_condition.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_condition, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price 2
+-- ***********************************************************************
+-- Bid Price 2: MIAX Best Bid net price.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_2 = {}
 
 -- Size: Bid Price 2
@@ -338,12 +358,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_2.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_2.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_price_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price 8
+-- ***********************************************************************
+-- Bid Price 8: MIAX Best Bid net price.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_8 = {}
 
 -- Size: Bid Price 8
@@ -370,12 +392,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_8.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_8.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_price_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_price_8, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_price_8, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Priority Customer Size 2
+-- ***********************************************************************
+-- Bid Priority Customer Size 2: Aggregate size of Priority Customer contracts at MIAX Best Bid
+-- Price for the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_2 = {}
 
 -- Size: Bid Priority Customer Size 2
@@ -396,12 +421,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_2.dis
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_priority_customer_size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_priority_customer_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Priority Customer Size 4
+-- ***********************************************************************
+-- Bid Priority Customer Size 4: Aggregate size of Priority Customer contracts at MIAX Best Bid
+-- Price for the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_4 = {}
 
 -- Size: Bid Priority Customer Size 4
@@ -422,12 +450,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_4.dis
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_priority_customer_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_priority_customer_size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_priority_customer_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 2
+-- ***********************************************************************
+-- Bid Size 2: Aggregate size at MIAX Best Bid Net Price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_2 = {}
 
 -- Size: Bid Size 2
@@ -448,12 +478,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_2.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 4
+-- ***********************************************************************
+-- Bid Size 4: Aggregate size at MIAX Best Bid Net Price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_4 = {}
 
 -- Size: Bid Size 4
@@ -474,12 +506,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_4.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.bid_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.bid_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.call_or_put = {}
 
 -- Size: Call Or Put
@@ -505,12 +539,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.call_or_put.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.call_or_put.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.closing_time = {}
 
 -- Size: Closing Time
@@ -528,12 +564,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.closing_time.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason
+-- ***********************************************************************
+-- Event Reason: Event Reason value
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.event_reason = {}
 
 -- Size: Event Reason
@@ -559,12 +597,16 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.event_reason.dissect = function(
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.event_reason.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
+-- field.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_nano_seconds = {}
 
 -- Size: Expected Event Time Nano Seconds
@@ -585,12 +627,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_nano_seconds
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_nano_seconds.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_nano_seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.expected_event_time_nano_seconds, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.expected_event_time_nano_seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds
+-- ***********************************************************************
+-- Expected Event Time Seconds: Seconds portion of the expected time of the event. Always use in
+-- conjunction with the Nano-seconds part field.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_seconds = {}
 
 -- Size: Expected Event Time Seconds
@@ -611,19 +656,21 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.expected_event_time_seconds.diss
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.expiration_date = {}
 
 -- Size: Expiration Date
@@ -645,12 +692,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.expiration_date.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of contracts for this leg is: LegRatioQty
+-- * OrderQty
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -671,12 +721,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_ratio_qty.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_ratio_qty.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_side = {}
 
 -- Size: Leg Side
@@ -702,12 +754,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_side.dissect = function(buff
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_side.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per MIAX rules
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -734,12 +789,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.liquidity_acceptance_increment_i
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Long Term Option
+-- ***********************************************************************
+-- Long Term Option: Long Term Option value
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.long_term_option = {}
 
 -- Size: Long Term Option
@@ -765,12 +822,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.long_term_option.dissect = funct
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.long_term_option.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.message_type = {}
 
 -- Size: Message Type
@@ -806,12 +865,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.message_type.dissect = function(
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.message_type.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Miax Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by MIAX
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.miax_bbo_posting_increment_indicator = {}
 
 -- Size: Miax Bbo Posting Increment Indicator
@@ -838,12 +900,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.miax_bbo_posting_increment_indic
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.miax_bbo_posting_increment_indicator.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.miax_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.miax_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.miax_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on MIAX system today.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -864,12 +928,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.nanoseconds.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.nanoseconds.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Net Price
+-- ***********************************************************************
+-- Net Price: The net transaction price of the complex package. (Leg component prices times base
+-- sizes +/- other leg component prices times their base sizes, split pricing accounted for)
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.net_price = {}
 
 -- Size: Net Price
@@ -896,12 +963,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.net_price.dissect = function(buf
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.net_price.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.net_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.net_price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.net_price, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Variable from 2 to 8
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -922,12 +991,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.number_of_legs.dissect = functio
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.number_of_legs.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Condition
+-- ***********************************************************************
+-- Offer Condition: Top of Strategy Market Quote Conditions
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_condition = {}
 
 -- Size: Offer Condition
@@ -958,12 +1029,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_condition.dissect = functi
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_condition.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_condition, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price 2
+-- ***********************************************************************
+-- Offer Price 2: MIAX Best Offer net price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_2 = {}
 
 -- Size: Offer Price 2
@@ -990,12 +1063,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_2.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_2.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_price_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price 8
+-- ***********************************************************************
+-- Offer Price 8: MIAX Best Offer net price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_8 = {}
 
 -- Size: Offer Price 8
@@ -1022,12 +1097,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_8.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_8.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_price_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_price_8, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_price_8, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Priority Customer Size 2
+-- ***********************************************************************
+-- Offer Priority Customer Size 2: Aggregate size of Priority Customer contracts at MIAX Best Offer
+-- Price for the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_2 = {}
 
 -- Size: Offer Priority Customer Size 2
@@ -1048,12 +1126,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_2.d
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_priority_customer_size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_priority_customer_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Priority Customer Size 4
+-- ***********************************************************************
+-- Offer Priority Customer Size 4: Aggregate size of Priority Customer contracts at MIAX Best Offer
+-- Price for the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_4 = {}
 
 -- Size: Offer Priority Customer Size 4
@@ -1074,12 +1155,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_4.d
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_priority_customer_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_priority_customer_size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_priority_customer_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size 2
+-- ***********************************************************************
+-- Offer Size 2: Aggregate size at MIAX Best Bid Net Price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_2 = {}
 
 -- Size: Offer Size 2
@@ -1100,12 +1183,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_2.dissect = function(
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size 4
+-- ***********************************************************************
+-- Offer Size 4: Aggregate size at MIAX Best Bid Net Price
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_4 = {}
 
 -- Size: Offer Size 4
@@ -1126,12 +1211,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_4.dissect = function(
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.offer_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.offer_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_time = {}
 
 -- Size: Opening Time
@@ -1149,12 +1236,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_time.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market:
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1195,12 +1285,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code.d
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_length = {}
 
 -- Size: Packet Length
@@ -1221,12 +1313,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_length.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_length.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_type = {}
 
 -- Size: Packet Type
@@ -1254,12 +1348,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_type.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_type.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: MIAX Best price at the time stated in Timestamp and side specified in Message Type.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_2 = {}
 
 -- Size: Price 2
@@ -1286,12 +1382,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_2.dissect = function(buffe
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_2.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.price_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price 8
+-- ***********************************************************************
+-- Price 8: MIAX Best price at the time stated in Timestamp and side specified in Message Type.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_8 = {}
 
 -- Size: Price 8
@@ -1318,12 +1416,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_8.dissect = function(buffe
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_8.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.price_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.price_8, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.price_8, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Customer Size 2
+-- ***********************************************************************
+-- Priority Customer Size 2: Aggregate size of Priority Customer contracts at MIAX Best Price for
+-- the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_2 = {}
 
 -- Size: Priority Customer Size 2
@@ -1344,12 +1445,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_2.dissect
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_customer_size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_customer_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Customer Size 4
+-- ***********************************************************************
+-- Priority Customer Size 4: Aggregate size of Priority Customer contracts at MIAX Best Price for
+-- the Complex Strategy
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_4 = {}
 
 -- Size: Priority Customer Size 4
@@ -1370,12 +1474,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_4.dissect
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_customer_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_customer_size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_customer_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Quote Width
+-- ***********************************************************************
+-- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
+-- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_quote_width = {}
 
 -- Size: Priority Quote Width
@@ -1402,12 +1509,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_quote_width.dissect = f
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_quote_width.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.priority_quote_width.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_quote_width, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.priority_quote_width, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
+-- valid for that session.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.product_id = {}
 
 -- Size: Product Id
@@ -1428,12 +1538,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.product_id.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.product_id.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1454,12 +1566,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_1.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_1.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1480,12 +1594,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_10.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_10.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -1506,12 +1622,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_16.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_16.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1532,12 +1650,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_8.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_8.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restricted Option
+-- ***********************************************************************
+-- Restricted Option: Restricted Option value
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1563,12 +1683,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.restricted_option.dissect = func
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.restricted_option.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.seconds = {}
 
 -- Size: Seconds
@@ -1585,8 +1708,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.seconds.generated = function(val
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.seconds
   if miax_miaxoptions_complextopofmarket_mach_v1_2_b.timestamp_format == 3 then field = omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -1601,12 +1724,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.seconds.dissect = function(buffe
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1624,12 +1749,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.security_symbol.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this data packet
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1650,12 +1777,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.sequence_number.dissect = functi
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.sequence_number.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: MIAX assigned ID for the current trading session
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_id = {}
 
 -- Size: Session Id
@@ -1676,12 +1805,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_id.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_id.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_number = {}
 
 -- Size: Session Number
@@ -1702,12 +1833,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_number.dissect = functio
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_number.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Size 2
+-- ***********************************************************************
+-- Size 2: Aggregate size at MIAX Best Price at the time stated in Timestamp and side specified in
+-- Message Type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_2 = {}
 
 -- Size: Size 2
@@ -1728,12 +1862,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_2.dissect = function(buffer
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_2.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.size_2, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Size 4
+-- ***********************************************************************
+-- Size 4: Aggregate size at MIAX Best Price at the time stated in Timestamp and side specified in
+-- Message Type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_4 = {}
 
 -- Size: Size 4
@@ -1754,12 +1891,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_4.dissect = function(buffer
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_4.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.size_4, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: MIAX Strategy ID is assigned per trading day and is valid only for that day.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_id = {}
 
 -- Size: Strategy Id
@@ -1780,12 +1919,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_id.dissect = function(b
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_id.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.strike_price = {}
 
 -- Size: Strike Price
@@ -1812,12 +1953,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.strike_price.dissect = function(
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strike_price.translate(raw)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_status = {}
 
 -- Size: System Status
@@ -1845,12 +1988,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_status.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_status.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Top Of Market Quote Condition
+-- ***********************************************************************
+-- Top Of Market Quote Condition: Top of Strategy Market Quote Conditions
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.top_of_market_quote_condition = {}
 
 -- Size: Top Of Market Quote Condition
@@ -1881,12 +2026,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.top_of_market_quote_condition.di
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.top_of_market_quote_condition.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.top_of_market_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.top_of_market_quote_condition, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.top_of_market_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Trade Condition Type
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1912,12 +2059,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_condition.dissect = functi
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_condition.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique Complex Trade ID assigned to every trade.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_id = {}
 
 -- Size: Trade Id
@@ -1938,12 +2087,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_id.dissect = function(buff
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_id.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Size
+-- ***********************************************************************
+-- Trade Size: Number of strategies executed in this trade
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_size = {}
 
 -- Size: Trade Size
@@ -1964,12 +2115,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_size.dissect = function(bu
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_size.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_size, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status value
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.trading_status = {}
 
 -- Size: Trading Status
@@ -1996,12 +2149,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.trading_status.dissect = functio
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trading_status.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2019,12 +2174,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_symbol.dissect = func
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Update Reason
+-- ***********************************************************************
+-- Update Reason: Update Reason value
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.update_reason = {}
 
 -- Size: Update Reason
@@ -2050,12 +2207,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.update_reason.dissect = function
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.update_reason.parse(range)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Eg: CTOM01.01
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.version = {}
 
 -- Size: Version
@@ -2073,12 +2232,14 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.version.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.version, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.timestamp = {}
 
 -- Translate: Timestamp
@@ -2103,12 +2264,12 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.timestamp.composite = function(b
   local nanoseconds = range:le_uint()
   local value = miax_miaxoptions_complextopofmarket_mach_v1_2_b.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.timestamp, range, value, display)
 
   miax_miaxoptions_complextopofmarket_mach_v1_2_b.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2131,7 +2292,10 @@ end
 -- Dissect Miax MiaxOptions ComplexTopOfMarket Mach 1.2.b
 -----------------------------------------------------------------------
 
--- Underlying Trading Status Notification Message
+-- ***********************************************************************
+-- Underlying Trading Status Notification Message: This message format will be used to notify firms
+-- of changes to the trading status of all the options of an underlying
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_trading_status_notification_message = {}
 
 -- Size: Underlying Trading Status Notification Message
@@ -2177,12 +2341,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.underlying_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.underlying_trading_status_notification_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2191,7 +2355,10 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.underlying_trading_status_notifi
   end
 end
 
--- Strategy Last Sale Message
+-- ***********************************************************************
+-- Strategy Last Sale Message: This is the message format that will be used to disseminate Trades
+-- that are resulting from executions on MIAX during the current trading session
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_last_sale_message = {}
 
 -- Size: Strategy Last Sale Message
@@ -2245,12 +2412,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strategy_last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.strategy_last_sale_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2259,7 +2426,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.strategy_last_sale_message.disse
   end
 end
 
--- Complex Double Sided Top Of Market Wide Message
+-- ***********************************************************************
+-- Complex Double Sided Top Of Market Wide Message: This is the message format that will be used to
+-- disseminate both sides of the MIAX top of market for strategies (cMBBO) with net prices or
+-- aggregate sizes which cannot be specified in the compact format.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_wide_message = {}
 
 -- Size: Complex Double Sided Top Of Market Wide Message
@@ -2321,12 +2492,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_wide_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_double_sided_top_of_market_wide_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_double_sided_top_of_market_wide_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_wide_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_wide_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2335,7 +2506,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_mark
   end
 end
 
--- Complex Double Sided Top Of Market Compact Message
+-- ***********************************************************************
+-- Complex Double Sided Top Of Market Compact Message: This is the message format that will be used
+-- to disseminate both sides of the MIAX top of market for strategies (cMBBO) with low net price and
+-- small aggregate size.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_compact_message = {}
 
 -- Size: Complex Double Sided Top Of Market Compact Message
@@ -2397,12 +2572,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_compact_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_double_sided_top_of_market_compact_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_double_sided_top_of_market_compact_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_compact_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_market_compact_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2411,7 +2586,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_double_sided_top_of_mark
   end
 end
 
--- Complex Top Of Market Offer Wide Message
+-- ***********************************************************************
+-- Complex Top Of Market Offer Wide Message: This is the message format that will be used to
+-- disseminate MIAX Complex Top of Market for strategies with high net price or large aggregate MIAX
+-- Best Bid or Offer (MBBO) size.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_wide_message = {}
 
 -- Size: Complex Top Of Market Offer Wide Message
@@ -2457,12 +2636,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_wide_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_offer_wide_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_offer_wide_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_wide_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_wide_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2471,7 +2650,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_wide
   end
 end
 
--- Complex Top Of Market Bid Wide Message
+-- ***********************************************************************
+-- Complex Top Of Market Bid Wide Message: This is the message format that will be used to
+-- disseminate MIAX Complex Top of Market for strategies with high net price or large aggregate MIAX
+-- Best Bid or Offer (MBBO) size.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_wide_message = {}
 
 -- Size: Complex Top Of Market Bid Wide Message
@@ -2517,12 +2700,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_wide_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_bid_wide_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_bid_wide_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_wide_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_wide_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2531,7 +2714,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_wide_m
   end
 end
 
--- Complex Top Of Market Offer Compact Message
+-- ***********************************************************************
+-- Complex Top Of Market Offer Compact Message: This is the message format that will be used to
+-- disseminate each side of the MIAX Complex Top of Market for options with low Net Price and small
+-- aggregate MIAX Best Bid or Offer (MBBO) size
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_compact_message = {}
 
 -- Size: Complex Top Of Market Offer Compact Message
@@ -2577,12 +2764,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_compact_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_offer_compact_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_offer_compact_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_compact_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_compact_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2591,7 +2778,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_offer_comp
   end
 end
 
--- Complex Top Of Market Bid Compact Message
+-- ***********************************************************************
+-- Complex Top Of Market Bid Compact Message: This is the message format that will be used to
+-- disseminate each side of the MIAX Complex Top of Market for options with low Net Price and small
+-- aggregate MIAX Best Bid or Offer (MBBO) size
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_compact_message = {}
 
 -- Size: Complex Top Of Market Bid Compact Message
@@ -2637,12 +2828,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_compact_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_bid_compact_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_top_of_market_bid_compact_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_compact_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_compact_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2651,7 +2842,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_top_of_market_bid_compac
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_state_message = {}
 
 -- Size: System State Message
@@ -2689,12 +2884,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_state_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2703,7 +2898,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_state_message.dissect = f
   end
 end
 
--- Leg Definition
+-- ***********************************************************************
+-- Leg Definition: Complex Strategy Number of Legs
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition = {}
 
 -- Size: Leg Definition
@@ -2724,8 +2921,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition.fields = function
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -2751,12 +2948,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.leg_definition, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2765,7 +2962,10 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.leg_definition.dissect = functio
   end
 end
 
--- Complex Strategy Definition Message
+-- ***********************************************************************
+-- Complex Strategy Definition Message: This is the message format that will be used to disseminate
+-- stock option strategies traded on MIAX for the current session.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_strategy_definition_message = {}
 
 -- Calculate size of: Complex Strategy Definition Message
@@ -2848,12 +3048,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_strategy_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_strategy_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.complex_strategy_definition_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_strategy_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_strategy_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2862,7 +3062,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.complex_strategy_definition_mess
   end
 end
 
--- Simple Series Update Message
+-- ***********************************************************************
+-- Simple Series Update Message: This is the message format that will be used to disseminate all
+-- Option series traded on MIAX for the current session. The product ID sent in this message is what
+-- will be disseminated in Top of Market BBO and Last Sale messages.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.simple_series_update_message = {}
 
 -- Size: Simple Series Update Message
@@ -2956,12 +3160,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.simple_series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.simple_series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.simple_series_update_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.simple_series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.simple_series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2970,7 +3174,10 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.simple_series_update_message.dis
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the “seconds”
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_time_message = {}
 
 -- Size: System Time Message
@@ -3003,12 +3210,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.system_time_message, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3017,7 +3224,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.system_time_message.dissect = fu
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.data = {}
 
 -- Dispatch: Data
@@ -3046,7 +3255,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.data.dissect = function(buffer, 
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.application_message = {}
 
 -- Read runtime size of: Application Message
@@ -3084,11 +3295,11 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.application_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.application_message, buffer(offset, 0))
     local current = miax_miaxoptions_complextopofmarket_mach_v1_2_b.application_message.fields(buffer, offset, packet, parent, size_of_application_message)
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3099,7 +3310,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.application_message.dissect = fu
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.end_of_session = {}
 
 -- Display: End Of Session
@@ -3116,7 +3329,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.end_of_session.dissect = functio
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.start_of_session = {}
 
 -- Display: Start Of Session
@@ -3133,7 +3348,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.start_of_session.dissect = funct
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3150,7 +3367,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.heartbeat.dissect = function(buf
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.payload = {}
 
 -- Dispatch: Payload
@@ -3171,7 +3390,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.payload.dissect = function(buffe
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -3209,12 +3430,12 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3223,7 +3444,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_packet_header.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_message = {}
 
 -- Display: Mach Message
@@ -3256,16 +3479,16 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_message.dissect = function(
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3281,7 +3504,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.mach_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Packet
+
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet = {}
 
 -- Verify required size of Udp packet
@@ -3355,7 +3580,7 @@ function omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.dissector(buffer, p
   packet.cols.protocol = omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b, buffer(), omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b, buffer(), omi_miax_miaxoptions_complextopofmarket_mach_v1_2_b.description, "("..buffer:len().." Bytes)")
   return miax_miaxoptions_complextopofmarket_mach_v1_2_b.packet.dissect(buffer, packet, protocol)
 end
 

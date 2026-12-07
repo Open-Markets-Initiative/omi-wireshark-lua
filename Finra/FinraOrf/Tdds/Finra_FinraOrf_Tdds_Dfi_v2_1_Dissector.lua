@@ -163,6 +163,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -209,7 +223,9 @@ end
 -- Finra FinraOrf Tdds Dfi 2.1 Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: used to relate the status of the individual security or marketplace
+
 finra_finraorf_tdds_dfi_v2_1.action = {}
 
 -- Size: Action
@@ -237,12 +253,14 @@ finra_finraorf_tdds_dfi_v2_1.action.dissect = function(buffer, offset, packet, p
   local value = finra_finraorf_tdds_dfi_v2_1.action.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.action, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Administrative Message Type
+
 finra_finraorf_tdds_dfi_v2_1.administrative_message_type = {}
 
 -- Size: Administrative Message Type
@@ -270,12 +288,15 @@ finra_finraorf_tdds_dfi_v2_1.administrative_message_type.dissect = function(buff
   local value = finra_finraorf_tdds_dfi_v2_1.administrative_message_type.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.administrative_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.administrative_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.administrative_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- As Of Indicator
+-- ***********************************************************************
+-- As Of Indicator: This field will be populated if the transaction being reported is an As/Of
+-- trade, Reversal, Cancel or Correction from a prior business day
+
 finra_finraorf_tdds_dfi_v2_1.as_of_indicator = {}
 
 -- Size: As Of Indicator
@@ -306,12 +327,15 @@ finra_finraorf_tdds_dfi_v2_1.as_of_indicator.dissect = function(buffer, offset, 
   local value = finra_finraorf_tdds_dfi_v2_1.as_of_indicator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.as_of_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.as_of_indicator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.as_of_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: This Closing Price field reflects the final last sale eligible transaction
+-- reported to ORF for the security during the current business day
+
 finra_finraorf_tdds_dfi_v2_1.closing_price = {}
 
 -- Size: Closing Price
@@ -331,25 +355,28 @@ finra_finraorf_tdds_dfi_v2_1.closing_price.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, "Closing Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, "Closing Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, "Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, "Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Denominator
+-- ***********************************************************************
+-- Closing Price Denominator: The Closing Price Denominator field indicates the whole dollar and
+-- decimal digit composition of the Closing Price field
+
 finra_finraorf_tdds_dfi_v2_1.closing_price_denominator = {}
 
 -- Size: Closing Price Denominator
@@ -370,12 +397,15 @@ finra_finraorf_tdds_dfi_v2_1.closing_price_denominator.dissect = function(buffer
   local value = finra_finraorf_tdds_dfi_v2_1.closing_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.closing_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Market Center
+-- ***********************************************************************
+-- Closing Price Market Center: This field indicates the market center responsible for the closing
+-- price
+
 finra_finraorf_tdds_dfi_v2_1.closing_price_market_center = {}
 
 -- Size: Closing Price Market Center
@@ -403,12 +433,14 @@ finra_finraorf_tdds_dfi_v2_1.closing_price_market_center.dissect = function(buff
   local value = finra_finraorf_tdds_dfi_v2_1.closing_price_market_center.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.closing_price_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price_market_center, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_price_market_center, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Control Message Type
+
 finra_finraorf_tdds_dfi_v2_1.control_message_type = {}
 
 -- Size: Control Message Type
@@ -441,12 +473,14 @@ finra_finraorf_tdds_dfi_v2_1.control_message_type.dissect = function(buffer, off
   local value = finra_finraorf_tdds_dfi_v2_1.control_message_type.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.control_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.control_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.control_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to follow this header
+
 finra_finraorf_tdds_dfi_v2_1.count = {}
 
 -- Size: Count
@@ -467,12 +501,14 @@ finra_finraorf_tdds_dfi_v2_1.count.dissect = function(buffer, offset, packet, pa
   local value = finra_finraorf_tdds_dfi_v2_1.count.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.count, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: This field indicates the currency in which the trade transaction was reported
+
 finra_finraorf_tdds_dfi_v2_1.currency = {}
 
 -- Size: Currency
@@ -490,12 +526,15 @@ finra_finraorf_tdds_dfi_v2_1.currency.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.currency, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Daily High Price
+-- ***********************************************************************
+-- Daily High Price: This Daily High Price field indicates the highest price at which the security
+-- traded during the session
+
 finra_finraorf_tdds_dfi_v2_1.daily_high_price = {}
 
 -- Size: Daily High Price
@@ -515,25 +554,28 @@ finra_finraorf_tdds_dfi_v2_1.daily_high_price.dissect = function(buffer, offset,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.daily_high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Daily High Price Denominator
+-- ***********************************************************************
+-- Daily High Price Denominator: The Closing Price Denominator field indicates the whole dollar and
+-- decimal digit composition of the Closing Price field
+
 finra_finraorf_tdds_dfi_v2_1.daily_high_price_denominator = {}
 
 -- Size: Daily High Price Denominator
@@ -554,12 +596,15 @@ finra_finraorf_tdds_dfi_v2_1.daily_high_price_denominator.dissect = function(buf
   local value = finra_finraorf_tdds_dfi_v2_1.daily_high_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.daily_high_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_high_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Low Price
+-- ***********************************************************************
+-- Daily Low Price: This Daily High Price field indicates the lowest price at which the security
+-- traded during the session
+
 finra_finraorf_tdds_dfi_v2_1.daily_low_price = {}
 
 -- Size: Daily Low Price
@@ -579,25 +624,28 @@ finra_finraorf_tdds_dfi_v2_1.daily_low_price.dissect = function(buffer, offset, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.daily_low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Daily Low Price Denominator
+-- ***********************************************************************
+-- Daily Low Price Denominator: The Closing Price Denominator field indicates the whole dollar and
+-- decimal digit composition of the Closing Price field
+
 finra_finraorf_tdds_dfi_v2_1.daily_low_price_denominator = {}
 
 -- Size: Daily Low Price Denominator
@@ -618,12 +666,14 @@ finra_finraorf_tdds_dfi_v2_1.daily_low_price_denominator.dissect = function(buff
   local value = finra_finraorf_tdds_dfi_v2_1.daily_low_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.daily_low_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.daily_low_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Day
+-- ***********************************************************************
+-- Day: The day of the month the transaction occurred
+
 finra_finraorf_tdds_dfi_v2_1.day = {}
 
 -- Size: Day
@@ -643,25 +693,27 @@ finra_finraorf_tdds_dfi_v2_1.day.dissect = function(buffer, offset, packet, pare
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, "Day: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, "Day: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Fractional Second
+-- ***********************************************************************
+-- Fractional Second: The smallest unit of seconds, up to nanoseconds, the transaction occurred.
+
 finra_finraorf_tdds_dfi_v2_1.fractional_second = {}
 
 -- Size: Fractional Second
@@ -681,25 +733,28 @@ finra_finraorf_tdds_dfi_v2_1.fractional_second.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, "Fractional Second: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, "Fractional Second: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, "Fractional Second: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, "Fractional Second: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Fractional Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.fractional_second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.fractional_second, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The High Price field indicates the highest price at which the security traded up to
+-- the current point in the trading session
+
 finra_finraorf_tdds_dfi_v2_1.high_price = {}
 
 -- Size: High Price
@@ -719,25 +774,28 @@ finra_finraorf_tdds_dfi_v2_1.high_price.dissect = function(buffer, offset, packe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, "High Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, "High Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- High Price Denominator
+-- ***********************************************************************
+-- High Price Denominator: The High Price Denominator indicates the whole dollar and decimal digit
+-- composition of the High Price field
+
 finra_finraorf_tdds_dfi_v2_1.high_price_denominator = {}
 
 -- Size: High Price Denominator
@@ -758,12 +816,14 @@ finra_finraorf_tdds_dfi_v2_1.high_price_denominator.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.high_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.high_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.high_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Hour
+-- ***********************************************************************
+-- Hour: The hour of the day the transaction occurred in military time
+
 finra_finraorf_tdds_dfi_v2_1.hour = {}
 
 -- Size: Hour
@@ -783,25 +843,28 @@ finra_finraorf_tdds_dfi_v2_1.hour.dissect = function(buffer, offset, packet, par
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.hour.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.hour, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Price
+-- ***********************************************************************
+-- Last Sale Price: This Last Sale Price field indicates the current last sale price for the given
+-- security
+
 finra_finraorf_tdds_dfi_v2_1.last_sale_price = {}
 
 -- Size: Last Sale Price
@@ -821,25 +884,28 @@ finra_finraorf_tdds_dfi_v2_1.last_sale_price.dissect = function(buffer, offset, 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.last_sale_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Price Denominator
+-- ***********************************************************************
+-- Last Sale Price Denominator: The Last Sale Price Denominator field indicates the whole dollar and
+-- decimal digit composition of the Last Sale Price field
+
 finra_finraorf_tdds_dfi_v2_1.last_sale_price_denominator = {}
 
 -- Size: Last Sale Price Denominator
@@ -860,12 +926,15 @@ finra_finraorf_tdds_dfi_v2_1.last_sale_price_denominator.dissect = function(buff
   local value = finra_finraorf_tdds_dfi_v2_1.last_sale_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.last_sale_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Price Market Center
+-- ***********************************************************************
+-- Last Sale Price Market Center: This field indicates the market center responsible for the closing
+-- price
+
 finra_finraorf_tdds_dfi_v2_1.last_sale_price_market_center = {}
 
 -- Size: Last Sale Price Market Center
@@ -893,12 +962,14 @@ finra_finraorf_tdds_dfi_v2_1.last_sale_price_market_center.dissect = function(bu
   local value = finra_finraorf_tdds_dfi_v2_1.last_sale_price_market_center.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.last_sale_price_market_center.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price_market_center, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.last_sale_price_market_center, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of data message not including this field
+
 finra_finraorf_tdds_dfi_v2_1.length = {}
 
 -- Size: Length
@@ -919,12 +990,15 @@ finra_finraorf_tdds_dfi_v2_1.length.dissect = function(buffer, offset, packet, p
   local value = finra_finraorf_tdds_dfi_v2_1.length.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.length, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The Low Price field indicates the lowest price at which the security traded up to the
+-- current point in the trading session
+
 finra_finraorf_tdds_dfi_v2_1.low_price = {}
 
 -- Size: Low Price
@@ -944,25 +1018,28 @@ finra_finraorf_tdds_dfi_v2_1.low_price.dissect = function(buffer, offset, packet
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, "Low Price: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, "Low Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price Denominator
+-- ***********************************************************************
+-- Low Price Denominator: The Low Price Denominator field indicates the whole dollar and decimal
+-- digit composition of the Low Price field
+
 finra_finraorf_tdds_dfi_v2_1.low_price_denominator = {}
 
 -- Size: Low Price Denominator
@@ -983,12 +1060,15 @@ finra_finraorf_tdds_dfi_v2_1.low_price_denominator.dissect = function(buffer, of
   local value = finra_finraorf_tdds_dfi_v2_1.low_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.low_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.low_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Originator Id
+-- ***********************************************************************
+-- Market Center Originator Id: This field indicates the market center or system that originated the
+-- message that follows
+
 finra_finraorf_tdds_dfi_v2_1.market_center_originator_id = {}
 
 -- Size: Market Center Originator Id
@@ -1011,12 +1091,15 @@ finra_finraorf_tdds_dfi_v2_1.market_center_originator_id.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.market_center_originator_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.market_center_originator_id, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.market_center_originator_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Wide Circuit Breaker Reason Code
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Reason Code: The Reason Code indicates the reason for the current
+-- trading action status.
+
 finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_reason_code = {}
 
 -- Size: Market Wide Circuit Breaker Reason Code
@@ -1050,12 +1133,14 @@ finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_reason_code.dissect = f
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.market_wide_circuit_breaker_reason_code, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.market_wide_circuit_breaker_reason_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Category
+
 finra_finraorf_tdds_dfi_v2_1.message_category = {}
 
 -- Size: Message Category
@@ -1082,12 +1167,14 @@ finra_finraorf_tdds_dfi_v2_1.message_category.dissect = function(buffer, offset,
   local value = finra_finraorf_tdds_dfi_v2_1.message_category.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.message_category, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Minute
+-- ***********************************************************************
+-- Minute: The minute of the hour the transaction occurred.
+
 finra_finraorf_tdds_dfi_v2_1.minute = {}
 
 -- Size: Minute
@@ -1107,25 +1194,27 @@ finra_finraorf_tdds_dfi_v2_1.minute.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.minute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.minute, range, value, display)
 
   return offset + length, value
 end
 
--- Month
+-- ***********************************************************************
+-- Month: The month the transaction occurred
+
 finra_finraorf_tdds_dfi_v2_1.month = {}
 
 -- Size: Month
@@ -1145,25 +1234,28 @@ finra_finraorf_tdds_dfi_v2_1.month.dissect = function(buffer, offset, packet, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, "Month: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, "Month: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Amount
+-- ***********************************************************************
+-- Net Change Amount: The Net Change Amount field reflects the absolute value of the difference
+-- between the current closing price and the adjusted previous day’s closing price
+
 finra_finraorf_tdds_dfi_v2_1.net_change_amount = {}
 
 -- Size: Net Change Amount
@@ -1183,25 +1275,28 @@ finra_finraorf_tdds_dfi_v2_1.net_change_amount.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, "Net Change Amount: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, "Net Change Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, "Net Change Amount: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, "Net Change Amount: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Net Change Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.net_change_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Denominator
+-- ***********************************************************************
+-- Net Change Denominator: The Net Change Denominator indicates the whole dollar and decimal digit
+-- composition of the Net Change Amount field
+
 finra_finraorf_tdds_dfi_v2_1.net_change_denominator = {}
 
 -- Size: Net Change Denominator
@@ -1222,12 +1317,14 @@ finra_finraorf_tdds_dfi_v2_1.net_change_denominator.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.net_change_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.net_change_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change Direction
+-- ***********************************************************************
+-- Net Change Direction: This field indicates the direction of net change field
+
 finra_finraorf_tdds_dfi_v2_1.net_change_direction = {}
 
 -- Size: Net Change Direction
@@ -1258,12 +1355,15 @@ finra_finraorf_tdds_dfi_v2_1.net_change_direction.dissect = function(buffer, off
   local value = finra_finraorf_tdds_dfi_v2_1.net_change_direction.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.net_change_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_direction, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.net_change_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Price Change Indicator
+-- ***********************************************************************
+-- Price Change Indicator: The Price Change Indicator field indicates if the high, low, and/or last
+-- sale prices were impacted by the current trade transaction.
+
 finra_finraorf_tdds_dfi_v2_1.price_change_indicator = {}
 
 -- Size: Price Change Indicator
@@ -1295,12 +1395,15 @@ finra_finraorf_tdds_dfi_v2_1.price_change_indicator.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.price_change_indicator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.price_change_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.price_change_indicator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.price_change_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Report Function
+-- ***********************************************************************
+-- Report Function: This Function field denotes if the original trade report is being cancelled or
+-- was reported in error
+
 finra_finraorf_tdds_dfi_v2_1.report_function = {}
 
 -- Size: Report Function
@@ -1327,12 +1430,14 @@ finra_finraorf_tdds_dfi_v2_1.report_function.dissect = function(buffer, offset, 
   local value = finra_finraorf_tdds_dfi_v2_1.report_function.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.report_function.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_function, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_function, range, value, display)
 
   return offset + length, value
 end
 
--- Report Volume
+-- ***********************************************************************
+-- Report Volume: This field denotes the number of shares reported in the current Trade Report
+
 finra_finraorf_tdds_dfi_v2_1.report_volume = {}
 
 -- Size: Report Volume
@@ -1352,25 +1457,27 @@ finra_finraorf_tdds_dfi_v2_1.report_volume.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, "Report Volume: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, "Report Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, "Report Volume: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, "Report Volume: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Report Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.report_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Report Volume Short
+-- ***********************************************************************
+-- Report Volume Short: This field denotes the number of shares reported in the current Trade Report
+
 finra_finraorf_tdds_dfi_v2_1.report_volume_short = {}
 
 -- Size: Report Volume Short
@@ -1390,25 +1497,27 @@ finra_finraorf_tdds_dfi_v2_1.report_volume_short.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, "Report Volume Short: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, "Report Volume Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, "Report Volume Short: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, "Report Volume Short: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Report Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.report_volume_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.report_volume_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This field will be space filled
+
 finra_finraorf_tdds_dfi_v2_1.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1429,12 +1538,15 @@ finra_finraorf_tdds_dfi_v2_1.reserved_1.dissect = function(buffer, offset, packe
   local value = finra_finraorf_tdds_dfi_v2_1.reserved_1.parse(range):tohex(false, " ")
   local display = finra_finraorf_tdds_dfi_v2_1.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Sale Condition Level 1
+-- ***********************************************************************
+-- Sale Condition Level 1: This field is used to denote the sale condition associated with a trade
+-- transaction
+
 finra_finraorf_tdds_dfi_v2_1.sale_condition_level_1 = {}
 
 -- Size: Sale Condition Level 1
@@ -1462,12 +1574,14 @@ finra_finraorf_tdds_dfi_v2_1.sale_condition_level_1.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_1.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_1, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Level 2
+-- ***********************************************************************
+-- Sale Condition Level 2: This field is reserved and may be used in the future.
+
 finra_finraorf_tdds_dfi_v2_1.sale_condition_level_2 = {}
 
 -- Size: Sale Condition Level 2
@@ -1488,12 +1602,15 @@ finra_finraorf_tdds_dfi_v2_1.sale_condition_level_2.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_2.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_2, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Level 3
+-- ***********************************************************************
+-- Sale Condition Level 3: This field is used to denote the sale condition associated with a trade
+-- transaction
+
 finra_finraorf_tdds_dfi_v2_1.sale_condition_level_3 = {}
 
 -- Size: Sale Condition Level 3
@@ -1527,12 +1644,15 @@ finra_finraorf_tdds_dfi_v2_1.sale_condition_level_3.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_3.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_3, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sale Condition Level 4
+-- ***********************************************************************
+-- Sale Condition Level 4: This field is used to denote the sale condition associated with a trade
+-- transaction
+
 finra_finraorf_tdds_dfi_v2_1.sale_condition_level_4 = {}
 
 -- Size: Sale Condition Level 4
@@ -1566,12 +1686,14 @@ finra_finraorf_tdds_dfi_v2_1.sale_condition_level_4.dissect = function(buffer, o
   local value = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_4.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.sale_condition_level_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_4, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sale_condition_level_4, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: The second of the minute the transaction occurred
+
 finra_finraorf_tdds_dfi_v2_1.second = {}
 
 -- Size: Second
@@ -1591,25 +1713,28 @@ finra_finraorf_tdds_dfi_v2_1.second.dissect = function(buffer, offset, packet, p
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, "Second: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, "Second: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: This Security Symbol field indicates the security identifier assigned by FINRA
+-- for a given security
+
 finra_finraorf_tdds_dfi_v2_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1627,12 +1752,15 @@ finra_finraorf_tdds_dfi_v2_1.security_symbol.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol Short
+-- ***********************************************************************
+-- Security Symbol Short: This Security Symbol field indicates the security identifier assigned by
+-- FINRA for a given security
+
 finra_finraorf_tdds_dfi_v2_1.security_symbol_short = {}
 
 -- Size: Security Symbol Short
@@ -1650,12 +1778,15 @@ finra_finraorf_tdds_dfi_v2_1.security_symbol_short.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.security_symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.security_symbol_short, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.security_symbol_short, range, value, display)
 
   return offset + length, value
 end
 
--- Sellers Sale Days
+-- ***********************************************************************
+-- Sellers Sale Days: this field will reflect the number of days that may elapse before delivery of
+-- the stock
+
 finra_finraorf_tdds_dfi_v2_1.sellers_sale_days = {}
 
 -- Size: Sellers Sale Days
@@ -1675,25 +1806,27 @@ finra_finraorf_tdds_dfi_v2_1.sellers_sale_days.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, "Sellers Sale Days: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, "Sellers Sale Days: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, "Sellers Sale Days: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, "Sellers Sale Days: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Sellers Sale Days is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.sellers_sale_days.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sellers_sale_days, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 finra_finraorf_tdds_dfi_v2_1.sequence = {}
 
 -- Size: Sequence
@@ -1714,12 +1847,14 @@ finra_finraorf_tdds_dfi_v2_1.sequence.dissect = function(buffer, offset, packet,
   local value = finra_finraorf_tdds_dfi_v2_1.sequence.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sequence, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session the payload relates to
+
 finra_finraorf_tdds_dfi_v2_1.session = {}
 
 -- Size: Session
@@ -1740,12 +1875,14 @@ finra_finraorf_tdds_dfi_v2_1.session.dissect = function(buffer, offset, packet, 
   local value = finra_finraorf_tdds_dfi_v2_1.session.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.session, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.session, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Text
+
 finra_finraorf_tdds_dfi_v2_1.text = {}
 
 -- Display: Text
@@ -1759,12 +1896,15 @@ finra_finraorf_tdds_dfi_v2_1.text.dissect = function(buffer, offset, packet, par
   local value = range:string()
   local display = finra_finraorf_tdds_dfi_v2_1.text.display(value, packet, parent, size)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.text, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.text, range, value, display)
 
   return offset + size, value
 end
 
--- Total Security Volume
+-- ***********************************************************************
+-- Total Security Volume: This field reflects the total number of shares traded during the session
+-- for the given security
+
 finra_finraorf_tdds_dfi_v2_1.total_security_volume = {}
 
 -- Size: Total Security Volume
@@ -1784,25 +1924,27 @@ finra_finraorf_tdds_dfi_v2_1.total_security_volume.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, "Total Security Volume: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, "Total Security Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, "Total Security Volume: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, "Total Security Volume: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Total Security Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.total_security_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.total_security_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Identifier
+-- ***********************************************************************
+-- Trade Identifier: An identifier for tracking trades
+
 finra_finraorf_tdds_dfi_v2_1.trade_identifier = {}
 
 -- Size: Trade Identifier
@@ -1820,12 +1962,14 @@ finra_finraorf_tdds_dfi_v2_1.trade_identifier.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.trade_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_identifier, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_identifier, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Message Type
+
 finra_finraorf_tdds_dfi_v2_1.trade_message_type = {}
 
 -- Size: Trade Message Type
@@ -1853,12 +1997,14 @@ finra_finraorf_tdds_dfi_v2_1.trade_message_type.dissect = function(buffer, offse
   local value = finra_finraorf_tdds_dfi_v2_1.trade_message_type.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.trade_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: This field indicates the trade price for the current transaction
+
 finra_finraorf_tdds_dfi_v2_1.trade_price = {}
 
 -- Size: Trade Price
@@ -1876,12 +2022,15 @@ finra_finraorf_tdds_dfi_v2_1.trade_price.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Denominator
+-- ***********************************************************************
+-- Trade Price Denominator: This field denotes the whole dollar and decimal digit composition for
+-- the Trade Price field
+
 finra_finraorf_tdds_dfi_v2_1.trade_price_denominator = {}
 
 -- Size: Trade Price Denominator
@@ -1902,12 +2051,14 @@ finra_finraorf_tdds_dfi_v2_1.trade_price_denominator.dissect = function(buffer, 
   local value = finra_finraorf_tdds_dfi_v2_1.trade_price_denominator.parse(range)
   local display = finra_finraorf_tdds_dfi_v2_1.trade_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Short
+-- ***********************************************************************
+-- Trade Price Short: This field indicates the trade price for the current transaction.
+
 finra_finraorf_tdds_dfi_v2_1.trade_price_short = {}
 
 -- Size: Trade Price Short
@@ -1927,25 +2078,28 @@ finra_finraorf_tdds_dfi_v2_1.trade_price_short.dissect = function(buffer, offset
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, "Trade Price Short: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, "Trade Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, "Trade Price Short: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, "Trade Price Short: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Trade Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.trade_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Action Reason Code
+-- ***********************************************************************
+-- Trading Action Reason Code: The Reason Code indicates the reason for the current trading action
+-- status.
+
 finra_finraorf_tdds_dfi_v2_1.trading_action_reason_code = {}
 
 -- Size: Trading Action Reason Code
@@ -1985,12 +2139,14 @@ finra_finraorf_tdds_dfi_v2_1.trading_action_reason_code.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = finra_finraorf_tdds_dfi_v2_1.trading_action_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trading_action_reason_code, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trading_action_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Year
+-- ***********************************************************************
+-- Year: The year the transaction occurred
+
 finra_finraorf_tdds_dfi_v2_1.year = {}
 
 -- Size: Year
@@ -2010,20 +2166,20 @@ finra_finraorf_tdds_dfi_v2_1.year.dissect = function(buffer, offset, packet, par
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, "Year: No Value")
+    tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, "Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraorf_tdds_dfi_v2_1.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, display)
+  tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -2033,7 +2189,9 @@ end
 -- Dissect Finra FinraOrf Tdds Dfi 2.1
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Datetime
+
 finra_finraorf_tdds_dfi_v2_1.datetime = {}
 
 -- Size: Datetime
@@ -2083,12 +2241,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.datetime, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2097,7 +2255,9 @@ finra_finraorf_tdds_dfi_v2_1.datetime.dissect = function(buffer, offset, packet,
   end
 end
 
+-- ***********************************************************************
 -- Message Header
+
 finra_finraorf_tdds_dfi_v2_1.message_header = {}
 
 -- Size: Message Header
@@ -2131,12 +2291,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.message_header, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2145,7 +2305,10 @@ finra_finraorf_tdds_dfi_v2_1.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- End Of Trade Reporting Message
+-- ***********************************************************************
+-- End Of Trade Reporting Message: The End of Trade Reporting Control Message signals that the ORF
+-- system is closed for market participant trade transactions
+
 finra_finraorf_tdds_dfi_v2_1.end_of_trade_reporting_message = {}
 
 -- Size: End Of Trade Reporting Message
@@ -2171,12 +2334,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.end_of_trade_reporting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_trade_reporting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_trade_reporting_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.end_of_trade_reporting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.end_of_trade_reporting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2185,7 +2348,11 @@ finra_finraorf_tdds_dfi_v2_1.end_of_trade_reporting_message.dissect = function(b
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: The Sequence Number Reset Message forces the resetting of the
+-- Sequence Number. The Sequence Number will either be reset to zero or to a number greater than the
+-- last number previously transmitted
+
 finra_finraorf_tdds_dfi_v2_1.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -2211,12 +2378,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2225,7 +2392,11 @@ finra_finraorf_tdds_dfi_v2_1.sequence_number_reset_message.dissect = function(bu
   end
 end
 
--- Line Integrity Message
+-- ***********************************************************************
+-- Line Integrity Message: The Line Integrity Control Message will be transmitted at approximately
+-- one-minute intervals to verify the operational integrity of the TDDS message transmission, and
+-- will be intermixed with other messages
+
 finra_finraorf_tdds_dfi_v2_1.line_integrity_message = {}
 
 -- Size: Line Integrity Message
@@ -2251,12 +2422,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.line_integrity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.line_integrity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.line_integrity_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.line_integrity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.line_integrity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2265,7 +2436,10 @@ finra_finraorf_tdds_dfi_v2_1.line_integrity_message.dissect = function(buffer, o
   end
 end
 
--- End Of Transmissions Message
+-- ***********************************************************************
+-- End Of Transmissions Message: The End of Transmissions Message signals that there will be no
+-- further transmissions of data sent through the TDDS line.
+
 finra_finraorf_tdds_dfi_v2_1.end_of_transmissions_message = {}
 
 -- Size: End Of Transmissions Message
@@ -2291,12 +2465,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.end_of_transmissions_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_transmissions_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_transmissions_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.end_of_transmissions_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.end_of_transmissions_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2305,7 +2479,11 @@ finra_finraorf_tdds_dfi_v2_1.end_of_transmissions_message.dissect = function(buf
   end
 end
 
--- End Of Retransmission Requests Message
+-- ***********************************************************************
+-- End Of Retransmission Requests Message: This message signals that no further retransmission
+-- requests will be honored. The End of Retransmission Requests message will be sent three times, at
+-- one-minute intervals
+
 finra_finraorf_tdds_dfi_v2_1.end_of_retransmission_requests_message = {}
 
 -- Size: End Of Retransmission Requests Message
@@ -2331,12 +2509,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.end_of_retransmission_requests_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_retransmission_requests_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_retransmission_requests_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.end_of_retransmission_requests_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.end_of_retransmission_requests_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2345,7 +2523,10 @@ finra_finraorf_tdds_dfi_v2_1.end_of_retransmission_requests_message.dissect = fu
   end
 end
 
--- Market Session Close Message
+-- ***********************************************************************
+-- Market Session Close Message: The Session Close Control Message signals the closing of FINRA’s
+-- market systems for the session indicated in the Message Header
+
 finra_finraorf_tdds_dfi_v2_1.market_session_close_message = {}
 
 -- Size: Market Session Close Message
@@ -2371,12 +2552,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.market_session_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.market_session_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.market_session_close_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.market_session_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.market_session_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2385,7 +2566,10 @@ finra_finraorf_tdds_dfi_v2_1.market_session_close_message.dissect = function(buf
   end
 end
 
--- Market Session Open Message
+-- ***********************************************************************
+-- Market Session Open Message: The Market Session Open Control Message signifies the opening of
+-- FINRA’s market systems for the session indicated in the Message Header
+
 finra_finraorf_tdds_dfi_v2_1.market_session_open_message = {}
 
 -- Size: Market Session Open Message
@@ -2411,12 +2595,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.market_session_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.market_session_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.market_session_open_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.market_session_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.market_session_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2609,10 @@ finra_finraorf_tdds_dfi_v2_1.market_session_open_message.dissect = function(buff
   end
 end
 
--- End Of Day Message
+-- ***********************************************************************
+-- End Of Day Message: The End of Day control message signals the end of active message
+-- dissemination for the TDDS operational cycle
+
 finra_finraorf_tdds_dfi_v2_1.end_of_day_message = {}
 
 -- Size: End Of Day Message
@@ -2451,12 +2638,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.end_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.end_of_day_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.end_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.end_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2465,7 +2652,10 @@ finra_finraorf_tdds_dfi_v2_1.end_of_day_message.dissect = function(buffer, offse
   end
 end
 
--- Start Of Day Message
+-- ***********************************************************************
+-- Start Of Day Message: The Start of Day control message signifies the beginning of each
+-- operational cycle for TDDS processing
+
 finra_finraorf_tdds_dfi_v2_1.start_of_day_message = {}
 
 -- Size: Start Of Day Message
@@ -2491,12 +2681,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.start_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.start_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.start_of_day_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.start_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.start_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2505,7 +2695,9 @@ finra_finraorf_tdds_dfi_v2_1.start_of_day_message.dissect = function(buffer, off
   end
 end
 
--- Control Message Payload
+-- ***********************************************************************
+-- Control Message Payload: Branch
+
 finra_finraorf_tdds_dfi_v2_1.control_message_payload = {}
 
 -- Dispatch: Control Message Payload
@@ -2531,7 +2723,9 @@ finra_finraorf_tdds_dfi_v2_1.control_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: Control Messages Header
+
 finra_finraorf_tdds_dfi_v2_1.control_message = {}
 
 -- Calculate size of: Control Message
@@ -2570,12 +2764,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.control_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.control_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2584,7 +2778,9 @@ finra_finraorf_tdds_dfi_v2_1.control_message.dissect = function(buffer, offset, 
   end
 end
 
+-- ***********************************************************************
 -- Action Datetime
+
 finra_finraorf_tdds_dfi_v2_1.action_datetime = {}
 
 -- Size: Action Datetime
@@ -2634,12 +2830,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.action_datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.action_datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.action_datetime, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.action_datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.action_datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2648,7 +2844,12 @@ finra_finraorf_tdds_dfi_v2_1.action_datetime.dissect = function(buffer, offset, 
   end
 end
 
--- Market Wide Circuit Breaker Event Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Event Message: FINRA will disseminate this message to inform
+-- customers of an extraordinary market event trading action or a market wide circuit breaker event
+-- which will affect all security symbols for either OTCBB, Other OTC or both OTCBB and Other OTC
+-- market places
+
 finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_event_message = {}
 
 -- Size: Market Wide Circuit Breaker Event Message
@@ -2686,12 +2887,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.market_wide_circuit_breaker_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.market_wide_circuit_breaker_event_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2700,7 +2901,11 @@ finra_finraorf_tdds_dfi_v2_1.market_wide_circuit_breaker_event_message.dissect =
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: FINRA will disseminate this message to inform customers of trading
+-- actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC
+-- securities
+
 finra_finraorf_tdds_dfi_v2_1.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -2742,12 +2947,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trading_action_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2756,7 +2961,10 @@ finra_finraorf_tdds_dfi_v2_1.trading_action_message.dissect = function(buffer, o
   end
 end
 
--- Closing Trade Summary Report Message
+-- ***********************************************************************
+-- Closing Trade Summary Report Message: The closing trade summary will reflect the daily high, low,
+-- and closing prices as well as the total volume for the security
+
 finra_finraorf_tdds_dfi_v2_1.closing_trade_summary_report_message = {}
 
 -- Size: Closing Trade Summary Report Message
@@ -2842,12 +3050,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.closing_trade_summary_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_trade_summary_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.closing_trade_summary_report_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.closing_trade_summary_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.closing_trade_summary_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2856,7 +3064,10 @@ finra_finraorf_tdds_dfi_v2_1.closing_trade_summary_report_message.dissect = func
   end
 end
 
--- General Administrative Message
+-- ***********************************************************************
+-- General Administrative Message: A variable length, free-form text message format will be used on
+-- an as-needed basis
+
 finra_finraorf_tdds_dfi_v2_1.general_administrative_message = {}
 
 -- Calculate size of: General Administrative Message
@@ -2900,12 +3111,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.general_administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.general_administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.general_administrative_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.general_administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.general_administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2914,7 +3125,9 @@ finra_finraorf_tdds_dfi_v2_1.general_administrative_message.dissect = function(b
   end
 end
 
--- Administrative Message Payload
+-- ***********************************************************************
+-- Administrative Message Payload: Branch
+
 finra_finraorf_tdds_dfi_v2_1.administrative_message_payload = {}
 
 -- Dispatch: Administrative Message Payload
@@ -2935,7 +3148,9 @@ finra_finraorf_tdds_dfi_v2_1.administrative_message_payload.dissect = function(b
   return offset
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: Administrative Messages Header
+
 finra_finraorf_tdds_dfi_v2_1.administrative_message = {}
 
 -- Calculate size of: Administrative Message
@@ -2974,12 +3189,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.administrative_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2988,7 +3203,9 @@ finra_finraorf_tdds_dfi_v2_1.administrative_message.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Trade Summary Information
+
 finra_finraorf_tdds_dfi_v2_1.trade_summary_information = {}
 
 -- Size: Trade Summary Information
@@ -3046,12 +3263,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_summary_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_summary_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_summary_information, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_summary_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_summary_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3060,7 +3277,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_summary_information.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Execution Datetime
+
 finra_finraorf_tdds_dfi_v2_1.execution_datetime = {}
 
 -- Size: Execution Datetime
@@ -3110,12 +3329,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.execution_datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.execution_datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.execution_datetime, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.execution_datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.execution_datetime.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3124,7 +3343,9 @@ finra_finraorf_tdds_dfi_v2_1.execution_datetime.dissect = function(buffer, offse
   end
 end
 
+-- ***********************************************************************
 -- Corrected Trade Information
+
 finra_finraorf_tdds_dfi_v2_1.corrected_trade_information = {}
 
 -- Size: Corrected Trade Information
@@ -3190,12 +3411,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.corrected_trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.corrected_trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.corrected_trade_information, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.corrected_trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.corrected_trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3204,7 +3425,9 @@ finra_finraorf_tdds_dfi_v2_1.corrected_trade_information.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Original Trade Information
+
 finra_finraorf_tdds_dfi_v2_1.original_trade_information = {}
 
 -- Size: Original Trade Information
@@ -3270,12 +3493,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.original_trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.original_trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.original_trade_information, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.original_trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.original_trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3284,7 +3507,9 @@ finra_finraorf_tdds_dfi_v2_1.original_trade_information.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Original Dissemination Date
+
 finra_finraorf_tdds_dfi_v2_1.original_dissemination_date = {}
 
 -- Size: Original Dissemination Date
@@ -3318,12 +3543,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.original_dissemination_date.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.original_dissemination_date, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.original_dissemination_date, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.original_dissemination_date.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.original_dissemination_date.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3332,7 +3557,10 @@ finra_finraorf_tdds_dfi_v2_1.original_dissemination_date.dissect = function(buff
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: Used to notify TDDS customers if a trade report entered during the
+-- current business day, or up to the past three business days, has been modified
+
 finra_finraorf_tdds_dfi_v2_1.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3382,12 +3610,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_correction_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3396,7 +3624,10 @@ finra_finraorf_tdds_dfi_v2_1.trade_correction_message.dissect = function(buffer,
   end
 end
 
--- Trade Cancel Error Message
+-- ***********************************************************************
+-- Trade Cancel Error Message: This message is used to notify TDDS customers if a trade report
+-- entered during the current business day, or up to the past three business days, has been canceled
+
 finra_finraorf_tdds_dfi_v2_1.trade_cancel_error_message = {}
 
 -- Size: Trade Cancel Error Message
@@ -3442,12 +3673,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_cancel_error_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3456,7 +3687,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_cancel_error_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Trade Information
+
 finra_finraorf_tdds_dfi_v2_1.trade_information = {}
 
 -- Size: Trade Information
@@ -3526,12 +3759,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_information.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_information, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_information, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_information.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_information.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3540,7 +3773,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_information.dissect = function(buffer, offset
   end
 end
 
--- Trade Report Long Form Message
+-- ***********************************************************************
+-- Trade Report Long Form Message: Complete trade report
+
 finra_finraorf_tdds_dfi_v2_1.trade_report_long_form_message = {}
 
 -- Size: Trade Report Long Form Message
@@ -3578,12 +3813,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_report_long_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_report_long_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_report_long_form_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_report_long_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_report_long_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3592,7 +3827,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_report_long_form_message.dissect = function(b
   end
 end
 
--- Trade Report Short Form Message
+-- ***********************************************************************
+-- Trade Report Short Form Message: Economized trade report
+
 finra_finraorf_tdds_dfi_v2_1.trade_report_short_form_message = {}
 
 -- Size: Trade Report Short Form Message
@@ -3642,12 +3879,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_report_short_form_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_report_short_form_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_report_short_form_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_report_short_form_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_report_short_form_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3656,7 +3893,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_report_short_form_message.dissect = function(
   end
 end
 
--- Trade Message Payload
+-- ***********************************************************************
+-- Trade Message Payload: Branch
+
 finra_finraorf_tdds_dfi_v2_1.trade_message_payload = {}
 
 -- Dispatch: Trade Message Payload
@@ -3677,7 +3916,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_message_payload.dissect = function(buffer, of
   return offset
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Trade Messages Header
+
 finra_finraorf_tdds_dfi_v2_1.trade_message = {}
 
 -- Calculate size of: Trade Message
@@ -3716,12 +3957,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.trade_message, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3730,7 +3971,9 @@ finra_finraorf_tdds_dfi_v2_1.trade_message.dissect = function(buffer, offset, pa
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 finra_finraorf_tdds_dfi_v2_1.payload = {}
 
 -- Dispatch: Payload
@@ -3750,7 +3993,9 @@ finra_finraorf_tdds_dfi_v2_1.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- Mold Udp64
+-- ***********************************************************************
+-- Mold Udp64: Mold Udp64 Dfi Message Header
+
 finra_finraorf_tdds_dfi_v2_1.mold_udp64 = {}
 
 -- Size: Mold Udp64
@@ -3780,12 +4025,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.mold_udp64.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.mold_udp64, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.mold_udp64, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.mold_udp64.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.mold_udp64.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3794,7 +4039,9 @@ finra_finraorf_tdds_dfi_v2_1.mold_udp64.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 finra_finraorf_tdds_dfi_v2_1.message = {}
 
 -- Display: Message
@@ -3808,8 +4055,8 @@ finra_finraorf_tdds_dfi_v2_1.message.fields = function(buffer, offset, packet, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Mold Udp64: Struct of 2 fields
@@ -3833,16 +4080,16 @@ finra_finraorf_tdds_dfi_v2_1.message.dissect = function(buffer, offset, packet, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(finra_finraorf_tdds_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_finra_finraorf_tdds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_finra_finraorf_tdds_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = finra_finraorf_tdds_dfi_v2_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3858,7 +4105,9 @@ finra_finraorf_tdds_dfi_v2_1.message.dissect = function(buffer, offset, packet, 
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 finra_finraorf_tdds_dfi_v2_1.packet_header = {}
 
 -- Size: Packet Header
@@ -3892,12 +4141,12 @@ end
 finra_finraorf_tdds_dfi_v2_1.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraorf_tdds_dfi_v2_1.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1.fields.packet_header, buffer(offset, 0))
     local index = finra_finraorf_tdds_dfi_v2_1.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraorf_tdds_dfi_v2_1.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3906,7 +4155,9 @@ finra_finraorf_tdds_dfi_v2_1.packet_header.dissect = function(buffer, offset, pa
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mold Udp64 Dfi Packet
+
 finra_finraorf_tdds_dfi_v2_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -3955,7 +4206,7 @@ function omi_finra_finraorf_tdds_dfi_v2_1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_finra_finraorf_tdds_dfi_v2_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_finra_finraorf_tdds_dfi_v2_1, buffer(), omi_finra_finraorf_tdds_dfi_v2_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_finra_finraorf_tdds_dfi_v2_1, buffer(), omi_finra_finraorf_tdds_dfi_v2_1.description, "("..buffer:len().." Bytes)")
   return finra_finraorf_tdds_dfi_v2_1.packet.dissect(buffer, packet, protocol)
 end
 

@@ -322,6 +322,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -341,7 +355,10 @@ end
 -- Box BoxOptions SolaOrderEntry Sail 2.25 Fields
 -----------------------------------------------------------------------
 
--- Account Type
+-- ***********************************************************************
+-- Account Type: 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional Customer W:
+-- Broker Dealer cleared as Customer X: Away Market Maker
+
 box_boxoptions_solaorderentry_sail_v2_25.account_type = {}
 
 -- Size: Account Type
@@ -371,12 +388,14 @@ box_boxoptions_solaorderentry_sail_v2_25.account_type.dissect = function(buffer,
   local value = box_boxoptions_solaorderentry_sail_v2_25.account_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.account_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.account_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Account Type Filter
+-- ***********************************************************************
+-- Account Type Filter: Stated inline as String (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.account_type_filter = {}
 
 -- Size: Account Type Filter
@@ -397,12 +416,14 @@ box_boxoptions_solaorderentry_sail_v2_25.account_type_filter.dissect = function(
   local value = box_boxoptions_solaorderentry_sail_v2_25.account_type_filter.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.account_type_filter.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.account_type_filter, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.account_type_filter, range, value, display)
 
   return offset + length, value
 end
 
--- Action
+-- ***********************************************************************
+-- Action: Q: Quantity Update S: Shelved U: Un-shelved
+
 box_boxoptions_solaorderentry_sail_v2_25.action = {}
 
 -- Size: Action
@@ -429,12 +450,14 @@ box_boxoptions_solaorderentry_sail_v2_25.action.dissect = function(buffer, offse
   local value = box_boxoptions_solaorderentry_sail_v2_25.action.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.action, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Active Y On N Off
+-- ***********************************************************************
+-- Active Y On N Off: Y: Yes N: No
+
 box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off = {}
 
 -- Size: Active Y On N Off
@@ -460,12 +483,18 @@ box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off.dissect = function(bu
   local value = box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.active_y_on_n_off, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.active_y_on_n_off, range, value, display)
 
   return offset + length, value
 end
 
--- Additional Client Memo
+-- ***********************************************************************
+-- Additional Client Memo: Free format text string can be used to transmit additional information
+-- for processing. Left justified, right blank filled Format rules: None of the following ascii
+-- characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’
+-- (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31 and
+-- 127 and up are not permitted.
+
 box_boxoptions_solaorderentry_sail_v2_25.additional_client_memo = {}
 
 -- Size: Additional Client Memo
@@ -493,12 +522,14 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_client_memo.dissect = functi
     display = "Additional Client Memo: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_client_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_client_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Additional Price
+-- ***********************************************************************
+-- Additional Price: Must be left empty for Solicitation
+
 box_boxoptions_solaorderentry_sail_v2_25.additional_price = {}
 
 -- Size: Additional Price
@@ -519,12 +550,17 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_price.dissect = function(buf
   local value = box_boxoptions_solaorderentry_sail_v2_25.additional_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.additional_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_price, range, value, display)
 
   return offset + length, value
 end
 
--- Additional Quantity
+-- ***********************************************************************
+-- Additional Quantity: For OA Auction Entry, indicates the number of contracts the InitO is willing
+-- to surrender. For Solicitation, Facilitation and Floor Trade it is used when the field Quantity
+-- Term is set to ’B’. It must contain a quantity less than or equal to the quantity being
+-- auctioned.
+
 box_boxoptions_solaorderentry_sail_v2_25.additional_quantity = {}
 
 -- Size: Additional Quantity
@@ -549,25 +585,27 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_quantity.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Additional Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.additional_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Assigned Price
+-- ***********************************************************************
+-- Assigned Price: Price assigned by the Trading System. Refer toPrice for format details.
+
 box_boxoptions_solaorderentry_sail_v2_25.assigned_price = {}
 
 -- Size: Assigned Price
@@ -588,12 +626,16 @@ box_boxoptions_solaorderentry_sail_v2_25.assigned_price.dissect = function(buffe
   local value = box_boxoptions_solaorderentry_sail_v2_25.assigned_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.assigned_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.assigned_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.assigned_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction ID
+-- ***********************************************************************
+-- Auction ID: Identifies the number of an auction (Improvement Phase). It is a sequential number
+-- which is unique per Instrument and per Trading Day. Current Auction identifier if the trade
+-- occurred during an auction.
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_id = {}
 
 -- Size: Auction ID
@@ -613,25 +655,29 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Auction ID is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction ID Optional
+-- ***********************************************************************
+-- Auction ID Optional: Identifies the number of an auction (Improvement Phase). It is a sequential
+-- number which is unique per Instrument and per Trading Day. Current Auction identifier if the
+-- trade occurred during an auction.
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional = {}
 
 -- Size: Auction ID Optional
@@ -656,25 +702,36 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, "Auction ID Optional: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, "Auction ID Optional: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, "Auction ID Optional: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, "Auction ID Optional: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Auction ID Optional is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Price
+-- ***********************************************************************
+-- Auction Price: Price with format indicator and price mantissa Format indicator (1): If the format
+-- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
+-- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
+-- format indicator is Numeric, it means that the price is positive (0 means positive value with no
+-- decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.).
+-- If the format indicator is set to spaces, it means that the price is not significant. Price
+-- mantissa (9): Represents the price value including the number of decimals defined in the format
+-- indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format
+-- indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa =
+-- 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_price = {}
 
 -- Size: Auction Price
@@ -695,12 +752,14 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_price.dissect = function(buffer
   local value = box_boxoptions_solaorderentry_sail_v2_25.auction_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.auction_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Quantity
+-- ***********************************************************************
+-- Auction Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_quantity = {}
 
 -- Size: Auction Quantity
@@ -720,25 +779,36 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_quantity.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, "Auction Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, "Auction Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, "Auction Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, "Auction Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Auction Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.auction_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Starting Price
+-- ***********************************************************************
+-- Auction Starting Price: Price with format indicator and price mantissa Format indicator (1): If
+-- the format indicator is Alpha, it means that the price is negative (A means negative value with
+-- no decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.).
+-- If the format indicator is Numeric, it means that the price is positive (0 means positive value
+-- with no decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals,
+-- etc.). If the format indicator is set to spaces, it means that the price is not significant.
+-- Price mantissa (9): Represents the price value including the number of decimals defined in the
+-- format indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38
+-- Format indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price
+-- mantissa = 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_starting_price = {}
 
 -- Size: Auction Starting Price
@@ -759,12 +829,18 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_starting_price.dissect = functi
   local value = box_boxoptions_solaorderentry_sail_v2_25.auction_starting_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.auction_starting_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_starting_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_starting_price, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Additional Client Memo
+-- ***********************************************************************
+-- Buying Additional Client Memo: Free format text string can be used to transmit additional
+-- information for processing. Left justified, right blank filled Format rules: None of the
+-- following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign),
+-- ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31
+-- and 127 and up are not permitted.
+
 box_boxoptions_solaorderentry_sail_v2_25.buying_additional_client_memo = {}
 
 -- Size: Buying Additional Client Memo
@@ -792,12 +868,29 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_additional_client_memo.dissect =
     display = "Buying Additional Client Memo: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_additional_client_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_additional_client_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Buying Post Trading Instruction
+-- ***********************************************************************
+-- Buying Post Trading Instruction: String of characters This field is used for 4 reasons: Specify a
+-- CMTA Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market
+-- Maker ID (MMID) at OCC. Specify the Open Close of a Complex Order The information can be
+-- specified as follows: To specify a CMTA, enclose the CMTA Firm ID (up to 4 digits) between 2 'C'
+-- To specify a Give-Up Firm, enclose the Give-Up Firm ID (up to 4 digits) between 2 'G' To specify
+-- a SubAccount (ClearingAccount at OCC), enclose the SubAccount between 2 ‘#’ (pound sign).
+-- SubAccount is defined as a string up to 3 AlphaNumeric as is currently supported by OCC). Any
+-- preceeding space is allowed, but any trailing space is ignored. o #ABC# means ‘ABC’ will be sent
+-- to OCC (Sent as is) o # AB# means ‘ AB’ will be sent to OCC (Preceding space conserved) o #AB #
+-- means ‘AB’ will be sent to OCC (Trailing space removed) o #ABCD# means ‘ABC’ (truncated to 3)
+-- will be sent to OCC To specify the OpenClose of a Complex Order, enclose the Open (O) or Close
+-- (C) position of each leg between 2 'P' - up to 16 legs Open/Close are supported. For example:
+-- "C950CG980G#ABC#POOCCOCOCCCP" is interpreted as follows: The CMTA is 950 The Give-Up is 980 The
+-- SubAccount is ABC The Open/Close of the 10 legs of the strategy is as follows: . Leg 1: Open .
+-- Leg 2: Open . Leg 3: Close . Leg 4: Close . Leg 5: Open . Leg 6: Close . Leg 7: Open . Leg 8:
+-- Close . Leg 9: Close . Leg 10: Close
+
 box_boxoptions_solaorderentry_sail_v2_25.buying_post_trading_instruction = {}
 
 -- Size: Buying Post Trading Instruction
@@ -825,12 +918,14 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_post_trading_instruction.dissect
     display = "Buying Post Trading Instruction: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_post_trading_instruction, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_post_trading_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Time Interval
+-- ***********************************************************************
+-- Calculation Time Interval: Expressed in number of milliseconds
+
 box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval = {}
 
 -- Size: Calculation Time Interval
@@ -855,25 +950,28 @@ box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, "Calculation Time Interval: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, "Calculation Time Interval: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, "Calculation Time Interval: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, "Calculation Time Interval: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Calculation Time Interval is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Cancelled Order Id
+-- ***********************************************************************
+-- Cancelled Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
+-- Order Key identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.cancelled_order_id = {}
 
 -- Size: Cancelled Order Id
@@ -894,12 +992,14 @@ box_boxoptions_solaorderentry_sail_v2_25.cancelled_order_id.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.cancelled_order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.cancelled_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.cancelled_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.cancelled_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Destination
+-- ***********************************************************************
+-- Clearing Destination: Identifies a firm referenced in the SOLA® database
+
 box_boxoptions_solaorderentry_sail_v2_25.clearing_destination = {}
 
 -- Size: Clearing Destination
@@ -920,12 +1020,16 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_destination.dissect = function
   local value = box_boxoptions_solaorderentry_sail_v2_25.clearing_destination.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.clearing_destination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_destination, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_destination, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Instruction
+-- ***********************************************************************
+-- Clearing Instruction: Client Account Number Following characters are accepted but are not
+-- transferred to OCC on trade submissions: > (greater than), < (less than), ‘ (single quote), “
+-- (double quote), & (ampersand)
+
 box_boxoptions_solaorderentry_sail_v2_25.clearing_instruction = {}
 
 -- Size: Clearing Instruction
@@ -946,12 +1050,20 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_instruction.dissect = function
   local value = box_boxoptions_solaorderentry_sail_v2_25.clearing_instruction.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.clearing_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_instruction, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Operation Mode
+-- ***********************************************************************
+-- Clearing Operation Mode: Indicates the pre-posting action to be taken by the clearing system when
+-- a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be
+-- filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be
+-- defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing
+-- Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction
+-- field The guide states no width for this type. One character is inferred from the values it
+-- states, each of which is one character wide.
+
 box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode = {}
 
 -- Size: Clearing Operation Mode
@@ -985,12 +1097,15 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode.dissect = funct
   local value = box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_operation_mode, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_operation_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Client Order Id Unique identifier for orders as assigned by participants.
+-- Trailing blanks are not significant.
+
 box_boxoptions_solaorderentry_sail_v2_25.client_order_id = {}
 
 -- Size: Client Order Id
@@ -1018,12 +1133,15 @@ box_boxoptions_solaorderentry_sail_v2_25.client_order_id.dissect = function(buff
     display = "Client Order Id: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterpart Account Type
+-- ***********************************************************************
+-- Counterpart Account Type: 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional
+-- Customer W: Broker Dealer cleared as Customer X: Away Market Maker
+
 box_boxoptions_solaorderentry_sail_v2_25.counterpart_account_type = {}
 
 -- Size: Counterpart Account Type
@@ -1063,12 +1181,14 @@ box_boxoptions_solaorderentry_sail_v2_25.counterpart_account_type.dissect = func
     display = "Counterpart Account Type: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.counterpart_account_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.counterpart_account_type, range, value, display)
 
   return offset + length, value
 end
 
--- Creation Status
+-- ***********************************************************************
+-- Creation Status: Stated inline as String (1)
+
 box_boxoptions_solaorderentry_sail_v2_25.creation_status = {}
 
 -- Size: Creation Status
@@ -1089,12 +1209,15 @@ box_boxoptions_solaorderentry_sail_v2_25.creation_status.dissect = function(buff
   local value = box_boxoptions_solaorderentry_sail_v2_25.creation_status.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.creation_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.creation_status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.creation_status, range, value, display)
 
   return offset + length, value
 end
 
--- Current Session Id
+-- ***********************************************************************
+-- Current Session Id: Identifies current session ID If set to blank spaces, this means the
+-- Participant wants to connect to the current session ID.
+
 box_boxoptions_solaorderentry_sail_v2_25.current_session_id = {}
 
 -- Size: Current Session Id
@@ -1115,12 +1238,15 @@ box_boxoptions_solaorderentry_sail_v2_25.current_session_id.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.current_session_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.current_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.current_session_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.current_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Disconnection Instruction Note Cancel Quotes Only Q Quotes Only
+-- ***********************************************************************
+-- Disconnection Instruction Note Cancel Quotes Only Q Quotes Only: Type of cancellation A: All L:
+-- Locked O: OrdersOnly Q: QuotesOnly
+
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_note_cancel_quotes_only_q_quotes_only = {}
 
 -- Size: Disconnection Instruction Note Cancel Quotes Only Q Quotes Only
@@ -1148,12 +1274,16 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_note_cancel_q
   local value = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_note_cancel_quotes_only_q_quotes_only, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_note_cancel_quotes_only_q_quotes_only, range, value, display)
 
   return offset + length, value
 end
 
--- Duration Type
+-- ***********************************************************************
+-- Duration Type: A: Auction or Kill D: Order is Valid until GTD date (GTD) E: Immediate order,
+-- cannot be booked (FAK) F: Valid until instrument expiration (GTC) J: Valid for the current Day
+-- only (Day) W: Valid for the current session order only
+
 box_boxoptions_solaorderentry_sail_v2_25.duration_type = {}
 
 -- Size: Duration Type
@@ -1183,12 +1313,14 @@ box_boxoptions_solaorderentry_sail_v2_25.duration_type.dissect = function(buffer
   local value = box_boxoptions_solaorderentry_sail_v2_25.duration_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.duration_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.duration_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.duration_type, range, value, display)
 
   return offset + length, value
 end
 
--- Enabled Y Yes N No
+-- ***********************************************************************
+-- Enabled Y Yes N No: Y: Yes N: No
+
 box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no = {}
 
 -- Size: Enabled Y Yes N No
@@ -1214,12 +1346,14 @@ box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.enabled_y_yes_n_no, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.enabled_y_yes_n_no, range, value, display)
 
   return offset + length, value
 end
 
--- End Of Text
+-- ***********************************************************************
+-- End Of Text: End of text, a byte of binary 3, closing every Sail message
+
 box_boxoptions_solaorderentry_sail_v2_25.end_of_text = {}
 
 -- Size: End Of Text
@@ -1244,12 +1378,15 @@ box_boxoptions_solaorderentry_sail_v2_25.end_of_text.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.end_of_text.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.end_of_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_text, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_text, range, value, display)
 
   return offset + length, value
 end
 
--- Ended Session Id
+-- ***********************************************************************
+-- Ended Session Id: Identifies current session ID If set to blank spaces, this means the
+-- Participant wants to connect to the current session ID.
+
 box_boxoptions_solaorderentry_sail_v2_25.ended_session_id = {}
 
 -- Size: Ended Session Id
@@ -1270,12 +1407,14 @@ box_boxoptions_solaorderentry_sail_v2_25.ended_session_id.dissect = function(buf
   local value = box_boxoptions_solaorderentry_sail_v2_25.ended_session_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.ended_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.ended_session_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.ended_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: Refer to Error Codes for error code definitions.
+
 box_boxoptions_solaorderentry_sail_v2_25.error_code = {}
 
 -- Size: Error Code
@@ -1295,25 +1434,27 @@ box_boxoptions_solaorderentry_sail_v2_25.error_code.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Error Description
+-- ***********************************************************************
+-- Error Description: Stated inline as String (100)
+
 box_boxoptions_solaorderentry_sail_v2_25.error_description = {}
 
 -- Size: Error Description
@@ -1331,12 +1472,17 @@ box_boxoptions_solaorderentry_sail_v2_25.error_description.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solaorderentry_sail_v2_25.error_description.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_description, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_description, range, value, display)
 
   return offset + length, value
 end
 
--- Error Detail
+-- ***********************************************************************
+-- Error Detail: Free format text string used to provide additional detail on errors. Left
+-- justified, right blank filled Format rules: None of the following ascii characters: ‘%’ (percent
+-- sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII
+-- characters in the decimal code ranges between 0 and 31 and 127 and up.
+
 box_boxoptions_solaorderentry_sail_v2_25.error_detail = {}
 
 -- Size: Error Detail
@@ -1364,12 +1510,14 @@ box_boxoptions_solaorderentry_sail_v2_25.error_detail.dissect = function(buffer,
     display = "Error Detail: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_detail, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_detail, range, value, display)
 
   return offset + length, value
 end
 
--- Error Message
+-- ***********************************************************************
+-- Error Message: Stated inline as String (100)
+
 box_boxoptions_solaorderentry_sail_v2_25.error_message = {}
 
 -- Size: Error Message
@@ -1387,12 +1535,14 @@ box_boxoptions_solaorderentry_sail_v2_25.error_message.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solaorderentry_sail_v2_25.error_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_message, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_message, range, value, display)
 
   return offset + length, value
 end
 
--- Error Position
+-- ***********************************************************************
+-- Error Position: Stated inline as Numeric (4)
+
 box_boxoptions_solaorderentry_sail_v2_25.error_position = {}
 
 -- Size: Error Position
@@ -1412,25 +1562,32 @@ box_boxoptions_solaorderentry_sail_v2_25.error_position.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Error Position is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.error_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Message Id
+-- ***********************************************************************
+-- Exchange Message Id: Identifies a message sent by the exchange for a Participant connection. It
+-- represents the exchange identifier of the message for the current session. It is used in a
+-- Connection message as a retransmission starting point. If equal to zeroes: start from 1st message
+-- of the session. If equal to blanks: start from next message for Participant. If valid Exchange
+-- Message ID: start at this message ID or the next message for the Participant. If it contains
+-- spaces, it means that this field is not subject to re-transmission.
+
 box_boxoptions_solaorderentry_sail_v2_25.exchange_message_id = {}
 
 -- Size: Exchange Message Id
@@ -1451,12 +1608,15 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_message_id.dissect = function(
   local value = box_boxoptions_solaorderentry_sail_v2_25.exchange_message_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.exchange_message_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.exchange_message_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.exchange_message_id, range, value, display)
 
   return offset + length, value
 end
 
--- Executing Participant
+-- ***********************************************************************
+-- Executing Participant: Contains the digit portion of the Participant ID of the Participant to
+-- whom the
+
 box_boxoptions_solaorderentry_sail_v2_25.executing_participant = {}
 
 -- Size: Executing Participant
@@ -1477,12 +1637,19 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant.dissect = functio
   local value = box_boxoptions_solaorderentry_sail_v2_25.executing_participant.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.executing_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.executing_participant, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.executing_participant, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Last User Sequence Id
+-- ***********************************************************************
+-- Expected Last User Sequence Id: Identifies all the incoming business messages for one connection.
+-- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
+-- message sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is
+-- required to reset back to 0 (zero), and then increment by 1 for each new business message sent to
+-- the Exchange. The same reset is required when the Participant reaches the next maximum User
+-- Sequence ID of 99999999 and so on.
+
 box_boxoptions_solaorderentry_sail_v2_25.expected_last_user_sequence_id = {}
 
 -- Size: Expected Last User Sequence Id
@@ -1502,25 +1669,27 @@ box_boxoptions_solaorderentry_sail_v2_25.expected_last_user_sequence_id.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Expected Last User Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.expected_last_user_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Identifies a firm referenced in the SOLA® database
+
 box_boxoptions_solaorderentry_sail_v2_25.firm_id = {}
 
 -- Size: Firm Id
@@ -1541,12 +1710,19 @@ box_boxoptions_solaorderentry_sail_v2_25.firm_id.dissect = function(buffer, offs
   local value = box_boxoptions_solaorderentry_sail_v2_25.firm_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.firm_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- First User Sequence ID
+-- ***********************************************************************
+-- First User Sequence ID: Identifies all the incoming business messages for one connection. Must be
+-- sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
+-- sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is required
+-- to reset back to 0 (zero), and then increment by 1 for each new business message sent to the
+-- Exchange. The same reset is required when the Participant reaches the next maximum User Sequence
+-- ID of 99999999 and so on.
+
 box_boxoptions_solaorderentry_sail_v2_25.first_user_sequence_id = {}
 
 -- Size: First User Sequence ID
@@ -1566,25 +1742,27 @@ box_boxoptions_solaorderentry_sail_v2_25.first_user_sequence_id.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "First User Sequence ID is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.first_user_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Sequence ID
+-- ***********************************************************************
+-- Gap Sequence ID: States a gap in the exchange message sequence
+
 box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id = {}
 
 -- Size: Gap Sequence ID
@@ -1604,25 +1782,28 @@ box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, "Gap Sequence ID: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, "Gap Sequence ID: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, "Gap Sequence ID: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, "Gap Sequence ID: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Gap Sequence ID is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Group Identification within the system. A Group is composed of instruments and is usually
+-- associated with a specific underlying.
+
 box_boxoptions_solaorderentry_sail_v2_25.group = {}
 
 -- Size: Group
@@ -1643,12 +1824,17 @@ box_boxoptions_solaorderentry_sail_v2_25.group.dissect = function(buffer, offset
   local value = box_boxoptions_solaorderentry_sail_v2_25.group.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Group State
+-- ***********************************************************************
+-- Group State: This parameter indicates the new status of the group. For message type NG, it
+-- contains one of the following values: B: Post session C: Consultation Start F: Consultation End
+-- I: Prohibited M: Mini-batch N: Market Operation Center Intervention O: Opening P: Pre-opening S:
+-- Continuous Trading Session Z: Interrupted
+
 box_boxoptions_solaorderentry_sail_v2_25.group_state = {}
 
 -- Size: Group State
@@ -1682,12 +1868,14 @@ box_boxoptions_solaorderentry_sail_v2_25.group_state.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.group_state.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.group_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group_state, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group_state, range, value, display)
 
   return offset + length, value
 end
 
--- Gtd Date
+-- ***********************************************************************
+-- Gtd Date: Must be present if Duration Type is D. Represents the order's last active day.
+
 box_boxoptions_solaorderentry_sail_v2_25.gtd_date = {}
 
 -- Size: Gtd Date
@@ -1708,12 +1896,14 @@ box_boxoptions_solaorderentry_sail_v2_25.gtd_date.dissect = function(buffer, off
   local value = box_boxoptions_solaorderentry_sail_v2_25.gtd_date.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.gtd_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gtd_date, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gtd_date, range, value, display)
 
   return offset + length, value
 end
 
--- Hedge Spec
+-- ***********************************************************************
+-- Hedge Spec: H: Hedger S: Speculator
+
 box_boxoptions_solaorderentry_sail_v2_25.hedge_spec = {}
 
 -- Size: Hedge Spec
@@ -1739,12 +1929,14 @@ box_boxoptions_solaorderentry_sail_v2_25.hedge_spec.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.hedge_spec.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.hedge_spec.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.hedge_spec, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.hedge_spec, range, value, display)
 
   return offset + length, value
 end
 
--- Id Code For The Counterpart Participant
+-- ***********************************************************************
+-- Id Code For The Counterpart Participant: Identifies a firm referenced in the SOLA® database
+
 box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant = {}
 
 -- Size: Id Code For The Counterpart Participant
@@ -1765,12 +1957,27 @@ box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant
   local value = box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.id_code_for_the_counterpart_participant, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.id_code_for_the_counterpart_participant, range, value, display)
 
   return offset + length, value
 end
 
--- Iml Handling
+-- ***********************************************************************
+-- Iml Handling: All Public Customer Orders sent to BOX must include NBBO filtering instructions: 1.
+-- NBBO Filtering and IML Routing: The order is filtered for NBBO and is routed to the best away
+-- Exchange if it is executed and BOX is not at NBBO. 2. No NBBO Filtering: The order is not
+-- filtered for NBBO. This type of filtering is not acceptable for Public Customer and Broker Dealer
+-- origin orders, regardless of whether they are for BOX Participants or not. 3. NBBO Filtering and
+-- No IML Routing: Order filtered against NBBO without Inter-Market Linkage routing instructions,
+-- the Order being rejected back to the sender if it is marketable at the time of reception and BOX
+-- is not at NBBO. For Complex Order, this is the only valid value. 4. InBound ISO order. The order
+-- is a Limit and IOC order. It is not filtered against NBBO and not routed away. 5. Contingent
+-- Orders: Specifies that the Auction or Floor Trade is contingent and should not be controlled
+-- against the NBBO for the execution price. Only used for Solicitation, Facilitation and Floor
+-- Trades. The only values supported for Solicitation and Facilitation are 3 and 5. 6. No Exposure
+-- for Complex Order Instrument upon entry. Default behaviour for Complex Order Instrument is to be
+-- exposed upon entry. Only valid for Complex Order.
+
 box_boxoptions_solaorderentry_sail_v2_25.iml_handling = {}
 
 -- Size: Iml Handling
@@ -1806,12 +2013,15 @@ box_boxoptions_solaorderentry_sail_v2_25.iml_handling.dissect = function(buffer,
     display = "Iml Handling: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.iml_handling, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.iml_handling, range, value, display)
 
   return offset + length, value
 end
 
--- Inactivity Interval
+-- ***********************************************************************
+-- Inactivity Interval: Number of missed heartbeats before considering the user disconnected. If set
+-- to 0, the user is never considered as disconnected by the system.
+
 box_boxoptions_solaorderentry_sail_v2_25.inactivity_interval = {}
 
 -- Size: Inactivity Interval
@@ -1836,25 +2046,27 @@ box_boxoptions_solaorderentry_sail_v2_25.inactivity_interval.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Inactivity Interval is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.inactivity_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: Instrument identification within a Group
+
 box_boxoptions_solaorderentry_sail_v2_25.instrument = {}
 
 -- Size: Instrument
@@ -1875,12 +2087,14 @@ box_boxoptions_solaorderentry_sail_v2_25.instrument.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.instrument.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Optional
+-- ***********************************************************************
+-- Instrument Optional: Instrument identification within a Group
+
 box_boxoptions_solaorderentry_sail_v2_25.instrument_optional = {}
 
 -- Size: Instrument Optional
@@ -1901,12 +2115,19 @@ box_boxoptions_solaorderentry_sail_v2_25.instrument_optional.dissect = function(
   local value = box_boxoptions_solaorderentry_sail_v2_25.instrument_optional.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.instrument_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.instrument_optional, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.instrument_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Last Exchange Message Id Sent To Participant
+-- ***********************************************************************
+-- Last Exchange Message Id Sent To Participant: Identifies a message sent by the exchange for a
+-- Participant connection. It represents the exchange identifier of the message for the current
+-- session. It is used in a Connection message as a retransmission starting point. If equal to
+-- zeroes: start from 1st message of the session. If equal to blanks: start from next message for
+-- Participant. If valid Exchange Message ID: start at this message ID or the next message for the
+-- Participant. If it contains spaces, it means that this field is not subject to re-transmission.
+
 box_boxoptions_solaorderentry_sail_v2_25.last_exchange_message_id_sent_to_participant = {}
 
 -- Size: Last Exchange Message Id Sent To Participant
@@ -1927,12 +2148,19 @@ box_boxoptions_solaorderentry_sail_v2_25.last_exchange_message_id_sent_to_partic
   local value = box_boxoptions_solaorderentry_sail_v2_25.last_exchange_message_id_sent_to_participant.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.last_exchange_message_id_sent_to_participant.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_exchange_message_id_sent_to_participant, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_exchange_message_id_sent_to_participant, range, value, display)
 
   return offset + length, value
 end
 
--- Last User Sequence Id Received
+-- ***********************************************************************
+-- Last User Sequence Id Received: Identifies all the incoming business messages for one connection.
+-- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
+-- message sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is
+-- required to reset back to 0 (zero), and then increment by 1 for each new business message sent to
+-- the Exchange. The same reset is required when the Participant reaches the next maximum User
+-- Sequence ID of 99999999 and so on.
+
 box_boxoptions_solaorderentry_sail_v2_25.last_user_sequence_id_received = {}
 
 -- Size: Last User Sequence Id Received
@@ -1957,25 +2185,28 @@ box_boxoptions_solaorderentry_sail_v2_25.last_user_sequence_id_received.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Last User Sequence Id Received is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.last_user_sequence_id_received.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Group
+-- ***********************************************************************
+-- Leg Group: Group Identification within the system. A Group is composed of instruments and is
+-- usually associated with a specific underlying.
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_group = {}
 
 -- Size: Leg Group
@@ -1996,12 +2227,14 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_group.dissect = function(buffer, of
   local value = box_boxoptions_solaorderentry_sail_v2_25.leg_group.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_group, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_group, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument
+-- ***********************************************************************
+-- Leg Instrument: Instrument identification within a Group
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_instrument = {}
 
 -- Size: Leg Instrument
@@ -2022,12 +2255,14 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_instrument.dissect = function(buffe
   local value = box_boxoptions_solaorderentry_sail_v2_25.leg_instrument.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_instrument, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Id
+-- ***********************************************************************
+-- Leg Instrument Id: Instrument identification within a Group
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -2048,12 +2283,14 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id.dissect = function(bu
   local value = box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Number
+-- ***********************************************************************
+-- Leg Number: ID of the leg of the Complex Order Instrument. Maximum value of 16.
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_number = {}
 
 -- Size: Leg Number
@@ -2078,25 +2315,27 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_number.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Leg Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Quantity Ratio
+-- ***********************************************************************
+-- Leg Quantity Ratio: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio = {}
 
 -- Size: Leg Quantity Ratio
@@ -2116,25 +2355,27 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Leg Quantity Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Verb
+-- ***********************************************************************
+-- Leg Verb: Identifies an order/quote side B: Buy S: Sell
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_verb = {}
 
 -- Size: Leg Verb
@@ -2160,12 +2401,15 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_verb.dissect = function(buffer, off
   local value = box_boxoptions_solaorderentry_sail_v2_25.leg_verb.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.leg_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_verb, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Status
+-- ***********************************************************************
+-- Liquidity Status: Indicates if the trade adds or removes liquidity M: Maker T: Taker [ ]: Trade
+-- is not eligible for Make or Take fee pricing structure
+
 box_boxoptions_solaorderentry_sail_v2_25.liquidity_status = {}
 
 -- Size: Liquidity Status
@@ -2191,12 +2435,14 @@ box_boxoptions_solaorderentry_sail_v2_25.liquidity_status.dissect = function(buf
   local value = box_boxoptions_solaorderentry_sail_v2_25.liquidity_status.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.liquidity_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.liquidity_status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.liquidity_status, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Delta Value
+-- ***********************************************************************
+-- Maximum Delta Value: Stated inline as Numeric (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value = {}
 
 -- Size: Maximum Delta Value
@@ -2221,25 +2467,27 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Maximum Delta Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Delta Volume
+-- ***********************************************************************
+-- Maximum Delta Volume: Stated inline as Numeric (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume = {}
 
 -- Size: Maximum Delta Volume
@@ -2264,25 +2512,27 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, "Maximum Delta Volume: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, "Maximum Delta Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, "Maximum Delta Volume: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, "Maximum Delta Volume: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Maximum Delta Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Total Value
+-- ***********************************************************************
+-- Maximum Total Value: Stated inline as Numeric (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value = {}
 
 -- Size: Maximum Total Value
@@ -2307,25 +2557,27 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Maximum Total Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, display)
 
   return offset + length, value
 end
 
--- Maximum Total Volume
+-- ***********************************************************************
+-- Maximum Total Volume: Stated inline as Numeric (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume = {}
 
 -- Size: Maximum Total Volume
@@ -2350,25 +2602,28 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume.dissect = function
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, "Maximum Total Volume: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, "Maximum Total Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, "Maximum Total Volume: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, "Maximum Total Volume: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Maximum Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Memo
+-- ***********************************************************************
+-- Memo: Free text zone can be used to transmit additional information for processing. No
+-- validations are carried out on this field.
+
 box_boxoptions_solaorderentry_sail_v2_25.memo = {}
 
 -- Size: Memo
@@ -2396,12 +2651,15 @@ box_boxoptions_solaorderentry_sail_v2_25.memo.dissect = function(buffer, offset,
     display = "Memo: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.memo, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the Sail message, little endian, right justified and left filled with
+-- zeroes, ahead of the message itself
+
 box_boxoptions_solaorderentry_sail_v2_25.message_length = {}
 
 -- Size: Message Length
@@ -2422,12 +2680,14 @@ box_boxoptions_solaorderentry_sail_v2_25.message_length.dissect = function(buffe
   local value = box_boxoptions_solaorderentry_sail_v2_25.message_length.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_length, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Time Local
+-- ***********************************************************************
+-- Message Time Local: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.message_time_local = {}
 
 -- Size: Message Time Local
@@ -2447,25 +2707,27 @@ box_boxoptions_solaorderentry_sail_v2_25.message_time_local.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Message Time Local is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_time_local.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, display)
 
   return offset + length, value
 end
 
--- Message Timestamp
+-- ***********************************************************************
+-- Message Timestamp: Time of day the trading engine states, HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.message_timestamp = {}
 
 -- Size: Message Timestamp
@@ -2485,25 +2747,27 @@ box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Message Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The two characters naming which message follows the header
+
 box_boxoptions_solaorderentry_sail_v2_25.message_type = {}
 
 -- Size: Message Type
@@ -2581,12 +2845,14 @@ box_boxoptions_solaorderentry_sail_v2_25.message_type.dissect = function(buffer,
   local value = box_boxoptions_solaorderentry_sail_v2_25.message_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Types To Be Received
+-- ***********************************************************************
+-- Message Types To Be Received: List of message types requested by the Participant.
+
 box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received = {}
 
 -- Size: Message Types To Be Received
@@ -2607,12 +2873,18 @@ box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received.dissect = 
   local value = box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_types_to_be_received, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_types_to_be_received, range, value, display)
 
   return offset + length, value
 end
 
--- Mm Cat User Time
+-- ***********************************************************************
+-- Mm Cat User Time: Time at which Market Maker sent their Bulk Quote message to BOX, represented in
+-- number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left
+-- blank if not used. BOX will not do any validation of the value provided. The Base62 character set
+-- is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is
+-- evaluated as 0.
+
 box_boxoptions_solaorderentry_sail_v2_25.mm_cat_user_time = {}
 
 -- Size: Mm Cat User Time
@@ -2633,12 +2905,14 @@ box_boxoptions_solaorderentry_sail_v2_25.mm_cat_user_time.dissect = function(buf
   local value = box_boxoptions_solaorderentry_sail_v2_25.mm_cat_user_time.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.mm_cat_user_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.mm_cat_user_time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.mm_cat_user_time, range, value, display)
 
   return offset + length, value
 end
 
--- Modified Order Id
+-- ***********************************************************************
+-- Modified Order Id: Order ID of the order being modified.
+
 box_boxoptions_solaorderentry_sail_v2_25.modified_order_id = {}
 
 -- Size: Modified Order Id
@@ -2659,12 +2933,14 @@ box_boxoptions_solaorderentry_sail_v2_25.modified_order_id.dissect = function(bu
   local value = box_boxoptions_solaorderentry_sail_v2_25.modified_order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.modified_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.modified_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.modified_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Nb Legs
+-- ***********************************************************************
+-- Nb Legs: Stated inline as Numeric (2)
+
 box_boxoptions_solaorderentry_sail_v2_25.nb_legs = {}
 
 -- Size: Nb Legs
@@ -2684,25 +2960,27 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_legs.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Nb Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.nb_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Nb Of Instruments
+-- ***********************************************************************
+-- Nb Of Instruments: Stated inline as Numeric (4)
+
 box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments = {}
 
 -- Size: Nb Of Instruments
@@ -2722,25 +3000,36 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, "Nb Of Instruments: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, "Nb Of Instruments: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, "Nb Of Instruments: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, "Nb Of Instruments: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Nb Of Instruments is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, display)
 
   return offset + length, value
 end
 
--- New Price
+-- ***********************************************************************
+-- New Price: Price with format indicator and price mantissa Format indicator (1): If the format
+-- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
+-- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
+-- format indicator is Numeric, it means that the price is positive (0 means positive value with no
+-- decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.).
+-- If the format indicator is set to spaces, it means that the price is not significant. Price
+-- mantissa (9): Represents the price value including the number of decimals defined in the format
+-- indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format
+-- indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa =
+-- 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.new_price = {}
 
 -- Size: New Price
@@ -2761,12 +3050,14 @@ box_boxoptions_solaorderentry_sail_v2_25.new_price.dissect = function(buffer, of
   local value = box_boxoptions_solaorderentry_sail_v2_25.new_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.new_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_price, range, value, display)
 
   return offset + length, value
 end
 
--- New Quantity
+-- ***********************************************************************
+-- New Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.new_quantity = {}
 
 -- Size: New Quantity
@@ -2786,25 +3077,27 @@ box_boxoptions_solaorderentry_sail_v2_25.new_quantity.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "New Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.new_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Instructions Present In The Message
+-- ***********************************************************************
+-- Number Of Instructions Present In The Message: Stated inline as Numeric (2)
+
 box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_message = {}
 
 -- Size: Number Of Instructions Present In The Message
@@ -2824,25 +3117,27 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_m
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Number Of Instructions Present In The Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Stated inline as Numeric (2)
+
 box_boxoptions_solaorderentry_sail_v2_25.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -2862,25 +3157,28 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_legs.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, "Number Of Legs: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, "Number Of Legs: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Message Types To Be Received
+-- ***********************************************************************
+-- Number Of Message Types To Be Received: Indicates the number of message types (specified further
+-- in the message) the
+
 box_boxoptions_solaorderentry_sail_v2_25.number_of_message_types_to_be_received = {}
 
 -- Size: Number Of Message Types To Be Received
@@ -2900,25 +3198,27 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_message_types_to_be_received.
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Number Of Message Types To Be Received is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.number_of_message_types_to_be_received.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quotes
+-- ***********************************************************************
+-- Number Of Quotes: Stated inline as Numeric (3)
+
 box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes = {}
 
 -- Size: Number Of Quotes
@@ -2938,25 +3238,27 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Number Of Quotes is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Quotes In Error
+-- ***********************************************************************
+-- Number Of Quotes In Error: Stated inline as Numeric (3)
+
 box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error = {}
 
 -- Size: Number Of Quotes In Error
@@ -2976,25 +3278,43 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Number Of Quotes In Error is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close
+-- ***********************************************************************
+-- Open Close: Indicates how the Participant's position will be handled by the clearing system.
+-- Valid Values for options and individual leg of a Complex Order instrument: C: Close (all legs or
+-- single instrument) O: Open (all legs or single instrument) For Complex Orders, ' ' must be used.
+-- It indicates that the OpenClose positions are specified in the Post Trading Instruction field.
+-- For Legacy support, the following values are still supported for Complex Orders: 1: 1st leg Open,
+-- 2nd leg Close 2: 1st leg Close, 2nd leg Open 3: 1st leg Open, 2nd leg Open, 3rd leg Close 4: 1st
+-- leg Open, 2nd leg Close, 3rd leg Open 5: 1st leg Open, 2nd leg Close, 3rd leg Close 6: 1st leg
+-- Close, 2nd leg Open, 3rd leg Open 7: 1st leg Close, 2nd leg Open, 3rd leg Close 8: 1st leg Close,
+-- 2nd leg Close, 3rd leg Open A: 1st leg Open, 2nd leg Open, 3rd leg Open, 4th leg Close B: 1st leg
+-- Open, 2nd leg Open, 3rd leg Close, 4th leg Open D: 1st leg Open, 2nd leg Open, 3rd leg Close, 4th
+-- leg Close E: 1st leg Open, 2nd leg Close, 3rd leg Open, 4th leg Open F: 1st leg Open, 2nd leg
+-- Close, 3rd leg Open, 4th leg Close G: 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Open H:
+-- 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Close I: 1st leg Close, 2nd leg Open, 3rd leg
+-- Open, 4th leg Open J: 1st leg Close, 2nd leg Open, 3rd leg Open, 4th leg Close K: 1st leg Close,
+-- 2nd leg Open, 3rd leg Close, 4th leg Open L: 1st leg Close, 2nd leg Open, 3rd leg Close, 4th leg
+-- Close M: 1st leg Close, 2nd leg Close, 3rd leg Open, 4th leg Open N: 1st leg Close, 2nd leg
+-- Close, 3rd leg Open, 4th leg Close P: 1st leg Close, 2nd leg Close, 3rd leg Close, 4th leg Open
+
 box_boxoptions_solaorderentry_sail_v2_25.open_close = {}
 
 -- Size: Open Close
@@ -3042,12 +3362,15 @@ box_boxoptions_solaorderentry_sail_v2_25.open_close.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.open_close.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.open_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.open_close, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.open_close, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the Order Key
+-- identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.order_id = {}
 
 -- Size: Order Id
@@ -3068,12 +3391,15 @@ box_boxoptions_solaorderentry_sail_v2_25.order_id.dissect = function(buffer, off
   local value = box_boxoptions_solaorderentry_sail_v2_25.order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id Error Notice
+-- ***********************************************************************
+-- Order Id Error Notice: Client Order Id Unique identifier for orders as assigned by participants.
+-- Trailing blanks are not significant.
+
 box_boxoptions_solaorderentry_sail_v2_25.order_id_error_notice = {}
 
 -- Size: Order Id Error Notice
@@ -3101,12 +3427,14 @@ box_boxoptions_solaorderentry_sail_v2_25.order_id_error_notice.dissect = functio
     display = "Order Id Error Notice: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_id_error_notice, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_id_error_notice, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: O: Order Q: Quote
+
 box_boxoptions_solaorderentry_sail_v2_25.order_type = {}
 
 -- Size: Order Type
@@ -3132,12 +3460,14 @@ box_boxoptions_solaorderentry_sail_v2_25.order_type.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.order_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Message Type
+-- ***********************************************************************
+-- Original Message Type: Type of Message
+
 box_boxoptions_solaorderentry_sail_v2_25.original_message_type = {}
 
 -- Size: Original Message Type
@@ -3158,12 +3488,14 @@ box_boxoptions_solaorderentry_sail_v2_25.original_message_type.dissect = functio
   local value = box_boxoptions_solaorderentry_sail_v2_25.original_message_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.original_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Id
+-- ***********************************************************************
+-- Original Order Id: First Order ID assigned to the order by the trading system
+
 box_boxoptions_solaorderentry_sail_v2_25.original_order_id = {}
 
 -- Size: Original Order Id
@@ -3184,12 +3516,15 @@ box_boxoptions_solaorderentry_sail_v2_25.original_order_id.dissect = function(bu
   local value = box_boxoptions_solaorderentry_sail_v2_25.original_order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.original_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Reference Id
+-- ***********************************************************************
+-- Original Reference Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
+-- Order Key identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.original_reference_id = {}
 
 -- Size: Original Reference Id
@@ -3210,12 +3545,15 @@ box_boxoptions_solaorderentry_sail_v2_25.original_reference_id.dissect = functio
   local value = box_boxoptions_solaorderentry_sail_v2_25.original_reference_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.original_reference_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_reference_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Reference Id Quote Or Order Id
+-- ***********************************************************************
+-- Original Reference Id Quote Or Order Id: Identifies an order. Associated with Group ID and
+-- Instrument ID; it is the Order Key identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.original_reference_id_quote_or_order_id = {}
 
 -- Size: Original Reference Id Quote Or Order Id
@@ -3236,12 +3574,15 @@ box_boxoptions_solaorderentry_sail_v2_25.original_reference_id_quote_or_order_id
   local value = box_boxoptions_solaorderentry_sail_v2_25.original_reference_id_quote_or_order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.original_reference_id_quote_or_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_reference_id_quote_or_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.original_reference_id_quote_or_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password Md 5 Encryption
+-- ***********************************************************************
+-- Password Md 5 Encryption: Contact Technical Help Desk for details Used when establishing a SAIL
+-- Logical connection See section 7 for details on how to encode it.
+
 box_boxoptions_solaorderentry_sail_v2_25.password_md_5_encryption = {}
 
 -- Size: Password Md 5 Encryption
@@ -3262,12 +3603,14 @@ box_boxoptions_solaorderentry_sail_v2_25.password_md_5_encryption.dissect = func
   local value = box_boxoptions_solaorderentry_sail_v2_25.password_md_5_encryption.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.password_md_5_encryption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.password_md_5_encryption, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.password_md_5_encryption, range, value, display)
 
   return offset + length, value
 end
 
--- Percent Of Quote
+-- ***********************************************************************
+-- Percent Of Quote: Stated inline as Numeric (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote = {}
 
 -- Size: Percent Of Quote
@@ -3292,25 +3635,42 @@ box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Percent Of Quote is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Post Trading Instruction
+-- ***********************************************************************
+-- Post Trading Instruction: String of characters This field is used for 4 reasons: Specify a CMTA
+-- Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market Maker ID
+-- (MMID) at OCC. Specify the Open Close of a Complex Order The information can be specified as
+-- follows: To specify a CMTA, enclose the CMTA Firm ID (up to 4 digits) between 2 'C' To specify a
+-- Give-Up Firm, enclose the Give-Up Firm ID (up to 4 digits) between 2 'G' To specify a SubAccount
+-- (ClearingAccount at OCC), enclose the SubAccount between 2 ‘#’ (pound sign). SubAccount is
+-- defined as a string up to 3 AlphaNumeric as is currently supported by OCC). Any preceeding space
+-- is allowed, but any trailing space is ignored. o #ABC# means ‘ABC’ will be sent to OCC (Sent as
+-- is) o # AB# means ‘ AB’ will be sent to OCC (Preceding space conserved) o #AB # means ‘AB’ will
+-- be sent to OCC (Trailing space removed) o #ABCD# means ‘ABC’ (truncated to 3) will be sent to OCC
+-- To specify the OpenClose of a Complex Order, enclose the Open (O) or Close (C) position of each
+-- leg between 2 'P' - up to 16 legs Open/Close are supported. For example:
+-- "C950CG980G#ABC#POOCCOCOCCCP" is interpreted as follows: The CMTA is 950 The Give-Up is 980 The
+-- SubAccount is ABC The Open/Close of the 10 legs of the strategy is as follows: . Leg 1: Open .
+-- Leg 2: Open . Leg 3: Close . Leg 4: Close . Leg 5: Open . Leg 6: Close . Leg 7: Open . Leg 8:
+-- Close . Leg 9: Close . Leg 10: Close
+
 box_boxoptions_solaorderentry_sail_v2_25.post_trading_instruction = {}
 
 -- Size: Post Trading Instruction
@@ -3338,12 +3698,29 @@ box_boxoptions_solaorderentry_sail_v2_25.post_trading_instruction.dissect = func
     display = "Post Trading Instruction: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.post_trading_instruction, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.post_trading_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Post Trading Instructions
+-- ***********************************************************************
+-- Post Trading Instructions: String of characters This field is used for 4 reasons: Specify a CMTA
+-- Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market Maker ID
+-- (MMID) at OCC. Specify the Open Close of a Complex Order The information can be specified as
+-- follows: To specify a CMTA, enclose the CMTA Firm ID (up to 4 digits) between 2 'C' To specify a
+-- Give-Up Firm, enclose the Give-Up Firm ID (up to 4 digits) between 2 'G' To specify a SubAccount
+-- (ClearingAccount at OCC), enclose the SubAccount between 2 ‘#’ (pound sign). SubAccount is
+-- defined as a string up to 3 AlphaNumeric as is currently supported by OCC). Any preceeding space
+-- is allowed, but any trailing space is ignored. o #ABC# means ‘ABC’ will be sent to OCC (Sent as
+-- is) o # AB# means ‘ AB’ will be sent to OCC (Preceding space conserved) o #AB # means ‘AB’ will
+-- be sent to OCC (Trailing space removed) o #ABCD# means ‘ABC’ (truncated to 3) will be sent to OCC
+-- To specify the OpenClose of a Complex Order, enclose the Open (O) or Close (C) position of each
+-- leg between 2 'P' - up to 16 legs Open/Close are supported. For example:
+-- "C950CG980G#ABC#POOCCOCOCCCP" is interpreted as follows: The CMTA is 950 The Give-Up is 980 The
+-- SubAccount is ABC The Open/Close of the 10 legs of the strategy is as follows: . Leg 1: Open .
+-- Leg 2: Open . Leg 3: Close . Leg 4: Close . Leg 5: Open . Leg 6: Close . Leg 7: Open . Leg 8:
+-- Close . Leg 9: Close . Leg 10: Close
+
 box_boxoptions_solaorderentry_sail_v2_25.post_trading_instructions = {}
 
 -- Size: Post Trading Instructions
@@ -3371,12 +3748,16 @@ box_boxoptions_solaorderentry_sail_v2_25.post_trading_instructions.dissect = fun
     display = "Post Trading Instructions: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.post_trading_instructions, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.post_trading_instructions, range, value, display)
 
   return offset + length, value
 end
 
--- Pound Sign
+-- ***********************************************************************
+-- Pound Sign: Printed by the guide as a field named #. Separates the ClientOrderId from the Memo
+-- within Owner Data: anything before it is the ClientOrderId, anything after it the Memo. # Pound
+-- sign
+
 box_boxoptions_solaorderentry_sail_v2_25.pound_sign = {}
 
 -- Size: Pound Sign
@@ -3412,12 +3793,19 @@ box_boxoptions_solaorderentry_sail_v2_25.pound_sign.dissect = function(buffer, o
     display = "Pound Sign: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.pound_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.pound_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Preceding User Sequence ID Received
+-- ***********************************************************************
+-- Preceding User Sequence ID Received: Identifies all the incoming business messages for one
+-- connection. Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track
+-- gaps in message sequence. When the maximum User Sequence ID of 99999999 is reached, the
+-- Participant is required to reset back to 0 (zero), and then increment by 1 for each new business
+-- message sent to the Exchange. The same reset is required when the Participant reaches the next
+-- maximum User Sequence ID of 99999999 and so on.
+
 box_boxoptions_solaorderentry_sail_v2_25.preceding_user_sequence_id_received = {}
 
 -- Size: Preceding User Sequence ID Received
@@ -3437,25 +3825,36 @@ box_boxoptions_solaorderentry_sail_v2_25.preceding_user_sequence_id_received.dis
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Preceding User Sequence ID Received is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.preceding_user_sequence_id_received.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Price
+-- ***********************************************************************
+-- Previous Price: Price with format indicator and price mantissa Format indicator (1): If the
+-- format indicator is Alpha, it means that the price is negative (A means negative value with no
+-- decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If
+-- the format indicator is Numeric, it means that the price is positive (0 means positive value with
+-- no decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals,
+-- etc.). If the format indicator is set to spaces, it means that the price is not significant.
+-- Price mantissa (9): Represents the price value including the number of decimals defined in the
+-- format indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38
+-- Format indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price
+-- mantissa = 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.previous_price = {}
 
 -- Size: Previous Price
@@ -3476,12 +3875,14 @@ box_boxoptions_solaorderentry_sail_v2_25.previous_price.dissect = function(buffe
   local value = box_boxoptions_solaorderentry_sail_v2_25.previous_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.previous_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_price, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Quantity
+-- ***********************************************************************
+-- Previous Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.previous_quantity = {}
 
 -- Size: Previous Quantity
@@ -3501,25 +3902,36 @@ box_boxoptions_solaorderentry_sail_v2_25.previous_quantity.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, "Previous Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, "Previous Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, "Previous Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, "Previous Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Previous Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.previous_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price with format indicator and price mantissa Format indicator (1): If the format
+-- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
+-- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
+-- format indicator is Numeric, it means that the price is positive (0 means positive value with no
+-- decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.).
+-- If the format indicator is set to spaces, it means that the price is not significant. Price
+-- mantissa (9): Represents the price value including the number of decimals defined in the format
+-- indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format
+-- indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa =
+-- 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.price = {}
 
 -- Size: Price
@@ -3540,12 +3952,15 @@ box_boxoptions_solaorderentry_sail_v2_25.price.dissect = function(buffer, offset
   local value = box_boxoptions_solaorderentry_sail_v2_25.price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: For regular order: L: Limit (price set in message) O: At Opening price W: At any
+-- price (Market Order)
+
 box_boxoptions_solaorderentry_sail_v2_25.price_type = {}
 
 -- Size: Price Type
@@ -3572,12 +3987,19 @@ box_boxoptions_solaorderentry_sail_v2_25.price_type.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.price_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.price_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Protection Type Advanced Normal
+-- ***********************************************************************
+-- Protection Type Advanced Normal: Type of protection requested by the Market Maker A: Advanced
+-- Protection C: Functionally equivalent to N N: Standard Protection Note: If no Market Maker
+-- Protection Subscription message is sent, BOX will assume the Participant requested standard
+-- protection (N). BOX will reset the selected protection to standard every morning before the
+-- pre-opening phase. A new Market Maker Protection Subscription message will be required to
+-- activate advanced protection.
+
 box_boxoptions_solaorderentry_sail_v2_25.protection_type_advanced_normal = {}
 
 -- Size: Protection Type Advanced Normal
@@ -3604,12 +4026,15 @@ box_boxoptions_solaorderentry_sail_v2_25.protection_type_advanced_normal.dissect
   local value = box_boxoptions_solaorderentry_sail_v2_25.protection_type_advanced_normal.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.protection_type_advanced_normal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.protection_type_advanced_normal, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.protection_type_advanced_normal, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Version
+-- ***********************************************************************
+-- Protocol Version: Protocol ID: Versions A0, A1, A2, and A5 are no longer supported. A6 (includes
+-- Complex Order), A7, A8, B1, B3
+
 box_boxoptions_solaorderentry_sail_v2_25.protocol_version = {}
 
 -- Size: Protocol Version
@@ -3634,12 +4059,14 @@ box_boxoptions_solaorderentry_sail_v2_25.protocol_version.dissect = function(buf
   local value = box_boxoptions_solaorderentry_sail_v2_25.protocol_version.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.protocol_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.protocol_version, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.protocol_version, range, value, display)
 
   return offset + length, value
 end
 
--- Qualified Quantity
+-- ***********************************************************************
+-- Qualified Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity = {}
 
 -- Size: Qualified Quantity
@@ -3659,25 +4086,27 @@ box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Qualified Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity = {}
 
 -- Size: Quantity
@@ -3702,25 +4131,27 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity 1
+-- ***********************************************************************
+-- Quantity 1: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity_1 = {}
 
 -- Size: Quantity 1
@@ -3745,25 +4176,31 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_1.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, "Quantity 1: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, "Quantity 1: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, "Quantity 1: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, "Quantity 1: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Quantity 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.quantity_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Sign
+-- ***********************************************************************
+-- Quantity Sign: For a quote or an order update, it identifies how to handle the quantity: "+": Add
+-- the incoming quantity to the booked quantity "-": Subtract the incoming quantity from the booked
+-- quantity "=": Replace the booked quantity with the incoming quantity Participants are able to
+-- modify the quantity of an order by specifying the quantity variation from the original value (+,
+-- - signs) instead of being limited to specifying only the remaining quantity.
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity_sign = {}
 
 -- Size: Quantity Sign
@@ -3784,12 +4221,16 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.dissect = function(buffer
   local value = box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_sign, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Term
+-- ***********************************************************************
+-- Quantity Term: B: Surrender Quantity for Solicitation, Facilitation and Floor Trade J: Indicates
+-- that the Auction type as MIP Space: None The above value indicates that the InitO is willing to
+-- surrender a portion of the total number of contracts
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity_term = {}
 
 -- Size: Quantity Term
@@ -3830,12 +4271,14 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_term.dissect = function(buffer
     display = "Quantity Term: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_term, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_term, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Traded
+-- ***********************************************************************
+-- Quantity Traded: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity_traded = {}
 
 -- Size: Quantity Traded
@@ -3860,25 +4303,33 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_traded.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Quantity Traded is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.quantity_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Cancel Reason
+-- ***********************************************************************
+-- Quote Cancel Reason: Identifies the type of quote cancellation A: Cancelled by the Trader D: MMP
+-- – Percent Of Quote has been reached E: Maximum Triggers Protection Limit Exceeded G: Cancelled By
+-- Supervisor I: Eliminated on Disconnect L: Traded Activity Protection Limit Exceeded M: Cancelled
+-- by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: MMP -
+-- Max number of trades has been reached Q: Quotes Cancelled R: MMP - Max value has been reached S:
+-- Cancelled by the System T: MMP - Max Volume has been reached N: MMP - Max Delta Volume has been
+-- reached V: MMP - Max Delta Value has been reached W: Cancel Pending
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_cancel_reason = {}
 
 -- Size: Quote Cancel Reason
@@ -3918,12 +4369,19 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_cancel_reason.dissect = function(
   local value = box_boxoptions_solaorderentry_sail_v2_25.quote_cancel_reason.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.quote_cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_cancel_reason, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Quote ID
+-- ***********************************************************************
+-- Quote ID: If entered by Participant Quote ID is validated against the Quote ID received in the KD
+-- “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER “Sail
+-- Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not validated
+-- by the system. An empty Quote ID is defined as follows: All ‘ ‘ (blank) spaces 00000000 On all
+-- outbound messages with Quote ID, the Quote ID corresponds to the Quote ID referenced in the KD
+-- message.
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_id = {}
 
 -- Size: Quote ID
@@ -3944,12 +4402,14 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_id.dissect = function(buffer, off
   local value = box_boxoptions_solaorderentry_sail_v2_25.quote_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Number
+-- ***********************************************************************
+-- Quote Number: Stated inline as Numeric (3)
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_number = {}
 
 -- Size: Quote Number
@@ -3969,25 +4429,36 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_number.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Quote Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.quote_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Price
+-- ***********************************************************************
+-- Quote Price: Price with format indicator and price mantissa Format indicator (1): If the format
+-- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
+-- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
+-- format indicator is Numeric, it means that the price is positive (0 means positive value with no
+-- decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.).
+-- If the format indicator is set to spaces, it means that the price is not significant. Price
+-- mantissa (9): Represents the price value including the number of decimals defined in the format
+-- indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format
+-- indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa =
+-- 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_price = {}
 
 -- Size: Quote Price
@@ -4008,12 +4479,14 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_price.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.quote_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.quote_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_price, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Quantity
+-- ***********************************************************************
+-- Quote Quantity: Number of contracts or shares
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_quantity = {}
 
 -- Size: Quote Quantity
@@ -4038,25 +4511,27 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_quantity.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Quote Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.quote_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Received Message Type
+-- ***********************************************************************
+-- Received Message Type: Received Message type in Error
+
 box_boxoptions_solaorderentry_sail_v2_25.received_message_type = {}
 
 -- Size: Received Message Type
@@ -4077,12 +4552,19 @@ box_boxoptions_solaorderentry_sail_v2_25.received_message_type.dissect = functio
   local value = box_boxoptions_solaorderentry_sail_v2_25.received_message_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.received_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_message_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Received User Sequence Id
+-- ***********************************************************************
+-- Received User Sequence Id: Identifies all the incoming business messages for one connection. Must
+-- be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
+-- sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is required
+-- to reset back to 0 (zero), and then increment by 1 for each new business message sent to the
+-- Exchange. The same reset is required when the Participant reaches the next maximum User Sequence
+-- ID of 99999999 and so on.
+
 box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id = {}
 
 -- Size: Received User Sequence Id
@@ -4102,25 +4584,28 @@ box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, "Received User Sequence Id: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, "Received User Sequence Id: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, "Received User Sequence Id: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, "Received User Sequence Id: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Received User Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Id
+-- ***********************************************************************
+-- Reference Id: Identifies an order. Associated with Group ID and Instrument ID; it is the Order
+-- Key identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.reference_id = {}
 
 -- Size: Reference Id
@@ -4141,12 +4626,19 @@ box_boxoptions_solaorderentry_sail_v2_25.reference_id.dissect = function(buffer,
   local value = box_boxoptions_solaorderentry_sail_v2_25.reference_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.reference_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reference_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Id Quote
+-- ***********************************************************************
+-- Reference Id Quote: If entered by Participant Quote ID is validated against the Quote ID received
+-- in the KD “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER
+-- “Sail Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not
+-- validated by the system. An empty Quote ID is defined as follows: All ‘ ‘ (blank) spaces 00000000
+-- On all outbound messages with Quote ID, the Quote ID corresponds to the Quote ID referenced in
+-- the KD message.
+
 box_boxoptions_solaorderentry_sail_v2_25.reference_id_quote = {}
 
 -- Size: Reference Id Quote
@@ -4167,12 +4659,15 @@ box_boxoptions_solaorderentry_sail_v2_25.reference_id_quote.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.reference_id_quote.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.reference_id_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reference_id_quote, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reference_id_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Referenced Order Id
+-- ***********************************************************************
+-- Referenced Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
+-- Order Key identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.referenced_order_id = {}
 
 -- Size: Referenced Order Id
@@ -4193,12 +4688,14 @@ box_boxoptions_solaorderentry_sail_v2_25.referenced_order_id.dissect = function(
   local value = box_boxoptions_solaorderentry_sail_v2_25.referenced_order_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.referenced_order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.referenced_order_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.referenced_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Rejection Code
+-- ***********************************************************************
+-- Rejection Code: 0001: Executing Participant Discretion 0002: Auction Order failed
+
 box_boxoptions_solaorderentry_sail_v2_25.rejection_code = {}
 
 -- Size: Rejection Code
@@ -4223,25 +4720,27 @@ box_boxoptions_solaorderentry_sail_v2_25.rejection_code.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, "Rejection Code: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, "Rejection Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, "Rejection Code: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, "Rejection Code: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Rejection Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.rejection_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Stated inline as String (1)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4262,12 +4761,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_1.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_1.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Stated inline as String (10)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -4288,12 +4789,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_10.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_10.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 17
+-- ***********************************************************************
+-- Reserved 17: Stated inline as String (17)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_17 = {}
 
 -- Size: Reserved 17
@@ -4314,12 +4817,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_17.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_17.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_17.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_17, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_17, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Stated inline as String (2)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4340,12 +4845,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_2.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Stated inline as String (4)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4366,12 +4873,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_4.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 6
+-- ***********************************************************************
+-- Reserved 6: Stated inline as Numeric (6)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_6 = {}
 
 -- Size: Reserved 6
@@ -4392,12 +4901,14 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_6.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_6.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_6, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Stated inline as String (8)
+
 box_boxoptions_solaorderentry_sail_v2_25.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -4418,12 +4929,15 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_8.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.reserved_8.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Risk Team Lock Out
+-- ***********************************************************************
+-- Risk Team Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character
+-- is inferred from the values it states, each of which is one character wide.
+
 box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out = {}
 
 -- Size: Risk Team Lock Out
@@ -4449,12 +4963,14 @@ box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.risk_team_lock_out, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.risk_team_lock_out, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 2
+-- ***********************************************************************
+-- Second Reserved 2: Stated inline as String (2)
+
 box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2 = {}
 
 -- Size: Second Reserved 2
@@ -4475,12 +4991,18 @@ box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2.dissect = function(bu
   local value = box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.second_reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.second_reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Selling Additional Client Memo
+-- ***********************************************************************
+-- Selling Additional Client Memo: Free format text string can be used to transmit additional
+-- information for processing. Left justified, right blank filled Format rules: None of the
+-- following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign),
+-- ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31
+-- and 127 and up are not permitted.
+
 box_boxoptions_solaorderentry_sail_v2_25.selling_additional_client_memo = {}
 
 -- Size: Selling Additional Client Memo
@@ -4508,12 +5030,29 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_additional_client_memo.dissect 
     display = "Selling Additional Client Memo: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_additional_client_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_additional_client_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Selling Post Trading Instruction
+-- ***********************************************************************
+-- Selling Post Trading Instruction: String of characters This field is used for 4 reasons: Specify
+-- a CMTA Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market
+-- Maker ID (MMID) at OCC. Specify the Open Close of a Complex Order The information can be
+-- specified as follows: To specify a CMTA, enclose the CMTA Firm ID (up to 4 digits) between 2 'C'
+-- To specify a Give-Up Firm, enclose the Give-Up Firm ID (up to 4 digits) between 2 'G' To specify
+-- a SubAccount (ClearingAccount at OCC), enclose the SubAccount between 2 ‘#’ (pound sign).
+-- SubAccount is defined as a string up to 3 AlphaNumeric as is currently supported by OCC). Any
+-- preceeding space is allowed, but any trailing space is ignored. o #ABC# means ‘ABC’ will be sent
+-- to OCC (Sent as is) o # AB# means ‘ AB’ will be sent to OCC (Preceding space conserved) o #AB #
+-- means ‘AB’ will be sent to OCC (Trailing space removed) o #ABCD# means ‘ABC’ (truncated to 3)
+-- will be sent to OCC To specify the OpenClose of a Complex Order, enclose the Open (O) or Close
+-- (C) position of each leg between 2 'P' - up to 16 legs Open/Close are supported. For example:
+-- "C950CG980G#ABC#POOCCOCOCCCP" is interpreted as follows: The CMTA is 950 The Give-Up is 980 The
+-- SubAccount is ABC The Open/Close of the 10 legs of the strategy is as follows: . Leg 1: Open .
+-- Leg 2: Open . Leg 3: Close . Leg 4: Close . Leg 5: Open . Leg 6: Close . Leg 7: Open . Leg 8:
+-- Close . Leg 9: Close . Leg 10: Close
+
 box_boxoptions_solaorderentry_sail_v2_25.selling_post_trading_instruction = {}
 
 -- Size: Selling Post Trading Instruction
@@ -4541,12 +5080,15 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_post_trading_instruction.dissec
     display = "Selling Post Trading Instruction: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_post_trading_instruction, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_post_trading_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Identifies current session ID If set to blank spaces, this means the Participant
+-- wants to connect to the current session ID.
+
 box_boxoptions_solaorderentry_sail_v2_25.session_id = {}
 
 -- Size: Session Id
@@ -4567,12 +5109,17 @@ box_boxoptions_solaorderentry_sail_v2_25.session_id.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.session_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.session_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Special Price Term
+-- ***********************************************************************
+-- Special Price Term: PIP Solicitation Facilitation B: Solicitation Auction C: Facilitation Auction
+-- G: Regular PIP X: Customer Cross Order or Qualified Contingent Cross Order Note: These values
+-- specify the type of Auction to be started. Order Entry ’ ’: (Blank), No Special Price Term O:
+-- Directed Order P: Preferenced Order R: Floor Trade A: Indication of Interest
+
 box_boxoptions_solaorderentry_sail_v2_25.special_price_term = {}
 
 -- Size: Special Price Term
@@ -4604,12 +5151,17 @@ box_boxoptions_solaorderentry_sail_v2_25.special_price_term.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.special_price_term.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.special_price_term.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_price_term, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_price_term, range, value, display)
 
   return offset + length, value
 end
 
--- Special Trade Indicator
+-- ***********************************************************************
+-- Special Trade Indicator: Defines the type of trade A: As-Of-Trade B: Block Trade L: Late Trade O:
+-- Hidden Trade S: Size Adjustment Trade R: Floor Trade D: Customer Cross Order or Qualified
+-- Contingent Cross Order Applies to Solicitation, Facilitation and Floor Trade only: g: Contingent
+-- Trade (trade was not controlled against the NBBO)
+
 box_boxoptions_solaorderentry_sail_v2_25.special_trade_indicator = {}
 
 -- Size: Special Trade Indicator
@@ -4651,12 +5203,14 @@ box_boxoptions_solaorderentry_sail_v2_25.special_trade_indicator.dissect = funct
     display = "Special Trade Indicator: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_trade_indicator, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message In Error
+-- ***********************************************************************
+-- Start Of Message In Error: Stated inline as String (100)
+
 box_boxoptions_solaorderentry_sail_v2_25.start_of_message_in_error = {}
 
 -- Size: Start Of Message In Error
@@ -4674,12 +5228,27 @@ box_boxoptions_solaorderentry_sail_v2_25.start_of_message_in_error.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solaorderentry_sail_v2_25.start_of_message_in_error.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.start_of_message_in_error, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.start_of_message_in_error, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Provides the Participant with the outcome reserved for the order that is the subject of
+-- the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been
+-- partially executed) A: Order cancelled by the trader or at the end of the exposition phase B:
+-- Order has been eliminated by the trading system due to invalid out of limits price D: The order
+-- is a 'Directed/Routed Order' and has been received by ExecutingParticipant E: The order has been
+-- eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled
+-- when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due
+-- To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order
+-- has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O:
+-- Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due
+-- to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order
+-- executed in full (or partially and the remaining part could not be put in the Order Book) (Fill &
+-- Kill) The guide states no width for this type. One character is inferred from the values it
+-- states, each of which is one character wide.
+
 box_boxoptions_solaorderentry_sail_v2_25.status = {}
 
 -- Size: Status
@@ -4719,12 +5288,15 @@ box_boxoptions_solaorderentry_sail_v2_25.status.dissect = function(buffer, offse
   local value = box_boxoptions_solaorderentry_sail_v2_25.status.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.status, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Group
+-- ***********************************************************************
+-- Strategy Group: Group Identification within the system. A Group is composed of instruments and is
+-- usually associated with a specific underlying.
+
 box_boxoptions_solaorderentry_sail_v2_25.strategy_group = {}
 
 -- Size: Strategy Group
@@ -4745,12 +5317,14 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_group.dissect = function(buffe
   local value = box_boxoptions_solaorderentry_sail_v2_25.strategy_group.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.strategy_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_group, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_group, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Instrument Id
+-- ***********************************************************************
+-- Strategy Instrument Id: Instrument identification within a Group
+
 box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id = {}
 
 -- Size: Strategy Instrument Id
@@ -4771,12 +5345,14 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id.dissect = functi
   local value = box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_instrument_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Trade Number
+-- ***********************************************************************
+-- Strategy Trade Number: Identifies the trade number for an instrument and one day
+
 box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number = {}
 
 -- Size: Strategy Trade Number
@@ -4801,25 +5377,27 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Strategy Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Verb Side
+-- ***********************************************************************
+-- Strategy Verb Side: Identifies an order/quote side B: Buy S: Sell
+
 box_boxoptions_solaorderentry_sail_v2_25.strategy_verb_side = {}
 
 -- Size: Strategy Verb Side
@@ -4855,12 +5433,14 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_verb_side.dissect = function(b
     display = "Strategy Verb Side: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_verb_side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_verb_side, range, value, display)
 
   return offset + length, value
 end
 
--- System Sequence ID
+-- ***********************************************************************
+-- System Sequence ID: Sequence number the trading system assigns
+
 box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id = {}
 
 -- Size: System Sequence ID
@@ -4881,12 +5461,14 @@ box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id.dissect = function(b
   local value = box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.system_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.system_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.time = {}
 
 -- Size: Time
@@ -4916,12 +5498,14 @@ box_boxoptions_solaorderentry_sail_v2_25.time.dissect = function(buffer, offset,
     display = "Time: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Time Hhmmss
+-- ***********************************************************************
+-- Time Hhmmss: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss = {}
 
 -- Size: Time Hhmmss
@@ -4951,12 +5535,14 @@ box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.dissect = function(buffer, 
     display = "Time Hhmmss: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_hhmmss, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_hhmmss, range, value, display)
 
   return offset + length, value
 end
 
--- Time Local
+-- ***********************************************************************
+-- Time Local: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.time_local = {}
 
 -- Size: Time Local
@@ -4976,25 +5562,27 @@ box_boxoptions_solaorderentry_sail_v2_25.time_local.dissect = function(buffer, o
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, "Time Local: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, "Time Local: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, "Time Local: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, "Time Local: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Time Local is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.time_local.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, display)
 
   return offset + length, value
 end
 
--- Time Of The Trade Hhmmss
+-- ***********************************************************************
+-- Time Of The Trade Hhmmss: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss = {}
 
 -- Size: Time Of The Trade Hhmmss
@@ -5024,12 +5612,14 @@ box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.dissect = func
     display = "Time Of The Trade Hhmmss: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_of_the_trade_hhmmss, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_of_the_trade_hhmmss, range, value, display)
 
   return offset + length, value
 end
 
--- Time Trade Hhmmss
+-- ***********************************************************************
+-- Time Trade Hhmmss: HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss = {}
 
 -- Size: Time Trade Hhmmss
@@ -5059,12 +5649,23 @@ box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.dissect = function(bu
     display = "Time Trade Hhmmss: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_trade_hhmmss, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_trade_hhmmss, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Leg Price
+-- ***********************************************************************
+-- Trade Leg Price: Price with format indicator and price mantissa Format indicator (1): If the
+-- format indicator is Alpha, it means that the price is negative (A means negative value with no
+-- decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If
+-- the format indicator is Numeric, it means that the price is positive (0 means positive value with
+-- no decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals,
+-- etc.). If the format indicator is set to spaces, it means that the price is not significant.
+-- Price mantissa (9): Represents the price value including the number of decimals defined in the
+-- format indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38
+-- Format indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price
+-- mantissa = 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.trade_leg_price = {}
 
 -- Size: Trade Leg Price
@@ -5085,12 +5686,14 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_leg_price.dissect = function(buff
   local value = box_boxoptions_solaorderentry_sail_v2_25.trade_leg_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.trade_leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_leg_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Memo
+-- ***********************************************************************
+-- Trade Memo: Stated inline as String (50)
+
 box_boxoptions_solaorderentry_sail_v2_25.trade_memo = {}
 
 -- Size: Trade Memo
@@ -5118,12 +5721,14 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_memo.dissect = function(buffer, o
     display = "Trade Memo: No Value"
   end
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_memo, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_memo, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Number
+-- ***********************************************************************
+-- Trade Number: Identifies the trade number for an instrument and one day
+
 box_boxoptions_solaorderentry_sail_v2_25.trade_number = {}
 
 -- Size: Trade Number
@@ -5143,25 +5748,36 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_number.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, "Trade Number: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, "Trade Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, "Trade Number: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, "Trade Number: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.trade_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Price with format indicator and price mantissa Format indicator (1): If the format
+-- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
+-- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
+-- format indicator is Numeric, it means that the price is positive (0 means positive value with no
+-- decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.).
+-- If the format indicator is set to spaces, it means that the price is not significant. Price
+-- mantissa (9): Represents the price value including the number of decimals defined in the format
+-- indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format
+-- indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa =
+-- 3567838; Price = not significant
+
 box_boxoptions_solaorderentry_sail_v2_25.trade_price = {}
 
 -- Size: Trade Price
@@ -5182,12 +5798,16 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_price.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.trade_price.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_price, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Identifies the origin of the trade A: Traded during a Guaranteed Auction B:
+-- Solicitation Auction C: Facilitation Auction F: Traded during Continuous Trading following FIFO
+-- algorithm M: Trade entered by Market Operations O: Traded during Opening
+
 box_boxoptions_solaorderentry_sail_v2_25.trade_type = {}
 
 -- Size: Trade Type
@@ -5217,12 +5837,15 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_type.dissect = function(buffer, o
   local value = box_boxoptions_solaorderentry_sail_v2_25.trade_type.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Id
+-- ***********************************************************************
+-- Trader Id: Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader
+-- Identifier
+
 box_boxoptions_solaorderentry_sail_v2_25.trader_id = {}
 
 -- Size: Trader Id
@@ -5243,12 +5866,15 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_id.dissect = function(buffer, of
   local value = box_boxoptions_solaorderentry_sail_v2_25.trader_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.trader_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trader Lock Out
+-- ***********************************************************************
+-- Trader Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character is
+-- inferred from the values it states, each of which is one character wide.
+
 box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out = {}
 
 -- Size: Trader Lock Out
@@ -5274,12 +5900,14 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.dissect = function(buff
   local value = box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_lock_out, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_lock_out, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Cancellation
+-- ***********************************************************************
+-- Type Of Cancellation: Type of cancellation A: All L: Locked O: OrdersOnly Q: QuotesOnly
+
 box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation = {}
 
 -- Size: Type Of Cancellation
@@ -5307,12 +5935,15 @@ box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation.dissect = function
   local value = box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.type_of_cancellation, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.type_of_cancellation, range, value, display)
 
   return offset + length, value
 end
 
--- User Id
+-- ***********************************************************************
+-- User Id: Identifies the User for a connection. The User ID must be referenced in the SOLA®
+-- configuration database.
+
 box_boxoptions_solaorderentry_sail_v2_25.user_id = {}
 
 -- Size: User Id
@@ -5333,12 +5964,15 @@ box_boxoptions_solaorderentry_sail_v2_25.user_id.dissect = function(buffer, offs
   local value = box_boxoptions_solaorderentry_sail_v2_25.user_id.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_id, range, value, display)
 
   return offset + length, value
 end
 
--- User Sequence ID
+-- ***********************************************************************
+-- User Sequence ID: Sequence number the participant assigns, incremented by one for each new
+-- business message and reset to zero after 99999999
+
 box_boxoptions_solaorderentry_sail_v2_25.user_sequence_id = {}
 
 -- Size: User Sequence ID
@@ -5358,25 +5992,27 @@ box_boxoptions_solaorderentry_sail_v2_25.user_sequence_id.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "User Sequence ID is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.user_sequence_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, display)
 
   return offset + length, value
 end
 
--- User Time
+-- ***********************************************************************
+-- User Time: Time of day the participant states, HHMMSS
+
 box_boxoptions_solaorderentry_sail_v2_25.user_time = {}
 
 -- Size: User Time
@@ -5396,25 +6032,27 @@ box_boxoptions_solaorderentry_sail_v2_25.user_time.dissect = function(buffer, of
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: No Value")
+    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: Not Applicable")
+    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: Not Applicable")
     item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "User Time is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = box_boxoptions_solaorderentry_sail_v2_25.user_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, display)
 
   return offset + length, value
 end
 
--- Verb
+-- ***********************************************************************
+-- Verb: Identifies an order/quote side B: Buy S: Sell
+
 box_boxoptions_solaorderentry_sail_v2_25.verb = {}
 
 -- Size: Verb
@@ -5440,12 +6078,14 @@ box_boxoptions_solaorderentry_sail_v2_25.verb.dissect = function(buffer, offset,
   local value = box_boxoptions_solaorderentry_sail_v2_25.verb.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.verb, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.verb, range, value, display)
 
   return offset + length, value
 end
 
--- Verb Side
+-- ***********************************************************************
+-- Verb Side: Identifies an order/quote side B: Buy S: Sell
+
 box_boxoptions_solaorderentry_sail_v2_25.verb_side = {}
 
 -- Size: Verb Side
@@ -5471,7 +6111,7 @@ box_boxoptions_solaorderentry_sail_v2_25.verb_side.dissect = function(buffer, of
   local value = box_boxoptions_solaorderentry_sail_v2_25.verb_side.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.verb_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.verb_side, range, value, display)
+  tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.verb_side, range, value, display)
 
   return offset + length, value
 end
@@ -5481,7 +6121,10 @@ end
 -- Dissect Box BoxOptions SolaOrderEntry Sail 2.25
 -----------------------------------------------------------------------
 
--- Owner Data
+-- ***********************************************************************
+-- Owner Data: The guide states these fields once, as Owner Data, for every message that carries
+-- them.
+
 box_boxoptions_solaorderentry_sail_v2_25.owner_data = {}
 
 -- Size: Owner Data
@@ -5515,12 +6158,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.owner_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.owner_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.owner_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.owner_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.owner_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5529,7 +6172,10 @@ box_boxoptions_solaorderentry_sail_v2_25.owner_data.dissect = function(buffer, o
   end
 end
 
--- Clearing Data
+-- ***********************************************************************
+-- Clearing Data: The guide states these fields once, as Clearing Data, for every message that
+-- carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.clearing_data = {}
 
 -- Size: Clearing Data
@@ -5575,12 +6221,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.clearing_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.clearing_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.clearing_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5589,7 +6235,10 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_data.dissect = function(buffer
   end
 end
 
--- Order Cancellation Notice By System
+-- ***********************************************************************
+-- Order Cancellation Notice By System: Stated by the guide as having the same number of bytes and
+-- format as KZ, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system = {}
 
 -- Size: Order Cancellation Notice By System
@@ -5671,12 +6320,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation_notice_by_system, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation_notice_by_system, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5685,7 +6334,10 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system.dis
   end
 end
 
--- Leg Execution Cancellation Notice
+-- ***********************************************************************
+-- Leg Execution Cancellation Notice: Stated by the guide as having the same number of bytes and
+-- format as NL, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice = {}
 
 -- Size: Leg Execution Cancellation Notice
@@ -5827,12 +6479,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_execution_cancellation_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_execution_cancellation_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5841,7 +6493,10 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice.disse
   end
 end
 
--- Execution Cancellation Notice
+-- ***********************************************************************
+-- Execution Cancellation Notice: Stated by the guide as having the same number of bytes and format
+-- as NT, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice = {}
 
 -- Size: Execution Cancellation Notice
@@ -5963,12 +6618,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.execution_cancellation_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.execution_cancellation_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5977,7 +6632,9 @@ box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice.dissect =
   end
 end
 
+-- ***********************************************************************
 -- Quote Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.quote_notice = {}
 
 -- Size: Quote Notice
@@ -6051,12 +6708,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.quote_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.quote_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.quote_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6065,7 +6722,9 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_notice.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Execution Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.execution_notice = {}
 
 -- Size: Execution Notice
@@ -6187,12 +6846,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.execution_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.execution_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.execution_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.execution_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.execution_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6201,7 +6860,9 @@ box_boxoptions_solaorderentry_sail_v2_25.execution_notice.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Quality Market Maker Notification
+
 box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification = {}
 
 -- Size: Quality Market Maker Notification
@@ -6263,12 +6924,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quality_market_maker_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quality_market_maker_notification, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6277,7 +6938,9 @@ box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification.disse
   end
 end
 
+-- ***********************************************************************
 -- Cancellation Of All Quotes Notices
+
 box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices = {}
 
 -- Size: Cancellation Of All Quotes Notices
@@ -6315,12 +6978,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.cancellation_of_all_quotes_notices, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.cancellation_of_all_quotes_notices, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6329,7 +6992,9 @@ box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices.diss
   end
 end
 
+-- ***********************************************************************
 -- Leg Execution Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice = {}
 
 -- Size: Leg Execution Notice
@@ -6471,12 +7136,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_execution_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_execution_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6485,7 +7150,9 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Group State Change
+
 box_boxoptions_solaorderentry_sail_v2_25.group_state_change = {}
 
 -- Size: Group State Change
@@ -6515,12 +7182,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.group_state_change.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group_state_change, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.group_state_change, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.group_state_change.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.group_state_change.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6529,7 +7196,9 @@ box_boxoptions_solaorderentry_sail_v2_25.group_state_change.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Excluded Instrument Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice = {}
 
 -- Size: Excluded Instrument Notice
@@ -6583,12 +7252,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.excluded_instrument_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.excluded_instrument_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6597,7 +7266,9 @@ box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Directed Order Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice = {}
 
 -- Size: Directed Order Notice
@@ -6647,12 +7318,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6661,7 +7332,9 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Directed Order Cancellation Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice = {}
 
 -- Size: Directed Order Cancellation Notice
@@ -6711,12 +7384,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_cancellation_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_cancellation_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6725,7 +7398,9 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice.diss
   end
 end
 
+-- ***********************************************************************
 -- Trader Status
+
 box_boxoptions_solaorderentry_sail_v2_25.trader_status = {}
 
 -- Size: Trader Status
@@ -6759,12 +7434,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.trader_status.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_status, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.trader_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.trader_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6773,7 +7448,9 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_status.dissect = function(buffer
   end
 end
 
--- Bulk Quote Acknowledgement Occurrence
+-- ***********************************************************************
+-- Bulk Quote Acknowledgement Occurrence: The guide states this block as 1 to 280 occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence = {}
 
 -- Size: Bulk Quote Acknowledgement Occurrence
@@ -6792,8 +7469,8 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.f
 
   -- Implicit Bulk Quote Acknowledgement Occurrence Index
   if bulk_quote_acknowledgement_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement_occurrence_index, bulk_quote_acknowledgement_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement_occurrence_index, bulk_quote_acknowledgement_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Quote Number: Numeric (3)
@@ -6809,12 +7486,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.dissect = function(buffer, offset, packet, parent, bulk_quote_acknowledgement_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.fields(buffer, offset, packet, parent, bulk_quote_acknowledgement_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6823,7 +7500,9 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.d
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement = {}
 
 -- Calculate size of: Bulk Quote Acknowledgement
@@ -6873,12 +7552,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6887,7 +7566,9 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Order Cancellation Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement = {}
 
 -- Size: Order Cancellation Acknowledgement
@@ -6969,12 +7650,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6983,7 +7664,9 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement.diss
   end
 end
 
+-- ***********************************************************************
 -- Auction Or Improvement Cancellation Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_acknowledgement = {}
 
 -- Size: Auction Or Improvement Cancellation Acknowledgement
@@ -7053,12 +7736,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_or_improvement_cancellation_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_or_improvement_cancellation_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7067,7 +7750,9 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_ack
   end
 end
 
+-- ***********************************************************************
 -- Complex Order Auction Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement = {}
 
 -- Size: Complex Order Auction Acknowledgement
@@ -7149,12 +7834,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7163,7 +7848,9 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement.d
   end
 end
 
+-- ***********************************************************************
 -- Standard Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement = {}
 
 -- Size: Standard Acknowledgement
@@ -7193,12 +7880,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.standard_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.standard_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7207,7 +7894,10 @@ box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement.dissect = func
   end
 end
 
--- New Complex Order Instrument Acknowledgement Occurrence
+-- ***********************************************************************
+-- New Complex Order Instrument Acknowledgement Occurrence: The guide states this block as 2 to 16
+-- occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement_occurrence = {}
 
 -- Size: New Complex Order Instrument Acknowledgement Occurrence
@@ -7229,8 +7919,8 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledg
 
   -- Implicit New Complex Order Instrument Acknowledgement Occurrence Index
   if new_complex_order_instrument_acknowledgement_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement_occurrence_index, new_complex_order_instrument_acknowledgement_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement_occurrence_index, new_complex_order_instrument_acknowledgement_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Group: Group ID
@@ -7259,12 +7949,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement_occurrence.dissect = function(buffer, offset, packet, parent, new_complex_order_instrument_acknowledgement_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement_occurrence.fields(buffer, offset, packet, parent, new_complex_order_instrument_acknowledgement_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7273,7 +7963,9 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledg
   end
 end
 
+-- ***********************************************************************
 -- New Complex Order Instrument Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement = {}
 
 -- Calculate size of: New Complex Order Instrument Acknowledgement
@@ -7328,12 +8020,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7342,7 +8034,9 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledg
   end
 end
 
+-- ***********************************************************************
 -- Order Modification Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement = {}
 
 -- Size: Order Modification Acknowledgement
@@ -7428,12 +8122,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_modification_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_modification_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7442,7 +8136,9 @@ box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement.diss
   end
 end
 
+-- ***********************************************************************
 -- Improvement Order Acknowlegment
+
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment = {}
 
 -- Size: Improvement Order Acknowlegment
@@ -7524,12 +8220,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_acknowlegment, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_acknowlegment, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7538,7 +8234,9 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment.dissect
   end
 end
 
+-- ***********************************************************************
 -- Global Cancellation Confirmation
+
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation = {}
 
 -- Size: Global Cancellation Confirmation
@@ -7572,12 +8270,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.global_cancellation_confirmation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.global_cancellation_confirmation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7586,7 +8284,9 @@ box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation.dissec
   end
 end
 
+-- ***********************************************************************
 -- Order Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement = {}
 
 -- Size: Order Acknowledgement
@@ -7672,12 +8372,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7686,7 +8386,9 @@ box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote Data Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement = {}
 
 -- Size: Bulk Quote Data Acknowledgement
@@ -7720,12 +8422,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_data_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_data_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7734,7 +8436,9 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement.dissect
   end
 end
 
+-- ***********************************************************************
 -- Error Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.error_notice = {}
 
 -- Size: Error Notice
@@ -7792,12 +8496,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.error_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.error_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.error_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7806,7 +8510,9 @@ box_boxoptions_solaorderentry_sail_v2_25.error_notice.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- End Of Transmission
+
 box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission = {}
 
 -- Size: End Of Transmission
@@ -7840,12 +8546,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_transmission, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_transmission, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7854,7 +8560,10 @@ box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission.dissect = function(
   end
 end
 
--- Disconnection Acknowledgement
+-- ***********************************************************************
+-- Disconnection Acknowledgement: Stated by the guide as having the same number of bytes and format
+-- as TM, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement = {}
 
 -- Size: Disconnection Acknowledgement
@@ -7884,12 +8593,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7898,7 +8607,10 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement.dissect =
   end
 end
 
--- Connection Acknowledgement
+-- ***********************************************************************
+-- Connection Acknowledgement: Stated by the guide as having the same number of bytes and format as
+-- TM, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement = {}
 
 -- Size: Connection Acknowledgement
@@ -7928,12 +8640,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.connection_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.connection_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7942,7 +8654,9 @@ box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Disconnection Instruction Acknowledgement
+
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgement = {}
 
 -- Size: Disconnection Instruction Acknowledgement
@@ -7972,12 +8686,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgement.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_acknowledgement, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_acknowledgement, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgement.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgement.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7986,7 +8700,9 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgeme
   end
 end
 
+-- ***********************************************************************
 -- Technical Error Notice
+
 box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice = {}
 
 -- Size: Technical Error Notice
@@ -8032,12 +8748,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.technical_error_notice, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.technical_error_notice, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8046,7 +8762,9 @@ box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Out Of Sequence
+
 box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence = {}
 
 -- Size: Out Of Sequence
@@ -8080,12 +8798,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.out_of_sequence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.out_of_sequence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8094,7 +8812,9 @@ box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence.dissect = function(buff
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Question
+
 box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question = {}
 
 -- Size: Heartbeat Question
@@ -8128,12 +8848,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.heartbeat_question, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.heartbeat_question, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8142,7 +8862,9 @@ box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question.dissect = function(b
   end
 end
 
--- Exchange Message
+-- ***********************************************************************
+-- Exchange Message: The message the header dispatches to, chosen by its message type.
+
 box_boxoptions_solaorderentry_sail_v2_25.exchange_message = {}
 
 -- Dispatch: Exchange Message
@@ -8191,7 +8913,9 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_message.dissect = function(buf
   return offset
 end
 
--- Outgoing Header
+-- ***********************************************************************
+-- Outgoing Header: The header on all outgoing exchange messages
+
 box_boxoptions_solaorderentry_sail_v2_25.outgoing_header = {}
 
 -- Size: Outgoing Header
@@ -8237,12 +8961,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.outgoing_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.outgoing_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.outgoing_header, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.outgoing_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.outgoing_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8251,7 +8975,10 @@ box_boxoptions_solaorderentry_sail_v2_25.outgoing_header.dissect = function(buff
   end
 end
 
--- Exchange Packet
+-- ***********************************************************************
+-- Exchange Packet: Sail message sent by the exchange, framed by its length and closed by an end of
+-- text
+
 box_boxoptions_solaorderentry_sail_v2_25.exchange_packet = {}
 
 -- Verify required size of Tcp packet
@@ -8281,7 +9008,10 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.dissect = function(buff
   return index
 end
 
--- Improvement Order Cancellation
+-- ***********************************************************************
+-- Improvement Order Cancellation: Stated by the guide as having the same number of bytes and format
+-- as XE, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation = {}
 
 -- Size: Improvement Order Cancellation
@@ -8315,12 +9045,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_cancellation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_cancellation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8329,7 +9059,9 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Order Cancellation
+
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation = {}
 
 -- Size: Order Cancellation
@@ -8363,12 +9095,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_cancellation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_cancellation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8377,7 +9109,9 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Request For Quote
+
 box_boxoptions_solaorderentry_sail_v2_25.request_for_quote = {}
 
 -- Size: Request For Quote
@@ -8411,12 +9145,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.request_for_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.request_for_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.request_for_quote, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.request_for_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.request_for_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8425,7 +9159,9 @@ box_boxoptions_solaorderentry_sail_v2_25.request_for_quote.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Market Maker Protection Subscription
+
 box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription = {}
 
 -- Size: Market Maker Protection Subscription
@@ -8455,12 +9191,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.market_maker_protection_subscription, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.market_maker_protection_subscription, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8469,7 +9205,10 @@ box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription.di
   end
 end
 
--- Executing Participant Disconnection
+-- ***********************************************************************
+-- Executing Participant Disconnection: Stated by the guide as having the same number of bytes and
+-- format as RE, whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.executing_participant_disconnection = {}
 
 -- Display: Executing Participant Disconnection
@@ -8486,7 +9225,9 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant_disconnection.dis
   return offset
 end
 
--- Executing Participant Connection
+-- ***********************************************************************
+-- Executing Participant Connection: Action
+
 box_boxoptions_solaorderentry_sail_v2_25.executing_participant_connection = {}
 
 -- Display: Executing Participant Connection
@@ -8503,7 +9244,9 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant_connection.dissec
   return offset
 end
 
--- Bulk Quote Occurrence
+-- ***********************************************************************
+-- Bulk Quote Occurrence: The guide states this block as 1 to 280 occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence = {}
 
 -- Size: Bulk Quote Occurrence
@@ -8526,8 +9269,8 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.fields = function
 
   -- Implicit Bulk Quote Occurrence Index
   if bulk_quote_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_occurrence_index, bulk_quote_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_occurrence_index, bulk_quote_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Group: Group ID
@@ -8555,12 +9298,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.dissect = function(buffer, offset, packet, parent, bulk_quote_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.fields(buffer, offset, packet, parent, bulk_quote_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8569,7 +9312,9 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote = {}
 
 -- Calculate size of: Bulk Quote
@@ -8624,12 +9369,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8638,7 +9383,9 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote.dissect = function(buffer, o
   end
 end
 
--- Complex Order Auction Entry Occurrence
+-- ***********************************************************************
+-- Complex Order Auction Entry Occurrence: The guide states this block as 2 to 16 occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence = {}
 
 -- Size: Complex Order Auction Entry Occurrence
@@ -8658,8 +9405,8 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.
 
   -- Implicit Complex Order Auction Entry Occurrence Index
   if complex_order_auction_entry_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry_occurrence_index, complex_order_auction_entry_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry_occurrence_index, complex_order_auction_entry_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Group: Group ID
@@ -8678,12 +9425,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.dissect = function(buffer, offset, packet, parent, complex_order_auction_entry_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.fields(buffer, offset, packet, parent, complex_order_auction_entry_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8692,7 +9439,10 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.
   end
 end
 
--- Selling Owner Data
+-- ***********************************************************************
+-- Selling Owner Data: The guide states these fields once, as Owner Data, for every message that
+-- carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data = {}
 
 -- Size: Selling Owner Data
@@ -8726,12 +9476,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_owner_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_owner_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8740,7 +9490,10 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data.dissect = function(b
   end
 end
 
--- Buying Owner Data
+-- ***********************************************************************
+-- Buying Owner Data: The guide states these fields once, as Owner Data, for every message that
+-- carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data = {}
 
 -- Size: Buying Owner Data
@@ -8774,12 +9527,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_owner_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_owner_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8788,7 +9541,10 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data.dissect = function(bu
   end
 end
 
--- Selling Clearing Data
+-- ***********************************************************************
+-- Selling Clearing Data: The guide states these fields once, as Clearing Data, for every message
+-- that carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data = {}
 
 -- Size: Selling Clearing Data
@@ -8834,12 +9590,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_clearing_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_clearing_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8848,7 +9604,10 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data.dissect = functio
   end
 end
 
--- Buying Clearing Data
+-- ***********************************************************************
+-- Buying Clearing Data: The guide states these fields once, as Clearing Data, for every message
+-- that carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data = {}
 
 -- Size: Buying Clearing Data
@@ -8894,12 +9653,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_clearing_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.buying_clearing_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8908,7 +9667,9 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Complex Order Auction Entry
+
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry = {}
 
 -- Calculate size of: Complex Order Auction Entry
@@ -9047,12 +9808,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9061,7 +9822,9 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry.dissect = f
   end
 end
 
--- New Complex Order Instrument Occurrence
+-- ***********************************************************************
+-- New Complex Order Instrument Occurrence: The guide states this block as 2 to 16 occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence = {}
 
 -- Size: New Complex Order Instrument Occurrence
@@ -9083,8 +9846,8 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence
 
   -- Implicit New Complex Order Instrument Occurrence Index
   if new_complex_order_instrument_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_occurrence_index, new_complex_order_instrument_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_occurrence_index, new_complex_order_instrument_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Group: Group ID
@@ -9113,12 +9876,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence.dissect = function(buffer, offset, packet, parent, new_complex_order_instrument_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence.fields(buffer, offset, packet, parent, new_complex_order_instrument_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9127,7 +9890,9 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence
   end
 end
 
+-- ***********************************************************************
 -- New Complex Order Instrument
+
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument = {}
 
 -- Calculate size of: New Complex Order Instrument
@@ -9172,12 +9937,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_complex_order_instrument, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9186,7 +9951,9 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Order Modification
+
 box_boxoptions_solaorderentry_sail_v2_25.order_modification = {}
 
 -- Size: Order Modification
@@ -9308,12 +10075,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_modification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_modification, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_modification, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_modification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_modification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9322,7 +10089,9 @@ box_boxoptions_solaorderentry_sail_v2_25.order_modification.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Improvement Order Entry
+
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry = {}
 
 -- Size: Improvement Order Entry
@@ -9404,12 +10173,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.improvement_order_entry, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9418,7 +10187,9 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Order Entry
+
 box_boxoptions_solaorderentry_sail_v2_25.order_entry = {}
 
 -- Size: Order Entry
@@ -9524,12 +10295,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.order_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.order_entry, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.order_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.order_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9538,7 +10309,10 @@ box_boxoptions_solaorderentry_sail_v2_25.order_entry.dissect = function(buffer, 
   end
 end
 
--- Owner Data Dealer
+-- ***********************************************************************
+-- Owner Data Dealer: The guide states these fields once, as Owner Data, for every message that
+-- carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer = {}
 
 -- Size: Owner Data Dealer
@@ -9572,12 +10346,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.owner_data_dealer, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.owner_data_dealer, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9586,7 +10360,10 @@ box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer.dissect = function(bu
   end
 end
 
--- Clearing Data Dealer
+-- ***********************************************************************
+-- Clearing Data Dealer: The guide states these fields once, as Clearing Data, for every message
+-- that carries them.
+
 box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer = {}
 
 -- Size: Clearing Data Dealer
@@ -9632,12 +10409,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data_dealer, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data_dealer, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9646,7 +10423,9 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Directed Order Acceptation
+
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation = {}
 
 -- Size: Directed Order Acceptation
@@ -9712,12 +10491,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_acceptation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_order_acceptation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9726,7 +10505,9 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Auction Entry
+
 box_boxoptions_solaorderentry_sail_v2_25.auction_entry = {}
 
 -- Size: Auction Entry
@@ -9828,12 +10609,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.auction_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_entry, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.auction_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.auction_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9842,7 +10623,9 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_entry.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Directed Routed Order Rejection And Quote
+
 box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quote = {}
 
 -- Size: Directed Routed Order Rejection And Quote
@@ -9892,12 +10675,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quote.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_routed_order_rejection_and_quote, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.directed_routed_order_rejection_and_quote, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quote.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quote.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9906,7 +10689,9 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quo
   end
 end
 
+-- ***********************************************************************
 -- User Global Cancellation
+
 box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation = {}
 
 -- Size: User Global Cancellation
@@ -9948,12 +10733,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_global_cancellation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_global_cancellation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9962,7 +10747,9 @@ box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Global Cancellation
+
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation = {}
 
 -- Size: Global Cancellation
@@ -9996,12 +10783,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.global_cancellation, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.global_cancellation, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.global_cancellation.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.global_cancellation.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10010,7 +10797,9 @@ box_boxoptions_solaorderentry_sail_v2_25.global_cancellation.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Bulk Quote Data
+
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data = {}
 
 -- Size: Bulk Quote Data
@@ -10096,12 +10885,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_data, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.bulk_quote_data, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10110,7 +10899,10 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data.dissect = function(buff
   end
 end
 
--- Heartbeat Response
+-- ***********************************************************************
+-- Heartbeat Response: Stated by the guide as having the same number of bytes and format as TH,
+-- whose fields are written out here.
+
 box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response = {}
 
 -- Size: Heartbeat Response
@@ -10144,12 +10936,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.heartbeat_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.heartbeat_response, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10158,7 +10950,9 @@ box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response.dissect = function(b
   end
 end
 
--- Disconnection Instruction Occurrence
+-- ***********************************************************************
+-- Disconnection Instruction Occurrence: The guide states this block as 1 to 99 occurrences.
+
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence = {}
 
 -- Size: Disconnection Instruction Occurrence
@@ -10178,8 +10972,8 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.fi
 
   -- Implicit Disconnection Instruction Occurrence Index
   if disconnection_instruction_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_occurrence_index, disconnection_instruction_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_occurrence_index, disconnection_instruction_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Trader Id: Trader ID
@@ -10198,12 +10992,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.dissect = function(buffer, offset, packet, parent, disconnection_instruction_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.fields(buffer, offset, packet, parent, disconnection_instruction_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10212,7 +11006,9 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.di
   end
 end
 
+-- ***********************************************************************
 -- Disconnection Instruction
+
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction = {}
 
 -- Calculate size of: Disconnection Instruction
@@ -10252,12 +11048,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10266,7 +11062,9 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- User Disconnection
+
 box_boxoptions_solaorderentry_sail_v2_25.user_disconnection = {}
 
 -- Size: User Disconnection
@@ -10296,12 +11094,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.user_disconnection.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_disconnection, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_disconnection, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.user_disconnection.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.user_disconnection.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10310,7 +11108,9 @@ box_boxoptions_solaorderentry_sail_v2_25.user_disconnection.dissect = function(b
   end
 end
 
--- User Connection Occurrence
+-- ***********************************************************************
+-- User Connection Occurrence: The guide states this block as (1 to 99 occurrences).
+
 box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence = {}
 
 -- Size: User Connection Occurrence
@@ -10328,8 +11128,8 @@ box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.fields = fun
 
   -- Implicit User Connection Occurrence Index
   if user_connection_occurrence_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence_index, user_connection_occurrence_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence_index, user_connection_occurrence_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Types To Be Received: Message Type
@@ -10342,12 +11142,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.dissect = function(buffer, offset, packet, parent, user_connection_occurrence_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.fields(buffer, offset, packet, parent, user_connection_occurrence_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10356,7 +11156,9 @@ box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- User Connection
+
 box_boxoptions_solaorderentry_sail_v2_25.user_connection = {}
 
 -- Calculate size of: User Connection
@@ -10431,12 +11233,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.user_connection.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.user_connection.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.user_connection.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10445,7 +11247,9 @@ box_boxoptions_solaorderentry_sail_v2_25.user_connection.dissect = function(buff
   end
 end
 
--- Firm Message
+-- ***********************************************************************
+-- Firm Message: The message the header dispatches to, chosen by its message type.
+
 box_boxoptions_solaorderentry_sail_v2_25.firm_message = {}
 
 -- Dispatch: Firm Message
@@ -10484,7 +11288,9 @@ box_boxoptions_solaorderentry_sail_v2_25.firm_message.dissect = function(buffer,
   return offset
 end
 
--- Incoming Header
+-- ***********************************************************************
+-- Incoming Header: The header on all incoming participant business messages
+
 box_boxoptions_solaorderentry_sail_v2_25.incoming_header = {}
 
 -- Size: Incoming Header
@@ -10522,12 +11328,12 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.incoming_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.incoming_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.incoming_header, buffer(offset, 0))
     local index = box_boxoptions_solaorderentry_sail_v2_25.incoming_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = box_boxoptions_solaorderentry_sail_v2_25.incoming_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10536,7 +11342,10 @@ box_boxoptions_solaorderentry_sail_v2_25.incoming_header.dissect = function(buff
   end
 end
 
--- Firm Packet
+-- ***********************************************************************
+-- Firm Packet: Sail message sent by the participant, framed by its length and closed by an end of
+-- text
+
 box_boxoptions_solaorderentry_sail_v2_25.firm_packet = {}
 
 -- Verify required size of Tcp packet
@@ -10694,9 +11503,9 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.dissector(buffer, packet, 
         return length
       end
 
-      local protocol = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
       box_boxoptions_solaorderentry_sail_v2_25.firm_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -10731,9 +11540,9 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.dissector(buffer, packet, 
       return length
     end
 
-    local protocol = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
     box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

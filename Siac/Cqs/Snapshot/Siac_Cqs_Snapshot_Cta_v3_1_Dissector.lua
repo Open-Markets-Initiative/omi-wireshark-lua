@@ -198,6 +198,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -238,7 +252,10 @@ end
 -- Siac Cqs Snapshot Cta 3.1 Fields
 -----------------------------------------------------------------------
 
--- Auction Collar Lower Threshold Price
+-- ***********************************************************************
+-- Auction Collar Lower Threshold Price: Represents the latest lower threshold price of the Auction
+-- Collar
+
 siac_cqs_snapshot_cta_v3_1.auction_collar_lower_threshold_price = {}
 
 -- Size: Auction Collar Lower Threshold Price
@@ -265,12 +282,15 @@ siac_cqs_snapshot_cta_v3_1.auction_collar_lower_threshold_price.dissect = functi
   local value = siac_cqs_snapshot_cta_v3_1.auction_collar_lower_threshold_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.auction_collar_lower_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_lower_threshold_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_lower_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Collar Reference Price
+-- ***********************************************************************
+-- Auction Collar Reference Price: The Auction Collar Reference Price represents the price used by
+-- the exchange to establish the Auction Collar
+
 siac_cqs_snapshot_cta_v3_1.auction_collar_reference_price = {}
 
 -- Size: Auction Collar Reference Price
@@ -297,12 +317,15 @@ siac_cqs_snapshot_cta_v3_1.auction_collar_reference_price.dissect = function(buf
   local value = siac_cqs_snapshot_cta_v3_1.auction_collar_reference_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.auction_collar_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_reference_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Collar Upper Threshold Price
+-- ***********************************************************************
+-- Auction Collar Upper Threshold Price: Represents the latest upper threshold price of the Auction
+-- Collar
+
 siac_cqs_snapshot_cta_v3_1.auction_collar_upper_threshold_price = {}
 
 -- Size: Auction Collar Upper Threshold Price
@@ -329,12 +352,15 @@ siac_cqs_snapshot_cta_v3_1.auction_collar_upper_threshold_price.dissect = functi
   local value = siac_cqs_snapshot_cta_v3_1.auction_collar_upper_threshold_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.auction_collar_upper_threshold_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_upper_threshold_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.auction_collar_upper_threshold_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Checksum
+-- ***********************************************************************
+-- Block Checksum: Lower 16 Bits Of The 32 Bit Sum Of All Bytes In The Block Excluding The Block
+-- Checksum Field
+
 siac_cqs_snapshot_cta_v3_1.block_checksum = {}
 
 -- Size: Block Checksum
@@ -355,7 +381,7 @@ siac_cqs_snapshot_cta_v3_1.block_checksum.dissect = function(buffer, offset, pac
   local value = siac_cqs_snapshot_cta_v3_1.block_checksum.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.block_checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.block_checksum, range, value, display)
+  local item = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.block_checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if siac_cqs_snapshot_cta_v3_1.verify_checksums then
@@ -363,21 +389,23 @@ siac_cqs_snapshot_cta_v3_1.block_checksum.dissect = function(buffer, offset, pac
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 65536)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_siac_cqs_snapshot_cta_v3_1.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Pad Byte
+
 siac_cqs_snapshot_cta_v3_1.block_pad_byte = {}
 
 -- Size: Block Pad Byte
@@ -398,12 +426,14 @@ siac_cqs_snapshot_cta_v3_1.block_pad_byte.dissect = function(buffer, offset, pac
   local value = siac_cqs_snapshot_cta_v3_1.block_pad_byte.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.block_pad_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.block_pad_byte, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.block_pad_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Block Sequence Number
+-- ***********************************************************************
+-- Block Sequence Number: Packet Sequence Number
+
 siac_cqs_snapshot_cta_v3_1.block_sequence_number = {}
 
 -- Size: Block Sequence Number
@@ -424,12 +454,14 @@ siac_cqs_snapshot_cta_v3_1.block_sequence_number.dissect = function(buffer, offs
   local value = siac_cqs_snapshot_cta_v3_1.block_sequence_number.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.block_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.block_sequence_number, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.block_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Block Size
+-- ***********************************************************************
+-- Block Size: Size In Bytes Of Entire Transmission Block
+
 siac_cqs_snapshot_cta_v3_1.block_size = {}
 
 -- Size: Block Size
@@ -450,12 +482,14 @@ siac_cqs_snapshot_cta_v3_1.block_size.dissect = function(buffer, offset, packet,
   local value = siac_cqs_snapshot_cta_v3_1.block_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.block_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.block_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Consolidated Closing Price
+
 siac_cqs_snapshot_cta_v3_1.consolidated_closing_price = {}
 
 -- Size: Consolidated Closing Price
@@ -482,12 +516,15 @@ siac_cqs_snapshot_cta_v3_1.consolidated_closing_price.dissect = function(buffer,
   local value = siac_cqs_snapshot_cta_v3_1.consolidated_closing_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.consolidated_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_closing_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Count Of Odd Lot Bid Appendages
+-- ***********************************************************************
+-- Count Of Odd Lot Bid Appendages: Identifies the number of odd lot bid appendages, populated
+-- before any odd lot offer appendage
+
 siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_bid_appendages = {}
 
 -- Size: Count Of Odd Lot Bid Appendages
@@ -508,12 +545,15 @@ siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_bid_appendages.dissect = function(bu
   local value = siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_bid_appendages.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_bid_appendages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.count_of_odd_lot_bid_appendages, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.count_of_odd_lot_bid_appendages, range, value, display)
 
   return offset + length, value
 end
 
--- Count Of Odd Lot Offer Appendages
+-- ***********************************************************************
+-- Count Of Odd Lot Offer Appendages: Identifies the number of odd lot offer appendages, populated
+-- after any odd lot bid appendages
+
 siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_offer_appendages = {}
 
 -- Size: Count Of Odd Lot Offer Appendages
@@ -534,12 +574,14 @@ siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_offer_appendages.dissect = function(
   local value = siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_offer_appendages.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.count_of_odd_lot_offer_appendages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.count_of_odd_lot_offer_appendages, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.count_of_odd_lot_offer_appendages, range, value, display)
 
   return offset + length, value
 end
 
--- Deliveryflag
+-- ***********************************************************************
+-- Deliveryflag: Used to identify all messages associated with a specific Snapshot request
+
 siac_cqs_snapshot_cta_v3_1.deliveryflag = {}
 
 -- Size: Deliveryflag
@@ -567,12 +609,14 @@ siac_cqs_snapshot_cta_v3_1.deliveryflag.dissect = function(buffer, offset, packe
   local value = siac_cqs_snapshot_cta_v3_1.deliveryflag.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.deliveryflag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.deliveryflag, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.deliveryflag, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status Indicator
+-- ***********************************************************************
+-- Financial Status Indicator: Identifies the financial status of the security
+
 siac_cqs_snapshot_cta_v3_1.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -607,12 +651,15 @@ siac_cqs_snapshot_cta_v3_1.financial_status_indicator.dissect = function(buffer,
   local value = siac_cqs_snapshot_cta_v3_1.financial_status_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Bbo Luld Indicator
+-- ***********************************************************************
+-- Finra Bbo Luld Indicator: Indicates the effect that the Limit Up-Limit Down Price Bands have on
+-- the FINRA Best Bid and FINRA Best Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_bbo_luld_indicator = {}
 
 -- Size: Finra Bbo Luld Indicator
@@ -649,12 +696,15 @@ siac_cqs_snapshot_cta_v3_1.finra_bbo_luld_indicator.dissect = function(buffer, o
   local value = siac_cqs_snapshot_cta_v3_1.finra_bbo_luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.finra_bbo_luld_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_bbo_luld_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_bbo_luld_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Bid Market Maker Id
+-- ***********************************************************************
+-- Finra Best Bid Market Maker Id: Contains the FINRA ADF provided FINRA Best Bid Market Maker
+-- identifier of the Market Maker that had the FINRA Best Bid (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_bid_market_maker_id = {}
 
 -- Size: Finra Best Bid Market Maker Id
@@ -672,12 +722,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_bid_market_maker_id.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_bid_market_maker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_market_maker_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_market_maker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Bid Price
+-- ***********************************************************************
+-- Finra Best Bid Price: Contains the FINRA ADF provided FINRA Best Bid Price that is the FINRA Best
+-- Bid (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_bid_price = {}
 
 -- Size: Finra Best Bid Price
@@ -704,12 +757,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_bid_price.dissect = function(buffer, offse
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Bid Quote Condition
+-- ***********************************************************************
+-- Finra Best Bid Quote Condition: Contains the FINRA ADF provided FINRA Best Bid Quote Condition
+-- associated with the FINRA Best Bid Price that had the FINRA Best Bid (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_bid_quote_condition = {}
 
 -- Size: Finra Best Bid Quote Condition
@@ -730,12 +786,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_bid_quote_condition.dissect = function(buf
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_bid_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_bid_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_quote_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Bid Size
+-- ***********************************************************************
+-- Finra Best Bid Size: Contains the FINRA ADF provided FINRA Best Bid Size associated with the
+-- FINRA Best Bid Price that had the FINRA Best Bid (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_bid_size = {}
 
 -- Size: Finra Best Bid Size
@@ -756,12 +815,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_bid_size.dissect = function(buffer, offset
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Offer Market Maker Id
+-- ***********************************************************************
+-- Finra Best Offer Market Maker Id: Contains the FINRA ADF provided FINRA Best Offer Market Maker
+-- identifier of the Market Maker that had the FINRA Best Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_offer_market_maker_id = {}
 
 -- Size: Finra Best Offer Market Maker Id
@@ -779,12 +841,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_offer_market_maker_id.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_offer_market_maker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_market_maker_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_market_maker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Offer Price
+-- ***********************************************************************
+-- Finra Best Offer Price: Contains the FINRA ADF provided Best FINRA Offer Price that is the FINRA
+-- Best Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_offer_price = {}
 
 -- Size: Finra Best Offer Price
@@ -811,12 +876,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_offer_price.dissect = function(buffer, off
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Offer Quote Condition
+-- ***********************************************************************
+-- Finra Best Offer Quote Condition: Contains the FINRA ADF provided FINRA Best Offer Quote
+-- Condition associated with the Best FINRA Offer Price that had the FINRA Best Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_offer_quote_condition = {}
 
 -- Size: Finra Best Offer Quote Condition
@@ -837,12 +905,15 @@ siac_cqs_snapshot_cta_v3_1.finra_best_offer_quote_condition.dissect = function(b
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_offer_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_offer_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_quote_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Finra Best Offer Size
+-- ***********************************************************************
+-- Finra Best Offer Size: Contains the FINRA ADF provided FINRA Best Offer Size associated with the
+-- FINRA Best Offer Price that had the FINRA Best Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_best_offer_size = {}
 
 -- Size: Finra Best Offer Size
@@ -863,12 +934,14 @@ siac_cqs_snapshot_cta_v3_1.finra_best_offer_size.dissect = function(buffer, offs
   local value = siac_cqs_snapshot_cta_v3_1.finra_best_offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.finra_best_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_best_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Denotes the reason for the Trading Halt
+
 siac_cqs_snapshot_cta_v3_1.halt_reason = {}
 
 -- Size: Halt Reason
@@ -941,12 +1014,16 @@ siac_cqs_snapshot_cta_v3_1.halt_reason.dissect = function(buffer, offset, packet
   local value = siac_cqs_snapshot_cta_v3_1.halt_reason.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- High Indication Price
+-- ***********************************************************************
+-- High Indication Price: Represents an approximation of what the high end Offer price of a
+-- security's trading range may be, used for Trading Range Indication or Price Indication following
+-- a Trading Halt
+
 siac_cqs_snapshot_cta_v3_1.high_indication_price = {}
 
 -- Size: High Indication Price
@@ -973,12 +1050,14 @@ siac_cqs_snapshot_cta_v3_1.high_indication_price.dissect = function(buffer, offs
   local value = siac_cqs_snapshot_cta_v3_1.high_indication_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.high_indication_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.high_indication_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.high_indication_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: Identifies the instrument type relevant to the quote
+
 siac_cqs_snapshot_cta_v3_1.instrument_type = {}
 
 -- Size: Instrument Type
@@ -1006,12 +1085,14 @@ siac_cqs_snapshot_cta_v3_1.instrument_type.dissect = function(buffer, offset, pa
   local value = siac_cqs_snapshot_cta_v3_1.instrument_type.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo
+-- ***********************************************************************
+-- Ipo: Identifies whether the security symbol is an IPO
+
 siac_cqs_snapshot_cta_v3_1.ipo = {}
 
 -- Size: Ipo
@@ -1037,12 +1118,15 @@ siac_cqs_snapshot_cta_v3_1.ipo.dissect = function(buffer, offset, packet, parent
   local value = siac_cqs_snapshot_cta_v3_1.ipo.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.ipo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.ipo, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.ipo, range, value, display)
 
   return offset + length, value
 end
 
--- Lastseqnum
+-- ***********************************************************************
+-- Lastseqnum: It indicates the as-of Message Sequence Number for the Symbol published on the
+-- Production Output line
+
 siac_cqs_snapshot_cta_v3_1.lastseqnum = {}
 
 -- Size: Lastseqnum
@@ -1063,12 +1147,15 @@ siac_cqs_snapshot_cta_v3_1.lastseqnum.dissect = function(buffer, offset, packet,
   local value = siac_cqs_snapshot_cta_v3_1.lastseqnum.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.lastseqnum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.lastseqnum, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.lastseqnum, range, value, display)
 
   return offset + length, value
 end
 
--- Limit Up Limit Down Luld Indicator
+-- ***********************************************************************
+-- Limit Up Limit Down Luld Indicator: Indicates the effect the Quote has on the Limit Up-Limit Down
+-- Price Band range
+
 siac_cqs_snapshot_cta_v3_1.limit_up_limit_down_luld_indicator = {}
 
 -- Size: Limit Up Limit Down Luld Indicator
@@ -1099,12 +1186,16 @@ siac_cqs_snapshot_cta_v3_1.limit_up_limit_down_luld_indicator.dissect = function
   local value = siac_cqs_snapshot_cta_v3_1.limit_up_limit_down_luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.limit_up_limit_down_luld_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.limit_up_limit_down_luld_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.limit_up_limit_down_luld_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Low Indication Price
+-- ***********************************************************************
+-- Low Indication Price: Represents an approximation of what the low end Bid price of a security's
+-- trading range may be, used for Trading Range Indication or Price Indication following a Trading
+-- Halt
+
 siac_cqs_snapshot_cta_v3_1.low_indication_price = {}
 
 -- Size: Low Indication Price
@@ -1131,12 +1222,15 @@ siac_cqs_snapshot_cta_v3_1.low_indication_price.dissect = function(buffer, offse
   local value = siac_cqs_snapshot_cta_v3_1.low_indication_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.low_indication_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.low_indication_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.low_indication_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Price Band
+-- ***********************************************************************
+-- Lower Limit Price Band: Represents the lower price band value for a security, set to zero when
+-- Price Bands are not in effect
+
 siac_cqs_snapshot_cta_v3_1.lower_limit_price_band = {}
 
 -- Size: Lower Limit Price Band
@@ -1163,12 +1257,15 @@ siac_cqs_snapshot_cta_v3_1.lower_limit_price_band.dissect = function(buffer, off
   local value = siac_cqs_snapshot_cta_v3_1.lower_limit_price_band.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.lower_limit_price_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.lower_limit_price_band, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.lower_limit_price_band, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Leverage Ratio
+-- ***********************************************************************
+-- Luld Leverage Ratio: Represents the Leverage ratio associated with the LULD Tier of the security
+-- symbol
+
 siac_cqs_snapshot_cta_v3_1.luld_leverage_ratio = {}
 
 -- Size: Luld Leverage Ratio
@@ -1195,12 +1292,14 @@ siac_cqs_snapshot_cta_v3_1.luld_leverage_ratio.dissect = function(buffer, offset
   local value = siac_cqs_snapshot_cta_v3_1.luld_leverage_ratio.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.luld_leverage_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.luld_leverage_ratio, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.luld_leverage_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Tier
+-- ***********************************************************************
+-- Luld Tier: Identifies the Limit Up Limit Down tier of the security symbol
+
 siac_cqs_snapshot_cta_v3_1.luld_tier = {}
 
 -- Size: Luld Tier
@@ -1227,12 +1326,14 @@ siac_cqs_snapshot_cta_v3_1.luld_tier.dissect = function(buffer, offset, packet, 
   local value = siac_cqs_snapshot_cta_v3_1.luld_tier.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.luld_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.luld_tier, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.luld_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Condition
+-- ***********************************************************************
+-- Market Condition: Identifies the market condition of a quote for a security
+
 siac_cqs_snapshot_cta_v3_1.market_condition = {}
 
 -- Size: Market Condition
@@ -1263,12 +1364,14 @@ siac_cqs_snapshot_cta_v3_1.market_condition.dissect = function(buffer, offset, p
   local value = siac_cqs_snapshot_cta_v3_1.market_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.market_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.market_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.market_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category
+-- ***********************************************************************
+-- Message Category: Identifies the type of category and message
+
 siac_cqs_snapshot_cta_v3_1.message_category = {}
 
 -- Size: Message Category
@@ -1293,12 +1396,14 @@ siac_cqs_snapshot_cta_v3_1.message_category.dissect = function(buffer, offset, p
   local value = siac_cqs_snapshot_cta_v3_1.message_category.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.message_category, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: The total length of the message in bytes
+
 siac_cqs_snapshot_cta_v3_1.message_length = {}
 
 -- Size: Message Length
@@ -1319,12 +1424,14 @@ siac_cqs_snapshot_cta_v3_1.message_length.dissect = function(buffer, offset, pac
   local value = siac_cqs_snapshot_cta_v3_1.message_length.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.message_length, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Messages In Block
+-- ***********************************************************************
+-- Messages In Block: The Number Of Messages Contained In The Block Data Of The Transmission Block
+
 siac_cqs_snapshot_cta_v3_1.messages_in_block = {}
 
 -- Size: Messages In Block
@@ -1345,12 +1452,14 @@ siac_cqs_snapshot_cta_v3_1.messages_in_block.dissect = function(buffer, offset, 
   local value = siac_cqs_snapshot_cta_v3_1.messages_in_block.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.messages_in_block.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.messages_in_block, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.messages_in_block, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Price Increment Indicator
+-- ***********************************************************************
+-- Minimum Price Increment Indicator: Identifies the applicable tick size for a symbol
+
 siac_cqs_snapshot_cta_v3_1.minimum_price_increment_indicator = {}
 
 -- Size: Minimum Price Increment Indicator
@@ -1376,12 +1485,15 @@ siac_cqs_snapshot_cta_v3_1.minimum_price_increment_indicator.dissect = function(
   local value = siac_cqs_snapshot_cta_v3_1.minimum_price_increment_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.minimum_price_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.minimum_price_increment_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.minimum_price_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 1
+-- ***********************************************************************
+-- Mwcb Level 1: Identifies the daily established drop level value, Level 1 = 7% of Previous Close
+-- S&P 500 Value
+
 siac_cqs_snapshot_cta_v3_1.mwcb_level_1 = {}
 
 -- Size: Mwcb Level 1
@@ -1408,12 +1520,15 @@ siac_cqs_snapshot_cta_v3_1.mwcb_level_1.dissect = function(buffer, offset, packe
   local value = siac_cqs_snapshot_cta_v3_1.mwcb_level_1.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.mwcb_level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_1, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 2
+-- ***********************************************************************
+-- Mwcb Level 2: Identifies the daily established drop level value, Level 2 = 13% of Previous Close
+-- S&P 500 Value
+
 siac_cqs_snapshot_cta_v3_1.mwcb_level_2 = {}
 
 -- Size: Mwcb Level 2
@@ -1440,12 +1555,15 @@ siac_cqs_snapshot_cta_v3_1.mwcb_level_2.dissect = function(buffer, offset, packe
   local value = siac_cqs_snapshot_cta_v3_1.mwcb_level_2.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.mwcb_level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_2, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Mwcb Level 3
+-- ***********************************************************************
+-- Mwcb Level 3: Identifies the daily established drop level value, Level 3 = 20% of Previous Close
+-- S&P 500 Value
+
 siac_cqs_snapshot_cta_v3_1.mwcb_level_3 = {}
 
 -- Size: Mwcb Level 3
@@ -1472,12 +1590,14 @@ siac_cqs_snapshot_cta_v3_1.mwcb_level_3.dissect = function(buffer, offset, packe
   local value = siac_cqs_snapshot_cta_v3_1.mwcb_level_3.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.mwcb_level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_3, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.mwcb_level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The Nanosecond Portion Of The Time Currently Rounded To The Nearest Microsecond
+
 siac_cqs_snapshot_cta_v3_1.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1498,12 +1618,15 @@ siac_cqs_snapshot_cta_v3_1.nanoseconds.dissect = function(buffer, offset, packet
   local value = siac_cqs_snapshot_cta_v3_1.nanoseconds.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- National Bbo Luld Indicator
+-- ***********************************************************************
+-- National Bbo Luld Indicator: Indicates the effect that the Limit Up-Limit Down Price Band changes
+-- have on the National Best Bid and National Best Offer
+
 siac_cqs_snapshot_cta_v3_1.national_bbo_luld_indicator = {}
 
 -- Size: National Bbo Luld Indicator
@@ -1555,12 +1678,15 @@ siac_cqs_snapshot_cta_v3_1.national_bbo_luld_indicator.dissect = function(buffer
   local value = siac_cqs_snapshot_cta_v3_1.national_bbo_luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_bbo_luld_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_bbo_luld_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_bbo_luld_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Participant Id
+-- ***********************************************************************
+-- National Best Bid Participant Id: Identifies the Participant that submitted the Best Round Lot
+-- Bid on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_bid_participant_id = {}
 
 -- Size: National Best Bid Participant Id
@@ -1581,12 +1707,14 @@ siac_cqs_snapshot_cta_v3_1.national_best_bid_participant_id.dissect = function(b
   local value = siac_cqs_snapshot_cta_v3_1.national_best_bid_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_bid_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Price
+-- ***********************************************************************
+-- National Best Bid Price: Represents the Best Bid Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_bid_price = {}
 
 -- Size: National Best Bid Price
@@ -1613,12 +1741,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_bid_price.dissect = function(buffer, of
   local value = siac_cqs_snapshot_cta_v3_1.national_best_bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Quote Condition
+-- ***********************************************************************
+-- National Best Bid Quote Condition: Identifies the Quote Condition associated with the Best Bid
+-- Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_bid_quote_condition = {}
 
 -- Size: National Best Bid Quote Condition
@@ -1639,12 +1770,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_bid_quote_condition.dissect = function(
   local value = siac_cqs_snapshot_cta_v3_1.national_best_bid_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_bid_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_quote_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Bid Size
+-- ***********************************************************************
+-- National Best Bid Size: Represents the Best Bid Size associated with the Best Bid Price on a
+-- consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_bid_size = {}
 
 -- Size: National Best Bid Size
@@ -1665,12 +1799,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_bid_size.dissect = function(buffer, off
   local value = siac_cqs_snapshot_cta_v3_1.national_best_bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Offer Participant Id
+-- ***********************************************************************
+-- National Best Offer Participant Id: Identifies the Participant that submitted the Best Round Lot
+-- Offer on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_offer_participant_id = {}
 
 -- Size: National Best Offer Participant Id
@@ -1691,12 +1828,14 @@ siac_cqs_snapshot_cta_v3_1.national_best_offer_participant_id.dissect = function
   local value = siac_cqs_snapshot_cta_v3_1.national_best_offer_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_offer_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Offer Price
+-- ***********************************************************************
+-- National Best Offer Price: Represents the Best Offer Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_offer_price = {}
 
 -- Size: National Best Offer Price
@@ -1723,12 +1862,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_offer_price.dissect = function(buffer, 
   local value = siac_cqs_snapshot_cta_v3_1.national_best_offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Offer Quote Condition
+-- ***********************************************************************
+-- National Best Offer Quote Condition: Identifies the Quote Condition associated with the Best
+-- Offer Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_offer_quote_condition = {}
 
 -- Size: National Best Offer Quote Condition
@@ -1749,12 +1891,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_offer_quote_condition.dissect = functio
   local value = siac_cqs_snapshot_cta_v3_1.national_best_offer_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_offer_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_quote_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- National Best Offer Size
+-- ***********************************************************************
+-- National Best Offer Size: Represents the Best Offer Size associated with the Best Offer Price on
+-- a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.national_best_offer_size = {}
 
 -- Size: National Best Offer Size
@@ -1775,12 +1920,15 @@ siac_cqs_snapshot_cta_v3_1.national_best_offer_size.dissect = function(buffer, o
   local value = siac_cqs_snapshot_cta_v3_1.national_best_offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.national_best_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.national_best_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Extensions
+-- ***********************************************************************
+-- Number Of Extensions: Identifies the number of manual or automatic extensions the applicable
+-- auction has received
+
 siac_cqs_snapshot_cta_v3_1.number_of_extensions = {}
 
 -- Size: Number Of Extensions
@@ -1801,12 +1949,15 @@ siac_cqs_snapshot_cta_v3_1.number_of_extensions.dissect = function(buffer, offse
   local value = siac_cqs_snapshot_cta_v3_1.number_of_extensions.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.number_of_extensions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.number_of_extensions, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.number_of_extensions, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Bid Participant Id
+-- ***********************************************************************
+-- Odd Lot Best Bid Participant Id: Identifies the Participant that submitted the Best Odd Lot Bid
+-- on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_participant_id = {}
 
 -- Size: Odd Lot Best Bid Participant Id
@@ -1827,12 +1978,14 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_participant_id.dissect = function(bu
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Bid Quote Price
+-- ***********************************************************************
+-- Odd Lot Best Bid Quote Price: Represents the Best Odd Lot Bid Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_price = {}
 
 -- Size: Odd Lot Best Bid Quote Price
@@ -1859,12 +2012,15 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_price.dissect = function(buffe
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_quote_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_quote_price, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Bid Quote Size
+-- ***********************************************************************
+-- Odd Lot Best Bid Quote Size: Represents the Best Odd Lot Bid Size associated with the Best Bid
+-- Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_size = {}
 
 -- Size: Odd Lot Best Bid Quote Size
@@ -1885,12 +2041,15 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_size.dissect = function(buffer
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_bid_quote_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_quote_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_bid_quote_size, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Offer Participant Id
+-- ***********************************************************************
+-- Odd Lot Best Offer Participant Id: Identifies the Participant that submitted the Best Odd Lot
+-- Offer on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_participant_id = {}
 
 -- Size: Odd Lot Best Offer Participant Id
@@ -1911,12 +2070,14 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_participant_id.dissect = function(
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Offer Quote Price
+-- ***********************************************************************
+-- Odd Lot Best Offer Quote Price: Represents the Best Odd Lot Offer Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_price = {}
 
 -- Size: Odd Lot Best Offer Quote Price
@@ -1943,12 +2104,15 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_price.dissect = function(buf
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_quote_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_quote_price, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Best Offer Quote Size
+-- ***********************************************************************
+-- Odd Lot Best Offer Quote Size: Represents the Best Odd Lot Offer Size associated with the Best
+-- Offer Price on a consolidated basis
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_size = {}
 
 -- Size: Odd Lot Best Offer Quote Size
@@ -1969,12 +2133,15 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_size.dissect = function(buff
   local value = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_best_offer_quote_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_quote_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_best_offer_quote_size, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Finra Best Bid Market Maker Id
+-- ***********************************************************************
+-- Odd Lot Finra Best Bid Market Maker Id: Contains the identifier of the FINRA ADF Market Maker
+-- that had the FINRA Best Odd Lot Bid
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_bid_market_maker_id = {}
 
 -- Size: Odd Lot Finra Best Bid Market Maker Id
@@ -1992,12 +2159,15 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_bid_market_maker_id.dissect = func
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_bid_market_maker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_finra_best_bid_market_maker_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_finra_best_bid_market_maker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Finra Best Offer Market Maker Id
+-- ***********************************************************************
+-- Odd Lot Finra Best Offer Market Maker Id: Contains the identifier of the FINRA ADF Market Maker
+-- that had the FINRA Best Odd Lot Offer
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_offer_market_maker_id = {}
 
 -- Size: Odd Lot Finra Best Offer Market Maker Id
@@ -2015,12 +2185,14 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_offer_market_maker_id.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.odd_lot_finra_best_offer_market_maker_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_finra_best_offer_market_maker_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_finra_best_offer_market_maker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Identifies the Participant or Processor that generated the message
+
 siac_cqs_snapshot_cta_v3_1.participant_id = {}
 
 -- Size: Participant Id
@@ -2066,12 +2238,14 @@ siac_cqs_snapshot_cta_v3_1.participant_id.dissect = function(buffer, offset, pac
   local value = siac_cqs_snapshot_cta_v3_1.participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Listing Market Participant Id
+-- ***********************************************************************
+-- Primary Listing Market Participant Id: Identifies the Primary Listing Market for a security
+
 siac_cqs_snapshot_cta_v3_1.primary_listing_market_participant_id = {}
 
 -- Size: Primary Listing Market Participant Id
@@ -2159,12 +2333,14 @@ siac_cqs_snapshot_cta_v3_1.primary_listing_market_participant_id.dissect = funct
   local value = siac_cqs_snapshot_cta_v3_1.primary_listing_market_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.primary_listing_market_participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.primary_listing_market_participant_id, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.primary_listing_market_participant_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Primary Listing Market Previous Closing Price
+
 siac_cqs_snapshot_cta_v3_1.primary_listing_market_previous_closing_price = {}
 
 -- Size: Primary Listing Market Previous Closing Price
@@ -2191,12 +2367,14 @@ siac_cqs_snapshot_cta_v3_1.primary_listing_market_previous_closing_price.dissect
   local value = siac_cqs_snapshot_cta_v3_1.primary_listing_market_previous_closing_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.primary_listing_market_previous_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.primary_listing_market_previous_closing_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.primary_listing_market_previous_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Prior Security Symbol
+-- ***********************************************************************
+-- Prior Security Symbol: Contains the prior security symbol, left justified, space filled
+
 siac_cqs_snapshot_cta_v3_1.prior_security_symbol = {}
 
 -- Size: Prior Security Symbol
@@ -2214,12 +2392,15 @@ siac_cqs_snapshot_cta_v3_1.prior_security_symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.prior_security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.prior_security_symbol, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.prior_security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: Denotes a particular condition applicable to the quote, used to determine
+-- whether a quote qualifies for the Best Bid and Best Offer calculation
+
 siac_cqs_snapshot_cta_v3_1.quote_condition = {}
 
 -- Size: Quote Condition
@@ -2283,12 +2464,14 @@ siac_cqs_snapshot_cta_v3_1.quote_condition.dissect = function(buffer, offset, pa
   local value = siac_cqs_snapshot_cta_v3_1.quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Space-filled, reserved for future use
+
 siac_cqs_snapshot_cta_v3_1.reserved = {}
 
 -- Size: Reserved
@@ -2309,12 +2492,14 @@ siac_cqs_snapshot_cta_v3_1.reserved.dissect = function(buffer, offset, packet, p
   local value = siac_cqs_snapshot_cta_v3_1.reserved.parse(range):tohex(false, " ")
   local display = siac_cqs_snapshot_cta_v3_1.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 128
+-- ***********************************************************************
+-- Reserved 128: Space-filled, reserved for future use
+
 siac_cqs_snapshot_cta_v3_1.reserved_128 = {}
 
 -- Size: Reserved 128
@@ -2335,12 +2520,14 @@ siac_cqs_snapshot_cta_v3_1.reserved_128.dissect = function(buffer, offset, packe
   local value = siac_cqs_snapshot_cta_v3_1.reserved_128.parse(range):tohex(false, " ")
   local display = siac_cqs_snapshot_cta_v3_1.reserved_128.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.reserved_128, range, range:raw(), display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.reserved_128, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for future use
+
 siac_cqs_snapshot_cta_v3_1.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -2361,12 +2548,15 @@ siac_cqs_snapshot_cta_v3_1.reserved_3.dissect = function(buffer, offset, packet,
   local value = siac_cqs_snapshot_cta_v3_1.reserved_3.parse(range):tohex(false, " ")
   local display = siac_cqs_snapshot_cta_v3_1.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retail Interest Indicator
+-- ***********************************************************************
+-- Retail Interest Indicator: Indicates Retail Price Improvement (RPI) interest priced better than
+-- the Protected Best Bid or Offer (PBBO) by a minimum of $0.001
+
 siac_cqs_snapshot_cta_v3_1.retail_interest_indicator = {}
 
 -- Size: Retail Interest Indicator
@@ -2400,12 +2590,15 @@ siac_cqs_snapshot_cta_v3_1.retail_interest_indicator.dissect = function(buffer, 
   local value = siac_cqs_snapshot_cta_v3_1.retail_interest_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.retail_interest_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.retail_interest_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.retail_interest_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Bid Price
+-- ***********************************************************************
+-- Round Lot Bid Price: Represents the highest protected bid price for a Participant at a particular
+-- time for a security
+
 siac_cqs_snapshot_cta_v3_1.round_lot_bid_price = {}
 
 -- Size: Round Lot Bid Price
@@ -2432,12 +2625,14 @@ siac_cqs_snapshot_cta_v3_1.round_lot_bid_price.dissect = function(buffer, offset
   local value = siac_cqs_snapshot_cta_v3_1.round_lot_bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.round_lot_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_bid_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Bid Size
+-- ***********************************************************************
+-- Round Lot Bid Size: Integer has a maximum size of 4,294,967,295
+
 siac_cqs_snapshot_cta_v3_1.round_lot_bid_size = {}
 
 -- Size: Round Lot Bid Size
@@ -2458,12 +2653,15 @@ siac_cqs_snapshot_cta_v3_1.round_lot_bid_size.dissect = function(buffer, offset,
   local value = siac_cqs_snapshot_cta_v3_1.round_lot_bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.round_lot_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_bid_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Offer Price
+-- ***********************************************************************
+-- Round Lot Offer Price: Represents the lowest protected offer price for a Participant at a
+-- particular time for a security
+
 siac_cqs_snapshot_cta_v3_1.round_lot_offer_price = {}
 
 -- Size: Round Lot Offer Price
@@ -2490,12 +2688,15 @@ siac_cqs_snapshot_cta_v3_1.round_lot_offer_price.dissect = function(buffer, offs
   local value = siac_cqs_snapshot_cta_v3_1.round_lot_offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.round_lot_offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_offer_price, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Offer Size
+-- ***********************************************************************
+-- Round Lot Offer Size: Identifies the number of shares for a symbol rounded down to the nearest
+-- multiple of its Round Lot Size
+
 siac_cqs_snapshot_cta_v3_1.round_lot_offer_size = {}
 
 -- Size: Round Lot Offer Size
@@ -2516,12 +2717,14 @@ siac_cqs_snapshot_cta_v3_1.round_lot_offer_size.dissect = function(buffer, offse
   local value = siac_cqs_snapshot_cta_v3_1.round_lot_offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.round_lot_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_offer_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Round-lot size for a symbol can consist of 1, 10, 40 or 100 shares
+
 siac_cqs_snapshot_cta_v3_1.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -2542,12 +2745,14 @@ siac_cqs_snapshot_cta_v3_1.round_lot_size.dissect = function(buffer, offset, pac
   local value = siac_cqs_snapshot_cta_v3_1.round_lot_size.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved
+-- ***********************************************************************
+-- Second Reserved: Space-filled, reserved for future use
+
 siac_cqs_snapshot_cta_v3_1.second_reserved = {}
 
 -- Size: Second Reserved
@@ -2568,12 +2773,14 @@ siac_cqs_snapshot_cta_v3_1.second_reserved.dissect = function(buffer, offset, pa
   local value = siac_cqs_snapshot_cta_v3_1.second_reserved.parse(range):tohex(false, " ")
   local display = siac_cqs_snapshot_cta_v3_1.second_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.second_reserved, range, range:raw(), display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.second_reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Contains The Number Seconds From Epoch 111970000000 Utc
+
 siac_cqs_snapshot_cta_v3_1.seconds = {}
 
 -- Size: Seconds
@@ -2594,12 +2801,14 @@ siac_cqs_snapshot_cta_v3_1.seconds.dissect = function(buffer, offset, packet, pa
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Contains the security symbol, left justified, space filled
+
 siac_cqs_snapshot_cta_v3_1.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2617,12 +2826,14 @@ siac_cqs_snapshot_cta_v3_1.security_symbol.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = siac_cqs_snapshot_cta_v3_1.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Condition
+-- ***********************************************************************
+-- Settlement Condition: Identifies the settlement condition for a security
+
 siac_cqs_snapshot_cta_v3_1.settlement_condition = {}
 
 -- Size: Settlement Condition
@@ -2653,12 +2864,14 @@ siac_cqs_snapshot_cta_v3_1.settlement_condition.dissect = function(buffer, offse
   local value = siac_cqs_snapshot_cta_v3_1.settlement_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.settlement_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.settlement_condition, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.settlement_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction Indicator
+-- ***********************************************************************
+-- Short Sale Restriction Indicator: Identifies whether a Short Sale Restriction is in effect
+
 siac_cqs_snapshot_cta_v3_1.short_sale_restriction_indicator = {}
 
 -- Size: Short Sale Restriction Indicator
@@ -2689,12 +2902,14 @@ siac_cqs_snapshot_cta_v3_1.short_sale_restriction_indicator.dissect = function(b
   local value = siac_cqs_snapshot_cta_v3_1.short_sale_restriction_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.short_sale_restriction_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.short_sale_restriction_indicator, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.short_sale_restriction_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Snapshot Message Type
+
 siac_cqs_snapshot_cta_v3_1.snapshot_message_type = {}
 
 -- Size: Snapshot Message Type
@@ -2715,12 +2930,14 @@ siac_cqs_snapshot_cta_v3_1.snapshot_message_type.dissect = function(buffer, offs
   local value = siac_cqs_snapshot_cta_v3_1.snapshot_message_type.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.snapshot_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.snapshot_message_type, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.snapshot_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Test
+-- ***********************************************************************
+-- Test: Identifies whether the security symbol is a test symbol
+
 siac_cqs_snapshot_cta_v3_1.test = {}
 
 -- Size: Test
@@ -2746,12 +2963,15 @@ siac_cqs_snapshot_cta_v3_1.test.dissect = function(buffer, offset, packet, paren
   local value = siac_cqs_snapshot_cta_v3_1.test.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.test.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.test, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.test, range, value, display)
 
   return offset + length, value
 end
 
--- Totpubseqrollover
+-- ***********************************************************************
+-- Totpubseqrollover: Indicates the number of times the sequence number has previously rolled over
+-- for the Real-Time Output line on which the symbol resides
+
 siac_cqs_snapshot_cta_v3_1.totpubseqrollover = {}
 
 -- Size: Totpubseqrollover
@@ -2772,12 +2992,15 @@ siac_cqs_snapshot_cta_v3_1.totpubseqrollover.dissect = function(buffer, offset, 
   local value = siac_cqs_snapshot_cta_v3_1.totpubseqrollover.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.totpubseqrollover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.totpubseqrollover, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.totpubseqrollover, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Price Band
+-- ***********************************************************************
+-- Upper Limit Price Band: Represents the upper price band value for a security, set to zero when
+-- Price Bands are not in effect
+
 siac_cqs_snapshot_cta_v3_1.upper_limit_price_band = {}
 
 -- Size: Upper Limit Price Band
@@ -2804,12 +3027,14 @@ siac_cqs_snapshot_cta_v3_1.upper_limit_price_band.dissect = function(buffer, off
   local value = siac_cqs_snapshot_cta_v3_1.upper_limit_price_band.translate(raw)
   local display = siac_cqs_snapshot_cta_v3_1.upper_limit_price_band.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.upper_limit_price_band, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.upper_limit_price_band, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Designates The Cqs Binary Version
+
 siac_cqs_snapshot_cta_v3_1.version = {}
 
 -- Size: Version
@@ -2830,7 +3055,7 @@ siac_cqs_snapshot_cta_v3_1.version.dissect = function(buffer, offset, packet, pa
   local value = siac_cqs_snapshot_cta_v3_1.version.parse(range)
   local display = siac_cqs_snapshot_cta_v3_1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.version, range, value, display)
+  tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2840,7 +3065,10 @@ end
 -- Dissect Siac Cqs Snapshot Cta 3.1
 -----------------------------------------------------------------------
 
--- Odd Lot Quote Snapshot Message
+-- ***********************************************************************
+-- Odd Lot Quote Snapshot Message: Reports Odd Lot quotes for each Participant via repeating Odd Lot
+-- Quote Appendages, all bids first followed by all offers
+
 siac_cqs_snapshot_cta_v3_1.odd_lot_quote_snapshot_message = {}
 
 -- Size: Odd Lot Quote Snapshot Message
@@ -2878,12 +3106,12 @@ end
 siac_cqs_snapshot_cta_v3_1.odd_lot_quote_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_quote_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.odd_lot_quote_snapshot_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.odd_lot_quote_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.odd_lot_quote_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2892,7 +3120,9 @@ siac_cqs_snapshot_cta_v3_1.odd_lot_quote_snapshot_message.dissect = function(buf
   end
 end
 
--- Finra Snapshot Message
+-- ***********************************************************************
+-- Finra Snapshot Message: SIP generated message reporting FINRA Best Bid and Offer (FBBO)
+
 siac_cqs_snapshot_cta_v3_1.finra_snapshot_message = {}
 
 -- Size: Finra Snapshot Message
@@ -2970,12 +3200,12 @@ end
 siac_cqs_snapshot_cta_v3_1.finra_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.finra_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.finra_snapshot_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.finra_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.finra_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2984,7 +3214,10 @@ siac_cqs_snapshot_cta_v3_1.finra_snapshot_message.dissect = function(buffer, off
   end
 end
 
--- Participant Snapshot Message
+-- ***********************************************************************
+-- Participant Snapshot Message: SIP generated message reporting latest participant quote, LULD
+-- indicator, price and trading range indications, and halt reason per symbol
+
 siac_cqs_snapshot_cta_v3_1.participant_snapshot_message = {}
 
 -- Size: Participant Snapshot Message
@@ -3062,12 +3295,12 @@ end
 siac_cqs_snapshot_cta_v3_1.participant_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.participant_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.participant_snapshot_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.participant_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.participant_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3076,7 +3309,10 @@ siac_cqs_snapshot_cta_v3_1.participant_snapshot_message.dissect = function(buffe
   end
 end
 
--- Consolidated Snapshot Message A
+-- ***********************************************************************
+-- Consolidated Snapshot Message A: SIP generated message reporting latest LULD price bands, auction
+-- information, NBBO, BOLO and other per-symbol data at the time Snapshot is generated
+
 siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_a = {}
 
 -- Size: Consolidated Snapshot Message A
@@ -3226,12 +3462,12 @@ end
 siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_a.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_snapshot_message_a, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_snapshot_message_a, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_a.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_a.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3240,7 +3476,10 @@ siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_a.dissect = function(bu
   end
 end
 
--- Consolidated Snapshot Message C
+-- ***********************************************************************
+-- Consolidated Snapshot Message C: SIP generated message reporting latest LULD price bands, auction
+-- information, NBBO, and other per-symbol data at the time Snapshot is generated
+
 siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_c = {}
 
 -- Size: Consolidated Snapshot Message C
@@ -3366,12 +3605,12 @@ end
 siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_c.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_snapshot_message_c, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.consolidated_snapshot_message_c, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_c.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_c.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3380,7 +3619,11 @@ siac_cqs_snapshot_cta_v3_1.consolidated_snapshot_message_c.dissect = function(bu
   end
 end
 
--- Market Wide Circuit Breaker Decline Level Status Snapshot Message
+-- ***********************************************************************
+-- Market Wide Circuit Breaker Decline Level Status Snapshot Message: Reports the calculated Level
+-- 1, Level 2 and Level 3 threshold values for the current trading day necessary to trigger a
+-- circuit breaker
+
 siac_cqs_snapshot_cta_v3_1.market_wide_circuit_breaker_decline_level_status_snapshot_message = {}
 
 -- Size: Market Wide Circuit Breaker Decline Level Status Snapshot Message
@@ -3426,12 +3669,12 @@ end
 siac_cqs_snapshot_cta_v3_1.market_wide_circuit_breaker_decline_level_status_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.market_wide_circuit_breaker_decline_level_status_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.market_wide_circuit_breaker_decline_level_status_snapshot_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.market_wide_circuit_breaker_decline_level_status_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.market_wide_circuit_breaker_decline_level_status_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3440,7 +3683,10 @@ siac_cqs_snapshot_cta_v3_1.market_wide_circuit_breaker_decline_level_status_snap
   end
 end
 
--- Symbol Reference Data Message
+-- ***********************************************************************
+-- Symbol Reference Data Message: Contains the latest symbol configuration details at the time
+-- Snapshot is generated
+
 siac_cqs_snapshot_cta_v3_1.symbol_reference_data_message = {}
 
 -- Size: Symbol Reference Data Message
@@ -3550,12 +3796,12 @@ end
 siac_cqs_snapshot_cta_v3_1.symbol_reference_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.symbol_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.symbol_reference_data_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.symbol_reference_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.symbol_reference_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3564,7 +3810,9 @@ siac_cqs_snapshot_cta_v3_1.symbol_reference_data_message.dissect = function(buff
   end
 end
 
--- Line Integrity Message
+-- ***********************************************************************
+-- Line Integrity Message: Sent to verify continued integrity of multicast transmission
+
 siac_cqs_snapshot_cta_v3_1.line_integrity_message = {}
 
 -- Size: Line Integrity Message
@@ -3590,12 +3838,12 @@ end
 siac_cqs_snapshot_cta_v3_1.line_integrity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.line_integrity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.line_integrity_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.line_integrity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.line_integrity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3604,7 +3852,9 @@ siac_cqs_snapshot_cta_v3_1.line_integrity_message.dissect = function(buffer, off
   end
 end
 
--- Snapshot Message Payload
+-- ***********************************************************************
+-- Snapshot Message Payload: Branch
+
 siac_cqs_snapshot_cta_v3_1.snapshot_message_payload = {}
 
 -- Dispatch: Snapshot Message Payload
@@ -3629,7 +3879,9 @@ siac_cqs_snapshot_cta_v3_1.snapshot_message_payload.dissect = function(buffer, o
   return offset
 end
 
--- Snapshot Message
+-- ***********************************************************************
+-- Snapshot Message: Snapshot Messages
+
 siac_cqs_snapshot_cta_v3_1.snapshot_message = {}
 
 -- Calculate size of: Snapshot Message
@@ -3668,12 +3920,12 @@ end
 siac_cqs_snapshot_cta_v3_1.snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.snapshot_message, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3682,7 +3934,9 @@ siac_cqs_snapshot_cta_v3_1.snapshot_message.dissect = function(buffer, offset, p
   end
 end
 
--- Category Payload
+-- ***********************************************************************
+-- Category Payload: Branch
+
 siac_cqs_snapshot_cta_v3_1.category_payload = {}
 
 -- Dispatch: Category Payload
@@ -3700,7 +3954,9 @@ siac_cqs_snapshot_cta_v3_1.category_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Repeating message block
+
 siac_cqs_snapshot_cta_v3_1.message = {}
 
 -- Display: Message
@@ -3714,8 +3970,8 @@ siac_cqs_snapshot_cta_v3_1.message.fields = function(buffer, offset, packet, par
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Length: Short
@@ -3739,16 +3995,16 @@ siac_cqs_snapshot_cta_v3_1.message.dissect = function(buffer, offset, packet, pa
 
   -- Optionally add group/struct element to protocol tree
   if show.headers then
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(siac_cqs_snapshot_cta_v3_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_siac_cqs_snapshot_cta_v3_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_siac_cqs_snapshot_cta_v3_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = siac_cqs_snapshot_cta_v3_1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3764,7 +4020,9 @@ siac_cqs_snapshot_cta_v3_1.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- Sip Block Timestamp
+-- ***********************************************************************
+-- Sip Block Timestamp: Cqs packet timestamp
+
 siac_cqs_snapshot_cta_v3_1.sip_block_timestamp = {}
 
 -- Size: Sip Block Timestamp
@@ -3815,7 +4073,7 @@ siac_cqs_snapshot_cta_v3_1.sip_block_timestamp.dissect = function(buffer, offset
     -- The preference picks the field declared in its time base
     local field = omi_siac_cqs_snapshot_cta_v3_1.fields.sip_block_timestamp_utc
     if siac_cqs_snapshot_cta_v3_1.timestamp_format == 2 then field = omi_siac_cqs_snapshot_cta_v3_1.fields.sip_block_timestamp end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = siac_cqs_snapshot_cta_v3_1.sip_block_timestamp.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -3825,7 +4083,9 @@ siac_cqs_snapshot_cta_v3_1.sip_block_timestamp.dissect = function(buffer, offset
   end
 end
 
--- Block Header
+-- ***********************************************************************
+-- Block Header: Cqs Snapshot packet header
+
 siac_cqs_snapshot_cta_v3_1.block_header = {}
 
 -- Size: Block Header
@@ -3883,12 +4143,12 @@ end
 siac_cqs_snapshot_cta_v3_1.block_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_cqs_snapshot_cta_v3_1.fields.block_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1.fields.block_header, buffer(offset, 0))
     local index = siac_cqs_snapshot_cta_v3_1.block_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_cqs_snapshot_cta_v3_1.block_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3897,7 +4157,9 @@ siac_cqs_snapshot_cta_v3_1.block_header.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Cqs Udp Packet
+
 siac_cqs_snapshot_cta_v3_1.packet = {}
 
 -- Verify required size of Udp packet
@@ -3952,7 +4214,7 @@ function omi_siac_cqs_snapshot_cta_v3_1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_siac_cqs_snapshot_cta_v3_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_siac_cqs_snapshot_cta_v3_1, buffer(), omi_siac_cqs_snapshot_cta_v3_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_siac_cqs_snapshot_cta_v3_1, buffer(), omi_siac_cqs_snapshot_cta_v3_1.description, "("..buffer:len().." Bytes)")
   return siac_cqs_snapshot_cta_v3_1.packet.dissect(buffer, packet, protocol)
 end
 

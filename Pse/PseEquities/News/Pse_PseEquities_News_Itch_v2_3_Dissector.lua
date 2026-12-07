@@ -134,6 +134,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -183,7 +197,9 @@ end
 -- Pse PseEquities News Itch 2.3 Fields
 -----------------------------------------------------------------------
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency.
+
 pse_pseequities_news_itch_v2_3.currency = {}
 
 -- Size: Currency
@@ -201,12 +217,14 @@ pse_pseequities_news_itch_v2_3.currency.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.currency, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Date
+-- ***********************************************************************
+-- Delisting Date: YYYYMMDD.
+
 pse_pseequities_news_itch_v2_3.delisting_date = {}
 
 -- Size: Delisting Date
@@ -235,12 +253,14 @@ pse_pseequities_news_itch_v2_3.delisting_date.dissect = function(buffer, offset,
   local value = pse_pseequities_news_itch_v2_3.delisting_date.parse(range)
   local display = pse_pseequities_news_itch_v2_3.delisting_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.delisting_date, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.delisting_date, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Time
+-- ***********************************************************************
+-- Delisting Time: HHMMSS.
+
 pse_pseequities_news_itch_v2_3.delisting_time = {}
 
 -- Size: Delisting Time
@@ -265,12 +285,14 @@ pse_pseequities_news_itch_v2_3.delisting_time.dissect = function(buffer, offset,
   local value = pse_pseequities_news_itch_v2_3.delisting_time.parse(range)
   local display = pse_pseequities_news_itch_v2_3.delisting_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.delisting_time, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.delisting_time, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Event Code.
+
 pse_pseequities_news_itch_v2_3.event_code = {}
 
 -- Size: Event Code
@@ -306,12 +328,14 @@ pse_pseequities_news_itch_v2_3.event_code.dissect = function(buffer, offset, pac
   local value = pse_pseequities_news_itch_v2_3.event_code.parse(range)
   local display = pse_pseequities_news_itch_v2_3.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.event_code, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Reference Firm.
+
 pse_pseequities_news_itch_v2_3.firm_id = {}
 
 -- Size: Firm Id
@@ -329,12 +353,14 @@ pse_pseequities_news_itch_v2_3.firm_id.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.firm_id, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Id for symbol grouping (Board level only).
+
 pse_pseequities_news_itch_v2_3.group = {}
 
 -- Size: Group
@@ -358,12 +384,14 @@ pse_pseequities_news_itch_v2_3.group.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.group, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Type
+-- ***********************************************************************
+-- Instrument Type: Instrument Type.
+
 pse_pseequities_news_itch_v2_3.instrument_type = {}
 
 -- Size: Instrument Type
@@ -393,12 +421,14 @@ pse_pseequities_news_itch_v2_3.instrument_type.dissect = function(buffer, offset
   local value = pse_pseequities_news_itch_v2_3.instrument_type.parse(range)
   local display = pse_pseequities_news_itch_v2_3.instrument_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.instrument_type, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.instrument_type, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code.
+
 pse_pseequities_news_itch_v2_3.isin = {}
 
 -- Size: Isin
@@ -416,12 +446,14 @@ pse_pseequities_news_itch_v2_3.isin.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.isin, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Lot size for the orderbook.
+
 pse_pseequities_news_itch_v2_3.lot_size = {}
 
 -- Size: Lot Size
@@ -442,12 +474,14 @@ pse_pseequities_news_itch_v2_3.lot_size.dissect = function(buffer, offset, packe
   local value = pse_pseequities_news_itch_v2_3.lot_size.parse(range)
   local display = pse_pseequities_news_itch_v2_3.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.lot_size, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 pse_pseequities_news_itch_v2_3.message_count = {}
 
 -- Size: Message Count
@@ -468,12 +502,14 @@ pse_pseequities_news_itch_v2_3.message_count.dissect = function(buffer, offset, 
   local value = pse_pseequities_news_itch_v2_3.message_count.parse(range)
   local display = pse_pseequities_news_itch_v2_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 pse_pseequities_news_itch_v2_3.message_length = {}
 
 -- Size: Message Length
@@ -494,12 +530,14 @@ pse_pseequities_news_itch_v2_3.message_length.dissect = function(buffer, offset,
   local value = pse_pseequities_news_itch_v2_3.message_length.parse(range)
   local display = pse_pseequities_news_itch_v2_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 pse_pseequities_news_itch_v2_3.message_type = {}
 
 -- Size: Message Type
@@ -527,12 +565,14 @@ pse_pseequities_news_itch_v2_3.message_type.dissect = function(buffer, offset, p
   local value = pse_pseequities_news_itch_v2_3.message_type.parse(range)
   local display = pse_pseequities_news_itch_v2_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- News Id
+-- ***********************************************************************
+-- News Id: Unique news item identifier.
+
 pse_pseequities_news_itch_v2_3.news_id = {}
 
 -- Size: News Id
@@ -553,12 +593,14 @@ pse_pseequities_news_itch_v2_3.news_id.dissect = function(buffer, offset, packet
   local value = pse_pseequities_news_itch_v2_3.news_id.parse(range)
   local display = pse_pseequities_news_itch_v2_3.news_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.news_id, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.news_id, range, value, display)
 
   return offset + length, value
 end
 
--- News Text
+-- ***********************************************************************
+-- News Text: News data.
+
 pse_pseequities_news_itch_v2_3.news_text = {}
 
 -- Size: News Text
@@ -604,12 +646,14 @@ pse_pseequities_news_itch_v2_3.news_text.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = pse_pseequities_news_itch_v2_3.news_text.display(value, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.news_text, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.news_text, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Used to identify if the event applies to a single orderbook within the Group.
+
 pse_pseequities_news_itch_v2_3.orderbook = {}
 
 -- Size: Orderbook
@@ -627,7 +671,7 @@ pse_pseequities_news_itch_v2_3.orderbook.lookup = function(buffer, offset, packe
 
   if not show.records then
     pse_pseequities_news_itch_v2_3.orderbook_directory_message.current = nil
-    parent:add(omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
+    tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
 
     return offset + length, value
   end
@@ -646,16 +690,16 @@ pse_pseequities_news_itch_v2_3.orderbook.lookup = function(buffer, offset, packe
     display = "Orderbook: " .. tostring(record.sec_code) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
+  local field_tree = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
 
   if record ~= nil then
     if record.sec_code ~= nil then
-      local entry_sec_code = field_tree:add(omi_pse_pseequities_news_itch_v2_3.fields.sec_code, record.sec_code)
-      entry_sec_code:set_generated()
+      local entry_sec_code = tree.add(field_tree, omi_pse_pseequities_news_itch_v2_3.fields.sec_code, record.sec_code)
+      tree.set_generated(entry_sec_code)
     end
     if record.price_decimals ~= nil then
-      local entry_price_decimals = field_tree:add(omi_pse_pseequities_news_itch_v2_3.fields.price_decimals, record.price_decimals)
-      entry_price_decimals:set_generated()
+      local entry_price_decimals = tree.add(field_tree, omi_pse_pseequities_news_itch_v2_3.fields.price_decimals, record.price_decimals)
+      tree.set_generated(entry_price_decimals)
     end
   end
 
@@ -674,12 +718,14 @@ pse_pseequities_news_itch_v2_3.orderbook.dissect = function(buffer, offset, pack
   local value = pse_pseequities_news_itch_v2_3.orderbook.parse(range)
   local display = pse_pseequities_news_itch_v2_3.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Price Decimals
+-- ***********************************************************************
+-- Price Decimals: Decimals for price fields across all messages for this orderbook.
+
 pse_pseequities_news_itch_v2_3.price_decimals = {}
 
 -- Size: Price Decimals
@@ -700,12 +746,14 @@ pse_pseequities_news_itch_v2_3.price_decimals.dissect = function(buffer, offset,
   local value = pse_pseequities_news_itch_v2_3.price_decimals.parse(range)
   local display = pse_pseequities_news_itch_v2_3.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Size Table Id
+-- ***********************************************************************
+-- Price Tick Size Table Id: Price Tick Size Table Id.
+
 pse_pseequities_news_itch_v2_3.price_tick_size_table_id = {}
 
 -- Size: Price Tick Size Table Id
@@ -726,12 +774,14 @@ pse_pseequities_news_itch_v2_3.price_tick_size_table_id.dissect = function(buffe
   local value = pse_pseequities_news_itch_v2_3.price_tick_size_table_id.parse(range)
   local display = pse_pseequities_news_itch_v2_3.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.price_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.price_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Indicates 'per unit' price type or price as percentage.
+
 pse_pseequities_news_itch_v2_3.price_type = {}
 
 -- Size: Price Type
@@ -757,12 +807,14 @@ pse_pseequities_news_itch_v2_3.price_type.dissect = function(buffer, offset, pac
   local value = pse_pseequities_news_itch_v2_3.price_type.parse(range)
   local display = pse_pseequities_news_itch_v2_3.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.price_type, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Product Code
+-- ***********************************************************************
+-- Product Code: The product code for the orderbook.
+
 pse_pseequities_news_itch_v2_3.product_code = {}
 
 -- Size: Product Code
@@ -780,12 +832,14 @@ pse_pseequities_news_itch_v2_3.product_code.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.product_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.product_code, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.product_code, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Size Table Id
+-- ***********************************************************************
+-- Quantity Tick Size Table Id: Quantity Tick Size Table.
+
 pse_pseequities_news_itch_v2_3.quantity_tick_size_table_id = {}
 
 -- Size: Quantity Tick Size Table Id
@@ -806,12 +860,14 @@ pse_pseequities_news_itch_v2_3.quantity_tick_size_table_id.dissect = function(bu
   local value = pse_pseequities_news_itch_v2_3.quantity_tick_size_table_id.parse(range)
   local display = pse_pseequities_news_itch_v2_3.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.quantity_tick_size_table_id, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.quantity_tick_size_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference
+-- ***********************************************************************
+-- Reference: Reference for news item associated object (e.g. a URL, file pathname).
+
 pse_pseequities_news_itch_v2_3.reference = {}
 
 -- Size: Reference
@@ -857,12 +913,14 @@ pse_pseequities_news_itch_v2_3.reference.dissect = function(buffer, offset, pack
   local value = range:string()
   local display = pse_pseequities_news_itch_v2_3.reference.display(value, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.reference, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.reference, range, value, display)
 
   return offset + length, value
 end
 
--- Sec Code
+-- ***********************************************************************
+-- Sec Code: Security code.
+
 pse_pseequities_news_itch_v2_3.sec_code = {}
 
 -- Size: Sec Code
@@ -880,12 +938,14 @@ pse_pseequities_news_itch_v2_3.sec_code.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = pse_pseequities_news_itch_v2_3.sec_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.sec_code, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.sec_code, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight.
+
 pse_pseequities_news_itch_v2_3.second = {}
 
 -- Size: Second
@@ -900,8 +960,8 @@ pse_pseequities_news_itch_v2_3.second.current = nil
 -- Generated: Second
 pse_pseequities_news_itch_v2_3.second.generated = function(value, range, packet, parent)
   local display = pse_pseequities_news_itch_v2_3.second.display(value)
-  local second = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -916,12 +976,14 @@ pse_pseequities_news_itch_v2_3.second.dissect = function(buffer, offset, packet,
   local value = pse_pseequities_news_itch_v2_3.second.parse(range)
   local display = pse_pseequities_news_itch_v2_3.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.second, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 pse_pseequities_news_itch_v2_3.sequence_number = {}
 
 -- Size: Sequence Number
@@ -942,12 +1004,14 @@ pse_pseequities_news_itch_v2_3.sequence_number.dissect = function(buffer, offset
   local value = pse_pseequities_news_itch_v2_3.sequence_number.parse(range)
   local display = pse_pseequities_news_itch_v2_3.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 pse_pseequities_news_itch_v2_3.session = {}
 
 -- Size: Session
@@ -981,12 +1045,14 @@ pse_pseequities_news_itch_v2_3.session.dissect = function(buffer, offset, packet
 
   local display = pse_pseequities_news_itch_v2_3.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.session, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: The number of shares outstanding.
+
 pse_pseequities_news_itch_v2_3.shares = {}
 
 -- Size: Shares
@@ -1007,12 +1073,14 @@ pse_pseequities_news_itch_v2_3.shares.dissect = function(buffer, offset, packet,
   local value = pse_pseequities_news_itch_v2_3.shares.parse(range)
   local display = pse_pseequities_news_itch_v2_3.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.shares, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since last Time Stamp seconds message.
+
 pse_pseequities_news_itch_v2_3.timestamp = {}
 
 -- Size: Timestamp
@@ -1033,12 +1101,14 @@ pse_pseequities_news_itch_v2_3.timestamp.dissect = function(buffer, offset, pack
   local value = pse_pseequities_news_itch_v2_3.timestamp.parse(range)
   local display = pse_pseequities_news_itch_v2_3.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.timestamp, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Title
+-- ***********************************************************************
+-- Title: News Title.
+
 pse_pseequities_news_itch_v2_3.title = {}
 
 -- Size: Title
@@ -1084,12 +1154,14 @@ pse_pseequities_news_itch_v2_3.title.dissect = function(buffer, offset, packet, 
   local value = range:string()
   local display = pse_pseequities_news_itch_v2_3.title.display(value, packet, parent)
 
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.title, range, value, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.title, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Time
+
 pse_pseequities_news_itch_v2_3.event_time = {}
 
 -- Translate: Event Time
@@ -1133,12 +1205,12 @@ pse_pseequities_news_itch_v2_3.event_time.composite = function(buffer, offset, s
   local timestamp = range:uint()
   local value = pse_pseequities_news_itch_v2_3.event_time.translate(timestamp, stored_second)
   local display = pse_pseequities_news_itch_v2_3.event_time.display(timestamp, stored_second, packet)
-  parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.event_time, range, value, display)
+  parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.event_time, range, value, display)
 
   pse_pseequities_news_itch_v2_3.second.generated(stored_second, range, packet, parent)
 
   display = pse_pseequities_news_itch_v2_3.timestamp.display(timestamp)
-  parent:add(omi_pse_pseequities_news_itch_v2_3.fields.timestamp, range, timestamp, display)
+  tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.timestamp, range, timestamp, display)
 
   return offset + length, value
 end
@@ -1161,7 +1233,9 @@ end
 -- Dissect Pse PseEquities News Itch 2.3
 -----------------------------------------------------------------------
 
--- News Item Message
+-- ***********************************************************************
+-- News Item Message: News Item message.
+
 pse_pseequities_news_itch_v2_3.news_item_message = {}
 
 -- Calculate size of: News Item Message
@@ -1222,12 +1296,12 @@ end
 pse_pseequities_news_itch_v2_3.news_item_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.news_item_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.news_item_message, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.news_item_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.news_item_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1236,7 +1310,9 @@ pse_pseequities_news_itch_v2_3.news_item_message.dissect = function(buffer, offs
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Orderbook Directory Message.
+
 pse_pseequities_news_itch_v2_3.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -1333,12 +1409,12 @@ end
 pse_pseequities_news_itch_v2_3.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.orderbook_directory_message, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1347,7 +1423,9 @@ pse_pseequities_news_itch_v2_3.orderbook_directory_message.dissect = function(bu
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Message.
+
 pse_pseequities_news_itch_v2_3.system_event_message = {}
 
 -- Size: System Event Message
@@ -1385,12 +1463,12 @@ end
 pse_pseequities_news_itch_v2_3.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.system_event_message, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1399,7 +1477,9 @@ pse_pseequities_news_itch_v2_3.system_event_message.dissect = function(buffer, o
   end
 end
 
--- Time Stamp Seconds Message
+-- ***********************************************************************
+-- Time Stamp Seconds Message: Time Stamp - Seconds Message.
+
 pse_pseequities_news_itch_v2_3.time_stamp_seconds_message = {}
 
 -- Size: Time Stamp Seconds Message
@@ -1432,12 +1512,12 @@ end
 pse_pseequities_news_itch_v2_3.time_stamp_seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.time_stamp_seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.time_stamp_seconds_message, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.time_stamp_seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.time_stamp_seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1446,7 +1526,9 @@ pse_pseequities_news_itch_v2_3.time_stamp_seconds_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 pse_pseequities_news_itch_v2_3.payload = {}
 
 -- Dispatch: Payload
@@ -1467,7 +1549,9 @@ pse_pseequities_news_itch_v2_3.payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 pse_pseequities_news_itch_v2_3.message_header = {}
 
 -- Size: Message Header
@@ -1497,12 +1581,12 @@ end
 pse_pseequities_news_itch_v2_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_header, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1511,7 +1595,9 @@ pse_pseequities_news_itch_v2_3.message_header.dissect = function(buffer, offset,
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 pse_pseequities_news_itch_v2_3.message = {}
 
 -- Read runtime size of: Message
@@ -1535,14 +1621,14 @@ pse_pseequities_news_itch_v2_3.message.fields = function(buffer, offset, packet,
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and pse_pseequities_news_itch_v2_3.packet_sequence ~= nil then
-    local sequence = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message_sequence_number, UInt64.new(pse_pseequities_news_itch_v2_3.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message_sequence_number, UInt64.new(pse_pseequities_news_itch_v2_3.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1564,11 +1650,11 @@ pse_pseequities_news_itch_v2_3.message.dissect = function(buffer, offset, packet
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.message, buffer(offset, 0))
     local current = pse_pseequities_news_itch_v2_3.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = pse_pseequities_news_itch_v2_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1579,7 +1665,9 @@ pse_pseequities_news_itch_v2_3.message.dissect = function(buffer, offset, packet
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 pse_pseequities_news_itch_v2_3.end_of_session = {}
 
 -- Display: End Of Session
@@ -1596,7 +1684,9 @@ pse_pseequities_news_itch_v2_3.end_of_session.dissect = function(buffer, offset,
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 pse_pseequities_news_itch_v2_3.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1613,7 +1703,9 @@ pse_pseequities_news_itch_v2_3.heartbeat.dissect = function(buffer, offset, pack
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 pse_pseequities_news_itch_v2_3.messages = {}
 
 -- Dispatch: Messages
@@ -1643,7 +1735,9 @@ pse_pseequities_news_itch_v2_3.messages.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 pse_pseequities_news_itch_v2_3.packet_header = {}
 
 -- Size: Packet Header
@@ -1680,12 +1774,12 @@ end
 pse_pseequities_news_itch_v2_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_pse_pseequities_news_itch_v2_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_pse_pseequities_news_itch_v2_3.fields.packet_header, buffer(offset, 0))
     local index = pse_pseequities_news_itch_v2_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = pse_pseequities_news_itch_v2_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1694,7 +1788,9 @@ pse_pseequities_news_itch_v2_3.packet_header.dissect = function(buffer, offset, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 pse_pseequities_news_itch_v2_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -1744,7 +1840,7 @@ function omi_pse_pseequities_news_itch_v2_3.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_pse_pseequities_news_itch_v2_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_pse_pseequities_news_itch_v2_3, buffer(), omi_pse_pseequities_news_itch_v2_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_pse_pseequities_news_itch_v2_3, buffer(), omi_pse_pseequities_news_itch_v2_3.description, "("..buffer:len().." Bytes)")
   return pse_pseequities_news_itch_v2_3.packet.dissect(buffer, packet, protocol)
 end
 

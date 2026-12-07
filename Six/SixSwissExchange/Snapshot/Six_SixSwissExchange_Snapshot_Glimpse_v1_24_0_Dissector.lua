@@ -197,6 +197,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -289,7 +303,10 @@ end
 -- Six SixSwissExchange Snapshot Glimpse 1.24.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -309,25 +326,27 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_sequence_number.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -345,12 +364,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session.dissect = functio
   local value = trim_left_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid
+-- ***********************************************************************
+-- Best Bid: The current best buy price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid = {}
 
 -- Size: Best Bid
@@ -376,12 +397,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.dissect = function(buffer
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Best Offer
+-- ***********************************************************************
+-- Best Offer: The current best sell price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer = {}
 
 -- Size: Best Offer
@@ -407,12 +430,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.dissect = function(buff
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, value, display)
 
   return offset + length, value
 end
 
--- Book Condition
+-- ***********************************************************************
+-- Book Condition: Shows the SIX Swiss Exchange book condition
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition = {}
 
 -- Size: Book Condition
@@ -447,12 +472,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.book_condition, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.book_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -481,12 +508,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.dissect = funct
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: Cross type code
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type = {}
 
 -- Size: Cross Type
@@ -513,12 +542,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.dissect = function(buff
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.cross_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Trading currency
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.currency = {}
 
 -- Size: Currency
@@ -536,12 +567,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.currency.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.currency, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_text = {}
 
 -- Display: Debug Text
@@ -555,12 +588,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_text.dissect = function(buff
   local value = range:string()
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Delisting Date
+-- ***********************************************************************
+-- Delisting Date: YYYYMMDD; 0 represents no delisting date
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date = {}
 
 -- Size: Delisting Date
@@ -589,12 +624,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_date, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_date, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Time
+-- ***********************************************************************
+-- Delisting Time: HHMMSS; ignore if delisting date is 0
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time = {}
 
 -- Size: Delisting Time
@@ -619,12 +656,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_time, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_time, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Code
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code = {}
 
 -- Size: Event Code
@@ -688,12 +727,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.dissect = function(buff
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: Id for symbol grouping (board level only); left blank if at system level
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.group = {}
 
 -- Size: Group
@@ -711,12 +752,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.group.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.group, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.isin = {}
 
 -- Size: Isin
@@ -734,12 +777,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.isin.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.isin, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Minimum Quantity
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity = {}
 
 -- Size: Minimum Quantity
@@ -760,12 +805,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.dissect = functio
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.minimum_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.minimum_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Number
+-- ***********************************************************************
+-- Order Number: The day unique reference number assigned to the new order
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number = {}
 
 -- Size: Order Number
@@ -786,12 +833,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.dissect = function(bu
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price
+-- ***********************************************************************
+-- Order Price: The price of the new order
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price = {}
 
 -- Size: Order Price
@@ -817,12 +866,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.dissect = function(buf
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: The total quantity of the order being added to the book; zero indicates a
+-- reference price update
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity = {}
 
 -- Size: Order Quantity
@@ -843,12 +895,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Verb
+-- ***********************************************************************
+-- Order Verb: Buy or Sell; blank if reference price update
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb = {}
 
 -- Size: Order Verb
@@ -879,12 +933,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.dissect = function(buff
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_verb, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_verb, range, value, display)
 
   return offset + length, value
 end
 
--- Orderbook
+-- ***********************************************************************
+-- Orderbook: Identifies whether the event applies to a single Orderbook within the Group; 0 if the
+-- event applies at Group level
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook = {}
 
 -- Size: Orderbook
@@ -902,7 +959,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.lookup = function(buffer
 
   if not show.records then
     six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.current = nil
-    parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
+    tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
 
     return offset + length, value
   end
@@ -921,16 +978,16 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.lookup = function(buffer
     display = "Orderbook: " .. tostring(record.isin) .. " (" .. tostring(value) .. ")"
   end
 
-  local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
 
   if record ~= nil then
     if record.isin ~= nil then
-      local entry_isin = field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.isin, record.isin)
-      entry_isin:set_generated()
+      local entry_isin = tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.isin, record.isin)
+      tree.set_generated(entry_isin)
     end
     if record.price_decimals ~= nil then
-      local entry_price_decimals = field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_decimals, record.price_decimals)
-      entry_price_decimals:set_generated()
+      local entry_price_decimals = tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_decimals, record.price_decimals)
+      tree.set_generated(entry_price_decimals)
     end
   end
 
@@ -949,12 +1006,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.dissect = function(buffe
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length = {}
 
 -- Size: Packet Length
@@ -975,12 +1034,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.dissect = function(b
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.password = {}
 
 -- Size: Password
@@ -998,12 +1059,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.password.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.password, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Decimals
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals = {}
 
 -- Size: Price Decimals
@@ -1024,12 +1087,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_decimals, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Price Start
+-- ***********************************************************************
+-- Price Start: Start of Price for this Tick Size
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start = {}
 
 -- Size: Price Start
@@ -1050,12 +1115,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.dissect = function(buf
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_start, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Tick Size
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size = {}
 
 -- Size: Price Tick Size
@@ -1076,12 +1143,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.dissect = function
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_size, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price Tick Table Id
+-- ***********************************************************************
+-- Price Tick Table Id: Indicates the Tick Size Table Id
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id = {}
 
 -- Size: Price Tick Table Id
@@ -1102,12 +1171,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.dissect = func
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_table_id, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price Type
+-- ***********************************************************************
+-- Price Type: Indicates U ('per unit' price type) or P (price as percentage)
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type = {}
 
 -- Size: Price Type
@@ -1133,12 +1204,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.dissect = function(buff
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Qod Price Decimals
+-- ***********************************************************************
+-- Qod Price Decimals: Price Decimals for QOD book; 0x7FFFFFFF if the security has no QOD book
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals = {}
 
 -- Size: Qod Price Decimals
@@ -1164,12 +1237,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.dissect = funct
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.qod_price_decimals, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.qod_price_decimals, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Start
+-- ***********************************************************************
+-- Quantity Start: Start of Quantity for this Tick Size
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start = {}
 
 -- Size: Quantity Start
@@ -1190,12 +1265,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.dissect = function(
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_start, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_start, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quantity Tick Size
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size = {}
 
 -- Size: Quantity Tick Size
@@ -1216,12 +1293,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.dissect = funct
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_size, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Tick Table Id
+-- ***********************************************************************
+-- Quantity Tick Table Id: Indicates the Tick Size Table Id
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id = {}
 
 -- Size: Quantity Tick Table Id
@@ -1242,12 +1321,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.dissect = f
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_table_id, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_table_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Exchange
+-- ***********************************************************************
+-- Reference Exchange: MIC of the primary listing venue of the security; spaces unless an ETF
+-- multi-currency security trades in QOD
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reference_exchange = {}
 
 -- Size: Reference Exchange
@@ -1265,12 +1347,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.reference_exchange.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.reference_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.reference_exchange, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.reference_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1296,12 +1380,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.dissect = funct
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1321,25 +1408,28 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_sequence_number.dissect 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_session = {}
 
 -- Size: Requested Session
@@ -1357,12 +1447,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_session.dissect = functi
   local value = trim_left_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight Central European Time (CET) or Central European Summer
+-- Time (CEST)
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.second = {}
 
 -- Size: Second
@@ -1377,8 +1470,8 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.second.current = nil
 -- Generated: Second
 six_sixswissexchange_snapshot_glimpse_v1_24_0.second.generated = function(value, range, packet, parent)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.display(value)
-  local second = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1393,12 +1486,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.second.dissect = function(buffer, 
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.second, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: MIC of the SIX trading venue of the security
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.security_exchange = {}
 
 -- Size: Security Exchange
@@ -1416,12 +1511,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.security_exchange.dissect = functi
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.security_exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number that must be used in the Login Request (Requested Sequence
+-- Number) when reconnecting to the IMI real-time feed
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1442,12 +1540,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.dissect = function
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1480,12 +1580,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.dissect = f
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1515,12 +1617,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.dissect = funct
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Price
+-- ***********************************************************************
+-- Theoretical Opening Price: The current theoretical opening price for this Orderbook
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price = {}
 
 -- Size: Theoretical Opening Price
@@ -1546,12 +1650,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.dissect 
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Theoretical Opening Quantity
+-- ***********************************************************************
+-- Theoretical Opening Quantity: The total quantity eligible to be matched at the current
+-- Theoretical Opening Price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity = {}
 
 -- Size: Theoretical Opening Quantity
@@ -1572,12 +1679,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.disse
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Nanoseconds since last Time Stamp Seconds Message
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp = {}
 
 -- Size: Timestamp
@@ -1598,12 +1707,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.dissect = function(buffe
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.timestamp, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Current trading state for Orderbook
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state = {}
 
 -- Size: Trading State
@@ -1637,12 +1748,15 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.dissect = function(b
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.trading_state, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -1656,12 +1770,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message.dissect = func
   local value = range:bytes():tohex(false, " ")
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -1682,12 +1798,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.dissect =
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.username = {}
 
 -- Size: Username
@@ -1705,12 +1823,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.username.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.username, range, value, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Best Bid
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid = {}
 
 -- Display: Scaled Best Bid
@@ -1725,23 +1845,23 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid.composite = functi
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_bid, range, 0/0, "Scaled Best Bid: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_bid, range, 0/0, "Scaled Best Bid: Market Order")
     local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_bid, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_bid, range, value, display)
   local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -1758,7 +1878,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid.dissect = function
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Offer
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer = {}
 
 -- Display: Scaled Best Offer
@@ -1773,23 +1895,23 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer.composite = func
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_offer, range, 0/0, "Scaled Best Offer: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_offer, range, 0/0, "Scaled Best Offer: Market Order")
     local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_offer, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_offer, range, value, display)
   local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -1806,7 +1928,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer.dissect = functi
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Order Price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price = {}
 
 -- Display: Scaled Order Price
@@ -1821,23 +1945,23 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price.composite = fun
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_order_price, range, 0/0, "Scaled Order Price: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_order_price, range, 0/0, "Scaled Order Price: Market Order")
     local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_order_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_order_price, range, value, display)
   local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -1854,7 +1978,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price.dissect = funct
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Theoretical Opening Price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price = {}
 
 -- Display: Scaled Theoretical Opening Price
@@ -1869,23 +1995,23 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price.c
   local mantissa = range:uint()
 
   if mantissa == 2147483647 then
-    local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_opening_price, range, 0/0, "Scaled Theoretical Opening Price: Market Order")
+    local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_opening_price, range, 0/0, "Scaled Theoretical Opening Price: Market Order")
     local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.display(mantissa)
 
-    field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   local value = mantissa / (10 ^ record.price_decimals)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price.display(value)
-  local field_tree = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_opening_price, range, value, display)
+  local field_tree = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_opening_price, range, value, display)
   local mantissa_display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.display(mantissa)
 
-  field_tree:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, mantissa, mantissa_display)
 
-  local price_decimals_entry = field_tree:add("Price Decimals: " .. tostring(record.price_decimals))
-  price_decimals_entry:set_generated()
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
 
   return offset + length, value
 end
@@ -1902,7 +2028,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price.d
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Event Time
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_time = {}
 
 -- Translate: Event Time
@@ -1946,12 +2074,12 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.event_time.composite = function(bu
   local timestamp = range:uint()
   local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_time.translate(timestamp, stored_second)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_time.display(timestamp, stored_second, packet)
-  parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_time, range, value, display)
+  parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_time, range, value, display)
 
   six_sixswissexchange_snapshot_glimpse_v1_24_0.second.generated(stored_second, range, packet, parent)
 
   display = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.display(timestamp)
-  parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.timestamp, range, timestamp, display)
+  tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.timestamp, range, timestamp, display)
 
   return offset + length, value
 end
@@ -1974,7 +2102,10 @@ end
 -- Dissect Six SixSwissExchange Snapshot Glimpse 1.24.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -1991,7 +2122,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.end_of_session.dissect = function(
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2008,7 +2142,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_heartbeat.dissect = functio
   return offset
 end
 
--- Glimpse Snapshot Message
+-- ***********************************************************************
+-- Glimpse Snapshot Message: The last message of the GLIMPSE snapshot
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message = {}
 
 -- Size: Glimpse Snapshot Message
@@ -2034,12 +2170,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.glimpse_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.glimpse_snapshot_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2048,7 +2184,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message.dissect =
   end
 end
 
--- Indicative Price Quantity Message
+-- ***********************************************************************
+-- Indicative Price Quantity Message: Sent during non-automatic matching periods telling the users
+-- what would happen if the book was uncrossed now
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message = {}
 
 -- Size: Indicative Price Quantity Message
@@ -2098,12 +2237,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.indicative_price_quantity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.indicative_price_quantity_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2112,7 +2251,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message.
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: A new order has been accepted and added to the book; an Order Number and
+-- Quantity of zero carries the reference price
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2158,12 +2300,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.add_order_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2172,7 +2314,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message.dissect = functi
   end
 end
 
--- Orderbook Trading Action Message
+-- ***********************************************************************
+-- Orderbook Trading Action Message: Sent as a result of an Orderbook state or condition change
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message = {}
 
 -- Size: Orderbook Trading Action Message
@@ -2210,12 +2354,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook_trading_action_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2224,7 +2368,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message.d
   end
 end
 
--- Orderbook Directory Message
+-- ***********************************************************************
+-- Orderbook Directory Message: Provides the basic reference data for the active Orderbooks for a
+-- specific OBM partition
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message = {}
 
 -- Size: Orderbook Directory Message
@@ -2317,12 +2464,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook_directory_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2331,7 +2478,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.dissec
   end
 end
 
--- Price Tick Size Message
+-- ***********************************************************************
+-- Price Tick Size Message: Shows the Price Tick (Category) of a Security
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message = {}
 
 -- Size: Price Tick Size Message
@@ -2369,12 +2518,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_size_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2383,7 +2532,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message.dissect = 
   end
 end
 
--- Quantity Tick Size Message
+-- ***********************************************************************
+-- Quantity Tick Size Message: Shows the Quantity Tick (Category) of a Security
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message = {}
 
 -- Size: Quantity Tick Size Message
@@ -2421,12 +2572,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_size_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_size_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2435,7 +2586,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message.dissect
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent as a result of trade events at the system, group and Orderbook level
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -2473,12 +2626,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.system_event_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2487,7 +2640,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message.dissect = fun
   end
 end
 
--- Time Stamp Seconds Message
+-- ***********************************************************************
+-- Time Stamp Seconds Message: Timestamp of seconds since midnight, used in combination with the
+-- nanoseconds timestamp of each message
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message = {}
 
 -- Size: Time Stamp Seconds Message
@@ -2520,12 +2676,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.time_stamp_seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.time_stamp_seconds_message, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2534,7 +2690,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message.dissect
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -2560,7 +2719,11 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message.dissect = functi
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -2599,8 +2762,8 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.fields = fun
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -2612,8 +2775,8 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.fields = fun
         six_sixswissexchange_snapshot_glimpse_v1_24_0.stream_occurrence = six_sixswissexchange_snapshot_glimpse_v1_24_0.stream_occurrence + 1
         local value = memo[six_sixswissexchange_snapshot_glimpse_v1_24_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -2635,11 +2798,11 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2650,7 +2813,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.dissect = fu
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -2676,12 +2842,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2690,7 +2856,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet.dissect = fu
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -2727,12 +2896,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2741,7 +2910,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.dissect = fu
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -2780,12 +2952,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.debug_packet, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2794,7 +2966,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet.dissect = function(bu
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -2817,7 +2991,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_payload.dissect = function(
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -2847,12 +3023,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_packet_header, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2861,7 +3037,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header.dissect = fun
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -2894,16 +3072,16 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(six_sixswissexchange_snapshot_glimpse_v1_24_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2940,7 +3118,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2994,7 +3174,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet.dissect = function(b
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.logout_request = {}
 
 -- Display: Logout Request
@@ -3011,7 +3194,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.logout_request.dissect = function(
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3028,7 +3214,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_heartbeat.dissect = functio
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3072,11 +3261,11 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3087,7 +3276,10 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet.dissect = 
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -3125,12 +3317,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.login_request_packet, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3139,7 +3331,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.dissect = fun
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -3161,7 +3355,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_payload.dissect = function(
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -3191,12 +3387,12 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_packet_header, buffer(offset, 0))
     local index = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3205,7 +3401,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header.dissect = fun
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -3238,16 +3436,16 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_soup_bin_tcp_packet.dissect
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(six_sixswissexchange_snapshot_glimpse_v1_24_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3284,7 +3482,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3433,12 +3633,12 @@ function omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.dissector(buffer, pac
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0, buffer(), omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0, buffer(), omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.description, "("..buffer:len().." Bytes)")
     return six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0, buffer(), omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_six_sixswissexchange_snapshot_glimpse_v1_24_0, buffer(), omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.description, "("..buffer:len().." Bytes)")
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -159,6 +159,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -178,7 +192,9 @@ end
 -- Lme LmeSelect Level1 LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Aggregate Ask Volume
+-- ***********************************************************************
+-- Aggregate Ask Volume: Aggregated quantity available on the ask side.
+
 lme_lmeselect_level1_lmesource_v4_18.aggregate_ask_volume = {}
 
 -- Size: Aggregate Ask Volume
@@ -199,12 +215,14 @@ lme_lmeselect_level1_lmesource_v4_18.aggregate_ask_volume.dissect = function(buf
   local value = lme_lmeselect_level1_lmesource_v4_18.aggregate_ask_volume.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.aggregate_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.aggregate_ask_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.aggregate_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregate Bid Volume
+-- ***********************************************************************
+-- Aggregate Bid Volume: Aggregated quantity available on the bid side.
+
 lme_lmeselect_level1_lmesource_v4_18.aggregate_bid_volume = {}
 
 -- Size: Aggregate Bid Volume
@@ -225,12 +243,14 @@ lme_lmeselect_level1_lmesource_v4_18.aggregate_bid_volume.dissect = function(buf
   local value = lme_lmeselect_level1_lmesource_v4_18.aggregate_bid_volume.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.aggregate_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.aggregate_bid_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.aggregate_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The ask price, in implicit six decimal place format.
+
 lme_lmeselect_level1_lmesource_v4_18.ask_price = {}
 
 -- Size: Ask Price
@@ -257,12 +277,15 @@ lme_lmeselect_level1_lmesource_v4_18.ask_price.dissect = function(buffer, offset
   local value = lme_lmeselect_level1_lmesource_v4_18.ask_price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Qty Explicit Orders
+-- ***********************************************************************
+-- Ask Qty Explicit Orders: The total quantity of ask orders in the best price level for explicit
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.ask_qty_explicit_orders = {}
 
 -- Size: Ask Qty Explicit Orders
@@ -283,12 +306,15 @@ lme_lmeselect_level1_lmesource_v4_18.ask_qty_explicit_orders.dissect = function(
   local value = lme_lmeselect_level1_lmesource_v4_18.ask_qty_explicit_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.ask_qty_explicit_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_qty_explicit_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_qty_explicit_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Qty Implied Orders
+-- ***********************************************************************
+-- Ask Qty Implied Orders: The total quantity of ask orders in the best price level for implied
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.ask_qty_implied_orders = {}
 
 -- Size: Ask Qty Implied Orders
@@ -309,12 +335,14 @@ lme_lmeselect_level1_lmesource_v4_18.ask_qty_implied_orders.dissect = function(b
   local value = lme_lmeselect_level1_lmesource_v4_18.ask_qty_implied_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.ask_qty_implied_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_qty_implied_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.ask_qty_implied_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The bid price, in implicit six decimal place format.
+
 lme_lmeselect_level1_lmesource_v4_18.bid_price = {}
 
 -- Size: Bid Price
@@ -341,12 +369,15 @@ lme_lmeselect_level1_lmesource_v4_18.bid_price.dissect = function(buffer, offset
   local value = lme_lmeselect_level1_lmesource_v4_18.bid_price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Qty Explicit Orders
+-- ***********************************************************************
+-- Bid Qty Explicit Orders: The total quantity of bid orders in the best price level for explicit
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.bid_qty_explicit_orders = {}
 
 -- Size: Bid Qty Explicit Orders
@@ -367,12 +398,15 @@ lme_lmeselect_level1_lmesource_v4_18.bid_qty_explicit_orders.dissect = function(
   local value = lme_lmeselect_level1_lmesource_v4_18.bid_qty_explicit_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.bid_qty_explicit_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_qty_explicit_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_qty_explicit_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Qty Implied Orders
+-- ***********************************************************************
+-- Bid Qty Implied Orders: The total quantity of bid orders in the best price level for implied
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.bid_qty_implied_orders = {}
 
 -- Size: Bid Qty Implied Orders
@@ -393,12 +427,14 @@ lme_lmeselect_level1_lmesource_v4_18.bid_qty_implied_orders.dissect = function(b
   local value = lme_lmeselect_level1_lmesource_v4_18.bid_qty_implied_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.bid_qty_implied_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_qty_implied_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.bid_qty_implied_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell
+-- ***********************************************************************
+-- Buy Sell: Side of order. Null for a two sided quote.
+
 lme_lmeselect_level1_lmesource_v4_18.buy_sell = {}
 
 -- Size: Buy Sell
@@ -429,12 +465,14 @@ lme_lmeselect_level1_lmesource_v4_18.buy_sell.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.buy_sell.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.buy_sell, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Code
+-- ***********************************************************************
+-- Contract Code: A string that combines the contract symbol, contract type and currency.
+
 lme_lmeselect_level1_lmesource_v4_18.contract_code = {}
 
 -- Size: Contract Code
@@ -452,12 +490,16 @@ lme_lmeselect_level1_lmesource_v4_18.contract_code.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level1_lmesource_v4_18.contract_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.contract_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.contract_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: The identifier of the Cross that is unique for the day. The specification types this
+-- field UInt64; the documented data types define Uint64 and the stated length of eight bytes
+-- agrees.
+
 lme_lmeselect_level1_lmesource_v4_18.cross_id = {}
 
 -- Size: Cross Id
@@ -478,12 +520,14 @@ lme_lmeselect_level1_lmesource_v4_18.cross_id.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.cross_id.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.cross_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Time
+-- ***********************************************************************
+-- End Time: Trading State End Time. Zero, meaning not applicable, for Technical Halt.
+
 lme_lmeselect_level1_lmesource_v4_18.end_time = {}
 
 -- Size: End Time
@@ -504,12 +548,14 @@ lme_lmeselect_level1_lmesource_v4_18.end_time.dissect = function(buffer, offset,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: The time this cross request will expire.
+
 lme_lmeselect_level1_lmesource_v4_18.expire_time = {}
 
 -- Size: Expire Time
@@ -530,12 +576,14 @@ lme_lmeselect_level1_lmesource_v4_18.expire_time.dissect = function(buffer, offs
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_level1_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -556,12 +604,14 @@ lme_lmeselect_level1_lmesource_v4_18.filler.dissect = function(buffer, offset, p
   local value = lme_lmeselect_level1_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Filler String 2
+-- ***********************************************************************
+-- Filler String 2: Filler.
+
 lme_lmeselect_level1_lmesource_v4_18.filler_string_2 = {}
 
 -- Size: Filler String 2
@@ -579,12 +629,14 @@ lme_lmeselect_level1_lmesource_v4_18.filler_string_2.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level1_lmesource_v4_18.filler_string_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler_string_2, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler_string_2, range, value, display)
 
   return offset + length, value
 end
 
--- Filler String 3
+-- ***********************************************************************
+-- Filler String 3: Filler.
+
 lme_lmeselect_level1_lmesource_v4_18.filler_string_3 = {}
 
 -- Size: Filler String 3
@@ -602,12 +654,15 @@ lme_lmeselect_level1_lmesource_v4_18.filler_string_3.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level1_lmesource_v4_18.filler_string_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler_string_3, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.filler_string_3, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Mid Price
+-- ***********************************************************************
+-- Indicative Opening Mid Price: Indicative Opening Mid Price, in implicit six decimal place format.
+-- Defaults to null.
+
 lme_lmeselect_level1_lmesource_v4_18.indicative_opening_mid_price = {}
 
 -- Size: Indicative Opening Mid Price
@@ -644,12 +699,15 @@ lme_lmeselect_level1_lmesource_v4_18.indicative_opening_mid_price.dissect = func
   local value = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_mid_price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_mid_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_mid_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Price
+-- ***********************************************************************
+-- Indicative Opening Price: Indicative Opening Price, in implicit six decimal place format.
+-- Defaults to null.
+
 lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price = {}
 
 -- Size: Indicative Opening Price
@@ -686,12 +744,14 @@ lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price.dissect = function
   local value = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Volume
+-- ***********************************************************************
+-- Indicative Opening Volume: Indicative Opening Volume. Defaults to zero.
+
 lme_lmeselect_level1_lmesource_v4_18.indicative_opening_volume = {}
 
 -- Size: Indicative Opening Volume
@@ -712,12 +772,14 @@ lme_lmeselect_level1_lmesource_v4_18.indicative_opening_volume.dissect = functio
   local value = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_volume.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Match Id
+-- ***********************************************************************
+-- Leg Match Id: Leg Match ID.
+
 lme_lmeselect_level1_lmesource_v4_18.leg_match_id = {}
 
 -- Size: Leg Match Id
@@ -738,12 +800,14 @@ lme_lmeselect_level1_lmesource_v4_18.leg_match_id.dissect = function(buffer, off
   local value = lme_lmeselect_level1_lmesource_v4_18.leg_match_id.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.leg_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_match_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price
+-- ***********************************************************************
+-- Leg Price: Price allocated to this leg of the strategy, in implicit six decimal place format.
+
 lme_lmeselect_level1_lmesource_v4_18.leg_price = {}
 
 -- Size: Leg Price
@@ -770,12 +834,14 @@ lme_lmeselect_level1_lmesource_v4_18.leg_price.dissect = function(buffer, offset
   local value = lme_lmeselect_level1_lmesource_v4_18.leg_price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Trade At Reference Price
+-- ***********************************************************************
+-- Leg Trade At Reference Price: Indicates whether the leg price is differential or substituted.
+
 lme_lmeselect_level1_lmesource_v4_18.leg_trade_at_reference_price = {}
 
 -- Size: Leg Trade At Reference Price
@@ -806,12 +872,14 @@ lme_lmeselect_level1_lmesource_v4_18.leg_trade_at_reference_price.dissect = func
   local value = lme_lmeselect_level1_lmesource_v4_18.leg_trade_at_reference_price.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.leg_trade_at_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_trade_at_reference_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_trade_at_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Volume
+-- ***********************************************************************
+-- Leg Volume: Quantity allocated to this leg of the strategy.
+
 lme_lmeselect_level1_lmesource_v4_18.leg_volume = {}
 
 -- Size: Leg Volume
@@ -832,12 +900,14 @@ lme_lmeselect_level1_lmesource_v4_18.leg_volume.dissect = function(buffer, offse
   local value = lme_lmeselect_level1_lmesource_v4_18.leg_volume.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.leg_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.leg_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned trade match identifier for the matched trade.
+
 lme_lmeselect_level1_lmesource_v4_18.match_id = {}
 
 -- Size: Match Id
@@ -858,12 +928,14 @@ lme_lmeselect_level1_lmesource_v4_18.match_id.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.match_id.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.match_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Matched Time
+-- ***********************************************************************
+-- Matched Time: Time the trade was matched in LMEsmart. Null until such time.
+
 lme_lmeselect_level1_lmesource_v4_18.matched_time = {}
 
 -- Size: Matched Time
@@ -884,19 +956,21 @@ lme_lmeselect_level1_lmesource_v4_18.matched_time.dissect = function(buffer, off
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Matched Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_level1_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -917,12 +991,14 @@ lme_lmeselect_level1_lmesource_v4_18.msg_count.dissect = function(buffer, offset
   local value = lme_lmeselect_level1_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_level1_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -943,12 +1019,14 @@ lme_lmeselect_level1_lmesource_v4_18.msg_size.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_level1_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -981,12 +1059,14 @@ lme_lmeselect_level1_lmesource_v4_18.msg_type.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_level1_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -1007,12 +1087,15 @@ lme_lmeselect_level1_lmesource_v4_18.new_seq_no.dissect = function(buffer, offse
   local value = lme_lmeselect_level1_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Number Ask Explicit Orders
+-- ***********************************************************************
+-- Number Ask Explicit Orders: The total number of ask orders in the best price level for explicit
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.number_ask_explicit_orders = {}
 
 -- Size: Number Ask Explicit Orders
@@ -1033,12 +1116,15 @@ lme_lmeselect_level1_lmesource_v4_18.number_ask_explicit_orders.dissect = functi
   local value = lme_lmeselect_level1_lmesource_v4_18.number_ask_explicit_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.number_ask_explicit_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_ask_explicit_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_ask_explicit_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Ask Implied Orders
+-- ***********************************************************************
+-- Number Ask Implied Orders: The total number of ask orders in the best price level for implied
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.number_ask_implied_orders = {}
 
 -- Size: Number Ask Implied Orders
@@ -1059,12 +1145,15 @@ lme_lmeselect_level1_lmesource_v4_18.number_ask_implied_orders.dissect = functio
   local value = lme_lmeselect_level1_lmesource_v4_18.number_ask_implied_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.number_ask_implied_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_ask_implied_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_ask_implied_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Bid Explicit Orders
+-- ***********************************************************************
+-- Number Bid Explicit Orders: The total number of bid orders in the best price level for explicit
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.number_bid_explicit_orders = {}
 
 -- Size: Number Bid Explicit Orders
@@ -1085,12 +1174,15 @@ lme_lmeselect_level1_lmesource_v4_18.number_bid_explicit_orders.dissect = functi
   local value = lme_lmeselect_level1_lmesource_v4_18.number_bid_explicit_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.number_bid_explicit_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_bid_explicit_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_bid_explicit_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Bid Implied Orders
+-- ***********************************************************************
+-- Number Bid Implied Orders: The total number of bid orders in the best price level for implied
+-- orders.
+
 lme_lmeselect_level1_lmesource_v4_18.number_bid_implied_orders = {}
 
 -- Size: Number Bid Implied Orders
@@ -1111,12 +1203,14 @@ lme_lmeselect_level1_lmesource_v4_18.number_bid_implied_orders.dissect = functio
   local value = lme_lmeselect_level1_lmesource_v4_18.number_bid_implied_orders.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.number_bid_implied_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_bid_implied_orders, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.number_bid_implied_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_level1_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -1137,12 +1231,15 @@ lme_lmeselect_level1_lmesource_v4_18.pkt_size.dissect = function(buffer, offset,
   local value = lme_lmeselect_level1_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price of the trade. For TaS and TaR either the differential or the substituted price.
+-- Null for a strategy from a non-electronic venue. Implicit six decimal place format.
+
 lme_lmeselect_level1_lmesource_v4_18.price = {}
 
 -- Size: Price
@@ -1179,12 +1276,14 @@ lme_lmeselect_level1_lmesource_v4_18.price.dissect = function(buffer, offset, pa
   local value = lme_lmeselect_level1_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_level1_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Request Type
+-- ***********************************************************************
+-- Quote Request Type: Type of Quote Request.
+
 lme_lmeselect_level1_lmesource_v4_18.quote_request_type = {}
 
 -- Size: Quote Request Type
@@ -1210,12 +1309,14 @@ lme_lmeselect_level1_lmesource_v4_18.quote_request_type.dissect = function(buffe
   local value = lme_lmeselect_level1_lmesource_v4_18.quote_request_type.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.quote_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.quote_request_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.quote_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Record Count
+-- ***********************************************************************
+-- Record Count: The number of leg records carried by this message.
+
 lme_lmeselect_level1_lmesource_v4_18.record_count = {}
 
 -- Size: Record Count
@@ -1236,12 +1337,14 @@ lme_lmeselect_level1_lmesource_v4_18.record_count.dissect = function(buffer, off
   local value = lme_lmeselect_level1_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.record_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.record_count, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Records
+-- ***********************************************************************
+-- Remaining Records: Number of leg records still to be published for this trade.
+
 lme_lmeselect_level1_lmesource_v4_18.remaining_records = {}
 
 -- Size: Remaining Records
@@ -1262,12 +1365,14 @@ lme_lmeselect_level1_lmesource_v4_18.remaining_records.dissect = function(buffer
   local value = lme_lmeselect_level1_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.remaining_records, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.remaining_records, range, value, display)
 
   return offset + length, value
 end
 
--- Ring Session
+-- ***********************************************************************
+-- Ring Session: This identifies the ring trading session. Space if not applicable.
+
 lme_lmeselect_level1_lmesource_v4_18.ring_session = {}
 
 -- Size: Ring Session
@@ -1326,12 +1431,15 @@ lme_lmeselect_level1_lmesource_v4_18.ring_session.dissect = function(buffer, off
     display = "Ring Session: No Value"
   end
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.ring_session, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.ring_session, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_level1_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -1352,12 +1460,14 @@ lme_lmeselect_level1_lmesource_v4_18.send_time.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_level1_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -1378,12 +1488,14 @@ lme_lmeselect_level1_lmesource_v4_18.seq_num.dissect = function(buffer, offset, 
   local value = lme_lmeselect_level1_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time
+-- ***********************************************************************
+-- Start Time: Trading State Start Time. Zero, meaning not applicable, for Technical Halt.
+
 lme_lmeselect_level1_lmesource_v4_18.start_time = {}
 
 -- Size: Start Time
@@ -1404,12 +1516,14 @@ lme_lmeselect_level1_lmesource_v4_18.start_time.dissect = function(buffer, offse
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Strategy Leg Count
+-- ***********************************************************************
+-- Strategy Leg Count: Number of legs of the strategy.
+
 lme_lmeselect_level1_lmesource_v4_18.strategy_leg_count = {}
 
 -- Size: Strategy Leg Count
@@ -1430,12 +1544,14 @@ lme_lmeselect_level1_lmesource_v4_18.strategy_leg_count.dissect = function(buffe
   local value = lme_lmeselect_level1_lmesource_v4_18.strategy_leg_count.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.strategy_leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Type Of Trade
+-- ***********************************************************************
+-- Sub Type Of Trade: Sub type of trade.
+
 lme_lmeselect_level1_lmesource_v4_18.sub_type_of_trade = {}
 
 -- Size: Sub Type Of Trade
@@ -1464,12 +1580,14 @@ lme_lmeselect_level1_lmesource_v4_18.sub_type_of_trade.dissect = function(buffer
   local value = lme_lmeselect_level1_lmesource_v4_18.sub_type_of_trade.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.sub_type_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Time Of Event
+-- ***********************************************************************
+-- Time Of Event: Time of event.
+
 lme_lmeselect_level1_lmesource_v4_18.time_of_event = {}
 
 -- Size: Time Of Event
@@ -1490,12 +1608,14 @@ lme_lmeselect_level1_lmesource_v4_18.time_of_event.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Timetable Control Type
+-- ***********************************************************************
+-- Timetable Control Type: Timetable Control Type.
+
 lme_lmeselect_level1_lmesource_v4_18.timetable_control_type = {}
 
 -- Size: Timetable Control Type
@@ -1521,12 +1641,14 @@ lme_lmeselect_level1_lmesource_v4_18.timetable_control_type.dissect = function(b
   local value = lme_lmeselect_level1_lmesource_v4_18.timetable_control_type.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.timetable_control_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.timetable_control_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.timetable_control_type, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable Instrument Id
+-- ***********************************************************************
+-- Tradable Instrument Id: Tradable Instrument ID.
+
 lme_lmeselect_level1_lmesource_v4_18.tradable_instrument_id = {}
 
 -- Size: Tradable Instrument Id
@@ -1547,12 +1669,15 @@ lme_lmeselect_level1_lmesource_v4_18.tradable_instrument_id.dissect = function(b
   local value = lme_lmeselect_level1_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade At Reference Price Type
+-- ***********************************************************************
+-- Trade At Reference Price Type: For a TaR, indicates whether the price is differential or
+-- substituted. Defaults to space, meaning not applicable.
+
 lme_lmeselect_level1_lmesource_v4_18.trade_at_reference_price_type = {}
 
 -- Size: Trade At Reference Price Type
@@ -1583,12 +1708,14 @@ lme_lmeselect_level1_lmesource_v4_18.trade_at_reference_price_type.dissect = fun
   local value = lme_lmeselect_level1_lmesource_v4_18.trade_at_reference_price_type.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.trade_at_reference_price_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_at_reference_price_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_at_reference_price_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cancel Flag
+-- ***********************************************************************
+-- Trade Cancel Flag: Trade Cancel Flag.
+
 lme_lmeselect_level1_lmesource_v4_18.trade_cancel_flag = {}
 
 -- Size: Trade Cancel Flag
@@ -1614,12 +1741,14 @@ lme_lmeselect_level1_lmesource_v4_18.trade_cancel_flag.dissect = function(buffer
   local value = lme_lmeselect_level1_lmesource_v4_18.trade_cancel_flag.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.trade_cancel_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Trading State.
+
 lme_lmeselect_level1_lmesource_v4_18.trading_state = {}
 
 -- Size: Trading State
@@ -1648,12 +1777,14 @@ lme_lmeselect_level1_lmesource_v4_18.trading_state.dissect = function(buffer, of
   local value = lme_lmeselect_level1_lmesource_v4_18.trading_state.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_state, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State Condition
+-- ***********************************************************************
+-- Trading State Condition: Current trading state condition.
+
 lme_lmeselect_level1_lmesource_v4_18.trading_state_condition = {}
 
 -- Size: Trading State Condition
@@ -1684,12 +1815,14 @@ lme_lmeselect_level1_lmesource_v4_18.trading_state_condition.dissect = function(
   local value = lme_lmeselect_level1_lmesource_v4_18.trading_state_condition.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.trading_state_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_state_condition, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_state_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Venue
+-- ***********************************************************************
+-- Trading Venue: Trading venue.
+
 lme_lmeselect_level1_lmesource_v4_18.trading_venue = {}
 
 -- Size: Trading Venue
@@ -1713,12 +1846,14 @@ lme_lmeselect_level1_lmesource_v4_18.trading_venue.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level1_lmesource_v4_18.trading_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_venue, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trading_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Amended delta quantity.
+
 lme_lmeselect_level1_lmesource_v4_18.volume = {}
 
 -- Size: Volume
@@ -1744,7 +1879,7 @@ lme_lmeselect_level1_lmesource_v4_18.volume.dissect = function(buffer, offset, p
   local value = lme_lmeselect_level1_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_level1_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -1754,7 +1889,10 @@ end
 -- Dissect Lme LmeSelect Level1 LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Trade Legs
+-- ***********************************************************************
+-- Trade Legs: One leg record of a strategy trade, counted by RecordCount rather than by
+-- StrategyLegCount, which states the total legs of the strategy
+
 lme_lmeselect_level1_lmesource_v4_18.trade_legs = {}
 
 -- Size: Trade Legs
@@ -1775,8 +1913,8 @@ lme_lmeselect_level1_lmesource_v4_18.trade_legs.fields = function(buffer, offset
 
   -- Implicit Trade Legs Index
   if trade_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_legs_index, trade_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_legs_index, trade_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Price: Int64
@@ -1798,12 +1936,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.trade_legs.dissect = function(buffer, offset, packet, parent, trade_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.trade_legs, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.trade_legs.fields(buffer, offset, packet, parent, trade_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.trade_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1812,7 +1950,11 @@ lme_lmeselect_level1_lmesource_v4_18.trade_legs.dissect = function(buffer, offse
   end
 end
 
--- Market Data Trade Message
+-- ***********************************************************************
+-- Market Data Trade Message: Generated each time a trade has been performed in the Electronic,
+-- Inter Office or Ring venues. When an incoming order matches against multiple resting orders there
+-- is one Market Data Trade published for each matched trade.
+
 lme_lmeselect_level1_lmesource_v4_18.market_data_trade_message = {}
 
 -- Calculate size of: Market Data Trade Message
@@ -1917,12 +2059,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.market_data_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_data_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_data_trade_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.market_data_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.market_data_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1931,7 +2073,15 @@ lme_lmeselect_level1_lmesource_v4_18.market_data_trade_message.dissect = functio
   end
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Generated when the top price level has been modified. There are no New,
+-- Change or Delete actions for Top Of Book: whenever the price, quantity or number of orders at the
+-- top of book changes a new message is sent. When an order book is emptied as a result of market
+-- activity, a Top Of Book message is sent with the price fields null and the aggregate quantity and
+-- number of orders zero. The TimeOfEvent is the latest incoming event timestamp regardless of the
+-- event that caused the update; for orders submitted during Pre-Open and reloaded GTC and GTD
+-- orders it reflects the uncrossing event time at market open.
+
 lme_lmeselect_level1_lmesource_v4_18.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -2013,12 +2163,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.top_of_book_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2027,7 +2177,9 @@ lme_lmeselect_level1_lmesource_v4_18.top_of_book_message.dissect = function(buff
   end
 end
 
--- Cross Request Message
+-- ***********************************************************************
+-- Cross Request Message: Generated when a cross request is created on LMEselect.
+
 lme_lmeselect_level1_lmesource_v4_18.cross_request_message = {}
 
 -- Size: Cross Request Message
@@ -2077,12 +2229,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.cross_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.cross_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.cross_request_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.cross_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.cross_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2091,7 +2243,14 @@ lme_lmeselect_level1_lmesource_v4_18.cross_request_message.dissect = function(bu
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Generated when the order book is required to be cleared, for example
+-- after the transition between certain market states, or when an instrument's Trading State
+-- Condition is Trade Halt. Following an Order Book Clear, if an instrument is subsequently open for
+-- trading any resting orders are sent as Top Of Book, Aggregate Order Book or Order Add messages to
+-- allow clients to rebuild the order book. It is not published when an instrument enters or leaves
+-- Trade Pause.
+
 lme_lmeselect_level1_lmesource_v4_18.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -2125,12 +2284,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.order_book_clear_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2139,7 +2298,9 @@ lme_lmeselect_level1_lmesource_v4_18.order_book_clear_message.dissect = function
   end
 end
 
--- Quote Request Message
+-- ***********************************************************************
+-- Quote Request Message: Generated when a request for quote is accepted by the Matching Engine.
+
 lme_lmeselect_level1_lmesource_v4_18.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -2189,12 +2350,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.quote_request_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2203,7 +2364,14 @@ lme_lmeselect_level1_lmesource_v4_18.quote_request_message.dissect = function(bu
   end
 end
 
--- Indicative Opening Price Message
+-- ***********************************************************************
+-- Indicative Opening Price Message: Carries the price at which a tradable instrument would open,
+-- computed by the uncrossing algorithm during Pre-Open. If there are no crossed prices no IOP is
+-- calculated or disseminated; where the book is not crossed but has both a bid and an offer, a mid
+-- price is calculated and published instead. At the transition from Pre-Open to Open an IOP message
+-- is published for every tradable instrument with both prices null and the volume zero, to indicate
+-- the prices are no longer valid.
+
 lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price_message = {}
 
 -- Size: Indicative Opening Price Message
@@ -2253,12 +2421,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.indicative_opening_price_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2267,7 +2435,11 @@ lme_lmeselect_level1_lmesource_v4_18.indicative_opening_price_message.dissect = 
   end
 end
 
--- Market State Instrument Message
+-- ***********************************************************************
+-- Market State Instrument Message: Indicates the trading state of an individual tradable
+-- instrument. Sent when the instrument state differs from that at contract level, for example when
+-- TOM goes into Post Trade before the contract.
+
 lme_lmeselect_level1_lmesource_v4_18.market_state_instrument_message = {}
 
 -- Size: Market State Instrument Message
@@ -2325,12 +2497,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.market_state_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_state_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_state_instrument_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.market_state_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.market_state_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2339,7 +2511,12 @@ lme_lmeselect_level1_lmesource_v4_18.market_state_instrument_message.dissect = f
   end
 end
 
--- Market State Contract Message
+-- ***********************************************************************
+-- Market State Contract Message: Indicates the trading state of instruments at the contract level,
+-- for example Copper Futures or Aluminium Options. The ContractCode field is common across the
+-- Market State - Contract, Outright Definition and Strategy Definition messages and links the
+-- contract state to individual tradable instruments.
+
 lme_lmeselect_level1_lmesource_v4_18.market_state_contract_message = {}
 
 -- Size: Market State Contract Message
@@ -2393,12 +2570,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.market_state_contract_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_state_contract_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.market_state_contract_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.market_state_contract_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.market_state_contract_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2407,7 +2584,12 @@ lme_lmeselect_level1_lmesource_v4_18.market_state_contract_message.dissect = fun
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_level1_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -2433,12 +2615,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2447,7 +2629,9 @@ lme_lmeselect_level1_lmesource_v4_18.sequence_reset_message.dissect = function(b
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_level1_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -2473,7 +2657,9 @@ lme_lmeselect_level1_lmesource_v4_18.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_level1_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -2503,12 +2689,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2517,7 +2703,10 @@ lme_lmeselect_level1_lmesource_v4_18.message_header.dissect = function(buffer, o
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_level1_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -2544,8 +2733,8 @@ lme_lmeselect_level1_lmesource_v4_18.message.fields = function(buffer, offset, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2564,12 +2753,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2578,7 +2767,10 @@ lme_lmeselect_level1_lmesource_v4_18.message.dissect = function(buffer, offset, 
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_level1_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -2620,12 +2812,12 @@ end
 lme_lmeselect_level1_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_level1_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level1_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2634,7 +2826,9 @@ lme_lmeselect_level1_lmesource_v4_18.packet_header.dissect = function(buffer, of
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_level1_lmesource_v4_18.packet = {}
 
 -- Verify required size of Udp packet
@@ -2675,7 +2869,7 @@ function omi_lme_lmeselect_level1_lmesource_v4_18.dissector(buffer, packet, pare
   packet.cols.protocol = omi_lme_lmeselect_level1_lmesource_v4_18.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lme_lmeselect_level1_lmesource_v4_18, buffer(), omi_lme_lmeselect_level1_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lme_lmeselect_level1_lmesource_v4_18, buffer(), omi_lme_lmeselect_level1_lmesource_v4_18.description, "("..buffer:len().." Bytes)")
   return lme_lmeselect_level1_lmesource_v4_18.packet.dissect(buffer, packet, protocol)
 end
 

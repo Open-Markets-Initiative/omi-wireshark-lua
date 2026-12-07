@@ -142,6 +142,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -161,7 +175,9 @@ end
 -- Moex Asts OrderListIncremental Simba 1.2 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Block Length
+
 moex_asts_orderlistincremental_simba_v1_2.block_length = {}
 
 -- Size: Block Length
@@ -182,12 +198,14 @@ moex_asts_orderlistincremental_simba_v1_2.block_length.dissect = function(buffer
   local value = moex_asts_orderlistincremental_simba_v1_2.block_length.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.block_length, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Board
+
 moex_asts_orderlistincremental_simba_v1_2.board = {}
 
 -- Size: Board
@@ -215,12 +233,14 @@ moex_asts_orderlistincremental_simba_v1_2.board.dissect = function(buffer, offse
     display = "Board: No Value"
   end
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.board, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.board, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Exchange Trading Session Id
+
 moex_asts_orderlistincremental_simba_v1_2.exchange_trading_session_id = {}
 
 -- Size: Exchange Trading Session Id
@@ -246,12 +266,14 @@ moex_asts_orderlistincremental_simba_v1_2.exchange_trading_session_id.dissect = 
   local value = moex_asts_orderlistincremental_simba_v1_2.exchange_trading_session_id.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.exchange_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.exchange_trading_session_id, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.exchange_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Px
+
 moex_asts_orderlistincremental_simba_v1_2.last_px = {}
 
 -- Size: Last Px
@@ -288,12 +310,14 @@ moex_asts_orderlistincremental_simba_v1_2.last_px.dissect = function(buffer, off
   local value = moex_asts_orderlistincremental_simba_v1_2.last_px.translate(raw)
   local display = moex_asts_orderlistincremental_simba_v1_2.last_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_px, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Qty
+
 moex_asts_orderlistincremental_simba_v1_2.last_qty = {}
 
 -- Size: Last Qty
@@ -319,12 +343,14 @@ moex_asts_orderlistincremental_simba_v1_2.last_qty.dissect = function(buffer, of
   local value = moex_asts_orderlistincremental_simba_v1_2.last_qty.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_qty, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Id
+
 moex_asts_orderlistincremental_simba_v1_2.md_entry_id = {}
 
 -- Size: Md Entry Id
@@ -350,12 +376,14 @@ moex_asts_orderlistincremental_simba_v1_2.md_entry_id.dissect = function(buffer,
   local value = moex_asts_orderlistincremental_simba_v1_2.md_entry_id.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.md_entry_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_id, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Px
+
 moex_asts_orderlistincremental_simba_v1_2.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -392,12 +420,14 @@ moex_asts_orderlistincremental_simba_v1_2.md_entry_px.dissect = function(buffer,
   local value = moex_asts_orderlistincremental_simba_v1_2.md_entry_px.translate(raw)
   local display = moex_asts_orderlistincremental_simba_v1_2.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_px, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_px, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Size
+
 moex_asts_orderlistincremental_simba_v1_2.md_entry_size = {}
 
 -- Size: Md Entry Size
@@ -423,12 +453,14 @@ moex_asts_orderlistincremental_simba_v1_2.md_entry_size.dissect = function(buffe
   local value = moex_asts_orderlistincremental_simba_v1_2.md_entry_size.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.md_entry_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_size, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Entry Type
+
 moex_asts_orderlistincremental_simba_v1_2.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -469,12 +501,14 @@ moex_asts_orderlistincremental_simba_v1_2.md_entry_type.dissect = function(buffe
 
   local display = moex_asts_orderlistincremental_simba_v1_2.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Md Update Action
+
 moex_asts_orderlistincremental_simba_v1_2.md_update_action = {}
 
 -- Size: Md Update Action
@@ -501,12 +535,14 @@ moex_asts_orderlistincremental_simba_v1_2.md_update_action.dissect = function(bu
   local value = moex_asts_orderlistincremental_simba_v1_2.md_update_action.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.md_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_update_action, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Bid Px
+-- ***********************************************************************
+-- Mkt Bid Px: Best bid price
+
 moex_asts_orderlistincremental_simba_v1_2.mkt_bid_px = {}
 
 -- Size: Mkt Bid Px
@@ -543,12 +579,14 @@ moex_asts_orderlistincremental_simba_v1_2.mkt_bid_px.dissect = function(buffer, 
   local value = moex_asts_orderlistincremental_simba_v1_2.mkt_bid_px.translate(raw)
   local display = moex_asts_orderlistincremental_simba_v1_2.mkt_bid_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_bid_px, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_bid_px, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Bid Size
+-- ***********************************************************************
+-- Mkt Bid Size: Total qty in best bid
+
 moex_asts_orderlistincremental_simba_v1_2.mkt_bid_size = {}
 
 -- Size: Mkt Bid Size
@@ -574,12 +612,14 @@ moex_asts_orderlistincremental_simba_v1_2.mkt_bid_size.dissect = function(buffer
   local value = moex_asts_orderlistincremental_simba_v1_2.mkt_bid_size.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.mkt_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_bid_size, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Offer Px
+-- ***********************************************************************
+-- Mkt Offer Px: Best offer price
+
 moex_asts_orderlistincremental_simba_v1_2.mkt_offer_px = {}
 
 -- Size: Mkt Offer Px
@@ -616,12 +656,14 @@ moex_asts_orderlistincremental_simba_v1_2.mkt_offer_px.dissect = function(buffer
   local value = moex_asts_orderlistincremental_simba_v1_2.mkt_offer_px.translate(raw)
   local display = moex_asts_orderlistincremental_simba_v1_2.mkt_offer_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_offer_px, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_offer_px, range, value, display)
 
   return offset + length, value
 end
 
--- Mkt Offer Size
+-- ***********************************************************************
+-- Mkt Offer Size: Total qty in best offer
+
 moex_asts_orderlistincremental_simba_v1_2.mkt_offer_size = {}
 
 -- Size: Mkt Offer Size
@@ -647,12 +689,14 @@ moex_asts_orderlistincremental_simba_v1_2.mkt_offer_size.dissect = function(buff
   local value = moex_asts_orderlistincremental_simba_v1_2.mkt_offer_size.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.mkt_offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_offer_size, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.mkt_offer_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Seq Num
+
 moex_asts_orderlistincremental_simba_v1_2.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -673,12 +717,14 @@ moex_asts_orderlistincremental_simba_v1_2.msg_seq_num.dissect = function(buffer,
   local value = moex_asts_orderlistincremental_simba_v1_2.msg_seq_num.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Msg Size
+
 moex_asts_orderlistincremental_simba_v1_2.msg_size = {}
 
 -- Size: Msg Size
@@ -699,12 +745,14 @@ moex_asts_orderlistincremental_simba_v1_2.msg_size.dissect = function(buffer, of
   local value = moex_asts_orderlistincremental_simba_v1_2.msg_size.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_size, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 moex_asts_orderlistincremental_simba_v1_2.num_in_group = {}
 
 -- Size: Num In Group
@@ -725,12 +773,14 @@ moex_asts_orderlistincremental_simba_v1_2.num_in_group.dissect = function(buffer
   local value = moex_asts_orderlistincremental_simba_v1_2.num_in_group.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Rpt Seq Optional
+-- ***********************************************************************
+-- Rpt Seq Optional: RptSeq
+
 moex_asts_orderlistincremental_simba_v1_2.rpt_seq_optional = {}
 
 -- Size: Rpt Seq Optional
@@ -756,12 +806,14 @@ moex_asts_orderlistincremental_simba_v1_2.rpt_seq_optional.dissect = function(bu
   local value = moex_asts_orderlistincremental_simba_v1_2.rpt_seq_optional.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.rpt_seq_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.rpt_seq_optional, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.rpt_seq_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Message schema identifier
+
 moex_asts_orderlistincremental_simba_v1_2.schema_id = {}
 
 -- Size: Schema Id
@@ -786,12 +838,14 @@ moex_asts_orderlistincremental_simba_v1_2.schema_id.dissect = function(buffer, o
   local value = moex_asts_orderlistincremental_simba_v1_2.schema_id.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.schema_id, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sending Time
+
 moex_asts_orderlistincremental_simba_v1_2.sending_time = {}
 
 -- Size: Sending Time
@@ -812,19 +866,21 @@ moex_asts_orderlistincremental_simba_v1_2.sending_time.dissect = function(buffer
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol
+
 moex_asts_orderlistincremental_simba_v1_2.symbol = {}
 
 -- Size: Symbol
@@ -852,12 +908,14 @@ moex_asts_orderlistincremental_simba_v1_2.symbol.dissect = function(buffer, offs
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Message template identifier
+
 moex_asts_orderlistincremental_simba_v1_2.template_id = {}
 
 -- Size: Template Id
@@ -896,12 +954,14 @@ moex_asts_orderlistincremental_simba_v1_2.template_id.dissect = function(buffer,
   local value = moex_asts_orderlistincremental_simba_v1_2.template_id.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.template_id, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Id
+
 moex_asts_orderlistincremental_simba_v1_2.trade_id = {}
 
 -- Size: Trade Id
@@ -927,12 +987,14 @@ moex_asts_orderlistincremental_simba_v1_2.trade_id.dissect = function(buffer, of
   local value = moex_asts_orderlistincremental_simba_v1_2.trade_id.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.trade_id, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 moex_asts_orderlistincremental_simba_v1_2.transact_time = {}
 
 -- Size: Transact Time
@@ -953,19 +1015,21 @@ moex_asts_orderlistincremental_simba_v1_2.transact_time.dissect = function(buffe
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Message schema version
+
 moex_asts_orderlistincremental_simba_v1_2.version = {}
 
 -- Size: Version
@@ -990,7 +1054,7 @@ moex_asts_orderlistincremental_simba_v1_2.version.dissect = function(buffer, off
   local value = moex_asts_orderlistincremental_simba_v1_2.version.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.version, range, value, display)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1000,7 +1064,9 @@ end
 -- Dissect Moex Asts OrderListIncremental Simba 1.2
 -----------------------------------------------------------------------
 
--- Md Flags
+-- ***********************************************************************
+-- Md Flags: MDFlagSet bit set
+
 moex_asts_orderlistincremental_simba_v1_2.md_flags = {}
 
 -- Size: Md Flags
@@ -1053,31 +1119,31 @@ end
 moex_asts_orderlistincremental_simba_v1_2.md_flags.bits = function(range, value, packet, parent)
 
   -- Order: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.order, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.order, range, value)
 
   -- Quote: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.quote, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.quote, range, value)
 
   -- Market In Auction: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_in_auction, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_in_auction, range, value)
 
   -- Md Last Fragment: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_last_fragment, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_last_fragment, range, value)
 
   -- Negotiated: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.negotiated, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.negotiated, range, value)
 
   -- Confirmed: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.confirmed, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.confirmed, range, value)
 
   -- Dark Pool: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.dark_pool, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.dark_pool, range, value)
 
   -- Auction Result: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.auction_result, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.auction_result, range, value)
 
   -- Reserved 9 To 32: 24 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.reserved_9_to_32, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.reserved_9_to_32, range, value)
 end
 
 -- Dissect: Md Flags
@@ -1086,7 +1152,7 @@ moex_asts_orderlistincremental_simba_v1_2.md_flags.dissect = function(buffer, of
   local range = buffer(offset, size)
   local value = moex_asts_orderlistincremental_simba_v1_2.md_flags.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.md_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_flags, range, display)
 
   if show.structs then
     moex_asts_orderlistincremental_simba_v1_2.md_flags.bits(range, value, packet, element)
@@ -1095,7 +1161,9 @@ moex_asts_orderlistincremental_simba_v1_2.md_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Trade Message
+
 moex_asts_orderlistincremental_simba_v1_2.trade_message = {}
 
 -- Size: Trade Message
@@ -1149,12 +1217,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.trade_message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1163,7 +1231,9 @@ moex_asts_orderlistincremental_simba_v1_2.trade_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Order Execution Message
+
 moex_asts_orderlistincremental_simba_v1_2.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -1233,12 +1303,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.order_execution_message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1247,7 +1317,9 @@ moex_asts_orderlistincremental_simba_v1_2.order_execution_message.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Order Update Message
+
 moex_asts_orderlistincremental_simba_v1_2.order_update_message = {}
 
 -- Size: Order Update Message
@@ -1305,12 +1377,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.order_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.order_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.order_update_message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.order_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.order_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1319,7 +1391,9 @@ moex_asts_orderlistincremental_simba_v1_2.order_update_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Empty Book Message
+
 moex_asts_orderlistincremental_simba_v1_2.empty_book_message = {}
 
 -- Display: Empty Book Message
@@ -1336,7 +1410,9 @@ moex_asts_orderlistincremental_simba_v1_2.empty_book_message.dissect = function(
   return offset
 end
 
--- Best Prices Message No M D Entries Group
+-- ***********************************************************************
+-- Best Prices Message No M D Entries Group: NoMDEntries
+
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_group = {}
 
 -- Size: Best Prices Message No M D Entries Group
@@ -1359,8 +1435,8 @@ moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_gro
 
   -- Implicit Best Prices Message No M D Entries Group Index
   if best_prices_message_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_group_index, best_prices_message_no_m_d_entries_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_group_index, best_prices_message_no_m_d_entries_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Mkt Bid Px: Decimal9NULL
@@ -1388,12 +1464,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, best_prices_message_no_m_d_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_group, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_group.fields(buffer, offset, packet, parent, best_prices_message_no_m_d_entries_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1402,7 +1478,9 @@ moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_gro
   end
 end
 
+-- ***********************************************************************
 -- Group Size
+
 moex_asts_orderlistincremental_simba_v1_2.group_size = {}
 
 -- Size: Group Size
@@ -1432,12 +1510,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.group_size, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1446,7 +1524,9 @@ moex_asts_orderlistincremental_simba_v1_2.group_size.dissect = function(buffer, 
   end
 end
 
--- Best Prices Message No M D Entries Groups
+-- ***********************************************************************
+-- Best Prices Message No M D Entries Groups: NoMDEntries Block
+
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_groups = {}
 
 -- Calculate size of: Best Prices Message No M D Entries Groups
@@ -1489,12 +1569,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message_no_m_d_entries_groups, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1503,7 +1583,9 @@ moex_asts_orderlistincremental_simba_v1_2.best_prices_message_no_m_d_entries_gro
   end
 end
 
+-- ***********************************************************************
 -- Best Prices Message
+
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message = {}
 
 -- Calculate size of: Best Prices Message
@@ -1534,12 +1616,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.best_prices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.best_prices_message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.best_prices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.best_prices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1548,7 +1630,9 @@ moex_asts_orderlistincremental_simba_v1_2.best_prices_message.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 moex_asts_orderlistincremental_simba_v1_2.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -1565,7 +1649,9 @@ moex_asts_orderlistincremental_simba_v1_2.heartbeat_message.dissect = function(b
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 moex_asts_orderlistincremental_simba_v1_2.payload = {}
 
 -- Dispatch: Payload
@@ -1588,7 +1674,9 @@ moex_asts_orderlistincremental_simba_v1_2.payload.dissect = function(buffer, off
   return offset
 end
 
--- Sbe Header
+-- ***********************************************************************
+-- Sbe Header: Root block length, message template id, message schema id and schema version
+
 moex_asts_orderlistincremental_simba_v1_2.sbe_header = {}
 
 -- Size: Sbe Header
@@ -1626,12 +1714,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.sbe_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.sbe_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.sbe_header, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.sbe_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.sbe_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1640,7 +1728,9 @@ moex_asts_orderlistincremental_simba_v1_2.sbe_header.dissect = function(buffer, 
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Moex Asts Simba Market Data Message
+
 moex_asts_orderlistincremental_simba_v1_2.message = {}
 
 -- Calculate size of: Message
@@ -1682,12 +1772,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.message.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1696,7 +1786,9 @@ moex_asts_orderlistincremental_simba_v1_2.message.dissect = function(buffer, off
   end
 end
 
--- Incremental Packet Header
+-- ***********************************************************************
+-- Incremental Packet Header: MarketDataDummyMessage
+
 moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header = {}
 
 -- Size: Incremental Packet Header
@@ -1726,12 +1818,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1740,7 +1832,9 @@ moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.dissect = fu
   end
 end
 
--- Msg Flags
+-- ***********************************************************************
+-- Msg Flags: MsgFlagsSet bit set
+
 moex_asts_orderlistincremental_simba_v1_2.msg_flags = {}
 
 -- Size: Msg Flags
@@ -1777,19 +1871,19 @@ end
 moex_asts_orderlistincremental_simba_v1_2.msg_flags.bits = function(range, value, packet, parent)
 
   -- Last Fragment: 1 Bit Enum with 2 values
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_fragment, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_fragment, range, value)
 
   -- Start Of Snapshot: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.start_of_snapshot, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.start_of_snapshot, range, value)
 
   -- End Of Snapshot: 1 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.end_of_snapshot, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.end_of_snapshot, range, value)
 
   -- Incremental Packet: 1 Bit Enum with 2 values
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet, range, value)
 
   -- Reserved 5 To 16: 12 Bit
-  parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.reserved_5_to_16, range, value)
+  tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.reserved_5_to_16, range, value)
 end
 
 -- Dissect: Msg Flags
@@ -1798,7 +1892,7 @@ moex_asts_orderlistincremental_simba_v1_2.msg_flags.dissect = function(buffer, o
   local range = buffer(offset, size)
   local value = moex_asts_orderlistincremental_simba_v1_2.msg_flags.parse(range)
   local display = moex_asts_orderlistincremental_simba_v1_2.msg_flags.display(range, value, packet, parent)
-  local element = parent:add_le(omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_flags, range, display)
+  local element = tree.add_le(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.msg_flags, range, display)
 
   if show.structs then
     moex_asts_orderlistincremental_simba_v1_2.msg_flags.bits(range, value, packet, element)
@@ -1807,7 +1901,9 @@ moex_asts_orderlistincremental_simba_v1_2.msg_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- Market Data Packet Header
+-- ***********************************************************************
+-- Market Data Packet Header: MarketDataDummyMessage
+
 moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header = {}
 
 -- Size: Market Data Packet Header
@@ -1845,12 +1941,12 @@ end
 moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_data_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1859,7 +1955,9 @@ moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.dissect = fu
   end
 end
 
--- Udp Packet
+-- ***********************************************************************
+-- Udp Packet: Moex Asts Simba Incremental Packet
+
 moex_asts_orderlistincremental_simba_v1_2.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -1911,7 +2009,7 @@ function omi_moex_asts_orderlistincremental_simba_v1_2.dissector(buffer, packet,
   packet.cols.protocol = omi_moex_asts_orderlistincremental_simba_v1_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_moex_asts_orderlistincremental_simba_v1_2, buffer(), omi_moex_asts_orderlistincremental_simba_v1_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2, buffer(), omi_moex_asts_orderlistincremental_simba_v1_2.description, "("..buffer:len().." Bytes)")
   return moex_asts_orderlistincremental_simba_v1_2.udp_packet.dissect(buffer, packet, protocol)
 end
 

@@ -261,6 +261,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -353,7 +367,10 @@ end
 -- Nasdaq MrxOptions Cti Itch 3.0 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_mrxoptions_cti_itch_v3_0.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -373,25 +390,27 @@ nasdaq_mrxoptions_cti_itch_v3_0.accepted_sequence_number.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_mrxoptions_cti_itch_v3_0.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_mrxoptions_cti_itch_v3_0.accepted_session = {}
 
 -- Size: Accepted Session
@@ -409,12 +428,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.accepted_session.dissect = function(buffer, offs
   local value = trim_left_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Account
+-- ***********************************************************************
+-- Account: Account as specified in the order (FIX tag 1 Account)
+
 nasdaq_mrxoptions_cti_itch_v3_0.account = {}
 
 -- Size: Account
@@ -432,12 +453,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.account.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.account, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Action
+-- ***********************************************************************
+-- Action: State of the strategy: A = Add, D = Delete
+
 nasdaq_mrxoptions_cti_itch_v3_0.action = {}
 
 -- Size: Action
@@ -463,12 +486,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.action.dissect = function(buffer, offset, packet
   local value = nasdaq_mrxoptions_cti_itch_v3_0.action.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.action, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Id
+-- ***********************************************************************
+-- Auction Id: Auction id for trades resulting from an auction (e.g. Complex Order Live Auction
+-- (Exposure/COLA), PIXL/PRISM/PIM Auction) or 0 if none
+
 nasdaq_mrxoptions_cti_itch_v3_0.auction_id = {}
 
 -- Size: Auction Id
@@ -489,12 +515,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.auction_id.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.auction_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.auction_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.auction_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.auction_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Auction Type for trades resulting from an auction. Blank for Manual Trades.
+
 nasdaq_mrxoptions_cti_itch_v3_0.auction_type = {}
 
 -- Size: Auction Type
@@ -546,12 +574,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.auction_type.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.auction_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Broker
+-- ***********************************************************************
+-- Broker: Same side: Floor broker number/Executing Broker
+
 nasdaq_mrxoptions_cti_itch_v3_0.broker = {}
 
 -- Size: Broker
@@ -569,12 +599,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.broker.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.broker, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.broker, range, value, display)
 
   return offset + length, value
 end
 
--- Capacity
+-- ***********************************************************************
+-- Capacity: Same side capacity
+
 nasdaq_mrxoptions_cti_itch_v3_0.capacity = {}
 
 -- Size: Capacity
@@ -620,12 +652,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.capacity.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.capacity.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -654,12 +688,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.client_packet_type.dissect = function(buffer, of
   local value = nasdaq_mrxoptions_cti_itch_v3_0.client_packet_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Only
+-- ***********************************************************************
+-- Closing Only: Y = Option is Closing Position Only (only MM origin orders can have open position
+-- in the series), N = Option is not Closing Position Only
+
 nasdaq_mrxoptions_cti_itch_v3_0.closing_only = {}
 
 -- Size: Closing Only
@@ -685,12 +722,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.closing_only.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.closing_only.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.closing_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.closing_only, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.closing_only, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Broker
+-- ***********************************************************************
+-- Contra Broker: Contra side: Floor broker number
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_broker = {}
 
 -- Size: Contra Broker
@@ -711,12 +750,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_broker.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_broker.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Capacity
+-- ***********************************************************************
+-- Contra Capacity: Contra side capacity
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_capacity = {}
 
 -- Size: Contra Capacity
@@ -774,12 +815,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_capacity.dissect = function(buffer, offse
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_capacity.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_capacity, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Exchange Clearing Number
+-- ***********************************************************************
+-- Contra Exchange Clearing Number: Contra side: Exchange assigned clearing number
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_clearing_number = {}
 
 -- Size: Contra Exchange Clearing Number
@@ -800,12 +843,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_clearing_number.dissect = functi
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_exchange_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_exchange_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Exchange House
+-- ***********************************************************************
+-- Contra Exchange House: Contra side: Exchange assigned house number
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_house = {}
 
 -- Size: Contra Exchange House
@@ -826,12 +871,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_house.dissect = function(buffer,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_house.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_exchange_house.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_exchange_house, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_exchange_house, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Give Up Occ Clearing Number
+-- ***********************************************************************
+-- Contra Give Up Occ Clearing Number: Contra side: OCC clearing number of the giving-up firm if OCC
+-- clearing number above is CMTA, otherwise 0
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_give_up_occ_clearing_number = {}
 
 -- Size: Contra Give Up Occ Clearing Number
@@ -852,12 +900,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_give_up_occ_clearing_number.dissect = fun
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_give_up_occ_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_give_up_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_give_up_occ_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_give_up_occ_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Mpid
+-- ***********************************************************************
+-- Contra Mpid: Contra side: NASDAQ assigned MPID for a stock leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_mpid = {}
 
 -- Size: Contra Mpid
@@ -875,12 +925,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_mpid.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Nscc
+-- ***********************************************************************
+-- Contra Nscc: Contra side: NSCC clearing number for a stock leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_nscc = {}
 
 -- Size: Contra Nscc
@@ -901,12 +953,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_nscc.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_nscc.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_nscc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_nscc, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_nscc, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Occ Clearing Number
+-- ***********************************************************************
+-- Contra Occ Clearing Number: Contra side: OCC clearing number or CMTA provided by firm
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_occ_clearing_number = {}
 
 -- Size: Contra Occ Clearing Number
@@ -927,12 +981,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_occ_clearing_number.dissect = function(bu
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_occ_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_occ_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_occ_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Contra Second Broker
+-- ***********************************************************************
+-- Contra Second Broker: Contra side: 2nd floor broker number
+
 nasdaq_mrxoptions_cti_itch_v3_0.contra_second_broker = {}
 
 -- Size: Contra Second Broker
@@ -953,12 +1009,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.contra_second_broker.dissect = function(buffer, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contra_second_broker.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contra_second_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_second_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contra_second_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Underlying Deliverable size
+
 nasdaq_mrxoptions_cti_itch_v3_0.contract_size = {}
 
 -- Size: Contract Size
@@ -979,12 +1037,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.contract_size.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.contract_size.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contract_size, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number. 0 for new trades. Used to identify version of the
+-- trade being corrected.
+
 nasdaq_mrxoptions_cti_itch_v3_0.correction_number = {}
 
 -- Size: Correction Number
@@ -1005,12 +1066,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.correction_number.dissect = function(buffer, off
   local value = nasdaq_mrxoptions_cti_itch_v3_0.correction_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.correction_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Trade Group Id. Ties together all clearing trades of a given atomic transaction in the
+-- matching engine. 0 if cross id is not available.
+
 nasdaq_mrxoptions_cti_itch_v3_0.cross_id = {}
 
 -- Size: Cross Id
@@ -1031,12 +1095,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.cross_id.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.cross_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Current trading state for the option on the exchange: H = Halt in effect,
+-- T = Trading resumed
+
 nasdaq_mrxoptions_cti_itch_v3_0.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -1062,12 +1129,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.current_trading_state.dissect = function(buffer,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.current_trading_state.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Strategy Leg
+-- ***********************************************************************
+-- Customer Strategy Leg: Leg reference id of a complex order as sent by the customer or spaces
+
 nasdaq_mrxoptions_cti_itch_v3_0.customer_strategy_leg = {}
 
 -- Size: Customer Strategy Leg
@@ -1095,12 +1164,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.customer_strategy_leg.dissect = function(buffer,
     display = "Customer Strategy Leg: No Value"
   end
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.customer_strategy_leg, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.customer_strategy_leg, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_mrxoptions_cti_itch_v3_0.debug_text = {}
 
 -- Display: Debug Text
@@ -1114,12 +1185,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.debug_text.dissect = function(buffer, offset, pa
   local value = range:string()
   local display = nasdaq_mrxoptions_cti_itch_v3_0.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes
+
 nasdaq_mrxoptions_cti_itch_v3_0.event_code = {}
 
 -- Size: Event Code
@@ -1152,12 +1225,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.event_code.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.event_code.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Clearing Number
+-- ***********************************************************************
+-- Exchange Clearing Number: Same side: Exchange assigned clearing number
+
 nasdaq_mrxoptions_cti_itch_v3_0.exchange_clearing_number = {}
 
 -- Size: Exchange Clearing Number
@@ -1178,12 +1253,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.exchange_clearing_number.dissect = function(buff
   local value = nasdaq_mrxoptions_cti_itch_v3_0.exchange_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.exchange_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange House
+-- ***********************************************************************
+-- Exchange House: Same side: Exchange assigned house number
+
 nasdaq_mrxoptions_cti_itch_v3_0.exchange_house = {}
 
 -- Size: Exchange House
@@ -1204,12 +1281,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.exchange_house.dissect = function(buffer, offset
   local value = nasdaq_mrxoptions_cti_itch_v3_0.exchange_house.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.exchange_house.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_house, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_house, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Suffix
+-- ***********************************************************************
+-- Exchange Suffix: Same side: Exchange assigned house suffix for market makers (badge suffix)
+
 nasdaq_mrxoptions_cti_itch_v3_0.exchange_suffix = {}
 
 -- Size: Exchange Suffix
@@ -1230,12 +1309,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.exchange_suffix.dissect = function(buffer, offse
   local value = nasdaq_mrxoptions_cti_itch_v3_0.exchange_suffix.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.exchange_suffix.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_suffix, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.exchange_suffix, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Executing Broker
+
 nasdaq_mrxoptions_cti_itch_v3_0.executing_broker = {}
 
 -- Size: Executing Broker
@@ -1253,12 +1334,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.executing_broker.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.executing_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.executing_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.executing_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Market
+-- ***********************************************************************
+-- Execution Market: Away execution market id for options, space for stock legs on PHLX/ISE/MRX and
+-- for trades that are not away. The document types this field Integer; its values are characters.
+
 nasdaq_mrxoptions_cti_itch_v3_0.execution_market = {}
 
 -- Size: Execution Market
@@ -1343,12 +1427,16 @@ nasdaq_mrxoptions_cti_itch_v3_0.execution_market.dissect = function(buffer, offs
   local value = nasdaq_mrxoptions_cti_itch_v3_0.execution_market.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.execution_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.execution_market, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.execution_market, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Type
+-- ***********************************************************************
+-- Execution Type: A = automatic, M = manual. A trade is automatic when it is assigned by the
+-- electronic matching engine; order bookings and QCCs originating from the Phlx floor are marked
+-- automatic.
+
 nasdaq_mrxoptions_cti_itch_v3_0.execution_type = {}
 
 -- Size: Execution Type
@@ -1374,12 +1462,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.execution_type.dissect = function(buffer, offset
   local value = nasdaq_mrxoptions_cti_itch_v3_0.execution_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.execution_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.execution_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.execution_type, range, value, display)
 
   return offset + length, value
 end
 
--- Firm
+-- ***********************************************************************
+-- Firm: Firm Identifier for the order or Quote
+
 nasdaq_mrxoptions_cti_itch_v3_0.firm = {}
 
 -- Size: Firm
@@ -1397,12 +1487,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.firm.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.firm, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.firm, range, value, display)
 
   return offset + length, value
 end
 
--- Give Up Occ Clearing Number
+-- ***********************************************************************
+-- Give Up Occ Clearing Number: Same side: OCC clearing number of the giving-up firm if OCC clearing
+-- number above is CMTA, otherwise 0
+
 nasdaq_mrxoptions_cti_itch_v3_0.give_up_occ_clearing_number = {}
 
 -- Size: Give Up Occ Clearing Number
@@ -1423,12 +1516,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.give_up_occ_clearing_number.dissect = function(b
   local value = nasdaq_mrxoptions_cti_itch_v3_0.give_up_occ_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.give_up_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.give_up_occ_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.give_up_occ_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Option Id
+-- ***********************************************************************
+-- Leg Option Id: Option id for this leg (matches with id in the options directory message). Zero
+-- for stock leg.
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_option_id = {}
 
 -- Size: Leg Option Id
@@ -1449,12 +1545,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_option_id.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_option_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Option Kind
+-- ***********************************************************************
+-- Leg Option Kind: C = Call, P = Put, space = Stock leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_option_kind = {}
 
 -- Size: Leg Option Kind
@@ -1485,12 +1583,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_option_kind.dissect = function(buffer, offse
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_option_kind.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_option_kind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_option_kind, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_option_kind, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Strategy leg ratio
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1511,12 +1611,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_ratio.dissect = function(buffer, offset, pac
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_ratio.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Security Symbol
+-- ***********************************************************************
+-- Leg Security Symbol: Option root symbol. Blank for a stock leg (use underlying symbol instead).
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_security_symbol = {}
 
 -- Size: Leg Security Symbol
@@ -1534,12 +1636,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_security_symbol.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: B = Leg is on buy side, S = Leg is on sell side
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_side = {}
 
 -- Size: Leg Side
@@ -1565,12 +1669,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_side.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_side.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_side, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Strike Price
+-- ***********************************************************************
+-- Leg Strike Price: Strike price of the option: fixed point with 4 decimal digits. Zero for stock
+-- leg.
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_strike_price = {}
 
 -- Size: Leg Strike Price
@@ -1597,12 +1704,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_strike_price.dissect = function(buffer, offs
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_strike_price.translate(raw)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity
+-- ***********************************************************************
+-- Liquidity: See Liquidity Codes
+
 nasdaq_mrxoptions_cti_itch_v3_0.liquidity = {}
 
 -- Size: Liquidity
@@ -1695,12 +1804,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.liquidity.dissect = function(buffer, offset, pac
   local value = nasdaq_mrxoptions_cti_itch_v3_0.liquidity.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.liquidity, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Execution Id of the trade
+
 nasdaq_mrxoptions_cti_itch_v3_0.match_id = {}
 
 -- Size: Match Id
@@ -1721,12 +1832,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.match_id.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.match_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Same side: MPID for the Stock Leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.mpid = {}
 
 -- Size: Mpid
@@ -1744,12 +1857,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.mpid.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: Minimum Price Variation for this option: E = penny Everywhere, S = Scaled, P = penny Pilot
+
 nasdaq_mrxoptions_cti_itch_v3_0.mpv = {}
 
 -- Size: Mpv
@@ -1776,12 +1891,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.mpv.dissect = function(buffer, offset, packet, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.mpv.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Multi Account
+-- ***********************************************************************
+-- Multi Account: Same side: Sub or multi account. Stores the Market Maker badge (house + suffix)
+-- for On-Floor Market Maker orders with CMTA.
+
 nasdaq_mrxoptions_cti_itch_v3_0.multi_account = {}
 
 -- Size: Multi Account
@@ -1799,12 +1917,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.multi_account.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.multi_account.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.multi_account, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.multi_account, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of timestamp (0 to 999999999)
+
 nasdaq_mrxoptions_cti_itch_v3_0.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1825,12 +1945,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.nanoseconds.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.nanoseconds.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Nscc
+-- ***********************************************************************
+-- Nscc: Same side: NSCC clearing number for a stock leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.nscc = {}
 
 -- Size: Nscc
@@ -1851,12 +1973,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.nscc.dissect = function(buffer, offset, packet, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.nscc.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.nscc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.nscc, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.nscc, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs in the strategy
+
 nasdaq_mrxoptions_cti_itch_v3_0.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1877,12 +2001,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.number_of_legs.dissect = function(buffer, offset
   local value = nasdaq_mrxoptions_cti_itch_v3_0.number_of_legs.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Occ Clearing Number
+-- ***********************************************************************
+-- Occ Clearing Number: Same side: OCC clearing number or CMTA provided by firm
+
 nasdaq_mrxoptions_cti_itch_v3_0.occ_clearing_number = {}
 
 -- Size: Occ Clearing Number
@@ -1903,12 +2029,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.occ_clearing_number.dissect = function(buffer, o
   local value = nasdaq_mrxoptions_cti_itch_v3_0.occ_clearing_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.occ_clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.occ_clearing_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.occ_clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Open Close Indicator
+-- ***********************************************************************
+-- Open Close Indicator: Open/Close indicator from FIX/OTTO orders. Space for stock leg.
+
 nasdaq_mrxoptions_cti_itch_v3_0.open_close_indicator = {}
 
 -- Size: Open Close Indicator
@@ -1929,12 +2057,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.open_close_indicator.dissect = function(buffer, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.open_close_indicator.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.open_close_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.open_close_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.open_close_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Option Closing Type
+-- ***********************************************************************
+-- Option Closing Type: N = Normal hours, L = Late hours, W = WCO Early Closing at 12:00 Noon (PHLX
+-- only), E = Extended Close (ETH edition)
+
 nasdaq_mrxoptions_cti_itch_v3_0.option_closing_type = {}
 
 -- Size: Option Closing Type
@@ -1961,12 +2092,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.option_closing_type.dissect = function(buffer, o
   local value = nasdaq_mrxoptions_cti_itch_v3_0.option_closing_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.option_closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_closing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Option Id
+-- ***********************************************************************
+-- Option Id: Option id assigned by exchange daily
+
 nasdaq_mrxoptions_cti_itch_v3_0.option_id = {}
 
 -- Size: Option Id
@@ -1987,12 +2120,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.option_id.dissect = function(buffer, offset, pac
   local value = nasdaq_mrxoptions_cti_itch_v3_0.option_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Option Kind
+-- ***********************************************************************
+-- Option Kind: C = Call, P = Put
+
 nasdaq_mrxoptions_cti_itch_v3_0.option_kind = {}
 
 -- Size: Option Kind
@@ -2023,12 +2158,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.option_kind.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.option_kind.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.option_kind.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_kind, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.option_kind, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Right padded FIX/OTTO order id or spaces. Populated with CLOrderID. Not populated when
+-- the origin source is FBMS FIX.
+
 nasdaq_mrxoptions_cti_itch_v3_0.order_id = {}
 
 -- Size: Order Id
@@ -2056,12 +2194,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_id.dissect = function(buffer, offset, pack
     display = "Order Id: No Value"
   end
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price
+-- ***********************************************************************
+-- Order Price: Price of the order/quote/sweep: fixed point with 4 decimal digits. 0 for MKT Orders
+-- (indicated by the MKT bit in Order Indicators) and for manual trades.
+
 nasdaq_mrxoptions_cti_itch_v3_0.order_price = {}
 
 -- Size: Order Price
@@ -2088,12 +2229,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_price.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.order_price.translate(raw)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.order_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_price, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Size
+-- ***********************************************************************
+-- Order Size: Size of the order/quote/sweep or 0 for manual trades
+
 nasdaq_mrxoptions_cti_itch_v3_0.order_size = {}
 
 -- Size: Order Size
@@ -2114,12 +2257,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_size.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.order_size.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.order_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_size, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_size, range, value, display)
 
   return offset + length, value
 end
 
--- Origin Market
+-- ***********************************************************************
+-- Origin Market: Originating market of the order for market makers (FIX tag 207 Security Exchange);
+-- space when the capacity of this side of the trade is not O
+
 nasdaq_mrxoptions_cti_itch_v3_0.origin_market = {}
 
 -- Size: Origin Market
@@ -2198,12 +2344,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.origin_market.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.origin_market.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.origin_market.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.origin_market, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.origin_market, range, value, display)
 
   return offset + length, value
 end
 
--- Origin Type
+-- ***********************************************************************
+-- Origin Type: Origin of this side of the trade
+
 nasdaq_mrxoptions_cti_itch_v3_0.origin_type = {}
 
 -- Size: Origin Type
@@ -2336,12 +2484,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.origin_type.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.origin_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.origin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.origin_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.origin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_mrxoptions_cti_itch_v3_0.packet_length = {}
 
 -- Size: Packet Length
@@ -2362,12 +2512,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.packet_length.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.packet_length.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_mrxoptions_cti_itch_v3_0.password = {}
 
 -- Size: Password
@@ -2385,12 +2537,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.password.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Principal Agent
+-- ***********************************************************************
+-- Principal Agent: Capacity for a stock leg: A = Agency Order, P = Principle, R = Riskless
+-- Principle, space = Not a stock leg
+
 nasdaq_mrxoptions_cti_itch_v3_0.principal_agent = {}
 
 -- Size: Principal Agent
@@ -2424,12 +2579,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.principal_agent.dissect = function(buffer, offse
   local value = nasdaq_mrxoptions_cti_itch_v3_0.principal_agent.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.principal_agent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.principal_agent, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.principal_agent, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Quote id for quotes with ids (from SQF feed v6 and higher). Right padded 1 for quotes
+-- without ids, spaces if this side of the trade is not a quote. Binary.
+
 nasdaq_mrxoptions_cti_itch_v3_0.quote_id = {}
 
 -- Size: Quote Id
@@ -2450,12 +2608,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.quote_id.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.quote_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.quote_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Correction Number
+-- ***********************************************************************
+-- Ref Correction Number: For corrected trades, correction number of prior trade. 0 if never
+-- corrected.
+
 nasdaq_mrxoptions_cti_itch_v3_0.ref_correction_number = {}
 
 -- Size: Ref Correction Number
@@ -2476,12 +2637,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.ref_correction_number.dissect = function(buffer,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.ref_correction_number.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.ref_correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_correction_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Match Id
+-- ***********************************************************************
+-- Ref Match Id: For corrected trades, Execution Id of the prior trade
+
 nasdaq_mrxoptions_cti_itch_v3_0.ref_match_id = {}
 
 -- Size: Ref Match Id
@@ -2502,12 +2665,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.ref_match_id.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.ref_match_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.ref_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_match_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Trade Id
+-- ***********************************************************************
+-- Ref Trade Id: For corrected trades, trade id of prior trade. 0 if never corrected.
+
 nasdaq_mrxoptions_cti_itch_v3_0.ref_trade_id = {}
 
 -- Size: Ref Trade Id
@@ -2528,12 +2693,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.ref_trade_id.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.ref_trade_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.ref_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_trade_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ref_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_mrxoptions_cti_itch_v3_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -2559,12 +2726,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.reject_reason_code.dissect = function(buffer, of
   local value = nasdaq_mrxoptions_cti_itch_v3_0.reject_reason_code.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_mrxoptions_cti_itch_v3_0.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -2584,25 +2754,28 @@ nasdaq_mrxoptions_cti_itch_v3_0.requested_sequence_number.dissect = function(buf
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_mrxoptions_cti_itch_v3_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_mrxoptions_cti_itch_v3_0.requested_session = {}
 
 -- Size: Requested Session
@@ -2620,12 +2793,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.requested_session.dissect = function(buffer, off
   local value = trim_left_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 nasdaq_mrxoptions_cti_itch_v3_0.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -2646,12 +2821,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.reserved_16.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use
+
 nasdaq_mrxoptions_cti_itch_v3_0.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2672,12 +2849,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.reserved_4.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.reserved_4.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 6
+-- ***********************************************************************
+-- Reserved 6: Reserved for future extension
+
 nasdaq_mrxoptions_cti_itch_v3_0.reserved_6 = {}
 
 -- Size: Reserved 6
@@ -2698,12 +2877,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.reserved_6.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.reserved_6.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.reserved_6.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_6, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_6, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 nasdaq_mrxoptions_cti_itch_v3_0.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2724,12 +2905,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.reserved_8.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Broker
+-- ***********************************************************************
+-- Second Broker: Same side: 2nd floor broker number
+
 nasdaq_mrxoptions_cti_itch_v3_0.second_broker = {}
 
 -- Size: Second Broker
@@ -2750,12 +2933,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.second_broker.dissect = function(buffer, offset,
   local value = nasdaq_mrxoptions_cti_itch_v3_0.second_broker.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.second_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.second_broker, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.second_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use
+
 nasdaq_mrxoptions_cti_itch_v3_0.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -2776,12 +2961,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.second_reserved_8.dissect = function(buffer, off
   local value = nasdaq_mrxoptions_cti_itch_v3_0.second_reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)
+
 nasdaq_mrxoptions_cti_itch_v3_0.seconds = {}
 
 -- Size: Seconds
@@ -2802,12 +2989,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.seconds.dissect = function(buffer, offset, packe
   local value = nasdaq_mrxoptions_cti_itch_v3_0.seconds.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.seconds, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option root symbol
+
 nasdaq_mrxoptions_cti_itch_v3_0.security_symbol = {}
 
 -- Size: Security Symbol
@@ -2835,12 +3024,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.security_symbol.dissect = function(buffer, offse
     display = "Security Symbol: No Value"
   end
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Send Type
+-- ***********************************************************************
+-- Send Type: S = Send (original transmission), P = Possible duplicate (unsolicited retransmission)
+
 nasdaq_mrxoptions_cti_itch_v3_0.send_type = {}
 
 -- Size: Send Type
@@ -2866,12 +3057,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.send_type.dissect = function(buffer, offset, pac
   local value = nasdaq_mrxoptions_cti_itch_v3_0.send_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.send_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.send_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.send_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2902,12 +3095,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message_type.dissect = function(buffer
   local value = nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -2937,12 +3132,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_packet_type.dissect = function(buffer, of
   local value = nasdaq_mrxoptions_cti_itch_v3_0.server_packet_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sell
+-- ***********************************************************************
+-- Short Sell: Short sell for a stock leg: Y = Short Sale, N = Not a Short Sale, E = Short Sale
+-- Exempt, space = Not Applicable (Not a Stock Leg)
+
 nasdaq_mrxoptions_cti_itch_v3_0.short_sell = {}
 
 -- Size: Short Sell
@@ -2976,12 +3174,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.short_sell.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.short_sell.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.short_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.short_sell, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.short_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Side Changed
+-- ***********************************************************************
+-- Side Changed: Y = new trades and corrections that affected this side of the trade, N =
+-- corrections that affected only contra side
+
 nasdaq_mrxoptions_cti_itch_v3_0.side_changed = {}
 
 -- Size: Side Changed
@@ -3007,12 +3208,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.side_changed.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.side_changed.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.side_changed.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.side_changed, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.side_changed, range, value, display)
 
   return offset + length, value
 end
 
--- Sqf Sweep Id
+-- ***********************************************************************
+-- Sqf Sweep Id: Sweep id for order sweeps with ids (from SQF feed v6 and higher). Right padded 1
+-- for sweeps without ids, spaces if this side of the trade is not a sweep. Binary.
+
 nasdaq_mrxoptions_cti_itch_v3_0.sqf_sweep_id = {}
 
 -- Size: Sqf Sweep Id
@@ -3033,12 +3237,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.sqf_sweep_id.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.sqf_sweep_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.sqf_sweep_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sqf_sweep_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sqf_sweep_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Strategy id assigned daily
+
 nasdaq_mrxoptions_cti_itch_v3_0.strategy_id = {}
 
 -- Size: Strategy Id
@@ -3059,12 +3265,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.strategy_id.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.strategy_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Leg
+-- ***********************************************************************
+-- Strategy Leg: Leg reference (leg index starting from 0 in the Complex Order Strategy message) if
+-- either side of the trade involves a complex order or sweep
+
 nasdaq_mrxoptions_cti_itch_v3_0.strategy_leg = {}
 
 -- Size: Strategy Leg
@@ -3085,12 +3294,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.strategy_leg.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.strategy_leg.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.strategy_leg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_leg, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_leg, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price of the option: fixed point with 4 decimal digits
+
 nasdaq_mrxoptions_cti_itch_v3_0.strike_price = {}
 
 -- Size: Strike Price
@@ -3117,12 +3328,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.strike_price.dissect = function(buffer, offset, 
   local value = nasdaq_mrxoptions_cti_itch_v3_0.strike_price.translate(raw)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Supplementary Id
+-- ***********************************************************************
+-- Supplementary Id: Supplementary Id from FIX orders (FIX tag 58 Text)
+
 nasdaq_mrxoptions_cti_itch_v3_0.supplementary_id = {}
 
 -- Size: Supplementary Id
@@ -3140,12 +3353,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.supplementary_id.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.supplementary_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.supplementary_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.supplementary_id, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use
+
 nasdaq_mrxoptions_cti_itch_v3_0.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -3166,12 +3381,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.third_reserved_8.dissect = function(buffer, offs
   local value = nasdaq_mrxoptions_cti_itch_v3_0.third_reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tif
+-- ***********************************************************************
+-- Tif: Time In Force for the order/quote/sweep. FOK orders are returned with TIF = IOC.
+
 nasdaq_mrxoptions_cti_itch_v3_0.tif = {}
 
 -- Size: Tif
@@ -3211,12 +3428,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.tif.dissect = function(buffer, offset, packet, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.tif.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.tif, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.tif, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Y = Tradable, N = Non-Tradable
+
 nasdaq_mrxoptions_cti_itch_v3_0.tradable = {}
 
 -- Size: Tradable
@@ -3242,12 +3461,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.tradable.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.tradable.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trade Contracts
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_contracts = {}
 
 -- Size: Trade Contracts
@@ -3268,12 +3489,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_contracts.dissect = function(buffer, offse
   local value = nasdaq_mrxoptions_cti_itch_v3_0.trade_contracts.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_contracts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_contracts, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_contracts, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Clearing trade Id. Coupled with correction number and trade side uniquely identifies a
+-- clearing trade for a given day.
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_id = {}
 
 -- Size: Trade Id
@@ -3294,12 +3518,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_id.dissect = function(buffer, offset, pack
   local value = nasdaq_mrxoptions_cti_itch_v3_0.trade_id.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_id, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Trade price: long, fixed point with 6 decimal digits
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_price = {}
 
 -- Size: Trade Price
@@ -3326,12 +3552,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_price.dissect = function(buffer, offset, p
   local value = nasdaq_mrxoptions_cti_itch_v3_0.trade_price.translate(raw)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Side
+-- ***********************************************************************
+-- Trade Side: B = Buy, S = Sell
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_side = {}
 
 -- Size: Trade Side
@@ -3357,12 +3585,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_side.dissect = function(buffer, offset, pa
   local value = nasdaq_mrxoptions_cti_itch_v3_0.trade_side.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_side, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_side, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Type
+-- ***********************************************************************
+-- Transaction Type: X = new trade, Y = trade correction, Z = trade cancel (if trade cancel messages
+-- are to be sent using this message)
+
 nasdaq_mrxoptions_cti_itch_v3_0.transaction_type = {}
 
 -- Size: Transaction Type
@@ -3389,12 +3620,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.transaction_type.dissect = function(buffer, offs
   local value = nasdaq_mrxoptions_cti_itch_v3_0.transaction_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.transaction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.transaction_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.transaction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Underlying stock symbol (left justified, space filled). The document types
+-- this field Integer.
+
 nasdaq_mrxoptions_cti_itch_v3_0.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -3412,12 +3646,15 @@ nasdaq_mrxoptions_cti_itch_v3_0.underlying_symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -3431,12 +3668,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message.dissect = function(buffer, o
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -3457,12 +3696,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message_type.dissect = function(buff
   local value = nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message_type.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_mrxoptions_cti_itch_v3_0.username = {}
 
 -- Size: Username
@@ -3480,12 +3721,14 @@ nasdaq_mrxoptions_cti_itch_v3_0.username.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = nasdaq_mrxoptions_cti_itch_v3_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: CTI version, decoded as Mn (major, minor): currently set to 30
+
 nasdaq_mrxoptions_cti_itch_v3_0.version = {}
 
 -- Size: Version
@@ -3506,7 +3749,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.version.dissect = function(buffer, offset, packe
   local value = nasdaq_mrxoptions_cti_itch_v3_0.version.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.version, range, value, display)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -3516,7 +3759,10 @@ end
 -- Dissect Nasdaq MrxOptions Cti Itch 3.0
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 nasdaq_mrxoptions_cti_itch_v3_0.end_of_session = {}
 
 -- Display: End Of Session
@@ -3533,7 +3779,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.end_of_session.dissect = function(buffer, offset
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3550,7 +3799,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Expiration
+-- ***********************************************************************
+-- Expiration: Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10
+-- = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
+
 nasdaq_mrxoptions_cti_itch_v3_0.expiration = {}
 
 -- Size: Expiration
@@ -3577,13 +3829,13 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.expiration.bits = function(range, value, packet, parent)
 
   -- Expiration Day: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_day, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_day, range, value)
 
   -- Expiration Month: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_month, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_month, range, value)
 
   -- Expiration Year: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_year, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration_year, range, value)
 end
 
 -- Dissect: Expiration
@@ -3592,7 +3844,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.expiration.dissect = function(buffer, offset, pa
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.expiration.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.expiration.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.expiration, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.expiration.bits(range, value, packet, element)
@@ -3601,7 +3853,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.expiration.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- Cancel Trade Message
+-- ***********************************************************************
+-- Cancel Trade Message: By default CTI sends trade cancels using this message; alternatively a firm
+-- and connection block can be configured to send extended cancels with all the trade information
+-- using the Trade message with Transaction Type Z. 66 bytes.
+
 nasdaq_mrxoptions_cti_itch_v3_0.cancel_trade_message = {}
 
 -- Size: Cancel Trade Message
@@ -3691,12 +3947,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.cancel_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.cancel_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.cancel_trade_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.cancel_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.cancel_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3705,7 +3961,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.cancel_trade_message.dissect = function(buffer, 
   end
 end
 
--- Order Indicators
+-- ***********************************************************************
+-- Order Indicators: Same side order indicators (2 bytes); bit 15 is the least significant bit.
+-- Directed/Preferenced, Post Only, ISE Directed and MKT Order indicators are not available for
+-- Manual Trades, Trade Correction and Cancels.
+
 nasdaq_mrxoptions_cti_itch_v3_0.order_indicators = {}
 
 -- Size: Order Indicators
@@ -3746,22 +4006,22 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.bits = function(range, value, packet, parent)
 
   -- Reserved Order Indicators: 11 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_order_indicators, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_order_indicators, range, value)
 
   -- Ise Directed Order: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ise_directed_order, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.ise_directed_order, range, value)
 
   -- Mkt Order: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mkt_order, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.mkt_order, range, value)
 
   -- Post Only Alo: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.post_only_alo, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.post_only_alo, range, value)
 
   -- Directed Preferenced: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.directed_preferenced, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.directed_preferenced, range, value)
 
   -- Fbms Order: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.fbms_order, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.fbms_order, range, value)
 end
 
 -- Dissect: Order Indicators
@@ -3770,7 +4030,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_indicators, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_indicators, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.bits(range, value, packet, element)
@@ -3779,7 +4039,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_indicators.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- Order Date
+-- ***********************************************************************
+-- Order Date: Date when a FIX order is entered, packed into 2 bytes: Bits 0-6 = Year (0-99), Bits
+-- 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit. 0 if the order
+-- is not a GTC or GTD order.
+
 nasdaq_mrxoptions_cti_itch_v3_0.order_date = {}
 
 -- Size: Order Date
@@ -3806,13 +4070,13 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.order_date.bits = function(range, value, packet, parent)
 
   -- Order Date Day: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_day, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_day, range, value)
 
   -- Order Date Month: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_month, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_month, range, value)
 
   -- Order Date Year: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_year, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date_year, range, value)
 end
 
 -- Dissect: Order Date
@@ -3821,7 +4085,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_date.dissect = function(buffer, offset, pa
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.order_date.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.order_date.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.order_date, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.order_date.bits(range, value, packet, element)
@@ -3830,7 +4094,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.order_date.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- Clearing Flags
+-- ***********************************************************************
+-- Clearing Flags: Same side clearing flags (2 bytes). Only Bit 0 is defined; numbered, as in the
+-- other 2 byte flag fields of this message, with bit 15 the least significant bit.
+
 nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags = {}
 
 -- Size: Clearing Flags
@@ -3855,10 +4122,10 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.bits = function(range, value, packet, parent)
 
   -- Reserved Clearing Flags: 15 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_clearing_flags, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_clearing_flags, range, value)
 
   -- Priority Market Maker: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.priority_market_maker, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.priority_market_maker, range, value)
 end
 
 -- Dissect: Clearing Flags
@@ -3867,7 +4134,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.clearing_flags, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.clearing_flags, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.bits(range, value, packet, element)
@@ -3876,7 +4143,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.clearing_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Trade Flags
+-- ***********************************************************************
+-- Trade Flags: Trade message symbol flags (2 bytes); bit 15 is the least significant bit. When
+-- available, only one of Bits 3, 4 and 5 will be set to 1 for an option.
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_flags = {}
 
 -- Size: Trade Flags
@@ -3921,25 +4191,25 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.bits = function(range, value, packet, parent)
 
   -- Reserved Trade Flags: 10 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_trade_flags, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.reserved_trade_flags, range, value)
 
   -- Quarterly Expiration: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.quarterly_expiration, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.quarterly_expiration, range, value)
 
   -- Monthly Expiration: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.monthly_expiration, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.monthly_expiration, range, value)
 
   -- Weekly Expiration: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.weekly_expiration, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.weekly_expiration, range, value)
 
   -- Single Listed: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.single_listed, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.single_listed, range, value)
 
   -- Make Take Program: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.make_take_program, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.make_take_program, range, value)
 
   -- Penny Pilot: 1 Bit
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.penny_pilot, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.penny_pilot, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -3948,7 +4218,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.dissect = function(buffer, offset, p
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_flags, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.bits(range, value, packet, element)
@@ -3957,7 +4227,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Clearing trades and trade corrections, with contra side clearing information
+-- (trade cancels too when a firm and connection block is configured for extended cancels,
+-- Transaction Type Z). 337 bytes. Contra side clearing fields carry a Contra prefix.
+
 nasdaq_mrxoptions_cti_itch_v3_0.trade_message = {}
 
 -- Size: Trade Message
@@ -4295,12 +4569,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.trade_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4309,7 +4583,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.trade_message.dissect = function(buffer, offset,
   end
 end
 
--- Complex Trading Action Message
+-- ***********************************************************************
+-- Complex Trading Action Message: Indicates the current trading status of a strategy within the
+-- exchange (PHLX, ISE and MRX only). A T (Trading Resumed) message is sent for all strategies
+-- eligible for trading at the start of system hours.
+
 nasdaq_mrxoptions_cti_itch_v3_0.complex_trading_action_message = {}
 
 -- Size: Complex Trading Action Message
@@ -4351,12 +4629,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.complex_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.complex_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.complex_trading_action_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.complex_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.complex_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4365,7 +4643,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.complex_trading_action_message.dissect = functio
   end
 end
 
--- Security Trading Action Message
+-- ***********************************************************************
+-- Security Trading Action Message: Indicates the current trading status of an option within the
+-- exchange. A T (Trading resumed) message is sent for all options eligible for trading at the start
+-- of system hours; a security absent from the pre-opening spin should be treated as halted.
+
 nasdaq_mrxoptions_cti_itch_v3_0.security_trading_action_message = {}
 
 -- Size: Security Trading Action Message
@@ -4423,12 +4705,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.security_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.security_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.security_trading_action_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.security_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.security_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4437,7 +4719,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.security_trading_action_message.dissect = functi
   end
 end
 
--- Leg Expiration
+-- ***********************************************************************
+-- Leg Expiration: Leg expiration date packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 =
+-- Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
+
 nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration = {}
 
 -- Size: Leg Expiration
@@ -4464,13 +4749,13 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.bits = function(range, value, packet, parent)
 
   -- Leg Expiration Day: 5 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_day, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_day, range, value)
 
   -- Leg Expiration Month: 4 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_month, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_month, range, value)
 
   -- Leg Expiration Year: 7 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_year, range, value)
+  tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration_year, range, value)
 end
 
 -- Dissect: Leg Expiration
@@ -4479,7 +4764,7 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.dissect = function(buffer, offset
   local range = buffer(offset, size)
   local value = nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.parse(range)
   local display = nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.display(range, value, packet, parent)
-  local element = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration, range, display)
+  local element = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.leg_expiration, range, display)
 
   if show.structs then
     nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.bits(range, value, packet, element)
@@ -4488,7 +4773,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.leg_expiration.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- Strategy Legs
+-- ***********************************************************************
+-- Strategy Legs: Leg information of the Complex Order Strategy message, 32 bytes per leg at offset
+-- 32n + 45
+
 nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs = {}
 
 -- Size: Strategy Legs
@@ -4513,8 +4801,8 @@ nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs.fields = function(buffer, offset, 
 
   -- Implicit Strategy Legs Index
   if strategy_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_legs_index, strategy_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_legs_index, strategy_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Option Id: Integer
@@ -4552,12 +4840,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs.dissect = function(buffer, offset, packet, parent, strategy_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.strategy_legs, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs.fields(buffer, offset, packet, parent, strategy_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4566,7 +4854,12 @@ nasdaq_mrxoptions_cti_itch_v3_0.strategy_legs.dissect = function(buffer, offset,
   end
 end
 
--- Complex Order Strategy Message
+-- ***********************************************************************
+-- Complex Order Strategy Message: The strategy associated to a complex order (PHLX, ISE and MRX
+-- only). The Strategy ID assigned for a new complex strategy is unique for a particular complex
+-- instrument for a trading session, however Strategy IDs are independent of session Option IDs and
+-- uniqueness across complex and simple options is not guaranteed.
+
 nasdaq_mrxoptions_cti_itch_v3_0.complex_order_strategy_message = {}
 
 -- Calculate size of: Complex Order Strategy Message
@@ -4645,12 +4938,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.complex_order_strategy_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.complex_order_strategy_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.complex_order_strategy_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.complex_order_strategy_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.complex_order_strategy_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4659,7 +4952,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.complex_order_strategy_message.dissect = functio
   end
 end
 
--- Options Directory Message
+-- ***********************************************************************
+-- Options Directory Message: At the start of each trading day, the exchange disseminates directory
+-- messages for all symbols trading on a given ring. Sent once per symbol, typically before the
+-- Start of System Hours System Event; intra-day updates are sent as they occur.
+
 nasdaq_mrxoptions_cti_itch_v3_0.options_directory_message = {}
 
 -- Size: Options Directory Message
@@ -4745,12 +5042,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.options_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.options_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.options_directory_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.options_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.options_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4759,7 +5056,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.options_directory_message.dissect = function(buf
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message is used to signal a ring wide event.
+
 nasdaq_mrxoptions_cti_itch_v3_0.system_event_message = {}
 
 -- Size: System Event Message
@@ -4797,12 +5096,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4811,7 +5110,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.system_event_message.dissect = function(buffer, 
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -4835,7 +5137,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_message.dissect = function(buffer, off
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -4874,8 +5180,8 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.fields = function(buffer, 
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -4887,8 +5193,8 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.fields = function(buffer, 
         nasdaq_mrxoptions_cti_itch_v3_0.stream_occurrence = nasdaq_mrxoptions_cti_itch_v3_0.stream_occurrence + 1
         local value = memo[nasdaq_mrxoptions_cti_itch_v3_0.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -4910,11 +5216,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4925,7 +5231,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.sequenced_data_packet.dissect = function(buffer,
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -4951,12 +5260,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4965,7 +5274,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.login_rejected_packet.dissect = function(buffer,
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -5002,12 +5314,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5016,7 +5328,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.login_accepted_packet.dissect = function(buffer,
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_mrxoptions_cti_itch_v3_0.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -5055,12 +5370,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5069,7 +5384,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.debug_packet.dissect = function(buffer, offset, 
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -5092,7 +5409,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -5122,12 +5441,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5136,7 +5455,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_packet_header.dissect = function(buffer, 
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -5169,16 +5490,16 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_soup_bin_tcp_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_mrxoptions_cti_itch_v3_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5215,7 +5536,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5267,7 +5590,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.server_packet.dissect = function(buffer, packet,
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_mrxoptions_cti_itch_v3_0.logout_request = {}
 
 -- Display: Logout Request
@@ -5284,7 +5610,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.logout_request.dissect = function(buffer, offset
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -5301,7 +5630,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.client_heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -5345,11 +5677,11 @@ nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_data_packet.dissect = function(buffe
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5360,7 +5692,10 @@ nasdaq_mrxoptions_cti_itch_v3_0.unsequenced_data_packet.dissect = function(buffe
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_mrxoptions_cti_itch_v3_0.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -5398,12 +5733,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5412,7 +5747,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.login_request_packet.dissect = function(buffer, 
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -5434,7 +5771,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -5464,12 +5803,12 @@ end
 nasdaq_mrxoptions_cti_itch_v3_0.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_mrxoptions_cti_itch_v3_0.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5478,7 +5817,9 @@ nasdaq_mrxoptions_cti_itch_v3_0.client_packet_header.dissect = function(buffer, 
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -5511,16 +5852,16 @@ nasdaq_mrxoptions_cti_itch_v3_0.client_soup_bin_tcp_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_mrxoptions_cti_itch_v3_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_mrxoptions_cti_itch_v3_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_mrxoptions_cti_itch_v3_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5557,7 +5898,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_mrxoptions_cti_itch_v3_0.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -5705,12 +6048,12 @@ function omi_nasdaq_mrxoptions_cti_itch_v3_0.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0, buffer(), omi_nasdaq_mrxoptions_cti_itch_v3_0.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0, buffer(), omi_nasdaq_mrxoptions_cti_itch_v3_0.description, "("..buffer:len().." Bytes)")
     return nasdaq_mrxoptions_cti_itch_v3_0.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_mrxoptions_cti_itch_v3_0, buffer(), omi_nasdaq_mrxoptions_cti_itch_v3_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_mrxoptions_cti_itch_v3_0, buffer(), omi_nasdaq_mrxoptions_cti_itch_v3_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_mrxoptions_cti_itch_v3_0.server_packet.dissect(buffer, packet, protocol)
 end
 

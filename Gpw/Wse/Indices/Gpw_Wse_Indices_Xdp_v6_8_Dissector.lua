@@ -191,6 +191,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -228,7 +242,10 @@ end
 -- Gpw Wse Indices Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- Capitalisation Portfolio
+-- ***********************************************************************
+-- Capitalisation Portfolio: Capitalisation of the portfolio for the closing index expressed in the
+-- currency of the index, on basis of which the closing index is calculated
+
 gpw_wse_indices_xdp_v6_8.capitalisation_portfolio = {}
 
 -- Size: Capitalisation Portfolio
@@ -249,12 +266,15 @@ gpw_wse_indices_xdp_v6_8.capitalisation_portfolio.dissect = function(buffer, off
   local value = gpw_wse_indices_xdp_v6_8.capitalisation_portfolio.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.capitalisation_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.capitalisation_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.capitalisation_portfolio, range, value, display)
 
   return offset + length, value
 end
 
--- Capitalisation Scale Code
+-- ***********************************************************************
+-- Capitalisation Scale Code: To be combined with CapitalisationPortfolio Not used for strategy
+-- index (in 548 message the field ProductClassification filled in with value "M")
+
 gpw_wse_indices_xdp_v6_8.capitalisation_scale_code = {}
 
 -- Size: Capitalisation Scale Code
@@ -275,12 +295,14 @@ gpw_wse_indices_xdp_v6_8.capitalisation_scale_code.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.capitalisation_scale_code.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.capitalisation_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.capitalisation_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.capitalisation_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Portfolio Scale Code
+-- ***********************************************************************
+-- Cash Portfolio Scale Code: To be combined with LevelCashPortfolio
+
 gpw_wse_indices_xdp_v6_8.cash_portfolio_scale_code = {}
 
 -- Size: Cash Portfolio Scale Code
@@ -301,12 +323,14 @@ gpw_wse_indices_xdp_v6_8.cash_portfolio_scale_code.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.cash_portfolio_scale_code.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.cash_portfolio_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.cash_portfolio_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.cash_portfolio_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Index Value
+-- ***********************************************************************
+-- Closing Index Value: Closing index value (To be calculated with the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.closing_index_value = {}
 
 -- Size: Closing Index Value
@@ -327,12 +351,14 @@ gpw_wse_indices_xdp_v6_8.closing_index_value.dissect = function(buffer, offset, 
   local value = gpw_wse_indices_xdp_v6_8.closing_index_value.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.closing_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.closing_index_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.closing_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Date Validity
+-- ***********************************************************************
+-- Date Validity: Date of validity of index portfolio / information product (YYYYMMDD)
+
 gpw_wse_indices_xdp_v6_8.date_validity = {}
 
 -- Size: Date Validity
@@ -354,12 +380,15 @@ gpw_wse_indices_xdp_v6_8.date_validity.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.date_validity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.date_validity, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.date_validity, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
+-- is ZliB compressed
+
 gpw_wse_indices_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -388,12 +417,16 @@ gpw_wse_indices_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet
   local value = gpw_wse_indices_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Difference Central Spread
+-- ***********************************************************************
+-- Difference Central Spread: The point difference of central spread to the current value of index
+-- (To be calculated with the LevelScaleCode) The field is completed for messages with level '1' and
+-- '2' till the end continuous trading phase
+
 gpw_wse_indices_xdp_v6_8.difference_central_spread = {}
 
 -- Size: Difference Central Spread
@@ -414,12 +447,15 @@ gpw_wse_indices_xdp_v6_8.difference_central_spread.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.difference_central_spread.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.difference_central_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.difference_central_spread, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.difference_central_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Dissemination Frequency Marker
+-- ***********************************************************************
+-- Dissemination Frequency Marker: One letter marker determining, whether the information on index
+-- value will be published in the next message at a particular level
+
 gpw_wse_indices_xdp_v6_8.dissemination_frequency_marker = {}
 
 -- Size: Dissemination Frequency Marker
@@ -445,12 +481,16 @@ gpw_wse_indices_xdp_v6_8.dissemination_frequency_marker.dissect = function(buffe
   local value = gpw_wse_indices_xdp_v6_8.dissemination_frequency_marker.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.dissemination_frequency_marker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.dissemination_frequency_marker, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.dissemination_frequency_marker, range, value, display)
 
   return offset + length, value
 end
 
--- Ind Index Opening Portfolio
+-- ***********************************************************************
+-- Ind Index Opening Portfolio: Indicator of the index opening portfolio W(t) (To be calculated with
+-- the LevelScaleCode) The percentage change of the value of the packages of the instruments, for
+-- which the quotation was set to the total value of the index portfolio
+
 gpw_wse_indices_xdp_v6_8.ind_index_opening_portfolio = {}
 
 -- Size: Ind Index Opening Portfolio
@@ -471,12 +511,14 @@ gpw_wse_indices_xdp_v6_8.ind_index_opening_portfolio.dissect = function(buffer, 
   local value = gpw_wse_indices_xdp_v6_8.ind_index_opening_portfolio.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.ind_index_opening_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.ind_index_opening_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.ind_index_opening_portfolio, range, value, display)
 
   return offset + length, value
 end
 
--- Ind Opening Portfolio
+-- ***********************************************************************
+-- Ind Opening Portfolio: Indicator of the opening of the index portfolio W(t) for closing index
+
 gpw_wse_indices_xdp_v6_8.ind_opening_portfolio = {}
 
 -- Size: Ind Opening Portfolio
@@ -497,12 +539,15 @@ gpw_wse_indices_xdp_v6_8.ind_opening_portfolio.dissect = function(buffer, offset
   local value = gpw_wse_indices_xdp_v6_8.ind_opening_portfolio.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.ind_opening_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.ind_opening_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.ind_opening_portfolio, range, value, display)
 
   return offset + length, value
 end
 
--- Index Adjustment Coefficient
+-- ***********************************************************************
+-- Index Adjustment Coefficient: Index adjustment coefficient K(t) for the closing index (To be
+-- combined with IndexAdjustmentScaleCode)
+
 gpw_wse_indices_xdp_v6_8.index_adjustment_coefficient = {}
 
 -- Size: Index Adjustment Coefficient
@@ -523,12 +568,14 @@ gpw_wse_indices_xdp_v6_8.index_adjustment_coefficient.dissect = function(buffer,
   local value = gpw_wse_indices_xdp_v6_8.index_adjustment_coefficient.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_adjustment_coefficient.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_adjustment_coefficient, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_adjustment_coefficient, range, value, display)
 
   return offset + length, value
 end
 
--- Index Adjustment Scale Code
+-- ***********************************************************************
+-- Index Adjustment Scale Code: To be combined with IndexAdjustmentCoefficient
+
 gpw_wse_indices_xdp_v6_8.index_adjustment_scale_code = {}
 
 -- Size: Index Adjustment Scale Code
@@ -549,12 +596,14 @@ gpw_wse_indices_xdp_v6_8.index_adjustment_scale_code.dissect = function(buffer, 
   local value = gpw_wse_indices_xdp_v6_8.index_adjustment_scale_code.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_adjustment_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_adjustment_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_adjustment_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Currency
+-- ***********************************************************************
+-- Index Currency: Index currency / information product currency
+
 gpw_wse_indices_xdp_v6_8.index_currency = {}
 
 -- Size: Index Currency
@@ -572,12 +621,15 @@ gpw_wse_indices_xdp_v6_8.index_currency.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.index_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_currency, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Index Level
+-- ***********************************************************************
+-- Index Level: The value of the last level for the index according to the definition provided in
+-- the IndexLevelCode (To be calculated with the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.index_level = {}
 
 -- Size: Index Level
@@ -598,12 +650,14 @@ gpw_wse_indices_xdp_v6_8.index_level.dissect = function(buffer, offset, packet, 
   local value = gpw_wse_indices_xdp_v6_8.index_level.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_level, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Level Code
+
 gpw_wse_indices_xdp_v6_8.index_level_code = {}
 
 -- Size: Index Level Code
@@ -639,12 +693,15 @@ gpw_wse_indices_xdp_v6_8.index_level_code.dissect = function(buffer, offset, pac
   local value = gpw_wse_indices_xdp_v6_8.index_level_code.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_level_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_level_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_level_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Pres Seq
+-- ***********************************************************************
+-- Index Pres Seq: Index presentation sequence marker For other information product the field
+-- :filler
+
 gpw_wse_indices_xdp_v6_8.index_pres_seq = {}
 
 -- Size: Index Pres Seq
@@ -662,12 +719,15 @@ gpw_wse_indices_xdp_v6_8.index_pres_seq.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.index_pres_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_pres_seq, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_pres_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Index Status Indicator
+-- ***********************************************************************
+-- Index Status Indicator: Two letter marker informing about the index status at the time of
+-- publishing the message
+
 gpw_wse_indices_xdp_v6_8.index_status_indicator = {}
 
 -- Size: Index Status Indicator
@@ -696,12 +756,15 @@ gpw_wse_indices_xdp_v6_8.index_status_indicator.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.index_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_status_indicator, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value Ask
+-- ***********************************************************************
+-- Index Value Ask: The calculated value of the sell index based on the best sell offers of
+-- instruments
+
 gpw_wse_indices_xdp_v6_8.index_value_ask = {}
 
 -- Size: Index Value Ask
@@ -722,12 +785,16 @@ gpw_wse_indices_xdp_v6_8.index_value_ask.dissect = function(buffer, offset, pack
   local value = gpw_wse_indices_xdp_v6_8.index_value_ask.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_value_ask.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_value_ask, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_value_ask, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value Bid
+-- ***********************************************************************
+-- Index Value Bid: The calculated value of the buy index based on the best buy offers of
+-- instruments (To be calculated with the LevelScaleCode) The field is completed for messages with
+-- level '3', '1' and '2' till the end continuous trading phase
+
 gpw_wse_indices_xdp_v6_8.index_value_bid = {}
 
 -- Size: Index Value Bid
@@ -748,12 +815,14 @@ gpw_wse_indices_xdp_v6_8.index_value_bid.dissect = function(buffer, offset, pack
   local value = gpw_wse_indices_xdp_v6_8.index_value_bid.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.index_value_bid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_value_bid, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_value_bid, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Abbrev Name
+-- ***********************************************************************
+-- Instrument Abbrev Name: Abbreviated name of the instrument
+
 gpw_wse_indices_xdp_v6_8.instrument_abbrev_name = {}
 
 -- Size: Instrument Abbrev Name
@@ -771,12 +840,14 @@ gpw_wse_indices_xdp_v6_8.instrument_abbrev_name.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.instrument_abbrev_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.instrument_abbrev_name, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.instrument_abbrev_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Isin
+-- ***********************************************************************
+-- Instrument Isin: ISIN code of the instrument
+
 gpw_wse_indices_xdp_v6_8.instrument_isin = {}
 
 -- Size: Instrument Isin
@@ -794,12 +865,14 @@ gpw_wse_indices_xdp_v6_8.instrument_isin.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.instrument_isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.instrument_isin, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.instrument_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Packet
+-- ***********************************************************************
+-- Instrument Packet: Instrument packet in index portfolio / of information product
+
 gpw_wse_indices_xdp_v6_8.instrument_packet = {}
 
 -- Size: Instrument Packet
@@ -817,12 +890,16 @@ gpw_wse_indices_xdp_v6_8.instrument_packet.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.instrument_packet.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.instrument_packet, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.instrument_packet, range, value, display)
 
   return offset + length, value
 end
 
--- Level Cash Portfolio
+-- ***********************************************************************
+-- Level Cash Portfolio: Level in cash in portfolio For strategy indices (in 548 message the field
+-- ProductClassification filled in with value "S" or "L") the field is filled in with value of
+-- interbank reference rate adopted in the index calculation algorithm
+
 gpw_wse_indices_xdp_v6_8.level_cash_portfolio = {}
 
 -- Size: Level Cash Portfolio
@@ -843,12 +920,17 @@ gpw_wse_indices_xdp_v6_8.level_cash_portfolio.dissect = function(buffer, offset,
   local value = gpw_wse_indices_xdp_v6_8.level_cash_portfolio.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.level_cash_portfolio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.level_cash_portfolio, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.level_cash_portfolio, range, value, display)
 
   return offset + length, value
 end
 
--- Level Scale Code
+-- ***********************************************************************
+-- Level Scale Code: To be combined with values of the following fields : IndexLevel SessionHigh,
+-- SessionLow, IndIndexOpeningPortfolio, PercentChangeTOI, PctChangeIndexValPrevSession,
+-- PctChangeIndexValPrevYear, TOI, PointChange, ValueTrading, IndexValueBid, IndexValueAsk,
+-- MidSpreadIndex, DifferenceCentralSpread
+
 gpw_wse_indices_xdp_v6_8.level_scale_code = {}
 
 -- Size: Level Scale Code
@@ -869,12 +951,15 @@ gpw_wse_indices_xdp_v6_8.level_scale_code.dissect = function(buffer, offset, pac
   local value = gpw_wse_indices_xdp_v6_8.level_scale_code.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.level_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.level_scale_code, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.level_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Closing Prev Session
+-- ***********************************************************************
+-- Marker Closing Prev Session: Marker of the percentage change of the index at a particular session
+-- to the closing index value from the previous session
+
 gpw_wse_indices_xdp_v6_8.marker_closing_prev_session = {}
 
 -- Size: Marker Closing Prev Session
@@ -905,12 +990,15 @@ gpw_wse_indices_xdp_v6_8.marker_closing_prev_session.dissect = function(buffer, 
   local value = gpw_wse_indices_xdp_v6_8.marker_closing_prev_session.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_closing_prev_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_closing_prev_session, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_closing_prev_session, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Closing Prev Year
+-- ***********************************************************************
+-- Marker Closing Prev Year: Marker of the percentage change of the closing value of the index to
+-- its value at the end of the previous year
+
 gpw_wse_indices_xdp_v6_8.marker_closing_prev_year = {}
 
 -- Size: Marker Closing Prev Year
@@ -941,12 +1029,15 @@ gpw_wse_indices_xdp_v6_8.marker_closing_prev_year.dissect = function(buffer, off
   local value = gpw_wse_indices_xdp_v6_8.marker_closing_prev_year.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_closing_prev_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_closing_prev_year, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_closing_prev_year, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Difference Central Spread
+-- ***********************************************************************
+-- Marker Difference Central Spread: The marker for the point change between the central spread and
+-- the last published index value
+
 gpw_wse_indices_xdp_v6_8.marker_difference_central_spread = {}
 
 -- Size: Marker Difference Central Spread
@@ -977,12 +1068,15 @@ gpw_wse_indices_xdp_v6_8.marker_difference_central_spread.dissect = function(buf
   local value = gpw_wse_indices_xdp_v6_8.marker_difference_central_spread.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_difference_central_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_difference_central_spread, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_difference_central_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Marker High
+-- ***********************************************************************
+-- Marker High: Marker of the percentage change of the highest value of the index to the closing
+-- index value from the previous session
+
 gpw_wse_indices_xdp_v6_8.marker_high = {}
 
 -- Size: Marker High
@@ -1013,12 +1107,15 @@ gpw_wse_indices_xdp_v6_8.marker_high.dissect = function(buffer, offset, packet, 
   local value = gpw_wse_indices_xdp_v6_8.marker_high.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_high, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_high, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Low
+-- ***********************************************************************
+-- Marker Low: Marker of the percentage change of the lowest value of the index to the closing index
+-- value from the previous session
+
 gpw_wse_indices_xdp_v6_8.marker_low = {}
 
 -- Size: Marker Low
@@ -1049,12 +1146,15 @@ gpw_wse_indices_xdp_v6_8.marker_low.dissect = function(buffer, offset, packet, p
   local value = gpw_wse_indices_xdp_v6_8.marker_low.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_low, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_low, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Pct Chg Index Val Prev Sess
+-- ***********************************************************************
+-- Marker Pct Chg Index Val Prev Sess: The indicator for the point change of the current value of
+-- the index as compared with the previous index value
+
 gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess = {}
 
 -- Size: Marker Pct Chg Index Val Prev Sess
@@ -1075,12 +1175,15 @@ gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.dissect = function(b
   local value = gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_sess, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_sess, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Pct Chg Index Val Prev Year
+-- ***********************************************************************
+-- Marker Pct Chg Index Val Prev Year: Marker for the percentage change of the index value in
+-- relation to its value at the end of the previous year
+
 gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year = {}
 
 -- Size: Marker Pct Chg Index Val Prev Year
@@ -1101,12 +1204,15 @@ gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.dissect = function(b
   local value = gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_year, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_year, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Percent Change Toi
+-- ***********************************************************************
+-- Marker Percent Change Toi: Marker for the percentage change of TOI in relation to the value of
+-- the closing index from the previous session
+
 gpw_wse_indices_xdp_v6_8.marker_percent_change_toi = {}
 
 -- Size: Marker Percent Change Toi
@@ -1137,12 +1243,14 @@ gpw_wse_indices_xdp_v6_8.marker_percent_change_toi.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.marker_percent_change_toi.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_percent_change_toi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_percent_change_toi, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_percent_change_toi, range, value, display)
 
   return offset + length, value
 end
 
--- Marker Point Change
+-- ***********************************************************************
+-- Marker Point Change: Marker for the point change of the index to the current value of the index
+
 gpw_wse_indices_xdp_v6_8.marker_point_change = {}
 
 -- Size: Marker Point Change
@@ -1173,12 +1281,14 @@ gpw_wse_indices_xdp_v6_8.marker_point_change.dissect = function(buffer, offset, 
   local value = gpw_wse_indices_xdp_v6_8.marker_point_change.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.marker_point_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.marker_point_change, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.marker_point_change, range, value, display)
 
   return offset + length, value
 end
 
--- Message Continuation
+-- ***********************************************************************
+-- Message Continuation: Message Continuation Marker
+
 gpw_wse_indices_xdp_v6_8.message_continuation = {}
 
 -- Size: Message Continuation
@@ -1204,12 +1314,14 @@ gpw_wse_indices_xdp_v6_8.message_continuation.dissect = function(buffer, offset,
   local value = gpw_wse_indices_xdp_v6_8.message_continuation.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.message_continuation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_continuation, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_continuation, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of the message body, excluding the 2 byte MsgSize field
+
 gpw_wse_indices_xdp_v6_8.message_size = {}
 
 -- Size: Message Size
@@ -1230,12 +1342,14 @@ gpw_wse_indices_xdp_v6_8.message_size.dissect = function(buffer, offset, packet,
   local value = gpw_wse_indices_xdp_v6_8.message_size.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_size, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 gpw_wse_indices_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -1262,12 +1376,16 @@ gpw_wse_indices_xdp_v6_8.message_type.dissect = function(buffer, offset, packet,
   local value = gpw_wse_indices_xdp_v6_8.message_type.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mid Spread Index
+-- ***********************************************************************
+-- Mid Spread Index: Arithmetic mean of the values of the fields: "Index value according to buy
+-- offers" and „Index value according to sell offers" (To be calculated with the LevelScaleCode) The
+-- field is completed for messages with level '3', '1' and '2' till the end continuous trading phase
+
 gpw_wse_indices_xdp_v6_8.mid_spread_index = {}
 
 -- Size: Mid Spread Index
@@ -1288,12 +1406,14 @@ gpw_wse_indices_xdp_v6_8.mid_spread_index.dissect = function(buffer, offset, pac
   local value = gpw_wse_indices_xdp_v6_8.mid_spread_index.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.mid_spread_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.mid_spread_index, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.mid_spread_index, range, value, display)
 
   return offset + length, value
 end
 
--- Mode Index Dissemination
+-- ***********************************************************************
+-- Mode Index Dissemination: Mode of index dissemination
+
 gpw_wse_indices_xdp_v6_8.mode_index_dissemination = {}
 
 -- Size: Mode Index Dissemination
@@ -1319,12 +1439,15 @@ gpw_wse_indices_xdp_v6_8.mode_index_dissemination.dissect = function(buffer, off
   local value = gpw_wse_indices_xdp_v6_8.mode_index_dissemination.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.mode_index_dissemination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.mode_index_dissemination, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.mode_index_dissemination, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Active Instruments
+-- ***********************************************************************
+-- Num Of Active Instruments: Number of instruments – participants of the index, for which the
+-- quotation was set during the session
+
 gpw_wse_indices_xdp_v6_8.num_of_active_instruments = {}
 
 -- Size: Num Of Active Instruments
@@ -1345,12 +1468,16 @@ gpw_wse_indices_xdp_v6_8.num_of_active_instruments.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.num_of_active_instruments.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.num_of_active_instruments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.num_of_active_instruments, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.num_of_active_instruments, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Instr Of Decreasing Qt
+-- ***********************************************************************
+-- Num Of Instr Of Decreasing Qt: The number of instruments from the index portfolio, whose
+-- quotation at the current session is lower than the reference quotation at the session on the
+-- previous day
+
 gpw_wse_indices_xdp_v6_8.num_of_instr_of_decreasing_qt = {}
 
 -- Size: Num Of Instr Of Decreasing Qt
@@ -1371,12 +1498,16 @@ gpw_wse_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.dissect = function(buffer
   local value = gpw_wse_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_decreasing_qt, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_decreasing_qt, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Instr Of Increasing Qt
+-- ***********************************************************************
+-- Num Of Instr Of Increasing Qt: The number of instruments the from index portfolio, whose
+-- quotation at the current session is higher than the reference quotation at the session on the
+-- previous day
+
 gpw_wse_indices_xdp_v6_8.num_of_instr_of_increasing_qt = {}
 
 -- Size: Num Of Instr Of Increasing Qt
@@ -1397,12 +1528,16 @@ gpw_wse_indices_xdp_v6_8.num_of_instr_of_increasing_qt.dissect = function(buffer
   local value = gpw_wse_indices_xdp_v6_8.num_of_instr_of_increasing_qt.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.num_of_instr_of_increasing_qt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_increasing_qt, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_increasing_qt, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Instr Of Unchanged Qt
+-- ***********************************************************************
+-- Num Of Instr Of Unchanged Qt: The number of instruments from the index portfolio, whose quotation
+-- at the current session did not change as compared with the closing quotation at the session on
+-- the previous day
+
 gpw_wse_indices_xdp_v6_8.num_of_instr_of_unchanged_qt = {}
 
 -- Size: Num Of Instr Of Unchanged Qt
@@ -1423,12 +1558,14 @@ gpw_wse_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.dissect = function(buffer,
   local value = gpw_wse_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_unchanged_qt, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.num_of_instr_of_unchanged_qt, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msg Entries
+-- ***********************************************************************
+-- Number Msg Entries: The number of messages that are contained within the packet
+
 gpw_wse_indices_xdp_v6_8.number_msg_entries = {}
 
 -- Size: Number Msg Entries
@@ -1449,12 +1586,16 @@ gpw_wse_indices_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, p
   local value = gpw_wse_indices_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.number_msg_entries, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.number_msg_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Components
+-- ***********************************************************************
+-- Number Of Components: Total number of instruments in the index / given product For strategy
+-- indices (in 548 message the field ProductClassification filled in with value "S" or "L") the
+-- field is filled in with number of days between current and previous session
+
 gpw_wse_indices_xdp_v6_8.number_of_components = {}
 
 -- Size: Number Of Components
@@ -1475,12 +1616,14 @@ gpw_wse_indices_xdp_v6_8.number_of_components.dissect = function(buffer, offset,
   local value = gpw_wse_indices_xdp_v6_8.number_of_components.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.number_of_components.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.number_of_components, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.number_of_components, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Calc Formula
+-- ***********************************************************************
+-- Opening Calc Formula: Opening index calculation formula
+
 gpw_wse_indices_xdp_v6_8.opening_calc_formula = {}
 
 -- Size: Opening Calc Formula
@@ -1506,12 +1649,14 @@ gpw_wse_indices_xdp_v6_8.opening_calc_formula.dissect = function(buffer, offset,
   local value = gpw_wse_indices_xdp_v6_8.opening_calc_formula.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.opening_calc_formula.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.opening_calc_formula, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.opening_calc_formula, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Index Value
+-- ***********************************************************************
+-- Opening Index Value: Opening index value (To be calculated with the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.opening_index_value = {}
 
 -- Size: Opening Index Value
@@ -1532,12 +1677,14 @@ gpw_wse_indices_xdp_v6_8.opening_index_value.dissect = function(buffer, offset, 
   local value = gpw_wse_indices_xdp_v6_8.opening_index_value.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.opening_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.opening_index_value, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.opening_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet including the 16 byte packet header
+
 gpw_wse_indices_xdp_v6_8.packet_length = {}
 
 -- Size: Packet Length
@@ -1558,12 +1705,17 @@ gpw_wse_indices_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet
   local value = gpw_wse_indices_xdp_v6_8.packet_length.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.packet_length, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
+-- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
+-- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
+-- the last market data packet or packet sequence number reset packet
+
 gpw_wse_indices_xdp_v6_8.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -1584,12 +1736,15 @@ gpw_wse_indices_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offse
   local value = gpw_wse_indices_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
+-- value, 501 for Market Data messages, for every feed the document specifies
+
 gpw_wse_indices_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
@@ -1614,12 +1769,18 @@ gpw_wse_indices_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, 
   local value = gpw_wse_indices_xdp_v6_8.packet_type.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.packet_type, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Index Val Prev Session
+-- ***********************************************************************
+-- Pct Change Index Val Prev Session: Percentage change of the index value in relation to the value
+-- of the closing index from the previous session (To be calculated with the LevelScaleCode) The
+-- field is completed for messages with level '1', 'A', '2', 'C' and '5'during the index status „ZW"
+-- and „ZO". Not used for strategy index (in 548 message the field ProductClassification filled in
+-- with value "M")
+
 gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_session = {}
 
 -- Size: Pct Change Index Val Prev Session
@@ -1640,12 +1801,17 @@ gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_session.dissect = function(bu
   local value = gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_session.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.pct_change_index_val_prev_session, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.pct_change_index_val_prev_session, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Change Index Val Prev Year
+-- ***********************************************************************
+-- Pct Change Index Val Prev Year: Percentage change of the index value in relation to its value at
+-- the end of the previous year (To be calculated with the LevelScaleCode) The field is completed
+-- for messages with level '5'during the index status „ZW" and „ZO". Not used for strategy index (in
+-- 548 message the field ProductClassification filled in with value "M")
+
 gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_year = {}
 
 -- Size: Pct Change Index Val Prev Year
@@ -1666,12 +1832,16 @@ gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_year.dissect = function(buffe
   local value = gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_year.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.pct_change_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.pct_change_index_val_prev_year, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.pct_change_index_val_prev_year, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Chg High Index Val Prev Session
+-- ***********************************************************************
+-- Pct Chg High Index Val Prev Session: Percentage change of the highest index value to the value of
+-- the closing index from the previous session (To be calculated with the LevelScaleCode) Not used
+-- for strategy index (in 548 message the field ProductClassification filled in with value "M")
+
 gpw_wse_indices_xdp_v6_8.pct_chg_high_index_val_prev_session = {}
 
 -- Size: Pct Chg High Index Val Prev Session
@@ -1692,12 +1862,16 @@ gpw_wse_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.dissect = function(
   local value = gpw_wse_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.pct_chg_high_index_val_prev_session, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.pct_chg_high_index_val_prev_session, range, value, display)
 
   return offset + length, value
 end
 
--- Pct Chg Low Index Val Prev Session
+-- ***********************************************************************
+-- Pct Chg Low Index Val Prev Session: Percentage change of the lowest index value to the value of
+-- the closing index from the previous session (To be calculated with the LevelScaleCode) Not used
+-- for strategy index (in 548 message the field ProductClassification filled in with value "M")
+
 gpw_wse_indices_xdp_v6_8.pct_chg_low_index_val_prev_session = {}
 
 -- Size: Pct Chg Low Index Val Prev Session
@@ -1718,12 +1892,16 @@ gpw_wse_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.dissect = function(b
   local value = gpw_wse_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.pct_chg_low_index_val_prev_session, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.pct_chg_low_index_val_prev_session, range, value, display)
 
   return offset + length, value
 end
 
--- Percent Change Toi
+-- ***********************************************************************
+-- Percent Change Toi: Percentage change of TOI in relation to the value of the closing index from
+-- the previous session (To be calculated with the LevelScaleCode) The field is completed only for
+-- messages with the level '8', '3' and '9'
+
 gpw_wse_indices_xdp_v6_8.percent_change_toi = {}
 
 -- Size: Percent Change Toi
@@ -1744,12 +1922,15 @@ gpw_wse_indices_xdp_v6_8.percent_change_toi.dissect = function(buffer, offset, p
   local value = gpw_wse_indices_xdp_v6_8.percent_change_toi.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.percent_change_toi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.percent_change_toi, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.percent_change_toi, range, value, display)
 
   return offset + length, value
 end
 
--- Point Change
+-- ***********************************************************************
+-- Point Change: The point change of the index to the previous value of the index (To be calculated
+-- with the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.point_change = {}
 
 -- Size: Point Change
@@ -1770,12 +1951,14 @@ gpw_wse_indices_xdp_v6_8.point_change.dissect = function(buffer, offset, packet,
   local value = gpw_wse_indices_xdp_v6_8.point_change.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.point_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.point_change, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.point_change, range, value, display)
 
   return offset + length, value
 end
 
--- Product Classification
+-- ***********************************************************************
+-- Product Classification: Information product classification
+
 gpw_wse_indices_xdp_v6_8.product_classification = {}
 
 -- Size: Product Classification
@@ -1805,12 +1988,14 @@ gpw_wse_indices_xdp_v6_8.product_classification.dissect = function(buffer, offse
   local value = gpw_wse_indices_xdp_v6_8.product_classification.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.product_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.product_classification, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.product_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: For future use
+
 gpw_wse_indices_xdp_v6_8.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1831,12 +2016,14 @@ gpw_wse_indices_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, p
   local value = gpw_wse_indices_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_indices_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: For future use
+
 gpw_wse_indices_xdp_v6_8.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1857,12 +2044,17 @@ gpw_wse_indices_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet, p
   local value = gpw_wse_indices_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_indices_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
+-- trait represents, so the field carries no epoch and a reader resolves the absolute time against
+-- the Sunday preceding the capture
+
 gpw_wse_indices_xdp_v6_8.send_time = {}
 
 -- Size: Send Time
@@ -1883,12 +2075,16 @@ gpw_wse_indices_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, pa
   local value = gpw_wse_indices_xdp_v6_8.send_time.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.send_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Service Id
+-- ***********************************************************************
+-- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
+-- values are described in the XDP CDE Configuration document, a companion this specification does
+-- not reproduce, so no value set is declared here
+
 gpw_wse_indices_xdp_v6_8.service_id = {}
 
 -- Size: Service Id
@@ -1909,12 +2105,14 @@ gpw_wse_indices_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, p
   local value = gpw_wse_indices_xdp_v6_8.service_id.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.service_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.service_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session High
+-- ***********************************************************************
+-- Session High: Index highest level of the day (To be calculated with the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.session_high = {}
 
 -- Size: Session High
@@ -1935,12 +2133,15 @@ gpw_wse_indices_xdp_v6_8.session_high.dissect = function(buffer, offset, packet,
   local value = gpw_wse_indices_xdp_v6_8.session_high.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.session_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.session_high, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.session_high, range, value, display)
 
   return offset + length, value
 end
 
--- Session Low
+-- ***********************************************************************
+-- Session Low: Index lowest level of the day (To be calculated with the LevelScaleCode) (not
+-- including the opening index value at the level 'A' and the average weighted index with level 'R')
+
 gpw_wse_indices_xdp_v6_8.session_low = {}
 
 -- Size: Session Low
@@ -1961,12 +2162,15 @@ gpw_wse_indices_xdp_v6_8.session_low.dissect = function(buffer, offset, packet, 
   local value = gpw_wse_indices_xdp_v6_8.session_low.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.session_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.session_low, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.session_low, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: This field specifies the sequence number assigned by the source system to this
+-- message
+
 gpw_wse_indices_xdp_v6_8.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -1987,12 +2191,14 @@ gpw_wse_indices_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packe
   local value = gpw_wse_indices_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the message generation time
+
 gpw_wse_indices_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
@@ -2037,12 +2243,14 @@ gpw_wse_indices_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, 
   local value = gpw_wse_indices_xdp_v6_8.source_time.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.source_time, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
+
 gpw_wse_indices_xdp_v6_8.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -2063,12 +2271,14 @@ gpw_wse_indices_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offse
   local value = gpw_wse_indices_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Spread Dissemination
+-- ***********************************************************************
+-- Spread Dissemination: Spread dissemination marker
+
 gpw_wse_indices_xdp_v6_8.spread_dissemination = {}
 
 -- Size: Spread Dissemination
@@ -2094,12 +2304,14 @@ gpw_wse_indices_xdp_v6_8.spread_dissemination.dissect = function(buffer, offset,
   local value = gpw_wse_indices_xdp_v6_8.spread_dissemination.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.spread_dissemination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.spread_dissemination, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.spread_dissemination, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: UTP-MD proprietary identification of the instrument
+
 gpw_wse_indices_xdp_v6_8.symbol_index = {}
 
 -- Size: Symbol Index
@@ -2120,12 +2332,14 @@ gpw_wse_indices_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet,
   local value = gpw_wse_indices_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: The ID of the originating Exchange/System of the message
+
 gpw_wse_indices_xdp_v6_8.system_id = {}
 
 -- Size: System Id
@@ -2152,12 +2366,15 @@ gpw_wse_indices_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, pa
   local value = gpw_wse_indices_xdp_v6_8.system_id.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.system_id, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time Closing
+-- ***********************************************************************
+-- Time Closing: Time of the publication of the closing value of the index at a given session..
+-- Format HHMMSS. Time use CET
+
 gpw_wse_indices_xdp_v6_8.time_closing = {}
 
 -- Size: Time Closing
@@ -2179,12 +2396,15 @@ gpw_wse_indices_xdp_v6_8.time_closing.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_closing.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_closing, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_closing, range, value, display)
 
   return offset + length, value
 end
 
--- Time First High
+-- ***********************************************************************
+-- Time First High: The time at which the highest value of a given index was published for the first
+-- time
+
 gpw_wse_indices_xdp_v6_8.time_first_high = {}
 
 -- Size: Time First High
@@ -2206,12 +2426,15 @@ gpw_wse_indices_xdp_v6_8.time_first_high.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_first_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_first_high, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_first_high, range, value, display)
 
   return offset + length, value
 end
 
--- Time First Low
+-- ***********************************************************************
+-- Time First Low: The time at which the lowest value of a given index was published for the first
+-- time
+
 gpw_wse_indices_xdp_v6_8.time_first_low = {}
 
 -- Size: Time First Low
@@ -2233,12 +2456,16 @@ gpw_wse_indices_xdp_v6_8.time_first_low.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_first_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_first_low, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_first_low, range, value, display)
 
   return offset + length, value
 end
 
--- Time Full Opening
+-- ***********************************************************************
+-- Time Full Opening: Time of the publication of the full opening value of the index portfolio for
+-- W(t) = 100%. The time of sending the message 546 with level 'B' Format HHMMSS or zero in case the
+-- indicator W(t) has not reached 100%. Time use CET
+
 gpw_wse_indices_xdp_v6_8.time_full_opening = {}
 
 -- Size: Time Full Opening
@@ -2260,12 +2487,14 @@ gpw_wse_indices_xdp_v6_8.time_full_opening.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_full_opening.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_full_opening, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_full_opening, range, value, display)
 
   return offset + length, value
 end
 
--- Time High
+-- ***********************************************************************
+-- Time High: Time of the publication of the highest value of the index
+
 gpw_wse_indices_xdp_v6_8.time_high = {}
 
 -- Size: Time High
@@ -2287,12 +2516,14 @@ gpw_wse_indices_xdp_v6_8.time_high.dissect = function(buffer, offset, packet, pa
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_high, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_high, range, value, display)
 
   return offset + length, value
 end
 
--- Time Low
+-- ***********************************************************************
+-- Time Low: Time of the publication of the lowest value of the index
+
 gpw_wse_indices_xdp_v6_8.time_low = {}
 
 -- Size: Time Low
@@ -2314,12 +2545,14 @@ gpw_wse_indices_xdp_v6_8.time_low.dissect = function(buffer, offset, packet, par
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_low, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_low, range, value, display)
 
   return offset + length, value
 end
 
--- Time Opening
+-- ***********************************************************************
+-- Time Opening: Time of the publication of the opening value of the index
+
 gpw_wse_indices_xdp_v6_8.time_opening = {}
 
 -- Size: Time Opening
@@ -2341,12 +2574,16 @@ gpw_wse_indices_xdp_v6_8.time_opening.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_indices_xdp_v6_8.time_opening.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.time_opening, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.time_opening, range, value, display)
 
   return offset + length, value
 end
 
--- Toi
+-- ***********************************************************************
+-- Toi: Theoretical opening index calculated during the index status „TO" (the field completed only
+-- for message with level '8') or during the index status „PO" (the field completed only for message
+-- with level '3' and '9')
+
 gpw_wse_indices_xdp_v6_8.toi = {}
 
 -- Size: Toi
@@ -2367,12 +2604,14 @@ gpw_wse_indices_xdp_v6_8.toi.dissect = function(buffer, offset, packet, parent)
   local value = gpw_wse_indices_xdp_v6_8.toi.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.toi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.toi, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.toi, range, value, display)
 
   return offset + length, value
 end
 
--- Toi Dissemination
+-- ***********************************************************************
+-- Toi Dissemination: TOI dissemination marker during TO index status
+
 gpw_wse_indices_xdp_v6_8.toi_dissemination = {}
 
 -- Size: Toi Dissemination
@@ -2398,12 +2637,14 @@ gpw_wse_indices_xdp_v6_8.toi_dissemination.dissect = function(buffer, offset, pa
   local value = gpw_wse_indices_xdp_v6_8.toi_dissemination.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.toi_dissemination.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.toi_dissemination, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.toi_dissemination, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Value Publication
+-- ***********************************************************************
+-- Trading Value Publication: Trading value publication marker
+
 gpw_wse_indices_xdp_v6_8.trading_value_publication = {}
 
 -- Size: Trading Value Publication
@@ -2429,12 +2670,15 @@ gpw_wse_indices_xdp_v6_8.trading_value_publication.dissect = function(buffer, of
   local value = gpw_wse_indices_xdp_v6_8.trading_value_publication.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.trading_value_publication.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.trading_value_publication, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.trading_value_publication, range, value, display)
 
   return offset + length, value
 end
 
--- Value Last Closing Index
+-- ***********************************************************************
+-- Value Last Closing Index: Value of the last closing index / NAV value number of ETF units (To be
+-- combined with LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.value_last_closing_index = {}
 
 -- Size: Value Last Closing Index
@@ -2455,12 +2699,15 @@ gpw_wse_indices_xdp_v6_8.value_last_closing_index.dissect = function(buffer, off
   local value = gpw_wse_indices_xdp_v6_8.value_last_closing_index.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.value_last_closing_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.value_last_closing_index, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.value_last_closing_index, range, value, display)
 
   return offset + length, value
 end
 
--- Value Trading
+-- ***********************************************************************
+-- Value Trading: Value of trading in the instruments from the given index (To be calculated with
+-- the LevelScaleCode)
+
 gpw_wse_indices_xdp_v6_8.value_trading = {}
 
 -- Size: Value Trading
@@ -2481,7 +2728,7 @@ gpw_wse_indices_xdp_v6_8.value_trading.dissect = function(buffer, offset, packet
   local value = gpw_wse_indices_xdp_v6_8.value_trading.parse(range)
   local display = gpw_wse_indices_xdp_v6_8.value_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.value_trading, range, value, display)
+  tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.value_trading, range, value, display)
 
   return offset + length, value
 end
@@ -2491,7 +2738,10 @@ end
 -- Dissect Gpw Wse Indices Xdp 6.8
 -----------------------------------------------------------------------
 
--- Index Portfolio Component
+-- ***********************************************************************
+-- Index Portfolio Component: Characteristics of index portfolio / information product; block is
+-- repeated 20 times
+
 gpw_wse_indices_xdp_v6_8.index_portfolio_component = {}
 
 -- Size: Index Portfolio Component
@@ -2511,8 +2761,8 @@ gpw_wse_indices_xdp_v6_8.index_portfolio_component.fields = function(buffer, off
 
   -- Implicit Index Portfolio Component Index
   if index_portfolio_component_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_component_index, index_portfolio_component_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_component_index, index_portfolio_component_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Isin: ASCII Ch.
@@ -2531,12 +2781,12 @@ end
 gpw_wse_indices_xdp_v6_8.index_portfolio_component.dissect = function(buffer, offset, packet, parent, index_portfolio_component_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_component, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_component, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.index_portfolio_component.fields(buffer, offset, packet, parent, index_portfolio_component_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.index_portfolio_component.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2545,7 +2795,9 @@ gpw_wse_indices_xdp_v6_8.index_portfolio_component.dissect = function(buffer, of
   end
 end
 
--- Index Portfolio Message
+-- ***********************************************************************
+-- Index Portfolio Message: Index portfolio
+
 gpw_wse_indices_xdp_v6_8.index_portfolio_message = {}
 
 -- Size: Index Portfolio Message
@@ -2681,12 +2933,12 @@ end
 gpw_wse_indices_xdp_v6_8.index_portfolio_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_portfolio_message, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.index_portfolio_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.index_portfolio_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2695,7 +2947,10 @@ gpw_wse_indices_xdp_v6_8.index_portfolio_message.dissect = function(buffer, offs
   end
 end
 
--- Index Summary Message
+-- ***********************************************************************
+-- Index Summary Message: The index summary message provides a summary of the data calculated in a
+-- stock index for a given day
+
 gpw_wse_indices_xdp_v6_8.index_summary_message = {}
 
 -- Size: Index Summary Message
@@ -2837,12 +3092,12 @@ end
 gpw_wse_indices_xdp_v6_8.index_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.index_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.index_summary_message, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.index_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.index_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2851,7 +3106,10 @@ gpw_wse_indices_xdp_v6_8.index_summary_message.dissect = function(buffer, offset
   end
 end
 
--- Real Time Index Message
+-- ***********************************************************************
+-- Real Time Index Message: The real time index message handles the real-time characteristics of an
+-- index
+
 gpw_wse_indices_xdp_v6_8.real_time_index_message = {}
 
 -- Size: Real Time Index Message
@@ -3009,12 +3267,12 @@ end
 gpw_wse_indices_xdp_v6_8.real_time_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.real_time_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.real_time_index_message, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.real_time_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.real_time_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3023,7 +3281,9 @@ gpw_wse_indices_xdp_v6_8.real_time_index_message.dissect = function(buffer, offs
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 gpw_wse_indices_xdp_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -3043,7 +3303,9 @@ gpw_wse_indices_xdp_v6_8.payload.dissect = function(buffer, offset, packet, pare
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 gpw_wse_indices_xdp_v6_8.message_header = {}
 
 -- Size: Message Header
@@ -3073,12 +3335,12 @@ end
 gpw_wse_indices_xdp_v6_8.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_header, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3087,7 +3349,9 @@ gpw_wse_indices_xdp_v6_8.message_header.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 gpw_wse_indices_xdp_v6_8.message = {}
 
 -- Display: Message
@@ -3101,8 +3365,8 @@ gpw_wse_indices_xdp_v6_8.message.fields = function(buffer, offset, packet, paren
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3126,16 +3390,16 @@ gpw_wse_indices_xdp_v6_8.message.dissect = function(buffer, offset, packet, pare
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(gpw_wse_indices_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_gpw_wse_indices_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_gpw_wse_indices_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = gpw_wse_indices_xdp_v6_8.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3151,7 +3415,9 @@ gpw_wse_indices_xdp_v6_8.message.dissect = function(buffer, offset, packet, pare
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 gpw_wse_indices_xdp_v6_8.message_buffer = {}
 
 -- Size: Message Buffer
@@ -3216,12 +3482,12 @@ end
 gpw_wse_indices_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.message_buffer, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.message_buffer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3230,7 +3496,10 @@ gpw_wse_indices_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: All messages are preceded by a common packet header format, which section 1.1
+-- states for every Market Information message
+
 gpw_wse_indices_xdp_v6_8.packet_header = {}
 
 -- Size: Packet Header
@@ -3280,12 +3549,12 @@ end
 gpw_wse_indices_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_gpw_wse_indices_xdp_v6_8.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8.fields.packet_header, buffer(offset, 0))
     local index = gpw_wse_indices_xdp_v6_8.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = gpw_wse_indices_xdp_v6_8.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3294,7 +3563,9 @@ gpw_wse_indices_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gpw Xdp Udp Packet
+
 gpw_wse_indices_xdp_v6_8.packet = {}
 
 -- Verify required size of Udp packet
@@ -3348,7 +3619,7 @@ function omi_gpw_wse_indices_xdp_v6_8.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_gpw_wse_indices_xdp_v6_8.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_gpw_wse_indices_xdp_v6_8, buffer(), omi_gpw_wse_indices_xdp_v6_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_gpw_wse_indices_xdp_v6_8, buffer(), omi_gpw_wse_indices_xdp_v6_8.description, "("..buffer:len().." Bytes)")
   return gpw_wse_indices_xdp_v6_8.packet.dissect(buffer, packet, protocol)
 end
 

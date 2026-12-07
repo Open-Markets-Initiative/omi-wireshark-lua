@@ -342,6 +342,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -368,7 +382,9 @@ end
 -- Qse QseCash MarketData Xdp 2.6 Fields
 -----------------------------------------------------------------------
 
--- Action Affecting State
+-- ***********************************************************************
+-- Action Affecting State: Code indicating the event that caused a change in the instrument state
+
 qse_qsecash_marketdata_xdp_v2_6.action_affecting_state = {}
 
 -- Size: Action Affecting State
@@ -400,12 +416,15 @@ qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_affecting_state, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_affecting_state, range, value, display)
 
   return offset + length, value
 end
 
--- Action Type
+-- ***********************************************************************
+-- Action Type: This field identifies why the volume (size) at the (current order) price was
+-- modified
+
 qse_qsecash_marketdata_xdp_v2_6.action_type = {}
 
 -- Size: Action Type
@@ -434,12 +453,14 @@ qse_qsecash_marketdata_xdp_v2_6.action_type.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.action_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Address Type
+-- ***********************************************************************
+-- Address Type: Indicates the users to whom the message is addressed
+
 qse_qsecash_marketdata_xdp_v2_6.address_type = {}
 
 -- Size: Address Type
@@ -473,12 +494,14 @@ qse_qsecash_marketdata_xdp_v2_6.address_type.dissect = function(buffer, offset, 
 
   local display = qse_qsecash_marketdata_xdp_v2_6.address_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.address_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.address_type, range, value, display)
 
   return offset + length, value
 end
 
--- Adjusted Closing Price
+-- ***********************************************************************
+-- Adjusted Closing Price: Adjusted VWAP/Closing Price (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price = {}
 
 -- Size: Adjusted Closing Price
@@ -499,12 +522,14 @@ qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.adjusted_closing_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.adjusted_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Aggregated Volume
+-- ***********************************************************************
+-- Aggregated Volume: Total quantity at the price of the current order
+
 qse_qsecash_marketdata_xdp_v2_6.aggregated_volume = {}
 
 -- Size: Aggregated Volume
@@ -525,12 +550,14 @@ qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.aggregated_volume, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.aggregated_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Algo
+-- ***********************************************************************
+-- Algo: Qatar Exchange only: Indicates which trading algorithm is used
+
 qse_qsecash_marketdata_xdp_v2_6.algo = {}
 
 -- Size: Algo
@@ -556,12 +583,15 @@ qse_qsecash_marketdata_xdp_v2_6.algo.dissect = function(buffer, offset, packet, 
   local value = qse_qsecash_marketdata_xdp_v2_6.algo.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.algo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.algo, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.algo, range, value, display)
 
   return offset + length, value
 end
 
--- Amount Traded
+-- ***********************************************************************
+-- Amount Traded: Total cumulated amount traded on the market since the beginning of the Trading day
+-- (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.amount_traded = {}
 
 -- Size: Amount Traded
@@ -582,12 +612,15 @@ qse_qsecash_marketdata_xdp_v2_6.amount_traded.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.amount_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.amount_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.amount_traded, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.amount_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Ask Price for Quote (To be calculated with the ScaleCode) Specific values: FF FF FF
+-- FE: Market Order or Market To Limit Order FF FF FF FD At Opening Order (NSC only)
+
 qse_qsecash_marketdata_xdp_v2_6.ask_price = {}
 
 -- Size: Ask Price
@@ -608,12 +641,14 @@ qse_qsecash_marketdata_xdp_v2_6.ask_price.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.ask_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: Total number of shares requested in sell orders at the ask price
+
 qse_qsecash_marketdata_xdp_v2_6.ask_size = {}
 
 -- Size: Ask Size
@@ -634,12 +669,15 @@ qse_qsecash_marketdata_xdp_v2_6.ask_size.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.ask_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_size, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Auth Shares
+-- ***********************************************************************
+-- Auth Shares: Not used OfficialQuotationList 416 Gives the section, heading and sub-headings in
+-- which the security is in HeadingNumber 2 Binary Int
+
 qse_qsecash_marketdata_xdp_v2_6.auth_shares = {}
 
 -- Size: Auth Shares
@@ -660,12 +698,16 @@ qse_qsecash_marketdata_xdp_v2_6.auth_shares.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.auth_shares.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.auth_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.auth_shares, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.auth_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Bic Depositary
+-- ***********************************************************************
+-- Bic Depositary: Identifies the depository organization for the shares of an instrument, or when
+-- the same organization manages several systems, this item identifies the relevant settlement
+-- system for settling trades on a given listed security
+
 qse_qsecash_marketdata_xdp_v2_6.bic_depositary = {}
 
 -- Size: Bic Depositary
@@ -699,12 +741,15 @@ qse_qsecash_marketdata_xdp_v2_6.bic_depositary.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.bic_depositary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.bic_depositary, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.bic_depositary, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Bid Price for Quote (To be calculated with the ScaleCode) Specific values: FF FF FF
+-- FE: Market Order or Market To Limit Order FF FF FF FD At Opening Order (NSC only)
+
 qse_qsecash_marketdata_xdp_v2_6.bid_price = {}
 
 -- Size: Bid Price
@@ -725,12 +770,14 @@ qse_qsecash_marketdata_xdp_v2_6.bid_price.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.bid_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Total number of shares requested in buy orders at the bid price
+
 qse_qsecash_marketdata_xdp_v2_6.bid_size = {}
 
 -- Size: Bid Size
@@ -751,12 +798,14 @@ qse_qsecash_marketdata_xdp_v2_6.bid_size.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.bid_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_size, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi
+-- ***********************************************************************
+-- Cfi: Classification code of a financial instrument defined by the ISO-10962 standard
+
 qse_qsecash_marketdata_xdp_v2_6.cfi = {}
 
 -- Size: Cfi
@@ -790,12 +839,14 @@ qse_qsecash_marketdata_xdp_v2_6.cfi.dissect = function(buffer, offset, packet, p
 
   local display = qse_qsecash_marketdata_xdp_v2_6.cfi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.cfi, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.cfi, range, value, display)
 
   return offset + length, value
 end
 
--- Class State
+-- ***********************************************************************
+-- Class State: For UTP traded instruments only
+
 qse_qsecash_marketdata_xdp_v2_6.class_state = {}
 
 -- Size: Class State
@@ -836,12 +887,14 @@ qse_qsecash_marketdata_xdp_v2_6.class_state.dissect = function(buffer, offset, p
 
   local display = qse_qsecash_marketdata_xdp_v2_6.class_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.class_state, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.class_state, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Level
+-- ***********************************************************************
+-- Clearing Level: Reference daily settlement index level (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.clearing_level = {}
 
 -- Size: Clearing Level
@@ -862,12 +915,14 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_level.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.clearing_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.clearing_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_level, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Time
+-- ***********************************************************************
+-- Clearing Time: Time of provisional daily settlement index level
+
 qse_qsecash_marketdata_xdp_v2_6.clearing_time = {}
 
 -- Size: Clearing Time
@@ -912,12 +967,14 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_time.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.clearing_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.clearing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: Current VWAP/Closing Price (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.closing_price = {}
 
 -- Size: Closing Price
@@ -938,12 +995,15 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.closing_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Rule
+-- ***********************************************************************
+-- Closing Price Rule: Indicate the Closing Price calculation rule, that can be: 1 - LTP (Last
+-- Traded Price) 2 - VWAP (Volume Weighted Average Price)
+
 qse_qsecash_marketdata_xdp_v2_6.closing_price_rule = {}
 
 -- Size: Closing Price Rule
@@ -964,12 +1024,14 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price_rule, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price_rule, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Reference Level
+-- ***********************************************************************
+-- Closing Reference Level: Reference closing index level (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_level = {}
 
 -- Size: Closing Reference Level
@@ -990,12 +1052,14 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.dissect = function(buffe
   local value = qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_level, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Reference Time
+-- ***********************************************************************
+-- Closing Reference Time: Time of provisional closing reference index level
+
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_time = {}
 
 -- Size: Closing Reference Time
@@ -1040,12 +1104,14 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_time, range, value, display)
 
   return offset + length, value
 end
 
--- Collar Type
+-- ***********************************************************************
+-- Collar Type: Defines the type of collars: D Dynamic collars S Static thresholds
+
 qse_qsecash_marketdata_xdp_v2_6.collar_type = {}
 
 -- Size: Collar Type
@@ -1071,12 +1137,15 @@ qse_qsecash_marketdata_xdp_v2_6.collar_type.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.collar_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.collar_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.collar_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.collar_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Quantity
+-- ***********************************************************************
+-- Cumulative Quantity: Cumulative number of shares traded on UTP/NSC since the start of the current
+-- trading session
+
 qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity = {}
 
 -- Size: Cumulative Quantity
@@ -1097,12 +1166,19 @@ qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.cumulative_quantity, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.cumulative_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Coef
+-- ***********************************************************************
+-- Currency Coef: Change ratio coefficient of currency applied to instrument: Used in conjunction
+-- with one of the change rate indicators in order to apply this coefficient to a currency among two
+-- available currencies defined for the instrument: - Trading currency - Currency code of strike
+-- price for Derivative Instrument The currency to which this coefficient will be applied depends on
+-- just one of the two values set to the related indicators (defined below in the integrity
+-- constraints)
+
 qse_qsecash_marketdata_xdp_v2_6.currency_coef = {}
 
 -- Size: Currency Coef
@@ -1123,12 +1199,14 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.currency_coef.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.currency_coef.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Coef Scale Code
+-- ***********************************************************************
+-- Currency Coef Scale Code: To be combined with CurrencyCoef
+
 qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code = {}
 
 -- Size: Currency Coef Scale Code
@@ -1149,12 +1227,15 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Date Of Last Trade
+-- ***********************************************************************
+-- Date Of Last Trade: Date of the last trading day during which a trade was executed for the
+-- instrument
+
 qse_qsecash_marketdata_xdp_v2_6.date_of_last_trade = {}
 
 -- Size: Date Of Last Trade
@@ -1187,12 +1268,15 @@ qse_qsecash_marketdata_xdp_v2_6.date_of_last_trade.dissect = function(buffer, of
 
   local display = qse_qsecash_marketdata_xdp_v2_6.date_of_last_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.date_of_last_trade, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.date_of_last_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Flag
+-- ***********************************************************************
+-- Delivery Flag: Indicates delivery method, and a client uses it to determine whether a packet is
+-- ZliB compressed
+
 qse_qsecash_marketdata_xdp_v2_6.delivery_flag = {}
 
 -- Size: Delivery Flag
@@ -1219,12 +1303,15 @@ qse_qsecash_marketdata_xdp_v2_6.delivery_flag.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.delivery_flag.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.delivery_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.delivery_flag, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.delivery_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Depositary List
+-- ***********************************************************************
+-- Depositary List: Identifies the possible main depository organizations (max 5) for the shares or
+-- bonds for an instrument
+
 qse_qsecash_marketdata_xdp_v2_6.depositary_list = {}
 
 -- Size: Depositary List
@@ -1272,12 +1359,14 @@ qse_qsecash_marketdata_xdp_v2_6.depositary_list.dissect = function(buffer, offse
     display = "Depositary List: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.depositary_list, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.depositary_list, range, value, display)
 
   return offset + length, value
 end
 
--- E Mail Msg Number
+-- ***********************************************************************
+-- E Mail Msg Number: Helps in rebuilding a mail message that was sent in several messages
+
 qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number = {}
 
 -- Size: E Mail Msg Number
@@ -1298,12 +1387,14 @@ qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.e_mail_msg_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.e_mail_msg_number, range, value, display)
 
   return offset + length, value
 end
 
--- Eod Time
+-- ***********************************************************************
+-- Eod Time: Time of End of day inquiry / Late Monitoring
+
 qse_qsecash_marketdata_xdp_v2_6.eod_time = {}
 
 -- Size: Eod Time
@@ -1337,12 +1428,18 @@ qse_qsecash_marketdata_xdp_v2_6.eod_time.dissect = function(buffer, offset, pack
 
   local display = qse_qsecash_marketdata_xdp_v2_6.eod_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.eod_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.eod_time, range, value, display)
 
   return offset + length, value
 end
 
--- Event Date
+-- ***********************************************************************
+-- Event Date: Date of the last modification of the characteristics of the instrument except the
+-- following ones (which are modified every day): - Previous day’s adjusted closing price
+-- (LastAdjPrice) - Previous day capital traded (PrevDayCapitalTraded) - Number of shares for this
+-- security traded on previous day (PrevVolumeTraded) - Date when the security last traded
+-- (DateOfLastTrade)
+
 qse_qsecash_marketdata_xdp_v2_6.event_date = {}
 
 -- Size: Event Date
@@ -1376,12 +1473,14 @@ qse_qsecash_marketdata_xdp_v2_6.event_date.dissect = function(buffer, offset, pa
 
   local display = qse_qsecash_marketdata_xdp_v2_6.event_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.event_date, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.event_date, range, value, display)
 
   return offset + length, value
 end
 
--- Filler Ascii Str 1
+-- ***********************************************************************
+-- Filler Ascii Str 1: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1 = {}
 
 -- Size: Filler Ascii Str 1
@@ -1402,12 +1501,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_1, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler Ascii Str 2
+-- ***********************************************************************
+-- Filler Ascii Str 2: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2 = {}
 
 -- Size: Filler Ascii Str 2
@@ -1428,12 +1529,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_2, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler Ascii Str 3
+-- ***********************************************************************
+-- Filler Ascii Str 3: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3 = {}
 
 -- Size: Filler Ascii Str 3
@@ -1454,12 +1557,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_3, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler Binary Int 1
+-- ***********************************************************************
+-- Filler Binary Int 1: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1 = {}
 
 -- Size: Filler Binary Int 1
@@ -1480,12 +1585,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_1, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler Binary Int 12
+-- ***********************************************************************
+-- Filler Binary Int 12: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12 = {}
 
 -- Size: Filler Binary Int 12
@@ -1506,12 +1613,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.dissect = function(buffer, 
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_12, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler Binary Int 2
+-- ***********************************************************************
+-- Filler Binary Int 2: For future use
+
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2 = {}
 
 -- Size: Filler Binary Int 2
@@ -1532,12 +1641,14 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_2, range, range:raw(), display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Financial Market Code
+-- ***********************************************************************
+-- Financial Market Code: Refer to appendix B
+
 qse_qsecash_marketdata_xdp_v2_6.financial_market_code = {}
 
 -- Size: Financial Market Code
@@ -1571,12 +1682,14 @@ qse_qsecash_marketdata_xdp_v2_6.financial_market_code.dissect = function(buffer,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.financial_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.financial_market_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.financial_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- First Level
+-- ***********************************************************************
+-- First Level: First index level broadcast (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.first_level = {}
 
 -- Size: First Level
@@ -1597,12 +1710,15 @@ qse_qsecash_marketdata_xdp_v2_6.first_level.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.first_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_level, range, value, display)
 
   return offset + length, value
 end
 
--- First Price
+-- ***********************************************************************
+-- First Price: First traded price for the current trading day (To be calculated with the
+-- PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.first_price = {}
 
 -- Size: First Price
@@ -1623,12 +1739,15 @@ qse_qsecash_marketdata_xdp_v2_6.first_price.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.first_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_price, range, value, display)
 
   return offset + length, value
 end
 
--- First Settlement Date
+-- ***********************************************************************
+-- First Settlement Date: Represents the first possible settlement date for a given instrument with
+-- the instrument's depository
+
 qse_qsecash_marketdata_xdp_v2_6.first_settlement_date = {}
 
 -- Size: First Settlement Date
@@ -1671,12 +1790,14 @@ qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.dissect = function(buffer,
     display = "First Settlement Date: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_settlement_date, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_settlement_date, range, value, display)
 
   return offset + length, value
 end
 
--- First Time
+-- ***********************************************************************
+-- First Time: Time of provisional first index level
+
 qse_qsecash_marketdata_xdp_v2_6.first_time = {}
 
 -- Size: First Time
@@ -1721,12 +1842,15 @@ qse_qsecash_marketdata_xdp_v2_6.first_time.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.first_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_time, range, value, display)
 
   return offset + length, value
 end
 
--- Fix Price Tick
+-- ***********************************************************************
+-- Fix Price Tick: Indicates the amount of the fixed tick size, if it has been defined at the
+-- instrument level
+
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick = {}
 
 -- Size: Fix Price Tick
@@ -1747,12 +1871,14 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick, range, value, display)
 
   return offset + length, value
 end
 
--- Fix Price Tick Scale Code
+-- ***********************************************************************
+-- Fix Price Tick Scale Code: To be combined with FixPriceTick
+
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code = {}
 
 -- Size: Fix Price Tick Scale Code
@@ -1773,12 +1899,15 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Forerunner Level
+-- ***********************************************************************
+-- Forerunner Level: The percentage of variation of the last Forerunner level for the index that is
+-- the subject of this message, if any (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.forerunner_level = {}
 
 -- Size: Forerunner Level
@@ -1799,12 +1928,14 @@ qse_qsecash_marketdata_xdp_v2_6.forerunner_level.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.forerunner_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.forerunner_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.forerunner_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.forerunner_level, range, value, display)
 
   return offset + length, value
 end
 
--- Halt Reason
+-- ***********************************************************************
+-- Halt Reason: Indicates the origin of halting for an instrument
+
 qse_qsecash_marketdata_xdp_v2_6.halt_reason = {}
 
 -- Size: Halt Reason
@@ -1832,12 +1963,15 @@ qse_qsecash_marketdata_xdp_v2_6.halt_reason.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.halt_reason.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.halt_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.halt_reason, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.halt_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Heading Number
+-- ***********************************************************************
+-- Heading Number: Gives the heading in which the security is in the Bulletin de la Cote Officielle.
+-- Used in Euronext only
+
 qse_qsecash_marketdata_xdp_v2_6.heading_number = {}
 
 -- Size: Heading Number
@@ -1858,12 +1992,14 @@ qse_qsecash_marketdata_xdp_v2_6.heading_number.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.heading_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.heading_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.heading_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.heading_number, range, value, display)
 
   return offset + length, value
 end
 
--- High Collar
+-- ***********************************************************************
+-- High Collar: Higher bound of the collar price range (To be calculated with the HighScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.high_collar = {}
 
 -- Size: High Collar
@@ -1884,12 +2020,14 @@ qse_qsecash_marketdata_xdp_v2_6.high_collar.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.high_collar.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_collar, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_collar, range, value, display)
 
   return offset + length, value
 end
 
--- High Level
+-- ***********************************************************************
+-- High Level: Highest index level (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.high_level = {}
 
 -- Size: High Level
@@ -1910,12 +2048,14 @@ qse_qsecash_marketdata_xdp_v2_6.high_level.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.high_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_level, range, value, display)
 
   return offset + length, value
 end
 
--- High Scale Code
+-- ***********************************************************************
+-- High Scale Code: To be combined with HighCollar
+
 qse_qsecash_marketdata_xdp_v2_6.high_scale_code = {}
 
 -- Size: High Scale Code
@@ -1936,12 +2076,14 @@ qse_qsecash_marketdata_xdp_v2_6.high_scale_code.dissect = function(buffer, offse
   local value = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- High Time
+-- ***********************************************************************
+-- High Time: Time of provisional highest index level
+
 qse_qsecash_marketdata_xdp_v2_6.high_time = {}
 
 -- Size: High Time
@@ -1986,12 +2128,14 @@ qse_qsecash_marketdata_xdp_v2_6.high_time.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.high_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_time, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Price
+-- ***********************************************************************
+-- Highest Price: Highest Price traded during the day(To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.highest_price = {}
 
 -- Size: Highest Price
@@ -2012,12 +2156,15 @@ qse_qsecash_marketdata_xdp_v2_6.highest_price.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.highest_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.highest_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.highest_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.highest_price, range, value, display)
 
   return offset + length, value
 end
 
--- Icb
+-- ***********************************************************************
+-- Icb: Identifies for a listed instrument, the economic subsector of the issuing company in the ICB
+-- (Industry Classification Benchmark) classification
+
 qse_qsecash_marketdata_xdp_v2_6.icb = {}
 
 -- Size: Icb
@@ -2051,12 +2198,15 @@ qse_qsecash_marketdata_xdp_v2_6.icb.dissect = function(buffer, offset, packet, p
 
   local display = qse_qsecash_marketdata_xdp_v2_6.icb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.icb, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.icb, range, value, display)
 
   return offset + length, value
 end
 
--- Im Price
+-- ***********************************************************************
+-- Im Price: Indicative Matching Price: Price at which transaction on a security would occur if
+-- Opening occurred at this moment (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.im_price = {}
 
 -- Size: Im Price
@@ -2077,12 +2227,15 @@ qse_qsecash_marketdata_xdp_v2_6.im_price.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.im_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.im_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_price, range, value, display)
 
   return offset + length, value
 end
 
--- Im Volume
+-- ***********************************************************************
+-- Im Volume: Indicative Matching Volume: Volume that would be exchanged if Auction occurred at this
+-- moment
+
 qse_qsecash_marketdata_xdp_v2_6.im_volume = {}
 
 -- Size: Im Volume
@@ -2103,12 +2256,15 @@ qse_qsecash_marketdata_xdp_v2_6.im_volume.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.im_volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.im_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_volume, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Index Frequency
+-- ***********************************************************************
+-- Index Frequency: Frequency of index calculation: ‘C’ - Continuous calculation ‘D’ - Discontinuous
+-- calculation
+
 qse_qsecash_marketdata_xdp_v2_6.index_frequency = {}
 
 -- Size: Index Frequency
@@ -2129,12 +2285,15 @@ qse_qsecash_marketdata_xdp_v2_6.index_frequency.dissect = function(buffer, offse
   local value = qse_qsecash_marketdata_xdp_v2_6.index_frequency.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_frequency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_frequency, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_frequency, range, value, display)
 
   return offset + length, value
 end
 
--- Index Level
+-- ***********************************************************************
+-- Index Level: The value of the last level for the index that is the subject of this message To be
+-- calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.index_level = {}
 
 -- Size: Index Level
@@ -2155,12 +2314,14 @@ qse_qsecash_marketdata_xdp_v2_6.index_level.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.index_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Index Level Code
+
 qse_qsecash_marketdata_xdp_v2_6.index_level_code = {}
 
 -- Size: Index Level Code
@@ -2181,12 +2342,16 @@ qse_qsecash_marketdata_xdp_v2_6.index_level_code.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.index_level_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_level_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level_code, range, value, display)
 
   return offset + length, value
 end
 
--- Index Set Of Var Price Tick
+-- ***********************************************************************
+-- Index Set Of Var Price Tick: When the instrument's tick is defined via a Variable Tick Table: The
+-- key for the variable price tick table consists of two data items [the index for a set of variable
+-- price ticks, the lowest value in a range of prices]
+
 qse_qsecash_marketdata_xdp_v2_6.index_set_of_var_price_tick = {}
 
 -- Size: Index Set Of Var Price Tick
@@ -2220,12 +2385,14 @@ qse_qsecash_marketdata_xdp_v2_6.index_set_of_var_price_tick.dissect = function(b
 
   local display = qse_qsecash_marketdata_xdp_v2_6.index_set_of_var_price_tick.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_set_of_var_price_tick, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_set_of_var_price_tick, range, value, display)
 
   return offset + length, value
 end
 
--- Indicator
+-- ***********************************************************************
+-- Indicator: This field indicates the start of the Instrument characteristic flow
+
 qse_qsecash_marketdata_xdp_v2_6.indicator = {}
 
 -- Size: Indicator
@@ -2246,12 +2413,14 @@ qse_qsecash_marketdata_xdp_v2_6.indicator.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Code
+-- ***********************************************************************
+-- Industry Code: Not used
+
 qse_qsecash_marketdata_xdp_v2_6.industry_code = {}
 
 -- Size: Industry Code
@@ -2285,12 +2454,14 @@ qse_qsecash_marketdata_xdp_v2_6.industry_code.dissect = function(buffer, offset,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.industry_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.industry_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.industry_code, range, value, display)
 
   return offset + length, value
 end
 
--- Industry Text
+-- ***********************************************************************
+-- Industry Text: Not used
+
 qse_qsecash_marketdata_xdp_v2_6.industry_text = {}
 
 -- Size: Industry Text
@@ -2324,12 +2495,15 @@ qse_qsecash_marketdata_xdp_v2_6.industry_text.dissect = function(buffer, offset,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.industry_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.industry_text, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.industry_text, range, value, display)
 
   return offset + length, value
 end
 
--- Instance Id
+-- ***********************************************************************
+-- Instance Id: Indicates the number of instances for a given trading engine rebroadcasting
+-- orderbooks
+
 qse_qsecash_marketdata_xdp_v2_6.instance_id = {}
 
 -- Size: Instance Id
@@ -2350,12 +2524,14 @@ qse_qsecash_marketdata_xdp_v2_6.instance_id.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.instance_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instance_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instance_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instance_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Category
+-- ***********************************************************************
+-- Instrument Category: Indicates to which category, the security belongs
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_category = {}
 
 -- Size: Instrument Category
@@ -2384,12 +2560,15 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_category.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_category.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_category, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_category, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Code
+-- ***********************************************************************
+-- Instrument Code: Isin Code, International Securities Identification Number, according to the
+-- ISO-6166
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_code = {}
 
 -- Size: Instrument Code
@@ -2423,12 +2602,15 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_code.dissect = function(buffer, offse
 
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Factor
+-- ***********************************************************************
+-- Instrument Factor: Capitalization adjustment coefficient of an instrument in the index (To be
+-- calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_factor = {}
 
 -- Size: Instrument Factor
@@ -2449,12 +2631,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_factor.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_factor.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_factor, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_factor, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group Code
+-- ***********************************************************************
+-- Instrument Group Code: Instrument Group / Class Identification
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_code = {}
 
 -- Size: Instrument Group Code
@@ -2488,12 +2672,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_group_code.dissect = function(buffer,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_group_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Group State
+-- ***********************************************************************
+-- Instrument Group State: For NSC traded instrument-groups only
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_state = {}
 
 -- Size: Instrument Group State
@@ -2526,12 +2712,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_group_state, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_group_state, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Of Component
+-- ***********************************************************************
+-- Instrument Id Of Component: Trading code (if any, else ISIN code) ID of index component
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_id_of_component = {}
 
 -- Size: Instrument Id Of Component
@@ -2565,12 +2753,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_id_of_component.dissect = function(bu
 
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_id_of_component.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_id_of_component, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_id_of_component, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Instrument Name
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_name = {}
 
 -- Size: Instrument Name
@@ -2604,12 +2794,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_name.dissect = function(buffer, offse
 
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_name, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument State
+-- ***********************************************************************
+-- Instrument State: Indicates the state of the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_state = {}
 
 -- Size: Instrument State
@@ -2637,12 +2829,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument State Tcs
+-- ***********************************************************************
+-- Instrument State Tcs: Indicates if trade declaration/reporting is authorized in TCS
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs = {}
 
 -- Size: Instrument State Tcs
@@ -2679,12 +2873,15 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.dissect = function(buffer, 
     display = "Instrument State Tcs: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state_tcs, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state_tcs, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Trading Status
+-- ***********************************************************************
+-- Instrument Trading Status: Indicates whether trading on an instrument is suspended, halted or
+-- resumed:
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status = {}
 
 -- Size: Instrument Trading Status
@@ -2719,12 +2916,14 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.dissect = function(buf
     display = "Instrument Trading Status: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_trading_status, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Valuation Price
+-- ***********************************************************************
+-- Instrument Valuation Price: Indicates whether the data item “last price” is a valuation price
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price = {}
 
 -- Size: Instrument Valuation Price
@@ -2750,12 +2949,15 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.dissect = function(bu
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_valuation_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_valuation_price, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Weight
+-- ***********************************************************************
+-- Instrument Weight: Instrument's weight (in %) in previous day's reference capitalization of the
+-- index (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.instrument_weight = {}
 
 -- Size: Instrument Weight
@@ -2776,12 +2978,15 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_weight.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_weight, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Issuing Country Code
+-- ***********************************************************************
+-- Issuing Country Code: Country code of location for the corporate headquarters of the company that
+-- issued the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.issuing_country_code = {}
 
 -- Size: Issuing Country Code
@@ -2815,12 +3020,15 @@ qse_qsecash_marketdata_xdp_v2_6.issuing_country_code.dissect = function(buffer, 
 
   local display = qse_qsecash_marketdata_xdp_v2_6.issuing_country_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.issuing_country_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.issuing_country_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Adj Price
+-- ***********************************************************************
+-- Last Adj Price: Last traded price of the previous trading day after application of the adjustment
+-- coefficient (To be calculated with the LastAdjPriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price = {}
 
 -- Size: Last Adj Price
@@ -2841,12 +3049,14 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Adj Price Scale Code
+-- ***********************************************************************
+-- Last Adj Price Scale Code: To be combined with LastAdjPrice
+
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code = {}
 
 -- Size: Last Adj Price Scale Code
@@ -2867,12 +3077,15 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Most recent traded price for the current trading day (To be calculated with the
+-- PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.last_price = {}
 
 -- Size: Last Price
@@ -2893,12 +3106,14 @@ qse_qsecash_marketdata_xdp_v2_6.last_price.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Contains the last cached PacketSeqNum that the Refresh is valid to
+
 qse_qsecash_marketdata_xdp_v2_6.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -2919,12 +3134,14 @@ qse_qsecash_marketdata_xdp_v2_6.last_seq_num.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.last_seq_num.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Level Scale Code
+-- ***********************************************************************
+-- Level Scale Code: To be combined with IndexLevel, ForerunnerLevel, SessionHigh, SessionLow
+
 qse_qsecash_marketdata_xdp_v2_6.level_scale_code = {}
 
 -- Size: Level Scale Code
@@ -2945,12 +3162,15 @@ qse_qsecash_marketdata_xdp_v2_6.level_scale_code.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.level_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.level_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.level_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.level_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Link Id
+-- ***********************************************************************
+-- Link Id: The LinkID identifies a unique transaction in the matching and allows you to correlate
+-- execution reports and quotes to the last sale
+
 qse_qsecash_marketdata_xdp_v2_6.link_id = {}
 
 -- Size: Link Id
@@ -2971,12 +3191,15 @@ qse_qsecash_marketdata_xdp_v2_6.link_id.dissect = function(buffer, offset, packe
   local value = qse_qsecash_marketdata_xdp_v2_6.link_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.link_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.link_id, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidation Level
+-- ***********************************************************************
+-- Liquidation Level: Reference at-expiration settlement index level (To be calculated with the
+-- LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.liquidation_level = {}
 
 -- Size: Liquidation Level
@@ -2997,12 +3220,14 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_level.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.liquidation_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.liquidation_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_level, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidation Time
+-- ***********************************************************************
+-- Liquidation Time: Time of provisional expiation settlement index level
+
 qse_qsecash_marketdata_xdp_v2_6.liquidation_time = {}
 
 -- Size: Liquidation Time
@@ -3047,12 +3272,15 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_time.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.liquidation_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.liquidation_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_time, range, value, display)
 
   return offset + length, value
 end
 
--- Local Name
+-- ***********************************************************************
+-- Local Name: Qatar Exchange only: Instrument name in local language (Arabic character set
+-- ISO-8859-6 for QE)
+
 qse_qsecash_marketdata_xdp_v2_6.local_name = {}
 
 -- Size: Local Name
@@ -3086,12 +3314,15 @@ qse_qsecash_marketdata_xdp_v2_6.local_name.dissect = function(buffer, offset, pa
 
   local display = qse_qsecash_marketdata_xdp_v2_6.local_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.local_name, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.local_name, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size
+-- ***********************************************************************
+-- Lot Size: Expressed in number of shares or in an amount or a volume of the capital, of the lot
+-- size
+
 qse_qsecash_marketdata_xdp_v2_6.lot_size = {}
 
 -- Size: Lot Size
@@ -3112,12 +3343,14 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.lot_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Size Scale Code
+-- ***********************************************************************
+-- Lot Size Scale Code: To be combined with LotSize
+
 qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code = {}
 
 -- Size: Lot Size Scale Code
@@ -3138,12 +3371,14 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Low Collar
+-- ***********************************************************************
+-- Low Collar: Lower bound of the collar price range (To be calculated with the LowScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.low_collar = {}
 
 -- Size: Low Collar
@@ -3164,12 +3399,14 @@ qse_qsecash_marketdata_xdp_v2_6.low_collar.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.low_collar.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_collar.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_collar, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Low Level
+-- ***********************************************************************
+-- Low Level: Lowest index level (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.low_level = {}
 
 -- Size: Low Level
@@ -3190,12 +3427,14 @@ qse_qsecash_marketdata_xdp_v2_6.low_level.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.low_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_level, range, value, display)
 
   return offset + length, value
 end
 
--- Low Scale Code
+-- ***********************************************************************
+-- Low Scale Code: To be combined with LowCollar
+
 qse_qsecash_marketdata_xdp_v2_6.low_scale_code = {}
 
 -- Size: Low Scale Code
@@ -3216,12 +3455,14 @@ qse_qsecash_marketdata_xdp_v2_6.low_scale_code.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.low_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Low Time
+-- ***********************************************************************
+-- Low Time: Time of provisional lowest index level
+
 qse_qsecash_marketdata_xdp_v2_6.low_time = {}
 
 -- Size: Low Time
@@ -3266,12 +3507,14 @@ qse_qsecash_marketdata_xdp_v2_6.low_time.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.low_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_time, range, value, display)
 
   return offset + length, value
 end
 
--- Lowest Price
+-- ***********************************************************************
+-- Lowest Price: Lowest Price traded during the day(To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.lowest_price = {}
 
 -- Size: Lowest Price
@@ -3292,12 +3535,16 @@ qse_qsecash_marketdata_xdp_v2_6.lowest_price.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.lowest_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lowest_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lowest_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.lowest_price, range, value, display)
 
   return offset + length, value
 end
 
--- Main Depositary
+-- ***********************************************************************
+-- Main Depositary: Identifies the default (or main) depository organisation of the instrument (for
+-- Euronext, between the possible 5 depositaries registered for Euronext markets) used by priority
+-- for the settlement (e.g.: multi-listed instruments which have several depositories)
+
 qse_qsecash_marketdata_xdp_v2_6.main_depositary = {}
 
 -- Size: Main Depositary
@@ -3331,12 +3578,14 @@ qse_qsecash_marketdata_xdp_v2_6.main_depositary.dissect = function(buffer, offse
 
   local display = qse_qsecash_marketdata_xdp_v2_6.main_depositary.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.main_depositary, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.main_depositary, range, value, display)
 
   return offset + length, value
 end
 
--- Market Feed Code
+-- ***********************************************************************
+-- Market Feed Code: "Market data flow" to which the instrument belongs
+
 qse_qsecash_marketdata_xdp_v2_6.market_feed_code = {}
 
 -- Size: Market Feed Code
@@ -3370,12 +3619,15 @@ qse_qsecash_marketdata_xdp_v2_6.market_feed_code.dissect = function(buffer, offs
 
   local display = qse_qsecash_marketdata_xdp_v2_6.market_feed_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_feed_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_feed_code, range, value, display)
 
   return offset + length, value
 end
 
--- Market Indicator
+-- ***********************************************************************
+-- Market Indicator: Indicates the market regulations governing the market on which the security is
+-- traded
+
 qse_qsecash_marketdata_xdp_v2_6.market_indicator = {}
 
 -- Size: Market Indicator
@@ -3402,12 +3654,14 @@ qse_qsecash_marketdata_xdp_v2_6.market_indicator.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.market_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.market_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment
+-- ***********************************************************************
+-- Market Segment: Qatar Exchange only: Market segment
+
 qse_qsecash_marketdata_xdp_v2_6.market_segment = {}
 
 -- Size: Market Segment
@@ -3441,12 +3695,14 @@ qse_qsecash_marketdata_xdp_v2_6.market_segment.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.market_segment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_segment, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_segment, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Length of the message body, excluding the 2 byte MsgSize field
+
 qse_qsecash_marketdata_xdp_v2_6.message_size = {}
 
 -- Size: Message Size
@@ -3467,12 +3723,14 @@ qse_qsecash_marketdata_xdp_v2_6.message_size.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.message_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_size, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: The type of this message
+
 qse_qsecash_marketdata_xdp_v2_6.message_type = {}
 
 -- Size: Message Type
@@ -3520,12 +3778,15 @@ qse_qsecash_marketdata_xdp_v2_6.message_type.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.message_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Identifies the market to which an instrument y belongs by its MIC (Market Identification
+-- code), according to ISO 10383
+
 qse_qsecash_marketdata_xdp_v2_6.mic = {}
 
 -- Size: Mic
@@ -3559,12 +3820,15 @@ qse_qsecash_marketdata_xdp_v2_6.mic.dissect = function(buffer, offset, packet, p
 
   local display = qse_qsecash_marketdata_xdp_v2_6.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.mic, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Mic List
+-- ***********************************************************************
+-- Mic List: Identifies the markets on which a security is listed by its MIC (Market Identification
+-- Code)
+
 qse_qsecash_marketdata_xdp_v2_6.mic_list = {}
 
 -- Size: Mic List
@@ -3598,12 +3862,14 @@ qse_qsecash_marketdata_xdp_v2_6.mic_list.dissect = function(buffer, offset, pack
 
   local display = qse_qsecash_marketdata_xdp_v2_6.mic_list.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.mic_list, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.mic_list, range, value, display)
 
   return offset + length, value
 end
 
--- Mnemo
+-- ***********************************************************************
+-- Mnemo: Mnemonic code of the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.mnemo = {}
 
 -- Size: Mnemo
@@ -3637,12 +3903,14 @@ qse_qsecash_marketdata_xdp_v2_6.mnemo.dissect = function(buffer, offset, packet,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.mnemo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.mnemo, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.mnemo, range, value, display)
 
   return offset + length, value
 end
 
--- Nb Trades
+-- ***********************************************************************
+-- Nb Trades: Number of Trades executed on the market since the beginning of the Trading Day
+
 qse_qsecash_marketdata_xdp_v2_6.nb_trades = {}
 
 -- Size: Nb Trades
@@ -3663,12 +3931,14 @@ qse_qsecash_marketdata_xdp_v2_6.nb_trades.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.nb_trades.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nb_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nb_trades, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.nb_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Nom Mkdt Price Scale Code
+-- ***********************************************************************
+-- Nom Mkdt Price Scale Code: To be combined with NomMkdtPrice
+
 qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code = {}
 
 -- Size: Nom Mkdt Price Scale Code
@@ -3689,12 +3959,15 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkdt_price_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkdt_price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Nom Mkt Price
+-- ***********************************************************************
+-- Nom Mkt Price: Amount of the nominal value of the security (To be calculated with the
+-- NomMktPriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price = {}
 
 -- Size: Nom Mkt Price
@@ -3715,12 +3988,15 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkt_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkt_price, range, value, display)
 
   return offset + length, value
 end
 
--- Num Of Securities Quoted
+-- ***********************************************************************
+-- Num Of Securities Quoted: Number of instruments in the index that have actually traded (active
+-- instruments)
+
 qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted = {}
 
 -- Size: Num Of Securities Quoted
@@ -3741,12 +4017,14 @@ qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.num_of_securities_quoted, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.num_of_securities_quoted, range, value, display)
 
   return offset + length, value
 end
 
--- Number Ask Orders
+-- ***********************************************************************
+-- Number Ask Orders: Number of sell orders at the ask price
+
 qse_qsecash_marketdata_xdp_v2_6.number_ask_orders = {}
 
 -- Size: Number Ask Orders
@@ -3767,12 +4045,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_ask_orders, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_ask_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Bid Orders
+-- ***********************************************************************
+-- Number Bid Orders: Number of buy orders at the bid price
+
 qse_qsecash_marketdata_xdp_v2_6.number_bid_orders = {}
 
 -- Size: Number Bid Orders
@@ -3793,12 +4073,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_bid_orders, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_bid_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Number Instrument Circ
+-- ***********************************************************************
+-- Number Instrument Circ: Number of shares issued/bonds outstanding after payments
+
 qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ = {}
 
 -- Size: Number Instrument Circ
@@ -3819,12 +4101,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_instrument_circ, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_instrument_circ, range, value, display)
 
   return offset + length, value
 end
 
--- Number Msg Entries
+-- ***********************************************************************
+-- Number Msg Entries: The number of messages that are contained within the packet
+
 qse_qsecash_marketdata_xdp_v2_6.number_msg_entries = {}
 
 -- Size: Number Msg Entries
@@ -3845,12 +4129,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_msg_entries, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_msg_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Conponents
+-- ***********************************************************************
+-- Number Of Conponents: Total number of instruments in the index
+
 qse_qsecash_marketdata_xdp_v2_6.number_of_conponents = {}
 
 -- Size: Number Of Conponents
@@ -3871,12 +4157,15 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.dissect = function(buffer, 
   local value = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_conponents, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_conponents, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Message
+-- ***********************************************************************
+-- Number Of Message: Helps in rebuilding a mail message that was sent in several transmission
+-- (between 1 to 20)
+
 qse_qsecash_marketdata_xdp_v2_6.number_of_message = {}
 
 -- Size: Number Of Message
@@ -3897,12 +4186,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_message.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.number_of_message.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_message, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Number Orders
+-- ***********************************************************************
+-- Number Orders: Number of orders in the Book at the price of the current order
+
 qse_qsecash_marketdata_xdp_v2_6.number_orders = {}
 
 -- Size: Number Orders
@@ -3923,12 +4214,14 @@ qse_qsecash_marketdata_xdp_v2_6.number_orders.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.number_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_orders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_orders, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_orders, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Reference Level
+-- ***********************************************************************
+-- Opening Reference Level: Reference opening index level (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_level = {}
 
 -- Size: Opening Reference Level
@@ -3949,12 +4242,14 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.dissect = function(buffe
   local value = qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_level, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Reference Time
+-- ***********************************************************************
+-- Opening Reference Time: Time of provisional opening reference index level
+
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_time = {}
 
 -- Size: Opening Reference Time
@@ -3999,12 +4294,15 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Trade Indicator
+-- ***********************************************************************
+-- Opening Trade Indicator: If the trade took place during the opening auction or during the core
+-- session
+
 qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator = {}
 
 -- Size: Opening Trade Indicator
@@ -4030,12 +4328,14 @@ qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.dissect = function(buffe
   local value = qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_trade_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Date
+-- ***********************************************************************
+-- Order Date: Date of order (YYYYMMDD)
+
 qse_qsecash_marketdata_xdp_v2_6.order_date = {}
 
 -- Size: Order Date
@@ -4059,12 +4359,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_date.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.order_date.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_date, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Entry Rejection
+-- ***********************************************************************
+-- Order Entry Rejection: Indicates whether order entry is allowed or forbidden
+
 qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection = {}
 
 -- Size: Order Entry Rejection
@@ -4101,12 +4403,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.dissect = function(buffer,
     display = "Order Entry Rejection: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_entry_rejection, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_entry_rejection, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Identifies the uniqueness of the order, when combined with OrderDate
+
 qse_qsecash_marketdata_xdp_v2_6.order_id = {}
 
 -- Size: Order Id
@@ -4127,12 +4431,15 @@ qse_qsecash_marketdata_xdp_v2_6.order_id.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.order_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Origin
+-- ***********************************************************************
+-- Order Origin: QATAR EXCHANGE ONLY: Order Origin (so that the FIFO-Origin priority can be
+-- determined)
+
 qse_qsecash_marketdata_xdp_v2_6.order_origin = {}
 
 -- Size: Order Origin
@@ -4153,12 +4460,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_origin.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.order_origin.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_origin, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Date
+-- ***********************************************************************
+-- Order Priority Date: Date giving the priority of the order (YYYYMMDD)
+
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date = {}
 
 -- Size: Order Priority Date
@@ -4179,12 +4488,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_date.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_date.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_date, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Micro Secs
+-- ***********************************************************************
+-- Order Priority Micro Secs: Number of micro seconds in the current millisecond
+
 qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs = {}
 
 -- Size: Order Priority Micro Secs
@@ -4205,12 +4516,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_micro_secs, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Time
+-- ***********************************************************************
+-- Order Priority Time: Time giving the priority of the order (HHMMSSsss)
+
 qse_qsecash_marketdata_xdp_v2_6.order_priority_time = {}
 
 -- Size: Order Priority Time
@@ -4236,12 +4549,14 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_time.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_time, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Type of Order
+
 qse_qsecash_marketdata_xdp_v2_6.order_type = {}
 
 -- Size: Order Type
@@ -4269,12 +4584,15 @@ qse_qsecash_marketdata_xdp_v2_6.order_type.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.order_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Id Number
+-- ***********************************************************************
+-- Original Trade Id Number: This field refers to the initial TradeIDNumber of the trade concerned
+-- (as reported in a 220/240 message) in this cancellation message
+
 qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number = {}
 
 -- Size: Original Trade Id Number
@@ -4295,12 +4613,14 @@ qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.original_trade_id_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.original_trade_id_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet in bytes, including the 16 byte packet header
+
 qse_qsecash_marketdata_xdp_v2_6.packet_length = {}
 
 -- Size: Packet Length
@@ -4321,12 +4641,17 @@ qse_qsecash_marketdata_xdp_v2_6.packet_length.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.packet_length.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_length, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Sequence Number
+-- ***********************************************************************
+-- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
+-- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
+-- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
+-- the last market data packet or packet sequence number reset packet
+
 qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number = {}
 
 -- Size: Packet Sequence Number
@@ -4347,12 +4672,16 @@ qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_sequence_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Identifier for the type of data contained in the packet. If all messages within a
+-- packet are of the same message type the packet type equals that message type, and if not it is
+-- set to the generic packet type of the feed
+
 qse_qsecash_marketdata_xdp_v2_6.packet_type = {}
 
 -- Size: Packet Type
@@ -4382,12 +4711,15 @@ qse_qsecash_marketdata_xdp_v2_6.packet_type.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.packet_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Percent Variation Prev Clos
+-- ***********************************************************************
+-- Percent Variation Prev Clos: Percentage of variation for last index level vs. previous day's
+-- closing (To be calculated with the VariationScaleCode).
+
 qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos = {}
 
 -- Size: Percent Variation Prev Clos
@@ -4408,12 +4740,15 @@ qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.dissect = function(b
   local value = qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percent_variation_prev_clos, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.percent_variation_prev_clos, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Of Capitalization
+-- ***********************************************************************
+-- Percentage Of Capitalization: Percentage of capitalization for the active instruments in the
+-- index (To be calculated with the PercentageScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization = {}
 
 -- Size: Percentage Of Capitalization
@@ -4434,12 +4769,14 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.dissect = function(
   local value = qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_of_capitalization, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_of_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Scale Code
+-- ***********************************************************************
+-- Percentage Scale Code: To be combined with PercentageOfCapitalization
+
 qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code = {}
 
 -- Size: Percentage Scale Code
@@ -4460,12 +4797,14 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.dissect = function(buffer,
   local value = qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Period Indicator
+-- ***********************************************************************
+-- Period Indicator: Indicates for which day the characteristics of the instrument will be effective
+
 qse_qsecash_marketdata_xdp_v2_6.period_indicator = {}
 
 -- Size: Period Indicator
@@ -4491,12 +4830,15 @@ qse_qsecash_marketdata_xdp_v2_6.period_indicator.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.period_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.period_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Period Side
+-- ***********************************************************************
+-- Period Side: This indicator indicates the side phase for an instrument being in a Bid only
+-- situation or Offer only situation
+
 qse_qsecash_marketdata_xdp_v2_6.period_side = {}
 
 -- Size: Period Side
@@ -4533,12 +4875,15 @@ qse_qsecash_marketdata_xdp_v2_6.period_side.dissect = function(buffer, offset, p
     display = "Period Side: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_side, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_side, range, value, display)
 
   return offset + length, value
 end
 
--- Preliminary Opening Level
+-- ***********************************************************************
+-- Preliminary Opening Level: Preliminary Opening index level(To be calculated with the
+-- LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level = {}
 
 -- Size: Preliminary Opening Level
@@ -4559,12 +4904,14 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_level, range, value, display)
 
   return offset + length, value
 end
 
--- Preliminary Opening Time
+-- ***********************************************************************
+-- Preliminary Opening Time: Time of provisional opening index level
+
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time = {}
 
 -- Size: Preliminary Opening Time
@@ -4609,12 +4956,15 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Day Capital Traded
+-- ***********************************************************************
+-- Prev Day Capital Traded: Cumulative capital traded for all previous day trades on a security (To
+-- be calculated with the PrevDayCapitalTradedScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded = {}
 
 -- Size: Prev Day Capital Traded
@@ -4635,12 +4985,14 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.dissect = function(buffe
   local value = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Day Capital Traded Scale Code
+-- ***********************************************************************
+-- Prev Day Capital Traded Scale Code: To be combined with PrevDayCapitalTraded
+
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code = {}
 
 -- Size: Prev Day Capital Traded Scale Code
@@ -4661,12 +5013,15 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.dissect = fun
   local value = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Prev Volume Traded
+-- ***********************************************************************
+-- Prev Volume Traded: Number of shares traded on this security during trading day identified by
+-- 'DateOfLastTrade'
+
 qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded = {}
 
 -- Size: Prev Volume Traded
@@ -4687,12 +5042,15 @@ qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_volume_traded, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_volume_traded, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Close
+-- ***********************************************************************
+-- Previous Close: Previous day's reference closing level for the index (To be calculated with the
+-- LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.previous_close = {}
 
 -- Size: Previous Close
@@ -4713,12 +5071,14 @@ qse_qsecash_marketdata_xdp_v2_6.previous_close.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.previous_close.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.previous_close.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.previous_close, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.previous_close, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the trade (To be calculated with the PriceScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.price = {}
 
 -- Size: Price
@@ -4739,12 +5099,14 @@ qse_qsecash_marketdata_xdp_v2_6.price.dissect = function(buffer, offset, packet,
   local value = qse_qsecash_marketdata_xdp_v2_6.price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: To be combined with IMPrice
+
 qse_qsecash_marketdata_xdp_v2_6.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -4765,12 +5127,14 @@ qse_qsecash_marketdata_xdp_v2_6.price_scale_code.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Priority Indicator
+-- ***********************************************************************
+-- Priority Indicator: Urgency of the mail, valid values: ‘O’ - Urgent message
+
 qse_qsecash_marketdata_xdp_v2_6.priority_indicator = {}
 
 -- Size: Priority Indicator
@@ -4796,12 +5160,14 @@ qse_qsecash_marketdata_xdp_v2_6.priority_indicator.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.priority_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.priority_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.priority_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.priority_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Prog Opening Time
+-- ***********************************************************************
+-- Prog Opening Time: Instrument opening time that has been programmed by the Cash Market Operations
+
 qse_qsecash_marketdata_xdp_v2_6.prog_opening_time = {}
 
 -- Size: Prog Opening Time
@@ -4826,12 +5192,15 @@ qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prog_opening_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.prog_opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Qty Shares
+-- ***********************************************************************
+-- Qty Shares: Cumulated Quantity traded (number of shares) on the market since the beginning of the
+-- Trading Day
+
 qse_qsecash_marketdata_xdp_v2_6.qty_shares = {}
 
 -- Size: Qty Shares
@@ -4852,12 +5221,15 @@ qse_qsecash_marketdata_xdp_v2_6.qty_shares.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.qty_shares.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.qty_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.qty_shares, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.qty_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Notation
+-- ***********************************************************************
+-- Quantity Notation: Specifies the nature of the amount expression used for negotiating the
+-- instrument on the market
+
 qse_qsecash_marketdata_xdp_v2_6.quantity_notation = {}
 
 -- Size: Quantity Notation
@@ -4891,12 +5263,14 @@ qse_qsecash_marketdata_xdp_v2_6.quantity_notation.dissect = function(buffer, off
 
   local display = qse_qsecash_marketdata_xdp_v2_6.quantity_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quantity_notation, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.quantity_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: Liquidity provider presence indicator:
+
 qse_qsecash_marketdata_xdp_v2_6.quote_condition = {}
 
 -- Size: Quote Condition
@@ -4934,12 +5308,14 @@ qse_qsecash_marketdata_xdp_v2_6.quote_condition.dissect = function(buffer, offse
     display = "Quote Condition: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Link Id
+-- ***********************************************************************
+-- Quote Link Id: Identifies a unique quote that the Trade executed against
+
 qse_qsecash_marketdata_xdp_v2_6.quote_link_id = {}
 
 -- Size: Quote Link Id
@@ -4960,12 +5336,15 @@ qse_qsecash_marketdata_xdp_v2_6.quote_link_id.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_link_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_link_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Number
+-- ***********************************************************************
+-- Quote Number: Indicates the level in the order book for the given aggregate quote, derived from
+-- it’s price value
+
 qse_qsecash_marketdata_xdp_v2_6.quote_number = {}
 
 -- Size: Quote Number
@@ -4986,12 +5365,15 @@ qse_qsecash_marketdata_xdp_v2_6.quote_number.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.quote_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.quote_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_number, range, value, display)
 
   return offset + length, value
 end
 
--- Rebroadcast Indicator
+-- ***********************************************************************
+-- Rebroadcast Indicator: On occasion the 542 message carrying the closing level of the previous day
+-- is rebroadcast at the beginning of the trading day
+
 qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator = {}
 
 -- Size: Rebroadcast Indicator
@@ -5017,12 +5399,15 @@ qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.dissect = function(buffer,
   local value = qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.rebroadcast_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.rebroadcast_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Expiry Date
+-- ***********************************************************************
+-- Repo Expiry Date: Represents the inclusive date until which a lending/borrowing contract can be
+-- traded
+
 qse_qsecash_marketdata_xdp_v2_6.repo_expiry_date = {}
 
 -- Size: Repo Expiry Date
@@ -5056,12 +5441,15 @@ qse_qsecash_marketdata_xdp_v2_6.repo_expiry_date.dissect = function(buffer, offs
 
   local display = qse_qsecash_marketdata_xdp_v2_6.repo_expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_expiry_date, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Repo Indicator
+-- ***********************************************************************
+-- Repo Indicator: Indicates whether the security listed underlies any loan contracts, meaning it
+-- has been admitted to the Deferred Settlement system and/or to the lending market
+
 qse_qsecash_marketdata_xdp_v2_6.repo_indicator = {}
 
 -- Size: Repo Indicator
@@ -5090,12 +5478,15 @@ qse_qsecash_marketdata_xdp_v2_6.repo_indicator.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.repo_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.repo_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Retransmission Indicator
+-- ***********************************************************************
+-- Retransmission Indicator: Indicates the status of the retransmission for the instance of the
+-- trading engine: 'B' Beginning of the retransmission 'E' End of the retransmission
+
 qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator = {}
 
 -- Size: Retransmission Indicator
@@ -5116,12 +5507,15 @@ qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.retransmission_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.retransmission_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Section Number
+-- ***********************************************************************
+-- Section Number: Gives the section in which the security is in the Bulletin de la Cote Officielle.
+-- Used in Euronext only
+
 qse_qsecash_marketdata_xdp_v2_6.section_number = {}
 
 -- Size: Section Number
@@ -5142,12 +5536,17 @@ qse_qsecash_marketdata_xdp_v2_6.section_number.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.section_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.section_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.section_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.section_number, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: Timestamp in milliseconds indicating the packet broadcast time. The number represents
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
+-- trait represents, so the field carries no epoch and a reader resolves the absolute time against
+-- the Sunday preceding the capture
+
 qse_qsecash_marketdata_xdp_v2_6.send_time = {}
 
 -- Size: Send Time
@@ -5168,12 +5567,14 @@ qse_qsecash_marketdata_xdp_v2_6.send_time.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.send_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.send_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Indicator
+-- ***********************************************************************
+-- Sending Indicator: Indicate the "sending mode" that can be: 1 - Real Time 2 - Batch mode
+
 qse_qsecash_marketdata_xdp_v2_6.sending_indicator = {}
 
 -- Size: Sending Indicator
@@ -5194,12 +5595,14 @@ qse_qsecash_marketdata_xdp_v2_6.sending_indicator.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.sending_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.sending_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.sending_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.sending_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Current sequence number message
+
 qse_qsecash_marketdata_xdp_v2_6.sequence_number = {}
 
 -- Size: Sequence Number
@@ -5220,12 +5623,17 @@ qse_qsecash_marketdata_xdp_v2_6.sequence_number.dissect = function(buffer, offse
   local value = qse_qsecash_marketdata_xdp_v2_6.sequence_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Service Id
+-- ***********************************************************************
+-- Service Id: Numeric value identifying the broadcast stream. Qatar Exchange production streams are
+-- 201 Equities All Data, 202 Equities Trades and Quotes, 204 Equities Orders, 207 Indices
+-- Composition and Values, 208 Off Exchange Trade Reporting Referential Data and 209 Off Exchange
+-- Trade Reporting Trade Reporting
+
 qse_qsecash_marketdata_xdp_v2_6.service_id = {}
 
 -- Size: Service Id
@@ -5246,12 +5654,14 @@ qse_qsecash_marketdata_xdp_v2_6.service_id.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.service_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.service_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.service_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.service_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session High
+-- ***********************************************************************
+-- Session High: Highest level of the day (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.session_high = {}
 
 -- Size: Session High
@@ -5272,12 +5682,14 @@ qse_qsecash_marketdata_xdp_v2_6.session_high.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.session_high.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_high, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_high, range, value, display)
 
   return offset + length, value
 end
 
--- Session Low
+-- ***********************************************************************
+-- Session Low: Lowest level of the day (To be calculated with the LevelScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.session_low = {}
 
 -- Size: Session Low
@@ -5298,12 +5710,14 @@ qse_qsecash_marketdata_xdp_v2_6.session_low.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.session_low.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_low, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_low, range, value, display)
 
   return offset + length, value
 end
 
--- Session Type
+-- ***********************************************************************
+-- Session Type: Market Session
+
 qse_qsecash_marketdata_xdp_v2_6.session_type = {}
 
 -- Size: Session Type
@@ -5330,12 +5744,14 @@ qse_qsecash_marketdata_xdp_v2_6.session_type.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.session_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_type, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_type, range, value, display)
 
   return offset + length, value
 end
 
--- Shares Out
+-- ***********************************************************************
+-- Shares Out: Not used
+
 qse_qsecash_marketdata_xdp_v2_6.shares_out = {}
 
 -- Size: Shares Out
@@ -5356,12 +5772,14 @@ qse_qsecash_marketdata_xdp_v2_6.shares_out.dissect = function(buffer, offset, pa
   local value = qse_qsecash_marketdata_xdp_v2_6.shares_out.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.shares_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.shares_out, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.shares_out, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Indicates the side of the order
+
 qse_qsecash_marketdata_xdp_v2_6.side = {}
 
 -- Size: Side
@@ -5397,12 +5815,15 @@ qse_qsecash_marketdata_xdp_v2_6.side.dissect = function(buffer, offset, packet, 
     display = "Side: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.side, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Small Trade
+-- ***********************************************************************
+-- Small Trade: Qatar Exchange only: Instrument trade amount under which a trade is considered as
+-- small
+
 qse_qsecash_marketdata_xdp_v2_6.small_trade = {}
 
 -- Size: Small Trade
@@ -5423,12 +5844,15 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.small_trade.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.small_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade, range, value, display)
 
   return offset + length, value
 end
 
--- Small Trade Indicator
+-- ***********************************************************************
+-- Small Trade Indicator: QATAR EXCHANGE ONLY: This field indicates if the trade is a small trade or
+-- not
+
 qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator = {}
 
 -- Size: Small Trade Indicator
@@ -5464,12 +5888,15 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.dissect = function(buffer,
     display = "Small Trade Indicator: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Source Seq Num
+-- ***********************************************************************
+-- Source Seq Num: This field specifies the sequence number assigned by the source system to this
+-- message
+
 qse_qsecash_marketdata_xdp_v2_6.source_seq_num = {}
 
 -- Size: Source Seq Num
@@ -5490,12 +5917,14 @@ qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect = function(buffer, offset
   local value = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_seq_num, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time
+-- ***********************************************************************
+-- Source Time: This field specifies the message generation time
+
 qse_qsecash_marketdata_xdp_v2_6.source_time = {}
 
 -- Size: Source Time
@@ -5540,12 +5969,14 @@ qse_qsecash_marketdata_xdp_v2_6.source_time.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.source_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time, range, value, display)
 
   return offset + length, value
 end
 
--- Source Time Micro Secs
+-- ***********************************************************************
+-- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
+
 qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs = {}
 
 -- Size: Source Time Micro Secs
@@ -5566,12 +5997,14 @@ qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect = function(buffer
   local value = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time_micro_secs, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time_micro_secs, range, value, display)
 
   return offset + length, value
 end
 
--- Start Date Halting
+-- ***********************************************************************
+-- Start Date Halting: Date when suspension of trading started for an instrument
+
 qse_qsecash_marketdata_xdp_v2_6.start_date_halting = {}
 
 -- Size: Start Date Halting
@@ -5604,12 +6037,14 @@ qse_qsecash_marketdata_xdp_v2_6.start_date_halting.dissect = function(buffer, of
 
   local display = qse_qsecash_marketdata_xdp_v2_6.start_date_halting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_date_halting, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_date_halting, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time Halting
+-- ***********************************************************************
+-- Start Time Halting: Time when suspension of trading started for an instrument
+
 qse_qsecash_marketdata_xdp_v2_6.start_time_halting = {}
 
 -- Size: Start Time Halting
@@ -5634,12 +6069,14 @@ qse_qsecash_marketdata_xdp_v2_6.start_time_halting.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.start_time_halting.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.start_time_halting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_time_halting, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_time_halting, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Exchange Code
+-- ***********************************************************************
+-- Stock Exchange Code: Indicates the Market Place
+
 qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code = {}
 
 -- Size: Stock Exchange Code
@@ -5660,12 +6097,15 @@ qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.stock_exchange_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.stock_exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Currency
+-- ***********************************************************************
+-- Strike Currency: Code for the currency of the strike price applied for an instrument whose
+-- maturity is reached (ISO 4217-3A)
+
 qse_qsecash_marketdata_xdp_v2_6.strike_currency = {}
 
 -- Size: Strike Currency
@@ -5699,12 +6139,15 @@ qse_qsecash_marketdata_xdp_v2_6.strike_currency.dissect = function(buffer, offse
 
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_currency, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Currency Indicator
+-- ***********************************************************************
+-- Strike Currency Indicator: Change rate indicator for currency of the strike price Indicates if
+-- the change rate will be applied to the currency defined for strike prices of the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator = {}
 
 -- Size: Strike Currency Indicator
@@ -5725,12 +6168,15 @@ qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.dissect = function(buf
   local value = qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_currency_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: The specified price of an option contract at which the contract may be exercised,
+-- whereby a call option buyer can buy the underlying or a put option buyer can sell the underlying
+
 qse_qsecash_marketdata_xdp_v2_6.strike_price = {}
 
 -- Size: Strike Price
@@ -5751,12 +6197,14 @@ qse_qsecash_marketdata_xdp_v2_6.strike_price.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.strike_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Scale Code
+-- ***********************************************************************
+-- Strike Scale Code: To be combined with StrikePrice
+
 qse_qsecash_marketdata_xdp_v2_6.strike_scale_code = {}
 
 -- Size: Strike Scale Code
@@ -5777,12 +6225,14 @@ qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Index
+-- ***********************************************************************
+-- Symbol Index: UTP-MD proprietary identification of the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.symbol_index = {}
 
 -- Size: Symbol Index
@@ -5803,12 +6253,14 @@ qse_qsecash_marketdata_xdp_v2_6.symbol_index.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.symbol_index.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.symbol_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.symbol_index, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.symbol_index, range, value, display)
 
   return offset + length, value
 end
 
--- System Id
+-- ***********************************************************************
+-- System Id: The ID of the originating Exchange/System of the message
+
 qse_qsecash_marketdata_xdp_v2_6.system_id = {}
 
 -- Size: System Id
@@ -5829,12 +6281,14 @@ qse_qsecash_marketdata_xdp_v2_6.system_id.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.system_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.system_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.system_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.system_id, range, value, display)
 
   return offset + length, value
 end
 
--- Tax Code
+-- ***********************************************************************
+-- Tax Code: Tax deduction code to which the security belongs
+
 qse_qsecash_marketdata_xdp_v2_6.tax_code = {}
 
 -- Size: Tax Code
@@ -5861,12 +6315,14 @@ qse_qsecash_marketdata_xdp_v2_6.tax_code.dissect = function(buffer, offset, pack
   local value = qse_qsecash_marketdata_xdp_v2_6.tax_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.tax_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.tax_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.tax_code, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Text, line break (@), page break (#)
+
 qse_qsecash_marketdata_xdp_v2_6.text = {}
 
 -- Size: Text
@@ -5900,12 +6356,16 @@ qse_qsecash_marketdata_xdp_v2_6.text.dissect = function(buffer, offset, packet, 
 
   local display = qse_qsecash_marketdata_xdp_v2_6.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.text, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Direction
+-- ***********************************************************************
+-- Tick Direction: Symbol of the variation of the price versus the previous (traded or reference)
+-- price, valid values: ‘+’ - positive ‘-‘ - negative ‘0’ - no variation or data field not
+-- significant Null - not significant
+
 qse_qsecash_marketdata_xdp_v2_6.tick_direction = {}
 
 -- Size: Tick Direction
@@ -5942,12 +6402,14 @@ qse_qsecash_marketdata_xdp_v2_6.tick_direction.dissect = function(buffer, offset
     display = "Tick Direction: No Value"
   end
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.tick_direction, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.tick_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Time Closing 1
+-- ***********************************************************************
+-- Time Closing 1: Indicates the closing time of the Class / Instrument Group for the session nd
+
 qse_qsecash_marketdata_xdp_v2_6.time_closing_1 = {}
 
 -- Size: Time Closing 1
@@ -5981,12 +6443,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_1.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_closing_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_1, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_1, range, value, display)
 
   return offset + length, value
 end
 
--- Time Closing 2
+-- ***********************************************************************
+-- Time Closing 2: Indicates, if applicable, the closing time of 2 auction rd
+
 qse_qsecash_marketdata_xdp_v2_6.time_closing_2 = {}
 
 -- Size: Time Closing 2
@@ -6020,12 +6484,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_2.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_closing_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_2, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_2, range, value, display)
 
   return offset + length, value
 end
 
--- Time Closing 3
+-- ***********************************************************************
+-- Time Closing 3: Indicates, if applicable, the closing time of 3 auction
+
 qse_qsecash_marketdata_xdp_v2_6.time_closing_3 = {}
 
 -- Size: Time Closing 3
@@ -6059,12 +6525,15 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_3.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_closing_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_3, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_closing_3, range, value, display)
 
   return offset + length, value
 end
 
--- Time Lag Euronext Utc
+-- ***********************************************************************
+-- Time Lag Euronext Utc: Used for Euronext/MiFID: Effective difference time between CET (Euronext
+-- time) and UTC
+
 qse_qsecash_marketdata_xdp_v2_6.time_lag_euronext_utc = {}
 
 -- Size: Time Lag Euronext Utc
@@ -6098,12 +6567,15 @@ qse_qsecash_marketdata_xdp_v2_6.time_lag_euronext_utc.dissect = function(buffer,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_lag_euronext_utc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_lag_euronext_utc, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_lag_euronext_utc, range, value, display)
 
   return offset + length, value
 end
 
--- Time Lag Mi Fid Reg Utc
+-- ***********************************************************************
+-- Time Lag Mi Fid Reg Utc: Used for Euronext/MiFID: Effective time difference between MiFID
+-- regulators and UTC
+
 qse_qsecash_marketdata_xdp_v2_6.time_lag_mi_fid_reg_utc = {}
 
 -- Size: Time Lag Mi Fid Reg Utc
@@ -6137,12 +6609,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_lag_mi_fid_reg_utc.dissect = function(buffe
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_lag_mi_fid_reg_utc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_lag_mi_fid_reg_utc, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_lag_mi_fid_reg_utc, range, value, display)
 
   return offset + length, value
 end
 
--- Time Opening 1
+-- ***********************************************************************
+-- Time Opening 1: Indicates the opening time of the Class / Instrument Group for the session
+
 qse_qsecash_marketdata_xdp_v2_6.time_opening_1 = {}
 
 -- Size: Time Opening 1
@@ -6176,12 +6650,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_1.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_opening_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_1, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_1, range, value, display)
 
   return offset + length, value
 end
 
--- Time Opening 2
+-- ***********************************************************************
+-- Time Opening 2: Indicates, if applicable, the opening time of 2 auction nd
+
 qse_qsecash_marketdata_xdp_v2_6.time_opening_2 = {}
 
 -- Size: Time Opening 2
@@ -6215,12 +6691,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_2.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_opening_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_2, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_2, range, value, display)
 
   return offset + length, value
 end
 
--- Time Opening 3
+-- ***********************************************************************
+-- Time Opening 3: Indicates, if applicable, the opening time of 3 auction rd
+
 qse_qsecash_marketdata_xdp_v2_6.time_opening_3 = {}
 
 -- Size: Time Opening 3
@@ -6254,12 +6732,15 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_3.dissect = function(buffer, offset
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_opening_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_3, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_opening_3, range, value, display)
 
   return offset + length, value
 end
 
--- Time Pre Opening 1
+-- ***********************************************************************
+-- Time Pre Opening 1: Indicates the pre-opening time of the Class / Instrument Group for the
+-- session
+
 qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_1 = {}
 
 -- Size: Time Pre Opening 1
@@ -6293,12 +6774,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_1.dissect = function(buffer, of
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_1, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_1, range, value, display)
 
   return offset + length, value
 end
 
--- Time Pre Opening 2
+-- ***********************************************************************
+-- Time Pre Opening 2: Indicates, if applicable, the pre-opening time of 2 auction nd
+
 qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_2 = {}
 
 -- Size: Time Pre Opening 2
@@ -6332,12 +6815,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_2.dissect = function(buffer, of
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_2, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_2, range, value, display)
 
   return offset + length, value
 end
 
--- Time Pre Opening 3
+-- ***********************************************************************
+-- Time Pre Opening 3: Indicates, if applicable, the pre-opening time of 3 auction rd
+
 qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_3 = {}
 
 -- Size: Time Pre Opening 3
@@ -6371,12 +6856,14 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_3.dissect = function(buffer, of
 
   local display = qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_3, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.time_pre_opening_3, range, value, display)
 
   return offset + length, value
 end
 
--- Title
+-- ***********************************************************************
+-- Title: Title of the mail
+
 qse_qsecash_marketdata_xdp_v2_6.title = {}
 
 -- Size: Title
@@ -6410,12 +6897,14 @@ qse_qsecash_marketdata_xdp_v2_6.title.dissect = function(buffer, offset, packet,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.title.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.title, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.title, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Cond 2
+-- ***********************************************************************
+-- Trad Cond 2: Sequencing related conditions, Last of a series of trades at the same price
+
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_2 = {}
 
 -- Size: Trad Cond 2
@@ -6441,12 +6930,14 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_2, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_2, range, value, display)
 
   return offset + length, value
 end
 
--- Trad Cond 3
+-- ***********************************************************************
+-- Trad Cond 3: Trade related conditions, Cross trade indicator
+
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_3 = {}
 
 -- Size: Trad Cond 3
@@ -6473,12 +6964,14 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.dissect = function(buffer, offset, p
   local value = qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_3, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_3, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Number
+-- ***********************************************************************
+-- Trade Id Number: Unique numeric and increasing Identifier of the trade, set by the trading engine
+
 qse_qsecash_marketdata_xdp_v2_6.trade_id_number = {}
 
 -- Size: Trade Id Number
@@ -6499,12 +6992,14 @@ qse_qsecash_marketdata_xdp_v2_6.trade_id_number.dissect = function(buffer, offse
   local value = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_id_number, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_id_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Origin
+-- ***********************************************************************
+-- Trade Origin: QATAR EXCHANGE ONLY: This field indicates the origin of the trade
+
 qse_qsecash_marketdata_xdp_v2_6.trade_origin = {}
 
 -- Size: Trade Origin
@@ -6530,12 +7025,14 @@ qse_qsecash_marketdata_xdp_v2_6.trade_origin.dissect = function(buffer, offset, 
   local value = qse_qsecash_marketdata_xdp_v2_6.trade_origin.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trade_origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_origin, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_origin, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Code
+-- ***********************************************************************
+-- Trading Code: Trading code of the instrument
+
 qse_qsecash_marketdata_xdp_v2_6.trading_code = {}
 
 -- Size: Trading Code
@@ -6569,12 +7066,14 @@ qse_qsecash_marketdata_xdp_v2_6.trading_code.dissect = function(buffer, offset, 
 
   local display = qse_qsecash_marketdata_xdp_v2_6.trading_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency
+-- ***********************************************************************
+-- Trading Currency: Code of the currency in which the instrument is traded
+
 qse_qsecash_marketdata_xdp_v2_6.trading_currency = {}
 
 -- Size: Trading Currency
@@ -6608,12 +7107,16 @@ qse_qsecash_marketdata_xdp_v2_6.trading_currency.dissect = function(buffer, offs
 
   local display = qse_qsecash_marketdata_xdp_v2_6.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Currency Indicator
+-- ***********************************************************************
+-- Trading Currency Indicator: Change rate indicator for currency of Instrument Traded Price:
+-- Indicates if the change rate will be applied to the currency defined for traded prices of the
+-- instrument
+
 qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator = {}
 
 -- Size: Trading Currency Indicator
@@ -6634,12 +7137,14 @@ qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.dissect = function(bu
   local value = qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_currency_indicator, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_currency_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Engine Id
+-- ***********************************************************************
+-- Trading Engine Id: Code identifying the trading engine
+
 qse_qsecash_marketdata_xdp_v2_6.trading_engine_id = {}
 
 -- Size: Trading Engine Id
@@ -6673,12 +7178,14 @@ qse_qsecash_marketdata_xdp_v2_6.trading_engine_id.dissect = function(buffer, off
 
   local display = qse_qsecash_marketdata_xdp_v2_6.trading_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_engine_id, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_engine_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Ask Price
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price = {}
 
 -- Size: Type Of Ask Price
@@ -6705,12 +7212,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_ask_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Bid Price
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price = {}
 
 -- Size: Type Of Bid Price
@@ -6737,12 +7246,15 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.dissect = function(buffer, off
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_bid_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Corporate Event
+-- ***********************************************************************
+-- Type Of Corporate Event: Indicates the last type of corporate event that has occurred on an
+-- instrument, such as detachment of rights, or of coupons
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_corporate_event = {}
 
 -- Size: Type Of Corporate Event
@@ -6791,12 +7303,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_corporate_event.dissect = function(buffe
 
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_corporate_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_corporate_event, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_corporate_event, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Derivatives
+-- ***********************************************************************
+-- Type Of Derivatives: Type of derivative instrument associated to the security
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives = {}
 
 -- Size: Type Of Derivatives
@@ -6824,12 +7338,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.dissect = function(buffer, o
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_derivatives, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_derivatives, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Type Of Instrument
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_instrument = {}
 
 -- Size: Type Of Instrument
@@ -6850,12 +7366,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_instrument, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Last Price
+-- ***********************************************************************
+-- Type Of Last Price: Indicates the message trade type
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_last_price = {}
 
 -- Size: Type Of Last Price
@@ -6881,12 +7399,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.dissect = function(buffer, of
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_last_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Level
+-- ***********************************************************************
+-- Type Of Level: ‘1’ - Price level ‘2’ - Gross profitability level ‘3’ - Net profitability level
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_level = {}
 
 -- Size: Type Of Level
@@ -6907,12 +7427,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_level.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_level, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_level, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Market Admission
+-- ***********************************************************************
+-- Type Of Market Admission: Indicates the type of market to which a security has been listed
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission = {}
 
 -- Size: Type Of Market Admission
@@ -6933,12 +7455,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.dissect = function(buff
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_market_admission, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_market_admission, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Message
+-- ***********************************************************************
+-- Type Of Message: General contents of the message
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_message = {}
 
 -- Size: Type Of Message
@@ -6965,12 +7489,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_message.dissect = function(buffer, offse
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_message.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_message, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Price
+-- ***********************************************************************
+-- Type Of Price: Market- Code identifying the type of price that is updated
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_price = {}
 
 -- Size: Type Of Price
@@ -7008,12 +7534,14 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_price.dissect = function(buffer, offset,
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_price, range, value, display)
 
   return offset + length, value
 end
 
--- Type Of Unit Exp
+-- ***********************************************************************
+-- Type Of Unit Exp: Unit in which the security is quoted
+
 qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp = {}
 
 -- Size: Type Of Unit Exp
@@ -7042,12 +7570,15 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.dissect = function(buffer, offs
   local value = qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_unit_exp, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_unit_exp, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Repo Isin Code
+-- ***********************************************************************
+-- Underlying Repo Isin Code: Underlying security (security used in the loan quotation system) for
+-- loan contracts at given value on centralized lending market
+
 qse_qsecash_marketdata_xdp_v2_6.underlying_repo_isin_code = {}
 
 -- Size: Underlying Repo Isin Code
@@ -7081,12 +7612,14 @@ qse_qsecash_marketdata_xdp_v2_6.underlying_repo_isin_code.dissect = function(buf
 
   local display = qse_qsecash_marketdata_xdp_v2_6.underlying_repo_isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.underlying_repo_isin_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.underlying_repo_isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Wisin Code
+-- ***********************************************************************
+-- Underlying Wisin Code: Gives the trading code of the underlying listed security of a warrant
+
 qse_qsecash_marketdata_xdp_v2_6.underlying_wisin_code = {}
 
 -- Size: Underlying Wisin Code
@@ -7120,12 +7653,14 @@ qse_qsecash_marketdata_xdp_v2_6.underlying_wisin_code.dissect = function(buffer,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.underlying_wisin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.underlying_wisin_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.underlying_wisin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Us Indicators
+-- ***********************************************************************
+-- Us Indicators: Not used
+
 qse_qsecash_marketdata_xdp_v2_6.us_indicators = {}
 
 -- Size: Us Indicators
@@ -7159,12 +7694,17 @@ qse_qsecash_marketdata_xdp_v2_6.us_indicators.dissect = function(buffer, offset,
 
   local display = qse_qsecash_marketdata_xdp_v2_6.us_indicators.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.us_indicators, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.us_indicators, range, value, display)
 
   return offset + length, value
 end
 
--- Variation
+-- ***********************************************************************
+-- Variation: Percentage variation of the last IMP against the previous day’s reference price for
+-- the stock concerned, ie the last known price can be the last adjusted closing price or the last
+-- price indication (if an indication was entered after the last traded price).(To be calculated
+-- with the VariationScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.variation = {}
 
 -- Size: Variation
@@ -7185,12 +7725,15 @@ qse_qsecash_marketdata_xdp_v2_6.variation.dissect = function(buffer, offset, pac
   local value = qse_qsecash_marketdata_xdp_v2_6.variation.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation, range, value, display)
 
   return offset + length, value
 end
 
--- Variation From Previous Days Price
+-- ***********************************************************************
+-- Variation From Previous Days Price: Percentage of variation for day's index / Previous day's
+-- reference (To be calculated with the VariationScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price = {}
 
 -- Size: Variation From Previous Days Price
@@ -7211,12 +7754,15 @@ qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.dissect = fun
   local value = qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_from_previous_days_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_from_previous_days_price, range, value, display)
 
   return offset + length, value
 end
 
--- Variation Last Price
+-- ***********************************************************************
+-- Variation Last Price: Percentage variation of today’s price/last reference price(To be calculated
+-- with the VariationScaleCode)
+
 qse_qsecash_marketdata_xdp_v2_6.variation_last_price = {}
 
 -- Size: Variation Last Price
@@ -7237,12 +7783,14 @@ qse_qsecash_marketdata_xdp_v2_6.variation_last_price.dissect = function(buffer, 
   local value = qse_qsecash_marketdata_xdp_v2_6.variation_last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_last_price, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Variation Scale Code
+-- ***********************************************************************
+-- Variation Scale Code: To be combined with Variation
+
 qse_qsecash_marketdata_xdp_v2_6.variation_scale_code = {}
 
 -- Size: Variation Scale Code
@@ -7263,12 +7811,14 @@ qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.dissect = function(buffer, 
   local value = qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_scale_code, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Number of shares transacted in this trade
+
 qse_qsecash_marketdata_xdp_v2_6.volume = {}
 
 -- Size: Volume
@@ -7289,7 +7839,7 @@ qse_qsecash_marketdata_xdp_v2_6.volume.dissect = function(buffer, offset, packet
   local value = qse_qsecash_marketdata_xdp_v2_6.volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.volume, range, value, display)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -7299,7 +7849,9 @@ end
 -- Dissect Qse QseCash MarketData Xdp 2.6
 -----------------------------------------------------------------------
 
--- End Refresh Message
+-- ***********************************************************************
+-- End Refresh Message: A refresh cycle ends with an End Refresh message on the multicast channels.
+
 qse_qsecash_marketdata_xdp_v2_6.end_refresh_message = {}
 
 -- Size: End Refresh Message
@@ -7325,12 +7877,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.end_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.end_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.end_refresh_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.end_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.end_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7339,7 +7891,10 @@ qse_qsecash_marketdata_xdp_v2_6.end_refresh_message.dissect = function(buffer, o
   end
 end
 
--- Start Refresh Message
+-- ***********************************************************************
+-- Start Refresh Message: A refresh cycle begins with a Start Refresh message on the multicast
+-- channels.
+
 qse_qsecash_marketdata_xdp_v2_6.start_refresh_message = {}
 
 -- Size: Start Refresh Message
@@ -7365,12 +7920,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.start_refresh_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_refresh_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_refresh_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.start_refresh_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.start_refresh_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7379,7 +7934,10 @@ qse_qsecash_marketdata_xdp_v2_6.start_refresh_message.dissect = function(buffer,
   end
 end
 
--- Index Composition Message
+-- ***********************************************************************
+-- Index Composition Message: An Index Composition message transmits one instrument making up an
+-- index, its weight and its adjustment coefficient.
+
 qse_qsecash_marketdata_xdp_v2_6.index_composition_message = {}
 
 -- Size: Index Composition Message
@@ -7453,12 +8011,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.index_composition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_composition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_composition_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.index_composition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.index_composition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7467,7 +8025,10 @@ qse_qsecash_marketdata_xdp_v2_6.index_composition_message.dissect = function(buf
   end
 end
 
--- Index Summary Message
+-- ***********************************************************************
+-- Index Summary Message: An Index Summary message gives the summary of an index for the trading
+-- day.
+
 qse_qsecash_marketdata_xdp_v2_6.index_summary_message = {}
 
 -- Size: Index Summary Message
@@ -7593,12 +8154,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.index_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_summary_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.index_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.index_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7607,7 +8168,9 @@ qse_qsecash_marketdata_xdp_v2_6.index_summary_message.dissect = function(buffer,
   end
 end
 
--- Real Time Index Message
+-- ***********************************************************************
+-- Real Time Index Message: A Real Time Index message carries the current level of an index.
+
 qse_qsecash_marketdata_xdp_v2_6.real_time_index_message = {}
 
 -- Size: Real Time Index Message
@@ -7705,12 +8268,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.real_time_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.real_time_index_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7719,7 +8282,11 @@ qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.dissect = function(buffe
   end
 end
 
--- Orderbook Retransmission Delimiter Message
+-- ***********************************************************************
+-- Orderbook Retransmission Delimiter Message: An Orderbook Retransmission Delimiter message
+-- delimits the retransmission of a market sheet, so that the order book is cleaned before the
+-- orders that follow are applied.
+
 qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message = {}
 
 -- Size: Orderbook Retransmission Delimiter Message
@@ -7761,12 +8328,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.orderbook_retransmission_delimiter_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.orderbook_retransmission_delimiter_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7775,7 +8342,10 @@ qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.disse
   end
 end
 
--- Order Update Market Sheet Message
+-- ***********************************************************************
+-- Order Update Market Sheet Message: An Order Update message carries a single order of the market
+-- sheet, so that the order book of an instrument may be rebuilt and maintained.
+
 qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message = {}
 
 -- Size: Order Update Market Sheet Message
@@ -7885,12 +8455,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_update_market_sheet_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_update_market_sheet_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7899,7 +8469,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.dissect = func
   end
 end
 
--- Quotes Message
+-- ***********************************************************************
+-- Quotes Message: A Quotes message carries the best limits of the order book for an instrument.
+
 qse_qsecash_marketdata_xdp_v2_6.quotes_message = {}
 
 -- Size: Quotes Message
@@ -7997,12 +8569,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.quotes_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quotes_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.quotes_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.quotes_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.quotes_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8011,7 +8583,11 @@ qse_qsecash_marketdata_xdp_v2_6.quotes_message.dissect = function(buffer, offset
   end
 end
 
--- Vwap Closing Price Message
+-- ***********************************************************************
+-- Vwap Closing Price Message: A VWAP - Closing Price message contains the real time Volume-Weighted
+-- Average Price for an instrument together with the current closing price. This message is used
+-- exclusively at Qatar Exchange.
+
 qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message = {}
 
 -- Size: Vwap Closing Price Message
@@ -8089,12 +8665,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.vwap_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.vwap_closing_price_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8103,7 +8679,10 @@ qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.dissect = function(bu
   end
 end
 
--- Auction Summary Message
+-- ***********************************************************************
+-- Auction Summary Message: An Auction Summary message summarises the trades resulting from an
+-- auction.
+
 qse_qsecash_marketdata_xdp_v2_6.auction_summary_message = {}
 
 -- Size: Auction Summary Message
@@ -8189,12 +8768,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.auction_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.auction_summary_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8203,7 +8782,10 @@ qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.dissect = function(buffe
   end
 end
 
--- Price Update Message
+-- ***********************************************************************
+-- Price Update Message: A Price Update message updates the statistics of an instrument without
+-- carrying a new trade.
+
 qse_qsecash_marketdata_xdp_v2_6.price_update_message = {}
 
 -- Size: Price Update Message
@@ -8281,12 +8863,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.price_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.price_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.price_update_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.price_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.price_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8295,7 +8877,10 @@ qse_qsecash_marketdata_xdp_v2_6.price_update_message.dissect = function(buffer, 
   end
 end
 
--- Trade Full Information Message
+-- ***********************************************************************
+-- Trade Full Information Message: A Trade Full Information message carries a trade along with the
+-- cumulated statistics of the instrument for the trading day.
+
 qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message = {}
 
 -- Size: Trade Full Information Message
@@ -8409,12 +8994,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_full_information_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_full_information_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8423,7 +9008,10 @@ qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.dissect = functio
   end
 end
 
--- Trade Cancellation Message
+-- ***********************************************************************
+-- Trade Cancellation Message: A Trade Cancellation message announces the cancellation of a trade
+-- previously published.
+
 qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message = {}
 
 -- Size: Trade Cancellation Message
@@ -8477,12 +9065,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_cancellation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_cancellation_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8491,7 +9079,10 @@ qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.dissect = function(bu
   end
 end
 
--- Trade Creation Message
+-- ***********************************************************************
+-- Trade Creation Message: A Trade Creation message announces a trade that has just been created in
+-- the trading engine.
+
 qse_qsecash_marketdata_xdp_v2_6.trade_creation_message = {}
 
 -- Size: Trade Creation Message
@@ -8573,12 +9164,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_creation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_creation_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8587,7 +9178,10 @@ qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.dissect = function(buffer
   end
 end
 
--- Referential Message
+-- ***********************************************************************
+-- Referential Message: A Referential message carries the characteristics of an instrument,
+-- including its standard identifiers, trading parameters and reference prices.
+
 qse_qsecash_marketdata_xdp_v2_6.referential_message = {}
 
 -- Size: Referential Message
@@ -8921,12 +9515,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.referential_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8935,7 +9529,10 @@ qse_qsecash_marketdata_xdp_v2_6.referential_message.dissect = function(buffer, o
   end
 end
 
--- End Referential Message
+-- ***********************************************************************
+-- End Referential Message: An End Referential message marks the end of the broadcast of the
+-- reference data.
+
 qse_qsecash_marketdata_xdp_v2_6.end_referential_message = {}
 
 -- Size: End Referential Message
@@ -8969,12 +9566,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.end_referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.end_referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.end_referential_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.end_referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.end_referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8983,7 +9580,10 @@ qse_qsecash_marketdata_xdp_v2_6.end_referential_message.dissect = function(buffe
   end
 end
 
--- Start Referential Message
+-- ***********************************************************************
+-- Start Referential Message: A Start Referential message marks the beginning of the broadcast of
+-- the reference data.
+
 qse_qsecash_marketdata_xdp_v2_6.start_referential_message = {}
 
 -- Size: Start Referential Message
@@ -9017,12 +9617,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.start_referential_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_referential_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_referential_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.start_referential_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.start_referential_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9031,7 +9631,10 @@ qse_qsecash_marketdata_xdp_v2_6.start_referential_message.dissect = function(buf
   end
 end
 
--- Global Market Activity Summary Message
+-- ***********************************************************************
+-- Global Market Activity Summary Message: A Global Market Activity Summary message provides an
+-- overall summary of the global market activity. This message is used only at Qatar Exchange.
+
 qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message = {}
 
 -- Size: Global Market Activity Summary Message
@@ -9093,12 +9696,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.global_market_activity_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.global_market_activity_summary_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9107,7 +9710,10 @@ qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.dissect =
   end
 end
 
--- Session Timetable Message
+-- ***********************************************************************
+-- Session Timetable Message: A Session Timetable message gives the timetable of the trading session
+-- for a group of instruments.
+
 qse_qsecash_marketdata_xdp_v2_6.session_timetable_message = {}
 
 -- Size: Session Timetable Message
@@ -9201,12 +9807,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_timetable_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_timetable_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9215,7 +9821,10 @@ qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.dissect = function(buf
   end
 end
 
--- Collars Message
+-- ***********************************************************************
+-- Collars Message: A Collars message gives the upper and lower price thresholds beyond which an
+-- instrument is reserved.
+
 qse_qsecash_marketdata_xdp_v2_6.collars_message = {}
 
 -- Size: Collars Message
@@ -9285,12 +9894,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.collars_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.collars_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.collars_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.collars_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.collars_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9299,7 +9908,10 @@ qse_qsecash_marketdata_xdp_v2_6.collars_message.dissect = function(buffer, offse
   end
 end
 
--- Indicative Matching Price Message
+-- ***********************************************************************
+-- Indicative Matching Price Message: An Indicative Matching Price message gives the price at which
+-- the instrument would open, were the opening to occur at this moment.
+
 qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message = {}
 
 -- Size: Indicative Matching Price Message
@@ -9361,12 +9973,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.indicative_matching_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.indicative_matching_price_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9375,7 +9987,9 @@ qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.dissect = func
   end
 end
 
--- Mail Message
+-- ***********************************************************************
+-- Mail Message: A Mail message carries a free text notice broadcast to market participants.
+
 qse_qsecash_marketdata_xdp_v2_6.mail_message = {}
 
 -- Size: Mail Message
@@ -9465,12 +10079,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.mail_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.mail_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.mail_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.mail_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.mail_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9479,7 +10093,10 @@ qse_qsecash_marketdata_xdp_v2_6.mail_message.dissect = function(buffer, offset, 
   end
 end
 
--- Class State Change Message
+-- ***********************************************************************
+-- Class State Change Message: A Class State Change message announces a change in the trading market
+-- phase of a class or instrument group, which instruments belonging to it inherit.
+
 qse_qsecash_marketdata_xdp_v2_6.class_state_change_message = {}
 
 -- Size: Class State Change Message
@@ -9541,12 +10158,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.class_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.class_state_change_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9555,7 +10172,10 @@ qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.dissect = function(bu
   end
 end
 
--- Stock State Change Message
+-- ***********************************************************************
+-- Stock State Change Message: A Stock State Change message is generated by the trading engines to
+-- announce a change in the state of an instrument.
+
 qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message = {}
 
 -- Size: Stock State Change Message
@@ -9653,12 +10273,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.stock_state_change_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.stock_state_change_message, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9667,7 +10287,9 @@ qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 qse_qsecash_marketdata_xdp_v2_6.payload = {}
 
 -- Dispatch: Payload
@@ -9708,7 +10330,9 @@ qse_qsecash_marketdata_xdp_v2_6.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 qse_qsecash_marketdata_xdp_v2_6.message_header = {}
 
 -- Size: Message Header
@@ -9738,12 +10362,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_header, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9752,7 +10376,9 @@ qse_qsecash_marketdata_xdp_v2_6.message_header.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 qse_qsecash_marketdata_xdp_v2_6.message = {}
 
 -- Display: Message
@@ -9766,8 +10392,8 @@ qse_qsecash_marketdata_xdp_v2_6.message.fields = function(buffer, offset, packet
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -9791,16 +10417,16 @@ qse_qsecash_marketdata_xdp_v2_6.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(qse_qsecash_marketdata_xdp_v2_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_qse_qsecash_marketdata_xdp_v2_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_qse_qsecash_marketdata_xdp_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = qse_qsecash_marketdata_xdp_v2_6.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9816,7 +10442,9 @@ qse_qsecash_marketdata_xdp_v2_6.message.dissect = function(buffer, offset, packe
   end
 end
 
--- Message Buffer
+-- ***********************************************************************
+-- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
+
 qse_qsecash_marketdata_xdp_v2_6.message_buffer = {}
 
 -- Size: Message Buffer
@@ -9881,12 +10509,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.message_buffer.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_buffer, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_buffer, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.message_buffer.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.message_buffer.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9895,7 +10523,11 @@ qse_qsecash_marketdata_xdp_v2_6.message_buffer.dissect = function(buffer, offset
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: All messages contain a common packet header, so that a client implements line
+-- level protocol processing once and then develops parsing algorithms only for its choice of
+-- message
+
 qse_qsecash_marketdata_xdp_v2_6.packet_header = {}
 
 -- Size: Packet Header
@@ -9945,12 +10577,12 @@ end
 qse_qsecash_marketdata_xdp_v2_6.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_header, buffer(offset, 0))
     local index = qse_qsecash_marketdata_xdp_v2_6.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = qse_qsecash_marketdata_xdp_v2_6.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9959,7 +10591,9 @@ qse_qsecash_marketdata_xdp_v2_6.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Qse Xdp Udp Packet
+
 qse_qsecash_marketdata_xdp_v2_6.packet = {}
 
 -- Verify required size of Udp packet
@@ -10013,7 +10647,7 @@ function omi_qse_qsecash_marketdata_xdp_v2_6.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_qse_qsecash_marketdata_xdp_v2_6.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_qse_qsecash_marketdata_xdp_v2_6, buffer(), omi_qse_qsecash_marketdata_xdp_v2_6.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6, buffer(), omi_qse_qsecash_marketdata_xdp_v2_6.description, "("..buffer:len().." Bytes)")
   return qse_qsecash_marketdata_xdp_v2_6.packet.dissect(buffer, packet, protocol)
 end
 

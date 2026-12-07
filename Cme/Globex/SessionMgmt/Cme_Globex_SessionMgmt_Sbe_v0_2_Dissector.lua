@@ -184,6 +184,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -200,7 +214,9 @@ end
 -- Cme Globex SessionMgmt Sbe 0.2 Fields
 -----------------------------------------------------------------------
 
--- Access Key Id
+-- ***********************************************************************
+-- Access Key Id: Contains the AccessKeyID assigned to this session on this port
+
 cme_globex_sessionmgmt_sbe_v0_2.access_key_id = {}
 
 -- Size: Access Key Id
@@ -234,12 +250,14 @@ cme_globex_sessionmgmt_sbe_v0_2.access_key_id.dissect = function(buffer, offset,
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.access_key_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.access_key_id, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.access_key_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 cme_globex_sessionmgmt_sbe_v0_2.block_length = {}
 
 -- Size: Block Length
@@ -260,12 +278,14 @@ cme_globex_sessionmgmt_sbe_v0_2.block_length.dissect = function(buffer, offset, 
   local value = cme_globex_sessionmgmt_sbe_v0_2.block_length.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.block_length, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Encoding Type
+
 cme_globex_sessionmgmt_sbe_v0_2.encoding_type = {}
 
 -- Size: Encoding Type
@@ -286,12 +306,14 @@ cme_globex_sessionmgmt_sbe_v0_2.encoding_type.dissect = function(buffer, offset,
   local value = cme_globex_sessionmgmt_sbe_v0_2.encoding_type.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.encoding_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.encoding_type, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.encoding_type, range, value, display)
 
   return offset + length, value
 end
 
--- Error Codes
+-- ***********************************************************************
+-- Error Codes: Error code for reject reason
+
 cme_globex_sessionmgmt_sbe_v0_2.error_codes = {}
 
 -- Size: Error Codes
@@ -319,12 +341,14 @@ cme_globex_sessionmgmt_sbe_v0_2.error_codes.dissect = function(buffer, offset, p
   local value = cme_globex_sessionmgmt_sbe_v0_2.error_codes.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.error_codes.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.error_codes, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.error_codes, range, value, display)
 
   return offset + length, value
 end
 
--- Firm
+-- ***********************************************************************
+-- Firm: Firm ID
+
 cme_globex_sessionmgmt_sbe_v0_2.firm = {}
 
 -- Size: Firm
@@ -358,12 +382,14 @@ cme_globex_sessionmgmt_sbe_v0_2.firm.dissect = function(buffer, offset, packet, 
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.firm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.firm, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.firm, range, value, display)
 
   return offset + length, value
 end
 
--- Hmac Signature
+-- ***********************************************************************
+-- Hmac Signature: Contains the HMAC signature
+
 cme_globex_sessionmgmt_sbe_v0_2.hmac_signature = {}
 
 -- Size: Hmac Signature
@@ -397,12 +423,15 @@ cme_globex_sessionmgmt_sbe_v0_2.hmac_signature.dissect = function(buffer, offset
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.hmac_signature.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.hmac_signature, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.hmac_signature, range, value, display)
 
   return offset + length, value
 end
 
--- Md Req Id
+-- ***********************************************************************
+-- Md Req Id: Unique identifier for Market Data Request. Must be unique per session so it can be
+-- referenced in Request Ack or Request Reject responses from the exchange
+
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id = {}
 
 -- Size: Md Req Id
@@ -423,12 +452,14 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id.dissect = function(buffer, offset, pac
   local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Md Req Id Optional
+-- ***********************************************************************
+-- Md Req Id Optional: Unique identifier for Market Data Request
+
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional = {}
 
 -- Size: Md Req Id Optional
@@ -454,12 +485,14 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.dissect = function(buffer, of
   local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_optional, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_optional, range, value, display)
 
   return offset + length, value
 end
 
--- Md Req Id Status
+-- ***********************************************************************
+-- Md Req Id Status: Status of the request acknowledgement
+
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status = {}
 
 -- Size: Md Req Id Status
@@ -485,12 +518,14 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.dissect = function(buffer, offs
   local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_status, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_status, range, value, display)
 
   return offset + length, value
 end
 
--- Md Req Rej Reason
+-- ***********************************************************************
+-- Md Req Rej Reason: Market Data Request Reject reason code
+
 cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason = {}
 
 -- Size: Md Req Rej Reason
@@ -518,12 +553,14 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.dissect = function(buffer, off
   local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_rej_reason, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_rej_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Packet Sequence Number
+
 cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -544,12 +581,14 @@ cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.dissect = function(buffe
   local value = cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Size
+
 cme_globex_sessionmgmt_sbe_v0_2.message_size = {}
 
 -- Size: Message Size
@@ -570,12 +609,14 @@ cme_globex_sessionmgmt_sbe_v0_2.message_size.dissect = function(buffer, offset, 
   local value = cme_globex_sessionmgmt_sbe_v0_2.message_size.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_size, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Num In Group
+
 cme_globex_sessionmgmt_sbe_v0_2.num_in_group = {}
 
 -- Size: Num In Group
@@ -596,12 +637,14 @@ cme_globex_sessionmgmt_sbe_v0_2.num_in_group.dissect = function(buffer, offset, 
   local value = cme_globex_sessionmgmt_sbe_v0_2.num_in_group.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.num_in_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.num_in_group, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.num_in_group, range, value, display)
 
   return offset + length, value
 end
 
--- Padding 4
+-- ***********************************************************************
+-- Padding 4: 4 bytes padding
+
 cme_globex_sessionmgmt_sbe_v0_2.padding_4 = {}
 
 -- Size: Padding 4
@@ -622,12 +665,14 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_4.dissect = function(buffer, offset, pac
   local value = cme_globex_sessionmgmt_sbe_v0_2.padding_4.parse(range):tohex(false, " ")
   local display = cme_globex_sessionmgmt_sbe_v0_2.padding_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_4, range, range:raw(), display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Padding 5
+-- ***********************************************************************
+-- Padding 5: 5 bytes padding
+
 cme_globex_sessionmgmt_sbe_v0_2.padding_5 = {}
 
 -- Size: Padding 5
@@ -648,12 +693,14 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_5.dissect = function(buffer, offset, pac
   local value = cme_globex_sessionmgmt_sbe_v0_2.padding_5.parse(range):tohex(false, " ")
   local display = cme_globex_sessionmgmt_sbe_v0_2.padding_5.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_5, range, range:raw(), display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_5, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reject reason details
+
 cme_globex_sessionmgmt_sbe_v0_2.reason = {}
 
 -- Size: Reason
@@ -687,12 +734,15 @@ cme_globex_sessionmgmt_sbe_v0_2.reason.dissect = function(buffer, offset, packet
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.reason, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Request Timestamp
+-- ***********************************************************************
+-- Request Timestamp: Time of request, recommended to use timestamp as number of nanoseconds since
+-- Unix epoch
+
 cme_globex_sessionmgmt_sbe_v0_2.request_timestamp = {}
 
 -- Size: Request Timestamp
@@ -713,12 +763,14 @@ cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.dissect = function(buffer, off
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Schema Id
+
 cme_globex_sessionmgmt_sbe_v0_2.schema_id = {}
 
 -- Size: Schema Id
@@ -743,12 +795,14 @@ cme_globex_sessionmgmt_sbe_v0_2.schema_id.dissect = function(buffer, offset, pac
   local value = cme_globex_sessionmgmt_sbe_v0_2.schema_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.schema_id, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
--- Secret Key Secure Id Expiration
+-- ***********************************************************************
+-- Secret Key Secure Id Expiration: This indicates in how many days the HMAC secret key will expire
+
 cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration = {}
 
 -- Size: Secret Key Secure Id Expiration
@@ -774,12 +828,14 @@ cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.dissect = functi
   local value = cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.secret_key_secure_id_expiration, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.secret_key_secure_id_expiration, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Group
+
 cme_globex_sessionmgmt_sbe_v0_2.security_group = {}
 
 -- Size: Security Group
@@ -813,12 +869,14 @@ cme_globex_sessionmgmt_sbe_v0_2.security_group.dissect = function(buffer, offset
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.security_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_group, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_group, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Security Id
+
 cme_globex_sessionmgmt_sbe_v0_2.security_id = {}
 
 -- Size: Security Id
@@ -839,12 +897,14 @@ cme_globex_sessionmgmt_sbe_v0_2.security_id.dissect = function(buffer, offset, p
   local value = cme_globex_sessionmgmt_sbe_v0_2.security_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_id, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
+
 cme_globex_sessionmgmt_sbe_v0_2.sending_time = {}
 
 -- Size: Sending Time
@@ -865,12 +925,14 @@ cme_globex_sessionmgmt_sbe_v0_2.sending_time.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Session ID
+
 cme_globex_sessionmgmt_sbe_v0_2.session = {}
 
 -- Size: Session
@@ -904,12 +966,14 @@ cme_globex_sessionmgmt_sbe_v0_2.session.dissect = function(buffer, offset, packe
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.session, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Session Text
+-- ***********************************************************************
+-- Session Text: Reject reason details
+
 cme_globex_sessionmgmt_sbe_v0_2.session_text = {}
 
 -- Size: Session Text
@@ -943,12 +1007,14 @@ cme_globex_sessionmgmt_sbe_v0_2.session_text.dissect = function(buffer, offset, 
 
   local display = cme_globex_sessionmgmt_sbe_v0_2.session_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.session_text, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.session_text, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Req Type
+-- ***********************************************************************
+-- Subscription Req Type: Subscription Request Type indicates to the type of response expected
+
 cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type = {}
 
 -- Size: Subscription Req Type
@@ -975,12 +1041,14 @@ cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.dissect = function(buffer,
   local value = cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.subscription_req_type, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.subscription_req_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Template Id
+
 cme_globex_sessionmgmt_sbe_v0_2.template_id = {}
 
 -- Size: Template Id
@@ -1014,12 +1082,15 @@ cme_globex_sessionmgmt_sbe_v0_2.template_id.dissect = function(buffer, offset, p
   local value = cme_globex_sessionmgmt_sbe_v0_2.template_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.template_id, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Uuid
+-- ***********************************************************************
+-- Uuid: Session Identifier defined as type long uInt64, recommended to use timestamp as number of
+-- microseconds since Unix epoch
+
 cme_globex_sessionmgmt_sbe_v0_2.uuid = {}
 
 -- Size: Uuid
@@ -1040,12 +1111,14 @@ cme_globex_sessionmgmt_sbe_v0_2.uuid.dissect = function(buffer, offset, packet, 
   local value = cme_globex_sessionmgmt_sbe_v0_2.uuid.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.uuid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.uuid, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.uuid, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Version
+
 cme_globex_sessionmgmt_sbe_v0_2.version = {}
 
 -- Size: Version
@@ -1070,7 +1143,7 @@ cme_globex_sessionmgmt_sbe_v0_2.version.dissect = function(buffer, offset, packe
   local value = cme_globex_sessionmgmt_sbe_v0_2.version.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.version, range, value, display)
+  tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -1080,7 +1153,9 @@ end
 -- Dissect Cme Globex SessionMgmt Sbe 0.2
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Request Reject
+
 cme_globex_sessionmgmt_sbe_v0_2.request_reject = {}
 
 -- Size: Request Reject
@@ -1114,12 +1189,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_reject, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1128,7 +1203,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_reject.dissect = function(buffer, offset
   end
 end
 
--- Request Ack Related Symbol Group
+-- ***********************************************************************
+-- Request Ack Related Symbol Group: Number of securities acknowledged
+
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group = {}
 
 -- Size: Request Ack Related Symbol Group
@@ -1146,8 +1223,8 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.fields = functi
 
   -- Implicit Request Ack Related Symbol Group Index
   if request_ack_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_group_index, request_ack_related_symbol_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_group_index, request_ack_related_symbol_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -1160,12 +1237,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.dissect = function(buffer, offset, packet, parent, request_ack_related_symbol_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.fields(buffer, offset, packet, parent, request_ack_related_symbol_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1174,7 +1251,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.dissect = funct
   end
 end
 
--- Group Size
+-- ***********************************************************************
+-- Group Size: Repeating group dimensions
+
 cme_globex_sessionmgmt_sbe_v0_2.group_size = {}
 
 -- Size: Group Size
@@ -1204,12 +1283,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.group_size.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.group_size, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.group_size, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.group_size.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.group_size.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1218,7 +1297,9 @@ cme_globex_sessionmgmt_sbe_v0_2.group_size.dissect = function(buffer, offset, pa
   end
 end
 
--- Request Ack Related Symbol Groups
+-- ***********************************************************************
+-- Request Ack Related Symbol Groups: NoRelatedSym Block
+
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups = {}
 
 -- Calculate size of: Request Ack Related Symbol Groups
@@ -1261,12 +1342,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_related_symbol_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1275,7 +1356,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups.dissect = func
   end
 end
 
--- Request Ack Security Group
+-- ***********************************************************************
+-- Request Ack Security Group: Number of SecurityGroups acknowledged
+
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group = {}
 
 -- Size: Request Ack Security Group
@@ -1293,8 +1376,8 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.fields = function(buf
 
   -- Implicit Request Ack Security Group Index
   if request_ack_security_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_group_index, request_ack_security_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_group_index, request_ack_security_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: SecurityGroup
@@ -1307,12 +1390,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.dissect = function(buffer, offset, packet, parent, request_ack_security_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.fields(buffer, offset, packet, parent, request_ack_security_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1321,7 +1404,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.dissect = function(bu
   end
 end
 
--- Request Ack Security Groups
+-- ***********************************************************************
+-- Request Ack Security Groups: NoSecurityGroups Block
+
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups = {}
 
 -- Calculate size of: Request Ack Security Groups
@@ -1364,12 +1449,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack_security_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1378,7 +1463,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Request Ack
+
 cme_globex_sessionmgmt_sbe_v0_2.request_ack = {}
 
 -- Calculate size of: Request Ack
@@ -1429,12 +1516,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.request_ack.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_ack, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.request_ack.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.request_ack.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1443,7 +1530,9 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack.dissect = function(buffer, offset, p
   end
 end
 
+-- ***********************************************************************
 -- Terminate
+
 cme_globex_sessionmgmt_sbe_v0_2.terminate = {}
 
 -- Size: Terminate
@@ -1489,12 +1578,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.terminate.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.terminate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.terminate, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.terminate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.terminate.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1503,7 +1592,9 @@ cme_globex_sessionmgmt_sbe_v0_2.terminate.dissect = function(buffer, offset, pac
   end
 end
 
+-- ***********************************************************************
 -- Negotiation Response
+
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_response = {}
 
 -- Size: Negotiation Response
@@ -1545,12 +1636,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiation_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiation_response, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.negotiation_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.negotiation_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1559,7 +1650,9 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiation_response.dissect = function(buffer, 
   end
 end
 
+-- ***********************************************************************
 -- Negotiation Reject
+
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject = {}
 
 -- Size: Negotiation Reject
@@ -1605,12 +1698,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiation_reject, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiation_reject, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1619,7 +1712,9 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject.dissect = function(buffer, of
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Cme Session Message body sent by Cme to the subscriber
+
 cme_globex_sessionmgmt_sbe_v0_2.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -1641,7 +1736,9 @@ cme_globex_sessionmgmt_sbe_v0_2.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Simple Binary Header
+-- ***********************************************************************
+-- Simple Binary Header: Template ID and length of message root
+
 cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header = {}
 
 -- Size: Simple Binary Header
@@ -1679,12 +1776,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.simple_binary_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.simple_binary_header, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1693,7 +1790,9 @@ cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header.dissect = function(buffer, 
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Message Size followed by the Simple Binary Header
+
 cme_globex_sessionmgmt_sbe_v0_2.message_header = {}
 
 -- Size: Message Header
@@ -1723,12 +1822,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_header, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1737,7 +1836,9 @@ cme_globex_sessionmgmt_sbe_v0_2.message_header.dissect = function(buffer, offset
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Cme Session Message sent by Cme to the subscriber
+
 cme_globex_sessionmgmt_sbe_v0_2.server_message = {}
 
 -- Calculate size of: Server Message
@@ -1779,12 +1880,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.server_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_message, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.server_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.server_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1793,7 +1894,9 @@ cme_globex_sessionmgmt_sbe_v0_2.server_message.dissect = function(buffer, offset
   end
 end
 
--- Server Technical Header
+-- ***********************************************************************
+-- Server Technical Header: Cme Technical Header sent by Cme to the subscriber
+
 cme_globex_sessionmgmt_sbe_v0_2.server_technical_header = {}
 
 -- Size: Server Technical Header
@@ -1827,12 +1930,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.server_technical_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_technical_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_technical_header, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.server_technical_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.server_technical_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1841,7 +1944,9 @@ cme_globex_sessionmgmt_sbe_v0_2.server_technical_header.dissect = function(buffe
   end
 end
 
--- Server Tcp Frame
+-- ***********************************************************************
+-- Server Tcp Frame: One technical header and the message it carries: the unit the wire repeats
+
 cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame = {}
 
 -- Display: Server Tcp Frame
@@ -1871,16 +1976,16 @@ cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_tcp_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.server_tcp_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.fields, bounded, offset, packet, parent, size_of_server_tcp_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Server Tcp Frame does not decode within its "..size_of_server_tcp_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Tcp Frame reads "..(failure - offset).." of its "..size_of_server_tcp_frame.." bytes")
     end
-    parent:set_len(size_of_server_tcp_frame)
+    tree.set_len(parent, size_of_server_tcp_frame)
     local display = cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1917,7 +2022,9 @@ local server_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Cme Sbe Tcp Packet sent by Cme to the subscriber
+
 cme_globex_sessionmgmt_sbe_v0_2.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1961,7 +2068,9 @@ cme_globex_sessionmgmt_sbe_v0_2.server_packet.dissect = function(buffer, packet,
   return index
 end
 
+-- ***********************************************************************
 -- Subscriber Heartbeat
+
 cme_globex_sessionmgmt_sbe_v0_2.subscriber_heartbeat = {}
 
 -- Display: Subscriber Heartbeat
@@ -1978,7 +2087,10 @@ cme_globex_sessionmgmt_sbe_v0_2.subscriber_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Security Status Request Related Symbol Group
+-- ***********************************************************************
+-- Security Status Request Related Symbol Group: Number of instruments requested. When
+-- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
+
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group = {}
 
 -- Size: Security Status Request Related Symbol Group
@@ -1996,8 +2108,8 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.fie
 
   -- Implicit Security Status Request Related Symbol Group Index
   if security_status_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_group_index, security_status_request_related_symbol_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_group_index, security_status_request_related_symbol_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -2010,12 +2122,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.fields(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2024,7 +2136,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.dis
   end
 end
 
--- Security Status Request Related Symbol Groups
+-- ***********************************************************************
+-- Security Status Request Related Symbol Groups: NoRelatedSym Block
+
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups = {}
 
 -- Calculate size of: Security Status Request Related Symbol Groups
@@ -2067,12 +2181,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_related_symbol_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2081,7 +2195,11 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups.di
   end
 end
 
--- Security Status Request Security Group
+-- ***********************************************************************
+-- Security Status Request Security Group: Number of SecurityGroups specified in subscription
+-- request. Should be equal 0, when subscription is requested for all groups on the segment or
+-- individual Security IDs are listed in the criteria for subscription
+
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group = {}
 
 -- Size: Security Status Request Security Group
@@ -2099,8 +2217,8 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.fields = 
 
   -- Implicit Security Status Request Security Group Index
   if security_status_request_security_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_group_index, security_status_request_security_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_group_index, security_status_request_security_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: SecurityGroup
@@ -2113,12 +2231,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.dissect = function(buffer, offset, packet, parent, security_status_request_security_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.fields(buffer, offset, packet, parent, security_status_request_security_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2127,7 +2245,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.dissect =
   end
 end
 
--- Security Status Request Security Groups
+-- ***********************************************************************
+-- Security Status Request Security Groups: NoSecurityGroups Block
+
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups = {}
 
 -- Calculate size of: Security Status Request Security Groups
@@ -2170,12 +2290,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2184,7 +2304,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups.dissect 
   end
 end
 
+-- ***********************************************************************
 -- Security Status Request
+
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request = {}
 
 -- Calculate size of: Security Status Request
@@ -2230,12 +2352,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_status_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_status_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2244,7 +2366,10 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request.dissect = function(buffe
   end
 end
 
--- Security List Request Related Symbol Group
+-- ***********************************************************************
+-- Security List Request Related Symbol Group: Number of instruments requested. When
+-- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
+
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group = {}
 
 -- Size: Security List Request Related Symbol Group
@@ -2262,8 +2387,8 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.field
 
   -- Implicit Security List Request Related Symbol Group Index
   if security_list_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_group_index, security_list_request_related_symbol_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_group_index, security_list_request_related_symbol_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -2276,12 +2401,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.fields(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2290,7 +2415,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.disse
   end
 end
 
--- Security List Request Related Symbol Groups
+-- ***********************************************************************
+-- Security List Request Related Symbol Groups: NoRelatedSym Block
+
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups = {}
 
 -- Calculate size of: Security List Request Related Symbol Groups
@@ -2333,12 +2460,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_related_symbol_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2347,7 +2474,11 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups.diss
   end
 end
 
--- Security List Request Security Group
+-- ***********************************************************************
+-- Security List Request Security Group: Number of SecurityGroups specified in subscription request.
+-- Should be equal 0, when subscription is requested for all groups on the segment or individual
+-- Security IDs are listed in the criteria for subscription
+
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group = {}
 
 -- Size: Security List Request Security Group
@@ -2365,8 +2496,8 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.fields = fu
 
   -- Implicit Security List Request Security Group Index
   if security_list_request_security_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_group_index, security_list_request_security_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_group_index, security_list_request_security_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: SecurityGroup
@@ -2379,12 +2510,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.dissect = function(buffer, offset, packet, parent, security_list_request_security_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.fields(buffer, offset, packet, parent, security_list_request_security_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2393,7 +2524,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.dissect = f
   end
 end
 
--- Security List Request Security Groups
+-- ***********************************************************************
+-- Security List Request Security Groups: NoSecurityGroups Block
+
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups = {}
 
 -- Calculate size of: Security List Request Security Groups
@@ -2436,12 +2569,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request_security_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2450,7 +2583,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Security List Request
+
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request = {}
 
 -- Calculate size of: Security List Request
@@ -2496,12 +2631,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_list_request, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.security_list_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.security_list_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2510,7 +2645,10 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request.dissect = function(buffer,
   end
 end
 
--- Market Data Request Related Symbol Group
+-- ***********************************************************************
+-- Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups
+-- > 0 specified in the request, the NoRelatedSym should be equal 0
+
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group = {}
 
 -- Size: Market Data Request Related Symbol Group
@@ -2528,8 +2666,8 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.fields 
 
   -- Implicit Market Data Request Related Symbol Group Index
   if market_data_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_group_index, market_data_request_related_symbol_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_group_index, market_data_request_related_symbol_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Id: Int32
@@ -2542,12 +2680,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.fields(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2556,7 +2694,9 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.dissect
   end
 end
 
--- Market Data Request Related Symbol Groups
+-- ***********************************************************************
+-- Market Data Request Related Symbol Groups: NoRelatedSym Block
+
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups = {}
 
 -- Calculate size of: Market Data Request Related Symbol Groups
@@ -2599,12 +2739,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_related_symbol_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2613,7 +2753,11 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups.dissec
   end
 end
 
--- Market Data Request Security Group
+-- ***********************************************************************
+-- Market Data Request Security Group: Number of SecurityGroups specified in subscription request.
+-- Should be equal 0, when subscription is requested for all groups on the segment or individual
+-- Security IDs are listed in the criteria for subscription
+
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group = {}
 
 -- Size: Market Data Request Security Group
@@ -2631,8 +2775,8 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.fields = func
 
   -- Implicit Market Data Request Security Group Index
   if market_data_request_security_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_group_index, market_data_request_security_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_group_index, market_data_request_security_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Security Group: SecurityGroup
@@ -2645,12 +2789,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.dissect = function(buffer, offset, packet, parent, market_data_request_security_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_group, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.fields(buffer, offset, packet, parent, market_data_request_security_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2659,7 +2803,9 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.dissect = fun
   end
 end
 
--- Market Data Request Security Groups
+-- ***********************************************************************
+-- Market Data Request Security Groups: NoSecurityGroups Block
+
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups = {}
 
 -- Calculate size of: Market Data Request Security Groups
@@ -2702,12 +2848,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request_security_groups, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2716,7 +2862,9 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups.dissect = fu
   end
 end
 
+-- ***********************************************************************
 -- Market Data Request
+
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request = {}
 
 -- Calculate size of: Market Data Request
@@ -2762,12 +2910,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.market_data_request, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.market_data_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.market_data_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2776,7 +2924,9 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Negotiate
+
 cme_globex_sessionmgmt_sbe_v0_2.negotiate = {}
 
 -- Size: Negotiate
@@ -2822,12 +2972,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.negotiate.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiate, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.negotiate, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.negotiate.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.negotiate.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2836,7 +2986,9 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiate.dissect = function(buffer, offset, pac
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Cme Session Message body sent by the subscriber to Cme
+
 cme_globex_sessionmgmt_sbe_v0_2.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -2859,7 +3011,9 @@ cme_globex_sessionmgmt_sbe_v0_2.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Cme Session Message sent by the subscriber to Cme
+
 cme_globex_sessionmgmt_sbe_v0_2.client_message = {}
 
 -- Calculate size of: Client Message
@@ -2901,12 +3055,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.client_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_message, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.client_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.client_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2915,7 +3069,9 @@ cme_globex_sessionmgmt_sbe_v0_2.client_message.dissect = function(buffer, offset
   end
 end
 
--- Client Technical Header
+-- ***********************************************************************
+-- Client Technical Header: Cme Technical Header sent by the subscriber to Cme
+
 cme_globex_sessionmgmt_sbe_v0_2.client_technical_header = {}
 
 -- Size: Client Technical Header
@@ -2949,12 +3105,12 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.client_technical_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_technical_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_technical_header, buffer(offset, 0))
     local index = cme_globex_sessionmgmt_sbe_v0_2.client_technical_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cme_globex_sessionmgmt_sbe_v0_2.client_technical_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2963,7 +3119,9 @@ cme_globex_sessionmgmt_sbe_v0_2.client_technical_header.dissect = function(buffe
   end
 end
 
--- Client Tcp Frame
+-- ***********************************************************************
+-- Client Tcp Frame: One technical header and the message it carries: the unit the wire repeats
+
 cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame = {}
 
 -- Display: Client Tcp Frame
@@ -2993,16 +3151,16 @@ cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_tcp_frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2.fields.client_tcp_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.fields, bounded, offset, packet, parent, size_of_client_tcp_frame)
     if not decoded then
       undecoded(failure, parent, omi_cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Client Tcp Frame does not decode within its "..size_of_client_tcp_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Tcp Frame reads "..(failure - offset).." of its "..size_of_client_tcp_frame.." bytes")
     end
-    parent:set_len(size_of_client_tcp_frame)
+    tree.set_len(parent, size_of_client_tcp_frame)
     local display = cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3039,7 +3197,9 @@ local client_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Cme Sbe Tcp Packet sent by the subscriber to Cme
+
 cme_globex_sessionmgmt_sbe_v0_2.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3184,12 +3344,12 @@ function omi_cme_globex_sessionmgmt_sbe_v0_2.dissector(buffer, packet, parent)
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
     return cme_globex_sessionmgmt_sbe_v0_2.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
   return cme_globex_sessionmgmt_sbe_v0_2.server_packet.dissect(buffer, packet, protocol)
 end
 

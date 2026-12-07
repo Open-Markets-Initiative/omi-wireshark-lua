@@ -203,6 +203,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -252,7 +266,9 @@ end
 -- Cboe CfeFutures MulticastTop Pitch 1.0.15 Fields
 -----------------------------------------------------------------------
 
--- Ask Price Long
+-- ***********************************************************************
+-- Ask Price Long: Ask price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_long = {}
 
 -- Size: Ask Price Long
@@ -279,12 +295,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_long.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Short
+-- ***********************************************************************
+-- Ask Price Short: Ask price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_short = {}
 
 -- Size: Ask Price Short
@@ -311,12 +329,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_short.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Long
+-- ***********************************************************************
+-- Ask Quantity Long: Number of contracts on the ask side of the inside book (a zero value denotes
+-- the Ask Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_long = {}
 
 -- Size: Ask Quantity Long
@@ -337,12 +358,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_long.dissect = function(
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_long.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quantity Short
+-- ***********************************************************************
+-- Ask Quantity Short: Number of contracts on the ask side of the inside book (a zero value denotes
+-- the Ask Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_short = {}
 
 -- Size: Ask Quantity Short
@@ -363,12 +387,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_short.dissect = function
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_short.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.ask_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.ask_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Long
+-- ***********************************************************************
+-- Bid Price Long: Bid price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_long = {}
 
 -- Size: Bid Price Long
@@ -395,12 +421,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_long.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Bid price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -427,12 +455,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_short.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Long
+-- ***********************************************************************
+-- Bid Quantity Long: Number of contracts on the bid side of the inside book (a zero value denotes
+-- the Bid Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_long = {}
 
 -- Size: Bid Quantity Long
@@ -453,12 +484,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_long.dissect = function(
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_long.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quantity Short
+-- ***********************************************************************
+-- Bid Quantity Short: Number of contracts on the bid side of the inside book (a zero value denotes
+-- the Bid Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_short = {}
 
 -- Size: Bid Quantity Short
@@ -479,12 +513,16 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_short.dissect = function
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_short.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.bid_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.bid_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: The last trade on the day (in any session) will set the Close Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
+-- Close Price.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.close_price = {}
 
 -- Size: Close Price
@@ -511,12 +549,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.close_price.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.close_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.close_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Contract size of Instrument. Contract sizes less than 1 are represented with a 0
+-- value; refer to the product specification for the contract size.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.contract_size = {}
 
 -- Size: Contract Size
@@ -537,12 +578,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.contract_size.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.contract_size.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.contract_size, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Discount Factor
+-- ***********************************************************************
+-- Discount Factor: Discount Factor (signed 64-bit decimal with 16 implied decimal places)
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.discount_factor = {}
 
 -- Size: Discount Factor
@@ -569,12 +612,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.discount_factor.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.discount_factor.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.discount_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.discount_factor, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.discount_factor, range, value, display)
 
   return offset + length, value
 end
 
--- Epoch Time
+-- ***********************************************************************
+-- Epoch Time: Number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.epoch_time = {}
 
 -- Size: Epoch Time
@@ -595,12 +640,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.epoch_time.dissect = function(buffer,
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: CFE generated day-unique execution identifier of this trade. Execution Id is also
+-- referenced in the Trade Break message.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.execution_id = {}
 
 -- Size: Execution Id
@@ -621,12 +669,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.execution_id.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.execution_id.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration Date of Instrument.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.expiration_date = {}
 
 -- Size: Expiration Date
@@ -650,12 +700,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.expiration_date.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.expiration_date.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fed Funds Rate
+-- ***********************************************************************
+-- Fed Funds Rate: Fed Funds rate of prior day (signed 64-bit number with 6 implied decimal places)
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.fed_funds_rate = {}
 
 -- Size: Fed Funds Rate
@@ -682,12 +734,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.fed_funds_rate.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.fed_funds_rate.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.fed_funds_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.fed_funds_rate, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.fed_funds_rate, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP
+-- trades (Trade Condition = B or E) do not update High Price.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.high_price = {}
 
 -- Size: High Price
@@ -714,12 +769,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.high_price.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.high_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.high_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Initial Strike
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.initial_strike = {}
 
 -- Size: Initial Strike
@@ -746,12 +803,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.initial_strike.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.initial_strike.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.initial_strike.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.initial_strike, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.initial_strike, range, value, display)
 
   return offset + length, value
 end
 
--- Issue
+-- ***********************************************************************
+-- Issue: Issue Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.issue = {}
 
 -- Size: Issue
@@ -777,12 +836,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.issue.dissect = function(buffer, offs
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.issue.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.issue, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.issue, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Condition
+-- ***********************************************************************
+-- Last Trade Condition: Last Trade Condition Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_condition = {}
 
 -- Size: Last Trade Condition
@@ -822,12 +883,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_condition.dissect = functi
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_condition.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price Long
+-- ***********************************************************************
+-- Last Trade Price Long: Price of last execution (this can be zero or negative for some
+-- instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_long = {}
 
 -- Size: Last Trade Price Long
@@ -854,12 +918,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_long.dissect = funct
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price Short
+-- ***********************************************************************
+-- Last Trade Price Short: Price of last execution (this can be zero or negative for some
+-- instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_short = {}
 
 -- Size: Last Trade Price Short
@@ -886,12 +953,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_short.dissect = func
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size Long
+-- ***********************************************************************
+-- Last Trade Size Long: Number of contracts traded on the last trade (if this value is 0 the Last
+-- Trade Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_long = {}
 
 -- Size: Last Trade Size Long
@@ -912,12 +982,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_long.dissect = functi
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_long.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_size_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_size_long, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Size Short
+-- ***********************************************************************
+-- Last Trade Size Short: Number of contracts traded on the last trade (if this value is 0 the Last
+-- Trade Price is invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_short = {}
 
 -- Size: Last Trade Size Short
@@ -938,12 +1011,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_short.dissect = funct
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_short.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.last_trade_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_size_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.last_trade_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Count
+-- ***********************************************************************
+-- Leg Count: Values greater than 0 indicate this is a spread instrument.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_count = {}
 
 -- Size: Leg Count
@@ -964,12 +1039,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_count.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_count.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Offset
+-- ***********************************************************************
+-- Leg Offset: Leg definitions, if any, begin at this offset from the beginning of the message.
+-- Possible values are 0 (no legs present) or 45 (spread instrument).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_offset = {}
 
 -- Size: Leg Offset
@@ -990,12 +1068,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_offset.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_offset.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg ratio (positive for buy, negative for sell).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -1016,12 +1096,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_ratio.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_ratio.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Symbol of leg.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -1039,12 +1121,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_symbol.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.length = {}
 
 -- Size: Length
@@ -1065,12 +1150,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.length.dissect = function(buffer, off
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.length.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing State
+-- ***********************************************************************
+-- Listing State: Listing State Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.listing_state = {}
 
 -- Size: Listing State
@@ -1097,12 +1184,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.listing_state.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.listing_state.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.listing_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.listing_state, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.listing_state, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP
+-- trades (Trade Condition = B or E) do not update Low Price.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.low_price = {}
 
 -- Size: Low Price
@@ -1129,12 +1219,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.low_price.dissect = function(buffer, 
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.low_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.low_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lower Price Limit
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -1161,12 +1253,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.lower_price_limit.dissect = function(
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.lower_price_limit.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message_count = {}
 
 -- Size: Message Count
@@ -1187,12 +1281,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message_count.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_count.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message_length = {}
 
 -- Size: Message Length
@@ -1213,12 +1309,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message_length.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_length.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message_type = {}
 
 -- Size: Message Type
@@ -1288,12 +1386,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message_type.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_type.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Midnight Reference
+-- ***********************************************************************
+-- Midnight Reference: Midnight Central Time reference time for subsequent Time messages, expressed
+-- as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.midnight_reference = {}
 
 -- Size: Midnight Reference
@@ -1310,8 +1411,8 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.midnight_reference.generated = functi
   -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.midnight_reference
   if cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.midnight_reference_utc end
-  local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
-  midnight_reference:set_generated()
+  local midnight_reference = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(midnight_reference)
 end
 
 -- Dissect: Midnight Reference
@@ -1329,17 +1430,19 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.midnight_reference.dissect = function
   -- Read on America/Chicago's clock: the instant moved by the offset the reader states for it
   if cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp_format == 4 and cboe_cfefutures_multicasttop_pitch_v1_0_15.zone_offset ~= 0 then
     local clock = seconds + cboe_cfefutures_multicasttop_pitch_v1_0_15.zone_offset
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Midnight Reference: "..os.date("!%Y-%m-%d %H:%M:%S", clock).." America/Chicago")
     return offset + length, value
   end
 
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, value
 end
 
--- Num Elapsed Returns
+-- ***********************************************************************
+-- Num Elapsed Returns: Number of returns elapsed as of the beginning of the trading day
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.num_elapsed_returns = {}
 
 -- Size: Num Elapsed Returns
@@ -1360,12 +1463,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.num_elapsed_returns.dissect = functio
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.num_elapsed_returns.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.num_elapsed_returns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.num_elapsed_returns, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.num_elapsed_returns, range, value, display)
 
   return offset + length, value
 end
 
--- Num Expected Prices
+-- ***********************************************************************
+-- Num Expected Prices: Number of expected SP500 prices to be used for calculating returns during
+-- the life of the contract
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.num_expected_prices = {}
 
 -- Size: Num Expected Prices
@@ -1386,12 +1492,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.num_expected_prices.dissect = functio
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.num_expected_prices.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.num_expected_prices.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.num_expected_prices, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.num_expected_prices, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Prior Trade Date Open Interest for this symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.open_interest = {}
 
 -- Size: Open Interest
@@ -1412,12 +1520,16 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.open_interest.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.open_interest.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.open_interest, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: The first trade on the day (in any session) will set the Open Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
+-- Open Price.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.open_price = {}
 
 -- Size: Open Price
@@ -1444,12 +1556,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.open_price.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.open_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.open_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Previous ARMVM
+-- ***********************************************************************
+-- Previous ARMVM: ARMVM that was used to adjust the previous day settlement price (signed 64-bit
+-- decimal value with 6 implied decimal places)
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_armvm = {}
 
 -- Size: Previous ARMVM
@@ -1476,12 +1591,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_armvm.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_armvm.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_armvm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.previous_armvm, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.previous_armvm, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Settlement
+-- ***********************************************************************
+-- Previous Settlement: Previous day Settlement Value
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_settlement = {}
 
 -- Size: Previous Settlement
@@ -1508,12 +1625,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_settlement.dissect = functio
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_settlement.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.previous_settlement.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.previous_settlement, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.previous_settlement, range, value, display)
 
   return offset + length, value
 end
 
--- Price Increment
+-- ***********************************************************************
+-- Price Increment: Minimum Price Increment.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.price_increment = {}
 
 -- Size: Price Increment
@@ -1540,12 +1659,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.price_increment.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_increment.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_increment, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: Price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.price_long = {}
 
 -- Size: Price Long
@@ -1572,12 +1693,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.price_long.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_long.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: Price (may be a zero or negative price for some instruments).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.price_short = {}
 
 -- Size: Price Short
@@ -1604,12 +1727,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.price_short.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_short.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Number of contracts on the inside book (a zero value denotes the Price is
+-- invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_long = {}
 
 -- Size: Quantity Long
@@ -1630,12 +1756,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_long.dissect = function(buff
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_long.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Number of contracts on the inside book (a zero value denotes the Price is
+-- invalid).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_short = {}
 
 -- Size: Quantity Short
@@ -1656,12 +1785,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_short.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_short.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Realized Variance
+-- ***********************************************************************
+-- Realized Variance: Realized Variance to date (signed 64-bit decimal with 8 implied decimal
+-- places)
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.realized_variance = {}
 
 -- Size: Realized Variance
@@ -1688,12 +1820,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.realized_variance.dissect = function(
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.realized_variance.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.realized_variance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.realized_variance, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.realized_variance, range, value, display)
 
   return offset + length, value
 end
 
--- Report Symbol
+-- ***********************************************************************
+-- Report Symbol: Symbol for product or underlying security.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.report_symbol = {}
 
 -- Size: Report Symbol
@@ -1711,12 +1845,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.report_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.report_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.report_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.report_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1734,12 +1870,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_2.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved for use in other markets.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1757,12 +1895,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_3.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_3, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.sequence = {}
 
 -- Size: Sequence
@@ -1783,12 +1923,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.sequence.dissect = function(buffer, o
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.sequence.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_price = {}
 
 -- Size: Settlement Price
@@ -1815,12 +1957,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_price.dissect = function(b
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_price.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.side = {}
 
 -- Size: Side
@@ -1846,12 +1990,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.side.dissect = function(buffer, offse
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.side.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.side, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Six character, base 62 symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.symbol = {}
 
 -- Size: Symbol
@@ -1869,12 +2015,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_offset = {}
 
 -- Size: Time Offset
@@ -1895,12 +2043,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.time_offset.dissect = function(buffer
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_offset.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Time Reference
+-- ***********************************************************************
+-- Time Reference: Number of whole seconds from midnight Central Time.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference = {}
 
 -- Size: Time Reference
@@ -1915,8 +2065,8 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.current = nil
 -- Generated: Time Reference
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.generated = function(value, range, packet, parent)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.display(value)
-  local time_reference = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference, range, value, display)
-  time_reference:set_generated()
+  local time_reference = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference, range, value, display)
+  tree.set_generated(time_reference)
 end
 
 -- Display: Time Reference
@@ -1931,12 +2081,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of contracts traded on the current business day.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.total_volume = {}
 
 -- Size: Total Volume
@@ -1957,12 +2109,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.total_volume.dissect = function(buffe
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.total_volume.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Trade Condition Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_condition = {}
 
 -- Size: Trade Condition
@@ -2002,12 +2156,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_condition.dissect = function(bu
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_condition.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Current Trade Date
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_date = {}
 
 -- Size: Trade Date
@@ -2031,12 +2187,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_date.dissect = function(buffer,
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_date.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status Values
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status = {}
 
 -- Size: Trading Status
@@ -2064,12 +2222,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status.dissect = function(buf
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.unit = {}
 
 -- Size: Unit
@@ -2090,12 +2250,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.unit.dissect = function(buffer, offse
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.unit.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Timestamp
+-- ***********************************************************************
+-- Unit Timestamp: Unit timestamp expressed as number of whole seconds since the Epoch (Midnight,
+-- January 1, 1970 UTC).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_timestamp = {}
 
 -- Size: Unit Timestamp
@@ -2116,12 +2279,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_timestamp.dissect = function(buf
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Upper Price Limit
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -2148,12 +2313,15 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.upper_price_limit.dissect = function(
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.upper_price_limit.translate(raw)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Variance Block Offset
+-- ***********************************************************************
+-- Variance Block Offset: Variance Future parameter block begins at this offset from the beginning
+-- of the message. Possible values are 0 (no Variance Block) or 41 (Variance Block present).
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_block_offset = {}
 
 -- Size: Variance Block Offset
@@ -2174,12 +2342,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_block_offset.dissect = funct
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_block_offset.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_block_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance_block_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance_block_offset, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp = {}
 
 -- Translate: Timestamp
@@ -2204,12 +2374,12 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp.composite = function(buffer
   local time_offset = range:le_uint()
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp.translate(time_offset, stored_midnight_reference, stored_time_reference)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.timestamp.display(time_offset, stored_midnight_reference, stored_time_reference)
-  parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.timestamp, range, value, display)
 
   cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference.generated(stored_time_reference, range, packet, parent)
 
   display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_offset.display(time_offset)
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -2231,7 +2401,11 @@ end
 -- Dissect Cboe CfeFutures MulticastTop Pitch 1.0.15
 -----------------------------------------------------------------------
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
+-- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
+-- may be received.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -2257,12 +2431,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2271,7 +2445,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_session_message.dissect = func
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a Futures contract.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2313,12 +2490,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2327,7 +2504,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.trading_status_message.dissect = func
   end
 end
 
--- End Of Day Summary Message
+-- ***********************************************************************
+-- End Of Day Summary Message: The End of Day Summary message is sent immediately after trading ends
+-- for a symbol. No more Market Update messages will follow an End of Day Summary message for a
+-- particular symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_day_summary_message = {}
 
 -- Size: End Of Day Summary Message
@@ -2385,12 +2566,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.end_of_day_summary_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2399,7 +2580,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.end_of_day_summary_message.dissect = 
   end
 end
 
--- Settlement Message
+-- ***********************************************************************
+-- Settlement Message: Settlement messages are used to provide information concerning indicative,
+-- approved, or corrected daily and final settlement prices for CFE products.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_message = {}
 
 -- Size: Settlement Message
@@ -2441,12 +2625,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.settlement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.settlement_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2455,7 +2639,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.settlement_message.dissect = function
   end
 end
 
--- Top Trade Message
+-- ***********************************************************************
+-- Top Trade Message: The TOP Trade message provides information about executions of orders on the
+-- CFE book. TOP Trade messages are necessary to calculate CFE execution-based data.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.top_trade_message = {}
 
 -- Size: Top Trade Message
@@ -2505,12 +2692,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.top_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.top_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.top_trade_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.top_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.top_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2519,7 +2706,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.top_trade_message.dissect = function(
   end
 end
 
--- Two Side Update Long Message
+-- ***********************************************************************
+-- Two Side Update Long Message: Two Side Update messages provide an updated price and size for both
+-- sides of a Symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_long_message = {}
 
 -- Size: Two Side Update Long Message
@@ -2565,12 +2755,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.two_side_update_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.two_side_update_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2579,7 +2769,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_long_message.dissect 
   end
 end
 
--- Two Side Update Short Message
+-- ***********************************************************************
+-- Two Side Update Short Message: Two Side Update messages provide an updated price and size for
+-- both sides of a Symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_short_message = {}
 
 -- Size: Two Side Update Short Message
@@ -2625,12 +2818,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.two_side_update_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.two_side_update_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2639,7 +2832,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.two_side_update_short_message.dissect
   end
 end
 
--- Single Side Update Long Message
+-- ***********************************************************************
+-- Single Side Update Long Message: Single Side Update messages provide an updated price and size
+-- for a single side of a Symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_long_message = {}
 
 -- Size: Single Side Update Long Message
@@ -2681,12 +2877,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.single_side_update_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.single_side_update_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2695,7 +2891,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_long_message.disse
   end
 end
 
--- Single Side Update Short Message
+-- ***********************************************************************
+-- Single Side Update Short Message: Single Side Update messages provide an updated price and size
+-- for a single side of a Symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_short_message = {}
 
 -- Size: Single Side Update Short Message
@@ -2737,12 +2936,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.single_side_update_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.single_side_update_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2751,7 +2950,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.single_side_update_short_message.diss
   end
 end
 
--- Market Snapshot Long Message
+-- ***********************************************************************
+-- Market Snapshot Long Message: A Market Snapshot message provides a snapshot of the price and size
+-- for the bid and ask, last trade price, total number of contracts traded, and the current trading
+-- status of a single symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_long_message = {}
 
 -- Size: Market Snapshot Long Message
@@ -2825,12 +3028,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.market_snapshot_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.market_snapshot_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2839,7 +3042,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_long_message.dissect 
   end
 end
 
--- Market Snapshot Short Message
+-- ***********************************************************************
+-- Market Snapshot Short Message: A Market Snapshot message provides a snapshot of the price and
+-- size for the bid and ask, last trade price, total number of contracts traded, and the current
+-- trading status of a single symbol.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_short_message = {}
 
 -- Size: Market Snapshot Short Message
@@ -2913,12 +3120,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.market_snapshot_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.market_snapshot_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2927,7 +3134,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.market_snapshot_short_message.dissect
   end
 end
 
--- Price Limits Message
+-- ***********************************************************************
+-- Price Limits Message: The Price Limits message can be sent as a sequenced or un-sequenced
+-- message. It is sent out at the start of the session for products subject to price limits per the
+-- contract specifications.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.price_limits_message = {}
 
 -- Size: Price Limits Message
@@ -2965,12 +3176,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.price_limits_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_limits_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.price_limits_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_limits_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.price_limits_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2979,7 +3190,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.price_limits_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Future Leg
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg = {}
 
 -- Size: Future Leg
@@ -2998,8 +3211,8 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg.fields = function(buffer, 
 
   -- Implicit Future Leg Index
   if future_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.future_leg_index, future_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.future_leg_index, future_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Ratio: Signed Binary
@@ -3015,12 +3228,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg.dissect = function(buffer, offset, packet, parent, future_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.future_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.future_leg, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg.fields(buffer, offset, packet, parent, future_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3029,7 +3242,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.future_leg.dissect = function(buffer,
   end
 end
 
+-- ***********************************************************************
 -- Variance Future
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_future = {}
 
 -- Calculate size of: Variance Future
@@ -3107,12 +3322,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_future.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance_future, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance_future, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_future.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_future.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3121,7 +3336,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.variance_future.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Standard Future
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.standard_future = {}
 
 -- Calculate size of: Standard Future
@@ -3159,12 +3376,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.standard_future.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.standard_future, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.standard_future, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.standard_future.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.standard_future.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3173,7 +3390,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.standard_future.dissect = function(bu
   end
 end
 
--- Future Block
+-- ***********************************************************************
+-- Future Block: Branch
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.future_block = {}
 
 -- Dispatch: Future Block
@@ -3192,7 +3411,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.future_block.dissect = function(buffe
   return offset
 end
 
--- Futures Flags
+-- ***********************************************************************
+-- Futures Flags: Futures Flags bitfields
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags = {}
 
 -- Size: Futures Flags
@@ -3217,10 +3438,10 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.bits = function(range, value, packet, parent)
 
   -- Variance: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.variance, range, value)
 
   -- Reserved Flags 7: 7 Bit
-  parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_flags_7, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.reserved_flags_7, range, value)
 end
 
 -- Dissect: Futures Flags
@@ -3229,7 +3450,7 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.dissect = function(buff
   local range = buffer(offset, size)
   local value = cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.parse(range)
   local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.futures_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.futures_flags, range, display)
 
   if show.structs then
     cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.bits(range, value, packet, element)
@@ -3238,7 +3459,12 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_flags.dissect = function(buff
   return offset + size, value
 end
 
--- Futures Instrument Definition Message
+-- ***********************************************************************
+-- Futures Instrument Definition Message: The Futures Instrument Definition message can be sent as a
+-- sequenced message or an un-sequenced message. It is sent as a sequenced message when the system
+-- starts up at the beginning of a trading session or if an instrument is created or modified during
+-- a trading day.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_instrument_definition_message = {}
 
 -- Calculate size of: Futures Instrument Definition Message
@@ -3332,12 +3558,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.futures_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.futures_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3346,7 +3572,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.futures_instrument_definition_message
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all market
+-- snapshots for the CFE book in the unit specified in the Sequenced Unit Header message header.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -3372,12 +3601,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3386,7 +3615,10 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.unit_clear_message.dissect = function
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is immediately generated and sent when there is a TOP event for a
+-- given clock second.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_message = {}
 
 -- Size: Time Message
@@ -3423,12 +3655,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3437,7 +3669,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.time_message.dissect = function(buffe
   end
 end
 
--- Time Reference Message
+-- ***********************************************************************
+-- Time Reference Message: The Time Reference message is used to provide a midnight reference point
+-- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
+-- a midnight boundary.
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference_message = {}
 
 -- Size: Time Reference Message
@@ -3489,12 +3725,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.time_reference_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3503,7 +3739,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.time_reference_message.dissect = func
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.payload = {}
 
 -- Dissect: Payload
@@ -3576,7 +3814,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.payload.dissect = function(buffer, of
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message_header = {}
 
 -- Size: Message Header
@@ -3606,12 +3846,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3620,7 +3860,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message_header.dissect = function(buf
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.message = {}
 
 -- Read runtime size of: Message
@@ -3644,14 +3886,14 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message.fields = function(buffer, off
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_sequence_number, UInt64.new(cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message_sequence_number, UInt64.new(cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3673,11 +3915,11 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message.dissect = function(buffer, of
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.message, buffer(offset, 0))
     local current = cboe_cfefutures_multicasttop_pitch_v1_0_15.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3688,7 +3930,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.message.dissect = function(buffer, of
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3705,7 +3949,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.messages = {}
 
 -- Dispatch: Messages
@@ -3731,7 +3977,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.messages.dissect = function(buffer, o
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_header = {}
 
 -- Size: Packet Header
@@ -3772,12 +4020,12 @@ end
 cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.fields.packet_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3786,7 +4034,9 @@ cboe_cfefutures_multicasttop_pitch_v1_0_15.packet_header.dissect = function(buff
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_cfefutures_multicasttop_pitch_v1_0_15.packet = {}
 
 -- Verify required size of Udp packet
@@ -3841,7 +4091,7 @@ function omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.dissector(buffer, packet
   packet.cols.protocol = omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_cfefutures_multicasttop_pitch_v1_0_15, buffer(), omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_cfefutures_multicasttop_pitch_v1_0_15, buffer(), omi_cboe_cfefutures_multicasttop_pitch_v1_0_15.description, "("..buffer:len().." Bytes)")
   return cboe_cfefutures_multicasttop_pitch_v1_0_15.packet.dissect(buffer, packet, protocol)
 end
 

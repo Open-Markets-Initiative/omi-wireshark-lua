@@ -162,6 +162,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -178,7 +192,9 @@ end
 -- Nyse NyseBonds Trades Abp 1.07.a Fields
 -----------------------------------------------------------------------
 
--- Arca Edge Subscription
+-- ***********************************************************************
+-- Arca Edge Subscription: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription = {}
 
 -- Size: Arca Edge Subscription
@@ -199,12 +215,14 @@ nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.dissect = function(buff
   local value = nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.arca_edge_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.arca_edge_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Subscription
+-- ***********************************************************************
+-- Bond Subscription: Whether the session subscribes to bond trades. Y is yes, N is no
+
 nyse_nysebonds_trades_abp_v1_07_a.bond_subscription = {}
 
 -- Size: Bond Subscription
@@ -225,12 +243,14 @@ nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.dissect = function(buffer, o
   local value = nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.bond_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.bond_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Client Message Type
+-- ***********************************************************************
+-- Client Message Type: Alpha character indicating the type of message the client is sending
+
 nyse_nysebonds_trades_abp_v1_07_a.client_message_type = {}
 
 -- Size: Client Message Type
@@ -251,12 +271,14 @@ nyse_nysebonds_trades_abp_v1_07_a.client_message_type.dissect = function(buffer,
   local value = nyse_nysebonds_trades_abp_v1_07_a.client_message_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.client_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_message_type, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Client Padding
+-- ***********************************************************************
+-- Client Padding: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.client_padding = {}
 
 -- Size: Client Padding
@@ -277,12 +299,14 @@ nyse_nysebonds_trades_abp_v1_07_a.client_padding.dissect = function(buffer, offs
   local value = nyse_nysebonds_trades_abp_v1_07_a.client_padding.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.client_padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_padding, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_padding, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price
+-- ***********************************************************************
+-- Closing Price: The closing price.
+
 nyse_nysebonds_trades_abp_v1_07_a.closing_price = {}
 
 -- Size: Closing Price
@@ -303,12 +327,14 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_price.dissect = function(buffer, offse
   local value = nyse_nysebonds_trades_abp_v1_07_a.closing_price.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Time the closing price was set, in milliseconds since midnight.
+
 nyse_nysebonds_trades_abp_v1_07_a.closing_time = {}
 
 -- Size: Closing Time
@@ -353,12 +379,15 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_time.dissect = function(buffer, offset
   local value = nyse_nysebonds_trades_abp_v1_07_a.closing_time.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_time, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Cusip Isin
+-- ***********************************************************************
+-- Cusip Isin: Cusip or Isin for the bond. Null unless the client requested the data and holds a
+-- licence.
+
 nyse_nysebonds_trades_abp_v1_07_a.cusip_isin = {}
 
 -- Size: Cusip Isin
@@ -397,12 +426,14 @@ nyse_nysebonds_trades_abp_v1_07_a.cusip_isin.dissect = function(buffer, offset, 
     display = "Cusip Isin: No Value"
   end
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.cusip_isin, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.cusip_isin, range, value, display)
 
   return offset + length, value
 end
 
--- Etf Subscription
+-- ***********************************************************************
+-- Etf Subscription: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.etf_subscription = {}
 
 -- Size: Etf Subscription
@@ -423,12 +454,14 @@ nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.dissect = function(buffer, of
   local value = nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etf_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etf_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Etx
+-- ***********************************************************************
+-- Etx: Message terminating character, 0x03
+
 nyse_nysebonds_trades_abp_v1_07_a.etx = {}
 
 -- Size: Etx
@@ -449,12 +482,14 @@ nyse_nysebonds_trades_abp_v1_07_a.etx.dissect = function(buffer, offset, packet,
   local value = nyse_nysebonds_trades_abp_v1_07_a.etx.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.etx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etx, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etx, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Whether the trade was busted or corrected.
+
 nyse_nysebonds_trades_abp_v1_07_a.event_code = {}
 
 -- Size: Event Code
@@ -492,12 +527,14 @@ nyse_nysebonds_trades_abp_v1_07_a.event_code.dissect = function(buffer, offset, 
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.event_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Code
+-- ***********************************************************************
+-- Exchange Code: Whether this is a Nyse listed bond.
+
 nyse_nysebonds_trades_abp_v1_07_a.exchange_code = {}
 
 -- Size: Exchange Code
@@ -532,12 +569,14 @@ nyse_nysebonds_trades_abp_v1_07_a.exchange_code.dissect = function(buffer, offse
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.exchange_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.exchange_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.exchange_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Sale Time
+-- ***********************************************************************
+-- Last Sale Time: Time the trade occurred, in milliseconds since midnight.
+
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_time = {}
 
 -- Size: Last Sale Time
@@ -582,12 +621,14 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.dissect = function(buffer, offs
   local value = nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.last_sale_time, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.last_sale_time, range, value, display)
 
   return offset + length, value
 end
 
--- Listed Subscription
+-- ***********************************************************************
+-- Listed Subscription: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.listed_subscription = {}
 
 -- Size: Listed Subscription
@@ -608,12 +649,15 @@ nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.dissect = function(buffer,
   local value = nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.listed_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.listed_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Login Sequence Number
+-- ***********************************************************************
+-- Login Sequence Number: Recovery sequence number, or 0 to receive current updates. 0 to
+-- 2147483647. Written as text, not binary
+
 nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number = {}
 
 -- Size: Login Sequence Number
@@ -634,12 +678,14 @@ nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.dissect = function(buffe
   local value = nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Body Length
+-- ***********************************************************************
+-- Message Body Length: The size of the message body in bytes, excluding this four byte header
+
 nyse_nysebonds_trades_abp_v1_07_a.message_body_length = {}
 
 -- Size: Message Body Length
@@ -660,12 +706,14 @@ nyse_nysebonds_trades_abp_v1_07_a.message_body_length.dissect = function(buffer,
   local value = nyse_nysebonds_trades_abp_v1_07_a.message_body_length.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.message_body_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_body_length, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_body_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Alpha character indicating the type of message
+
 nyse_nysebonds_trades_abp_v1_07_a.message_type = {}
 
 -- Size: Message Type
@@ -696,12 +744,14 @@ nyse_nysebonds_trades_abp_v1_07_a.message_type.dissect = function(buffer, offset
   local value = nyse_nysebonds_trades_abp_v1_07_a.message_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nyse Bond Symbol
+-- ***********************************************************************
+-- Nyse Bond Symbol: A Nyse Arca specific identity for this bond.
+
 nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_symbol = {}
 
 -- Size: Nyse Bond Symbol
@@ -735,12 +785,14 @@ nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_symbol.dissect = function(buffer, of
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.nyse_bond_symbol, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.nyse_bond_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Options Subscription
+-- ***********************************************************************
+-- Options Subscription: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.options_subscription = {}
 
 -- Size: Options Subscription
@@ -761,12 +813,14 @@ nyse_nysebonds_trades_abp_v1_07_a.options_subscription.dissect = function(buffer
   local value = nyse_nysebonds_trades_abp_v1_07_a.options_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.options_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.options_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.options_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Otc Subscription
+-- ***********************************************************************
+-- Otc Subscription: Reserved for future use
+
 nyse_nysebonds_trades_abp_v1_07_a.otc_subscription = {}
 
 -- Size: Otc Subscription
@@ -787,12 +841,14 @@ nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.dissect = function(buffer, of
   local value = nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.otc_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.otc_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Padding
+-- ***********************************************************************
+-- Padding: Not used
+
 nyse_nysebonds_trades_abp_v1_07_a.padding = {}
 
 -- Size: Padding
@@ -813,12 +869,14 @@ nyse_nysebonds_trades_abp_v1_07_a.padding.dissect = function(buffer, offset, pac
   local value = nyse_nysebonds_trades_abp_v1_07_a.padding.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding, range, value, display)
 
   return offset + length, value
 end
 
--- Padding Ascii 1
+-- ***********************************************************************
+-- Padding Ascii 1: Not used.
+
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_1 = {}
 
 -- Size: Padding Ascii 1
@@ -849,12 +907,14 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_1.dissect = function(buffer, off
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_1, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_1, range, value, display)
 
   return offset + length, value
 end
 
--- Padding Ascii 2
+-- ***********************************************************************
+-- Padding Ascii 2: Not used.
+
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_2 = {}
 
 -- Size: Padding Ascii 2
@@ -888,12 +948,14 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_2.dissect = function(buffer, off
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_2, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_2, range, value, display)
 
   return offset + length, value
 end
 
--- Padding Ascii 3
+-- ***********************************************************************
+-- Padding Ascii 3: Not used.
+
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_3 = {}
 
 -- Size: Padding Ascii 3
@@ -927,12 +989,14 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_3.dissect = function(buffer, off
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_3, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding_ascii_3, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password authenticating the session
+
 nyse_nysebonds_trades_abp_v1_07_a.password = {}
 
 -- Size: Password
@@ -953,12 +1017,14 @@ nyse_nysebonds_trades_abp_v1_07_a.password.dissect = function(buffer, offset, pa
   local value = nyse_nysebonds_trades_abp_v1_07_a.password.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.password, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Trade price. Divide by the denominator the Price Scale Code names.
+
 nyse_nysebonds_trades_abp_v1_07_a.price = {}
 
 -- Size: Price
@@ -979,12 +1045,14 @@ nyse_nysebonds_trades_abp_v1_07_a.price.dissect = function(buffer, offset, packe
   local value = nyse_nysebonds_trades_abp_v1_07_a.price.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale Code
+-- ***********************************************************************
+-- Price Scale Code: The power of ten dividing the price fields in this message.
+
 nyse_nysebonds_trades_abp_v1_07_a.price_scale_code = {}
 
 -- Size: Price Scale Code
@@ -1037,12 +1105,14 @@ nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.dissect = function(buffer, of
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of bonds traded.
+
 nyse_nysebonds_trades_abp_v1_07_a.quantity = {}
 
 -- Size: Quantity
@@ -1063,12 +1133,14 @@ nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect = function(buffer, offset, pa
   local value = nyse_nysebonds_trades_abp_v1_07_a.quantity.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.quantity, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Code
+-- ***********************************************************************
+-- Reject Code: The reason the login was rejected.
+
 nyse_nysebonds_trades_abp_v1_07_a.reject_code = {}
 
 -- Size: Reject Code
@@ -1115,12 +1187,14 @@ nyse_nysebonds_trades_abp_v1_07_a.reject_code.dissect = function(buffer, offset,
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.reject_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: The type of bond. Additional types will be supported in future releases.
+
 nyse_nysebonds_trades_abp_v1_07_a.security_type = {}
 
 -- Size: Security Type
@@ -1145,12 +1219,14 @@ nyse_nysebonds_trades_abp_v1_07_a.security_type.dissect = function(buffer, offse
   local value = nyse_nysebonds_trades_abp_v1_07_a.security_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.security_type, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Message sequence number, 1 to 2147483647.
+
 nyse_nysebonds_trades_abp_v1_07_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1171,12 +1247,14 @@ nyse_nysebonds_trades_abp_v1_07_a.sequence_number.dissect = function(buffer, off
   local value = nyse_nysebonds_trades_abp_v1_07_a.sequence_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- System Code
+-- ***********************************************************************
+-- System Code: The trading platform that produced this trade.
+
 nyse_nysebonds_trades_abp_v1_07_a.system_code = {}
 
 -- Size: System Code
@@ -1211,12 +1289,14 @@ nyse_nysebonds_trades_abp_v1_07_a.system_code.dissect = function(buffer, offset,
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.system_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.system_code, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.system_code, range, value, display)
 
   return offset + length, value
 end
 
--- Test Message
+-- ***********************************************************************
+-- Test Message: Text sent in the Test Request message.
+
 nyse_nysebonds_trades_abp_v1_07_a.test_message = {}
 
 -- Size: Test Message
@@ -1250,12 +1330,14 @@ nyse_nysebonds_trades_abp_v1_07_a.test_message.dissect = function(buffer, offset
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.test_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_message, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_message, range, value, display)
 
   return offset + length, value
 end
 
--- Test Request Text
+-- ***********************************************************************
+-- Test Request Text: Optional text for the exchange to echo back
+
 nyse_nysebonds_trades_abp_v1_07_a.test_request_text = {}
 
 -- Size: Test Request Text
@@ -1276,12 +1358,14 @@ nyse_nysebonds_trades_abp_v1_07_a.test_request_text.dissect = function(buffer, o
   local value = nyse_nysebonds_trades_abp_v1_07_a.test_request_text.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.test_request_text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_text, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_text, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Reserved for future use.
+
 nyse_nysebonds_trades_abp_v1_07_a.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1302,12 +1386,15 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_condition.dissect = function(buffer, off
   local value = nyse_nysebonds_trades_abp_v1_07_a.trade_condition.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Reference Number
+-- ***********************************************************************
+-- Trade Reference Number: The unique reference number per trading platform (system code) assigned
+-- to this trade.
+
 nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number = {}
 
 -- Size: Trade Reference Number
@@ -1328,12 +1415,14 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.dissect = function(buff
   local value = nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_reference_number, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username authenticating the session
+
 nyse_nysebonds_trades_abp_v1_07_a.username = {}
 
 -- Size: Username
@@ -1354,12 +1443,14 @@ nyse_nysebonds_trades_abp_v1_07_a.username.dissect = function(buffer, offset, pa
   local value = nyse_nysebonds_trades_abp_v1_07_a.username.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.username, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Version Id
+-- ***********************************************************************
+-- Version Id: Version of the ArcaTrade protocol, formatted vv.vv.
+
 nyse_nysebonds_trades_abp_v1_07_a.version_id = {}
 
 -- Size: Version Id
@@ -1393,12 +1484,14 @@ nyse_nysebonds_trades_abp_v1_07_a.version_id.dissect = function(buffer, offset, 
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.version_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.version_id, range, value, display)
+  tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.version_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Closing Price
+
 nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price = {}
 
 -- Display: Scaled Closing Price
@@ -1447,17 +1540,19 @@ nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.dissect = function(buffer
     display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_closing_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
+  local field_tree = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_closing_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
   local mantissa_display = nyse_nysebonds_trades_abp_v1_07_a.closing_price.display(mantissa)
   local price_scale_code_display = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.display(price_scale_code)
 
-  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, mantissa, mantissa_display)
-  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
+  tree.add(field_tree, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
 
   return offset + length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 nyse_nysebonds_trades_abp_v1_07_a.scaled_price = {}
 
 -- Display: Scaled Price
@@ -1506,12 +1601,12 @@ nyse_nysebonds_trades_abp_v1_07_a.scaled_price.dissect = function(buffer, offset
     display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
+  local field_tree = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
   local mantissa_display = nyse_nysebonds_trades_abp_v1_07_a.price.display(mantissa)
   local price_scale_code_display = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.display(price_scale_code)
 
-  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, mantissa, mantissa_display)
-  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
+  tree.add(field_tree, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
 
   return offset + length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size, value
 end
@@ -1521,7 +1616,10 @@ end
 -- Dissect Nyse NyseBonds Trades Abp 1.07.a
 -----------------------------------------------------------------------
 
--- Test Request Message
+-- ***********************************************************************
+-- Test Request Message: Signals or tests that the Tcp connection is open. Any text given is echoed
+-- back in a Test Response
+
 nyse_nysebonds_trades_abp_v1_07_a.test_request_message = {}
 
 -- Size: Test Request Message
@@ -1551,12 +1649,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.test_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.test_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.test_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1565,7 +1663,12 @@ nyse_nysebonds_trades_abp_v1_07_a.test_request_message.dissect = function(buffer
   end
 end
 
--- Heartbeat Response Message
+-- ***********************************************************************
+-- Heartbeat Response Message: Answers a Heartbeat Request. The exchange closes the connection if no
+-- response arrives within 60 seconds. Table 9 of the specification labels the second field
+-- "Username", which is a copy and paste slip - its own description reads "Message Terminating
+-- Character"
+
 nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message = {}
 
 -- Size: Heartbeat Response Message
@@ -1591,12 +1694,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.heartbeat_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.heartbeat_response_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1605,7 +1708,9 @@ nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message.dissect = function(
   end
 end
 
--- Logoff Message
+-- ***********************************************************************
+-- Logoff Message: Closes the session. Carries only its type code and the terminator
+
 nyse_nysebonds_trades_abp_v1_07_a.logoff_message = {}
 
 -- Size: Logoff Message
@@ -1631,12 +1736,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.logoff_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.logoff_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.logoff_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.logoff_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.logoff_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1645,7 +1750,11 @@ nyse_nysebonds_trades_abp_v1_07_a.logoff_message.dissect = function(buffer, offs
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: Authenticates the subscriber and names which trade data the session subscribes to.
+-- A starting sequence number of 0 requests current data; a greater number than the exchange holds
+-- is treated as 0, and a negative one is rejected
+
 nyse_nysebonds_trades_abp_v1_07_a.login_message = {}
 
 -- Size: Login Message
@@ -1711,12 +1820,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.login_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1725,7 +1834,9 @@ nyse_nysebonds_trades_abp_v1_07_a.login_message.dissect = function(buffer, offse
   end
 end
 
--- Client Data
+-- ***********************************************************************
+-- Client Data: Session message body sent by the client, dispatched on the message type
+
 nyse_nysebonds_trades_abp_v1_07_a.client_data = {}
 
 -- Dispatch: Client Data
@@ -1746,7 +1857,9 @@ nyse_nysebonds_trades_abp_v1_07_a.client_data.dissect = function(buffer, offset,
   return offset
 end
 
--- Client Message Header
+-- ***********************************************************************
+-- Client Message Header: The single Ascii type code that opens every client message
+
 nyse_nysebonds_trades_abp_v1_07_a.client_message_header = {}
 
 -- Size: Client Message Header
@@ -1772,12 +1885,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.client_message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_message_header, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.client_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.client_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1786,7 +1899,9 @@ nyse_nysebonds_trades_abp_v1_07_a.client_message_header.dissect = function(buffe
   end
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: Nyse Abp Tcp packet sent by the client to the exchange
+
 nyse_nysebonds_trades_abp_v1_07_a.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -1810,7 +1925,11 @@ nyse_nysebonds_trades_abp_v1_07_a.client_packet.dissect = function(buffer, packe
   return index
 end
 
--- Nyse Bond Closing Price Message
+-- ***********************************************************************
+-- Nyse Bond Closing Price Message: Sent during day end processing with the final closing price and
+-- volume for a bond. The specification notes this message is not supported at the time of writing
+-- and will be implemented in a future release.
+
 nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message = {}
 
 -- Size: Nyse Bond Closing Price Message
@@ -1883,12 +2002,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.nyse_bond_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.nyse_bond_closing_price_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1897,7 +2016,10 @@ nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.dissect = func
   end
 end
 
--- Trade Bust Or Correction Message
+-- ***********************************************************************
+-- Trade Bust Or Correction Message: Sent when trades are busted or corrected. The Event Code field
+-- says which.
+
 nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message = {}
 
 -- Size: Trade Bust Or Correction Message
@@ -1974,12 +2096,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_bust_or_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_bust_or_correction_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1988,7 +2110,9 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.dissect = fun
   end
 end
 
--- Last Sale Message
+-- ***********************************************************************
+-- Last Sale Message: Sent when an order partially trades or completely trades.
+
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_message = {}
 
 -- Size: Last Sale Message
@@ -2061,12 +2185,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.last_sale_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2075,7 +2199,10 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.dissect = function(buffer, o
   end
 end
 
--- Test Response Message
+-- ***********************************************************************
+-- Test Response Message: Sent in response to a Test Request, echoing back any text the request
+-- carried.
+
 nyse_nysebonds_trades_abp_v1_07_a.test_response_message = {}
 
 -- Size: Test Response Message
@@ -2101,12 +2228,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.test_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_response_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.test_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.test_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2115,7 +2242,11 @@ nyse_nysebonds_trades_abp_v1_07_a.test_response_message.dissect = function(buffe
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Sent every 60 seconds during periods of client inactivity, so that firewalls
+-- do not time the connection out. The client must answer with a Heartbeat Response. There is no
+-- message body, and the header length is always zero.
+
 nyse_nysebonds_trades_abp_v1_07_a.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -2132,7 +2263,11 @@ nyse_nysebonds_trades_abp_v1_07_a.heartbeat_message.dissect = function(buffer, o
   return offset
 end
 
--- Login Rejected Message
+-- ***********************************************************************
+-- Login Rejected Message: Sent when login fails authentication, the client does not log in within
+-- 30 seconds, no trade data feed was subscribed to, the sequence number was invalid, or no
+-- connections are available. The socket is closed afterwards.
+
 nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message = {}
 
 -- Size: Login Rejected Message
@@ -2162,12 +2297,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_rejected_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_rejected_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2176,7 +2311,10 @@ nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message.dissect = function(buff
   end
 end
 
--- Login Accepted Message
+-- ***********************************************************************
+-- Login Accepted Message: Sent to indicate a successful login. Carries the current version of
+-- ArcaTrade.
+
 nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message = {}
 
 -- Size: Login Accepted Message
@@ -2206,12 +2344,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_accepted_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_accepted_message, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2220,7 +2358,9 @@ nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message.dissect = function(buff
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nyse_nysebonds_trades_abp_v1_07_a.payload = {}
 
 -- Dispatch: Payload
@@ -2244,7 +2384,9 @@ nyse_nysebonds_trades_abp_v1_07_a.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Nyse Arca Binary Protocol message header
+
 nyse_nysebonds_trades_abp_v1_07_a.message_header = {}
 
 -- Size: Message Header
@@ -2278,12 +2420,12 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_header, buffer(offset, 0))
     local index = nyse_nysebonds_trades_abp_v1_07_a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nysebonds_trades_abp_v1_07_a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2292,7 +2434,9 @@ nyse_nysebonds_trades_abp_v1_07_a.message_header.dissect = function(buffer, offs
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Nyse Abp message sent by the exchange
+
 nyse_nysebonds_trades_abp_v1_07_a.message = {}
 
 -- Display: Message
@@ -2325,16 +2469,16 @@ nyse_nysebonds_trades_abp_v1_07_a.message.dissect = function(buffer, offset, pac
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nysebonds_trades_abp_v1_07_a.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_nyse_nysebonds_trades_abp_v1_07_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nyse_nysebonds_trades_abp_v1_07_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nyse_nysebonds_trades_abp_v1_07_a.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2371,7 +2515,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: Nyse Abp Tcp packet sent by the exchange to the client
+
 nyse_nysebonds_trades_abp_v1_07_a.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -2514,14 +2660,14 @@ function omi_nyse_nysebonds_trades_abp_v1_07_a.dissector(buffer, packet, parent)
 
     -- Dissect each message the segment carries
     while offset < length do
-      local protocol = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a, buffer(offset), omi_nyse_nysebonds_trades_abp_v1_07_a.description, "("..(length - offset).." Bytes)")
+      local protocol = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a, buffer(offset), omi_nyse_nysebonds_trades_abp_v1_07_a.description, "("..(length - offset).." Bytes)")
       local consumed = nyse_nysebonds_trades_abp_v1_07_a.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
 
       if consumed == nil or consumed <= 0 then
         return offset
       end
 
-      protocol:set_len(consumed)
+      tree.set_len(protocol, consumed)
       offset = offset + consumed
     end
 
@@ -2529,7 +2675,7 @@ function omi_nyse_nysebonds_trades_abp_v1_07_a.dissector(buffer, packet, parent)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a, buffer(), omi_nyse_nysebonds_trades_abp_v1_07_a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nyse_nysebonds_trades_abp_v1_07_a, buffer(), omi_nyse_nysebonds_trades_abp_v1_07_a.description, "("..buffer:len().." Bytes)")
   return nyse_nysebonds_trades_abp_v1_07_a.server_packet.dissect(buffer, packet, protocol)
 end
 

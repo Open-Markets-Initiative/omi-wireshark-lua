@@ -175,6 +175,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -191,7 +205,10 @@ end
 -- OtcMarkets Overnight Retransmission Link 1.0 Fields
 -----------------------------------------------------------------------
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: Best Ask Price. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_overnight_retransmission_link_v1_0.ask_price = {}
 
 -- Size: Ask Price
@@ -218,12 +235,14 @@ otcmarkets_overnight_retransmission_link_v1_0.ask_price.dissect = function(buffe
   local value = otcmarkets_overnight_retransmission_link_v1_0.ask_price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ask_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Volume
+-- ***********************************************************************
+-- Ask Volume: Aggregate size at Ask Price.
+
 otcmarkets_overnight_retransmission_link_v1_0.ask_volume = {}
 
 -- Size: Ask Volume
@@ -244,12 +263,14 @@ otcmarkets_overnight_retransmission_link_v1_0.ask_volume.dissect = function(buff
   local value = otcmarkets_overnight_retransmission_link_v1_0.ask_volume.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ask_volume, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Asset Class
+-- ***********************************************************************
+-- Asset Class: Asset class.
+
 otcmarkets_overnight_retransmission_link_v1_0.asset_class = {}
 
 -- Size: Asset Class
@@ -275,12 +296,15 @@ otcmarkets_overnight_retransmission_link_v1_0.asset_class.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.asset_class.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.asset_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.asset_class, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.asset_class, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Best Bid Price. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_overnight_retransmission_link_v1_0.bid_price = {}
 
 -- Size: Bid Price
@@ -307,12 +331,14 @@ otcmarkets_overnight_retransmission_link_v1_0.bid_price.dissect = function(buffe
   local value = otcmarkets_overnight_retransmission_link_v1_0.bid_price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.bid_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Volume
+-- ***********************************************************************
+-- Bid Volume: Aggregate size at Bid Price.
+
 otcmarkets_overnight_retransmission_link_v1_0.bid_volume = {}
 
 -- Size: Bid Volume
@@ -333,12 +359,14 @@ otcmarkets_overnight_retransmission_link_v1_0.bid_volume.dissect = function(buff
   local value = otcmarkets_overnight_retransmission_link_v1_0.bid_volume.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.bid_volume, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Client Identifier
+-- ***********************************************************************
+-- Client Identifier: Optional client identifier.
+
 otcmarkets_overnight_retransmission_link_v1_0.client_identifier = {}
 
 -- Size: Client Identifier
@@ -359,12 +387,16 @@ otcmarkets_overnight_retransmission_link_v1_0.client_identifier.dissect = functi
   local value = otcmarkets_overnight_retransmission_link_v1_0.client_identifier.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.client_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.client_identifier, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.client_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Closing Price
+-- ***********************************************************************
+-- Current Inside Closing Price: The calculated closing price without Day / extended Day orders,
+-- bounded by the inside. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_overnight_retransmission_link_v1_0.current_inside_closing_price = {}
 
 -- Size: Current Inside Closing Price
@@ -391,12 +423,15 @@ otcmarkets_overnight_retransmission_link_v1_0.current_inside_closing_price.disse
   local value = otcmarkets_overnight_retransmission_link_v1_0.current_inside_closing_price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.current_inside_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Imbalance Quantity
+-- ***********************************************************************
+-- Current Inside Imbalance Quantity: Number of marketable OC and IO shares that would be left
+-- unmatched at the Current Inside Closing Price.
+
 otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_quantity = {}
 
 -- Size: Current Inside Imbalance Quantity
@@ -417,12 +452,14 @@ otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_quantity.
   local value = otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_quantity.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_imbalance_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Imbalance Side
+-- ***********************************************************************
+-- Current Inside Imbalance Side: Buy or sell side of the Current Inside Imbalance Quantity.
+
 otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_side = {}
 
 -- Size: Current Inside Imbalance Side
@@ -450,12 +487,15 @@ otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_side.diss
   local value = otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_side.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.current_inside_imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_imbalance_side, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Paired Shares
+-- ***********************************************************************
+-- Current Inside Paired Shares: Number of OC and IO shares that would be matched at the Current
+-- Inside Closing Price.
+
 otcmarkets_overnight_retransmission_link_v1_0.current_inside_paired_shares = {}
 
 -- Size: Current Inside Paired Shares
@@ -476,12 +516,14 @@ otcmarkets_overnight_retransmission_link_v1_0.current_inside_paired_shares.disse
   local value = otcmarkets_overnight_retransmission_link_v1_0.current_inside_paired_shares.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.current_inside_paired_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_paired_shares, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.current_inside_paired_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Deprecated
+-- ***********************************************************************
+-- Deprecated: Deprecated.
+
 otcmarkets_overnight_retransmission_link_v1_0.deprecated = {}
 
 -- Size: Deprecated
@@ -502,12 +544,15 @@ otcmarkets_overnight_retransmission_link_v1_0.deprecated.dissect = function(buff
   local value = otcmarkets_overnight_retransmission_link_v1_0.deprecated.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.deprecated.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.deprecated, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.deprecated, range, value, display)
 
   return offset + length, value
 end
 
--- Enhanced Spin Status
+-- ***********************************************************************
+-- Enhanced Spin Status: "S" Start of Spin or "E" End of Spin. Field renamed from "Status" in the
+-- PDF to disambiguate from sibling Status fields.
+
 otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_status = {}
 
 -- Size: Enhanced Spin Status
@@ -533,12 +578,14 @@ otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_status.dissect = fun
   local value = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_status, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 otcmarkets_overnight_retransmission_link_v1_0.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -559,12 +606,14 @@ otcmarkets_overnight_retransmission_link_v1_0.executed_quantity.dissect = functi
   local value = otcmarkets_overnight_retransmission_link_v1_0.executed_quantity.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: System generated day-unique execution identifier of this execution.
+
 otcmarkets_overnight_retransmission_link_v1_0.execution_id = {}
 
 -- Size: Execution Id
@@ -585,12 +634,14 @@ otcmarkets_overnight_retransmission_link_v1_0.execution_id.dissect = function(bu
   local value = otcmarkets_overnight_retransmission_link_v1_0.execution_id.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.execution_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Firm's MPID.
+
 otcmarkets_overnight_retransmission_link_v1_0.firm_id = {}
 
 -- Size: Firm Id
@@ -611,12 +662,15 @@ otcmarkets_overnight_retransmission_link_v1_0.firm_id.dissect = function(buffer,
   local value = otcmarkets_overnight_retransmission_link_v1_0.firm_id.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.firm_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Full Closing Price
+-- ***********************************************************************
+-- Full Closing Price: The calculated closing price. The long value represents the price scaled by
+-- 1,000,000 (6 decimal places).
+
 otcmarkets_overnight_retransmission_link_v1_0.full_closing_price = {}
 
 -- Size: Full Closing Price
@@ -643,12 +697,15 @@ otcmarkets_overnight_retransmission_link_v1_0.full_closing_price.dissect = funct
   local value = otcmarkets_overnight_retransmission_link_v1_0.full_closing_price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.full_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.full_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.full_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Seq Num
+-- ***********************************************************************
+-- Last Seq Num: Snapshot last sequence number to sync up with real time data. Start processing real
+-- time data from LastSeqNum + 1.
+
 otcmarkets_overnight_retransmission_link_v1_0.last_seq_num = {}
 
 -- Size: Last Seq Num
@@ -669,12 +726,14 @@ otcmarkets_overnight_retransmission_link_v1_0.last_seq_num.dissect = function(bu
   local value = otcmarkets_overnight_retransmission_link_v1_0.last_seq_num.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.last_seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Milli
+-- ***********************************************************************
+-- Last Update Milli: Milliseconds from UTC epoch.
+
 otcmarkets_overnight_retransmission_link_v1_0.last_update_milli = {}
 
 -- Size: Last Update Milli
@@ -695,12 +754,16 @@ otcmarkets_overnight_retransmission_link_v1_0.last_update_milli.dissect = functi
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Always "Y". If it is an invalid userid, system will close socket after 5 seconds
+-- without sending back a login response. Field renamed from "Status" in the PDF to disambiguate
+-- from sibling Status fields.
+
 otcmarkets_overnight_retransmission_link_v1_0.login_status = {}
 
 -- Size: Login Status
@@ -725,12 +788,14 @@ otcmarkets_overnight_retransmission_link_v1_0.login_status.dissect = function(bu
   local value = otcmarkets_overnight_retransmission_link_v1_0.login_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of message plus header size in bytes
+
 otcmarkets_overnight_retransmission_link_v1_0.message_size = {}
 
 -- Size: Message Size
@@ -751,12 +816,14 @@ otcmarkets_overnight_retransmission_link_v1_0.message_size.dissect = function(bu
   local value = otcmarkets_overnight_retransmission_link_v1_0.message_size.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 otcmarkets_overnight_retransmission_link_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -802,12 +869,14 @@ otcmarkets_overnight_retransmission_link_v1_0.message_type.dissect = function(bu
   local value = otcmarkets_overnight_retransmission_link_v1_0.message_type.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Shares Unmatched
+-- ***********************************************************************
+-- Moc Shares Unmatched: Indicates if any MOC shares are left unmatched.
+
 otcmarkets_overnight_retransmission_link_v1_0.moc_shares_unmatched = {}
 
 -- Size: Moc Shares Unmatched
@@ -834,12 +903,15 @@ otcmarkets_overnight_retransmission_link_v1_0.moc_shares_unmatched.dissect = fun
   local value = otcmarkets_overnight_retransmission_link_v1_0.moc_shares_unmatched.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.moc_shares_unmatched.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.moc_shares_unmatched, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.moc_shares_unmatched, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: Sequence Number that you should use when recovery starts. If set to 0,
+-- sequence number will not reset. Only set when Recovery Type is 'S'.
+
 otcmarkets_overnight_retransmission_link_v1_0.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -860,12 +932,14 @@ otcmarkets_overnight_retransmission_link_v1_0.next_sequence_number.dissect = fun
   local value = otcmarkets_overnight_retransmission_link_v1_0.next_sequence_number.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Messages
+-- ***********************************************************************
+-- Number Of Messages: Number of messages requested. -1 to indicate all messages up to date.
+
 otcmarkets_overnight_retransmission_link_v1_0.number_of_messages = {}
 
 -- Size: Number Of Messages
@@ -886,12 +960,15 @@ otcmarkets_overnight_retransmission_link_v1_0.number_of_messages.dissect = funct
   local value = otcmarkets_overnight_retransmission_link_v1_0.number_of_messages.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.number_of_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.number_of_messages, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.number_of_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Ocio Only Closing Price
+-- ***********************************************************************
+-- Ocio Only Closing Price: The calculated closing price without Day / extended Day orders. The long
+-- value represents the price scaled by 1,000,000 (6 decimal places).
+
 otcmarkets_overnight_retransmission_link_v1_0.ocio_only_closing_price = {}
 
 -- Size: Ocio Only Closing Price
@@ -918,12 +995,14 @@ otcmarkets_overnight_retransmission_link_v1_0.ocio_only_closing_price.dissect = 
   local value = otcmarkets_overnight_retransmission_link_v1_0.ocio_only_closing_price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.ocio_only_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ocio_only_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.ocio_only_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Flags
+-- ***********************************************************************
+-- Order Flags: TBD.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_flags = {}
 
 -- Size: Order Flags
@@ -944,12 +1023,16 @@ otcmarkets_overnight_retransmission_link_v1_0.order_flags.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.order_flags.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.order_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_flags, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order. The Order ID consists of 14
+-- alphanumeric characters; use the first 12 characters and convert them from base-36 to a 64-bit
+-- integer.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_id = {}
 
 -- Size: Order Id
@@ -970,12 +1053,14 @@ otcmarkets_overnight_retransmission_link_v1_0.order_id.dissect = function(buffer
   local value = otcmarkets_overnight_retransmission_link_v1_0.order_id.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned by system.
+
 otcmarkets_overnight_retransmission_link_v1_0.password = {}
 
 -- Size: Password
@@ -996,12 +1081,15 @@ otcmarkets_overnight_retransmission_link_v1_0.password.dissect = function(buffer
   local value = otcmarkets_overnight_retransmission_link_v1_0.password.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.password, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The limit order price. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_overnight_retransmission_link_v1_0.price = {}
 
 -- Size: Price
@@ -1028,12 +1116,14 @@ otcmarkets_overnight_retransmission_link_v1_0.price.dissect = function(buffer, o
   local value = otcmarkets_overnight_retransmission_link_v1_0.price.translate(raw)
   local display = otcmarkets_overnight_retransmission_link_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares being added to the book.
+
 otcmarkets_overnight_retransmission_link_v1_0.quantity = {}
 
 -- Size: Quantity
@@ -1054,12 +1144,14 @@ otcmarkets_overnight_retransmission_link_v1_0.quantity.dissect = function(buffer
   local value = otcmarkets_overnight_retransmission_link_v1_0.quantity.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Start Time
+-- ***********************************************************************
+-- Recovery Start Time: Expected time recovery spin will start.
+
 otcmarkets_overnight_retransmission_link_v1_0.recovery_start_time = {}
 
 -- Size: Recovery Start Time
@@ -1080,12 +1172,14 @@ otcmarkets_overnight_retransmission_link_v1_0.recovery_start_time.dissect = func
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Recovery Type
+-- ***********************************************************************
+-- Recovery Type: Recovery event type.
+
 otcmarkets_overnight_retransmission_link_v1_0.recovery_type = {}
 
 -- Size: Recovery Type
@@ -1111,12 +1205,14 @@ otcmarkets_overnight_retransmission_link_v1_0.recovery_type.dissect = function(b
   local value = otcmarkets_overnight_retransmission_link_v1_0.recovery_type.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.recovery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.recovery_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.recovery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Quantity
+-- ***********************************************************************
+-- Remaining Quantity: Number of shares remaining after the execution. Will be zero if fully filled.
+
 otcmarkets_overnight_retransmission_link_v1_0.remaining_quantity = {}
 
 -- Size: Remaining Quantity
@@ -1137,12 +1233,14 @@ otcmarkets_overnight_retransmission_link_v1_0.remaining_quantity.dissect = funct
   local value = otcmarkets_overnight_retransmission_link_v1_0.remaining_quantity.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.remaining_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reporting Status
+-- ***********************************************************************
+-- Reporting Status: Reporting status of the security.
+
 otcmarkets_overnight_retransmission_link_v1_0.reporting_status = {}
 
 -- Size: Reporting Status
@@ -1176,12 +1274,14 @@ otcmarkets_overnight_retransmission_link_v1_0.reporting_status.dissect = functio
   local value = otcmarkets_overnight_retransmission_link_v1_0.reporting_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.reporting_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reporting_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reporting_status, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved Binary Long 8
+-- ***********************************************************************
+-- Reserved Binary Long 8: Reserved.
+
 otcmarkets_overnight_retransmission_link_v1_0.reserved_binary_long_8 = {}
 
 -- Size: Reserved Binary Long 8
@@ -1202,12 +1302,14 @@ otcmarkets_overnight_retransmission_link_v1_0.reserved_binary_long_8.dissect = f
   local value = otcmarkets_overnight_retransmission_link_v1_0.reserved_binary_long_8.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.reserved_binary_long_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reserved_binary_long_8, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reserved_binary_long_8, range, value, display)
 
   return offset + length, value
 end
 
--- Retran Via Tcp
+-- ***********************************************************************
+-- Retran Via Tcp: "Y" - sent back on the same TCP channel.
+
 otcmarkets_overnight_retransmission_link_v1_0.retran_via_tcp = {}
 
 -- Size: Retran Via Tcp
@@ -1232,12 +1334,15 @@ otcmarkets_overnight_retransmission_link_v1_0.retran_via_tcp.dissect = function(
   local value = otcmarkets_overnight_retransmission_link_v1_0.retran_via_tcp.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.retran_via_tcp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retran_via_tcp, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retran_via_tcp, range, value, display)
 
   return offset + length, value
 end
 
--- Retransmission Status
+-- ***********************************************************************
+-- Retransmission Status: "Y" - retransmission will follow as requested. "N" - request ignored.
+-- Field renamed from "Status" in the PDF to disambiguate from sibling Status fields.
+
 otcmarkets_overnight_retransmission_link_v1_0.retransmission_status = {}
 
 -- Size: Retransmission Status
@@ -1263,12 +1368,14 @@ otcmarkets_overnight_retransmission_link_v1_0.retransmission_status.dissect = fu
   local value = otcmarkets_overnight_retransmission_link_v1_0.retransmission_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.retransmission_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_status, range, value, display)
 
   return offset + length, value
 end
 
--- Security Action
+-- ***********************************************************************
+-- Security Action: Security action.
+
 otcmarkets_overnight_retransmission_link_v1_0.security_action = {}
 
 -- Size: Security Action
@@ -1296,12 +1403,14 @@ otcmarkets_overnight_retransmission_link_v1_0.security_action.dissect = function
   local value = otcmarkets_overnight_retransmission_link_v1_0.security_action.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.security_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_action, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_action, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Unique security ID issued by OTC Markets.
+
 otcmarkets_overnight_retransmission_link_v1_0.security_id = {}
 
 -- Size: Security Id
@@ -1322,12 +1431,14 @@ otcmarkets_overnight_retransmission_link_v1_0.security_id.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.security_id.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: Security trading status.
+
 otcmarkets_overnight_retransmission_link_v1_0.security_status = {}
 
 -- Size: Security Status
@@ -1359,12 +1470,15 @@ otcmarkets_overnight_retransmission_link_v1_0.security_status.dissect = function
   local value = otcmarkets_overnight_retransmission_link_v1_0.security_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Session Time
+-- ***********************************************************************
+-- Session Time: "Time" in the PDF, renamed to disambiguate from the 4-byte midnight "Time" field
+-- used in other messages. Milliseconds since UTC epoch.
+
 otcmarkets_overnight_retransmission_link_v1_0.session_time = {}
 
 -- Size: Session Time
@@ -1385,12 +1499,14 @@ otcmarkets_overnight_retransmission_link_v1_0.session_time.dissect = function(bu
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: "B" = Buy Order, "S" = Sell Order.
+
 otcmarkets_overnight_retransmission_link_v1_0.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1416,12 +1532,14 @@ otcmarkets_overnight_retransmission_link_v1_0.side_indicator.dissect = function(
   local value = otcmarkets_overnight_retransmission_link_v1_0.side_indicator.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Spin End Time Milli
+-- ***********************************************************************
+-- Spin End Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_end_time_milli = {}
 
 -- Size: Spin End Time Milli
@@ -1442,12 +1560,14 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_end_time_milli.dissect = func
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spin Last Seq Num
+-- ***********************************************************************
+-- Spin Last Seq Num: Ignore, not used.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_last_seq_num = {}
 
 -- Size: Spin Last Seq Num
@@ -1468,12 +1588,14 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_last_seq_num.dissect = functi
   local value = otcmarkets_overnight_retransmission_link_v1_0.spin_last_seq_num.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_last_seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Msg Ct
+-- ***********************************************************************
+-- Spin Msg Ct: Total messages in spin.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_msg_ct = {}
 
 -- Size: Spin Msg Ct
@@ -1494,12 +1616,14 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_msg_ct.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.spin_msg_ct.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_msg_ct, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_msg_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Start Time Milli
+-- ***********************************************************************
+-- Spin Start Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_start_time_milli = {}
 
 -- Size: Spin Start Time Milli
@@ -1520,12 +1644,15 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_start_time_milli.dissect = fu
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spin Status
+-- ***********************************************************************
+-- Spin Status: "S" Start of Spin or "E" End of Spin. Field renamed from "Status" in the PDF to
+-- disambiguate from sibling Status fields.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_status = {}
 
 -- Size: Spin Status
@@ -1551,12 +1678,14 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_status.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.spin_status.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.spin_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_status, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Type
+-- ***********************************************************************
+-- Spin Type: Spin type.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_type = {}
 
 -- Size: Spin Type
@@ -1581,12 +1710,14 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_type.dissect = function(buffe
   local value = otcmarkets_overnight_retransmission_link_v1_0.spin_type.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.spin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence
+-- ***********************************************************************
+-- Start Sequence: Start sequence number.
+
 otcmarkets_overnight_retransmission_link_v1_0.start_sequence = {}
 
 -- Size: Start Sequence
@@ -1607,12 +1738,14 @@ otcmarkets_overnight_retransmission_link_v1_0.start_sequence.dissect = function(
   local value = otcmarkets_overnight_retransmission_link_v1_0.start_sequence.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.start_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.start_sequence, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.start_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Ticker symbol.
+
 otcmarkets_overnight_retransmission_link_v1_0.symbol = {}
 
 -- Size: Symbol
@@ -1633,12 +1766,14 @@ otcmarkets_overnight_retransmission_link_v1_0.symbol.dissect = function(buffer, 
   local value = otcmarkets_overnight_retransmission_link_v1_0.symbol.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.symbol, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tier
+-- ***********************************************************************
+-- Tier: The market tier assigned by OTC Markets Group.
+
 otcmarkets_overnight_retransmission_link_v1_0.tier = {}
 
 -- Size: Tier
@@ -1671,12 +1806,14 @@ otcmarkets_overnight_retransmission_link_v1_0.tier.dissect = function(buffer, of
   local value = otcmarkets_overnight_retransmission_link_v1_0.tier.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.tier, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.tier, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Milliseconds from midnight.
+
 otcmarkets_overnight_retransmission_link_v1_0.time = {}
 
 -- Size: Time
@@ -1728,12 +1865,14 @@ otcmarkets_overnight_retransmission_link_v1_0.time.dissect = function(buffer, of
   local value = otcmarkets_overnight_retransmission_link_v1_0.time.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.time, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session
+-- ***********************************************************************
+-- Trading Session: Trading session indicator.
+
 otcmarkets_overnight_retransmission_link_v1_0.trading_session = {}
 
 -- Size: Trading Session
@@ -1760,12 +1899,14 @@ otcmarkets_overnight_retransmission_link_v1_0.trading_session.dissect = function
   local value = otcmarkets_overnight_retransmission_link_v1_0.trading_session.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.trading_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trading_session, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trading_session, range, value, display)
 
   return offset + length, value
 end
 
--- Unsolicited
+-- ***********************************************************************
+-- Unsolicited: "Y" = Unsolicited, "N" = Not Unsolicited.
+
 otcmarkets_overnight_retransmission_link_v1_0.unsolicited = {}
 
 -- Size: Unsolicited
@@ -1791,12 +1932,14 @@ otcmarkets_overnight_retransmission_link_v1_0.unsolicited.dissect = function(buf
   local value = otcmarkets_overnight_retransmission_link_v1_0.unsolicited.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.unsolicited.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.unsolicited, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.unsolicited, range, value, display)
 
   return offset + length, value
 end
 
--- User Id
+-- ***********************************************************************
+-- User Id: User id assigned by system.
+
 otcmarkets_overnight_retransmission_link_v1_0.user_id = {}
 
 -- Size: User Id
@@ -1817,7 +1960,7 @@ otcmarkets_overnight_retransmission_link_v1_0.user_id.dissect = function(buffer,
   local value = otcmarkets_overnight_retransmission_link_v1_0.user_id.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.user_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.user_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.user_id, range, value, display)
 
   return offset + length, value
 end
@@ -1827,7 +1970,10 @@ end
 -- Dissect OtcMarkets Overnight Retransmission Link 1.0
 -----------------------------------------------------------------------
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: "h". After login successful, FI will send a client a heartbeat once every 60
+-- seconds. If there is no heartbeat from client for more than 5 minutes, system will disconnect.
+
 otcmarkets_overnight_retransmission_link_v1_0.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -1853,12 +1999,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.heartbeat_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1867,7 +2013,13 @@ otcmarkets_overnight_retransmission_link_v1_0.heartbeat_message.dissect = functi
   end
 end
 
--- Enhanced Spin Response Message
+-- ***********************************************************************
+-- Enhanced Spin Response Message: "d". The server will send an Enhanced Spin Response ("d") with
+-- status Start of Spin ("S"). It will then transmit Trading Session, Security, Orders or TOB, etc.,
+-- followed by another Enhanced Spin Response ("d") with status End of Spin ("E"). Ignore any
+-- Heartbeat messages. Spin messages are always returned to the same TCP socket from where they
+-- originated.
+
 otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_response_message = {}
 
 -- Size: Enhanced Spin Response Message
@@ -1901,12 +2053,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_response_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1915,7 +2067,10 @@ otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_response_message.dis
   end
 end
 
--- Enhanced Spin Request Message
+-- ***********************************************************************
+-- Enhanced Spin Request Message: "t". Request an enhanced spin which includes a
+-- last-sequence-number marker for syncing real time data.
+
 otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_request_message = {}
 
 -- Size: Enhanced Spin Request Message
@@ -1941,12 +2096,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.enhanced_spin_request_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1955,7 +2110,12 @@ otcmarkets_overnight_retransmission_link_v1_0.enhanced_spin_request_message.diss
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: "c". The server will send a Spin Response ("c") with status Start of Spin
+-- ("S"). It will then transmit Trading Session, Security, Orders or TOB, etc., followed by another
+-- Spin Response ("c") with status End of Spin ("E"). Ignore any Heartbeat messages. Spin messages
+-- are always returned to the same TCP socket from where they originated.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -1985,12 +2145,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_response_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1999,7 +2159,9 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_response_message.dissect = fu
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: "s". Request a refresh spin of state from the server.
+
 otcmarkets_overnight_retransmission_link_v1_0.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -2025,12 +2187,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.spin_request_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2039,7 +2201,12 @@ otcmarkets_overnight_retransmission_link_v1_0.spin_request_message.dissect = fun
   end
 end
 
--- Retransmission Response Message
+-- ***********************************************************************
+-- Retransmission Response Message: "b". Response to a Retransmission Request. The replay server
+-- sends a heartbeat message every second. If the server replay response to a request takes too much
+-- time, then it is up to the client to either wait for a few heartbeats, or arbitrary time, then
+-- disconnect and send another replay request.
+
 otcmarkets_overnight_retransmission_link_v1_0.retransmission_response_message = {}
 
 -- Size: Retransmission Response Message
@@ -2073,12 +2240,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.retransmission_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_response_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.retransmission_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.retransmission_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2087,7 +2254,9 @@ otcmarkets_overnight_retransmission_link_v1_0.retransmission_response_message.di
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: "r". Request retransmission of a range of messages.
+
 otcmarkets_overnight_retransmission_link_v1_0.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -2121,12 +2290,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.retransmission_request_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2135,7 +2304,11 @@ otcmarkets_overnight_retransmission_link_v1_0.retransmission_request_message.dis
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: "a". The Login Response Message is sent to a client's response to a
+-- TCP/IP Login Message. The status field is used to reflect an accepted login or the reason the
+-- session was not accepted. If login fails, the TCP/IP connection will be dropped.
+
 otcmarkets_overnight_retransmission_link_v1_0.login_response_message = {}
 
 -- Size: Login Response Message
@@ -2165,12 +2338,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_response_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2179,7 +2352,10 @@ otcmarkets_overnight_retransmission_link_v1_0.login_response_message.dissect = f
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: "l" (lowercase L). Logon message is the first message required to send to
+-- the server once a connection is established. At minimum, the firm and user id should be provided.
+
 otcmarkets_overnight_retransmission_link_v1_0.login_request_message = {}
 
 -- Size: Login Request Message
@@ -2209,12 +2385,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.login_request_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2223,7 +2399,12 @@ otcmarkets_overnight_retransmission_link_v1_0.login_request_message.dissect = fu
   end
 end
 
--- System Recovery Event Message
+-- ***********************************************************************
+-- System Recovery Event Message: System Recovery event. The first event (type 'S') instructs
+-- clients to prepare and reset caches; clients must clean all cached state. A second event (type
+-- 'B') indicates recovery begins, after which the system performs a spin for all symbols and open
+-- orders.
+
 otcmarkets_overnight_retransmission_link_v1_0.system_recovery_event_message = {}
 
 -- Size: System Recovery Event Message
@@ -2261,12 +2442,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.system_recovery_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.system_recovery_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.system_recovery_event_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.system_recovery_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.system_recovery_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2275,7 +2456,10 @@ otcmarkets_overnight_retransmission_link_v1_0.system_recovery_event_message.diss
   end
 end
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: Appears in the TCP spin response payload. Not available in the Overnight
+-- TradingSession.
+
 otcmarkets_overnight_retransmission_link_v1_0.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -2333,12 +2517,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.imbalance_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2347,7 +2531,10 @@ otcmarkets_overnight_retransmission_link_v1_0.imbalance_message.dissect = functi
   end
 end
 
--- Top Of Book Message
+-- ***********************************************************************
+-- Top Of Book Message: Appears in the TCP spin response payload during TOB replay. Provides best
+-- bid and offer aggregated top-of-book.
+
 otcmarkets_overnight_retransmission_link_v1_0.top_of_book_message = {}
 
 -- Size: Top Of Book Message
@@ -2397,12 +2584,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.top_of_book_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.top_of_book_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.top_of_book_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.top_of_book_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.top_of_book_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2411,7 +2598,11 @@ otcmarkets_overnight_retransmission_link_v1_0.top_of_book_message.dissect = func
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Appears in the TCP spin response payload during DOB replay. Published when
+-- non-displayed quantity of a previously published reserve order executes or when an order executes
+-- that is less than Min Quote Size and does not currently have an active Order Add message.
+
 otcmarkets_overnight_retransmission_link_v1_0.trade_message = {}
 
 -- Size: Trade Message
@@ -2461,12 +2652,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trade_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2475,7 +2666,11 @@ otcmarkets_overnight_retransmission_link_v1_0.trade_message.dissect = function(b
   end
 end
 
--- Order Execution With Price Message
+-- ***********************************************************************
+-- Order Execution With Price Message: Appears in the TCP spin response payload during DOB replay.
+-- Published when all or some of the displayed quantity of a previously published order executes at
+-- a price different than the published price.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_execution_with_price_message = {}
 
 -- Size: Order Execution With Price Message
@@ -2521,12 +2716,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.order_execution_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_execution_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_execution_with_price_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.order_execution_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.order_execution_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2535,7 +2730,11 @@ otcmarkets_overnight_retransmission_link_v1_0.order_execution_with_price_message
   end
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: Appears in the TCP spin response payload during DOB replay. Published
+-- when all or some of the displayed quantity of a previously published order executes at the
+-- published price.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -2577,12 +2776,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_execution_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2591,7 +2790,10 @@ otcmarkets_overnight_retransmission_link_v1_0.order_execution_message.dissect = 
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Appears in the TCP spin response payload during DOB replay. Indicates an
+-- existing order has been deleted from the book.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2621,12 +2823,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_delete_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2635,7 +2837,10 @@ otcmarkets_overnight_retransmission_link_v1_0.order_delete_message.dissect = fun
   end
 end
 
--- Order Update Message
+-- ***********************************************************************
+-- Order Update Message: Appears in the TCP spin response payload during DOB replay. Indicates an
+-- existing order has been modified.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_update_message = {}
 
 -- Size: Order Update Message
@@ -2677,12 +2882,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.order_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_update_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.order_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.order_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2691,7 +2896,10 @@ otcmarkets_overnight_retransmission_link_v1_0.order_update_message.dissect = fun
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: Appears in the TCP spin response payload during DOB replay. Indicates a new
+-- order added to the book.
+
 otcmarkets_overnight_retransmission_link_v1_0.order_add_message = {}
 
 -- Size: Order Add Message
@@ -2749,12 +2957,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.order_add_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2763,7 +2971,10 @@ otcmarkets_overnight_retransmission_link_v1_0.order_add_message.dissect = functi
   end
 end
 
--- Security Flags
+-- ***********************************************************************
+-- Security Flags: This flag notes security level attributes and is only included in the Security
+-- Message.
+
 otcmarkets_overnight_retransmission_link_v1_0.security_flags = {}
 
 -- Size: Security Flags
@@ -2804,22 +3015,22 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.security_flags.bits = function(range, value, packet, parent)
 
   -- Piggyback Flag: 1 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.piggyback_flag, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.piggyback_flag, range, value)
 
   -- Caveat Flag: 1 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.caveat_flag, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.caveat_flag, range, value)
 
   -- Qib Only 144 A: 1 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.qib_only_144_a, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.qib_only_144_a, range, value)
 
   -- Unsolicited Only Flag: 1 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.unsolicited_only_flag, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.unsolicited_only_flag, range, value)
 
   -- Closing Cross Auction: 1 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.closing_cross_auction, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.closing_cross_auction, range, value)
 
   -- Reserved 11: 11 Bit
-  parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reserved_11, range, value)
+  tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.reserved_11, range, value)
 end
 
 -- Dissect: Security Flags
@@ -2828,7 +3039,7 @@ otcmarkets_overnight_retransmission_link_v1_0.security_flags.dissect = function(
   local range = buffer(offset, size)
   local value = otcmarkets_overnight_retransmission_link_v1_0.security_flags.parse(range)
   local display = otcmarkets_overnight_retransmission_link_v1_0.security_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_flags, range, display)
+  local element = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_flags, range, display)
 
   if show.structs then
     otcmarkets_overnight_retransmission_link_v1_0.security_flags.bits(range, value, packet, element)
@@ -2837,7 +3048,10 @@ otcmarkets_overnight_retransmission_link_v1_0.security_flags.dissect = function(
   return offset + size, value
 end
 
--- Security Message
+-- ***********************************************************************
+-- Security Message: Appears in the TCP spin response payload (and on all UDP channels). Provides
+-- basic security attribute information for all OTC equity securities.
+
 otcmarkets_overnight_retransmission_link_v1_0.security_message = {}
 
 -- Size: Security Message
@@ -2895,12 +3109,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.security_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.security_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.security_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.security_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2909,7 +3123,11 @@ otcmarkets_overnight_retransmission_link_v1_0.security_message.dissect = functio
   end
 end
 
--- Trading Session Message
+-- ***********************************************************************
+-- Trading Session Message: Appears in the TCP spin response payload (and on all UDP channels). Sent
+-- at the start of each Overnight OTC IDQS trading session: Order Acceptance at 7:00 PM, Market Open
+-- at 8:00 PM, Market Close at 7:45 AM.
+
 otcmarkets_overnight_retransmission_link_v1_0.trading_session_message = {}
 
 -- Size: Trading Session Message
@@ -2939,12 +3157,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.trading_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trading_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trading_session_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.trading_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.trading_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2953,7 +3171,11 @@ otcmarkets_overnight_retransmission_link_v1_0.trading_session_message.dissect = 
   end
 end
 
--- End Of Spin Message
+-- ***********************************************************************
+-- End Of Spin Message: Appears within the TCP spin response cycle (between Spin Response 'S' and
+-- 'E') and also on the UDP multicast feeds at the daily spin-out. Indicates the end of a spin
+-- message cycle.
+
 otcmarkets_overnight_retransmission_link_v1_0.end_of_spin_message = {}
 
 -- Size: End Of Spin Message
@@ -2991,12 +3213,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.end_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.end_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.end_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.end_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.end_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3005,7 +3227,11 @@ otcmarkets_overnight_retransmission_link_v1_0.end_of_spin_message.dissect = func
   end
 end
 
--- Start Of Spin Message
+-- ***********************************************************************
+-- Start Of Spin Message: Appears within the TCP spin response cycle (between Spin Response 'S' and
+-- 'E') and also on the UDP multicast feeds at the daily spin-out. Indicates the beginning of a spin
+-- message cycle.
+
 otcmarkets_overnight_retransmission_link_v1_0.start_of_spin_message = {}
 
 -- Size: Start Of Spin Message
@@ -3039,12 +3265,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.start_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.start_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.start_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.start_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.start_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3053,7 +3279,9 @@ otcmarkets_overnight_retransmission_link_v1_0.start_of_spin_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 otcmarkets_overnight_retransmission_link_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -3092,7 +3320,9 @@ otcmarkets_overnight_retransmission_link_v1_0.payload.dissect = function(buffer,
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: MoonAts Tcp Message Header
+
 otcmarkets_overnight_retransmission_link_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -3122,12 +3352,12 @@ end
 otcmarkets_overnight_retransmission_link_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message_header, buffer(offset, 0))
     local index = otcmarkets_overnight_retransmission_link_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_overnight_retransmission_link_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3136,7 +3366,9 @@ otcmarkets_overnight_retransmission_link_v1_0.message_header.dissect = function(
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: MoonAts Tcp Recovery Message
+
 otcmarkets_overnight_retransmission_link_v1_0.message = {}
 
 -- Display: Message
@@ -3169,16 +3401,16 @@ otcmarkets_overnight_retransmission_link_v1_0.message.dissect = function(buffer,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(otcmarkets_overnight_retransmission_link_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_otcmarkets_overnight_retransmission_link_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = otcmarkets_overnight_retransmission_link_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3194,7 +3426,9 @@ otcmarkets_overnight_retransmission_link_v1_0.message.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: MoonAts Tcp Recovery Packet
+
 otcmarkets_overnight_retransmission_link_v1_0.packet = {}
 
 -- Verify required size of Tcp packet
@@ -3257,7 +3491,7 @@ function omi_otcmarkets_overnight_retransmission_link_v1_0.dissector(buffer, pac
   packet.cols.protocol = omi_otcmarkets_overnight_retransmission_link_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_otcmarkets_overnight_retransmission_link_v1_0, buffer(), omi_otcmarkets_overnight_retransmission_link_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_otcmarkets_overnight_retransmission_link_v1_0, buffer(), omi_otcmarkets_overnight_retransmission_link_v1_0.description, "("..buffer:len().." Bytes)")
   return otcmarkets_overnight_retransmission_link_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

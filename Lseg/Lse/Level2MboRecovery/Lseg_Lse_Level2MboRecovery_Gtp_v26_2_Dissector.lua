@@ -235,6 +235,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -283,7 +297,9 @@ end
 -- Lseg Lse Level2MboRecovery Gtp 26.2 Fields
 -----------------------------------------------------------------------
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: The value in this field is only relevant when Trade Type is 1.
+
 lseg_lse_level2mborecovery_gtp_v26_2.auction_type = {}
 
 -- Size: Auction Type
@@ -338,12 +354,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.auction_type.dissect = function(buffer, off
     display = "Auction Type: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.auction_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Price
+-- ***********************************************************************
+-- Best Closing Ask Price: The best offer price at the time the instrument moves into closing
+-- auction session.
+
 lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_price = {}
 
 -- Size: Best Closing Ask Price
@@ -367,12 +386,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_price.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_ask_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Ask Size
+-- ***********************************************************************
+-- Best Closing Ask Size: The best offer size at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_size = {}
 
 -- Size: Best Closing Ask Size
@@ -399,12 +421,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_size.dissect = function(bu
   local value = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_ask_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Price
+-- ***********************************************************************
+-- Best Closing Bid Price: The best bid price at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_price = {}
 
 -- Size: Best Closing Bid Price
@@ -428,12 +453,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_price.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_bid_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Best Closing Bid Size
+-- ***********************************************************************
+-- Best Closing Bid Size: The best bid size at the time the instrument moves into closing auction
+-- session.
+
 lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_size = {}
 
 -- Size: Best Closing Bid Size
@@ -460,12 +488,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_size.dissect = function(bu
   local value = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.best_closing_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_bid_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.best_closing_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Type
+-- ***********************************************************************
+-- Clearing Type: Indicates the settlement mode of the security.
+
 lseg_lse_level2mborecovery_gtp_v26_2.clearing_type = {}
 
 -- Size: Clearing Type
@@ -491,12 +521,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.clearing_type.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.clearing_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.clearing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.clearing_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.clearing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Indicator
+-- ***********************************************************************
+-- Closing Price Indicator: Please refer to Description in Statistics Update message for valid
+-- values. This will be blank if no Closing Price is contained within the snapshot.
+
 lseg_lse_level2mborecovery_gtp_v26_2.closing_price_indicator = {}
 
 -- Size: Closing Price Indicator
@@ -554,12 +587,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.closing_price_indicator.dissect = function(
     display = "Closing Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.closing_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.closing_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Count
+-- ***********************************************************************
+-- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
+-- This will be zero if Status is not 'A'.
+
 lseg_lse_level2mborecovery_gtp_v26_2.count = {}
 
 -- Size: Count
@@ -580,12 +616,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.count.dissect = function(buffer, offset, pa
   local value = lseg_lse_level2mborecovery_gtp_v26_2.count.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.count, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.count, range, value, display)
 
   return offset + length, value
 end
 
--- Country Of Register
+-- ***********************************************************************
+-- Country Of Register: Country of Register.
+
 lseg_lse_level2mborecovery_gtp_v26_2.country_of_register = {}
 
 -- Size: Country Of Register
@@ -613,12 +651,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.country_of_register.dissect = function(buff
     display = "Country Of Register: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.country_of_register, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.country_of_register, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: Currency code as per ISO 4217.
+
 lseg_lse_level2mborecovery_gtp_v26_2.currency = {}
 
 -- Size: Currency
@@ -646,12 +686,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.currency.dissect = function(buffer, offset,
     display = "Currency: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.currency, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Depth
+-- ***********************************************************************
+-- Depth: Total number of orders disseminated including this one, on this side of the book as
+-- indicated by Side field.
+
 lseg_lse_level2mborecovery_gtp_v26_2.depth = {}
 
 -- Size: Depth
@@ -672,12 +715,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.depth.dissect = function(buffer, offset, pa
   local value = lseg_lse_level2mborecovery_gtp_v26_2.depth.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.depth, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.depth, range, value, display)
 
   return offset + length, value
 end
 
--- Description
+-- ***********************************************************************
+-- Description: Description of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.description = {}
 
 -- Size: Description
@@ -705,12 +750,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.description.dissect = function(buffer, offs
     display = "Description: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.description, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.description, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances = {}
 
 -- Size: Dynamic Circuit Breaker Tolerances
@@ -734,12 +781,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.dissect 
   local value = lseg_lse_level2mborecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.dynamic_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.dynamic_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Dynamic Reference Price
+-- ***********************************************************************
+-- Dynamic Reference Price: Reference Price as reported by the source venue.
+
 lseg_lse_level2mborecovery_gtp_v26_2.dynamic_reference_price = {}
 
 -- Size: Dynamic Reference Price
@@ -763,12 +812,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.dynamic_reference_price.dissect = function(
   local value = lseg_lse_level2mborecovery_gtp_v26_2.dynamic_reference_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.dynamic_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.dynamic_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.dynamic_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Start or end of day event code.
+
 lseg_lse_level2mborecovery_gtp_v26_2.event_code = {}
 
 -- Size: Event Code
@@ -811,12 +862,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.event_code.dissect = function(buffer, offse
     display = "Event Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.event_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ex Marker Code
+-- ***********************************************************************
+-- Ex Marker Code: The value of an Ex-Marker pertaining to a tradable instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.ex_marker_code = {}
 
 -- Size: Ex Marker Code
@@ -844,12 +897,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.ex_marker_code.dissect = function(buffer, o
     display = "Ex Marker Code: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.ex_marker_code, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.ex_marker_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange Market Size
+-- ***********************************************************************
+-- Exchange Market Size: The Exchange Market Size (EMS) is set to show the minimum size a market
+-- maker must quote in an individual security for all executable and non executable quotes.
+
 lseg_lse_level2mborecovery_gtp_v26_2.exchange_market_size = {}
 
 -- Size: Exchange Market Size
@@ -870,12 +926,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.exchange_market_size.dissect = function(buf
   local value = lseg_lse_level2mborecovery_gtp_v26_2.exchange_market_size.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.exchange_market_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.exchange_market_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.exchange_market_size, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Size
+-- ***********************************************************************
+-- Executed Size: Total executed quantity.
+
 lseg_lse_level2mborecovery_gtp_v26_2.executed_size = {}
 
 -- Size: Executed Size
@@ -902,12 +960,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.executed_size.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.executed_size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.executed_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.executed_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.executed_size, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.expiration_date = {}
 
 -- Size: Expiration Date
@@ -939,12 +999,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.expiration_date.dissect = function(buffer, 
     display = "Expiration Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fifth Reserved 8
+-- ***********************************************************************
+-- Fifth Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.fifth_reserved_8 = {}
 
 -- Size: Fifth Reserved 8
@@ -965,12 +1027,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.fifth_reserved_8.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.fifth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.fifth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade High
+-- ***********************************************************************
+-- Fifty Two Week Trade High: 52-week high price of all trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_high = {}
 
 -- Size: Fifty Two Week Trade High
@@ -994,12 +1058,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_high.dissect = functio
   local value = lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_high.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifty_two_week_trade_high, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifty_two_week_trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Fifty Two Week Trade Low
+-- ***********************************************************************
+-- Fifty Two Week Trade Low: 52-week low price of all trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_low = {}
 
 -- Size: Fifty Two Week Trade Low
@@ -1023,12 +1089,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_low.dissect = function
   local value = lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_low.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.fifty_two_week_trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifty_two_week_trade_low, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fifty_two_week_trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- First Reserved 1
+-- ***********************************************************************
+-- First Reserved 1: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.first_reserved_1 = {}
 
 -- Size: First Reserved 1
@@ -1049,12 +1117,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.first_reserved_1.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.first_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.first_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.first_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.first_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Fourth Reserved 8
+-- ***********************************************************************
+-- Fourth Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.fourth_reserved_8 = {}
 
 -- Size: Fourth Reserved 8
@@ -1075,12 +1145,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.fourth_reserved_8.dissect = function(buffer
   local value = lseg_lse_level2mborecovery_gtp_v26_2.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fourth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.fourth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Group Id
+-- ***********************************************************************
+-- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
+
 lseg_lse_level2mborecovery_gtp_v26_2.group_id = {}
 
 -- Size: Group Id
@@ -1108,12 +1180,16 @@ lseg_lse_level2mborecovery_gtp_v26_2.group_id.dissect = function(buffer, offset,
     display = "Group Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.group_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Hidden Execution Indicator
+-- ***********************************************************************
+-- Hidden Execution Indicator: For London Stock Exchange, during continuous trading and CPX session,
+-- 1[2] will be sent for execution of visible[hidden] quantities. For London Stock Exchange Auction
+-- Trades, 0 will be sent indicating 'Not Applicable' (N/A).
+
 lseg_lse_level2mborecovery_gtp_v26_2.hidden_execution_indicator = {}
 
 -- Size: Hidden Execution Indicator
@@ -1140,12 +1216,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.hidden_execution_indicator.dissect = functi
   local value = lseg_lse_level2mborecovery_gtp_v26_2.hidden_execution_indicator.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.hidden_execution_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.hidden_execution_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.hidden_execution_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Paired Size
+-- ***********************************************************************
+-- Iau Paired Size: Quantity to be matched at the last reported indicative price.
+
 lseg_lse_level2mborecovery_gtp_v26_2.iau_paired_size = {}
 
 -- Size: Iau Paired Size
@@ -1172,12 +1250,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.iau_paired_size.dissect = function(buffer, 
   local value = lseg_lse_level2mborecovery_gtp_v26_2.iau_paired_size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.iau_paired_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.iau_paired_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.iau_paired_size, range, value, display)
 
   return offset + length, value
 end
 
--- Iau Price
+-- ***********************************************************************
+-- Iau Price: Contains the last reported Indicative Auction Crossing Price.
+
 lseg_lse_level2mborecovery_gtp_v26_2.iau_price = {}
 
 -- Size: Iau Price
@@ -1201,12 +1281,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.iau_price.dissect = function(buffer, offset
   local value = lseg_lse_level2mborecovery_gtp_v26_2.iau_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.iau_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.iau_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.iau_price, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: Direction of the imbalance.
+
 lseg_lse_level2mborecovery_gtp_v26_2.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -1255,12 +1337,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.imbalance_direction.dissect = function(buff
     display = "Imbalance Direction: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Quantity
+-- ***********************************************************************
+-- Imbalance Quantity: Quantity that was eligible to be matched at the indicative price but was not
+-- matched at the last indicative price.
+
 lseg_lse_level2mborecovery_gtp_v26_2.imbalance_quantity = {}
 
 -- Size: Imbalance Quantity
@@ -1287,12 +1372,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.imbalance_quantity.dissect = function(buffe
   local value = lseg_lse_level2mborecovery_gtp_v26_2.imbalance_quantity.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.imbalance_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument
+-- ***********************************************************************
+-- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
+
 lseg_lse_level2mborecovery_gtp_v26_2.instrument = {}
 
 -- Size: Instrument
@@ -1313,12 +1400,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.instrument.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.instrument.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.isin = {}
 
 -- Size: Isin
@@ -1346,12 +1435,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.isin.dissect = function(buffer, offset, pac
     display = "Isin: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.isin, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session
+-- ***********************************************************************
+-- Last Price In Preceding Session: Last execution price in a session prior to the current trading
+-- day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session = {}
 
 -- Size: Last Price In Preceding Session
@@ -1375,12 +1467,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session.dissect = f
   local value = lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_price_in_preceding_session, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_price_in_preceding_session, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price In Preceding Session Date
+-- ***********************************************************************
+-- Last Price In Preceding Session Date: Last execution date in a session prior to current trading
+-- day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session_date = {}
 
 -- Size: Last Price In Preceding Session Date
@@ -1412,12 +1507,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.last_price_in_preceding_session_date.dissec
     display = "Last Price In Preceding Session Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_price_in_preceding_session_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_price_in_preceding_session_date, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Price
+-- ***********************************************************************
+-- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
+-- have taken place the value '0' will be populated.
+
 lseg_lse_level2mborecovery_gtp_v26_2.last_trade_price = {}
 
 -- Size: Last Trade Price
@@ -1441,12 +1539,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.last_trade_price.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.last_trade_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.last_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_trade_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Quantity
+-- ***********************************************************************
+-- Last Trade Quantity: Executed quantity of the trade which set the 'Last Trade Price'. If no
+-- relevant trades have taken place the value '0' will be populated.
+
 lseg_lse_level2mborecovery_gtp_v26_2.last_trade_quantity = {}
 
 -- Size: Last Trade Quantity
@@ -1473,12 +1574,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.last_trade_quantity.dissect = function(buff
   local value = lseg_lse_level2mborecovery_gtp_v26_2.last_trade_quantity.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_trade_quantity, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.last_trade_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Last Trade Time
+-- ***********************************************************************
+-- Last Trade Time: Transaction time of the trade which set the 'Last Trade Price'. If no relevant
+-- trades have taken place the value '0' will be populated.
+
 lseg_lse_level2mborecovery_gtp_v26_2.last_trade_time = {}
 
 -- Size: Last Trade Time
@@ -1499,12 +1603,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.last_trade_time.dissect = function(buffer, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_lse_level2mborecovery_gtp_v26_2.length = {}
 
 -- Size: Length
@@ -1525,12 +1631,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.length.dissect = function(buffer, offset, p
   local value = lseg_lse_level2mborecovery_gtp_v26_2.length.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing End Date
+-- ***********************************************************************
+-- Listing End Date: Listing end date of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.listing_end_date = {}
 
 -- Size: Listing End Date
@@ -1562,12 +1670,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.listing_end_date.dissect = function(buffer,
     display = "Listing End Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.listing_end_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.listing_end_date, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Start Date
+-- ***********************************************************************
+-- Listing Start Date: Listing start date of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.listing_start_date = {}
 
 -- Size: Listing Start Date
@@ -1599,12 +1709,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.listing_start_date.dissect = function(buffe
     display = "Listing Start Date: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.listing_start_date, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.listing_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Login Status
+-- ***********************************************************************
+-- Login Status: Status of the login request.
+
 lseg_lse_level2mborecovery_gtp_v26_2.login_status = {}
 
 -- Size: Login Status
@@ -1662,12 +1774,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.login_status.dissect = function(buffer, off
     display = "Login Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_lse_level2mborecovery_gtp_v26_2.market_data_group = {}
 
 -- Size: Market Data Group
@@ -1688,12 +1802,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.market_data_group.dissect = function(buffer
   local value = lseg_lse_level2mborecovery_gtp_v26_2.market_data_group.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_lse_level2mborecovery_gtp_v26_2.message_count = {}
 
 -- Size: Message Count
@@ -1714,12 +1830,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.message_count.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.message_count.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_lse_level2mborecovery_gtp_v26_2.message_length = {}
 
 -- Size: Message Length
@@ -1740,12 +1858,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.message_length.dissect = function(buffer, o
   local value = lseg_lse_level2mborecovery_gtp_v26_2.message_length.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_lse_level2mborecovery_gtp_v26_2.message_type = {}
 
 -- Size: Message Type
@@ -1806,12 +1926,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.message_type.dissect = function(buffer, off
   local value = lseg_lse_level2mborecovery_gtp_v26_2.message_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Lot Minimum Execution Size
+-- ***********************************************************************
+-- Minimum Lot Minimum Execution Size: Indicates the minimum quantity/nominal value tradable on the
+-- market for a security.
+
 lseg_lse_level2mborecovery_gtp_v26_2.minimum_lot_minimum_execution_size = {}
 
 -- Size: Minimum Lot Minimum Execution Size
@@ -1838,12 +1961,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.minimum_lot_minimum_execution_size.dissect 
   local value = lseg_lse_level2mborecovery_gtp_v26_2.minimum_lot_minimum_execution_size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.minimum_lot_minimum_execution_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.minimum_lot_minimum_execution_size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.minimum_lot_minimum_execution_size, range, value, display)
 
   return offset + length, value
 end
 
--- Minimum Peak Size Multiplier
+-- ***********************************************************************
+-- Minimum Peak Size Multiplier: Used to specify the minimum size of an iceberg peak for an
+-- instrument in conjunction with EMS.
+
 lseg_lse_level2mborecovery_gtp_v26_2.minimum_peak_size_multiplier = {}
 
 -- Size: Minimum Peak Size Multiplier
@@ -1870,12 +1996,16 @@ lseg_lse_level2mborecovery_gtp_v26_2.minimum_peak_size_multiplier.dissect = func
   local value = lseg_lse_level2mborecovery_gtp_v26_2.minimum_peak_size_multiplier.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.minimum_peak_size_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.minimum_peak_size_multiplier, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.minimum_peak_size_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- New End Time
+-- ***********************************************************************
+-- New End Time: New time the session will end. The field will contain only spaces if Session Change
+-- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
+-- local time on the server (i.e., not UTC).
+
 lseg_lse_level2mborecovery_gtp_v26_2.new_end_time = {}
 
 -- Size: New End Time
@@ -1907,12 +2037,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.new_end_time.dissect = function(buffer, off
     display = "New End Time: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.new_end_time, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.new_end_time, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades
+-- ***********************************************************************
+-- Number Of Trades: Count of all trades for the day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades = {}
 
 -- Size: Number Of Trades
@@ -1933,12 +2065,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.number_of_trades, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.number_of_trades, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Trades On Book Only
+-- ***********************************************************************
+-- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades_on_book_only = {}
 
 -- Size: Number Of Trades On Book Only
@@ -1959,12 +2093,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades_on_book_only.dissect = fun
   local value = lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades_on_book_only.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.number_of_trades_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.number_of_trades_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.number_of_trades_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Official Closing Price
+-- ***********************************************************************
+-- Official Closing Price: Official Closing Price for the instrument. If the Closing Price is
+-- cleared manually by the venue '-1' will be stamped.
+
 lseg_lse_level2mborecovery_gtp_v26_2.official_closing_price = {}
 
 -- Size: Official Closing Price
@@ -1988,12 +2125,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.official_closing_price.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.official_closing_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.official_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.official_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.official_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Official Opening Price
+-- ***********************************************************************
+-- Official Opening Price: Official Opening Price for the instrument. If the Opening Price is
+-- cleared manually by the venue '-1' will be stamped.
+
 lseg_lse_level2mborecovery_gtp_v26_2.official_opening_price = {}
 
 -- Size: Official Opening Price
@@ -2017,12 +2157,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.official_opening_price.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.official_opening_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.official_opening_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.official_opening_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.official_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Indicator
+-- ***********************************************************************
+-- Opening Price Indicator: Please refer to Description in Statistics Update message for valid
+-- values. This will be blank if no Opening Price is contained within the snapshot.
+
 lseg_lse_level2mborecovery_gtp_v26_2.opening_price_indicator = {}
 
 -- Size: Opening Price Indicator
@@ -2080,12 +2223,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.opening_price_indicator.dissect = function(
     display = "Opening Price Indicator: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.opening_price_indicator, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.opening_price_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Type
+-- ***********************************************************************
+-- Order Book Type: Order book the status applies to.
+
 lseg_lse_level2mborecovery_gtp_v26_2.order_book_type = {}
 
 -- Size: Order Book Type
@@ -2113,12 +2258,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.order_book_type.dissect = function(buffer, 
   local value = lseg_lse_level2mborecovery_gtp_v26_2.order_book_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique identifier of the order.
+
 lseg_lse_level2mborecovery_gtp_v26_2.order_id = {}
 
 -- Size: Order Id
@@ -2139,12 +2286,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.order_id.dissect = function(buffer, offset,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.order_id.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant
+-- ***********************************************************************
+-- Participant: Identity of trading participant that submitted the order.
+
 lseg_lse_level2mborecovery_gtp_v26_2.participant = {}
 
 -- Size: Participant
@@ -2172,12 +2321,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.participant.dissect = function(buffer, offs
     display = "Participant: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.participant, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.participant, range, value, display)
 
   return offset + length, value
 end
 
--- Partition Id
+-- ***********************************************************************
+-- Partition Id: Trading System's partition in which the instrument is traded.
+
 lseg_lse_level2mborecovery_gtp_v26_2.partition_id = {}
 
 -- Size: Partition Id
@@ -2213,12 +2364,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.partition_id.dissect = function(buffer, off
     display = "Partition Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.partition_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.partition_id, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Days Closing Price
+-- ***********************************************************************
+-- Previous Days Closing Price: Closing price reported for the previous trading day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.previous_days_closing_price = {}
 
 -- Size: Previous Days Closing Price
@@ -2242,12 +2395,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.previous_days_closing_price.dissect = funct
   local value = lseg_lse_level2mborecovery_gtp_v26_2.previous_days_closing_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.previous_days_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.previous_days_closing_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.previous_days_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 lseg_lse_level2mborecovery_gtp_v26_2.price = {}
 
 -- Size: Price
@@ -2271,12 +2426,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.price.dissect = function(buffer, offset, pa
   local value = lseg_lse_level2mborecovery_gtp_v26_2.price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Status
+-- ***********************************************************************
+-- Recovery Status: Status of the recovery request.
+
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_status = {}
 
 -- Size: Recovery Status
@@ -2334,12 +2491,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.recovery_status.dissect = function(buffer, 
     display = "Recovery Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_status, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Type
+-- ***********************************************************************
+-- Recovery Type: The type of messages to be replayed.
+
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_type = {}
 
 -- Size: Recovery Type
@@ -2370,12 +2529,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.recovery_type.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.recovery_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.recovery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Request Id
+-- ***********************************************************************
+-- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
+-- Recovery Complete. The system will not validate uniqueness of the set value.
+
 lseg_lse_level2mborecovery_gtp_v26_2.request_id = {}
 
 -- Size: Request Id
@@ -2396,12 +2558,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.request_id.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.request_id.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Level
+-- ***********************************************************************
+-- Request Level: Defines the level of the request.
+
 lseg_lse_level2mborecovery_gtp_v26_2.request_level = {}
 
 -- Size: Request Level
@@ -2428,12 +2592,17 @@ lseg_lse_level2mborecovery_gtp_v26_2.request_level.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.request_level.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.request_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_level, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_level, range, value, display)
 
   return offset + length, value
 end
 
--- Request Order Book Type
+-- ***********************************************************************
+-- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
+-- related to the specified order book type is provided. If not specified, data for all available
+-- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
+-- to '0' = All.
+
 lseg_lse_level2mborecovery_gtp_v26_2.request_order_book_type = {}
 
 -- Size: Request Order Book Type
@@ -2462,12 +2631,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.request_order_book_type.dissect = function(
   local value = lseg_lse_level2mborecovery_gtp_v26_2.request_order_book_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.request_order_book_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_order_book_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.request_order_book_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -2488,12 +2659,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.reserved_1.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -2514,12 +2687,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.reserved_12.dissect = function(buffer, offs
   local value = lseg_lse_level2mborecovery_gtp_v26_2.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -2540,12 +2715,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.reserved_2.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.reserved_2.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -2566,12 +2743,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.reserved_4.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2592,12 +2771,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.reserved_8.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -2618,12 +2799,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_1.dissect = function(buffer
   local value = lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 8
+-- ***********************************************************************
+-- Second Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_8 = {}
 
 -- Size: Second Reserved 8
@@ -2644,12 +2827,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_8.dissect = function(buffer
   local value = lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.second_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.second_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.second_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: Not Applicable to LSE.
+
 lseg_lse_level2mborecovery_gtp_v26_2.security_exchange = {}
 
 -- Size: Security Exchange
@@ -2677,12 +2862,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.security_exchange.dissect = function(buffer
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Security Maximum Spread
+-- ***********************************************************************
+-- Security Maximum Spread: This field informs Participants of the maximum spread allowable for an
+-- instrument when submitting quote messages, calculated as a percentage of mid-price.
+
 lseg_lse_level2mborecovery_gtp_v26_2.security_maximum_spread = {}
 
 -- Size: Security Maximum Spread
@@ -2706,12 +2894,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.security_maximum_spread.dissect = function(
   local value = lseg_lse_level2mborecovery_gtp_v26_2.security_maximum_spread.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.security_maximum_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_maximum_spread, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_maximum_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: Type of security.
+
 lseg_lse_level2mborecovery_gtp_v26_2.security_type = {}
 
 -- Size: Security Type
@@ -2751,12 +2941,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.security_type.dissect = function(buffer, of
   local value = lseg_lse_level2mborecovery_gtp_v26_2.security_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sedol
+-- ***********************************************************************
+-- Sedol: SEDOL code of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.sedol = {}
 
 -- Size: Sedol
@@ -2784,12 +2976,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.sedol.dissect = function(buffer, offset, pa
     display = "Sedol: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sedol, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sedol, range, value, display)
 
   return offset + length, value
 end
 
--- Segment
+-- ***********************************************************************
+-- Segment: Segment the instrument is assigned to.
+
 lseg_lse_level2mborecovery_gtp_v26_2.segment = {}
 
 -- Size: Segment
@@ -2817,12 +3011,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.segment.dissect = function(buffer, offset, 
     display = "Segment: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.segment, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.segment, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
+-- an equal or higher sequence number will be sent.
+
 lseg_lse_level2mborecovery_gtp_v26_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2843,12 +3040,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.sequence_number.dissect = function(buffer, 
   local value = lseg_lse_level2mborecovery_gtp_v26_2.sequence_number.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Change Reason
+-- ***********************************************************************
+-- Session Change Reason: Reason the trading session changed.
+
 lseg_lse_level2mborecovery_gtp_v26_2.session_change_reason = {}
 
 -- Size: Session Change Reason
@@ -2879,12 +3078,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.session_change_reason.dissect = function(bu
   local value = lseg_lse_level2mborecovery_gtp_v26_2.session_change_reason.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.session_change_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.session_change_reason, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.session_change_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Seventh Reserved 8
+-- ***********************************************************************
+-- Seventh Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.seventh_reserved_8 = {}
 
 -- Size: Seventh Reserved 8
@@ -2905,12 +3106,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.seventh_reserved_8.dissect = function(buffe
   local value = lseg_lse_level2mborecovery_gtp_v26_2.seventh_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.seventh_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.seventh_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.seventh_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order.
+
 lseg_lse_level2mborecovery_gtp_v26_2.side = {}
 
 -- Size: Side
@@ -2953,12 +3156,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.side.dissect = function(buffer, offset, pac
     display = "Side: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.side, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Sixth Reserved 8
+-- ***********************************************************************
+-- Sixth Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.sixth_reserved_8 = {}
 
 -- Size: Sixth Reserved 8
@@ -2979,12 +3184,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.sixth_reserved_8.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.sixth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.sixth_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sixth_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.sixth_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Displayed size of the order.
+
 lseg_lse_level2mborecovery_gtp_v26_2.size = {}
 
 -- Size: Size
@@ -3011,12 +3218,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.size.dissect = function(buffer, offset, pac
   local value = lseg_lse_level2mborecovery_gtp_v26_2.size.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.size, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Source Venue
+-- ***********************************************************************
+-- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
+
 lseg_lse_level2mborecovery_gtp_v26_2.source_venue = {}
 
 -- Size: Source Venue
@@ -3041,12 +3250,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.source_venue.dissect = function(buffer, off
   local value = lseg_lse_level2mborecovery_gtp_v26_2.source_venue.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.source_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.source_venue, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.source_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Static Circuit Breaker Tolerances
+-- ***********************************************************************
+-- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.static_circuit_breaker_tolerances = {}
 
 -- Size: Static Circuit Breaker Tolerances
@@ -3070,12 +3281,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.static_circuit_breaker_tolerances.dissect =
   local value = lseg_lse_level2mborecovery_gtp_v26_2.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.static_circuit_breaker_tolerances, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.static_circuit_breaker_tolerances, range, value, display)
 
   return offset + length, value
 end
 
--- Static Reference Price
+-- ***********************************************************************
+-- Static Reference Price: Reference Price as reported by the source venue.
+
 lseg_lse_level2mborecovery_gtp_v26_2.static_reference_price = {}
 
 -- Size: Static Reference Price
@@ -3099,12 +3312,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.static_reference_price.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.static_reference_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.static_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.static_reference_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.static_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike Price (exercise price for warrants).
+
 lseg_lse_level2mborecovery_gtp_v26_2.strike_price = {}
 
 -- Size: Strike Price
@@ -3128,12 +3343,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.strike_price.dissect = function(buffer, off
   local value = lseg_lse_level2mborecovery_gtp_v26_2.strike_price.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Symbol of the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.symbol = {}
 
 -- Size: Symbol
@@ -3161,12 +3378,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.symbol.dissect = function(buffer, offset, p
     display = "Symbol: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.symbol, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved 1
+-- ***********************************************************************
+-- Third Reserved 1: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_1 = {}
 
 -- Size: Third Reserved 1
@@ -3187,12 +3406,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_1.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.third_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.third_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Third Reserved 8
+-- ***********************************************************************
+-- Third Reserved 8: Reserved for future use.
+
 lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_8 = {}
 
 -- Size: Third Reserved 8
@@ -3213,12 +3434,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_8.dissect = function(buffer,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_lse_level2mborecovery_gtp_v26_2.third_reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.third_reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.third_reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Tick Id
+-- ***********************************************************************
+-- Tick Id: The tick structure applicable for the instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.tick_id = {}
 
 -- Size: Tick Id
@@ -3246,12 +3469,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.tick_id.dissect = function(buffer, offset, 
     display = "Tick Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.tick_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.tick_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time the message was generated.
+
 lseg_lse_level2mborecovery_gtp_v26_2.timestamp = {}
 
 -- Size: Timestamp
@@ -3272,12 +3497,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.timestamp.dissect = function(buffer, offset
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trade High
+-- ***********************************************************************
+-- Trade High: Current trading day high price of all trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_high = {}
 
 -- Size: Trade High
@@ -3301,12 +3528,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_high.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_high.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_high, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_high, range, value, display)
 
   return offset + length, value
 end
 
--- Trade High On Book Only
+-- ***********************************************************************
+-- Trade High On Book Only: Current trading day high price excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_high_on_book_only = {}
 
 -- Size: Trade High On Book Only
@@ -3330,12 +3559,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_high_on_book_only.dissect = function(
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_high_on_book_only.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_high_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_high_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_high_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Unique identifier of the trade.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_id = {}
 
 -- Size: Trade Id
@@ -3356,12 +3587,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_id.dissect = function(buffer, offset,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_id.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low
+-- ***********************************************************************
+-- Trade Low: Current trading day low price of all trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_low = {}
 
 -- Size: Trade Low
@@ -3385,12 +3618,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_low.dissect = function(buffer, offset
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_low.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_low, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_low, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Low On Book Only
+-- ***********************************************************************
+-- Trade Low On Book Only: Current trading day low price excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_low_on_book_only = {}
 
 -- Size: Trade Low On Book Only
@@ -3414,12 +3649,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_low_on_book_only.dissect = function(b
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_low_on_book_only.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_low_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_low_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_low_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Qualifier
+-- ***********************************************************************
+-- Trade Qualifier: Qualifier of the trade.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_qualifier = {}
 
 -- Size: Trade Qualifier
@@ -3462,12 +3699,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_qualifier.dissect = function(buffer, 
     display = "Trade Qualifier: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_qualifier, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Type
+-- ***********************************************************************
+-- Trade Type: Type of the trade.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_type = {}
 
 -- Size: Trade Type
@@ -3499,12 +3738,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_type.dissect = function(buffer, offse
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_type.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_type, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_type, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
+-- at the end of individual order book snapshots during a trading session.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trading_status = {}
 
 -- Size: Trading Status
@@ -3607,12 +3849,15 @@ lseg_lse_level2mborecovery_gtp_v26_2.trading_status.dissect = function(buffer, o
     display = "Trading Status: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trading_status, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: Execution timestamp as reported by the supported market. If a trade is
+-- cancelled or amended, this field will contain the transaction time of the original trade.
+
 lseg_lse_level2mborecovery_gtp_v26_2.transaction_time = {}
 
 -- Size: Transaction Time
@@ -3633,12 +3878,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.transaction_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Turnover
+-- ***********************************************************************
+-- Turnover: Turnover of all trades for the day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.turnover = {}
 
 -- Size: Turnover
@@ -3662,12 +3909,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.turnover.dissect = function(buffer, offset,
   local value = lseg_lse_level2mborecovery_gtp_v26_2.turnover.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.turnover.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.turnover, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.turnover, range, value, display)
 
   return offset + length, value
 end
 
--- Turnover On Book Only
+-- ***********************************************************************
+-- Turnover On Book Only: Turnover for the day excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.turnover_on_book_only = {}
 
 -- Size: Turnover On Book Only
@@ -3691,12 +3940,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.turnover_on_book_only.dissect = function(bu
   local value = lseg_lse_level2mborecovery_gtp_v26_2.turnover_on_book_only.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.turnover_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.turnover_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: CompID assigned to the client.
+
 lseg_lse_level2mborecovery_gtp_v26_2.username = {}
 
 -- Size: Username
@@ -3724,12 +3975,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.username.dissect = function(buffer, offset,
     display = "Username: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.username, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Instrument Id
+-- ***********************************************************************
+-- Venue Instrument Id: Instrument identifier used by the source venue.
+
 lseg_lse_level2mborecovery_gtp_v26_2.venue_instrument_id = {}
 
 -- Size: Venue Instrument Id
@@ -3757,12 +4010,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.venue_instrument_id.dissect = function(buff
     display = "Venue Instrument Id: No Value"
   end
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.venue_instrument_id, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Cumulative volume of all trades for the trading day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.volume = {}
 
 -- Size: Volume
@@ -3789,12 +4044,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.volume.dissect = function(buffer, offset, p
   local value = lseg_lse_level2mborecovery_gtp_v26_2.volume.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.volume, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
--- Volume On Book Only
+-- ***********************************************************************
+-- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.volume_on_book_only = {}
 
 -- Size: Volume On Book Only
@@ -3821,12 +4078,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.volume_on_book_only.dissect = function(buff
   local value = lseg_lse_level2mborecovery_gtp_v26_2.volume_on_book_only.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.volume_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.volume_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.volume_on_book_only, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap
+-- ***********************************************************************
+-- Vwap: Volume weighted average price for the day for all trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.vwap = {}
 
 -- Size: Vwap
@@ -3850,12 +4109,14 @@ lseg_lse_level2mborecovery_gtp_v26_2.vwap.dissect = function(buffer, offset, pac
   local value = lseg_lse_level2mborecovery_gtp_v26_2.vwap.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.vwap.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.vwap, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.vwap, range, value, display)
 
   return offset + length, value
 end
 
--- Vwap On Book Only
+-- ***********************************************************************
+-- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
+
 lseg_lse_level2mborecovery_gtp_v26_2.vwap_on_book_only = {}
 
 -- Size: Vwap On Book Only
@@ -3879,7 +4140,7 @@ lseg_lse_level2mborecovery_gtp_v26_2.vwap_on_book_only.dissect = function(buffer
   local value = lseg_lse_level2mborecovery_gtp_v26_2.vwap_on_book_only.translate(raw)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.vwap_on_book_only, range, value, display)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.vwap_on_book_only, range, value, display)
 
   return offset + length, value
 end
@@ -3889,7 +4150,9 @@ end
 -- Dissect Lseg Lse Level2MboRecovery Gtp 26.2
 -----------------------------------------------------------------------
 
--- Statistics Snapshot Message
+-- ***********************************************************************
+-- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery.
+
 lseg_lse_level2mborecovery_gtp_v26_2.statistics_snapshot_message = {}
 
 -- Size: Statistics Snapshot Message
@@ -4083,12 +4346,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.statistics_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.statistics_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.statistics_snapshot_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.statistics_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.statistics_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4097,7 +4360,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.statistics_snapshot_message.dissect = funct
   end
 end
 
--- Allowed Book Types
+-- ***********************************************************************
+-- Allowed Book Types: Defines the order-book types that are allowed for the instrument
+
 lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types = {}
 
 -- Size: Allowed Book Types
@@ -4134,22 +4399,22 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_1, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_1, range, value)
 
   -- Firm Quote Book: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.firm_quote_book, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.firm_quote_book, range, value)
 
   -- Off Book: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.off_book, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.off_book, range, value)
 
   -- Electronic Order Book: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.electronic_order_book, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.electronic_order_book, range, value)
 
   -- Private Rfq: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.private_rfq, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.private_rfq, range, value)
 
   -- Unused 3: 3 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_3, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_3, range, value)
 end
 
 -- Dissect: Allowed Book Types
@@ -4158,7 +4423,7 @@ lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.dissect = function(buffe
   local range = buffer(offset, size)
   local value = lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.allowed_book_types, range, display)
+  local element = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.allowed_book_types, range, display)
 
   if show.structs then
     lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.bits(range, value, packet, element)
@@ -4167,7 +4432,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.allowed_book_types.dissect = function(buffe
   return offset + size, value
 end
 
--- Instrument Directory Equities Message
+-- ***********************************************************************
+-- Instrument Directory Equities Message: Used to disseminate reference data information of equity
+-- instruments.
+
 lseg_lse_level2mborecovery_gtp_v26_2.instrument_directory_equities_message = {}
 
 -- Size: Instrument Directory Equities Message
@@ -4425,12 +4693,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.instrument_directory_equities_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument_directory_equities_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument_directory_equities_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.instrument_directory_equities_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.instrument_directory_equities_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4439,7 +4707,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.instrument_directory_equities_message.disse
   end
 end
 
+-- ***********************************************************************
 -- Trade Flags
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_flags = {}
 
 -- Size: Trade Flags
@@ -4468,13 +4738,13 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.bits = function(range, value, packet, parent)
 
   -- Trade Cancellation: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_cancellation, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_cancellation, range, value)
 
   -- Trade Correction: 1 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_correction, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_correction, range, value)
 
   -- Unused 6: 6 Bit
-  parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_6, range, value)
+  tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unused_6, range, value)
 end
 
 -- Dissect: Trade Flags
@@ -4483,7 +4753,7 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local value = lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.parse(range)
   local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_flags, range, display)
+  local element = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_flags, range, display)
 
   if show.structs then
     lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.bits(range, value, packet, element)
@@ -4492,7 +4762,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_flags.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Sent to indicate trades executed on supported markets.
+
 lseg_lse_level2mborecovery_gtp_v26_2.trade_message = {}
 
 -- Size: Trade Message
@@ -4570,12 +4842,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.trade_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4584,7 +4856,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.trade_message.dissect = function(buffer, of
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
+-- for the specified instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -4622,12 +4897,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.order_book_clear_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4636,7 +4911,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.order_book_clear_message.dissect = function
   end
 end
 
--- Add Order Short Mbo Message
+-- ***********************************************************************
+-- Add Order Short Mbo Message: Used to indicate individual orders of an MBO snapshot.
+
 lseg_lse_level2mborecovery_gtp_v26_2.add_order_short_mbo_message = {}
 
 -- Size: Add Order Short Mbo Message
@@ -4682,12 +4959,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.add_order_short_mbo_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.add_order_short_mbo_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.add_order_short_mbo_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.add_order_short_mbo_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.add_order_short_mbo_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4696,7 +4973,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.add_order_short_mbo_message.dissect = funct
   end
 end
 
--- Add Order Mbo Message
+-- ***********************************************************************
+-- Add Order Mbo Message: Indicates the first order of a given side of an MBO snapshot.
+
 lseg_lse_level2mborecovery_gtp_v26_2.add_order_mbo_message = {}
 
 -- Size: Add Order Mbo Message
@@ -4766,12 +5045,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.add_order_mbo_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.add_order_mbo_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.add_order_mbo_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.add_order_mbo_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.add_order_mbo_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4780,7 +5059,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.add_order_mbo_message.dissect = function(bu
   end
 end
 
--- Instrument Status Message
+-- ***********************************************************************
+-- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
+-- sent in the recovery channel, used to indicate the current trading status of an instrument.
+
 lseg_lse_level2mborecovery_gtp_v26_2.instrument_status_message = {}
 
 -- Size: Instrument Status Message
@@ -4830,12 +5112,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.instrument_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.instrument_status_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.instrument_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.instrument_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4844,7 +5126,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.instrument_status_message.dissect = functio
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Sent to indicate the start and end of the day.
+
 lseg_lse_level2mborecovery_gtp_v26_2.system_event_message = {}
 
 -- Size: System Event Message
@@ -4878,12 +5162,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.system_event_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4892,7 +5176,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.system_event_message.dissect = function(buf
   end
 end
 
--- Replay And Recovery Complete Message
+-- ***********************************************************************
+-- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
+-- servicing a message replay or a recovery request.
+
 lseg_lse_level2mborecovery_gtp_v26_2.replay_and_recovery_complete_message = {}
 
 -- Size: Replay And Recovery Complete Message
@@ -4922,12 +5209,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.replay_and_recovery_complete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.replay_and_recovery_complete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4936,7 +5223,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.replay_and_recovery_complete_message.dissec
   end
 end
 
--- Recovery Response Message
+-- ***********************************************************************
+-- Recovery Response Message: Used by the server to respond to a snapshot request on the Snapshot
+-- channel.
+
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_response_message = {}
 
 -- Size: Recovery Response Message
@@ -4974,12 +5264,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_response_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.recovery_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.recovery_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4988,7 +5278,10 @@ lseg_lse_level2mborecovery_gtp_v26_2.recovery_response_message.dissect = functio
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: Used by the server to accept or reject a login request to the replay or
+-- recovery channel.
+
 lseg_lse_level2mborecovery_gtp_v26_2.login_response_message = {}
 
 -- Size: Login Response Message
@@ -5014,12 +5307,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_response_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5028,7 +5321,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.login_response_message.dissect = function(b
   end
 end
 
--- Recovery Request Message
+-- ***********************************************************************
+-- Recovery Request Message: Used by the client to request data on the recovery channel.
+
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_request_message = {}
 
 -- Size: Recovery Request Message
@@ -5082,12 +5377,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.recovery_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.recovery_request_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.recovery_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.recovery_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5096,7 +5391,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.recovery_request_message.dissect = function
   end
 end
 
--- Login Request Message
+-- ***********************************************************************
+-- Login Request Message: Used by the client to log in to the replay or recovery channel.
+
 lseg_lse_level2mborecovery_gtp_v26_2.login_request_message = {}
 
 -- Size: Login Request Message
@@ -5122,12 +5419,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.login_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.login_request_message, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.login_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.login_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5136,7 +5433,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.login_request_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lseg_lse_level2mborecovery_gtp_v26_2.payload = {}
 
 -- Dissect: Payload
@@ -5197,7 +5496,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Gtp Tcp Message Header
+
 lseg_lse_level2mborecovery_gtp_v26_2.message_header = {}
 
 -- Size: Message Header
@@ -5227,12 +5528,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_header, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5241,7 +5542,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.message_header.dissect = function(buffer, o
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Gtp Tcp Message
+
 lseg_lse_level2mborecovery_gtp_v26_2.message = {}
 
 -- Display: Message
@@ -5255,8 +5558,8 @@ lseg_lse_level2mborecovery_gtp_v26_2.message.fields = function(buffer, offset, p
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -5280,16 +5583,16 @@ lseg_lse_level2mborecovery_gtp_v26_2.message.dissect = function(buffer, offset, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_level2mborecovery_gtp_v26_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse_level2mborecovery_gtp_v26_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5305,7 +5608,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.message.dissect = function(buffer, offset, 
   end
 end
 
--- Unit Header
+-- ***********************************************************************
+-- Unit Header: Gtp Tcp Unit Header
+
 lseg_lse_level2mborecovery_gtp_v26_2.unit_header = {}
 
 -- Size: Unit Header
@@ -5343,12 +5648,12 @@ end
 lseg_lse_level2mborecovery_gtp_v26_2.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.unit_header, buffer(offset, 0))
     local index = lseg_lse_level2mborecovery_gtp_v26_2.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5357,7 +5662,9 @@ lseg_lse_level2mborecovery_gtp_v26_2.unit_header.dissect = function(buffer, offs
   end
 end
 
--- Tcp Unit
+-- ***********************************************************************
+-- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
+
 lseg_lse_level2mborecovery_gtp_v26_2.tcp_unit = {}
 
 -- Display: Tcp Unit
@@ -5422,16 +5729,16 @@ lseg_lse_level2mborecovery_gtp_v26_2.tcp_unit.dissect = function(buffer, offset,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.tcp_unit, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_level2mborecovery_gtp_v26_2.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, omi_lseg_lse_level2mborecovery_gtp_v26_2.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_lse_level2mborecovery_gtp_v26_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
-    parent:set_len(size_of_tcp_unit)
+    tree.set_len(parent, size_of_tcp_unit)
     local display = lseg_lse_level2mborecovery_gtp_v26_2.tcp_unit.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5468,7 +5775,9 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Gtp Tcp Packet
+
 lseg_lse_level2mborecovery_gtp_v26_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5527,7 +5836,7 @@ function omi_lseg_lse_level2mborecovery_gtp_v26_2.dissector(buffer, packet, pare
   packet.cols.protocol = omi_lseg_lse_level2mborecovery_gtp_v26_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_lse_level2mborecovery_gtp_v26_2, buffer(), omi_lseg_lse_level2mborecovery_gtp_v26_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_lse_level2mborecovery_gtp_v26_2, buffer(), omi_lseg_lse_level2mborecovery_gtp_v26_2.description, "("..buffer:len().." Bytes)")
   return lseg_lse_level2mborecovery_gtp_v26_2.packet.dissect(buffer, packet, protocol)
 end
 

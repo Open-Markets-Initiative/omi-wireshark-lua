@@ -213,6 +213,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -240,7 +254,9 @@ end
 -- Miax OnyxFutures ExpressInterface Fei 1.1 Fields
 -----------------------------------------------------------------------
 
--- Account
+-- ***********************************************************************
+-- Account: Customer ID defined by the firm
+
 miax_onyxfutures_expressinterface_fei_v1_1.account = {}
 
 -- Size: Account
@@ -279,12 +295,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.account.dissect = function(buffer, of
     display = "Account: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.account, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.account, range, value, display)
 
   return offset + length, value
 end
 
--- Action
+-- ***********************************************************************
+-- Action: Action to be taken for the specified Scope:
+
 miax_onyxfutures_expressinterface_fei_v1_1.action = {}
 
 -- Size: Action
@@ -312,12 +330,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.action.dissect = function(buffer, off
   local value = miax_onyxfutures_expressinterface_fei_v1_1.action.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.action, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_onyxfutures_expressinterface_fei_v1_1.application_protocol = {}
 
 -- Size: Application Protocol
@@ -338,12 +358,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.application_protocol.dissect = functi
   local value = miax_onyxfutures_expressinterface_fei_v1_1.application_protocol.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Cancel Reason
+
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_reason = {}
 
 -- Size: Cancel Reason
@@ -394,12 +416,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.cancel_reason.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.cancel_reason.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.cancel_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_reason, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Status
+-- ***********************************************************************
+-- Cancel Status: Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_status = {}
 
 -- Size: Cancel Status
@@ -469,12 +493,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.cancel_status.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.cancel_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.cancel_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_status, range, value, display)
 
   return offset + length, value
 end
 
--- Client Order Id
+-- ***********************************************************************
+-- Client Order Id: Firm specified unique order ID
+
 miax_onyxfutures_expressinterface_fei_v1_1.client_order_id = {}
 
 -- Size: Client Order Id
@@ -513,12 +539,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.client_order_id.dissect = function(bu
     display = "Client Order Id: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Client Send Time
+-- ***********************************************************************
+-- Client Send Time: Firm’s send time
+
 miax_onyxfutures_expressinterface_fei_v1_1.client_send_time = {}
 
 -- Size: Client Send Time
@@ -539,12 +567,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.client_send_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Complex Trade Id
+-- ***********************************************************************
+-- Complex Trade Id: Exchange assigned unique Complex Trade ID.
+
 miax_onyxfutures_expressinterface_fei_v1_1.complex_trade_id = {}
 
 -- Size: Complex Trade Id
@@ -565,12 +595,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.complex_trade_id.dissect = function(b
   local value = miax_onyxfutures_expressinterface_fei_v1_1.complex_trade_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.complex_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.complex_trade_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.complex_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Futures Exchange during initial setup
+
 miax_onyxfutures_expressinterface_fei_v1_1.computer_id = {}
 
 -- Size: Computer Id
@@ -588,12 +620,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.computer_id.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_expressinterface_fei_v1_1.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- Correction Number
+-- ***********************************************************************
+-- Correction Number: Trade correction number.
+
 miax_onyxfutures_expressinterface_fei_v1_1.correction_number = {}
 
 -- Size: Correction Number
@@ -614,12 +648,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.correction_number.dissect = function(
   local value = miax_onyxfutures_expressinterface_fei_v1_1.correction_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.correction_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.correction_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.correction_number, range, value, display)
 
   return offset + length, value
 end
 
--- Cti Code
+-- ***********************************************************************
+-- Cti Code: CTI Code values
+
 miax_onyxfutures_expressinterface_fei_v1_1.cti_code = {}
 
 -- Size: Cti Code
@@ -647,12 +683,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.cti_code.dissect = function(buffer, o
   local value = miax_onyxfutures_expressinterface_fei_v1_1.cti_code.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.cti_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cti_code, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cti_code, range, value, display)
 
   return offset + length, value
 end
 
--- Customer Order Handling Instruction
+-- ***********************************************************************
+-- Customer Order Handling Instruction: Customer Order Handling Instruction:
+
 miax_onyxfutures_expressinterface_fei_v1_1.customer_order_handling_instruction = {}
 
 -- Size: Customer Order Handling Instruction
@@ -682,12 +720,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.customer_order_handling_instruction.d
   local value = miax_onyxfutures_expressinterface_fei_v1_1.customer_order_handling_instruction.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.customer_order_handling_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.customer_order_handling_instruction, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.customer_order_handling_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_onyxfutures_expressinterface_fei_v1_1.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -708,12 +748,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.end_sequence_number.dissect = functio
   local value = miax_onyxfutures_expressinterface_fei_v1_1.end_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Exchange assigned unique Execution ID. See notes below for details.
+
 miax_onyxfutures_expressinterface_fei_v1_1.execution_id = {}
 
 -- Size: Execution Id
@@ -734,12 +776,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.execution_id.dissect = function(buffe
   local value = miax_onyxfutures_expressinterface_fei_v1_1.execution_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.execution_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_onyxfutures_expressinterface_fei_v1_1.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -760,12 +804,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.highest_sequence_number.dissect = fun
   local value = miax_onyxfutures_expressinterface_fei_v1_1.highest_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
+
 miax_onyxfutures_expressinterface_fei_v1_1.instrument_id = {}
 
 -- Size: Instrument Id
@@ -786,12 +832,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.instrument_id.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.instrument_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Last Net Price
+-- ***********************************************************************
+-- Last Net Price: Net Price of this execution
+
 miax_onyxfutures_expressinterface_fei_v1_1.last_net_price = {}
 
 -- Size: Last Net Price
@@ -818,12 +866,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.last_net_price.dissect = function(buf
   local value = miax_onyxfutures_expressinterface_fei_v1_1.last_net_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.last_net_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_net_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_net_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Match price if the order had not been prevented from execution by Self Trade
+-- Protection.
+
 miax_onyxfutures_expressinterface_fei_v1_1.last_price = {}
 
 -- Size: Last Price
@@ -850,12 +901,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.last_price.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.last_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Size
+-- ***********************************************************************
+-- Last Size: Number of contracts that would have matched if the order had not been prevented from
+-- execution by Self Trade Protection.
+
 miax_onyxfutures_expressinterface_fei_v1_1.last_size = {}
 
 -- Size: Last Size
@@ -876,12 +930,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.last_size.dissect = function(buffer, 
   local value = miax_onyxfutures_expressinterface_fei_v1_1.last_size.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.last_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.last_size, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Size of the order that is still open
+
 miax_onyxfutures_expressinterface_fei_v1_1.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -902,12 +958,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.leaves_qty.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.leaves_qty.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg ratio for the specified instrument
+
 miax_onyxfutures_expressinterface_fei_v1_1.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -928,12 +986,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.leg_ratio.dissect = function(buffer, 
   local value = miax_onyxfutures_expressinterface_fei_v1_1.leg_ratio.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Please refer to MIAX Onyx Futures Liquidity Indicator Codes document
+-- (available on the MIAX website) for the list of codes.
+
 miax_onyxfutures_expressinterface_fei_v1_1.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -972,12 +1033,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.liquidity_indicator.dissect = functio
     display = "Liquidity Indicator: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.login_status = {}
 
 -- Size: Login Status
@@ -1020,12 +1083,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.login_status.dissect = function(buffe
   local value = miax_onyxfutures_expressinterface_fei_v1_1.login_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_onyxfutures_expressinterface_fei_v1_1.logout_reason = {}
 
 -- Size: Logout Reason
@@ -1059,12 +1124,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.logout_reason.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.logout_reason.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_onyxfutures_expressinterface_fei_v1_1.logout_text = {}
 
 -- Display: Logout Text
@@ -1078,12 +1145,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.logout_text.dissect = function(buffer
   local value = range:string()
   local display = miax_onyxfutures_expressinterface_fei_v1_1.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Mass Cancel Status
+-- ***********************************************************************
+-- Mass Cancel Status: Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_status = {}
 
 -- Size: Mass Cancel Status
@@ -1144,12 +1213,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_status.dissect = function
   local value = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_status, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Time
+-- ***********************************************************************
+-- Matching Engine Time: Time at which this message was generated by the Matching Engine
+
 miax_onyxfutures_expressinterface_fei_v1_1.matching_engine_time = {}
 
 -- Size: Matching Engine Time
@@ -1170,12 +1241,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.matching_engine_time.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: Minimum fill quantity
+
 miax_onyxfutures_expressinterface_fei_v1_1.min_qty = {}
 
 -- Size: Min Qty
@@ -1196,12 +1269,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.min_qty.dissect = function(buffer, of
   local value = miax_onyxfutures_expressinterface_fei_v1_1.min_qty.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.min_qty, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Modify Status
+-- ***********************************************************************
+-- Modify Status: Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.modify_status = {}
 
 -- Size: Modify Status
@@ -1319,12 +1394,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.modify_status.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.modify_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.modify_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_status, range, value, display)
 
   return offset + length, value
 end
 
--- Mp Id
+-- ***********************************************************************
+-- Mp Id: Five character MPID of the Firm whose order is sent
+
 miax_onyxfutures_expressinterface_fei_v1_1.mp_id = {}
 
 -- Size: Mp Id
@@ -1342,12 +1419,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.mp_id.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_expressinterface_fei_v1_1.mp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mp_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of strategy legs. The fields below (marked with →) are repeated for each
+-- specified leg
+
 miax_onyxfutures_expressinterface_fei_v1_1.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1368,12 +1448,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.number_of_legs.dissect = function(buf
   local value = miax_onyxfutures_expressinterface_fei_v1_1.number_of_legs.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Operator Id
+-- ***********************************************************************
+-- Operator Id: This must contain a 2 to 18 character Operator.
+
 miax_onyxfutures_expressinterface_fei_v1_1.operator_id = {}
 
 -- Size: Operator Id
@@ -1412,12 +1494,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.operator_id.dissect = function(buffer
     display = "Operator Id: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.operator_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.operator_id, range, value, display)
 
   return offset + length, value
 end
 
--- Operator Location
+-- ***********************************************************************
+-- Operator Location: The location associated with Operator ID
+
 miax_onyxfutures_expressinterface_fei_v1_1.operator_location = {}
 
 -- Size: Operator Location
@@ -1456,12 +1540,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.operator_location.dissect = function(
     display = "Operator Location: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.operator_location, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.operator_location, range, value, display)
 
   return offset + length, value
 end
 
--- Order Expiry Date
+-- ***********************************************************************
+-- Order Expiry Date: GTD Order Expiry date, set to zero for all other tifs
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_expiry_date = {}
 
 -- Size: Order Expiry Date
@@ -1487,12 +1573,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_expiry_date.dissect = function(
   local value = miax_onyxfutures_expressinterface_fei_v1_1.order_expiry_date.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.order_expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_expiry_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Exchange assigned unique order ID when order is accepted.
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_id = {}
 
 -- Size: Order Id
@@ -1513,12 +1601,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_id.dissect = function(buffer, o
   local value = miax_onyxfutures_expressinterface_fei_v1_1.order_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_status = {}
 
 -- Size: Order Status
@@ -1663,12 +1753,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_status.dissect = function(buffe
   local value = miax_onyxfutures_expressinterface_fei_v1_1.order_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Order Type
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_type = {}
 
 -- Size: Order Type
@@ -1696,12 +1788,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_type.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.order_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Client Order Id
+-- ***********************************************************************
+-- Original Client Order Id: Target Client Order ID that is being modified
+
 miax_onyxfutures_expressinterface_fei_v1_1.original_client_order_id = {}
 
 -- Size: Original Client Order Id
@@ -1740,12 +1834,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.original_client_order_id.dissect = fu
     display = "Original Client Order Id: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.original_client_order_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order
+
 miax_onyxfutures_expressinterface_fei_v1_1.price = {}
 
 -- Size: Price
@@ -1772,12 +1868,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.price.dissect = function(buffer, offs
   local value = miax_onyxfutures_expressinterface_fei_v1_1.price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Product Group Code
+-- ***********************************************************************
+-- Product Group Code: Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable
+-- (5000 Bushels)
+
 miax_onyxfutures_expressinterface_fei_v1_1.product_group_code = {}
 
 -- Size: Product Group Code
@@ -1816,12 +1915,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.product_group_code.dissect = function
     display = "Product Group Code: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.product_group_code, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.product_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Product Type
+-- ***********************************************************************
+-- Product Type: Product Type:
+
 miax_onyxfutures_expressinterface_fei_v1_1.product_type = {}
 
 -- Size: Product Type
@@ -1849,12 +1950,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.product_type.dissect = function(buffe
   local value = miax_onyxfutures_expressinterface_fei_v1_1.product_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.product_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.product_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.product_type, range, value, display)
 
   return offset + length, value
 end
 
--- Purge Group
+-- ***********************************************************************
+-- Purge Group: Customer specified purge group
+
 miax_onyxfutures_expressinterface_fei_v1_1.purge_group = {}
 
 -- Size: Purge Group
@@ -1890,12 +1993,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.purge_group.dissect = function(buffer
     display = "Purge Group: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.purge_group, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.purge_group, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_onyxfutures_expressinterface_fei_v1_1.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1916,12 +2021,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.requested_sequence_number.dissect = f
   local value = miax_onyxfutures_expressinterface_fei_v1_1.requested_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
+
 miax_onyxfutures_expressinterface_fei_v1_1.requested_session = {}
 
 -- Size: Requested Session
@@ -1942,12 +2050,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.requested_session.dissect = function(
   local value = miax_onyxfutures_expressinterface_fei_v1_1.requested_session.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.requested_session, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use.
+
 miax_onyxfutures_expressinterface_fei_v1_1.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1968,12 +2078,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.reserved_10.dissect = function(buffer
   local value = miax_onyxfutures_expressinterface_fei_v1_1.reserved_10.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_1.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 16
+-- ***********************************************************************
+-- Reserved 16: Reserved for future use
+
 miax_onyxfutures_expressinterface_fei_v1_1.reserved_16 = {}
 
 -- Size: Reserved 16
@@ -1994,12 +2106,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.reserved_16.dissect = function(buffer
   local value = miax_onyxfutures_expressinterface_fei_v1_1.reserved_16.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_1.reserved_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_16, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_16, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 32
+-- ***********************************************************************
+-- Reserved 32: Reserved for future use
+
 miax_onyxfutures_expressinterface_fei_v1_1.reserved_32 = {}
 
 -- Size: Reserved 32
@@ -2020,12 +2134,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.reserved_32.dissect = function(buffer
   local value = miax_onyxfutures_expressinterface_fei_v1_1.reserved_32.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_1.reserved_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_32, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_32, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use.
+
 miax_onyxfutures_expressinterface_fei_v1_1.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2046,12 +2162,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.reserved_8.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.reserved_8.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 9
+-- ***********************************************************************
+-- Reserved 9: For future use.
+
 miax_onyxfutures_expressinterface_fei_v1_1.reserved_9 = {}
 
 -- Size: Reserved 9
@@ -2072,12 +2190,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.reserved_9.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.reserved_9.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_1.reserved_9.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_9, range, range:raw(), display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.reserved_9, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Scope
+-- ***********************************************************************
+-- Scope: Mass-Cancel Scope:
+
 miax_onyxfutures_expressinterface_fei_v1_1.scope = {}
 
 -- Size: Scope
@@ -2105,12 +2225,15 @@ miax_onyxfutures_expressinterface_fei_v1_1.scope.dissect = function(buffer, offs
   local value = miax_onyxfutures_expressinterface_fei_v1_1.scope.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.scope.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.scope, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.scope, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Protection Group
+-- ***********************************************************************
+-- Self Trade Protection Group: Customer specified protection group, if empty string, group is not
+-- specified
+
 miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection_group = {}
 
 -- Size: Self Trade Protection Group
@@ -2149,12 +2272,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection_group.dissect =
     display = "Self Trade Protection Group: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_group, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_group, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of this sequenced data packet
+
 miax_onyxfutures_expressinterface_fei_v1_1.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2175,12 +2300,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.sequence_number.dissect = function(bu
   local value = miax_onyxfutures_expressinterface_fei_v1_1.sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: SesM sequenced message type
+
 miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -2216,12 +2343,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message_type.dissect = func
   local value = miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -2242,12 +2371,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_length.dissect = function
   local value = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_length.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: Code identifying this packet type
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -2282,12 +2413,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_type.dissect = function(b
   local value = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: SesM protocol version: 1.0 (right padded with spaces)
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_version = {}
 
 -- Size: Sesm Version
@@ -2305,12 +2438,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_version.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_expressinterface_fei_v1_1.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: MIAX Futures Onyx assigned ID for the current trading session for the Matching Engine
+
 miax_onyxfutures_expressinterface_fei_v1_1.session_id = {}
 
 -- Size: Session Id
@@ -2331,12 +2466,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.session_id.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.session_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Simple Trade Id
+-- ***********************************************************************
+-- Simple Trade Id: Exchange assigned unique Simple Trade ID. See notes below for details.
+
 miax_onyxfutures_expressinterface_fei_v1_1.simple_trade_id = {}
 
 -- Size: Simple Trade Id
@@ -2357,12 +2494,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.simple_trade_id.dissect = function(bu
   local value = miax_onyxfutures_expressinterface_fei_v1_1.simple_trade_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.simple_trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.simple_trade_id, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.simple_trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Number of contracts to buy/sell.
+
 miax_onyxfutures_expressinterface_fei_v1_1.size = {}
 
 -- Size: Size
@@ -2383,12 +2522,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.size.dissect = function(buffer, offse
   local value = miax_onyxfutures_expressinterface_fei_v1_1.size.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.size, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_onyxfutures_expressinterface_fei_v1_1.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2409,12 +2550,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.start_sequence_number.dissect = funct
   local value = miax_onyxfutures_expressinterface_fei_v1_1.start_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Stop Order Trigger Price
+-- ***********************************************************************
+-- Stop Order Trigger Price: Stop Order Trigger Price. Ignored if not a stop order.
+
 miax_onyxfutures_expressinterface_fei_v1_1.stop_order_trigger_price = {}
 
 -- Size: Stop Order Trigger Price
@@ -2441,12 +2584,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.stop_order_trigger_price.dissect = fu
   local value = miax_onyxfutures_expressinterface_fei_v1_1.stop_order_trigger_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.stop_order_trigger_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.stop_order_trigger_price, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.stop_order_trigger_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Creation Status
+-- ***********************************************************************
+-- Strategy Creation Status: Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_status = {}
 
 -- Size: Strategy Creation Status
@@ -2513,12 +2658,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_status.dissect = fu
   local value = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- System Status
+
 miax_onyxfutures_expressinterface_fei_v1_1.system_status = {}
 
 -- Size: System Status
@@ -2547,12 +2694,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.system_status.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.system_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Text Memo
+-- ***********************************************************************
+-- Text Memo: Clearing Text Memo
+
 miax_onyxfutures_expressinterface_fei_v1_1.text_memo = {}
 
 -- Size: Text Memo
@@ -2591,12 +2740,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.text_memo.dissect = function(buffer, 
     display = "Text Memo: No Value"
   end
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.text_memo, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.text_memo, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Time In Force
+
 miax_onyxfutures_expressinterface_fei_v1_1.time_in_force = {}
 
 -- Size: Time In Force
@@ -2625,12 +2776,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.time_in_force.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.time_in_force.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Business Trade Date
+
 miax_onyxfutures_expressinterface_fei_v1_1.trade_date = {}
 
 -- Size: Trade Date
@@ -2651,12 +2804,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.trade_date.dissect = function(buffer,
   local value = miax_onyxfutures_expressinterface_fei_v1_1.trade_date.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trade_date, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Status
+-- ***********************************************************************
+-- Trade Status: Possible values:
+
 miax_onyxfutures_expressinterface_fei_v1_1.trade_status = {}
 
 -- Size: Trade Status
@@ -2683,12 +2838,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.trade_status.dissect = function(buffe
   local value = miax_onyxfutures_expressinterface_fei_v1_1.trade_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.trade_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trade_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trade_status, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Collar Dollar Value
+-- ***********************************************************************
+-- Trading Collar Dollar Value: Custom Dollar Value Trading Collar Protection
+
 miax_onyxfutures_expressinterface_fei_v1_1.trading_collar_dollar_value = {}
 
 -- Size: Trading Collar Dollar Value
@@ -2715,12 +2872,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.trading_collar_dollar_value.dissect =
   local value = miax_onyxfutures_expressinterface_fei_v1_1.trading_collar_dollar_value.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.trading_collar_dollar_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trading_collar_dollar_value, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.trading_collar_dollar_value, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: SesM unsequenced message type
+
 miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2754,12 +2913,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message_type.dissect = fu
   local value = miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Status
+-- ***********************************************************************
+-- Update Status: Order status update
+
 miax_onyxfutures_expressinterface_fei_v1_1.update_status = {}
 
 -- Size: Update Status
@@ -2784,12 +2945,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.update_status.dissect = function(buff
   local value = miax_onyxfutures_expressinterface_fei_v1_1.update_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.update_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.update_status, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.update_status, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX Futures Exchange during initial setup
+
 miax_onyxfutures_expressinterface_fei_v1_1.username = {}
 
 -- Size: Username
@@ -2807,12 +2970,14 @@ miax_onyxfutures_expressinterface_fei_v1_1.username.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_expressinterface_fei_v1_1.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.username, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: FEI version
+
 miax_onyxfutures_expressinterface_fei_v1_1.version = {}
 
 -- Size: Version
@@ -2830,7 +2995,7 @@ miax_onyxfutures_expressinterface_fei_v1_1.version.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_expressinterface_fei_v1_1.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.version, range, value, display)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -2840,7 +3005,10 @@ end
 -- Dissect Miax OnyxFutures ExpressInterface Fei 1.1
 -----------------------------------------------------------------------
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_onyxfutures_expressinterface_fei_v1_1.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2857,7 +3025,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.client_heartbeat.dissect = function(b
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_onyxfutures_expressinterface_fei_v1_1.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2874,7 +3045,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.server_heartbeat.dissect = function(b
   return offset
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: The SesM server sends an End of Session packet to denote that the current session
+-- is finished
+
 miax_onyxfutures_expressinterface_fei_v1_1.end_of_session = {}
 
 -- Display: End Of Session
@@ -2891,7 +3065,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.end_of_session.dissect = function(buf
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_onyxfutures_expressinterface_fei_v1_1.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -2935,12 +3112,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2949,7 +3126,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.goodbye_packet.dissect = function(buf
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_onyxfutures_expressinterface_fei_v1_1.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -2993,12 +3173,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.logout_request, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3007,7 +3187,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.logout_request.dissect = function(buf
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
+
 miax_onyxfutures_expressinterface_fei_v1_1.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -3037,12 +3220,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.retransmission_request, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3051,7 +3234,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.retransmission_request.dissect = func
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_onyxfutures_expressinterface_fei_v1_1.synchronization_complete = {}
 
 -- Display: Synchronization Complete
@@ -3068,7 +3254,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.synchronization_complete.dissect = fu
   return offset
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_onyxfutures_expressinterface_fei_v1_1.login_response = {}
 
 -- Size: Login Response
@@ -3102,12 +3291,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_response, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3116,7 +3305,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.login_response.dissect = function(buf
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_onyxfutures_expressinterface_fei_v1_1.login_request = {}
 
 -- Size: Login Request
@@ -3162,12 +3354,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.login_request, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3176,7 +3368,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.login_request.dissect = function(buff
   end
 end
 
--- Strategy Creation Response Message
+-- ***********************************************************************
+-- Strategy Creation Response Message: response to the Strategy Creation Request
+
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_response_message = {}
 
 -- Size: Strategy Creation Response Message
@@ -3226,12 +3420,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_response_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3240,7 +3434,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_response_message.di
   end
 end
 
--- Strategy Leg
+-- ***********************************************************************
+-- Strategy Leg: Number of Legs
+
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg = {}
 
 -- Size: Strategy Leg
@@ -3260,8 +3456,8 @@ miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg.fields = function(buffer
 
   -- Implicit Strategy Leg Index
   if strategy_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_leg_index, strategy_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_leg_index, strategy_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Instrument Id: BinaryU
@@ -3284,12 +3480,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg.dissect = function(buffer, offset, packet, parent, strategy_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_leg, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg.fields(buffer, offset, packet, parent, strategy_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3298,7 +3494,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.strategy_leg.dissect = function(buffe
   end
 end
 
--- Strategy Creation Request
+-- ***********************************************************************
+-- Strategy Creation Request: create a Complex Strategy order
+
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_request = {}
 
 -- Calculate size of: Strategy Creation Request
@@ -3372,12 +3570,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.strategy_creation_request, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3386,7 +3584,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.strategy_creation_request.dissect = f
   end
 end
 
--- Mass Cancel Response
+-- ***********************************************************************
+-- Mass Cancel Response: used to inform the Firm about the status of their previous Mass Cancel
+-- Request
+
 miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_response = {}
 
 -- Size: Mass Cancel Response
@@ -3432,12 +3633,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_response, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3446,7 +3647,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_response.dissect = functi
   end
 end
 
--- Mass Cancel Request
+-- ***********************************************************************
+-- Mass Cancel Request: request the cancellation of all orders based on the requested scope and the
+-- provided criteria
+
 miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_request = {}
 
 -- Size: Mass Cancel Request
@@ -3524,12 +3728,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_request.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.mass_cancel_request, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3538,7 +3742,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.mass_cancel_request.dissect = functio
   end
 end
 
--- Cancel Order Response
+-- ***********************************************************************
+-- Cancel Order Response: provides response to an Order Cancel Request
+
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_response = {}
 
 -- Size: Cancel Order Response
@@ -3596,12 +3802,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_order_response, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3610,7 +3816,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_response.dissect = funct
   end
 end
 
--- Cancel Order Request Message
+-- ***********************************************************************
+-- Cancel Order Request Message: a cancel request for a resting order
+
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_request_message = {}
 
 -- Size: Cancel Order Request Message
@@ -3672,12 +3880,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_order_request_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3686,7 +3894,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.cancel_order_request_message.dissect 
   end
 end
 
--- Modify Order Response
+-- ***********************************************************************
+-- Modify Order Response: Acknowledgement for a Modify Order Request accepted by MIAX Futures Onyx
+
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_response = {}
 
 -- Size: Modify Order Response
@@ -3748,12 +3958,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_response.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_response, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3762,7 +3972,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.modify_order_response.dissect = funct
   end
 end
 
--- Additional Order Indicators
+-- ***********************************************************************
+-- Additional Order Indicators: Additional Order Indicators Flags
+
 miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators = {}
 
 -- Size: Additional Order Indicators
@@ -3799,19 +4011,19 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.bits = function(range, value, packet, parent)
 
   -- Customer Of Firm Designation: 1 Bit Enum with 2 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.customer_of_firm_designation, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.customer_of_firm_designation, range, value)
 
   -- Manual Order Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.manual_order_indicator, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.manual_order_indicator, range, value)
 
   -- Open Close Position Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.open_close_position_indicator, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.open_close_position_indicator, range, value)
 
   -- Side Clearing Trade Price Type: 1 Bit Enum with 2 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.side_clearing_trade_price_type, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.side_clearing_trade_price_type, range, value)
 
   -- Unused 4: 4 Bit
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_4, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_4, range, value)
 end
 
 -- Dissect: Additional Order Indicators
@@ -3820,7 +4032,7 @@ miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.dissect =
   local range = buffer(offset, size)
   local value = miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.additional_order_indicators, range, display)
+  local element = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.additional_order_indicators, range, display)
 
   if show.structs then
     miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.bits(range, value, packet, element)
@@ -3829,7 +4041,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.additional_order_indicators.dissect =
   return offset + size, value
 end
 
--- Modify Order Request Message
+-- ***********************************************************************
+-- Modify Order Request Message: use this format to send a request to modify a resting order
+
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_request_message = {}
 
 -- Size: Modify Order Request Message
@@ -3919,12 +4133,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_request_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3933,7 +4147,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.modify_order_request_message.dissect 
   end
 end
 
--- New Order Response Message
+-- ***********************************************************************
+-- New Order Response Message: An acknowledgement for a New Order Request accepted by MIAX Futures
+-- Onyx
+
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_response_message = {}
 
 -- Size: New Order Response Message
@@ -3987,12 +4204,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_response_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.new_order_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.new_order_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4001,7 +4218,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.new_order_response_message.dissect = 
   end
 end
 
+-- ***********************************************************************
 -- Self Trade Protection
+
 miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection = {}
 
 -- Size: Self Trade Protection
@@ -4026,13 +4245,13 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.bits = function(range, value, packet, parent)
 
   -- Self Trade Protection Level: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_level, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_level, range, value)
 
   -- Self Trade Protection Instruction: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_instruction, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection_instruction, range, value)
 
   -- Unused 2: 2 Bit
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_2, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_2, range, value)
 end
 
 -- Dissect: Self Trade Protection
@@ -4041,7 +4260,7 @@ miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.dissect = funct
   local range = buffer(offset, size)
   local value = miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.display(range, value, packet, parent)
-  local element = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection, range, display)
+  local element = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.self_trade_protection, range, display)
 
   if show.structs then
     miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.bits(range, value, packet, element)
@@ -4050,7 +4269,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.self_trade_protection.dissect = funct
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Order Instructions
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_instructions = {}
 
 -- Size: Order Instructions
@@ -4075,10 +4296,10 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.bits = function(range, value, packet, parent)
 
   -- Side: 1 Bit Enum with 2 values
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.side, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.side, range, value)
 
   -- Unused 15: 15 Bit
-  parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_15, range, value)
+  tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unused_15, range, value)
 end
 
 -- Dissect: Order Instructions
@@ -4087,7 +4308,7 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.dissect = function
   local range = buffer(offset, size)
   local value = miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_instructions, range, display)
+  local element = tree.add_le(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_instructions, range, display)
 
   if show.structs then
     miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.bits(range, value, packet, element)
@@ -4096,7 +4317,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_instructions.dissect = function
   return offset + size, value
 end
 
--- New Order Request Message
+-- ***********************************************************************
+-- New Order Request Message: use this format to send a single New Order Request
+
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_request_message = {}
 
 -- Size: New Order Request Message
@@ -4218,12 +4441,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_request_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.new_order_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.new_order_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4232,7 +4455,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.new_order_request_message.dissect = f
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -4259,7 +4484,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_message.dissect = functio
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-level protocol
+
 miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -4297,11 +4525,11 @@ miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_data_packet.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4312,7 +4540,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.unsequenced_data_packet.dissect = fun
   end
 end
 
--- Complex Execution Notification
+-- ***********************************************************************
+-- Complex Execution Notification: used to notify the firms of their Complex order executions
+
 miax_onyxfutures_expressinterface_fei_v1_1.complex_execution_notification = {}
 
 -- Size: Complex Execution Notification
@@ -4378,12 +4608,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.complex_execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.complex_execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.complex_execution_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.complex_execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.complex_execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4392,7 +4622,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.complex_execution_notification.dissec
   end
 end
 
--- Simple Execution Notification
+-- ***********************************************************************
+-- Simple Execution Notification: used to notify the firms of their Simple order executions, trade
+-- corrections and cancellations
+
 miax_onyxfutures_expressinterface_fei_v1_1.simple_execution_notification = {}
 
 -- Size: Simple Execution Notification
@@ -4494,12 +4727,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.simple_execution_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.simple_execution_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.simple_execution_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.simple_execution_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.simple_execution_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4508,7 +4741,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.simple_execution_notification.dissect
   end
 end
 
--- Order Status Update Notification
+-- ***********************************************************************
+-- Order Status Update Notification: used to notify the firms about order status updates
+
 miax_onyxfutures_expressinterface_fei_v1_1.order_status_update_notification = {}
 
 -- Size: Order Status Update Notification
@@ -4554,12 +4789,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.order_status_update_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_status_update_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.order_status_update_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.order_status_update_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.order_status_update_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4568,7 +4803,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.order_status_update_notification.diss
   end
 end
 
--- Cancel Reduce Size Order Notification
+-- ***********************************************************************
+-- Cancel Reduce Size Order Notification: used when Cancel Order Request is accepted by MIAX Futures
+-- Onyx or when unsolicited order cancels or order size reductions are to be notified to firms
+
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_reduce_size_order_notification = {}
 
 -- Size: Cancel Reduce Size Order Notification
@@ -4646,12 +4884,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.cancel_reduce_size_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_reduce_size_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.cancel_reduce_size_order_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.cancel_reduce_size_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.cancel_reduce_size_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4660,7 +4898,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.cancel_reduce_size_order_notification
   end
 end
 
--- Modify Order Notification
+-- ***********************************************************************
+-- Modify Order Notification: published whenever a Modify Order Request is accepted by MIAX Futures
+-- Onyx
+
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_notification = {}
 
 -- Size: Modify Order Notification
@@ -4762,12 +5003,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.modify_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.modify_order_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.modify_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4776,7 +5017,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.modify_order_notification.dissect = f
   end
 end
 
--- New Order Notification
+-- ***********************************************************************
+-- New Order Notification: published whenever New Order Request is accepted by MIAX Futures Onyx
+
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_notification = {}
 
 -- Size: New Order Notification
@@ -4906,12 +5149,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.new_order_notification.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_notification, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.new_order_notification, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.new_order_notification.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.new_order_notification.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4920,7 +5163,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.new_order_notification.dissect = func
   end
 end
 
--- System State Notification Message
+-- ***********************************************************************
+-- System State Notification Message: published whenever system state events take place
+
 miax_onyxfutures_expressinterface_fei_v1_1.system_state_notification_message = {}
 
 -- Size: System State Notification Message
@@ -4966,12 +5211,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.system_state_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.system_state_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.system_state_notification_message, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.system_state_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.system_state_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4980,7 +5225,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.system_state_notification_message.dis
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -5009,7 +5256,10 @@ miax_onyxfutures_expressinterface_fei_v1_1.sequenced_message.dissect = function(
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_onyxfutures_expressinterface_fei_v1_1.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -5050,11 +5300,11 @@ miax_onyxfutures_expressinterface_fei_v1_1.sequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_onyxfutures_expressinterface_fei_v1_1.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5065,7 +5315,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.sequenced_data_packet.dissect = funct
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -5093,7 +5345,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_payload.dissect = function(buffe
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -5123,12 +5377,12 @@ end
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5137,7 +5391,9 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_packet_header.dissect = function
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_onyxfutures_expressinterface_fei_v1_1.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -5170,16 +5426,16 @@ miax_onyxfutures_expressinterface_fei_v1_1.sesm_tcp_packet.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_onyxfutures_expressinterface_fei_v1_1.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_onyxfutures_expressinterface_fei_v1_1.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_onyxfutures_expressinterface_fei_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_onyxfutures_expressinterface_fei_v1_1.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5216,7 +5472,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: SesM Packet
+
 miax_onyxfutures_expressinterface_fei_v1_1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -5275,7 +5533,7 @@ function omi_miax_onyxfutures_expressinterface_fei_v1_1.dissector(buffer, packet
   packet.cols.protocol = omi_miax_onyxfutures_expressinterface_fei_v1_1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_1, buffer(), omi_miax_onyxfutures_expressinterface_fei_v1_1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_miax_onyxfutures_expressinterface_fei_v1_1, buffer(), omi_miax_onyxfutures_expressinterface_fei_v1_1.description, "("..buffer:len().." Bytes)")
   return miax_onyxfutures_expressinterface_fei_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

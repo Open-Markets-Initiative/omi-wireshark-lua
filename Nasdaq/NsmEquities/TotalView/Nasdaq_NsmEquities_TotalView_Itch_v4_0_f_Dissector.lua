@@ -216,6 +216,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -308,7 +322,10 @@ end
 -- Nasdaq NsmEquities TotalView Itch 4.0.f Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -328,25 +345,27 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_sequence_number.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_session = {}
 
 -- Size: Accepted Session
@@ -364,12 +383,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_session.dissect = function(buf
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Attribution
+-- ***********************************************************************
+-- Attribution: NASDAQ market participant identifier associated with the entered order.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.attribution = {}
 
 -- Size: Attribution
@@ -387,12 +408,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.attribution.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.attribution, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Shares
+-- ***********************************************************************
+-- Canceled Shares: The number of shares being removed from the display size of the order as the
+-- result of a cancellation.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.canceled_shares = {}
 
 -- Size: Canceled Shares
@@ -413,12 +437,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.canceled_shares.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.canceled_shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.canceled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.canceled_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.canceled_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -447,12 +473,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_type.dissect = function(b
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Price
+-- ***********************************************************************
+-- Cross Price: The price at which the cross occurred. Refer to Data Types for field processing
+-- notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.cross_price = {}
 
 -- Size: Cross Price
@@ -479,12 +508,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.cross_price.dissect = function(buffer, 
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_price, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Shares
+-- ***********************************************************************
+-- Cross Shares: The number of shares matched in the NASDAQ Cross.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.cross_shares = {}
 
 -- Size: Cross Shares
@@ -505,12 +536,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.cross_shares.dissect = function(buffer,
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Type
+-- ***********************************************************************
+-- Cross Type: The NASDAQ cross session for which the message is being generated.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.cross_type = {}
 
 -- Size: Cross Type
@@ -538,12 +571,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.cross_type.dissect = function(buffer, o
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_type, range, value, display)
 
   return offset + length, value
 end
 
--- Current Reference Price
+-- ***********************************************************************
+-- Current Reference Price: The price at which the NOII shares are being calculated. Refer to Data
+-- Types for field processing notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.current_reference_price = {}
 
 -- Size: Current Reference Price
@@ -570,12 +606,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.current_reference_price.dissect = funct
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.current_reference_price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.current_reference_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.current_reference_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.current_reference_price, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.debug_text = {}
 
 -- Display: Debug Text
@@ -589,12 +627,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.debug_text.dissect = function(buffer, o
   local value = range:string()
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.debug_text, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Display
+-- ***********************************************************************
+-- Display: Indicates the Display code for the order.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.display = {}
 
 -- Size: Display
@@ -620,12 +660,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.display.dissect = function(buffer, offs
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.display.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.display, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.display, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: See System Event Codes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.event_code = {}
 
 -- Size: Event Code
@@ -658,12 +700,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.event_code.dissect = function(buffer, o
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.event_code.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Shares
+-- ***********************************************************************
+-- Executed Shares: The number of shares executed.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.executed_shares = {}
 
 -- Size: Executed Shares
@@ -684,12 +728,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.executed_shares.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.executed_shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.executed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.executed_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.executed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Price
+-- ***********************************************************************
+-- Execution Price: The price at which the order execution occurred. Refer to Data Types for field
+-- processing notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.execution_price = {}
 
 -- Size: Execution Price
@@ -716,12 +763,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.execution_price.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.execution_price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.execution_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Far Price
+-- ***********************************************************************
+-- Far Price: A hypothetical auction-clearing price for cross orders only. Refer to Data Types for
+-- field processing notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.far_price = {}
 
 -- Size: Far Price
@@ -748,12 +798,16 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.far_price.dissect = function(buffer, of
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.far_price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.far_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.far_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.far_price, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status Indicator
+-- ***********************************************************************
+-- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
+-- compliance with NASDAQ continued listing requirements. For CQS issues, this field will also be
+-- space-filled. Redistributors should refer to SIAC feeds for code if needed.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -802,12 +856,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.financial_status_indicator.dissect = fu
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Direction
+-- ***********************************************************************
+-- Imbalance Direction: The market side of the order imbalance.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_direction = {}
 
 -- Size: Imbalance Direction
@@ -835,12 +891,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_direction.dissect = function(
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_direction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.imbalance_direction, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Shares
+-- ***********************************************************************
+-- Imbalance Shares: The number of shares not paired at the Current Reference Price.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_shares = {}
 
 -- Size: Imbalance Shares
@@ -861,12 +919,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_shares.dissect = function(buf
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.imbalance_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.imbalance_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.imbalance_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market or listing market tier for the issue
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.market_category = {}
 
 -- Size: Market Category
@@ -894,12 +954,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.market_category.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.market_category.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_category, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker Mode
+-- ***********************************************************************
+-- Market Maker Mode: Indicates the quoting participant’s registration status in relation to SEC
+-- Rules 101 and 104 of Regulation M
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.market_maker_mode = {}
 
 -- Size: Market Maker Mode
@@ -928,12 +991,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.market_maker_mode.dissect = function(bu
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.market_maker_mode.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.market_maker_mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_maker_mode, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_maker_mode, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant State
+-- ***********************************************************************
+-- Market Participant State: Indicates the market participant’s current registration status in the
+-- issue
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_state = {}
 
 -- Size: Market Participant State
@@ -962,12 +1028,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_state.dissect = func
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_state.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_participant_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_participant_state, range, value, display)
 
   return offset + length, value
 end
 
--- Match Number
+-- ***********************************************************************
+-- Match Number: The NASDAQ generated day-unique Match Number of this execution. The match number is
+-- also referenced in the Trade Break Message.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.match_number = {}
 
 -- Size: Match Number
@@ -988,12 +1057,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.match_number.dissect = function(buffer,
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.match_number.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.match_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.match_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.match_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.message_count = {}
 
 -- Size: Message Count
@@ -1014,12 +1085,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message_count.dissect = function(buffer
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.message_count.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.message_length = {}
 
 -- Size: Message Length
@@ -1040,12 +1113,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message_length.dissect = function(buffe
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.message_length.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.message_type = {}
 
 -- Size: Message Type
@@ -1086,12 +1161,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message_type.dissect = function(buffer,
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.message_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Denotes the market participant identifier for which the position message is being generated
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.mpid = {}
 
 -- Size: Mpid
@@ -1109,12 +1186,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.mpid.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.mpid, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1135,12 +1214,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.nanoseconds.dissect = function(buffer, 
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.nanoseconds.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Near Price
+-- ***********************************************************************
+-- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders.
+-- Refer to Data Types for field processing notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.near_price = {}
 
 -- Size: Near Price
@@ -1167,12 +1249,16 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.near_price.dissect = function(buffer, o
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.near_price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.near_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.near_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.near_price, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Reference Number
+-- ***********************************************************************
+-- New Order Reference Number: The new reference number for this order at time of replacement.
+-- Please note that the NASDAQ system will use this new order reference number for all subsequent
+-- updates.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.new_order_reference_number = {}
 
 -- Size: New Order Reference Number
@@ -1193,12 +1279,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.new_order_reference_number.dissect = fu
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.new_order_reference_number.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.new_order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.new_order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reference Number
+-- ***********************************************************************
+-- Order Reference Number: The unique reference number assigned to the new order at the time of
+-- receipt.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_reference_number = {}
 
 -- Size: Order Reference Number
@@ -1219,12 +1308,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_reference_number.dissect = functi
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.order_reference_number.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Original Order Reference Number
+-- ***********************************************************************
+-- Original Order Reference Number: The original reference number of the order being replaced.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.original_order_reference_number = {}
 
 -- Size: Original Order Reference Number
@@ -1245,12 +1336,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.original_order_reference_number.dissect
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.original_order_reference_number.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.original_order_reference_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.original_order_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.packet_length = {}
 
 -- Size: Packet Length
@@ -1271,12 +1364,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.packet_length.dissect = function(buffer
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.packet_length.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.packet_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Shares
+-- ***********************************************************************
+-- Paired Shares: The total number of shares that are eligible to be matched at the Current
+-- Reference Price.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.paired_shares = {}
 
 -- Size: Paired Shares
@@ -1297,12 +1393,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.paired_shares.dissect = function(buffer
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.paired_shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.paired_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.paired_shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.paired_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.password = {}
 
 -- Size: Password
@@ -1320,12 +1418,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.password.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.password, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order. Refer to Data Types for field processing notes.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.price = {}
 
 -- Size: Price
@@ -1352,12 +1452,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.price.dissect = function(buffer, offset
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.price.translate(raw)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Variation Indicator
+-- ***********************************************************************
+-- Price Variation Indicator: This field indicates the absolute value of the percentage of deviation
+-- of the Near Indicative Clearing Price to the nearest Current Reference Price.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.price_variation_indicator = {}
 
 -- Size: Price Variation Indicator
@@ -1421,12 +1524,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.price_variation_indicator.dissect = fun
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.price_variation_indicator.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.price_variation_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.price_variation_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.price_variation_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Market Maker
+-- ***********************************************************************
+-- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
+-- Maker in accordance with NASDAQ marketplace rules
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.primary_market_maker = {}
 
 -- Size: Primary Market Maker
@@ -1452,12 +1558,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.primary_market_maker.dissect = function
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.primary_market_maker.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.primary_market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.primary_market_maker, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.primary_market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the execution should be reflected on time and sale displays and volume
+-- calculations.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.printable = {}
 
 -- Size: Printable
@@ -1483,12 +1592,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.printable.dissect = function(buffer, of
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.printable.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.printable, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Trading Action reason.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.reason = {}
 
 -- Size: Reason
@@ -1582,12 +1693,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.reason.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -1613,12 +1726,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.reject_reason_code.dissect = function(b
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.reject_reason_code.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1638,25 +1754,28 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.requested_session = {}
 
 -- Size: Requested Session
@@ -1674,12 +1793,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.requested_session.dissect = function(bu
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.reserved = {}
 
 -- Size: Reserved
@@ -1700,12 +1821,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.reserved.dissect = function(buffer, off
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.reserved.parse(range):tohex(false, " ")
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reserved, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1726,12 +1849,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.round_lot_size.dissect = function(buffe
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.round_lot_size.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lots Only
+-- ***********************************************************************
+-- Round Lots Only: Indicates if NASDAQ system limits order entry for issue
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.round_lots_only = {}
 
 -- Size: Round Lots Only
@@ -1757,12 +1882,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.round_lots_only.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.round_lots_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.round_lots_only, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.round_lots_only, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.second = {}
 
 -- Size: Second
@@ -1777,8 +1904,8 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.second.current = nil
 -- Generated: Second
 nasdaq_nsmequities_totalview_itch_v4_0_f.second.generated = function(value, range, packet, parent)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.second.display(value)
-  local second = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1793,12 +1920,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.second.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.second.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.second, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1819,12 +1948,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequence_number.dissect = function(buff
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.sequence_number.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1845,12 +1976,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message_type.dissect = functi
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -1880,12 +2013,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_type.dissect = function(b
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.session = {}
 
 -- Size: Session
@@ -1919,12 +2054,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.session.dissect = function(buffer, offs
 
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Shares
+-- ***********************************************************************
+-- Shares: The total number of shares associated with the order being added to the book.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.shares = {}
 
 -- Size: Shares
@@ -1945,12 +2082,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.shares.dissect = function(buffer, offse
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.shares.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.shares, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.shares, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The type of order being added.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.side = {}
 
 -- Size: Side
@@ -1976,12 +2115,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.side.dissect = function(buffer, offset,
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.side.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.side, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix NASDAQ
+-- Single Book stock symbol convention information.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.stock = {}
 
 -- Size: Stock
@@ -1999,12 +2141,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.stock.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading State
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.trading_state = {}
 
 -- Size: Trading State
@@ -2031,12 +2175,15 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.trading_state.dissect = function(buffer
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.trading_state.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
+-- bytes unless an application source dispatches it
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -2050,12 +2197,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message.dissect = function(
   local value = range:bytes():tohex(false, " ")
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2076,12 +2225,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message_type.dissect = func
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.username = {}
 
 -- Size: Username
@@ -2099,12 +2250,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.username.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.username, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp = {}
 
 -- Translate: Timestamp
@@ -2148,12 +2301,12 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp.composite = function(buffer, 
   local nanoseconds = range:uint()
   local value = nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.timestamp, range, value, display)
 
   nasdaq_nsmequities_totalview_itch_v4_0_f.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_nsmequities_totalview_itch_v4_0_f.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2176,7 +2329,10 @@ end
 -- Dissect Nasdaq NsmEquities TotalView Itch 4.0.f
 -----------------------------------------------------------------------
 
--- Net Order Imbalance Indicator Message
+-- ***********************************************************************
+-- Net Order Imbalance Indicator Message: NASDAQ disseminates NOII data at 5-second intervals in the
+-- minutes leading up to the NASDAQ Opening Cross and NASDAQ Closing Cross.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.net_order_imbalance_indicator_message = {}
 
 -- Size: Net Order Imbalance Indicator Message
@@ -2238,12 +2394,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.net_order_imbalance_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.net_order_imbalance_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.net_order_imbalance_indicator_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.net_order_imbalance_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.net_order_imbalance_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2252,7 +2408,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.net_order_imbalance_indicator_message.d
   end
 end
 
--- Broken Trade Message
+-- ***********************************************************************
+-- Broken Trade Message: The Broken Trade Message is sent whenever an execution on NASDAQ is broken.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.broken_trade_message = {}
 
 -- Size: Broken Trade Message
@@ -2282,12 +2440,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.broken_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.broken_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.broken_trade_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.broken_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.broken_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2296,7 +2454,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.broken_trade_message.dissect = function
   end
 end
 
--- Cross Trade Message
+-- ***********************************************************************
+-- Cross Trade Message: Cross Trade message indicates that NASDAQ has completed its cross process
+-- for a specific security.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.cross_trade_message = {}
 
 -- Size: Cross Trade Message
@@ -2342,12 +2503,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.cross_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.cross_trade_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.cross_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2356,7 +2517,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.cross_trade_message.dissect = function(
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: The Trade Message is designed to provide execution details for normal match events
+-- involving non-displayable order types.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.trade_message = {}
 
 -- Size: Trade Message
@@ -2406,12 +2570,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.trade_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2420,7 +2584,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.trade_message.dissect = function(buffer
   end
 end
 
--- Order Display Message
+-- ***********************************************************************
+-- Order Display Message: This message is disseminated to alert the TotalView-ITCH users that a
+-- Flash order has been added to the continuous order book for display on all NASDAQ data feeds.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_display_message = {}
 
 -- Size: Order Display Message
@@ -2450,12 +2617,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_display_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_display_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_display_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_display_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_display_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2464,7 +2631,12 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_display_message.dissect = functio
   end
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: This message is sent whenever an order on the book has been
+-- cancel-replaced. All remaining shares from the original order are no longer accessible, and must
+-- be removed. The new order details are provided for the replacement, along with a new order
+-- reference number which will be used henceforth.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -2510,12 +2682,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_replace_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2524,7 +2696,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_replace_message.dissect = functio
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: This message is sent whenever an order on the book is being cancelled. All
+-- remaining shares are no longer accessible so the order must be removed from the book.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2554,12 +2729,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_delete_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2568,7 +2743,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_delete_message.dissect = function
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
+-- of a partial cancellation.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2602,12 +2780,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_cancel_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2616,7 +2794,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_cancel_message.dissect = function
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: This message is sent whenever an order on the book is executed
+-- in whole or in part at a price different from the initial display price.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -2662,12 +2843,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2676,7 +2857,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_with_price_message.disse
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: This message is sent whenever an order on the book is executed in whole
+-- or in part.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2714,12 +2898,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.order_executed_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2728,7 +2912,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.order_executed_message.dissect = functi
   end
 end
 
--- Add Order With Mpid Message
+-- ***********************************************************************
+-- Add Order With Mpid Message: This message will be generated for attributed orders and quotations
+-- accepted by the NASDAQ system.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_with_mpid_message = {}
 
 -- Size: Add Order With Mpid Message
@@ -2778,12 +2965,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_with_mpid_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.add_order_with_mpid_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.add_order_with_mpid_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_with_mpid_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_with_mpid_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2792,7 +2979,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_with_mpid_message.dissect = f
   end
 end
 
--- Add Order Message
+-- ***********************************************************************
+-- Add Order Message: This message will be generated for unattributed orders accepted by the NASDAQ
+-- system.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_message = {}
 
 -- Size: Add Order Message
@@ -2842,12 +3032,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.add_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.add_order_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2856,7 +3046,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.add_order_message.dissect = function(bu
   end
 end
 
--- Market Participant Position Message
+-- ***********************************************************************
+-- Market Participant Position Message: At the start of each trading day, NASDAQ disseminates a spin
+-- of market participant position messages. Throughout the day, NASDAQ will send out this message
+-- only if NASDAQ Operations changes the status of a market participant firm in an issue.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_position_message = {}
 
 -- Size: Market Participant Position Message
@@ -2902,12 +3096,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_position_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_participant_position_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.market_participant_position_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_position_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_position_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2916,7 +3110,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.market_participant_position_message.dis
   end
 end
 
--- Stock Trading Action Message
+-- ***********************************************************************
+-- Stock Trading Action Message: NASDAQ uses this administrative message to indicate the current
+-- trading status of a security to the trading community.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.stock_trading_action_message = {}
 
 -- Size: Stock Trading Action Message
@@ -2962,12 +3159,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.stock_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2976,7 +3173,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.stock_trading_action_message.dissect = 
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: Market data redistributors should process this message to populate the
+-- Financial Status Indicator (required display field) and the Market Category (recommended display
+-- field) for NASDAQ-listed issues.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -3022,12 +3223,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.stock_directory_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3036,7 +3237,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.stock_directory_message.dissect = funct
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.system_event_message = {}
 
 -- Size: System Event Message
@@ -3066,12 +3270,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3080,7 +3284,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.system_event_message.dissect = function
   end
 end
 
--- Timestamp Message
+-- ***********************************************************************
+-- Timestamp Message: Reflects the number of seconds past midnight that the Timestamp message was
+-- generated.
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp_message = {}
 
 -- Size: Timestamp Message
@@ -3113,12 +3320,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.timestamp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.timestamp_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3127,7 +3334,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.timestamp_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.payload = {}
 
 -- Dispatch: Payload
@@ -3161,7 +3370,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.message_header = {}
 
 -- Size: Message Header
@@ -3191,12 +3402,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3205,7 +3416,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message_header.dissect = function(buffe
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.message = {}
 
 -- Read runtime size of: Message
@@ -3229,14 +3442,14 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_totalview_itch_v4_0_f.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_totalview_itch_v4_0_f.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_totalview_itch_v4_0_f.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3258,11 +3471,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_totalview_itch_v4_0_f.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3273,7 +3486,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.message.dissect = function(buffer, offs
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.end_of_session = {}
 
 -- Display: End Of Session
@@ -3290,7 +3505,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.end_of_session.dissect = function(buffe
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3307,7 +3524,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.messages = {}
 
 -- Dispatch: Messages
@@ -3337,7 +3556,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.messages.dissect = function(buffer, off
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.packet_header = {}
 
 -- Size: Packet Header
@@ -3374,12 +3595,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3388,7 +3609,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.packet_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.packet = {}
 
 -- Verify required size of Udp packet
@@ -3420,7 +3643,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.packet.dissect = function(buffer, packe
   return index
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -3437,7 +3663,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_heartbeat.dissect = function(buf
   return offset
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
+-- unless an application source dispatches it
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -3471,7 +3700,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_message.dissect = function(bu
   return offset
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3510,8 +3743,8 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.fields = function
         memo[#memo + 1] = value
         flow.sequence.next = value + 1
         if show.sequences then
-          local sequence = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     else
@@ -3523,8 +3756,8 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.fields = function
         nasdaq_nsmequities_totalview_itch_v4_0_f.stream_occurrence = nasdaq_nsmequities_totalview_itch_v4_0_f.stream_occurrence + 1
         local value = memo[nasdaq_nsmequities_totalview_itch_v4_0_f.stream_occurrence]
         if show.sequences and value ~= nil then
-          local sequence = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
-          sequence:set_generated()
+          local sequence = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet_sequence_number, UInt64.new(value))
+          tree.set_generated(sequence)
         end
       end
     end
@@ -3546,11 +3779,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.sequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3561,7 +3794,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.sequenced_data_packet.dissect = functio
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -3587,12 +3823,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_rejected_packet, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3601,7 +3837,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.login_rejected_packet.dissect = functio
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -3638,12 +3877,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_accepted_packet, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3652,7 +3891,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet.dissect = functio
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -3691,12 +3933,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.debug_packet, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3705,7 +3947,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.debug_packet.dissect = function(buffer,
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -3728,7 +3972,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_payload.dissect = function(buffe
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -3758,12 +4004,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3772,7 +4018,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet_header.dissect = function
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -3805,16 +4053,16 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_soup_bin_tcp_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v4_0_f.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3851,7 +4099,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -3905,7 +4155,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet.dissect = function(buffer
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.logout_request = {}
 
 -- Display: Logout Request
@@ -3922,7 +4175,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.logout_request.dissect = function(buffe
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -3939,7 +4195,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.client_heartbeat.dissect = function(buf
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3983,11 +4242,11 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3998,7 +4257,10 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.unsequenced_data_packet.dissect = funct
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -4036,12 +4298,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.login_request_packet, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4050,7 +4312,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet.dissect = function
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -4072,7 +4336,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.client_payload.dissect = function(buffe
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -4102,12 +4368,12 @@ end
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4116,7 +4382,9 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet_header.dissect = function
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -4149,16 +4417,16 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.client_soup_bin_tcp_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v4_0_f.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_totalview_itch_v4_0_f.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4195,7 +4463,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4340,18 +4610,18 @@ function omi_nasdaq_nsmequities_totalview_itch_v4_0_f.dissector(buffer, packet, 
 
     if role == "initiator" then
       -- Dissect protocol
-      local protocol = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
+      local protocol = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
       return nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet.dissect(buffer, packet, protocol)
     end
 
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
     return nasdaq_nsmequities_totalview_itch_v4_0_f.server_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
     return nasdaq_nsmequities_totalview_itch_v4_0_f.packet.dissect(buffer, packet, protocol)
   end
 end

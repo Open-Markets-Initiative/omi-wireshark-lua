@@ -347,6 +347,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -406,7 +420,9 @@ end
 -- Hkex ChinaConnect OrderEntry CccgBinary 1.4 Fields
 -----------------------------------------------------------------------
 
--- BCAN
+-- ***********************************************************************
+-- BCAN: Identifier of the client assigned by CCEP/TTEP for Northbound
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.bcan = {}
 
 -- Size: BCAN
@@ -445,12 +461,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.bcan.dissect = function(buffer, off
     display = "BCAN: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.bcan, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.bcan, range, value, display)
 
   return offset + length, value
 end
 
--- Broker ID
+-- ***********************************************************************
+-- Broker ID: The Broker ID of the User As allocated by HKEX
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_id = {}
 
 -- Size: Broker ID
@@ -489,12 +507,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_id.dissect = function(buffer
     display = "Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Broker Location ID
+-- ***********************************************************************
+-- Broker Location ID: The location ID of the Submitting Broker Limited to maximum 8 digits
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_location_id = {}
 
 -- Size: Broker Location ID
@@ -533,12 +553,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_location_id.dissect = functi
     display = "Broker Location ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.broker_location_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.broker_location_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Code
+-- ***********************************************************************
+-- Business Reject Code: Code specifying the reason for the rejection of the business
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code = {}
 
 -- Size: Business Reject Code
@@ -569,12 +591,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.dissect = func
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Business Reject Reference ID
+-- ***********************************************************************
+-- Business Reject Reference ID: The value of the business-level “ID” field in the message being
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_reference_id = {}
 
 -- Size: Business Reject Reference ID
@@ -613,12 +637,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_reference_id.dissec
     display = "Business Reject Reference ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_reject_reference_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_reject_reference_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Reject Code
+-- ***********************************************************************
+-- Cancel Reject Code: The reject code indicating the reason for the cancel/amend rejects.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code = {}
 
 -- Size: Cancel Reject Code
@@ -647,12 +673,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cancel_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cancel_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Checksum
+-- ***********************************************************************
+-- Checksum: CRC32C based checksum, polynomial 0x1EDC6F41, over the header and the body
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum = {}
 
 -- Size: Checksum
@@ -673,7 +701,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.dissect = function(buffer,
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.checksum, range, value, display)
+  local item = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.checksum, range, value, display)
 
   -- Verified only where the reader asks: the Crc32c of the bytes covered, its own left out
   if hkex_chinaconnect_orderentry_cccgbinary_v1_4.verify_checksums then
@@ -681,21 +709,23 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.dissect = function(buffer,
     local computed = checksum_crc32c(buffer(start, buffer:len() - start), offset - start, length, false)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
--- Client Order ID
+-- ***********************************************************************
+-- Client Order ID: Client specified identifier of the order. Limited to maximum 8 digits
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.client_order_id = {}
 
 -- Size: Client Order ID
@@ -734,12 +764,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.client_order_id.dissect = function(
     display = "Client Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.client_order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Comp ID
+-- ***********************************************************************
+-- Comp ID: Comp ID assigned to the sender of the message
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.comp_id = {}
 
 -- Size: Comp ID
@@ -778,12 +810,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.comp_id.dissect = function(buffer, 
     display = "Comp ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.comp_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Counterparty Broker ID
+-- ***********************************************************************
+-- Counterparty Broker ID: The Broker ID of the user sitting on the opposite side of the trade
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.counterparty_broker_id = {}
 
 -- Size: Counterparty Broker ID
@@ -822,12 +856,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.counterparty_broker_id.dissect = fu
     display = "Counterparty Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.counterparty_broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.counterparty_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Cumulative Quantity
+-- ***********************************************************************
+-- Cumulative Quantity: Cumulative execution quantity
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity = {}
 
 -- Size: Cumulative Quantity
@@ -854,12 +890,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.dissect = funct
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cumulative_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cumulative_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Disclosure Instructions
+-- ***********************************************************************
+-- Disclosure Instructions: Disclosure Instructions to convey.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions = {}
 
 -- Size: Disclosure Instructions
@@ -880,13 +918,15 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.dissect = f
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.disclosure_instructions, range, value, display)
-  item:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.disclosure_instructions_none, range, value)
+  local item = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.disclosure_instructions, range, value, display)
+  tree.add(item, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.disclosure_instructions_none, range, value)
 
   return offset + length, value
 end
 
--- End Sequence
+-- ***********************************************************************
+-- End Sequence: Sequence number of the last message expected to be resent.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence = {}
 
 -- Size: End Sequence
@@ -907,12 +947,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.dissect = function(buf
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.end_sequence, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.end_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Entitlement ID
+-- ***********************************************************************
+-- Entitlement ID: Unique identifier for a specific Entitlement Group instance
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_id = {}
 
 -- Size: Entitlement ID
@@ -951,12 +993,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_id.dissect = function(b
     display = "Entitlement ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_id, range, value, display)
 
   return offset + length, value
 end
 
--- Entitlement Indicator
+-- ***********************************************************************
+-- Entitlement Indicator: Determines if the party is entitled for the specified Entitlement
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator = {}
 
 -- Size: Entitlement Indicator
@@ -982,12 +1026,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.dissect = fun
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_indicator, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Entitlement Report ID
+-- ***********************************************************************
+-- Entitlement Report ID: A unique ID assigned to the Party Entitlement Report by the
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_report_id = {}
 
 -- Size: Entitlement Report ID
@@ -1026,12 +1072,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_report_id.dissect = fun
     display = "Entitlement Report ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_report_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_report_id, range, value, display)
 
   return offset + length, value
 end
 
--- Entitlement Request ID
+-- ***********************************************************************
+-- Entitlement Request ID: A unique identifier assigned to the Party Entitlement Request
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_request_id = {}
 
 -- Size: Entitlement Request ID
@@ -1070,12 +1118,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_request_id.dissect = fu
     display = "Entitlement Request ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Entitlement Type
+-- ***********************************************************************
+-- Entitlement Type: Absence of this field indicates the meaning of the entitlement is
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type = {}
 
 -- Size: Entitlement Type
@@ -1100,12 +1150,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.dissect = function
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Restatement Reason
+-- ***********************************************************************
+-- Exec Restatement Reason: Code to identify the reason for an Execution Report message with
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
@@ -1135,12 +1187,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.dissect = f
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_restatement_reason, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_restatement_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution Type that indicates the reason for the generation of the
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type = {}
 
 -- Size: Exec Type
@@ -1171,12 +1225,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.dissect = function(buffer
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Execution ID
+-- ***********************************************************************
+-- Execution ID: Unique Execution ID assigned by the system for each Execution
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_id = {}
 
 -- Size: Execution ID
@@ -1215,12 +1271,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_id.dissect = function(buf
     display = "Execution ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Execution Price
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price = {}
 
 -- Size: Execution Price
@@ -1247,12 +1305,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_price, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_price, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Quantity
+-- ***********************************************************************
+-- Execution Quantity: Execution Size
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity = {}
 
 -- Size: Execution Quantity
@@ -1279,12 +1339,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Fill
+-- ***********************************************************************
+-- Gap Fill: Indicates whether the sequence number is to be interpreted in a
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill = {}
 
 -- Size: Gap Fill
@@ -1310,12 +1372,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.dissect = function(buffer,
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.gap_fill, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.gap_fill, range, value, display)
 
   return offset + length, value
 end
 
--- Last Fragment
+-- ***********************************************************************
+-- Last Fragment: Indicates whether this message is that last in a sequence of
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment = {}
 
 -- Size: Last Fragment
@@ -1341,12 +1405,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.dissect = function(bu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.last_fragment, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.last_fragment, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Quantity
+-- ***********************************************************************
+-- Leaves Quantity: Open order quantity
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity = {}
 
 -- Size: Leaves Quantity
@@ -1373,12 +1439,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.leaves_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.leaves_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message including all the fields in the message (i.e.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.length = {}
 
 -- Size: Length
@@ -1399,12 +1467,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.dissect = function(buffer, o
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text Data
+-- ***********************************************************************
+-- Logout Text Data: Textual reason for the logout.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_data = {}
 
 -- Display: Logout Text Data
@@ -1418,12 +1488,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_data.dissect = function
   local value = range:string()
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text_data, range, value, display)
 
   return offset + size, value
 end
 
--- Logout Text Length
+-- ***********************************************************************
+-- Logout Text Length: Length in bytes of Logout Text, the null character included
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length = {}
 
 -- Size: Logout Text Length
@@ -1444,12 +1516,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text_length, range, value, display)
 
   return offset + length, value
 end
 
--- Lookup Reject Code
+-- ***********************************************************************
+-- Lookup Reject Code: Code to identity the lookup request rejection:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code = {}
 
 -- Size: Lookup Reject Code
@@ -1478,12 +1552,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Lot Type
+-- ***********************************************************************
+-- Lot Type: Defines the lot type assigned to the order. The absence of this field
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type = {}
 
 -- Size: Lot Type
@@ -1508,12 +1584,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.dissect = function(buffer,
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lot_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment ID
+-- ***********************************************************************
+-- Market Segment ID: Identifies a market / market segment in the entitlement scope:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_id = {}
 
 -- Size: Market Segment ID
@@ -1552,12 +1630,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_id.dissect = functio
     display = "Market Segment ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Match Type
+-- ***********************************************************************
+-- Match Type: The point in the matching process at which this trade was
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type = {}
 
 -- Size: Match Type
@@ -1582,12 +1662,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.dissect = function(buffe
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.match_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.match_type, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price Levels
+-- ***********************************************************************
+-- Max Price Levels: The maximum number of price levels to trade through
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels = {}
 
 -- Size: Max Price Levels
@@ -1608,12 +1690,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.dissect = function
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.max_price_levels, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.max_price_levels, range, value, display)
 
   return offset + length, value
 end
 
--- Message Reject Code
+-- ***********************************************************************
+-- Message Reject Code: Code specifying the reason for the session level rejection:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code = {}
 
 -- Size: Message Reject Code
@@ -1647,12 +1731,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.dissect = funct
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Defines the message type:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type = {}
 
 -- Size: Message Type
@@ -1693,12 +1779,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.dissect = function(buf
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Password
+-- ***********************************************************************
+-- New Password: New password for Comp ID
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_password = {}
 
 -- Size: New Password
@@ -1737,12 +1825,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_password.dissect = function(buf
     display = "New Password: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_password, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_password, range, value, display)
 
   return offset + length, value
 end
 
--- New Sequence Number
+-- ***********************************************************************
+-- New Sequence Number: Indicates the sequence number of the next message to be sent by
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number = {}
 
 -- Size: New Sequence Number
@@ -1763,12 +1853,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.dissect = funct
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Next Expected Message Sequence
+-- ***********************************************************************
+-- Next Expected Message Sequence: Indicates the next expected message sequence number by the
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence = {}
 
 -- Size: Next Expected Message Sequence
@@ -1789,12 +1881,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.diss
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.next_expected_message_sequence, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.next_expected_message_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- No Entitlements
+-- ***********************************************************************
+-- No Entitlements: The number of entitlements attached to a Broker ID specified in
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements = {}
 
 -- Size: No Entitlements
@@ -1815,12 +1909,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements, range, value, display)
 
   return offset + length, value
 end
 
--- No Market Segments
+-- ***********************************************************************
+-- No Market Segments: Number of market segments in entitlement scope
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments = {}
 
 -- Size: No Market Segments
@@ -1841,12 +1937,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segments, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segments, range, value, display)
 
   return offset + length, value
 end
 
--- No Throttles
+-- ***********************************************************************
+-- No Throttles: The number of Throttles to follow in the User Response message.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles = {}
 
 -- Size: No Throttles
@@ -1867,12 +1965,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.dissect = function(buf
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles, range, value, display)
 
   return offset + length, value
 end
 
--- Order Capacity
+-- ***********************************************************************
+-- Order Capacity: Designates the capacity of the firm placing the order
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity = {}
 
 -- Size: Order Capacity
@@ -1898,12 +1998,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_capacity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_capacity, range, value, display)
 
   return offset + length, value
 end
 
--- Order ID
+-- ***********************************************************************
+-- Order ID: Order ID of the order
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_id = {}
 
 -- Size: Order ID
@@ -1942,12 +2044,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_id.dissect = function(buffer,
     display = "Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Quantity
+-- ***********************************************************************
+-- Order Quantity: Total order quantity of the order Limited to maximum
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity = {}
 
 -- Size: Order Quantity
@@ -1974,12 +2078,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_quantity, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Order Reject Code
+-- ***********************************************************************
+-- Order Reject Code: Reject code indicating the reason for the order reject:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code = {}
 
 -- Size: Order Reject Code
@@ -2009,12 +2115,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.dissect = functio
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_reject_code, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_reject_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Status
+-- ***********************************************************************
+-- Order Status: Order status after applying the transaction that is being
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status = {}
 
 -- Size: Order Status
@@ -2045,12 +2153,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.dissect = function(buf
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_status, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order type applicable to the order.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type = {}
 
 -- Size: Order Type
@@ -2075,12 +2185,15 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.dissect = function(buffe
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Client Order ID
+-- ***********************************************************************
+-- Original Client Order ID: Client Order ID of the order being amended or cancelled Limited to
+-- maximum 8 digits
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.original_client_order_id = {}
 
 -- Size: Original Client Order ID
@@ -2119,12 +2232,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.original_client_order_id.dissect = 
     display = "Original Client Order ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.original_client_order_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Owning Broker ID
+-- ***********************************************************************
+-- Owning Broker ID: Order owner’s Broker ID as defined within the CCCG.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.owning_broker_id = {}
 
 -- Size: Owning Broker ID
@@ -2163,12 +2278,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.owning_broker_id.dissect = function
     display = "Owning Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.owning_broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.owning_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password assigned to the Comp ID.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.password = {}
 
 -- Size: Password
@@ -2207,12 +2324,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.password.dissect = function(buffer,
     display = "Password: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.password, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Position Effect
+-- ***********************************************************************
+-- Position Effect: Indicates whether the resulting position after a trade should be an
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect = {}
 
 -- Size: Position Effect
@@ -2237,12 +2356,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.position_effect, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.position_effect, range, value, display)
 
   return offset + length, value
 end
 
--- Possdup
+-- ***********************************************************************
+-- Possdup: Indicates possible retransmission of message with this sequence
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup = {}
 
 -- Size: Possdup
@@ -2263,12 +2384,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.dissect = function(buffer, 
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possdup, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possdup, range, value, display)
 
   return offset + length, value
 end
 
--- Possresend
+-- ***********************************************************************
+-- Possresend: Indicates that message may contain information that has been
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend = {}
 
 -- Size: Possresend
@@ -2289,12 +2412,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.dissect = function(buffe
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possresend, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possresend, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Limit price of the order.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.price = {}
 
 -- Size: Price
@@ -2321,12 +2446,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.dissect = function(buffer, of
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.price, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Primary IP
+-- ***********************************************************************
+-- Primary IP: The IP of the primary service in case of successful lookup, in x.x.x.x
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_ip = {}
 
 -- Size: Primary IP
@@ -2365,12 +2492,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_ip.dissect = function(buffe
     display = "Primary IP: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.primary_ip, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.primary_ip, range, value, display)
 
   return offset + length, value
 end
 
--- Primary Port
+-- ***********************************************************************
+-- Primary Port: The port of the primary service in case of successful lookup
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port = {}
 
 -- Size: Primary Port
@@ -2391,12 +2520,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.dissect = function(buf
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.primary_port, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.primary_port, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Type
+-- ***********************************************************************
+-- Protocol Type: The type of protocol required by the client in order to connect to
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type = {}
 
 -- Size: Protocol Type
@@ -2421,12 +2552,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.dissect = function(bu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.protocol_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.protocol_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Data
+-- ***********************************************************************
+-- Reason Data: Textual description of the transaction that is being communicated
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_data = {}
 
 -- Display: Reason Data
@@ -2440,12 +2573,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_data.dissect = function(buff
   local value = range:string()
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason_data, range, value, display)
 
   return offset + size, value
 end
 
--- Reason Length
+-- ***********************************************************************
+-- Reason Length: Length in bytes of Reason, the null character included
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length = {}
 
 -- Size: Reason Length
@@ -2466,12 +2601,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.dissect = function(bu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason_length, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Field Name
+-- ***********************************************************************
+-- Reference Field Name: Name of the field (as per the data dictionary) which caused the
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_field_name = {}
 
 -- Size: Reference Field Name
@@ -2510,12 +2647,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_field_name.dissect = func
     display = "Reference Field Name: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_field_name, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_field_name, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Message Type
+-- ***********************************************************************
+-- Reference Message Type: Type of message rejected.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type = {}
 
 -- Size: Reference Message Type
@@ -2536,12 +2675,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.dissect = fu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_message_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Sequence Number
+-- ***********************************************************************
+-- Reference Sequence Number: Sequence number of the message which caused the rejection
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number = {}
 
 -- Size: Reference Sequence Number
@@ -2562,12 +2703,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.dissect =
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reference Test Request ID
+-- ***********************************************************************
+-- Reference Test Request ID: Required if the Heat Beat is in response to a Test Request. The
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id = {}
 
 -- Size: Reference Test Request ID
@@ -2588,12 +2731,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.dissect =
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_test_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_test_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Request Result
+-- ***********************************************************************
+-- Request Result: Conditionally required if the Party Entitlement Report is in
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result = {}
 
 -- Size: Request Result
@@ -2624,12 +2769,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.request_result, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.request_result, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary IP
+-- ***********************************************************************
+-- Secondary IP: The IP of the mirror service in case of successful lookup
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_ip = {}
 
 -- Size: Secondary IP
@@ -2668,12 +2815,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_ip.dissect = function(buf
     display = "Secondary IP: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.secondary_ip, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.secondary_ip, range, value, display)
 
   return offset + length, value
 end
 
--- Secondary Port
+-- ***********************************************************************
+-- Secondary Port: The port of the mirror service in case of successful lookup
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port = {}
 
 -- Size: Secondary Port
@@ -2694,12 +2843,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.secondary_port, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.secondary_port, range, value, display)
 
   return offset + length, value
 end
 
--- Security Exchange
+-- ***********************************************************************
+-- Security Exchange: The market which is used to identify the security:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_exchange = {}
 
 -- Size: Security Exchange
@@ -2738,12 +2889,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_exchange.dissect = functio
     display = "Security Exchange: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_exchange, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Security ID
+-- ***********************************************************************
+-- Security ID: Instrument identifier value of security ID source type.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id = {}
 
 -- Size: Security ID
@@ -2782,12 +2935,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id.dissect = function(buff
     display = "Security ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security ID Source
+-- ***********************************************************************
+-- Security ID Source: Identifies the source of the security ID:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source = {}
 
 -- Size: Security ID Source
@@ -2812,12 +2967,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_id_source, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_id_source, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Message sequence number applicable to the message.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2838,12 +2995,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Status of the Binary session. Required if the message is generated
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status = {}
 
 -- Size: Session Status
@@ -2878,12 +3037,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.session_status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Side of the order:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.side = {}
 
 -- Size: Side
@@ -2910,12 +3071,15 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.dissect = function(buffer, off
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.side, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- SPSA Investor ID
+-- ***********************************************************************
+-- SPSA Investor ID: Investor ID as assigned by CCASS for a Special Segregated Account Limited to
+-- maximum 6 digits
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.spsa_investor_id = {}
 
 -- Size: SPSA Investor ID
@@ -2954,12 +3118,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.spsa_investor_id.dissect = function
     display = "SPSA Investor ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.spsa_investor_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.spsa_investor_id, range, value, display)
 
   return offset + length, value
 end
 
--- Start Of Message
+-- ***********************************************************************
+-- Start Of Message: Indicates the starting point of a message.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message = {}
 
 -- Size: Start Of Message
@@ -2980,12 +3146,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.dissect = function
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_of_message, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_of_message, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence
+-- ***********************************************************************
+-- Start Sequence: Sequence number of the first message expected to be resent
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence = {}
 
 -- Size: Start Sequence
@@ -3006,12 +3174,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.dissect = function(b
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_sequence, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Indicates whether the Lookup Request was accepted or rejected
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.status = {}
 
 -- Size: Status
@@ -3037,12 +3207,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.dissect = function(buffer, o
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.status, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Submitting Broker ID
+-- ***********************************************************************
+-- Submitting Broker ID: The Broker ID of the user that is submitting the new order
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.submitting_broker_id = {}
 
 -- Size: Submitting Broker ID
@@ -3081,12 +3253,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.submitting_broker_id.dissect = func
     display = "Submitting Broker ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.submitting_broker_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.submitting_broker_id, range, value, display)
 
   return offset + length, value
 end
 
--- Test Message Indicator
+-- ***********************************************************************
+-- Test Message Indicator: The Test Message Indicator field will be used to indicate whether
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator = {}
 
 -- Size: Test Message Indicator
@@ -3112,12 +3286,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.dissect = fu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_message_indicator, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_message_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Test Request ID
+-- ***********************************************************************
+-- Test Request ID: A unique ID applicable to the Test Request.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id = {}
 
 -- Size: Test Request ID
@@ -3138,12 +3314,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- Text Data
+-- ***********************************************************************
+-- Text Data: Free Text
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_data = {}
 
 -- Display: Text Data
@@ -3157,12 +3335,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_data.dissect = function(buffer
   local value = range:string()
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_data.display(value, packet, parent, size)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text_data, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text_data, range, value, display)
 
   return offset + size, value
 end
 
--- Text Length
+-- ***********************************************************************
+-- Text Length: Length in bytes of Text, the null character included
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length = {}
 
 -- Size: Text Length
@@ -3183,12 +3363,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.dissect = function(buff
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text_length, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text_length, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Action
+-- ***********************************************************************
+-- Throttle Action: Indicates the action to be taken should the throttle limit be
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action = {}
 
 -- Size: Throttle Action
@@ -3213,12 +3395,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_action, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_action, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle No Messages
+-- ***********************************************************************
+-- Throttle No Messages: The maximum number of messages allowed by the throttle
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages = {}
 
 -- Size: Throttle No Messages
@@ -3239,12 +3423,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.dissect = func
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_no_messages, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_no_messages, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Time Interval
+-- ***********************************************************************
+-- Throttle Time Interval: Indicates the interval of time in which the Throttle No Messages
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval = {}
 
 -- Size: Throttle Time Interval
@@ -3265,12 +3451,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.dissect = fu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_interval, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_interval, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Time Unit
+-- ***********************************************************************
+-- Throttle Time Unit: Indicates the unit in which Throttle Time Interval is expressed:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit = {}
 
 -- Size: Throttle Time Unit
@@ -3295,12 +3483,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.dissect = functi
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_unit, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Type
+-- ***********************************************************************
+-- Throttle Type: The type of throttle:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type = {}
 
 -- Size: Throttle Type
@@ -3325,12 +3515,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.dissect = function(bu
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_type, range, value, display)
 
   return offset + length, value
 end
 
--- TIF
+-- ***********************************************************************
+-- TIF: Time qualifier of the order. Absence of this field is interpreted as
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif = {}
 
 -- Size: TIF
@@ -3355,12 +3547,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.dissect = function(buffer, offs
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.tif, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.tif, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force TIF
+-- ***********************************************************************
+-- Time In Force TIF: Time qualifier of the order. Absence of this field is interpreted as
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif = {}
 
 -- Size: Time In Force TIF
@@ -3385,12 +3579,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.dissect = functio
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.time_in_force_tif, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.time_in_force_tif, range, value, display)
 
   return offset + length, value
 end
 
--- Total No Party List
+-- ***********************************************************************
+-- Total No Party List: The total number of Broker IDs to be returned across all fragments
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list = {}
 
 -- Size: Total No Party List
@@ -3411,12 +3607,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.dissect = funct
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.total_no_party_list, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.total_no_party_list, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Indicates the date of trading day (Format: YYYYMMDD)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date = {}
 
 -- Size: Trade Date
@@ -3440,12 +3638,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.dissect = function(buffe
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.trade_date, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Match ID
+-- ***********************************************************************
+-- Trade Match ID: Identifier assigned to a trade by a matching system
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_match_id = {}
 
 -- Size: Trade Match ID
@@ -3484,12 +3684,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_match_id.dissect = function(b
     display = "Trade Match ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.trade_match_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.trade_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Transaction Time
+-- ***********************************************************************
+-- Transaction Time: The time at which the particular message was generated
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.transaction_time = {}
 
 -- Size: Transaction Time
@@ -3510,7 +3712,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.transaction_time.dissect = function
   year, month, day = tonumber(year), tonumber(month), tonumber(day)
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Transaction Time: " .. text)
     return offset + length, text
   end
@@ -3525,12 +3727,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.transaction_time.dissect = function
 
   local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
   local nanos = tonumber(millis) * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Type Of Service
+-- ***********************************************************************
+-- Type Of Service: The type of service required by the client:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service = {}
 
 -- Size: Type Of Service
@@ -3555,12 +3759,15 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.dissect = function(
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.type_of_service, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.type_of_service, range, value, display)
 
   return offset + length, value
 end
 
--- Unassigned Presence Bits
+-- ***********************************************************************
+-- Unassigned Presence Bits: Bytes of the Body Fields Presence Map past the last position any
+-- message assigns
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits = {}
 
 -- Size: Unassigned Presence Bits
@@ -3581,12 +3788,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.dissect = 
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.parse(range):tohex(false, " ")
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.unassigned_presence_bits, range, range:raw(), display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.unassigned_presence_bits, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- User Name
+-- ***********************************************************************
+-- User Name: Any free format text for user identification
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_name = {}
 
 -- Size: User Name
@@ -3625,12 +3834,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_name.dissect = function(buffer
     display = "User Name: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_name, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_name, range, value, display)
 
   return offset + length, value
 end
 
--- User Request ID
+-- ***********************************************************************
+-- User Request ID: Unique identifier assigned for the User Request message
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_id = {}
 
 -- Size: User Request ID
@@ -3669,12 +3880,14 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_id.dissect = function(
     display = "User Request ID: No Value"
   end
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_request_id, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_request_id, range, value, display)
 
   return offset + length, value
 end
 
--- User Request Type
+-- ***********************************************************************
+-- User Request Type: Indicates the action required:
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type = {}
 
 -- Size: User Request Type
@@ -3699,7 +3912,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.dissect = functio
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_request_type, range, value, display)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_request_type, range, value, display)
 
   return offset + length, value
 end
@@ -3709,7 +3922,10 @@ end
 -- Dissect Hkex ChinaConnect OrderEntry CccgBinary 1.4
 -----------------------------------------------------------------------
 
--- Throttle Presence Byte 1
+-- ***********************************************************************
+-- Throttle Presence Byte 1: Byte 1 of the No Throttles Body Fields Presence Map, its most
+-- significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1 = {}
 
 -- Size: Throttle Presence Byte 1
@@ -3762,28 +3978,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.bits = function(range, value, packet, parent)
 
   -- Throttle Bit 8: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_8, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_8, range, value)
 
   -- Throttle Bit 9: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_9, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_9, range, value)
 
   -- Throttle Bit 10: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_10, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_10, range, value)
 
   -- Throttle Bit 11: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_11, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_11, range, value)
 
   -- Throttle Bit 12: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_12, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_12, range, value)
 
   -- Throttle Bit 13: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_13, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_13, range, value)
 
   -- Throttle Bit 14: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_14, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_14, range, value)
 
   -- Throttle Bit 15: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_15, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_15, range, value)
 end
 
 -- Dissect: Throttle Presence Byte 1
@@ -3792,7 +4008,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_1, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_1, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.bits(range, value, packet, element)
@@ -3801,7 +4017,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.dissect = 
   return offset + size, value
 end
 
--- Throttle Presence Byte 0
+-- ***********************************************************************
+-- Throttle Presence Byte 0: Byte 0 of the No Throttles Body Fields Presence Map, its most
+-- significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0 = {}
 
 -- Size: Throttle Presence Byte 0
@@ -3854,28 +4073,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.bits = function(range, value, packet, parent)
 
   -- Throttle Bit 0: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_0, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_0, range, value)
 
   -- Throttle Bit 1: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_1, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_1, range, value)
 
   -- Throttle Bit 2: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_2, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_2, range, value)
 
   -- Throttle Bit 3: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_3, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_3, range, value)
 
   -- Throttle Bit 4: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_4, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_4, range, value)
 
   -- Throttle Bit 5: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_5, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_5, range, value)
 
   -- Throttle Bit 6: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_6, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_6, range, value)
 
   -- Throttle Bit 7: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_7, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_bit_7, range, value)
 end
 
 -- Dissect: Throttle Presence Byte 0
@@ -3884,7 +4103,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.dissect = 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_0, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_0, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.bits(range, value, packet, element)
@@ -3893,7 +4112,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.dissect = 
   return offset + size, value
 end
 
--- No Throttles Body Fields Presence Map
+-- ***********************************************************************
+-- No Throttles Body Fields Presence Map: Bitmap of the fields and nested repeating blocks present
+-- in this entry
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_map = {}
 
 -- Size: No Throttles Body Fields Presence Map
@@ -3923,12 +4145,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_map.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles_body_fields_presence_map, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles_body_fields_presence_map, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_map.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_map.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3937,7 +4159,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_m
   end
 end
 
--- Throttles Group
+-- ***********************************************************************
+-- Throttles Group: One entry of the No Throttles repeating block
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group = {}
 
 -- Calculate size of: Throttles Group
@@ -4000,8 +4224,8 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.fields = function(b
 
   -- Implicit Throttles Group Index
   if throttles_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group_index, throttles_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group_index, throttles_group_index)
+    tree.set_generated(iteration)
   end
 
   -- No Throttles Body Fields Presence Map: Struct of 2 fields
@@ -4074,12 +4298,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.dissect = function(buffer, offset, packet, parent, throttles_group_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.fields(buffer, offset, packet, parent, throttles_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4088,7 +4312,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.dissect = function(
   end
 end
 
--- No Throttles Block
+-- ***********************************************************************
+-- No Throttles Block: No Throttles and its entries: the count leads, so the entries can read it at
+-- a fixed distance
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block = {}
 
 -- Calculate size of: No Throttles Block
@@ -4129,12 +4356,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles_block, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4143,7 +4370,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block.dissect = functi
   end
 end
 
--- Throttle Entitlement Response Message
+-- ***********************************************************************
+-- Throttle Entitlement Response Message: Throttle Entitlement Response (26)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_message = {}
 
 -- Calculate size of: Throttle Entitlement Response Message
@@ -4229,12 +4458,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_entitlement_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_entitlement_response_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4243,7 +4472,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_messa
   end
 end
 
--- Throttle Entitlement Request Message
+-- ***********************************************************************
+-- Throttle Entitlement Request Message: Throttle Entitlement Request (25)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_message = {}
 
 -- Calculate size of: Throttle Entitlement Request Message
@@ -4329,12 +4560,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_entitlement_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_entitlement_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4343,7 +4574,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_messag
   end
 end
 
--- Market Segment Presence Byte 1
+-- ***********************************************************************
+-- Market Segment Presence Byte 1: Byte 1 of the No Market Segment Scope Group Presence Map, its
+-- most significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1 = {}
 
 -- Size: Market Segment Presence Byte 1
@@ -4396,28 +4630,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.bits = function(range, value, packet, parent)
 
   -- Market Segment Bit 8: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_8, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_8, range, value)
 
   -- Market Segment Bit 9: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_9, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_9, range, value)
 
   -- Market Segment Bit 10: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_10, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_10, range, value)
 
   -- Market Segment Bit 11: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_11, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_11, range, value)
 
   -- Market Segment Bit 12: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_12, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_12, range, value)
 
   -- Market Segment Bit 13: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_13, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_13, range, value)
 
   -- Market Segment Bit 14: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_14, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_14, range, value)
 
   -- Market Segment Bit 15: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_15, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_15, range, value)
 end
 
 -- Dissect: Market Segment Presence Byte 1
@@ -4426,7 +4660,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.diss
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_1, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_1, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.bits(range, value, packet, element)
@@ -4435,7 +4669,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.diss
   return offset + size, value
 end
 
--- Market Segment Presence Byte 0
+-- ***********************************************************************
+-- Market Segment Presence Byte 0: Byte 0 of the No Market Segment Scope Group Presence Map, its
+-- most significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0 = {}
 
 -- Size: Market Segment Presence Byte 0
@@ -4488,28 +4725,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.bits = function(range, value, packet, parent)
 
   -- Market Segment Bit 0: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_0, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_0, range, value)
 
   -- Market Segment Bit 1: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_1, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_1, range, value)
 
   -- Market Segment Bit 2: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_2, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_2, range, value)
 
   -- Market Segment Bit 3: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_3, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_3, range, value)
 
   -- Market Segment Bit 4: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_4, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_4, range, value)
 
   -- Market Segment Bit 5: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_5, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_5, range, value)
 
   -- Market Segment Bit 6: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_6, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_6, range, value)
 
   -- Market Segment Bit 7: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_7, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_bit_7, range, value)
 end
 
 -- Dissect: Market Segment Presence Byte 0
@@ -4518,7 +4755,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.diss
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_0, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_0, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.bits(range, value, packet, element)
@@ -4527,7 +4764,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.diss
   return offset + size, value
 end
 
--- No Market Segment Scope Group Presence Map
+-- ***********************************************************************
+-- No Market Segment Scope Group Presence Map: Bitmap of the fields and nested repeating blocks
+-- present in this entry
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_presence_map = {}
 
 -- Size: No Market Segment Scope Group Presence Map
@@ -4557,12 +4797,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_presence_map.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segment_scope_group_presence_map, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segment_scope_group_presence_map, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_presence_map.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_presence_map.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4571,7 +4811,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_prese
   end
 end
 
--- Market Segments Group
+-- ***********************************************************************
+-- Market Segments Group: One entry of the No Market Segments repeating block
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group = {}
 
 -- Calculate size of: Market Segments Group
@@ -4602,8 +4844,8 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.fields = func
 
   -- Implicit Market Segments Group Index
   if market_segments_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segments_group_index, market_segments_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segments_group_index, market_segments_group_index)
+    tree.set_generated(iteration)
   end
 
   -- No Market Segment Scope Group Presence Map: Struct of 2 fields
@@ -4628,12 +4870,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.dissect = function(buffer, offset, packet, parent, market_segments_group_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segments_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segments_group, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.fields(buffer, offset, packet, parent, market_segments_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4642,7 +4884,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.dissect = fun
   end
 end
 
--- No Market Segments Block
+-- ***********************************************************************
+-- No Market Segments Block: No Market Segments and its entries: the count leads, so the entries can
+-- read it at a fixed distance
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block = {}
 
 -- Calculate size of: No Market Segments Block
@@ -4683,12 +4928,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segments_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segments_block, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4697,7 +4942,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block.dissect = 
   end
 end
 
--- Entitlement Presence Byte 1
+-- ***********************************************************************
+-- Entitlement Presence Byte 1: Byte 1 of the No Entitlements Body Fields Presence Map, its most
+-- significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1 = {}
 
 -- Size: Entitlement Presence Byte 1
@@ -4750,28 +4998,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.bits = function(range, value, packet, parent)
 
   -- Entitlement Bit 8: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_8, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_8, range, value)
 
   -- Entitlement Bit 9: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_9, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_9, range, value)
 
   -- Entitlement Bit 10: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_10, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_10, range, value)
 
   -- Entitlement Bit 11: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_11, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_11, range, value)
 
   -- Entitlement Bit 12: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_12, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_12, range, value)
 
   -- Entitlement Bit 13: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_13, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_13, range, value)
 
   -- Entitlement Bit 14: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_14, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_14, range, value)
 
   -- Entitlement Bit 15: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_15, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_15, range, value)
 end
 
 -- Dissect: Entitlement Presence Byte 1
@@ -4780,7 +5028,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.dissect
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_1, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_1, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.bits(range, value, packet, element)
@@ -4789,7 +5037,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.dissect
   return offset + size, value
 end
 
--- Entitlement Presence Byte 0
+-- ***********************************************************************
+-- Entitlement Presence Byte 0: Byte 0 of the No Entitlements Body Fields Presence Map, its most
+-- significant bit first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0 = {}
 
 -- Size: Entitlement Presence Byte 0
@@ -4842,28 +5093,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.bits = function(range, value, packet, parent)
 
   -- Entitlement Bit 0: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_0, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_0, range, value)
 
   -- Entitlement Bit 1: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_1, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_1, range, value)
 
   -- Entitlement Bit 2: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_2, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_2, range, value)
 
   -- Entitlement Bit 3: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_3, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_3, range, value)
 
   -- Entitlement Bit 4: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_4, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_4, range, value)
 
   -- Entitlement Bit 5: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_5, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_5, range, value)
 
   -- Entitlement Bit 6: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_6, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_6, range, value)
 
   -- Entitlement Bit 7: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_7, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_bit_7, range, value)
 end
 
 -- Dissect: Entitlement Presence Byte 0
@@ -4872,7 +5123,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.dissect
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_0, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_0, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.bits(range, value, packet, element)
@@ -4881,7 +5132,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.dissect
   return offset + size, value
 end
 
--- No Entitlements Body Fields Presence Map
+-- ***********************************************************************
+-- No Entitlements Body Fields Presence Map: Bitmap of the fields and nested repeating blocks
+-- present in this entry
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presence_map = {}
 
 -- Size: No Entitlements Body Fields Presence Map
@@ -4911,12 +5165,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presence_map.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements_body_fields_presence_map, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements_body_fields_presence_map, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presence_map.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presence_map.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4925,7 +5179,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presenc
   end
 end
 
--- Entitlements Group
+-- ***********************************************************************
+-- Entitlements Group: One entry of the No Entitlements repeating block
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group = {}
 
 -- Calculate size of: Entitlements Group
@@ -4980,8 +5236,8 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.fields = functio
 
   -- Implicit Entitlements Group Index
   if entitlements_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlements_group_index, entitlements_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlements_group_index, entitlements_group_index)
+    tree.set_generated(iteration)
   end
 
   -- No Entitlements Body Fields Presence Map: Struct of 2 fields
@@ -5042,12 +5298,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.dissect = function(buffer, offset, packet, parent, entitlements_group_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlements_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlements_group, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.fields(buffer, offset, packet, parent, entitlements_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5056,7 +5312,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.dissect = functi
   end
 end
 
--- No Entitlements Block
+-- ***********************************************************************
+-- No Entitlements Block: No Entitlements and its entries: the count leads, so the entries can read
+-- it at a fixed distance
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block = {}
 
 -- Calculate size of: No Entitlements Block
@@ -5097,12 +5356,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements_block, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5111,7 +5370,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block.dissect = fun
   end
 end
 
--- Party Entitlement Report Message
+-- ***********************************************************************
+-- Party Entitlement Report Message: Party Entitlement Report (28)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message = {}
 
 -- Calculate size of: Party Entitlement Report Message
@@ -5277,12 +5538,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.party_entitlement_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.party_entitlement_report_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5291,7 +5552,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message.di
   end
 end
 
--- Party Entitlement Request Message
+-- ***********************************************************************
+-- Party Entitlement Request Message: Party Entitlement Request (27)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message = {}
 
 -- Calculate size of: Party Entitlement Request Message
@@ -5337,12 +5600,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.party_entitlement_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.party_entitlement_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5351,7 +5614,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message.d
   end
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Textual description of the transaction that is being communicated
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason = {}
 
 -- Calculate size of: Reason
@@ -5388,12 +5653,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5402,7 +5667,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason.dissect = function(buffer, o
   end
 end
 
--- Business Message Reject Message
+-- ***********************************************************************
+-- Business Message Reject Message: Business Message Reject (9)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message = {}
 
 -- Calculate size of: Business Message Reject Message
@@ -5548,12 +5815,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_message_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_message_reject_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5562,7 +5829,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message.dis
   end
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free Text
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text = {}
 
 -- Calculate size of: Text
@@ -5599,12 +5868,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5613,7 +5882,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text.dissect = function(buffer, off
   end
 end
 
--- Execution Report Message
+-- ***********************************************************************
+-- Execution Report Message: Execution Report (10)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message = {}
 
 -- Calculate size of: Execution Report Message
@@ -6359,12 +6630,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.execution_report_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6373,7 +6644,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message.dissect = 
   end
 end
 
--- Cancel Order Message
+-- ***********************************************************************
+-- Cancel Order Message: Cancel Order (13)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message = {}
 
 -- Calculate size of: Cancel Order Message
@@ -6619,12 +6892,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cancel_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cancel_order_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6633,7 +6906,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message.dissect = func
   end
 end
 
--- New Order Single Message
+-- ***********************************************************************
+-- New Order Single Message: New Order - Single (11)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message = {}
 
 -- Calculate size of: New Order Single Message
@@ -7039,12 +7314,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_order_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_order_single_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7053,7 +7328,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message.dissect = 
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sequence Reset (4)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message = {}
 
 -- Calculate size of: Sequence Reset Message
@@ -7119,12 +7396,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.sequence_reset_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7133,7 +7410,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message.dissect = fu
   end
 end
 
--- Reject Message
+-- ***********************************************************************
+-- Reject Message: Reject (3)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message = {}
 
 -- Calculate size of: Reject Message
@@ -7279,12 +7558,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reject_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7293,7 +7572,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message.dissect = function(b
   end
 end
 
--- Resend Request Message
+-- ***********************************************************************
+-- Resend Request Message: Resend Request (2)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message = {}
 
 -- Calculate size of: Resend Request Message
@@ -7359,12 +7640,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.resend_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.resend_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7373,7 +7654,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message.dissect = fu
   end
 end
 
--- Test Request Message
+-- ***********************************************************************
+-- Test Request Message: Test Request (1)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message = {}
 
 -- Calculate size of: Test Request Message
@@ -7419,12 +7702,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7433,7 +7716,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message.dissect = func
   end
 end
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: Heartbeat (0)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message = {}
 
 -- Calculate size of: Heartbeat Message
@@ -7479,12 +7764,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.heartbeat_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7493,7 +7778,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message.dissect = functio
   end
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Textual reason for the logout.
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text = {}
 
 -- Calculate size of: Logout Text
@@ -7530,12 +7817,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7544,7 +7831,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text.dissect = function(buff
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Logout (6)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message = {}
 
 -- Calculate size of: Logout Message
@@ -7610,12 +7899,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7624,7 +7913,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message.dissect = function(b
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Logon (5)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message = {}
 
 -- Calculate size of: Logon Message
@@ -7770,12 +8061,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logon_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7784,7 +8075,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message.dissect = function(bu
   end
 end
 
--- Lookup Response Message
+-- ***********************************************************************
+-- Lookup Response Message: Lookup Response (8)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message = {}
 
 -- Calculate size of: Lookup Response Message
@@ -7950,12 +8243,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_response_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7964,7 +8257,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message.dissect = f
   end
 end
 
--- Lookup Request Message
+-- ***********************************************************************
+-- Lookup Request Message: Lookup Request (7)
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message = {}
 
 -- Calculate size of: Lookup Request Message
@@ -8030,12 +8325,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_request_message, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8044,7 +8339,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Body of the message, the one the Message Type names
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.payload = {}
 
 -- Dispatch: Payload
@@ -8078,7 +8375,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.payload.dissect = function(buffer, 
   return offset
 end
 
--- Body Field Presence Byte 5
+-- ***********************************************************************
+-- Body Field Presence Byte 5: Byte 5 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5 = {}
 
 -- Size: Body Field Presence Byte 5
@@ -8131,28 +8431,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 40: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_40, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_40, range, value)
 
   -- Body Field Bit 41: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_41, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_41, range, value)
 
   -- Body Field Bit 42: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_42, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_42, range, value)
 
   -- Body Field Bit 43: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_43, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_43, range, value)
 
   -- Body Field Bit 44: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_44, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_44, range, value)
 
   -- Body Field Bit 45: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_45, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_45, range, value)
 
   -- Body Field Bit 46: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_46, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_46, range, value)
 
   -- Body Field Bit 47: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_47, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_47, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 5
@@ -8161,7 +8461,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_5, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_5, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.bits(range, value, packet, element)
@@ -8170,7 +8470,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.dissect 
   return offset + size, value
 end
 
--- Body Field Presence Byte 4
+-- ***********************************************************************
+-- Body Field Presence Byte 4: Byte 4 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4 = {}
 
 -- Size: Body Field Presence Byte 4
@@ -8223,28 +8526,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 32: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_32, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_32, range, value)
 
   -- Body Field Bit 33: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_33, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_33, range, value)
 
   -- Body Field Bit 34: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_34, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_34, range, value)
 
   -- Body Field Bit 35: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_35, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_35, range, value)
 
   -- Body Field Bit 36: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_36, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_36, range, value)
 
   -- Body Field Bit 37: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_37, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_37, range, value)
 
   -- Body Field Bit 38: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_38, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_38, range, value)
 
   -- Body Field Bit 39: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_39, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_39, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 4
@@ -8253,7 +8556,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_4, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_4, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.bits(range, value, packet, element)
@@ -8262,7 +8565,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.dissect 
   return offset + size, value
 end
 
--- Body Field Presence Byte 3
+-- ***********************************************************************
+-- Body Field Presence Byte 3: Byte 3 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3 = {}
 
 -- Size: Body Field Presence Byte 3
@@ -8315,28 +8621,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 24: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_24, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_24, range, value)
 
   -- Body Field Bit 25: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_25, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_25, range, value)
 
   -- Body Field Bit 26: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_26, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_26, range, value)
 
   -- Body Field Bit 27: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_27, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_27, range, value)
 
   -- Body Field Bit 28: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_28, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_28, range, value)
 
   -- Body Field Bit 29: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_29, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_29, range, value)
 
   -- Body Field Bit 30: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_30, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_30, range, value)
 
   -- Body Field Bit 31: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_31, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_31, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 3
@@ -8345,7 +8651,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_3, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_3, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.bits(range, value, packet, element)
@@ -8354,7 +8660,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.dissect 
   return offset + size, value
 end
 
--- Body Field Presence Byte 2
+-- ***********************************************************************
+-- Body Field Presence Byte 2: Byte 2 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2 = {}
 
 -- Size: Body Field Presence Byte 2
@@ -8407,28 +8716,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 16: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_16, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_16, range, value)
 
   -- Body Field Bit 17: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_17, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_17, range, value)
 
   -- Body Field Bit 18: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_18, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_18, range, value)
 
   -- Body Field Bit 19: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_19, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_19, range, value)
 
   -- Body Field Bit 20: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_20, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_20, range, value)
 
   -- Body Field Bit 21: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_21, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_21, range, value)
 
   -- Body Field Bit 22: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_22, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_22, range, value)
 
   -- Body Field Bit 23: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_23, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_23, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 2
@@ -8437,7 +8746,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_2, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_2, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.bits(range, value, packet, element)
@@ -8446,7 +8755,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.dissect 
   return offset + size, value
 end
 
--- Body Field Presence Byte 1
+-- ***********************************************************************
+-- Body Field Presence Byte 1: Byte 1 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1 = {}
 
 -- Size: Body Field Presence Byte 1
@@ -8499,28 +8811,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 8: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_8, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_8, range, value)
 
   -- Body Field Bit 9: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_9, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_9, range, value)
 
   -- Body Field Bit 10: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_10, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_10, range, value)
 
   -- Body Field Bit 11: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_11, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_11, range, value)
 
   -- Body Field Bit 12: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_12, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_12, range, value)
 
   -- Body Field Bit 13: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_13, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_13, range, value)
 
   -- Body Field Bit 14: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_14, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_14, range, value)
 
   -- Body Field Bit 15: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_15, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_15, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 1
@@ -8529,7 +8841,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_1, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_1, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.bits(range, value, packet, element)
@@ -8538,7 +8850,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.dissect 
   return offset + size, value
 end
 
--- Body Field Presence Byte 0
+-- ***********************************************************************
+-- Body Field Presence Byte 0: Byte 0 of the Body Fields Presence Map, its most significant bit
+-- first
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0 = {}
 
 -- Size: Body Field Presence Byte 0
@@ -8591,28 +8906,28 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.bits = function(range, value, packet, parent)
 
   -- Body Field Bit 0: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_0, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_0, range, value)
 
   -- Body Field Bit 1: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_1, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_1, range, value)
 
   -- Body Field Bit 2: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_2, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_2, range, value)
 
   -- Body Field Bit 3: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_3, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_3, range, value)
 
   -- Body Field Bit 4: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_4, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_4, range, value)
 
   -- Body Field Bit 5: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_5, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_5, range, value)
 
   -- Body Field Bit 6: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_6, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_6, range, value)
 
   -- Body Field Bit 7: 1 Bit
-  parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_7, range, value)
+  tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_bit_7, range, value)
 end
 
 -- Dissect: Body Field Presence Byte 0
@@ -8621,7 +8936,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.dissect 
   local range = buffer(offset, size)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.display(range, value, packet, parent)
-  local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_0, range, display)
+  local element = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_0, range, display)
 
   if show.structs then
     hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.bits(range, value, packet, element)
@@ -8630,7 +8945,10 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.dissect 
   return offset + size, value
 end
 
--- Body Fields Presence Map
+-- ***********************************************************************
+-- Body Fields Presence Map: Bitmap of the fields and repeating blocks present in the body of the
+-- message
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map = {}
 
 -- Size: Body Fields Presence Map
@@ -8680,12 +8998,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_fields_presence_map, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_fields_presence_map, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8694,7 +9012,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map.dissect = 
   end
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Header of every message, all of whose fields are mandatory
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header = {}
 
 -- Size: Message Header
@@ -8748,12 +9068,12 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_header, buffer(offset, 0))
     local index = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8762,7 +9082,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header.dissect = function(b
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: One binary message: header, body and trailer
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message = {}
 
 -- Display: Message
@@ -8798,16 +9120,16 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8844,7 +9166,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: HKEX CCCG Binary Trading Protocol messages carried by a Tcp segment
+
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.packet = {}
 
 -- Verify required size of Tcp packet
@@ -8903,7 +9227,7 @@ function omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.dissector(buffer, pack
   packet.cols.protocol = omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4, buffer(), omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4, buffer(), omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.description, "("..buffer:len().." Bytes)")
   return hkex_chinaconnect_orderentry_cccgbinary_v1_4.packet.dissect(buffer, packet, protocol)
 end
 

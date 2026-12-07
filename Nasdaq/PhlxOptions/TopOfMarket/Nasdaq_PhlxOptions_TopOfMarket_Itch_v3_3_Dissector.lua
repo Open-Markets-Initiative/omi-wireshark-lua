@@ -153,6 +153,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -202,7 +216,10 @@ end
 -- Nasdaq PhlxOptions TopOfMarket Itch 3.3 Fields
 -----------------------------------------------------------------------
 
--- Ask Price 2
+-- ***********************************************************************
+-- Ask Price 2: Best ask price. NOTE: When converted to a decimal format, the price is in fixed
+-- point format with 3 whole number places followed by 2 decimal digits.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2 = {}
 
 -- Size: Ask Price 2
@@ -229,12 +246,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_price_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price 4
+-- ***********************************************************************
+-- Ask Price 4: Best ask price.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4 = {}
 
 -- Size: Ask Price 4
@@ -261,12 +280,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_price_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_price_4, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 2
+-- ***********************************************************************
+-- Ask Size 2: Aggregated number of contracts on the ask side being displayed in the options market
+-- at the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2 = {}
 
 -- Size: Ask Size 2
@@ -287,12 +309,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size 4
+-- ***********************************************************************
+-- Ask Size 4: Aggregated number of contracts on the ask side being displayed in the options market
+-- at the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4 = {}
 
 -- Size: Ask Size 4
@@ -313,12 +338,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price 2
+-- ***********************************************************************
+-- Bid Price 2: Best bid price. NOTE: When converted to a decimal format, the price is in fixed
+-- point format with 3 whole number places followed by 2 decimal digits.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2 = {}
 
 -- Size: Bid Price 2
@@ -345,12 +373,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_price_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price 4
+-- ***********************************************************************
+-- Bid Price 4: Best bid price.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4 = {}
 
 -- Size: Bid Price 4
@@ -377,12 +407,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_price_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_price_4, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 2
+-- ***********************************************************************
+-- Bid Size 2: Aggregated number of contracts on the bid side being displayed in the options market
+-- at the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2 = {}
 
 -- Size: Bid Size 2
@@ -403,12 +436,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size 4
+-- ***********************************************************************
+-- Bid Size 4: Aggregated number of contracts on the bid side being displayed in the options market
+-- at the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4 = {}
 
 -- Size: Bid Size 4
@@ -429,12 +465,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: Indicates the internal control number (cross id) associated with the given option trade
+-- transaction.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id = {}
 
 -- Size: Cross Id
@@ -455,12 +494,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.dissect = function(buffer, off
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.cross_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the option in the options market.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -486,12 +527,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.dissect = functio
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Refer to System Event Codes below
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code = {}
 
 -- Size: Event Code
@@ -523,12 +566,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Day
+-- ***********************************************************************
+-- Expiration Day: Day of the Month of expiration (1-31)
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day = {}
 
 -- Size: Expiration Day
@@ -549,12 +594,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.dissect = function(buffe
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_day, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month of the option (1-12)
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month = {}
 
 -- Size: Expiration Month
@@ -575,12 +622,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.dissect = function(buf
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Last two digits of the year of the option expiration
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year = {}
 
 -- Size: Expiration Year
@@ -601,12 +650,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.dissect = function(buff
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count = {}
 
 -- Size: Message Count
@@ -627,12 +678,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.dissect = function(buffer
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length = {}
 
 -- Size: Message Length
@@ -653,12 +706,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.dissect = function(buffe
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type = {}
 
 -- Size: Message Type
@@ -695,12 +750,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.dissect = function(buffer,
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv
+-- ***********************************************************************
+-- Mpv: Minimum Price Variation for this option
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv = {}
 
 -- Size: Mpv
@@ -727,12 +784,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.dissect = function(buffer, offset, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.mpv, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The sub-second portion of the time, in nanoseconds (0-999999999). The second portion
+-- of the time is obtained from the most recent timestamp message.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -753,12 +813,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Open State
+-- ***********************************************************************
+-- Open State: Reflects the current eligibility for auto execution of the options security in the
+-- options market.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state = {}
 
 -- Size: Open State
@@ -784,12 +847,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.dissect = function(buffer, o
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.open_state, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.open_state, range, value, display)
 
   return offset + length, value
 end
 
--- Option Closing Type
+-- ***********************************************************************
+-- Option Closing Type: Denotes which System Event is used to determine when trading ceases in this
+-- symbol.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type = {}
 
 -- Size: Option Closing Type
@@ -816,12 +882,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.dissect = function(
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_closing_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_closing_type, range, value, display)
 
   return offset + length, value
 end
 
--- Option Id
+-- ***********************************************************************
+-- Option Id: Option ID for this option, assigned daily, valid for trading day.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id = {}
 
 -- Size: Option Id
@@ -842,12 +910,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.dissect = function(buffer, of
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_id, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Option Type value
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type = {}
 
 -- Size: Option Type
@@ -873,12 +943,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_type, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Cross Id
+-- ***********************************************************************
+-- Original Cross Id: Indicates the internal control number (cross id) associated with the given
+-- trade transaction in the options market system.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id = {}
 
 -- Size: Original Cross Id
@@ -899,12 +972,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.dissect = function(bu
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_cross_id, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Price
+-- ***********************************************************************
+-- Original Price: Reported Premium Price of an option contract in the original trade report message
+-- on this feed.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price = {}
 
 -- Size: Original Price
@@ -931,12 +1007,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.dissect = function(buffe
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Volume
+-- ***********************************************************************
+-- Original Volume: Reported number of contracts in the original trade report message on this feed.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume = {}
 
 -- Size: Original Volume
@@ -957,12 +1035,16 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.dissect = function(buff
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_volume, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Price 2
+-- ***********************************************************************
+-- Price 2: Best bid or ask price, the side determined by the Message Type. NOTE: When converted to
+-- a decimal format, the price is in fixed point format with 3 whole number places followed by 2
+-- decimal digits.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2 = {}
 
 -- Size: Price 2
@@ -989,12 +1071,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.dissect = function(buffer, offs
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.price_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.price_2, range, value, display)
 
   return offset + length, value
 end
 
--- Price 4
+-- ***********************************************************************
+-- Price 4: Best bid or ask price, the side determined by the Message Type.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4 = {}
 
 -- Size: Price 4
@@ -1021,12 +1105,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.dissect = function(buffer, offs
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.price_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.price_4, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Condition
+-- ***********************************************************************
+-- Quote Condition: Quote Condition value
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition = {}
 
 -- Size: Quote Condition
@@ -1063,12 +1149,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.dissect = function(buff
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.quote_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Number of seconds since midnight (U.S. Eastern Time).
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.second = {}
 
 -- Size: Second
@@ -1083,8 +1171,8 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.second.current = nil
 -- Generated: Second
 nasdaq_phlxoptions_topofmarket_itch_v3_3.second.generated = function(value, range, packet, parent)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.display(value)
-  local second = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.second, range, value, display)
-  second:set_generated()
+  local second = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.second, range, value, display)
+  tree.set_generated(second)
 end
 
 -- Display: Second
@@ -1099,12 +1187,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.second.dissect = function(buffer, offse
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.second, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Denotes the option symbol (security symbol)
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1122,12 +1212,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.security_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1148,12 +1240,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.dissect = function(buff
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.session = {}
 
 -- Size: Session
@@ -1187,12 +1281,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.session.dissect = function(buffer, offs
 
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Size 2
+-- ***********************************************************************
+-- Size 2: Aggregated number of contracts on the bid or ask side being displayed in the options
+-- market at the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2 = {}
 
 -- Size: Size 2
@@ -1213,12 +1310,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.dissect = function(buffer, offse
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_2, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_2, range, value, display)
 
   return offset + length, value
 end
 
--- Size 4
+-- ***********************************************************************
+-- Size 4: Aggregated number of contracts on the bid side being displayed in the options market at
+-- the current time.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4 = {}
 
 -- Size: Size 4
@@ -1239,12 +1339,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.dissect = function(buffer, offse
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_4, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_4, range, value, display)
 
   return offset + length, value
 end
 
--- Source
+-- ***********************************************************************
+-- Source: Identifies the source of the option, valid for the trading day.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.source = {}
 
 -- Size: Source
@@ -1265,12 +1367,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.source.dissect = function(buffer, offse
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.source.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.source, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.source, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price = {}
 
 -- Size: Strike Price
@@ -1297,12 +1401,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.dissect = function(buffer,
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.strike_price, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Version
+-- ***********************************************************************
+-- Sub Version: Sub-version of this interface. Currently set to 0.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version = {}
 
 -- Size: Sub Version
@@ -1323,12 +1429,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.dissect = function(buffer, 
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sub_version, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sub_version, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable
+-- ***********************************************************************
+-- Tradable: Denotes whether or not this option is tradable at the exchange:
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable = {}
 
 -- Size: Tradable
@@ -1354,12 +1462,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.dissect = function(buffer, off
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.tradable, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.tradable, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: To obtain a list of Trade Conditions, refer to the NOTE below.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1380,12 +1490,15 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.dissect = function(buff
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
+-- Exchange System.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -1403,12 +1516,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.underlying_symbol.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version of this interface. Currently set to 3.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.version = {}
 
 -- Size: Version
@@ -1429,12 +1544,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.version.dissect = function(buffer, offs
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.version.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.version, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Reflects the number of contracts traded for an option in one trade.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.volume = {}
 
 -- Size: Volume
@@ -1455,12 +1572,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.dissect = function(buffer, offse
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.volume, range, value, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp = {}
 
 -- Translate: Timestamp
@@ -1504,12 +1623,12 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp.composite = function(buffer, 
   local nanoseconds = range:uint()
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp.translate(nanoseconds, stored_second)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.timestamp, range, value, display)
 
   nasdaq_phlxoptions_topofmarket_itch_v3_3.second.generated(stored_second, range, packet, parent)
 
   display = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.display(nanoseconds)
-  parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -1532,7 +1651,10 @@ end
 -- Dissect Nasdaq PhlxOptions TopOfMarket Itch 3.3
 -----------------------------------------------------------------------
 
--- Broken Trade Report Message
+-- ***********************************************************************
+-- Broken Trade Report Message: The following message is used in the event that an options trade
+-- transaction is broken on the same business day that it is reported.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.broken_trade_report_message = {}
 
 -- Size: Broken Trade Report Message
@@ -1574,12 +1696,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.broken_trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.broken_trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.broken_trade_report_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.broken_trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.broken_trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1588,7 +1710,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.broken_trade_report_message.dissect = f
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: The Trade Report message will be used to relay execution system
+-- transactions that are reported during the current business day. The options system only reports
+-- one-side of a trade execution on the feed and other data feed products.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -1634,12 +1760,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trade_report_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1648,7 +1774,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_report_message.dissect = function
   end
 end
 
--- Long Best Bid Update Message
+-- ***********************************************************************
+-- Long Best Bid Update Message: This message is the same as the Best Bid OR Ask Update Message –
+-- Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
+-- implied decimal places.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_update_message = {}
 
 -- Size: Long Best Bid Update Message
@@ -1690,12 +1820,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_bid_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_bid_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1704,7 +1834,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_update_message.dissect = 
   end
 end
 
--- Long Best Ask Update Message
+-- ***********************************************************************
+-- Long Best Ask Update Message: This message is the same as the Best Bid OR Ask Update Message –
+-- Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
+-- implied decimal places.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_ask_update_message = {}
 
 -- Size: Long Best Ask Update Message
@@ -1746,12 +1880,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_ask_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1760,7 +1894,12 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_ask_update_message.dissect = 
   end
 end
 
--- Short Best Bid Update Message
+-- ***********************************************************************
+-- Short Best Bid Update Message: The options system will continuously calculate its best bid and
+-- offer position for active options contracts on the options market during the trading day.
+-- Whenever the best bid or ask position changes on one side but not the other side, the options
+-- system will send its best bid or ask update via this feed for the affected security.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_update_message = {}
 
 -- Size: Short Best Bid Update Message
@@ -1802,12 +1941,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_bid_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_bid_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1816,7 +1955,12 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_update_message.dissect =
   end
 end
 
--- Short Best Ask Update Message
+-- ***********************************************************************
+-- Short Best Ask Update Message: The options system will continuously calculate its best bid and
+-- offer position for active options contracts on the options market during the trading day.
+-- Whenever the best bid or ask position changes on one side but not the other side, the options
+-- system will send its best bid or ask update via this feed for the affected security.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_ask_update_message = {}
 
 -- Size: Short Best Ask Update Message
@@ -1858,12 +2002,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_ask_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1872,7 +2016,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_ask_update_message.dissect =
   end
 end
 
--- Long Best Bid And Ask Update Message
+-- ***********************************************************************
+-- Long Best Bid And Ask Update Message: This message is the same as the Best Bid AND Ask Update
+-- Message – Short Form described above except that Prices and Sizes are 4 byte Integers, the prices
+-- having 4 implied decimal places.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_and_ask_update_message = {}
 
 -- Size: Long Best Bid And Ask Update Message
@@ -1922,12 +2070,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_and_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_bid_and_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.long_best_bid_and_ask_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_and_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_and_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1936,7 +2084,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.long_best_bid_and_ask_update_message.di
   end
 end
 
--- Short Best Bid And Ask Update Message
+-- ***********************************************************************
+-- Short Best Bid And Ask Update Message: Whenever the best bid and ask position changes on both
+-- sides, the options system will send its best bid and ask update via the data feed for the
+-- affected security.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_and_ask_update_message = {}
 
 -- Size: Short Best Bid And Ask Update Message
@@ -1986,12 +2138,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_and_ask_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_bid_and_ask_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.short_best_bid_and_ask_update_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_and_ask_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_and_ask_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2000,7 +2152,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.short_best_bid_and_ask_update_message.d
   end
 end
 
--- Security Open Closed Message
+-- ***********************************************************************
+-- Security Open Closed Message: The options system uses this administrative message to indicate
+-- when an option has completed the opening process and is now available for auto execution or when
+-- the option has closed and is no longer available for auto execution.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.security_open_closed_message = {}
 
 -- Size: Security Open Closed Message
@@ -2034,12 +2190,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.security_open_closed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.security_open_closed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.security_open_closed_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.security_open_closed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.security_open_closed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2048,7 +2204,10 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.security_open_closed_message.dissect = 
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: The options system uses this administrative message to indicate the
+-- current trading status of an index or equity option within the options market.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -2082,12 +2241,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trading_action_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2096,7 +2255,10 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.trading_action_message.dissect = functi
   end
 end
 
--- Options Directory Message
+-- ***********************************************************************
+-- Options Directory Message: At the start of each trading day, the options system disseminates
+-- directory messages for all symbols eligible for the auction process in the options system.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.options_directory_message = {}
 
 -- Size: Options Directory Message
@@ -2170,12 +2332,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.options_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.options_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.options_directory_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.options_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.options_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2184,7 +2346,10 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.options_directory_message.dissect = fun
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: The system event message type is used to signal a market or data feed
+-- handler event.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.system_event_message = {}
 
 -- Size: System Event Message
@@ -2222,12 +2387,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2236,7 +2401,10 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.system_event_message.dissect = function
   end
 end
 
--- Timestamp Message
+-- ***********************************************************************
+-- Timestamp Message: The system event message type is used to signal a market or data feed handler
+-- event.
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp_message = {}
 
 -- Size: Timestamp Message
@@ -2269,12 +2437,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.timestamp_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.timestamp_message, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2283,7 +2451,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.timestamp_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.payload = {}
 
 -- Dispatch: Payload
@@ -2313,7 +2483,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_header = {}
 
 -- Size: Message Header
@@ -2343,12 +2515,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2357,7 +2529,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_header.dissect = function(buffe
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message = {}
 
 -- Read runtime size of: Message
@@ -2381,14 +2555,14 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_sequence_number, UInt64.new(nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_sequence_number, UInt64.new(nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2410,11 +2584,11 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message, buffer(offset, 0))
     local current = nasdaq_phlxoptions_topofmarket_itch_v3_3.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2599,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message.dissect = function(buffer, offs
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.end_of_session = {}
 
 -- Display: End Of Session
@@ -2442,7 +2618,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.end_of_session.dissect = function(buffe
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.heartbeat = {}
 
 -- Display: Heartbeat
@@ -2459,7 +2637,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.messages = {}
 
 -- Dispatch: Messages
@@ -2489,7 +2669,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.messages.dissect = function(buffer, off
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_header = {}
 
 -- Size: Packet Header
@@ -2526,12 +2708,12 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2540,7 +2722,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.packet_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_phlxoptions_topofmarket_itch_v3_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -2590,7 +2774,7 @@ function omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.dissector(buffer, packet, 
   packet.cols.protocol = omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3, buffer(), omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_phlxoptions_topofmarket_itch_v3_3, buffer(), omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.description, "("..buffer:len().." Bytes)")
   return nasdaq_phlxoptions_topofmarket_itch_v3_3.packet.dissect(buffer, packet, protocol)
 end
 

@@ -325,6 +325,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -411,7 +425,9 @@ end
 -- Databento MarketData Normalized Dbn 3 Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: The event action
+
 databento_marketdata_normalized_dbn_v3.action = {}
 
 -- Size: Action
@@ -442,12 +458,15 @@ databento_marketdata_normalized_dbn_v3.action.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.action.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.action, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Activation
+-- ***********************************************************************
+-- Activation: The time of instrument activation expressed as the number of nanoseconds since the
+-- UNIX epoch
+
 databento_marketdata_normalized_dbn_v3.activation = {}
 
 -- Size: Activation
@@ -468,19 +487,21 @@ databento_marketdata_normalized_dbn_v3.activation.dissect = function(buffer, off
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Activation: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Appl Id
+-- ***********************************************************************
+-- Appl Id: The appl id
+
 databento_marketdata_normalized_dbn_v3.appl_id = {}
 
 -- Size: Appl Id
@@ -501,12 +522,14 @@ databento_marketdata_normalized_dbn_v3.appl_id.dissect = function(buffer, offset
   local value = databento_marketdata_normalized_dbn_v3.appl_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.appl_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.appl_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.appl_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Ct
+-- ***********************************************************************
+-- Ask Ct: The number of ask orders
+
 databento_marketdata_normalized_dbn_v3.ask_ct = {}
 
 -- Size: Ask Ct
@@ -527,12 +550,14 @@ databento_marketdata_normalized_dbn_v3.ask_ct.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.ask_ct.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.ask_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ask_ct, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ask_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Pb
+-- ***********************************************************************
+-- Ask Pb: The publisher ID indicating the venue containing the best ask
+
 databento_marketdata_normalized_dbn_v3.ask_pb = {}
 
 -- Size: Ask Pb
@@ -553,12 +578,14 @@ databento_marketdata_normalized_dbn_v3.ask_pb.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.ask_pb.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.ask_pb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ask_pb, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ask_pb, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Px
+-- ***********************************************************************
+-- Ask Px: The ask price
+
 databento_marketdata_normalized_dbn_v3.ask_px = {}
 
 -- Size: Ask Px
@@ -595,12 +622,14 @@ databento_marketdata_normalized_dbn_v3.ask_px.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.ask_px.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.ask_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ask_px, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ask_px, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Sz
+-- ***********************************************************************
+-- Ask Sz: The ask size
+
 databento_marketdata_normalized_dbn_v3.ask_sz = {}
 
 -- Size: Ask Sz
@@ -621,12 +650,14 @@ databento_marketdata_normalized_dbn_v3.ask_sz.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.ask_sz.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.ask_sz.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ask_sz, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ask_sz, range, value, display)
 
   return offset + length, value
 end
 
--- Asset
+-- ***********************************************************************
+-- Asset: The asset
+
 databento_marketdata_normalized_dbn_v3.asset = {}
 
 -- Size: Asset
@@ -660,12 +691,14 @@ databento_marketdata_normalized_dbn_v3.asset.dissect = function(buffer, offset, 
 
   local display = databento_marketdata_normalized_dbn_v3.asset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.asset, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.asset, range, value, display)
 
   return offset + length, value
 end
 
--- Auct Interest Clr Price
+-- ***********************************************************************
+-- Auct Interest Clr Price: The hypothetical auction-clearing price for cross orders only
+
 databento_marketdata_normalized_dbn_v3.auct_interest_clr_price = {}
 
 -- Size: Auct Interest Clr Price
@@ -702,12 +735,14 @@ databento_marketdata_normalized_dbn_v3.auct_interest_clr_price.dissect = functio
   local value = databento_marketdata_normalized_dbn_v3.auct_interest_clr_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.auct_interest_clr_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.auct_interest_clr_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.auct_interest_clr_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Status
+-- ***********************************************************************
+-- Auction Status: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.auction_status = {}
 
 -- Size: Auction Status
@@ -728,12 +763,14 @@ databento_marketdata_normalized_dbn_v3.auction_status.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.auction_status.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.auction_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.auction_status, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.auction_status, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Time
+-- ***********************************************************************
+-- Auction Time: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.auction_time = {}
 
 -- Size: Auction Time
@@ -754,19 +791,21 @@ databento_marketdata_normalized_dbn_v3.auction_time.dissect = function(buffer, o
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Auction Time: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: Venue-specific character code indicating the auction type; ~ when unused
+
 databento_marketdata_normalized_dbn_v3.auction_type = {}
 
 -- Size: Auction Type
@@ -787,12 +826,14 @@ databento_marketdata_normalized_dbn_v3.auction_type.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.auction_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.auction_type, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Ct
+-- ***********************************************************************
+-- Bid Ct: The number of bid orders
+
 databento_marketdata_normalized_dbn_v3.bid_ct = {}
 
 -- Size: Bid Ct
@@ -813,12 +854,14 @@ databento_marketdata_normalized_dbn_v3.bid_ct.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.bid_ct.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.bid_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bid_ct, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bid_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Pb
+-- ***********************************************************************
+-- Bid Pb: The publisher ID indicating the venue containing the best bid
+
 databento_marketdata_normalized_dbn_v3.bid_pb = {}
 
 -- Size: Bid Pb
@@ -839,12 +882,14 @@ databento_marketdata_normalized_dbn_v3.bid_pb.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.bid_pb.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.bid_pb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bid_pb, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bid_pb, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px
+-- ***********************************************************************
+-- Bid Px: The bid price
+
 databento_marketdata_normalized_dbn_v3.bid_px = {}
 
 -- Size: Bid Px
@@ -881,12 +926,14 @@ databento_marketdata_normalized_dbn_v3.bid_px.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.bid_px.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.bid_px.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bid_px, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Sz
+-- ***********************************************************************
+-- Bid Sz: The bid size
+
 databento_marketdata_normalized_dbn_v3.bid_sz = {}
 
 -- Size: Bid Sz
@@ -907,12 +954,14 @@ databento_marketdata_normalized_dbn_v3.bid_sz.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.bid_sz.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.bid_sz.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bid_sz, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bid_sz, range, value, display)
 
   return offset + length, value
 end
 
--- Cfi
+-- ***********************************************************************
+-- Cfi: The cfi
+
 databento_marketdata_normalized_dbn_v3.cfi = {}
 
 -- Size: Cfi
@@ -946,12 +995,14 @@ databento_marketdata_normalized_dbn_v3.cfi.dissect = function(buffer, offset, pa
 
   local display = databento_marketdata_normalized_dbn_v3.cfi.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.cfi, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.cfi, range, value, display)
 
   return offset + length, value
 end
 
--- Channel
+-- ***********************************************************************
+-- Channel: The channel ID assigned by Databento as an incrementing integer starting at zero
+
 databento_marketdata_normalized_dbn_v3.channel = {}
 
 -- Size: Channel
@@ -972,12 +1023,14 @@ databento_marketdata_normalized_dbn_v3.channel.dissect = function(buffer, offset
   local value = databento_marketdata_normalized_dbn_v3.channel.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.channel.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.channel, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.channel, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: The channel ID assigned by Databento as an incrementing integer starting at zero
+
 databento_marketdata_normalized_dbn_v3.channel_id = {}
 
 -- Size: Channel Id
@@ -998,12 +1051,14 @@ databento_marketdata_normalized_dbn_v3.channel_id.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.channel_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.channel_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Close
+-- ***********************************************************************
+-- Close: The close price for the bar
+
 databento_marketdata_normalized_dbn_v3.close = {}
 
 -- Size: Close
@@ -1040,12 +1095,14 @@ databento_marketdata_normalized_dbn_v3.close.dissect = function(buffer, offset, 
   local value = databento_marketdata_normalized_dbn_v3.close.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.close.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.close, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.close, range, value, display)
 
   return offset + length, value
 end
 
--- Cont Book Clr Price
+-- ***********************************************************************
+-- Cont Book Clr Price: The hypothetical auction-clearing price for both cross and continuous orders
+
 databento_marketdata_normalized_dbn_v3.cont_book_clr_price = {}
 
 -- Size: Cont Book Clr Price
@@ -1082,12 +1139,14 @@ databento_marketdata_normalized_dbn_v3.cont_book_clr_price.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.cont_book_clr_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.cont_book_clr_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.cont_book_clr_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.cont_book_clr_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier
+-- ***********************************************************************
+-- Contract Multiplier: The contract multiplier
+
 databento_marketdata_normalized_dbn_v3.contract_multiplier = {}
 
 -- Size: Contract Multiplier
@@ -1108,12 +1167,14 @@ databento_marketdata_normalized_dbn_v3.contract_multiplier.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.contract_multiplier.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.contract_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.contract_multiplier, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.contract_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Multiplier Unit
+-- ***********************************************************************
+-- Contract Multiplier Unit: The contract multiplier unit
+
 databento_marketdata_normalized_dbn_v3.contract_multiplier_unit = {}
 
 -- Size: Contract Multiplier Unit
@@ -1134,12 +1195,15 @@ databento_marketdata_normalized_dbn_v3.contract_multiplier_unit.dissect = functi
   local value = databento_marketdata_normalized_dbn_v3.contract_multiplier_unit.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.contract_multiplier_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.contract_multiplier_unit, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.contract_multiplier_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Control Fields
+-- ***********************************************************************
+-- Control Fields: ASCII key=value pairs separated by the | character, terminated by a newline
+-- character
+
 databento_marketdata_normalized_dbn_v3.control_fields = {}
 
 -- Size: Control Fields
@@ -1185,12 +1249,14 @@ databento_marketdata_normalized_dbn_v3.control_fields.dissect = function(buffer,
   local value = range:string()
   local display = databento_marketdata_normalized_dbn_v3.control_fields.display(value, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.control_fields, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.control_fields, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: The currency
+
 databento_marketdata_normalized_dbn_v3.currency = {}
 
 -- Size: Currency
@@ -1224,12 +1290,14 @@ databento_marketdata_normalized_dbn_v3.currency.dissect = function(buffer, offse
 
   local display = databento_marketdata_normalized_dbn_v3.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.currency, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Dataset
+-- ***********************************************************************
+-- Dataset: The dataset code
+
 databento_marketdata_normalized_dbn_v3.dataset = {}
 
 -- Size: Dataset
@@ -1263,12 +1331,14 @@ databento_marketdata_normalized_dbn_v3.dataset.dissect = function(buffer, offset
 
   local display = databento_marketdata_normalized_dbn_v3.dataset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.dataset, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.dataset, range, value, display)
 
   return offset + length, value
 end
 
--- Decay Quantity
+-- ***********************************************************************
+-- Decay Quantity: The decay quantity
+
 databento_marketdata_normalized_dbn_v3.decay_quantity = {}
 
 -- Size: Decay Quantity
@@ -1289,12 +1359,14 @@ databento_marketdata_normalized_dbn_v3.decay_quantity.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.decay_quantity.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.decay_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.decay_quantity, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.decay_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Decay Start Date
+-- ***********************************************************************
+-- Decay Start Date: The decay start date
+
 databento_marketdata_normalized_dbn_v3.decay_start_date = {}
 
 -- Size: Decay Start Date
@@ -1315,12 +1387,14 @@ databento_marketdata_normalized_dbn_v3.decay_start_date.dissect = function(buffe
   local value = databento_marketdata_normalized_dbn_v3.decay_start_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.decay_start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.decay_start_date, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.decay_start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Depth
+-- ***********************************************************************
+-- Depth: The book level where the update event occurred
+
 databento_marketdata_normalized_dbn_v3.depth = {}
 
 -- Size: Depth
@@ -1341,12 +1415,14 @@ databento_marketdata_normalized_dbn_v3.depth.dissect = function(buffer, offset, 
   local value = databento_marketdata_normalized_dbn_v3.depth.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.depth, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.depth, range, value, display)
 
   return offset + length, value
 end
 
--- Display Factor
+-- ***********************************************************************
+-- Display Factor: The display factor, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.display_factor = {}
 
 -- Size: Display Factor
@@ -1383,12 +1459,14 @@ databento_marketdata_normalized_dbn_v3.display_factor.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.display_factor.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.display_factor.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.display_factor, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.display_factor, range, value, display)
 
   return offset + length, value
 end
 
--- End
+-- ***********************************************************************
+-- End: The end time of query range in UNIX epoch nanoseconds; no value when unbounded
+
 databento_marketdata_normalized_dbn_v3.end_ = {}
 
 -- Size: End
@@ -1409,19 +1487,21 @@ databento_marketdata_normalized_dbn_v3.end_.dissect = function(buffer, offset, p
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("End: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- End Date
+-- ***********************************************************************
+-- End Date: The UTC end date of the mapping interval, as a YYYYMMDD integer
+
 databento_marketdata_normalized_dbn_v3.end_date = {}
 
 -- Size: End Date
@@ -1442,12 +1522,15 @@ databento_marketdata_normalized_dbn_v3.end_date.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.end_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.end_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.end_date, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.end_date, range, value, display)
 
   return offset + length, value
 end
 
--- End Ts
+-- ***********************************************************************
+-- End Ts: The end of the mapping interval expressed as the number of nanoseconds since the UNIX
+-- epoch
+
 databento_marketdata_normalized_dbn_v3.end_ts = {}
 
 -- Size: End Ts
@@ -1468,19 +1551,21 @@ databento_marketdata_normalized_dbn_v3.end_ts.dissect = function(buffer, offset,
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("End Ts: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Err
+-- ***********************************************************************
+-- Err: The error message
+
 databento_marketdata_normalized_dbn_v3.err = {}
 
 -- Size: Err
@@ -1514,12 +1599,14 @@ databento_marketdata_normalized_dbn_v3.err.dissect = function(buffer, offset, pa
 
   local display = databento_marketdata_normalized_dbn_v3.err.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.err, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.err, range, value, display)
 
   return offset + length, value
 end
 
--- Error Code
+-- ***********************************************************************
+-- Error Code: The error code
+
 databento_marketdata_normalized_dbn_v3.error_code = {}
 
 -- Size: Error Code
@@ -1552,12 +1639,14 @@ databento_marketdata_normalized_dbn_v3.error_code.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.error_code.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.error_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.error_code, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.error_code, range, value, display)
 
   return offset + length, value
 end
 
--- Exchange
+-- ***********************************************************************
+-- Exchange: The exchange
+
 databento_marketdata_normalized_dbn_v3.exchange = {}
 
 -- Size: Exchange
@@ -1591,12 +1680,15 @@ databento_marketdata_normalized_dbn_v3.exchange.dissect = function(buffer, offse
 
   local display = databento_marketdata_normalized_dbn_v3.exchange.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.exchange, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.exchange, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration
+-- ***********************************************************************
+-- Expiration: The last eligible trade time expressed as the number of nanoseconds since the UNIX
+-- epoch
+
 databento_marketdata_normalized_dbn_v3.expiration = {}
 
 -- Size: Expiration
@@ -1617,19 +1709,21 @@ databento_marketdata_normalized_dbn_v3.expiration.dissect = function(buffer, off
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expiration: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Flow Schedule Type
+-- ***********************************************************************
+-- Flow Schedule Type: The flow schedule type
+
 databento_marketdata_normalized_dbn_v3.flow_schedule_type = {}
 
 -- Size: Flow Schedule Type
@@ -1650,12 +1744,14 @@ databento_marketdata_normalized_dbn_v3.flow_schedule_type.dissect = function(buf
   local value = databento_marketdata_normalized_dbn_v3.flow_schedule_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.flow_schedule_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.flow_schedule_type, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.flow_schedule_type, range, value, display)
 
   return offset + length, value
 end
 
--- Freeze Status
+-- ***********************************************************************
+-- Freeze Status: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.freeze_status = {}
 
 -- Size: Freeze Status
@@ -1676,12 +1772,14 @@ databento_marketdata_normalized_dbn_v3.freeze_status.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.freeze_status.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.freeze_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.freeze_status, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.freeze_status, range, value, display)
 
   return offset + length, value
 end
 
--- Group
+-- ***********************************************************************
+-- Group: The group
+
 databento_marketdata_normalized_dbn_v3.group = {}
 
 -- Size: Group
@@ -1715,12 +1813,14 @@ databento_marketdata_normalized_dbn_v3.group.dissect = function(buffer, offset, 
 
   local display = databento_marketdata_normalized_dbn_v3.group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.group, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.group, range, value, display)
 
   return offset + length, value
 end
 
--- High
+-- ***********************************************************************
+-- High: The high price for the bar
+
 databento_marketdata_normalized_dbn_v3.high = {}
 
 -- Size: High
@@ -1757,12 +1857,14 @@ databento_marketdata_normalized_dbn_v3.high.dissect = function(buffer, offset, p
   local value = databento_marketdata_normalized_dbn_v3.high.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.high.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.high, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.high, range, value, display)
 
   return offset + length, value
 end
 
--- High Limit Price
+-- ***********************************************************************
+-- High Limit Price: The high limit price, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.high_limit_price = {}
 
 -- Size: High Limit Price
@@ -1799,12 +1901,14 @@ databento_marketdata_normalized_dbn_v3.high_limit_price.dissect = function(buffe
   local value = databento_marketdata_normalized_dbn_v3.high_limit_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.high_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.high_limit_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.high_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ind Match Price
+-- ***********************************************************************
+-- Ind Match Price: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.ind_match_price = {}
 
 -- Size: Ind Match Price
@@ -1841,12 +1945,14 @@ databento_marketdata_normalized_dbn_v3.ind_match_price.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.ind_match_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.ind_match_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ind_match_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ind_match_price, range, value, display)
 
   return offset + length, value
 end
 
--- Inst Attrib Value
+-- ***********************************************************************
+-- Inst Attrib Value: A bitmap of instrument eligibility attributes; venue-specific
+
 databento_marketdata_normalized_dbn_v3.inst_attrib_value = {}
 
 -- Size: Inst Attrib Value
@@ -1867,12 +1973,14 @@ databento_marketdata_normalized_dbn_v3.inst_attrib_value.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.inst_attrib_value.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.inst_attrib_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.inst_attrib_value, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.inst_attrib_value, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Class
+-- ***********************************************************************
+-- Instrument Class: The classification of the instrument
+
 databento_marketdata_normalized_dbn_v3.instrument_class = {}
 
 -- Size: Instrument Class
@@ -1907,12 +2015,14 @@ databento_marketdata_normalized_dbn_v3.instrument_class.dissect = function(buffe
   local value = databento_marketdata_normalized_dbn_v3.instrument_class.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.instrument_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.instrument_class, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.instrument_class, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: The numeric instrument ID
+
 databento_marketdata_normalized_dbn_v3.instrument_id = {}
 
 -- Size: Instrument Id
@@ -1933,12 +2043,14 @@ databento_marketdata_normalized_dbn_v3.instrument_id.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.instrument_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Interval Count
+-- ***********************************************************************
+-- Interval Count: The number of mapping intervals of the symbol
+
 databento_marketdata_normalized_dbn_v3.interval_count = {}
 
 -- Size: Interval Count
@@ -1959,12 +2071,14 @@ databento_marketdata_normalized_dbn_v3.interval_count.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.interval_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.interval_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.interval_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.interval_count, range, value, display)
 
   return offset + length, value
 end
 
--- Is Last
+-- ***********************************************************************
+-- Is Last: Sometimes multiple errors are sent together; 1 when this is the last in the series
+
 databento_marketdata_normalized_dbn_v3.is_last = {}
 
 -- Size: Is Last
@@ -1985,12 +2099,14 @@ databento_marketdata_normalized_dbn_v3.is_last.dissect = function(buffer, offset
   local value = databento_marketdata_normalized_dbn_v3.is_last.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.is_last.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.is_last, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.is_last, range, value, display)
 
   return offset + length, value
 end
 
--- Is Quoting
+-- ***********************************************************************
+-- Is Quoting: The state of quoting in the instrument
+
 databento_marketdata_normalized_dbn_v3.is_quoting = {}
 
 -- Size: Is Quoting
@@ -2017,12 +2133,14 @@ databento_marketdata_normalized_dbn_v3.is_quoting.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.is_quoting.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.is_quoting.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.is_quoting, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.is_quoting, range, value, display)
 
   return offset + length, value
 end
 
--- Is Short Sell Restricted
+-- ***********************************************************************
+-- Is Short Sell Restricted: The state of short sell restrictions for the instrument
+
 databento_marketdata_normalized_dbn_v3.is_short_sell_restricted = {}
 
 -- Size: Is Short Sell Restricted
@@ -2049,12 +2167,14 @@ databento_marketdata_normalized_dbn_v3.is_short_sell_restricted.dissect = functi
   local value = databento_marketdata_normalized_dbn_v3.is_short_sell_restricted.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.is_short_sell_restricted.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.is_short_sell_restricted, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.is_short_sell_restricted, range, value, display)
 
   return offset + length, value
 end
 
--- Is Trading
+-- ***********************************************************************
+-- Is Trading: The state of trading in the instrument
+
 databento_marketdata_normalized_dbn_v3.is_trading = {}
 
 -- Size: Is Trading
@@ -2081,12 +2201,14 @@ databento_marketdata_normalized_dbn_v3.is_trading.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.is_trading.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.is_trading.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.is_trading, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.is_trading, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Count
+-- ***********************************************************************
+-- Leg Count: The leg count
+
 databento_marketdata_normalized_dbn_v3.leg_count = {}
 
 -- Size: Leg Count
@@ -2107,12 +2229,14 @@ databento_marketdata_normalized_dbn_v3.leg_count.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.leg_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Delta
+-- ***********************************************************************
+-- Leg Delta: The leg delta, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.leg_delta = {}
 
 -- Size: Leg Delta
@@ -2149,12 +2273,14 @@ databento_marketdata_normalized_dbn_v3.leg_delta.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.leg_delta.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.leg_delta.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_delta, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Index
+-- ***********************************************************************
+-- Leg Index: The leg index
+
 databento_marketdata_normalized_dbn_v3.leg_index = {}
 
 -- Size: Leg Index
@@ -2175,12 +2301,14 @@ databento_marketdata_normalized_dbn_v3.leg_index.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.leg_index.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_index, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_index, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Class
+-- ***********************************************************************
+-- Leg Instrument Class: The classification of the leg instrument
+
 databento_marketdata_normalized_dbn_v3.leg_instrument_class = {}
 
 -- Size: Leg Instrument Class
@@ -2215,12 +2343,14 @@ databento_marketdata_normalized_dbn_v3.leg_instrument_class.dissect = function(b
   local value = databento_marketdata_normalized_dbn_v3.leg_instrument_class.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_instrument_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_instrument_class, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_instrument_class, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Instrument Id
+-- ***********************************************************************
+-- Leg Instrument Id: The leg instrument id
+
 databento_marketdata_normalized_dbn_v3.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
@@ -2241,12 +2371,14 @@ databento_marketdata_normalized_dbn_v3.leg_instrument_id.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.leg_instrument_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_instrument_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price
+-- ***********************************************************************
+-- Leg Price: The leg price, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.leg_price = {}
 
 -- Size: Leg Price
@@ -2283,12 +2415,14 @@ databento_marketdata_normalized_dbn_v3.leg_price.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.leg_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.leg_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Price Denominator
+-- ***********************************************************************
+-- Leg Ratio Price Denominator: The leg ratio price denominator
+
 databento_marketdata_normalized_dbn_v3.leg_ratio_price_denominator = {}
 
 -- Size: Leg Ratio Price Denominator
@@ -2309,12 +2443,14 @@ databento_marketdata_normalized_dbn_v3.leg_ratio_price_denominator.dissect = fun
   local value = databento_marketdata_normalized_dbn_v3.leg_ratio_price_denominator.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_ratio_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_price_denominator, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Price Numerator
+-- ***********************************************************************
+-- Leg Ratio Price Numerator: The leg ratio price numerator
+
 databento_marketdata_normalized_dbn_v3.leg_ratio_price_numerator = {}
 
 -- Size: Leg Ratio Price Numerator
@@ -2335,12 +2471,14 @@ databento_marketdata_normalized_dbn_v3.leg_ratio_price_numerator.dissect = funct
   local value = databento_marketdata_normalized_dbn_v3.leg_ratio_price_numerator.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_ratio_price_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_price_numerator, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_price_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty Denominator
+-- ***********************************************************************
+-- Leg Ratio Qty Denominator: The leg ratio qty denominator
+
 databento_marketdata_normalized_dbn_v3.leg_ratio_qty_denominator = {}
 
 -- Size: Leg Ratio Qty Denominator
@@ -2361,12 +2499,14 @@ databento_marketdata_normalized_dbn_v3.leg_ratio_qty_denominator.dissect = funct
   local value = databento_marketdata_normalized_dbn_v3.leg_ratio_qty_denominator.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_ratio_qty_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_qty_denominator, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_qty_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty Numerator
+-- ***********************************************************************
+-- Leg Ratio Qty Numerator: The leg ratio qty numerator
+
 databento_marketdata_normalized_dbn_v3.leg_ratio_qty_numerator = {}
 
 -- Size: Leg Ratio Qty Numerator
@@ -2387,12 +2527,14 @@ databento_marketdata_normalized_dbn_v3.leg_ratio_qty_numerator.dissect = functio
   local value = databento_marketdata_normalized_dbn_v3.leg_ratio_qty_numerator.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_ratio_qty_numerator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_qty_numerator, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_ratio_qty_numerator, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Raw Symbol
+-- ***********************************************************************
+-- Leg Raw Symbol: The leg raw symbol
+
 databento_marketdata_normalized_dbn_v3.leg_raw_symbol = {}
 
 -- Size: Leg Raw Symbol
@@ -2426,12 +2568,14 @@ databento_marketdata_normalized_dbn_v3.leg_raw_symbol.dissect = function(buffer,
 
   local display = databento_marketdata_normalized_dbn_v3.leg_raw_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_raw_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_raw_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side taken for the leg when purchasing the spread
+
 databento_marketdata_normalized_dbn_v3.leg_side = {}
 
 -- Size: Leg Side
@@ -2458,12 +2602,14 @@ databento_marketdata_normalized_dbn_v3.leg_side.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.leg_side.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_side, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Underlying Id
+-- ***********************************************************************
+-- Leg Underlying Id: The leg underlying id
+
 databento_marketdata_normalized_dbn_v3.leg_underlying_id = {}
 
 -- Size: Leg Underlying Id
@@ -2484,12 +2630,14 @@ databento_marketdata_normalized_dbn_v3.leg_underlying_id.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.leg_underlying_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.leg_underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.leg_underlying_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.leg_underlying_id, range, value, display)
 
   return offset + length, value
 end
 
--- Limit
+-- ***********************************************************************
+-- Limit: The maximum number of records to return; no value when unlimited
+
 databento_marketdata_normalized_dbn_v3.limit = {}
 
 -- Size: Limit
@@ -2515,12 +2663,14 @@ databento_marketdata_normalized_dbn_v3.limit.dissect = function(buffer, offset, 
   local value = databento_marketdata_normalized_dbn_v3.limit.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.limit, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.limit, range, value, display)
 
   return offset + length, value
 end
 
--- Low
+-- ***********************************************************************
+-- Low: The low price for the bar
+
 databento_marketdata_normalized_dbn_v3.low = {}
 
 -- Size: Low
@@ -2557,12 +2707,14 @@ databento_marketdata_normalized_dbn_v3.low.dissect = function(buffer, offset, pa
   local value = databento_marketdata_normalized_dbn_v3.low.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.low.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.low, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.low, range, value, display)
 
   return offset + length, value
 end
 
--- Low Limit Price
+-- ***********************************************************************
+-- Low Limit Price: The low limit price, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.low_limit_price = {}
 
 -- Size: Low Limit Price
@@ -2599,12 +2751,14 @@ databento_marketdata_normalized_dbn_v3.low_limit_price.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.low_limit_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.low_limit_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.low_limit_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.low_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Collar
+-- ***********************************************************************
+-- Lower Collar: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.lower_collar = {}
 
 -- Size: Lower Collar
@@ -2641,12 +2795,14 @@ databento_marketdata_normalized_dbn_v3.lower_collar.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.lower_collar.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.lower_collar.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.lower_collar, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.lower_collar, range, value, display)
 
   return offset + length, value
 end
 
--- Magic
+-- ***********************************************************************
+-- Magic: The DBN magic string
+
 databento_marketdata_normalized_dbn_v3.magic = {}
 
 -- Size: Magic
@@ -2680,12 +2836,14 @@ databento_marketdata_normalized_dbn_v3.magic.dissect = function(buffer, offset, 
 
   local display = databento_marketdata_normalized_dbn_v3.magic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.magic, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.magic, range, value, display)
 
   return offset + length, value
 end
 
--- Main Fraction
+-- ***********************************************************************
+-- Main Fraction: The main fraction
+
 databento_marketdata_normalized_dbn_v3.main_fraction = {}
 
 -- Size: Main Fraction
@@ -2706,12 +2864,14 @@ databento_marketdata_normalized_dbn_v3.main_fraction.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.main_fraction.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.main_fraction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.main_fraction, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.main_fraction, range, value, display)
 
   return offset + length, value
 end
 
--- Mapped Symbol
+-- ***********************************************************************
+-- Mapped Symbol: The resolved symbol for this interval
+
 databento_marketdata_normalized_dbn_v3.mapped_symbol = {}
 
 -- Size: Mapped Symbol
@@ -2745,12 +2905,14 @@ databento_marketdata_normalized_dbn_v3.mapped_symbol.dissect = function(buffer, 
 
   local display = databento_marketdata_normalized_dbn_v3.mapped_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mapped_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mapped_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Mappings Count
+-- ***********************************************************************
+-- Mappings Count: The number of symbol mappings
+
 databento_marketdata_normalized_dbn_v3.mappings_count = {}
 
 -- Size: Mappings Count
@@ -2771,12 +2933,14 @@ databento_marketdata_normalized_dbn_v3.mappings_count.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.mappings_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.mappings_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mappings_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mappings_count, range, value, display)
 
   return offset + length, value
 end
 
--- Market Depth
+-- ***********************************************************************
+-- Market Depth: The market depth
+
 databento_marketdata_normalized_dbn_v3.market_depth = {}
 
 -- Size: Market Depth
@@ -2797,12 +2961,14 @@ databento_marketdata_normalized_dbn_v3.market_depth.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.market_depth.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.market_depth.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.market_depth, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.market_depth, range, value, display)
 
   return offset + length, value
 end
 
--- Market Depth Implied
+-- ***********************************************************************
+-- Market Depth Implied: The market depth implied
+
 databento_marketdata_normalized_dbn_v3.market_depth_implied = {}
 
 -- Size: Market Depth Implied
@@ -2823,12 +2989,14 @@ databento_marketdata_normalized_dbn_v3.market_depth_implied.dissect = function(b
   local value = databento_marketdata_normalized_dbn_v3.market_depth_implied.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.market_depth_implied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.market_depth_implied, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.market_depth_implied, range, value, display)
 
   return offset + length, value
 end
 
--- Market Imbalance Qty
+-- ***********************************************************************
+-- Market Imbalance Qty: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.market_imbalance_qty = {}
 
 -- Size: Market Imbalance Qty
@@ -2849,12 +3017,14 @@ databento_marketdata_normalized_dbn_v3.market_imbalance_qty.dissect = function(b
   local value = databento_marketdata_normalized_dbn_v3.market_imbalance_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.market_imbalance_qty, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.market_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Market Segment Id
+-- ***********************************************************************
+-- Market Segment Id: The market segment id
+
 databento_marketdata_normalized_dbn_v3.market_segment_id = {}
 
 -- Size: Market Segment Id
@@ -2875,12 +3045,14 @@ databento_marketdata_normalized_dbn_v3.market_segment_id.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.market_segment_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.market_segment_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.market_segment_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.market_segment_id, range, value, display)
 
   return offset + length, value
 end
 
--- Match Algorithm
+-- ***********************************************************************
+-- Match Algorithm: The matching algorithm used for the instrument, typically FIFO
+
 databento_marketdata_normalized_dbn_v3.match_algorithm = {}
 
 -- Size: Match Algorithm
@@ -2938,12 +3110,14 @@ databento_marketdata_normalized_dbn_v3.match_algorithm.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.match_algorithm.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.match_algorithm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.match_algorithm, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.match_algorithm, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Day
+-- ***********************************************************************
+-- Maturity Day: The maturity day
+
 databento_marketdata_normalized_dbn_v3.maturity_day = {}
 
 -- Size: Maturity Day
@@ -2964,12 +3138,14 @@ databento_marketdata_normalized_dbn_v3.maturity_day.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.maturity_day.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.maturity_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.maturity_day, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.maturity_day, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Month
+-- ***********************************************************************
+-- Maturity Month: The maturity month
+
 databento_marketdata_normalized_dbn_v3.maturity_month = {}
 
 -- Size: Maturity Month
@@ -2990,12 +3166,14 @@ databento_marketdata_normalized_dbn_v3.maturity_month.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.maturity_month.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.maturity_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.maturity_month, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.maturity_month, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Week
+-- ***********************************************************************
+-- Maturity Week: The maturity week
+
 databento_marketdata_normalized_dbn_v3.maturity_week = {}
 
 -- Size: Maturity Week
@@ -3016,12 +3194,14 @@ databento_marketdata_normalized_dbn_v3.maturity_week.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.maturity_week.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.maturity_week.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.maturity_week, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.maturity_week, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Year
+-- ***********************************************************************
+-- Maturity Year: The maturity year
+
 databento_marketdata_normalized_dbn_v3.maturity_year = {}
 
 -- Size: Maturity Year
@@ -3042,12 +3222,14 @@ databento_marketdata_normalized_dbn_v3.maturity_year.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.maturity_year.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.maturity_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.maturity_year, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.maturity_year, range, value, display)
 
   return offset + length, value
 end
 
--- Max Price Variation
+-- ***********************************************************************
+-- Max Price Variation: The max price variation, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.max_price_variation = {}
 
 -- Size: Max Price Variation
@@ -3084,12 +3266,14 @@ databento_marketdata_normalized_dbn_v3.max_price_variation.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.max_price_variation.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.max_price_variation.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.max_price_variation, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.max_price_variation, range, value, display)
 
   return offset + length, value
 end
 
--- Max Trade Vol
+-- ***********************************************************************
+-- Max Trade Vol: The max trade vol
+
 databento_marketdata_normalized_dbn_v3.max_trade_vol = {}
 
 -- Size: Max Trade Vol
@@ -3110,12 +3294,14 @@ databento_marketdata_normalized_dbn_v3.max_trade_vol.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.max_trade_vol.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.max_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.max_trade_vol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.max_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Metadata Length
+-- ***********************************************************************
+-- Metadata Length: The length of the metadata after this field, in bytes
+
 databento_marketdata_normalized_dbn_v3.metadata_length = {}
 
 -- Size: Metadata Length
@@ -3136,12 +3322,14 @@ databento_marketdata_normalized_dbn_v3.metadata_length.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.metadata_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.metadata_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.metadata_length, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.metadata_length, range, value, display)
 
   return offset + length, value
 end
 
--- Metadata Padding
+-- ***********************************************************************
+-- Metadata Padding: Padding to an 8 byte boundary
+
 databento_marketdata_normalized_dbn_v3.metadata_padding = {}
 
 -- Display: Metadata Padding
@@ -3155,12 +3343,14 @@ databento_marketdata_normalized_dbn_v3.metadata_padding.dissect = function(buffe
   local value = range:bytes():tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.metadata_padding.display(value, packet, parent, size)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.metadata_padding, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.metadata_padding, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Metadata Reserved
+-- ***********************************************************************
+-- Metadata Reserved: Reserved, 53 bytes
+
 databento_marketdata_normalized_dbn_v3.metadata_reserved = {}
 
 -- Size: Metadata Reserved
@@ -3181,12 +3371,14 @@ databento_marketdata_normalized_dbn_v3.metadata_reserved.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.metadata_reserved.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.metadata_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.metadata_reserved, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.metadata_reserved, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Min Lot Size
+-- ***********************************************************************
+-- Min Lot Size: The min lot size
+
 databento_marketdata_normalized_dbn_v3.min_lot_size = {}
 
 -- Size: Min Lot Size
@@ -3207,12 +3399,14 @@ databento_marketdata_normalized_dbn_v3.min_lot_size.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.min_lot_size.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.min_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Min Lot Size Block
+-- ***********************************************************************
+-- Min Lot Size Block: The min lot size block
+
 databento_marketdata_normalized_dbn_v3.min_lot_size_block = {}
 
 -- Size: Min Lot Size Block
@@ -3233,12 +3427,14 @@ databento_marketdata_normalized_dbn_v3.min_lot_size_block.dissect = function(buf
   local value = databento_marketdata_normalized_dbn_v3.min_lot_size_block.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.min_lot_size_block.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size_block, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size_block, range, value, display)
 
   return offset + length, value
 end
 
--- Min Lot Size Round Lot
+-- ***********************************************************************
+-- Min Lot Size Round Lot: The min lot size round lot
+
 databento_marketdata_normalized_dbn_v3.min_lot_size_round_lot = {}
 
 -- Size: Min Lot Size Round Lot
@@ -3259,12 +3455,14 @@ databento_marketdata_normalized_dbn_v3.min_lot_size_round_lot.dissect = function
   local value = databento_marketdata_normalized_dbn_v3.min_lot_size_round_lot.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.min_lot_size_round_lot.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size_round_lot, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_lot_size_round_lot, range, value, display)
 
   return offset + length, value
 end
 
--- Min Price Increment
+-- ***********************************************************************
+-- Min Price Increment: The min price increment, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.min_price_increment = {}
 
 -- Size: Min Price Increment
@@ -3301,12 +3499,15 @@ databento_marketdata_normalized_dbn_v3.min_price_increment.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.min_price_increment.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_price_increment, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Min Price Increment Amount
+-- ***********************************************************************
+-- Min Price Increment Amount: The min price increment amount, where every 1 unit corresponds to
+-- 1e-9
+
 databento_marketdata_normalized_dbn_v3.min_price_increment_amount = {}
 
 -- Size: Min Price Increment Amount
@@ -3343,12 +3544,14 @@ databento_marketdata_normalized_dbn_v3.min_price_increment_amount.dissect = func
   local value = databento_marketdata_normalized_dbn_v3.min_price_increment_amount.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.min_price_increment_amount.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_price_increment_amount, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_price_increment_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Min Trade Vol
+-- ***********************************************************************
+-- Min Trade Vol: The min trade vol
+
 databento_marketdata_normalized_dbn_v3.min_trade_vol = {}
 
 -- Size: Min Trade Vol
@@ -3369,12 +3572,14 @@ databento_marketdata_normalized_dbn_v3.min_trade_vol.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.min_trade_vol.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.min_trade_vol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.min_trade_vol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.min_trade_vol, range, value, display)
 
   return offset + length, value
 end
 
--- Msg
+-- ***********************************************************************
+-- Msg: The message from the Databento Live Subscription Gateway (LSG)
+
 databento_marketdata_normalized_dbn_v3.msg = {}
 
 -- Size: Msg
@@ -3408,12 +3613,14 @@ databento_marketdata_normalized_dbn_v3.msg.dissect = function(buffer, offset, pa
 
   local display = databento_marketdata_normalized_dbn_v3.msg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.msg, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.msg, range, value, display)
 
   return offset + length, value
 end
 
--- Not Found Count
+-- ***********************************************************************
+-- Not Found Count: The number of symbols that did not resolve for any day in the query time range
+
 databento_marketdata_normalized_dbn_v3.not_found_count = {}
 
 -- Size: Not Found Count
@@ -3434,12 +3641,14 @@ databento_marketdata_normalized_dbn_v3.not_found_count.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.not_found_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.not_found_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.not_found_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.not_found_count, range, value, display)
 
   return offset + length, value
 end
 
--- Not Found Symbol
+-- ***********************************************************************
+-- Not Found Symbol: One of the symbols that did not resolve for any day in the query time range
+
 databento_marketdata_normalized_dbn_v3.not_found_symbol = {}
 
 -- Size: Not Found Symbol
@@ -3473,12 +3682,14 @@ databento_marketdata_normalized_dbn_v3.not_found_symbol.dissect = function(buffe
 
   local display = databento_marketdata_normalized_dbn_v3.not_found_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.not_found_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.not_found_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Num Extensions
+-- ***********************************************************************
+-- Num Extensions: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.num_extensions = {}
 
 -- Size: Num Extensions
@@ -3499,12 +3710,14 @@ databento_marketdata_normalized_dbn_v3.num_extensions.dissect = function(buffer,
   local value = databento_marketdata_normalized_dbn_v3.num_extensions.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.num_extensions.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.num_extensions, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.num_extensions, range, value, display)
 
   return offset + length, value
 end
 
--- Open
+-- ***********************************************************************
+-- Open: The open price for the bar
+
 databento_marketdata_normalized_dbn_v3.open = {}
 
 -- Size: Open
@@ -3541,12 +3754,14 @@ databento_marketdata_normalized_dbn_v3.open.dissect = function(buffer, offset, p
   local value = databento_marketdata_normalized_dbn_v3.open.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.open.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.open, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.open, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The order ID assigned at the venue
+
 databento_marketdata_normalized_dbn_v3.order_id = {}
 
 -- Size: Order Id
@@ -3567,12 +3782,14 @@ databento_marketdata_normalized_dbn_v3.order_id.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.order_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.order_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Original Contract Size
+-- ***********************************************************************
+-- Original Contract Size: The original contract size
+
 databento_marketdata_normalized_dbn_v3.original_contract_size = {}
 
 -- Size: Original Contract Size
@@ -3593,12 +3810,14 @@ databento_marketdata_normalized_dbn_v3.original_contract_size.dissect = function
   local value = databento_marketdata_normalized_dbn_v3.original_contract_size.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.original_contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.original_contract_size, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.original_contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: The quantity of shares that are eligible to be matched at ref_price
+
 databento_marketdata_normalized_dbn_v3.paired_qty = {}
 
 -- Size: Paired Qty
@@ -3619,12 +3838,15 @@ databento_marketdata_normalized_dbn_v3.paired_qty.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.paired_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Partial Count
+-- ***********************************************************************
+-- Partial Count: The number of symbols that did not resolve for at least one day in the query time
+-- range
+
 databento_marketdata_normalized_dbn_v3.partial_count = {}
 
 -- Size: Partial Count
@@ -3645,12 +3867,15 @@ databento_marketdata_normalized_dbn_v3.partial_count.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.partial_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.partial_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.partial_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.partial_count, range, value, display)
 
   return offset + length, value
 end
 
--- Partial Symbol
+-- ***********************************************************************
+-- Partial Symbol: One of the symbols that did not resolve for at least one day in the query time
+-- range
+
 databento_marketdata_normalized_dbn_v3.partial_symbol = {}
 
 -- Size: Partial Symbol
@@ -3684,12 +3909,14 @@ databento_marketdata_normalized_dbn_v3.partial_symbol.dissect = function(buffer,
 
   local display = databento_marketdata_normalized_dbn_v3.partial_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.partial_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.partial_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The price where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.price = {}
 
 -- Size: Price
@@ -3726,12 +3953,14 @@ databento_marketdata_normalized_dbn_v3.price.dissect = function(buffer, offset, 
   local value = databento_marketdata_normalized_dbn_v3.price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Display Format
+-- ***********************************************************************
+-- Price Display Format: The price display format
+
 databento_marketdata_normalized_dbn_v3.price_display_format = {}
 
 -- Size: Price Display Format
@@ -3752,12 +3981,14 @@ databento_marketdata_normalized_dbn_v3.price_display_format.dissect = function(b
   local value = databento_marketdata_normalized_dbn_v3.price_display_format.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.price_display_format.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.price_display_format, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.price_display_format, range, value, display)
 
   return offset + length, value
 end
 
--- Price Ratio
+-- ***********************************************************************
+-- Price Ratio: The price ratio, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.price_ratio = {}
 
 -- Size: Price Ratio
@@ -3794,12 +4025,14 @@ databento_marketdata_normalized_dbn_v3.price_ratio.dissect = function(buffer, of
   local value = databento_marketdata_normalized_dbn_v3.price_ratio.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.price_ratio.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.price_ratio, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.price_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Publisher Id
+-- ***********************************************************************
+-- Publisher Id: The publisher ID assigned by Databento, which denotes the dataset and venue
+
 databento_marketdata_normalized_dbn_v3.publisher_id = {}
 
 -- Size: Publisher Id
@@ -3820,12 +4053,14 @@ databento_marketdata_normalized_dbn_v3.publisher_id.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.publisher_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.publisher_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.publisher_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.publisher_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The value for non-price statistics
+
 databento_marketdata_normalized_dbn_v3.quantity = {}
 
 -- Size: Quantity
@@ -3851,12 +4086,14 @@ databento_marketdata_normalized_dbn_v3.quantity.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.quantity.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.quantity, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Instrument Id
+-- ***********************************************************************
+-- Raw Instrument Id: The instrument ID assigned by the publisher; may be the same as instrument_id
+
 databento_marketdata_normalized_dbn_v3.raw_instrument_id = {}
 
 -- Size: Raw Instrument Id
@@ -3877,12 +4114,14 @@ databento_marketdata_normalized_dbn_v3.raw_instrument_id.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.raw_instrument_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.raw_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.raw_instrument_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.raw_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Symbol
+-- ***********************************************************************
+-- Raw Symbol: The raw symbol
+
 databento_marketdata_normalized_dbn_v3.raw_symbol = {}
 
 -- Size: Raw Symbol
@@ -3916,12 +4155,14 @@ databento_marketdata_normalized_dbn_v3.raw_symbol.dissect = function(buffer, off
 
   local display = databento_marketdata_normalized_dbn_v3.raw_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.raw_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.raw_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Raw Symbol In
+-- ***********************************************************************
+-- Raw Symbol In: The symbol assigned by publisher
+
 databento_marketdata_normalized_dbn_v3.raw_symbol_in = {}
 
 -- Size: Raw Symbol In
@@ -3955,12 +4196,15 @@ databento_marketdata_normalized_dbn_v3.raw_symbol_in.dissect = function(buffer, 
 
   local display = databento_marketdata_normalized_dbn_v3.raw_symbol_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.raw_symbol_in, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.raw_symbol_in, range, value, display)
 
   return offset + length, value
 end
 
--- Record Length
+-- ***********************************************************************
+-- Record Length: The length of the record in 32-bit words, including this header and any ts_out
+-- trailer
+
 databento_marketdata_normalized_dbn_v3.record_length = {}
 
 -- Size: Record Length
@@ -3981,12 +4225,14 @@ databento_marketdata_normalized_dbn_v3.record_length.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.record_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.record_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.record_length, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.record_length, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Price
+-- ***********************************************************************
+-- Ref Price: The price at which the imbalance shares are calculated
+
 databento_marketdata_normalized_dbn_v3.ref_price = {}
 
 -- Size: Ref Price
@@ -4023,12 +4269,14 @@ databento_marketdata_normalized_dbn_v3.ref_price.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.ref_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.ref_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ref_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ref_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved, 1 byte
+
 databento_marketdata_normalized_dbn_v3.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -4049,12 +4297,14 @@ databento_marketdata_normalized_dbn_v3.reserved_1.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.reserved_1.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 17
+-- ***********************************************************************
+-- Reserved 17: Reserved, 17 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_17 = {}
 
 -- Size: Reserved 17
@@ -4075,12 +4325,14 @@ databento_marketdata_normalized_dbn_v3.reserved_17.dissect = function(buffer, of
   local value = databento_marketdata_normalized_dbn_v3.reserved_17.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_17.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_17, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_17, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 18
+-- ***********************************************************************
+-- Reserved 18: Reserved, 18 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_18 = {}
 
 -- Size: Reserved 18
@@ -4101,12 +4353,14 @@ databento_marketdata_normalized_dbn_v3.reserved_18.dissect = function(buffer, of
   local value = databento_marketdata_normalized_dbn_v3.reserved_18.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_18.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_18, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_18, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved, 2 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -4127,12 +4381,14 @@ databento_marketdata_normalized_dbn_v3.reserved_2.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.reserved_2.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved, 4 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -4153,12 +4409,14 @@ databento_marketdata_normalized_dbn_v3.reserved_4.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.reserved_4.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Reserved, 7 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -4179,12 +4437,14 @@ databento_marketdata_normalized_dbn_v3.reserved_7.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.reserved_7.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved, 8 bytes
+
 databento_marketdata_normalized_dbn_v3.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -4205,12 +4465,14 @@ databento_marketdata_normalized_dbn_v3.reserved_8.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.reserved_8.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Rtype
+-- ***********************************************************************
+-- Rtype: The record type, which selects the record that follows the header
+
 databento_marketdata_normalized_dbn_v3.rtype = {}
 
 -- Size: Rtype
@@ -4257,12 +4519,14 @@ databento_marketdata_normalized_dbn_v3.rtype.dissect = function(buffer, offset, 
   local value = databento_marketdata_normalized_dbn_v3.rtype.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.rtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.rtype, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.rtype, range, value, display)
 
   return offset + length, value
 end
 
--- Schema
+-- ***********************************************************************
+-- Schema: The data record schema; no value for a file of mixed schemas
+
 databento_marketdata_normalized_dbn_v3.schema = {}
 
 -- Size: Schema
@@ -4347,12 +4611,14 @@ databento_marketdata_normalized_dbn_v3.schema.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.schema.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.schema.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.schema, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.schema, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Definition
+-- ***********************************************************************
+-- Schema Definition: The schema definition; always empty
+
 databento_marketdata_normalized_dbn_v3.schema_definition = {}
 
 -- Display: Schema Definition
@@ -4366,12 +4632,14 @@ databento_marketdata_normalized_dbn_v3.schema_definition.dissect = function(buff
   local value = range:bytes():tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.schema_definition.display(value, packet, parent, size)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.schema_definition, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.schema_definition, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Schema Definition Length
+-- ***********************************************************************
+-- Schema Definition Length: The length of the schema definition; always 0
+
 databento_marketdata_normalized_dbn_v3.schema_definition_length = {}
 
 -- Size: Schema Definition Length
@@ -4392,12 +4660,14 @@ databento_marketdata_normalized_dbn_v3.schema_definition_length.dissect = functi
   local value = databento_marketdata_normalized_dbn_v3.schema_definition_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.schema_definition_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.schema_definition_length, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.schema_definition_length, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 1
+-- ***********************************************************************
+-- Second Reserved 1: Reserved, 1 byte
+
 databento_marketdata_normalized_dbn_v3.second_reserved_1 = {}
 
 -- Size: Second Reserved 1
@@ -4418,12 +4688,14 @@ databento_marketdata_normalized_dbn_v3.second_reserved_1.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.second_reserved_1.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.second_reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.second_reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.second_reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved 2
+-- ***********************************************************************
+-- Second Reserved 2: Reserved, 2 bytes
+
 databento_marketdata_normalized_dbn_v3.second_reserved_2 = {}
 
 -- Size: Second Reserved 2
@@ -4444,12 +4716,14 @@ databento_marketdata_normalized_dbn_v3.second_reserved_2.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.second_reserved_2.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v3.second_reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.second_reserved_2, range, range:raw(), display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.second_reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Secsubtype
+-- ***********************************************************************
+-- Secsubtype: The secsubtype
+
 databento_marketdata_normalized_dbn_v3.secsubtype = {}
 
 -- Size: Secsubtype
@@ -4483,12 +4757,14 @@ databento_marketdata_normalized_dbn_v3.secsubtype.dissect = function(buffer, off
 
   local display = databento_marketdata_normalized_dbn_v3.secsubtype.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.secsubtype, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.secsubtype, range, value, display)
 
   return offset + length, value
 end
 
--- Security Type
+-- ***********************************************************************
+-- Security Type: The security type
+
 databento_marketdata_normalized_dbn_v3.security_type = {}
 
 -- Size: Security Type
@@ -4522,12 +4798,15 @@ databento_marketdata_normalized_dbn_v3.security_type.dissect = function(buffer, 
 
   local display = databento_marketdata_normalized_dbn_v3.security_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.security_type, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.security_type, range, value, display)
 
   return offset + length, value
 end
 
--- Security Update Action
+-- ***********************************************************************
+-- Security Update Action: Indicates if the instrument definition has been added, modified, or
+-- deleted
+
 databento_marketdata_normalized_dbn_v3.security_update_action = {}
 
 -- Size: Security Update Action
@@ -4555,12 +4834,14 @@ databento_marketdata_normalized_dbn_v3.security_update_action.dissect = function
   local value = databento_marketdata_normalized_dbn_v3.security_update_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.security_update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.security_update_action, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.security_update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: The message sequence number assigned at the venue
+
 databento_marketdata_normalized_dbn_v3.sequence = {}
 
 -- Size: Sequence
@@ -4581,12 +4862,14 @@ databento_marketdata_normalized_dbn_v3.sequence.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.sequence.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.sequence, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Settl Currency
+-- ***********************************************************************
+-- Settl Currency: The settl currency
+
 databento_marketdata_normalized_dbn_v3.settl_currency = {}
 
 -- Size: Settl Currency
@@ -4620,12 +4903,14 @@ databento_marketdata_normalized_dbn_v3.settl_currency.dissect = function(buffer,
 
   local display = databento_marketdata_normalized_dbn_v3.settl_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.settl_currency, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.settl_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: The side that initiates the event
+
 databento_marketdata_normalized_dbn_v3.side = {}
 
 -- Size: Side
@@ -4652,12 +4937,15 @@ databento_marketdata_normalized_dbn_v3.side.dissect = function(buffer, offset, p
   local value = databento_marketdata_normalized_dbn_v3.side.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.side, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Significant Imbalance
+-- ***********************************************************************
+-- Significant Imbalance: Venue-specific character code; for Nasdaq, contains the raw Price
+-- Variation Indicator
+
 databento_marketdata_normalized_dbn_v3.significant_imbalance = {}
 
 -- Size: Significant Imbalance
@@ -4678,12 +4966,14 @@ databento_marketdata_normalized_dbn_v3.significant_imbalance.dissect = function(
   local value = databento_marketdata_normalized_dbn_v3.significant_imbalance.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.significant_imbalance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.significant_imbalance, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.significant_imbalance, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: The order quantity
+
 databento_marketdata_normalized_dbn_v3.size = {}
 
 -- Size: Size
@@ -4704,12 +4994,14 @@ databento_marketdata_normalized_dbn_v3.size.dissect = function(buffer, offset, p
   local value = databento_marketdata_normalized_dbn_v3.size.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.size, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filling Price
+-- ***********************************************************************
+-- Ssr Filling Price: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.ssr_filling_price = {}
 
 -- Size: Ssr Filling Price
@@ -4746,12 +5038,14 @@ databento_marketdata_normalized_dbn_v3.ssr_filling_price.dissect = function(buff
   local value = databento_marketdata_normalized_dbn_v3.ssr_filling_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.ssr_filling_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ssr_filling_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ssr_filling_price, range, value, display)
 
   return offset + length, value
 end
 
--- Start
+-- ***********************************************************************
+-- Start: The start time of query range in UNIX epoch nanoseconds
+
 databento_marketdata_normalized_dbn_v3.start = {}
 
 -- Size: Start
@@ -4772,12 +5066,14 @@ databento_marketdata_normalized_dbn_v3.start.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Start Date
+-- ***********************************************************************
+-- Start Date: The UTC start date of the mapping interval, as a YYYYMMDD integer
+
 databento_marketdata_normalized_dbn_v3.start_date = {}
 
 -- Size: Start Date
@@ -4798,12 +5094,15 @@ databento_marketdata_normalized_dbn_v3.start_date.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.start_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.start_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.start_date, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.start_date, range, value, display)
 
   return offset + length, value
 end
 
--- Start Ts
+-- ***********************************************************************
+-- Start Ts: The start of the mapping interval expressed as the number of nanoseconds since the UNIX
+-- epoch
+
 databento_marketdata_normalized_dbn_v3.start_ts = {}
 
 -- Size: Start Ts
@@ -4824,19 +5123,21 @@ databento_marketdata_normalized_dbn_v3.start_ts.dissect = function(buffer, offse
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Start Ts: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Stat Flags
+-- ***********************************************************************
+-- Stat Flags: Additional flags associated with certain stat types
+
 databento_marketdata_normalized_dbn_v3.stat_flags = {}
 
 -- Size: Stat Flags
@@ -4857,12 +5158,14 @@ databento_marketdata_normalized_dbn_v3.stat_flags.dissect = function(buffer, off
   local value = databento_marketdata_normalized_dbn_v3.stat_flags.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.stat_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stat_flags, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stat_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Stat Type
+-- ***********************************************************************
+-- Stat Type: The type of statistic value contained in the message
+
 databento_marketdata_normalized_dbn_v3.stat_type = {}
 
 -- Size: Stat Type
@@ -4914,12 +5217,14 @@ databento_marketdata_normalized_dbn_v3.stat_type.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.stat_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.stat_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stat_type, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stat_type, range, value, display)
 
   return offset + length, value
 end
 
--- Status Action
+-- ***********************************************************************
+-- Status Action: The type of status change
+
 databento_marketdata_normalized_dbn_v3.status_action = {}
 
 -- Size: Status Action
@@ -4959,12 +5264,14 @@ databento_marketdata_normalized_dbn_v3.status_action.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.status_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.status_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.status_action, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.status_action, range, value, display)
 
   return offset + length, value
 end
 
--- Status Reason
+-- ***********************************************************************
+-- Status Reason: Additional details about the cause of the status change
+
 databento_marketdata_normalized_dbn_v3.status_reason = {}
 
 -- Size: Status Reason
@@ -5022,12 +5329,14 @@ databento_marketdata_normalized_dbn_v3.status_reason.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.status_reason.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.status_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.status_reason, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.status_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: The strike price, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.strike_price = {}
 
 -- Size: Strike Price
@@ -5064,12 +5373,14 @@ databento_marketdata_normalized_dbn_v3.strike_price.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.strike_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.strike_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.strike_price, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Currency
+-- ***********************************************************************
+-- Strike Price Currency: The strike price currency
+
 databento_marketdata_normalized_dbn_v3.strike_price_currency = {}
 
 -- Size: Strike Price Currency
@@ -5103,12 +5414,14 @@ databento_marketdata_normalized_dbn_v3.strike_price_currency.dissect = function(
 
   local display = databento_marketdata_normalized_dbn_v3.strike_price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.strike_price_currency, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.strike_price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Stype In
+-- ***********************************************************************
+-- Stype In: The input symbology type
+
 databento_marketdata_normalized_dbn_v3.stype_in = {}
 
 -- Size: Stype In
@@ -5181,12 +5494,14 @@ databento_marketdata_normalized_dbn_v3.stype_in.dissect = function(buffer, offse
   local value = databento_marketdata_normalized_dbn_v3.stype_in.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.stype_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stype_in, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stype_in, range, value, display)
 
   return offset + length, value
 end
 
--- Stype In Symbol
+-- ***********************************************************************
+-- Stype In Symbol: The input symbol
+
 databento_marketdata_normalized_dbn_v3.stype_in_symbol = {}
 
 -- Size: Stype In Symbol
@@ -5220,12 +5535,14 @@ databento_marketdata_normalized_dbn_v3.stype_in_symbol.dissect = function(buffer
 
   local display = databento_marketdata_normalized_dbn_v3.stype_in_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stype_in_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stype_in_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Stype Out
+-- ***********************************************************************
+-- Stype Out: The output symbology type
+
 databento_marketdata_normalized_dbn_v3.stype_out = {}
 
 -- Size: Stype Out
@@ -5265,12 +5582,14 @@ databento_marketdata_normalized_dbn_v3.stype_out.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.stype_out.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.stype_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stype_out, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stype_out, range, value, display)
 
   return offset + length, value
 end
 
--- Stype Out Symbol
+-- ***********************************************************************
+-- Stype Out Symbol: The output symbol
+
 databento_marketdata_normalized_dbn_v3.stype_out_symbol = {}
 
 -- Size: Stype Out Symbol
@@ -5304,12 +5623,14 @@ databento_marketdata_normalized_dbn_v3.stype_out_symbol.dissect = function(buffe
 
   local display = databento_marketdata_normalized_dbn_v3.stype_out_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stype_out_symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stype_out_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Fraction
+-- ***********************************************************************
+-- Sub Fraction: The sub fraction
+
 databento_marketdata_normalized_dbn_v3.sub_fraction = {}
 
 -- Size: Sub Fraction
@@ -5330,12 +5651,14 @@ databento_marketdata_normalized_dbn_v3.sub_fraction.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.sub_fraction.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.sub_fraction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.sub_fraction, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.sub_fraction, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: One of the query input symbols
+
 databento_marketdata_normalized_dbn_v3.symbol = {}
 
 -- Size: Symbol
@@ -5369,12 +5692,15 @@ databento_marketdata_normalized_dbn_v3.symbol.dissect = function(buffer, offset,
 
   local display = databento_marketdata_normalized_dbn_v3.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbol, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Cstr Len
+-- ***********************************************************************
+-- Symbol Cstr Len: The number of bytes in fixed-length symbol strings, including a null terminator
+-- byte; 71 in version 3
+
 databento_marketdata_normalized_dbn_v3.symbol_cstr_len = {}
 
 -- Size: Symbol Cstr Len
@@ -5395,12 +5721,14 @@ databento_marketdata_normalized_dbn_v3.symbol_cstr_len.dissect = function(buffer
   local value = databento_marketdata_normalized_dbn_v3.symbol_cstr_len.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.symbol_cstr_len.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbol_cstr_len, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbol_cstr_len, range, value, display)
 
   return offset + length, value
 end
 
--- Symbols Count
+-- ***********************************************************************
+-- Symbols Count: The number of query input symbols
+
 databento_marketdata_normalized_dbn_v3.symbols_count = {}
 
 -- Size: Symbols Count
@@ -5421,12 +5749,14 @@ databento_marketdata_normalized_dbn_v3.symbols_count.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.symbols_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.symbols_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbols_count, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbols_count, range, value, display)
 
   return offset + length, value
 end
 
--- System Code
+-- ***********************************************************************
+-- System Code: Type of system message
+
 databento_marketdata_normalized_dbn_v3.system_code = {}
 
 -- Size: System Code
@@ -5457,12 +5787,14 @@ databento_marketdata_normalized_dbn_v3.system_code.dissect = function(buffer, of
   local value = databento_marketdata_normalized_dbn_v3.system_code.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.system_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.system_code, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.system_code, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Rule
+-- ***********************************************************************
+-- Tick Rule: The tick rule
+
 databento_marketdata_normalized_dbn_v3.tick_rule = {}
 
 -- Size: Tick Rule
@@ -5483,12 +5815,14 @@ databento_marketdata_normalized_dbn_v3.tick_rule.dissect = function(buffer, offs
   local value = databento_marketdata_normalized_dbn_v3.tick_rule.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.tick_rule.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.tick_rule, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.tick_rule, range, value, display)
 
   return offset + length, value
 end
 
--- Total Imbalance Qty
+-- ***********************************************************************
+-- Total Imbalance Qty: The quantity of shares that are not paired at ref_price
+
 databento_marketdata_normalized_dbn_v3.total_imbalance_qty = {}
 
 -- Size: Total Imbalance Qty
@@ -5509,12 +5843,14 @@ databento_marketdata_normalized_dbn_v3.total_imbalance_qty.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.total_imbalance_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.total_imbalance_qty, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.total_imbalance_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Event
+-- ***********************************************************************
+-- Trading Event: Further information about a status update
+
 databento_marketdata_normalized_dbn_v3.trading_event = {}
 
 -- Size: Trading Event
@@ -5543,12 +5879,15 @@ databento_marketdata_normalized_dbn_v3.trading_event.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.trading_event.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.trading_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.trading_event, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.trading_event, range, value, display)
 
   return offset + length, value
 end
 
--- Ts Event
+-- ***********************************************************************
+-- Ts Event: The matching-engine-received timestamp expressed as the number of nanoseconds since the
+-- UNIX epoch
+
 databento_marketdata_normalized_dbn_v3.ts_event = {}
 
 -- Size: Ts Event
@@ -5569,19 +5908,22 @@ databento_marketdata_normalized_dbn_v3.ts_event.dissect = function(buffer, offse
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Ts Event: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ts In Delta
+-- ***********************************************************************
+-- Ts In Delta: The matching-engine-sending timestamp expressed as the number of nanoseconds before
+-- ts_recv
+
 databento_marketdata_normalized_dbn_v3.ts_in_delta = {}
 
 -- Size: Ts In Delta
@@ -5602,12 +5944,14 @@ databento_marketdata_normalized_dbn_v3.ts_in_delta.dissect = function(buffer, of
   local value = databento_marketdata_normalized_dbn_v3.ts_in_delta.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.ts_in_delta.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ts_in_delta, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ts_in_delta, range, value, display)
 
   return offset + length, value
 end
 
--- Ts Out
+-- ***********************************************************************
+-- Ts Out: Whether every record carries a ts_out trailer, the live gateway send timestamp
+
 databento_marketdata_normalized_dbn_v3.ts_out = {}
 
 -- Size: Ts Out
@@ -5622,8 +5966,8 @@ databento_marketdata_normalized_dbn_v3.ts_out.current = nil
 -- Generated: Ts Out
 databento_marketdata_normalized_dbn_v3.ts_out.generated = function(value, range, packet, parent)
   local display = databento_marketdata_normalized_dbn_v3.ts_out.display(value)
-  local ts_out = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ts_out, range, value, display)
-  ts_out:set_generated()
+  local ts_out = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ts_out, range, value, display)
+  tree.set_generated(ts_out)
 end
 
 -- Display: Ts Out
@@ -5643,12 +5987,15 @@ databento_marketdata_normalized_dbn_v3.ts_out.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.ts_out.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.ts_out.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ts_out, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ts_out, range, value, display)
 
   return offset + length, value
 end
 
--- Ts Out Time
+-- ***********************************************************************
+-- Ts Out Time: The live gateway send timestamp, present on every record when the metadata ts_out
+-- flag is set
+
 databento_marketdata_normalized_dbn_v3.ts_out_time = {}
 
 -- Size: Ts Out Time
@@ -5669,12 +6016,15 @@ databento_marketdata_normalized_dbn_v3.ts_out_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ts Recv
+-- ***********************************************************************
+-- Ts Recv: The capture-server-received timestamp expressed as the number of nanoseconds since the
+-- UNIX epoch
+
 databento_marketdata_normalized_dbn_v3.ts_recv = {}
 
 -- Size: Ts Recv
@@ -5695,19 +6045,22 @@ databento_marketdata_normalized_dbn_v3.ts_recv.dissect = function(buffer, offset
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Ts Recv: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ts Ref
+-- ***********************************************************************
+-- Ts Ref: The reference timestamp of the statistic value expressed as the number of nanoseconds
+-- since the UNIX epoch
+
 databento_marketdata_normalized_dbn_v3.ts_ref = {}
 
 -- Size: Ts Ref
@@ -5728,19 +6081,21 @@ databento_marketdata_normalized_dbn_v3.ts_ref.dissect = function(buffer, offset,
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Ts Ref: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: The underlying
+
 databento_marketdata_normalized_dbn_v3.underlying = {}
 
 -- Size: Underlying
@@ -5774,12 +6129,14 @@ databento_marketdata_normalized_dbn_v3.underlying.dissect = function(buffer, off
 
   local display = databento_marketdata_normalized_dbn_v3.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.underlying, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Id
+-- ***********************************************************************
+-- Underlying Id: The underlying id
+
 databento_marketdata_normalized_dbn_v3.underlying_id = {}
 
 -- Size: Underlying Id
@@ -5800,12 +6157,14 @@ databento_marketdata_normalized_dbn_v3.underlying_id.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.underlying_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.underlying_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.underlying_id, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.underlying_id, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Product
+-- ***********************************************************************
+-- Underlying Product: The underlying product
+
 databento_marketdata_normalized_dbn_v3.underlying_product = {}
 
 -- Size: Underlying Product
@@ -5826,12 +6185,14 @@ databento_marketdata_normalized_dbn_v3.underlying_product.dissect = function(buf
   local value = databento_marketdata_normalized_dbn_v3.underlying_product.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.underlying_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.underlying_product, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.underlying_product, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Measure
+-- ***********************************************************************
+-- Unit Of Measure: The unit of measure
+
 databento_marketdata_normalized_dbn_v3.unit_of_measure = {}
 
 -- Size: Unit Of Measure
@@ -5865,12 +6226,14 @@ databento_marketdata_normalized_dbn_v3.unit_of_measure.dissect = function(buffer
 
   local display = databento_marketdata_normalized_dbn_v3.unit_of_measure.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.unit_of_measure, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.unit_of_measure, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Measure Qty
+-- ***********************************************************************
+-- Unit Of Measure Qty: The unit of measure qty, where every 1 unit corresponds to 1e-9
+
 databento_marketdata_normalized_dbn_v3.unit_of_measure_qty = {}
 
 -- Size: Unit Of Measure Qty
@@ -5907,12 +6270,14 @@ databento_marketdata_normalized_dbn_v3.unit_of_measure_qty.dissect = function(bu
   local value = databento_marketdata_normalized_dbn_v3.unit_of_measure_qty.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.unit_of_measure_qty.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.unit_of_measure_qty, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.unit_of_measure_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Unpaired Qty
+-- ***********************************************************************
+-- Unpaired Qty: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.unpaired_qty = {}
 
 -- Size: Unpaired Qty
@@ -5933,12 +6298,14 @@ databento_marketdata_normalized_dbn_v3.unpaired_qty.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.unpaired_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.unpaired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.unpaired_qty, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.unpaired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Unpaired Side
+-- ***********************************************************************
+-- Unpaired Side: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.unpaired_side = {}
 
 -- Size: Unpaired Side
@@ -5965,12 +6332,14 @@ databento_marketdata_normalized_dbn_v3.unpaired_side.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.unpaired_side.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.unpaired_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.unpaired_side, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.unpaired_side, range, value, display)
 
   return offset + length, value
 end
 
--- Update Action
+-- ***********************************************************************
+-- Update Action: Indicates if the statistic is newly added or deleted
+
 databento_marketdata_normalized_dbn_v3.update_action = {}
 
 -- Size: Update Action
@@ -5996,12 +6365,14 @@ databento_marketdata_normalized_dbn_v3.update_action.dissect = function(buffer, 
   local value = databento_marketdata_normalized_dbn_v3.update_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.update_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.update_action, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.update_action, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Collar
+-- ***********************************************************************
+-- Upper Collar: Reserved for future use
+
 databento_marketdata_normalized_dbn_v3.upper_collar = {}
 
 -- Size: Upper Collar
@@ -6038,12 +6409,14 @@ databento_marketdata_normalized_dbn_v3.upper_collar.dissect = function(buffer, o
   local value = databento_marketdata_normalized_dbn_v3.upper_collar.translate(raw)
   local display = databento_marketdata_normalized_dbn_v3.upper_collar.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.upper_collar, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.upper_collar, range, value, display)
 
   return offset + length, value
 end
 
--- User Defined Instrument
+-- ***********************************************************************
+-- User Defined Instrument: Indicates if the instrument is user defined
+
 databento_marketdata_normalized_dbn_v3.user_defined_instrument = {}
 
 -- Size: User Defined Instrument
@@ -6069,12 +6442,14 @@ databento_marketdata_normalized_dbn_v3.user_defined_instrument.dissect = functio
   local value = databento_marketdata_normalized_dbn_v3.user_defined_instrument.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.user_defined_instrument.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.user_defined_instrument, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.user_defined_instrument, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The DBN schema version number
+
 databento_marketdata_normalized_dbn_v3.version = {}
 
 -- Size: Version
@@ -6095,12 +6470,14 @@ databento_marketdata_normalized_dbn_v3.version.dissect = function(buffer, offset
   local value = databento_marketdata_normalized_dbn_v3.version.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.version, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: The total volume traded during the aggregation period
+
 databento_marketdata_normalized_dbn_v3.volume = {}
 
 -- Size: Volume
@@ -6121,7 +6498,7 @@ databento_marketdata_normalized_dbn_v3.volume.dissect = function(buffer, offset,
   local value = databento_marketdata_normalized_dbn_v3.volume.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.volume, range, value, display)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -6131,7 +6508,9 @@ end
 -- Dissect Databento MarketData Normalized Dbn 3
 -----------------------------------------------------------------------
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: A control message: key=value fields separated by |, ending on a newline
+
 databento_marketdata_normalized_dbn_v3.control_message = {}
 
 -- Display: Control Message
@@ -6158,16 +6537,16 @@ databento_marketdata_normalized_dbn_v3.control_message.dissect = function(buffer
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.control_message, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.control_message.fields, bounded, offset, packet, parent, size_of_control_message)
     if not decoded then
       undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v3.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
     end
-    parent:set_len(size_of_control_message)
+    tree.set_len(parent, size_of_control_message)
     local display = databento_marketdata_normalized_dbn_v3.control_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6206,7 +6585,9 @@ local control_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Client Stream
+-- ***********************************************************************
+-- Client Stream: The client's control messages: authentication, subscriptions and the session start
+
 databento_marketdata_normalized_dbn_v3.client_stream = {}
 
 -- Verify required size of Tcp packet
@@ -6244,7 +6625,9 @@ databento_marketdata_normalized_dbn_v3.client_stream.dissect = function(buffer, 
   return index
 end
 
--- Bid Ask Pair
+-- ***********************************************************************
+-- Bid Ask Pair: A level
+
 databento_marketdata_normalized_dbn_v3.bid_ask_pair = {}
 
 -- Size: Bid Ask Pair
@@ -6290,12 +6673,12 @@ end
 databento_marketdata_normalized_dbn_v3.bid_ask_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bid_ask_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bid_ask_pair, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.bid_ask_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.bid_ask_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6304,7 +6687,10 @@ databento_marketdata_normalized_dbn_v3.bid_ask_pair.dissect = function(buffer, o
   end
 end
 
--- Flags
+-- ***********************************************************************
+-- Flags: A bit field indicating event end, message characteristics, and data quality; declared
+-- least significant bit first
+
 databento_marketdata_normalized_dbn_v3.flags = {}
 
 -- Size: Flags
@@ -6357,28 +6743,28 @@ end
 databento_marketdata_normalized_dbn_v3.flags.bits = function(range, value, packet, parent)
 
   -- Reserved Flag: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.reserved_flag, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.reserved_flag, range, value)
 
   -- Publisher Specific: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.publisher_specific, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.publisher_specific, range, value)
 
   -- Maybe Bad Book: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.maybe_bad_book, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.maybe_bad_book, range, value)
 
   -- Bad Ts Recv: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bad_ts_recv, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bad_ts_recv, range, value)
 
   -- Mbp: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mbp, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mbp, range, value)
 
   -- Snapshot: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.snapshot, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.snapshot, range, value)
 
   -- Tob: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.tob, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.tob, range, value)
 
   -- Last: bit
-  parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.last, range, value)
+  tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.last, range, value)
 end
 
 -- Dissect: Flags
@@ -6387,7 +6773,7 @@ databento_marketdata_normalized_dbn_v3.flags.dissect = function(buffer, offset, 
   local range = buffer(offset, size)
   local value = databento_marketdata_normalized_dbn_v3.flags.parse(range)
   local display = databento_marketdata_normalized_dbn_v3.flags.display(range, value, packet, parent)
-  local element = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.flags, range, display)
+  local element = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.flags, range, display)
 
   if show.structs then
     databento_marketdata_normalized_dbn_v3.flags.bits(range, value, packet, element)
@@ -6396,7 +6782,10 @@ databento_marketdata_normalized_dbn_v3.flags.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- Bbo Msg
+-- ***********************************************************************
+-- Bbo Msg: Subsampled market by price with a known book depth of 1; the record of the bbo-1s and
+-- bbo-1m schemas
+
 databento_marketdata_normalized_dbn_v3.bbo_msg = {}
 
 -- Size: Bbo Msg
@@ -6470,12 +6859,12 @@ end
 databento_marketdata_normalized_dbn_v3.bbo_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.bbo_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.bbo_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.bbo_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.bbo_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6484,7 +6873,9 @@ databento_marketdata_normalized_dbn_v3.bbo_msg.dissect = function(buffer, offset
   end
 end
 
--- Consolidated Bid Ask Pair
+-- ***********************************************************************
+-- Consolidated Bid Ask Pair: A price level consolidated from multiple venues
+
 databento_marketdata_normalized_dbn_v3.consolidated_bid_ask_pair = {}
 
 -- Size: Consolidated Bid Ask Pair
@@ -6546,12 +6937,12 @@ end
 databento_marketdata_normalized_dbn_v3.consolidated_bid_ask_pair.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.consolidated_bid_ask_pair, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.consolidated_bid_ask_pair, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.consolidated_bid_ask_pair.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.consolidated_bid_ask_pair.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6560,7 +6951,10 @@ databento_marketdata_normalized_dbn_v3.consolidated_bid_ask_pair.dissect = funct
   end
 end
 
--- Cbbo Msg
+-- ***********************************************************************
+-- Cbbo Msg: Subsampled consolidated market by price with a known book depth of 1; the record of the
+-- cbbo-1s and cbbo-1m schemas
+
 databento_marketdata_normalized_dbn_v3.cbbo_msg = {}
 
 -- Size: Cbbo Msg
@@ -6630,12 +7024,12 @@ end
 databento_marketdata_normalized_dbn_v3.cbbo_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.cbbo_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.cbbo_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.cbbo_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.cbbo_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6644,7 +7038,10 @@ databento_marketdata_normalized_dbn_v3.cbbo_msg.dissect = function(buffer, offse
   end
 end
 
--- Cmbp 1 Msg
+-- ***********************************************************************
+-- Cmbp 1 Msg: Consolidated market by price implementation with a known book depth of 1; the record
+-- of the cmbp-1 and tcbbo schemas
+
 databento_marketdata_normalized_dbn_v3.cmbp_1_msg = {}
 
 -- Size: Cmbp 1 Msg
@@ -6714,12 +7111,12 @@ end
 databento_marketdata_normalized_dbn_v3.cmbp_1_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.cmbp_1_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.cmbp_1_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.cmbp_1_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.cmbp_1_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6728,7 +7125,9 @@ databento_marketdata_normalized_dbn_v3.cmbp_1_msg.dissect = function(buffer, off
   end
 end
 
--- Mbo Msg
+-- ***********************************************************************
+-- Mbo Msg: A market-by-order (MBO) tick message
+
 databento_marketdata_normalized_dbn_v3.mbo_msg = {}
 
 -- Size: Mbo Msg
@@ -6790,12 +7189,12 @@ end
 databento_marketdata_normalized_dbn_v3.mbo_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mbo_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mbo_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.mbo_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.mbo_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6804,7 +7203,9 @@ databento_marketdata_normalized_dbn_v3.mbo_msg.dissect = function(buffer, offset
   end
 end
 
--- Stat Msg
+-- ***********************************************************************
+-- Stat Msg: A statistics message; the record of the statistics schema
+
 databento_marketdata_normalized_dbn_v3.stat_msg = {}
 
 -- Size: Stat Msg
@@ -6874,12 +7275,12 @@ end
 databento_marketdata_normalized_dbn_v3.stat_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.stat_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.stat_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.stat_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.stat_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6888,7 +7289,10 @@ databento_marketdata_normalized_dbn_v3.stat_msg.dissect = function(buffer, offse
   end
 end
 
--- System Msg
+-- ***********************************************************************
+-- System Msg: A non-error message from the Databento Live Subscription Gateway (LSG); also used for
+-- heartbeating
+
 databento_marketdata_normalized_dbn_v3.system_msg = {}
 
 -- Size: System Msg
@@ -6918,12 +7322,12 @@ end
 databento_marketdata_normalized_dbn_v3.system_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.system_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.system_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.system_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.system_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6932,7 +7336,9 @@ databento_marketdata_normalized_dbn_v3.system_msg.dissect = function(buffer, off
   end
 end
 
--- Symbol Mapping Msg
+-- ***********************************************************************
+-- Symbol Mapping Msg: A symbol mapping message, which maps a symbol of one SType to another
+
 databento_marketdata_normalized_dbn_v3.symbol_mapping_msg = {}
 
 -- Size: Symbol Mapping Msg
@@ -6978,12 +7384,12 @@ end
 databento_marketdata_normalized_dbn_v3.symbol_mapping_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.symbol_mapping_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.symbol_mapping_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6992,7 +7398,9 @@ databento_marketdata_normalized_dbn_v3.symbol_mapping_msg.dissect = function(buf
   end
 end
 
--- Error Msg
+-- ***********************************************************************
+-- Error Msg: An error message from the Databento Live Subscription Gateway (LSG)
+
 databento_marketdata_normalized_dbn_v3.error_msg = {}
 
 -- Size: Error Msg
@@ -7026,12 +7434,12 @@ end
 databento_marketdata_normalized_dbn_v3.error_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.error_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.error_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.error_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.error_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7040,7 +7448,9 @@ databento_marketdata_normalized_dbn_v3.error_msg.dissect = function(buffer, offs
   end
 end
 
--- Imbalance Msg
+-- ***********************************************************************
+-- Imbalance Msg: An auction imbalance message; the record of the imbalance schema
+
 databento_marketdata_normalized_dbn_v3.imbalance_msg = {}
 
 -- Size: Imbalance Msg
@@ -7150,12 +7560,12 @@ end
 databento_marketdata_normalized_dbn_v3.imbalance_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.imbalance_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.imbalance_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.imbalance_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.imbalance_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7164,7 +7574,9 @@ databento_marketdata_normalized_dbn_v3.imbalance_msg.dissect = function(buffer, 
   end
 end
 
--- Instrument Def Msg
+-- ***********************************************************************
+-- Instrument Def Msg: A definition of an instrument; the record of the definition schema
+
 databento_marketdata_normalized_dbn_v3.instrument_def_msg = {}
 
 -- Size: Instrument Def Msg
@@ -7470,12 +7882,12 @@ end
 databento_marketdata_normalized_dbn_v3.instrument_def_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.instrument_def_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.instrument_def_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.instrument_def_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.instrument_def_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7484,7 +7896,9 @@ databento_marketdata_normalized_dbn_v3.instrument_def_msg.dissect = function(buf
   end
 end
 
--- Status Msg
+-- ***********************************************************************
+-- Status Msg: A trading status update message; the record of the status schema
+
 databento_marketdata_normalized_dbn_v3.status_msg = {}
 
 -- Size: Status Msg
@@ -7542,12 +7956,12 @@ end
 databento_marketdata_normalized_dbn_v3.status_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.status_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.status_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.status_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.status_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7556,7 +7970,9 @@ databento_marketdata_normalized_dbn_v3.status_msg.dissect = function(buffer, off
   end
 end
 
--- Ohlcv Msg
+-- ***********************************************************************
+-- Ohlcv Msg: Open, high, low, close, and volume; the record of the ohlcv schemas
+
 databento_marketdata_normalized_dbn_v3.ohlcv_msg = {}
 
 -- Size: Ohlcv Msg
@@ -7598,12 +8014,12 @@ end
 databento_marketdata_normalized_dbn_v3.ohlcv_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.ohlcv_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.ohlcv_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.ohlcv_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.ohlcv_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7612,7 +8028,9 @@ databento_marketdata_normalized_dbn_v3.ohlcv_msg.dissect = function(buffer, offs
   end
 end
 
--- Mbp 10 Msg
+-- ***********************************************************************
+-- Mbp 10 Msg: Market by price implementation with a known book depth of 10
+
 databento_marketdata_normalized_dbn_v3.mbp_10_msg = {}
 
 -- Size: Mbp 10 Msg
@@ -7676,12 +8094,12 @@ end
 databento_marketdata_normalized_dbn_v3.mbp_10_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mbp_10_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mbp_10_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.mbp_10_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.mbp_10_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7690,7 +8108,10 @@ databento_marketdata_normalized_dbn_v3.mbp_10_msg.dissect = function(buffer, off
   end
 end
 
--- Mbp 1 Msg
+-- ***********************************************************************
+-- Mbp 1 Msg: Market by price implementation with a known book depth of 1; the record of the mbp-1
+-- and tbbo schemas
+
 databento_marketdata_normalized_dbn_v3.mbp_1_msg = {}
 
 -- Size: Mbp 1 Msg
@@ -7752,12 +8173,12 @@ end
 databento_marketdata_normalized_dbn_v3.mbp_1_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mbp_1_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mbp_1_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.mbp_1_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.mbp_1_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7766,7 +8187,10 @@ databento_marketdata_normalized_dbn_v3.mbp_1_msg.dissect = function(buffer, offs
   end
 end
 
--- Trade Msg
+-- ***********************************************************************
+-- Trade Msg: Market by price implementation with a book depth of 0; equivalent to MBP-0, the record
+-- of the trades schema
+
 databento_marketdata_normalized_dbn_v3.trade_msg = {}
 
 -- Size: Trade Msg
@@ -7824,12 +8248,12 @@ end
 databento_marketdata_normalized_dbn_v3.trade_msg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.trade_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.trade_msg, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.trade_msg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.trade_msg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7838,7 +8262,9 @@ databento_marketdata_normalized_dbn_v3.trade_msg.dissect = function(buffer, offs
   end
 end
 
--- Record Body
+-- ***********************************************************************
+-- Record Body: Branch
+
 databento_marketdata_normalized_dbn_v3.record_body = {}
 
 -- Dispatch: Record Body
@@ -7878,7 +8304,9 @@ databento_marketdata_normalized_dbn_v3.record_body.dissect = function(buffer, of
   return offset
 end
 
--- Record Header
+-- ***********************************************************************
+-- Record Header: DBN common header of every record
+
 databento_marketdata_normalized_dbn_v3.record_header = {}
 
 -- Size: Record Header
@@ -7920,12 +8348,12 @@ end
 databento_marketdata_normalized_dbn_v3.record_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.record_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.record_header, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.record_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.record_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7934,7 +8362,10 @@ databento_marketdata_normalized_dbn_v3.record_header.dissect = function(buffer, 
   end
 end
 
--- Record
+-- ***********************************************************************
+-- Record: A DBN record: the common header, the record its rtype selects, and the ts_out trailer
+-- when the metadata asks for it
+
 databento_marketdata_normalized_dbn_v3.record = {}
 
 -- Display: Record
@@ -7976,16 +8407,16 @@ databento_marketdata_normalized_dbn_v3.record.dissect = function(buffer, offset,
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.record, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.record, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.record.fields, bounded, offset, packet, parent, size_of_record)
     if not decoded then
       undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v3.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
     end
-    parent:set_len(size_of_record)
+    tree.set_len(parent, size_of_record)
     local display = databento_marketdata_normalized_dbn_v3.record.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8022,7 +8453,9 @@ local record_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Mapping Interval
+-- ***********************************************************************
+-- Mapping Interval: The resolution of a symbol for a date range
+
 databento_marketdata_normalized_dbn_v3.mapping_interval = {}
 
 -- Size: Mapping Interval
@@ -8042,8 +8475,8 @@ databento_marketdata_normalized_dbn_v3.mapping_interval.fields = function(buffer
 
   -- Implicit Mapping Interval Index
   if mapping_interval_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mapping_interval_index, mapping_interval_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mapping_interval_index, mapping_interval_index)
+    tree.set_generated(iteration)
   end
 
   -- Start Date: u32
@@ -8062,12 +8495,12 @@ end
 databento_marketdata_normalized_dbn_v3.mapping_interval.dissect = function(buffer, offset, packet, parent, mapping_interval_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.mapping_interval, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.mapping_interval, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.mapping_interval.fields(buffer, offset, packet, parent, mapping_interval_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.mapping_interval.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8076,7 +8509,9 @@ databento_marketdata_normalized_dbn_v3.mapping_interval.dissect = function(buffe
   end
 end
 
--- Symbol Mapping
+-- ***********************************************************************
+-- Symbol Mapping: The mappings of one raw symbol
+
 databento_marketdata_normalized_dbn_v3.symbol_mapping = {}
 
 -- Calculate size of: Symbol Mapping
@@ -8105,8 +8540,8 @@ databento_marketdata_normalized_dbn_v3.symbol_mapping.fields = function(buffer, 
 
   -- Implicit Symbol Mapping Index
   if symbol_mapping_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping_index, symbol_mapping_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping_index, symbol_mapping_index)
+    tree.set_generated(iteration)
   end
 
   -- Raw Symbol In: [c_char; 71]
@@ -8127,12 +8562,12 @@ end
 databento_marketdata_normalized_dbn_v3.symbol_mapping.dissect = function(buffer, offset, packet, parent, symbol_mapping_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.symbol_mapping.fields(buffer, offset, packet, parent, symbol_mapping_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.symbol_mapping.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8141,7 +8576,9 @@ databento_marketdata_normalized_dbn_v3.symbol_mapping.dissect = function(buffer,
   end
 end
 
--- Metadata
+-- ***********************************************************************
+-- Metadata: DBN metadata header, once at the start of a file or stream
+
 databento_marketdata_normalized_dbn_v3.metadata = {}
 
 -- Display: Metadata
@@ -8259,16 +8696,16 @@ databento_marketdata_normalized_dbn_v3.metadata.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.metadata, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.metadata, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.metadata.fields, bounded, offset, packet, parent, size_of_metadata)
     if not decoded then
       undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v3.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
     end
-    parent:set_len(size_of_metadata)
+    tree.set_len(parent, size_of_metadata)
     local display = databento_marketdata_normalized_dbn_v3.metadata.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8284,7 +8721,10 @@ databento_marketdata_normalized_dbn_v3.metadata.dissect = function(buffer, offse
   end
 end
 
--- Authentication Response
+-- ***********************************************************************
+-- Authentication Response: The gateway sends this response following the client's authentication
+-- request (success, and error or session_id)
+
 databento_marketdata_normalized_dbn_v3.authentication_response = {}
 
 -- Calculate size of: Authentication Response
@@ -8315,12 +8755,12 @@ end
 databento_marketdata_normalized_dbn_v3.authentication_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.authentication_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.authentication_response, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.authentication_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.authentication_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8329,7 +8769,10 @@ databento_marketdata_normalized_dbn_v3.authentication_response.dissect = functio
   end
 end
 
--- Challenge Request
+-- ***********************************************************************
+-- Challenge Request: The gateway sends this message immediately following the greeting message to
+-- authenticate the client (cram: a randomly-generated challenge string)
+
 databento_marketdata_normalized_dbn_v3.challenge_request = {}
 
 -- Calculate size of: Challenge Request
@@ -8360,12 +8803,12 @@ end
 databento_marketdata_normalized_dbn_v3.challenge_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.challenge_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.challenge_request, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.challenge_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.challenge_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8374,7 +8817,10 @@ databento_marketdata_normalized_dbn_v3.challenge_request.dissect = function(buff
   end
 end
 
--- Greeting
+-- ***********************************************************************
+-- Greeting: The message sent by the gateway immediately after a client connects (lsg_version: the
+-- live gateway version)
+
 databento_marketdata_normalized_dbn_v3.greeting = {}
 
 -- Calculate size of: Greeting
@@ -8405,12 +8851,12 @@ end
 databento_marketdata_normalized_dbn_v3.greeting.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_databento_marketdata_normalized_dbn_v3.fields.greeting, buffer(offset, 0))
+    parent = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3.fields.greeting, buffer(offset, 0))
     local index = databento_marketdata_normalized_dbn_v3.greeting.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = databento_marketdata_normalized_dbn_v3.greeting.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8419,7 +8865,9 @@ databento_marketdata_normalized_dbn_v3.greeting.dissect = function(buffer, offse
   end
 end
 
--- Gateway Stream
+-- ***********************************************************************
+-- Gateway Stream: The gateway's control messages, then the DBN stream: its metadata, then records
+
 databento_marketdata_normalized_dbn_v3.gateway_stream = {}
 
 -- Verify required size of Tcp packet
@@ -8657,7 +9105,9 @@ databento_marketdata_normalized_dbn_v3.gateway_stream.dissect = function(buffer,
   return index
 end
 
--- File
+-- ***********************************************************************
+-- File: A DBN file: the metadata, then records to its end
+
 databento_marketdata_normalized_dbn_v3.file = {}
 
 -- Verify required size of File packet
@@ -8853,12 +9303,12 @@ function omi_databento_marketdata_normalized_dbn_v3.dissector(buffer, packet, pa
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
     return databento_marketdata_normalized_dbn_v3.client_stream.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
   return databento_marketdata_normalized_dbn_v3.gateway_stream.dissect(buffer, packet, protocol)
 end
 
@@ -8938,7 +9388,7 @@ local omi_databento_marketdata_normalized_dbn_v3_file = Proto("Omi.Databento.Mar
 function omi_databento_marketdata_normalized_dbn_v3_file.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_databento_marketdata_normalized_dbn_v3.name
 
-  local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
   return databento_marketdata_normalized_dbn_v3.file.dissect(buffer, packet, protocol)
 end
 

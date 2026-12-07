@@ -75,6 +75,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -91,7 +105,9 @@ end
 -- AsiaNext AsiaNextDerivatives Replay Amd 1.3 Fields
 -----------------------------------------------------------------------
 
--- Begin Seq No
+-- ***********************************************************************
+-- Begin Seq No: Stream seqNo of first message requested, 0 for the earliest available
+
 asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no = {}
 
 -- Size: Begin Seq No
@@ -112,12 +128,14 @@ asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no.dissect = function(buf
   local value = asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.begin_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.begin_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq No
+-- ***********************************************************************
+-- End Seq No: Stream seqNo of last message requested, 0 for the last available
+
 asianext_asianextderivatives_replay_amd_v1_3.end_seq_no = {}
 
 -- Size: End Seq No
@@ -138,12 +156,14 @@ asianext_asianextderivatives_replay_amd_v1_3.end_seq_no.dissect = function(buffe
   local value = asianext_asianextderivatives_replay_amd_v1_3.end_seq_no.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.end_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.end_seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.end_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Length of market data message, including header
+
 asianext_asianextderivatives_replay_amd_v1_3.msg_length = {}
 
 -- Size: Msg Length
@@ -164,12 +184,14 @@ asianext_asianextderivatives_replay_amd_v1_3.msg_length.dissect = function(buffe
   local value = asianext_asianextderivatives_replay_amd_v1_3.msg_length.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.msg_length, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type identifier
+
 asianext_asianextderivatives_replay_amd_v1_3.msg_type = {}
 
 -- Size: Msg Type
@@ -196,12 +218,14 @@ asianext_asianextderivatives_replay_amd_v1_3.msg_type.dissect = function(buffer,
   local value = asianext_asianextderivatives_replay_amd_v1_3.msg_type.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.msg_type, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: As assigned by AsiaNext for the recipient
+
 asianext_asianextderivatives_replay_amd_v1_3.password = {}
 
 -- Size: Password
@@ -235,12 +259,14 @@ asianext_asianextderivatives_replay_amd_v1_3.password.dissect = function(buffer,
 
   local display = asianext_asianextderivatives_replay_amd_v1_3.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.password, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Response Code
+-- ***********************************************************************
+-- Response Code: Replay response code
+
 asianext_asianextderivatives_replay_amd_v1_3.response_code = {}
 
 -- Size: Response Code
@@ -268,12 +294,14 @@ asianext_asianextderivatives_replay_amd_v1_3.response_code.dissect = function(bu
   local value = asianext_asianextderivatives_replay_amd_v1_3.response_code.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.response_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.response_code, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.response_code, range, value, display)
 
   return offset + length, value
 end
 
--- Seq No
+-- ***********************************************************************
+-- Seq No: Sequence number of this message in the market data stream for the current trading day
+
 asianext_asianextderivatives_replay_amd_v1_3.seq_no = {}
 
 -- Size: Seq No
@@ -294,12 +322,14 @@ asianext_asianextderivatives_replay_amd_v1_3.seq_no.dissect = function(buffer, o
   local value = asianext_asianextderivatives_replay_amd_v1_3.seq_no.parse(range)
   local display = asianext_asianextderivatives_replay_amd_v1_3.seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.seq_no, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: As assigned by AsiaNext for the recipient
+
 asianext_asianextderivatives_replay_amd_v1_3.username = {}
 
 -- Size: Username
@@ -333,7 +363,7 @@ asianext_asianextderivatives_replay_amd_v1_3.username.dissect = function(buffer,
 
   local display = asianext_asianextderivatives_replay_amd_v1_3.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.username, range, value, display)
+  tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -343,7 +373,10 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives Replay Amd 1.3
 -----------------------------------------------------------------------
 
--- Replay Response Message
+-- ***********************************************************************
+-- Replay Response Message: AsiaNext will send a Replay Response message to the recipient to
+-- acknowledge a successful Login or to report problems with a Resend Request.
+
 asianext_asianextderivatives_replay_amd_v1_3.replay_response_message = {}
 
 -- Size: Replay Response Message
@@ -369,12 +402,12 @@ end
 asianext_asianextderivatives_replay_amd_v1_3.replay_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_response_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_replay_amd_v1_3.replay_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_replay_amd_v1_3.replay_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -383,7 +416,10 @@ asianext_asianextderivatives_replay_amd_v1_3.replay_response_message.dissect = f
   end
 end
 
--- Replay Request Message
+-- ***********************************************************************
+-- Replay Request Message: The recipient sends a Replay Request message to request a particular
+-- message or range of messages from the replay server.
+
 asianext_asianextderivatives_replay_amd_v1_3.replay_request_message = {}
 
 -- Size: Replay Request Message
@@ -413,12 +449,12 @@ end
 asianext_asianextderivatives_replay_amd_v1_3.replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_request_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_replay_amd_v1_3.replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_replay_amd_v1_3.replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -427,7 +463,10 @@ asianext_asianextderivatives_replay_amd_v1_3.replay_request_message.dissect = fu
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: If a recipient wishes to use the message replay service, they must first be
+-- authenticated by sending a Login message to the relevant replay server.
+
 asianext_asianextderivatives_replay_amd_v1_3.login_message = {}
 
 -- Size: Login Message
@@ -457,12 +496,12 @@ end
 asianext_asianextderivatives_replay_amd_v1_3.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.login_message, buffer(offset, 0))
     local index = asianext_asianextderivatives_replay_amd_v1_3.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_replay_amd_v1_3.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -471,7 +510,9 @@ asianext_asianextderivatives_replay_amd_v1_3.login_message.dissect = function(bu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 asianext_asianextderivatives_replay_amd_v1_3.payload = {}
 
 -- Dispatch: Payload
@@ -491,7 +532,9 @@ asianext_asianextderivatives_replay_amd_v1_3.payload.dissect = function(buffer, 
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Aquis market data message header
+
 asianext_asianextderivatives_replay_amd_v1_3.message_header = {}
 
 -- Size: Message Header
@@ -525,12 +568,12 @@ end
 asianext_asianextderivatives_replay_amd_v1_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.message_header, buffer(offset, 0))
     local index = asianext_asianextderivatives_replay_amd_v1_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = asianext_asianextderivatives_replay_amd_v1_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -539,7 +582,9 @@ asianext_asianextderivatives_replay_amd_v1_3.message_header.dissect = function(b
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Aquis Amd Message
+
 asianext_asianextderivatives_replay_amd_v1_3.message = {}
 
 -- Display: Message
@@ -572,16 +617,16 @@ asianext_asianextderivatives_replay_amd_v1_3.message.dissect = function(buffer, 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_replay_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = asianext_asianextderivatives_replay_amd_v1_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -618,7 +663,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Aquis Tcp Packet
+
 asianext_asianextderivatives_replay_amd_v1_3.packet = {}
 
 -- Verify required size of Tcp packet
@@ -677,7 +724,7 @@ function omi_asianext_asianextderivatives_replay_amd_v1_3.dissector(buffer, pack
   packet.cols.protocol = omi_asianext_asianextderivatives_replay_amd_v1_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3, buffer(), omi_asianext_asianextderivatives_replay_amd_v1_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_asianext_asianextderivatives_replay_amd_v1_3, buffer(), omi_asianext_asianextderivatives_replay_amd_v1_3.description, "("..buffer:len().." Bytes)")
   return asianext_asianextderivatives_replay_amd_v1_3.packet.dissect(buffer, packet, protocol)
 end
 

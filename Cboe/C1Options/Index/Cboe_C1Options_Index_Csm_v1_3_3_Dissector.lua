@@ -118,6 +118,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -134,7 +148,9 @@ end
 -- Cboe C1Options Index Csm 1.3.3 Fields
 -----------------------------------------------------------------------
 
--- First Msg Seq Num
+-- ***********************************************************************
+-- First Msg Seq Num: The sequence number on the first message in this packet
+
 cboe_c1options_index_csm_v1_3_3.first_msg_seq_num = {}
 
 -- Size: First Msg Seq Num
@@ -155,12 +171,14 @@ cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.dissect = function(buffer, off
   local value = cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.first_msg_seq_num, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.first_msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px Exponent
+-- ***********************************************************************
+-- Md Entry Px Exponent: Index value associated with MDEntryType
+
 cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent = {}
 
 -- Size: Md Entry Px Exponent
@@ -181,12 +199,14 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.dissect = function(buffer, 
   local value = cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_exponent, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Px Mantissa
+-- ***********************************************************************
+-- Md Entry Px Mantissa: Index value associated with MDEntryType
+
 cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa = {}
 
 -- Size: Md Entry Px Mantissa
@@ -207,12 +227,14 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.dissect = function(buffer, 
   local value = cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_mantissa, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_mantissa, range, value, display)
 
   return offset + length, value
 end
 
--- Md Entry Type
+-- ***********************************************************************
+-- Md Entry Type: Entry Type. See table: 10 – MD Entry Type
+
 cboe_c1options_index_csm_v1_3_3.md_entry_type = {}
 
 -- Size: Md Entry Type
@@ -239,12 +261,14 @@ cboe_c1options_index_csm_v1_3_3.md_entry_type.dissect = function(buffer, offset,
   local value = cboe_c1options_index_csm_v1_3_3.md_entry_type.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: The number of messages in this packet
+
 cboe_c1options_index_csm_v1_3_3.message_count = {}
 
 -- Size: Message Count
@@ -265,12 +289,14 @@ cboe_c1options_index_csm_v1_3_3.message_count.dissect = function(buffer, offset,
   local value = cboe_c1options_index_csm_v1_3_3.message_count.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of the message in bytes
+
 cboe_c1options_index_csm_v1_3_3.message_length = {}
 
 -- Size: Message Length
@@ -291,12 +317,14 @@ cboe_c1options_index_csm_v1_3_3.message_length.dissect = function(buffer, offset
   local value = cboe_c1options_index_csm_v1_3_3.message_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_c1options_index_csm_v1_3_3.message_type = {}
 
 -- Size: Message Type
@@ -317,12 +345,14 @@ cboe_c1options_index_csm_v1_3_3.message_type.dissect = function(buffer, offset, 
   local value = cboe_c1options_index_csm_v1_3_3.message_type.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: Message Sequence Number
+
 cboe_c1options_index_csm_v1_3_3.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -343,12 +373,14 @@ cboe_c1options_index_csm_v1_3_3.msg_seq_num.dissect = function(buffer, offset, p
   local value = cboe_c1options_index_csm_v1_3_3.msg_seq_num.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- No Md Entries
+-- ***********************************************************************
+-- No Md Entries: Number of MDEntries in this message. Will not exceed 255
+
 cboe_c1options_index_csm_v1_3_3.no_md_entries = {}
 
 -- Size: No Md Entries
@@ -369,12 +401,14 @@ cboe_c1options_index_csm_v1_3_3.no_md_entries.dissect = function(buffer, offset,
   local value = cboe_c1options_index_csm_v1_3_3.no_md_entries.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.no_md_entries.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.no_md_entries, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.no_md_entries, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet including this length field and the version
+
 cboe_c1options_index_csm_v1_3_3.packet_length = {}
 
 -- Size: Packet Length
@@ -395,12 +429,14 @@ cboe_c1options_index_csm_v1_3_3.packet_length.dissect = function(buffer, offset,
   local value = cboe_c1options_index_csm_v1_3_3.packet_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.packet_length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sending Time
+-- ***********************************************************************
+-- Sending Time: The time that this packet was sent. It applies to all messages in this packet.
+
 cboe_c1options_index_csm_v1_3_3.sending_time = {}
 
 -- Size: Sending Time
@@ -421,12 +457,14 @@ cboe_c1options_index_csm_v1_3_3.sending_time.dissect = function(buffer, offset, 
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Symbol Length
+-- ***********************************************************************
+-- Symbol Length: Index symbol
+
 cboe_c1options_index_csm_v1_3_3.symbol_length = {}
 
 -- Size: Symbol Length
@@ -447,12 +485,14 @@ cboe_c1options_index_csm_v1_3_3.symbol_length.dissect = function(buffer, offset,
   local value = cboe_c1options_index_csm_v1_3_3.symbol_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.symbol_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.symbol_length, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.symbol_length, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Text
+-- ***********************************************************************
+-- Symbol Text: Index symbol
+
 cboe_c1options_index_csm_v1_3_3.symbol_text = {}
 
 -- Display: Symbol Text
@@ -466,12 +506,14 @@ cboe_c1options_index_csm_v1_3_3.symbol_text.dissect = function(buffer, offset, p
   local value = range:string()
   local display = cboe_c1options_index_csm_v1_3_3.symbol_text.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.symbol_text, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.symbol_text, range, value, display)
 
   return offset + size, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: The Template ID is for decoding the message.
+
 cboe_c1options_index_csm_v1_3_3.template_id = {}
 
 -- Size: Template Id
@@ -497,12 +539,15 @@ cboe_c1options_index_csm_v1_3_3.template_id.dissect = function(buffer, offset, p
   local value = cboe_c1options_index_csm_v1_3_3.template_id.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.template_id, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: The version associated with the contents and format of this header. Currently, this will
+-- be a constant value of 1.
+
 cboe_c1options_index_csm_v1_3_3.version = {}
 
 -- Size: Version
@@ -523,7 +568,7 @@ cboe_c1options_index_csm_v1_3_3.version.dissect = function(buffer, offset, packe
   local value = cboe_c1options_index_csm_v1_3_3.version.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.version, range, value, display)
+  tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -533,7 +578,10 @@ end
 -- Dissect Cboe C1Options Index Csm 1.3.3
 -----------------------------------------------------------------------
 
--- Heartbeat Message
+-- ***********************************************************************
+-- Heartbeat Message: This message contains only a standard header. The heartbeat will repeat at a
+-- regular interval.
+
 cboe_c1options_index_csm_v1_3_3.heartbeat_message = {}
 
 -- Display: Heartbeat Message
@@ -550,7 +598,9 @@ cboe_c1options_index_csm_v1_3_3.heartbeat_message.dissect = function(buffer, off
   return offset
 end
 
+-- ***********************************************************************
 -- Md Entry Px
+
 cboe_c1options_index_csm_v1_3_3.md_entry_px = {}
 
 -- Size: Md Entry Px
@@ -580,12 +630,12 @@ end
 cboe_c1options_index_csm_v1_3_3.md_entry_px.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.md_entry_px.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.md_entry_px.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -594,7 +644,9 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px.dissect = function(buffer, offset, p
   end
 end
 
--- Md Entries
+-- ***********************************************************************
+-- Md Entries: The Following Fields Repeat NoMDEntries times
+
 cboe_c1options_index_csm_v1_3_3.md_entries = {}
 
 -- Size: Md Entries
@@ -613,8 +665,8 @@ cboe_c1options_index_csm_v1_3_3.md_entries.fields = function(buffer, offset, pac
 
   -- Implicit Md Entries Index
   if md_entries_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entries_index, md_entries_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entries_index, md_entries_index)
+    tree.set_generated(iteration)
   end
 
   -- Md Entry Type: single byte string
@@ -630,12 +682,12 @@ end
 cboe_c1options_index_csm_v1_3_3.md_entries.dissect = function(buffer, offset, packet, parent, md_entries_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entries, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.md_entries, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.md_entries.fields(buffer, offset, packet, parent, md_entries_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.md_entries.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -644,7 +696,9 @@ cboe_c1options_index_csm_v1_3_3.md_entries.dissect = function(buffer, offset, pa
   end
 end
 
+-- ***********************************************************************
 -- Symbol
+
 cboe_c1options_index_csm_v1_3_3.symbol = {}
 
 -- Calculate size of: Symbol
@@ -681,12 +735,12 @@ end
 cboe_c1options_index_csm_v1_3_3.symbol.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.symbol, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.symbol, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.symbol.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.symbol.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -695,7 +749,10 @@ cboe_c1options_index_csm_v1_3_3.symbol.dissect = function(buffer, offset, packet
   end
 end
 
--- Index Value Message
+-- ***********************************************************************
+-- Index Value Message: Index value messages contain the values associated with a calculated index.
+-- They are transmitted when an index is calculated.
+
 cboe_c1options_index_csm_v1_3_3.index_value_message = {}
 
 -- Calculate size of: Index Value Message
@@ -740,12 +797,12 @@ end
 cboe_c1options_index_csm_v1_3_3.index_value_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.index_value_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.index_value_message, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.index_value_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.index_value_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -754,7 +811,9 @@ cboe_c1options_index_csm_v1_3_3.index_value_message.dissect = function(buffer, o
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_c1options_index_csm_v1_3_3.payload = {}
 
 -- Dispatch: Payload
@@ -773,7 +832,9 @@ cboe_c1options_index_csm_v1_3_3.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_c1options_index_csm_v1_3_3.message_header = {}
 
 -- Size: Message Header
@@ -811,12 +872,12 @@ end
 cboe_c1options_index_csm_v1_3_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message_header, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -825,7 +886,9 @@ cboe_c1options_index_csm_v1_3_3.message_header.dissect = function(buffer, offset
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_c1options_index_csm_v1_3_3.message = {}
 
 -- Display: Message
@@ -839,8 +902,8 @@ cboe_c1options_index_csm_v1_3_3.message.fields = function(buffer, offset, packet
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 4 fields
@@ -864,16 +927,16 @@ cboe_c1options_index_csm_v1_3_3.message.dissect = function(buffer, offset, packe
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cboe_c1options_index_csm_v1_3_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_c1options_index_csm_v1_3_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -889,7 +952,9 @@ cboe_c1options_index_csm_v1_3_3.message.dissect = function(buffer, offset, packe
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_c1options_index_csm_v1_3_3.packet_header = {}
 
 -- Size: Packet Header
@@ -931,12 +996,12 @@ end
 cboe_c1options_index_csm_v1_3_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3.fields.packet_header, buffer(offset, 0))
     local index = cboe_c1options_index_csm_v1_3_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_c1options_index_csm_v1_3_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -945,7 +1010,9 @@ cboe_c1options_index_csm_v1_3_3.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Csm Udp Packet
+
 cboe_c1options_index_csm_v1_3_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -991,7 +1058,7 @@ function omi_cboe_c1options_index_csm_v1_3_3.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_cboe_c1options_index_csm_v1_3_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_c1options_index_csm_v1_3_3, buffer(), omi_cboe_c1options_index_csm_v1_3_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_c1options_index_csm_v1_3_3, buffer(), omi_cboe_c1options_index_csm_v1_3_3.description, "("..buffer:len().." Bytes)")
   return cboe_c1options_index_csm_v1_3_3.packet.dissect(buffer, packet, protocol)
 end
 

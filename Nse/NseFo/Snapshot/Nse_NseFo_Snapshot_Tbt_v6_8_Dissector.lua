@@ -120,10 +120,27 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Nse NseFo Snapshot Tbt 6.8 Fields
 -----------------------------------------------------------------------
 
--- Last Sequence Number
+-- ***********************************************************************
+-- Last Sequence Number: Last sequence number of tick received on Mtbt till which this snapshot is
+-- published. For Equity Derivative (FO) segment, this field is unsigned int [4, Uint]
+
 nse_nsefo_snapshot_tbt_v6_8.last_sequence_number = {}
 
 -- Size: Last Sequence Number
@@ -144,12 +161,14 @@ nse_nsefo_snapshot_tbt_v6_8.last_sequence_number.dissect = function(buffer, offs
   local value = nse_nsefo_snapshot_tbt_v6_8.last_sequence_number.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.last_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.last_sequence_number, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.last_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying message type [1, Char]
+
 nse_nsefo_snapshot_tbt_v6_8.message_type = {}
 
 -- Size: Message Type
@@ -175,12 +194,14 @@ nse_nsefo_snapshot_tbt_v6_8.message_type.dissect = function(buffer, offset, pack
   local value = nse_nsefo_snapshot_tbt_v6_8.message_type.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.message_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Records
+-- ***********************************************************************
+-- Number Of Records: Number of orders in the current message [4, Int]
+
 nse_nsefo_snapshot_tbt_v6_8.number_of_records = {}
 
 -- Size: Number Of Records
@@ -201,12 +222,14 @@ nse_nsefo_snapshot_tbt_v6_8.number_of_records.dissect = function(buffer, offset,
   local value = nse_nsefo_snapshot_tbt_v6_8.number_of_records.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.number_of_records.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.number_of_records, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.number_of_records, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day Unique Order Reference Number
+
 nse_nsefo_snapshot_tbt_v6_8.order_id = {}
 
 -- Size: Order Id
@@ -227,12 +250,14 @@ nse_nsefo_snapshot_tbt_v6_8.order_id.dissect = function(buffer, offset, packet, 
   local value = nse_nsefo_snapshot_tbt_v6_8.order_id.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.order_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order Type Values
+
 nse_nsefo_snapshot_tbt_v6_8.order_type = {}
 
 -- Size: Order Type
@@ -258,12 +283,14 @@ nse_nsefo_snapshot_tbt_v6_8.order_type.dissect = function(buffer, offset, packet
   local value = nse_nsefo_snapshot_tbt_v6_8.order_type.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.order_type, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of the order (In Paise)
+
 nse_nsefo_snapshot_tbt_v6_8.price = {}
 
 -- Size: Price
@@ -290,12 +317,14 @@ nse_nsefo_snapshot_tbt_v6_8.price.dissect = function(buffer, offset, packet, par
   local value = nse_nsefo_snapshot_tbt_v6_8.price.translate(raw)
   local display = nse_nsefo_snapshot_tbt_v6_8.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.price, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Quantity of the order
+
 nse_nsefo_snapshot_tbt_v6_8.quantity = {}
 
 -- Size: Quantity
@@ -316,12 +345,14 @@ nse_nsefo_snapshot_tbt_v6_8.quantity.dissect = function(buffer, offset, packet, 
   local value = nse_nsefo_snapshot_tbt_v6_8.quantity.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.quantity, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Size
+-- ***********************************************************************
+-- Size: Total size of the message, including snapshot header [4, Int]
+
 nse_nsefo_snapshot_tbt_v6_8.size = {}
 
 -- Size: Size
@@ -342,12 +373,14 @@ nse_nsefo_snapshot_tbt_v6_8.size.dissect = function(buffer, offset, packet, pare
   local value = nse_nsefo_snapshot_tbt_v6_8.size.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.size, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.size, range, value, display)
 
   return offset + length, value
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Identifies a particular stream [2, Short]
+
 nse_nsefo_snapshot_tbt_v6_8.stream_id = {}
 
 -- Size: Stream Id
@@ -368,12 +401,14 @@ nse_nsefo_snapshot_tbt_v6_8.stream_id.dissect = function(buffer, offset, packet,
   local value = nse_nsefo_snapshot_tbt_v6_8.stream_id.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.stream_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.stream_id, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.stream_id, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
+
 nse_nsefo_snapshot_tbt_v6_8.timestamp = {}
 
 -- Size: Timestamp
@@ -398,18 +433,20 @@ nse_nsefo_snapshot_tbt_v6_8.timestamp.dissect = function(buffer, offset, packet,
 
   -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
   if nse_nsefo_snapshot_tbt_v6_8.timestamp_format == 4 then
-    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
     item:set_text("Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
     return offset + length, value
   end
 
   -- An instant is the source's clock less the offset the reader states for its zone
-  parent:add(field, range, NSTime.new(seconds - nse_nsefo_snapshot_tbt_v6_8.zone_offset, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_snapshot_tbt_v6_8.zone_offset, nanos))
 
   return offset + length, value
 end
 
--- Token
+-- ***********************************************************************
+-- Token: Unique Contract Identifier
+
 nse_nsefo_snapshot_tbt_v6_8.token = {}
 
 -- Size: Token
@@ -430,12 +467,14 @@ nse_nsefo_snapshot_tbt_v6_8.token.dissect = function(buffer, offset, packet, par
   local value = nse_nsefo_snapshot_tbt_v6_8.token.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.token.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.token, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.token, range, value, display)
 
   return offset + length, value
 end
 
--- Trans Code
+-- ***********************************************************************
+-- Trans Code: Transcode of the message [2, Short]
+
 nse_nsefo_snapshot_tbt_v6_8.trans_code = {}
 
 -- Size: Trans Code
@@ -460,7 +499,7 @@ nse_nsefo_snapshot_tbt_v6_8.trans_code.dissect = function(buffer, offset, packet
   local value = nse_nsefo_snapshot_tbt_v6_8.trans_code.parse(range)
   local display = nse_nsefo_snapshot_tbt_v6_8.trans_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.trans_code, range, value, display)
+  tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.trans_code, range, value, display)
 
   return offset + length, value
 end
@@ -470,7 +509,10 @@ end
 -- Dissect Nse NseFo Snapshot Tbt 6.8
 -----------------------------------------------------------------------
 
--- New Spread Order Message
+-- ***********************************************************************
+-- New Spread Order Message: Outstanding spread order in the order book at the last snapshot
+-- refresh.
+
 nse_nsefo_snapshot_tbt_v6_8.new_spread_order_message = {}
 
 -- Size: New Spread Order Message
@@ -516,12 +558,12 @@ end
 nse_nsefo_snapshot_tbt_v6_8.new_spread_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.new_spread_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.new_spread_order_message, buffer(offset, 0))
     local index = nse_nsefo_snapshot_tbt_v6_8.new_spread_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_snapshot_tbt_v6_8.new_spread_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -530,7 +572,9 @@ nse_nsefo_snapshot_tbt_v6_8.new_spread_order_message.dissect = function(buffer, 
   end
 end
 
--- New Order Message
+-- ***********************************************************************
+-- New Order Message: Outstanding normal order in the order book at the last snapshot refresh.
+
 nse_nsefo_snapshot_tbt_v6_8.new_order_message = {}
 
 -- Size: New Order Message
@@ -576,12 +620,12 @@ end
 nse_nsefo_snapshot_tbt_v6_8.new_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.new_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.new_order_message, buffer(offset, 0))
     local index = nse_nsefo_snapshot_tbt_v6_8.new_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_snapshot_tbt_v6_8.new_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -590,7 +634,9 @@ nse_nsefo_snapshot_tbt_v6_8.new_order_message.dissect = function(buffer, offset,
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nse_nsefo_snapshot_tbt_v6_8.payload = {}
 
 -- Dispatch: Payload
@@ -609,7 +655,10 @@ nse_nsefo_snapshot_tbt_v6_8.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Order Book message. First field is always Message Type and must be read/interpreted
+-- first.
+
 nse_nsefo_snapshot_tbt_v6_8.message = {}
 
 -- Calculate size of: Message
@@ -637,8 +686,8 @@ nse_nsefo_snapshot_tbt_v6_8.message.fields = function(buffer, offset, packet, pa
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Type: Char
@@ -654,12 +703,12 @@ end
 nse_nsefo_snapshot_tbt_v6_8.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.message, buffer(offset, 0))
     local index = nse_nsefo_snapshot_tbt_v6_8.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_snapshot_tbt_v6_8.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -668,7 +717,9 @@ nse_nsefo_snapshot_tbt_v6_8.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- Snapshot Header
+-- ***********************************************************************
+-- Snapshot Header: Snapshot header has a size of 16 bytes
+
 nse_nsefo_snapshot_tbt_v6_8.snapshot_header = {}
 
 -- Size: Snapshot Header
@@ -710,12 +761,12 @@ end
 nse_nsefo_snapshot_tbt_v6_8.snapshot_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8.fields.snapshot_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8.fields.snapshot_header, buffer(offset, 0))
     local index = nse_nsefo_snapshot_tbt_v6_8.snapshot_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nse_nsefo_snapshot_tbt_v6_8.snapshot_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -724,7 +775,9 @@ nse_nsefo_snapshot_tbt_v6_8.snapshot_header.dissect = function(buffer, offset, p
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Single buffer containing the Snapshot Header followed by all Order Book messages.
+
 nse_nsefo_snapshot_tbt_v6_8.packet = {}
 
 -- Verify required size of Tcp packet
@@ -792,9 +845,9 @@ function omi_nse_nsefo_snapshot_tbt_v6_8.dissector(buffer, packet, parent)
       return length
     end
 
-    local protocol = parent:add(omi_nse_nsefo_snapshot_tbt_v6_8, buffer(index, size), omi_nse_nsefo_snapshot_tbt_v6_8.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_nse_nsefo_snapshot_tbt_v6_8, buffer(index, size), omi_nse_nsefo_snapshot_tbt_v6_8.description, "("..size.." Bytes)")
     nse_nsefo_snapshot_tbt_v6_8.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

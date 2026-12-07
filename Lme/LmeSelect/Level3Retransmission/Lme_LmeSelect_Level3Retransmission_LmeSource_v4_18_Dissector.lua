@@ -164,6 +164,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -183,7 +197,9 @@ end
 -- Lme LmeSelect Level3Retransmission LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- Begin Seq Num
+-- ***********************************************************************
+-- Begin Seq Num: Beginning of sequence.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num = {}
 
 -- Size: Begin Seq Num
@@ -204,12 +220,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num.dissect = funct
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.begin_seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.begin_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Sell
+-- ***********************************************************************
+-- Buy Sell: Side of order. Null for a two sided quote.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell = {}
 
 -- Size: Buy Sell
@@ -240,12 +258,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.buy_sell, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Channel Id
+-- ***********************************************************************
+-- Channel Id: Multicast Channel ID to which the retransmission relates.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id = {}
 
 -- Size: Channel Id
@@ -266,12 +286,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id.dissect = function
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.channel_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.channel_id, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Code
+-- ***********************************************************************
+-- Contract Code: A string that combines the contract symbol, contract type and currency.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.contract_code = {}
 
 -- Size: Contract Code
@@ -289,12 +311,16 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.contract_code.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.contract_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.contract_code, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.contract_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cross Id
+-- ***********************************************************************
+-- Cross Id: The identifier of the Cross that is unique for the day. The specification types this
+-- field UInt64; the documented data types define Uint64 and the stated length of eight bytes
+-- agrees.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.cross_id = {}
 
 -- Size: Cross Id
@@ -315,12 +341,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.cross_id.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.cross_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.cross_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.cross_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.cross_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Seq Num
+-- ***********************************************************************
+-- End Seq Num: Message sequence number of the last message in the range to be resent.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num = {}
 
 -- Size: End Seq Num
@@ -341,12 +369,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num.dissect = functio
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.end_seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.end_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- End Time
+-- ***********************************************************************
+-- End Time: Trading State End Time. Zero, meaning not applicable, for Technical Halt.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.end_time = {}
 
 -- Size: End Time
@@ -367,12 +397,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.end_time.dissect = function(b
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expire Time
+-- ***********************************************************************
+-- Expire Time: The time this cross request will expire.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.expire_time = {}
 
 -- Size: Expire Time
@@ -393,12 +425,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.expire_time.dissect = functio
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: Filler aligning the sequence number to a four byte boundary
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler = {}
 
 -- Size: Filler
@@ -419,12 +453,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler.dissect = function(buf
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Filler String 1
+-- ***********************************************************************
+-- Filler String 1: Filler.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1 = {}
 
 -- Size: Filler String 1
@@ -445,12 +481,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1.dissect = fun
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_1, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_1, range, value, display)
 
   return offset + length, value
 end
 
--- Filler String 2
+-- ***********************************************************************
+-- Filler String 2: Filler.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_2 = {}
 
 -- Size: Filler String 2
@@ -468,12 +506,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_2.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_2, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_2, range, value, display)
 
   return offset + length, value
 end
 
--- Filler String 3
+-- ***********************************************************************
+-- Filler String 3: Filler.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_3 = {}
 
 -- Size: Filler String 3
@@ -491,12 +531,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_3.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_3, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.filler_string_3, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Mid Price
+-- ***********************************************************************
+-- Indicative Opening Mid Price: Indicative Opening Mid Price, in implicit six decimal place format.
+-- Defaults to null.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_mid_price = {}
 
 -- Size: Indicative Opening Mid Price
@@ -533,12 +576,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_mid_price.
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_mid_price.translate(raw)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_mid_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_mid_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_mid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Price
+-- ***********************************************************************
+-- Indicative Opening Price: Indicative Opening Price, in implicit six decimal place format.
+-- Defaults to null.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price = {}
 
 -- Size: Indicative Opening Price
@@ -575,12 +621,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price.diss
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price.translate(raw)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_price, range, value, display)
 
   return offset + length, value
 end
 
--- Indicative Opening Volume
+-- ***********************************************************************
+-- Indicative Opening Volume: Indicative Opening Volume. Defaults to zero.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume = {}
 
 -- Size: Indicative Opening Volume
@@ -601,12 +649,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume.dis
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Buy Sell
+-- ***********************************************************************
+-- Leg Buy Sell: Leg direction.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell = {}
 
 -- Size: Leg Buy Sell
@@ -632,12 +682,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell.dissect = functi
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_buy_sell, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Match Id
+-- ***********************************************************************
+-- Leg Match Id: Leg Match ID.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id = {}
 
 -- Size: Leg Match Id
@@ -658,12 +710,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id.dissect = functi
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_match_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Price
+-- ***********************************************************************
+-- Leg Price: Price allocated to this leg of the strategy, in implicit six decimal place format.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price = {}
 
 -- Size: Leg Price
@@ -690,12 +744,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price.dissect = function(
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price.translate(raw)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_price, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Tradable Instrument Id
+-- ***********************************************************************
+-- Leg Tradable Instrument Id: TradableInstrumentID of the strategy leg.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id = {}
 
 -- Size: Leg Tradable Instrument Id
@@ -716,12 +772,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id.di
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Volume
+-- ***********************************************************************
+-- Leg Volume: Quantity allocated to this leg of the strategy.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume = {}
 
 -- Size: Leg Volume
@@ -742,12 +800,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume.dissect = function
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.leg_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: An id that can be used to identify all orders that matched against each other.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.match_id = {}
 
 -- Size: Match Id
@@ -768,12 +828,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.match_id.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.match_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.match_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Count
+-- ***********************************************************************
+-- Msg Count: Number of messages included in the packet
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count = {}
 
 -- Size: Msg Count
@@ -794,12 +856,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count.dissect = function(
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Size
+-- ***********************************************************************
+-- Msg Size: Message length, including this field
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size = {}
 
 -- Size: Msg Size
@@ -820,12 +884,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_size, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Type of message, selecting the payload that follows the message header
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
@@ -864,12 +930,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- New Seq No
+-- ***********************************************************************
+-- New Seq No: New sequence number. Always set to 1.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no = {}
 
 -- Size: New Seq No
@@ -890,12 +958,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no.dissect = function
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.new_seq_no, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.new_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Position
+-- ***********************************************************************
+-- Order Book Position: Relative order position within this side of the order book based upon price
+-- and time priority.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_position = {}
 
 -- Size: Order Book Position
@@ -916,12 +987,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_position.dissect =
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_position.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_book_position, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_book_position, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Order ID assigned by LMEselect.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_id = {}
 
 -- Size: Order Id
@@ -947,12 +1020,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_id.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.order_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Pkt Size
+-- ***********************************************************************
+-- Pkt Size: Size of the packet, including this field
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size = {}
 
 -- Size: Pkt Size
@@ -973,12 +1048,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size.dissect = function(b
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.pkt_size, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.pkt_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Price of order, in implicit six decimal place format.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.price = {}
 
 -- Size: Price
@@ -1015,12 +1092,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.price.dissect = function(buff
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.price, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Request Type
+-- ***********************************************************************
+-- Quote Request Type: Type of Quote Request.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type = {}
 
 -- Size: Quote Request Type
@@ -1046,12 +1125,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type.dissect = 
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.quote_request_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.quote_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Retrans Status
+-- ***********************************************************************
+-- Retrans Status: Status of the Retransmission response.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status = {}
 
 -- Size: Retrans Status
@@ -1080,12 +1161,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status.dissect = func
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retrans_status, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retrans_status, range, value, display)
 
   return offset + length, value
 end
 
--- Send Time
+-- ***********************************************************************
+-- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
+-- to the nearest microsecond
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.send_time = {}
 
 -- Size: Send Time
@@ -1106,12 +1190,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.send_time.dissect = function(
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Sequence number of the first message in the packet
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num = {}
 
 -- Size: Seq Num
@@ -1132,12 +1218,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num.dissect = function(bu
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.seq_num, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Session Status
+-- ***********************************************************************
+-- Session Status: Status of the session.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.session_status = {}
 
 -- Size: Session Status
@@ -1164,12 +1252,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.session_status.dissect = func
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.session_status.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.session_status, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.session_status, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time
+-- ***********************************************************************
+-- Start Time: Trading State Start Time. Zero, meaning not applicable, for Technical Halt.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.start_time = {}
 
 -- Size: Start Time
@@ -1190,12 +1280,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.start_time.dissect = function
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Strategy Leg Count
+-- ***********************************************************************
+-- Strategy Leg Count: Number of legs present.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count = {}
 
 -- Size: Strategy Leg Count
@@ -1216,12 +1308,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count.dissect = 
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Type Of Trade
+-- ***********************************************************************
+-- Sub Type Of Trade: Sub type of trade. The specification types this field UiInt8, a typo for
+-- Uint8; the stated length of one byte agrees.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.sub_type_of_trade = {}
 
 -- Size: Sub Type Of Trade
@@ -1250,12 +1345,15 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.sub_type_of_trade.dissect = f
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.sub_type_of_trade.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.sub_type_of_trade.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
 
   return offset + length, value
 end
 
--- T 1
+-- ***********************************************************************
+-- T 1: The time of the order request from the LMEselect gateway. Null for reloaded GTC and GTD,
+-- stop loss and speedbump orders.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.t_1 = {}
 
 -- Size: T 1
@@ -1276,19 +1374,22 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_1.dissect = function(buffer
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("T 1: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- T 2
+-- ***********************************************************************
+-- T 2: The time when LMEselect captured the order request. Null for reloaded GTC and GTD, stop loss
+-- and speedbump orders.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.t_2 = {}
 
 -- Size: T 2
@@ -1309,19 +1410,23 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_2.dissect = function(buffer
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("T 2: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- T 3
+-- ***********************************************************************
+-- T 3: The time when LMEselect published this order request to LMEsource. Null for reloaded GTC and
+-- GTD, stop loss and speedbump orders. The specification types this field Unit64, a typo for
+-- Uint64; the stated length of eight bytes agrees.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.t_3 = {}
 
 -- Size: T 3
@@ -1342,19 +1447,21 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_3.dissect = function(buffer
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("T 3: No Value")
     return offset + length, value
   end
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Time Of Event
+-- ***********************************************************************
+-- Time Of Event: Time of event.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.time_of_event = {}
 
 -- Size: Time Of Event
@@ -1375,12 +1482,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.time_of_event.dissect = funct
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Timetable Control Type
+-- ***********************************************************************
+-- Timetable Control Type: Timetable Control Type.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type = {}
 
 -- Size: Timetable Control Type
@@ -1406,12 +1515,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type.dissec
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.timetable_control_type, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.timetable_control_type, range, value, display)
 
   return offset + length, value
 end
 
--- Tradable Instrument Id
+-- ***********************************************************************
+-- Tradable Instrument Id: Tradable Instrument ID.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id = {}
 
 -- Size: Tradable Instrument Id
@@ -1432,12 +1543,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id.dissec
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Buy Sell
+-- ***********************************************************************
+-- Trade Buy Sell: The side of the trade for this order.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell = {}
 
 -- Size: Trade Buy Sell
@@ -1463,12 +1576,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell.dissect = func
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trade_buy_sell, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trade_buy_sell, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Cancel Flag
+-- ***********************************************************************
+-- Trade Cancel Flag: Trade Cancel Flag.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag = {}
 
 -- Size: Trade Cancel Flag
@@ -1494,12 +1609,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag.dissect = f
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State
+-- ***********************************************************************
+-- Trading State: Trading State.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state = {}
 
 -- Size: Trading State
@@ -1528,12 +1645,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state.dissect = funct
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_state, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Trading State Condition
+-- ***********************************************************************
+-- Trading State Condition: Current trading state condition.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition = {}
 
 -- Size: Trading State Condition
@@ -1564,12 +1683,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition.disse
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_state_condition, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_state_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Venue
+-- ***********************************************************************
+-- Trading Venue: Trading venue.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_venue = {}
 
 -- Size: Trading Venue
@@ -1593,12 +1714,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_venue.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.trading_venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_venue, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.trading_venue, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username to log on, padded with binary null characters.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.username = {}
 
 -- Size: Username
@@ -1632,12 +1755,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.username.dissect = function(b
 
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.username, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Amended delta quantity.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.volume = {}
 
 -- Size: Volume
@@ -1663,7 +1788,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.volume.dissect = function(buf
   local value = lme_lmeselect_level3retransmission_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_level3retransmission_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.volume, range, value, display)
+  tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.volume, range, value, display)
 
   return offset + length, value
 end
@@ -1673,7 +1798,10 @@ end
 -- Dissect Lme LmeSelect Level3Retransmission LmeSource 4.18
 -----------------------------------------------------------------------
 
--- Retransmission Response Message
+-- ***********************************************************************
+-- Retransmission Response Message: Response to a Retransmission Request, carrying the status of the
+-- request and the sequence range being resent.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_message = {}
 
 -- Size: Retransmission Response Message
@@ -1715,12 +1843,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retransmission_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retransmission_response_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1729,7 +1857,10 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_messa
   end
 end
 
--- Retransmission Request Message
+-- ***********************************************************************
+-- Retransmission Request Message: Requests the retransmission of a range of messages on a multicast
+-- channel.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_message = {}
 
 -- Size: Retransmission Request Message
@@ -1767,12 +1898,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retransmission_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.retransmission_request_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1781,7 +1912,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_messag
   end
 end
 
--- Logon Response Message
+-- ***********************************************************************
+-- Logon Response Message: Response to a Logon, carrying the status of the session.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message = {}
 
 -- Size: Logon Response Message
@@ -1811,12 +1944,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.logon_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.logon_response_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1825,7 +1958,11 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message.dissec
   end
 end
 
--- Logon Message
+-- ***********************************************************************
+-- Logon Message: Enables client authentication. Not required for multicast channels and only used
+-- for retransmission requests. The client sends a Logon containing a username, to which LMEsource
+-- responds with a Logon Response.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message = {}
 
 -- Size: Logon Message
@@ -1851,12 +1988,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.logon_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1865,7 +2002,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message.dissect = funct
   end
 end
 
--- Executed Legs
+-- ***********************************************************************
+-- Executed Legs: One leg of an executed strategy trade
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs = {}
 
 -- Size: Executed Legs
@@ -1887,8 +2026,8 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.fields = functi
 
   -- Implicit Executed Legs Index
   if executed_legs_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.executed_legs_index, executed_legs_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.executed_legs_index, executed_legs_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Tradable Instrument Id: Uint64
@@ -1913,12 +2052,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.dissect = function(buffer, offset, packet, parent, executed_legs_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.executed_legs, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.executed_legs, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.fields(buffer, offset, packet, parent, executed_legs_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1927,7 +2066,12 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.dissect = funct
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Generated when an order is executed. Not published for an aggressing
+-- order unless it matches with a resting implied order; publishing for a resting implied order
+-- occurs only when two implied orders are matched. If an electronic cross order is matched against
+-- itself off book, the message is published with a SubTypeOfTrade of nine.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message = {}
 
 -- Calculate size of: Order Executed Message
@@ -2017,12 +2161,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_executed_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2031,7 +2175,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message.dissec
   end
 end
 
--- Order Cancel Message
+-- ***********************************************************************
+-- Order Cancel Message: Generated when an order is cancelled from the order book.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message = {}
 
 -- Size: Order Cancel Message
@@ -2089,12 +2235,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_cancel_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_cancel_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2103,7 +2249,10 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message.dissect 
   end
 end
 
--- Order Amend Message
+-- ***********************************************************************
+-- Order Amend Message: Generated when an order amendment updates the volume downward or the
+-- position in the order book.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message = {}
 
 -- Size: Order Amend Message
@@ -2173,12 +2322,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_amend_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_amend_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2187,7 +2336,12 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message.dissect =
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: Generated when an order is placed in the order book. An incoming, aggressing
+-- order that matches against one or more resting orders is not published as an Order Add unless it
+-- has residual volume after matching. For orders submitted during Pre-Open and reloaded GTC and GTD
+-- orders the TimeOfEvent reflects the uncrossing event time at market open.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message = {}
 
 -- Size: Order Add Message
@@ -2257,12 +2411,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_add_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2271,7 +2425,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message.dissect = f
   end
 end
 
--- Cross Request Message
+-- ***********************************************************************
+-- Cross Request Message: Generated when a cross request is created on LMEselect.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message = {}
 
 -- Size: Cross Request Message
@@ -2321,12 +2477,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.cross_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.cross_request_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2335,7 +2491,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message.dissect
   end
 end
 
--- Order Book Clear Message
+-- ***********************************************************************
+-- Order Book Clear Message: Generated when the order book is required to be cleared, for example
+-- after the transition between certain market states, or when an instrument's Trading State
+-- Condition is Trade Halt. Following an Order Book Clear, if an instrument is subsequently open for
+-- trading any resting orders are sent as Top Of Book, Aggregate Order Book or Order Add messages to
+-- allow clients to rebuild the order book. It is not published when an instrument enters or leaves
+-- Trade Pause.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message = {}
 
 -- Size: Order Book Clear Message
@@ -2369,12 +2532,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_book_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.order_book_clear_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2383,7 +2546,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message.diss
   end
 end
 
--- Quote Request Message
+-- ***********************************************************************
+-- Quote Request Message: Generated when a request for quote is accepted by the Matching Engine.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message = {}
 
 -- Size: Quote Request Message
@@ -2433,12 +2598,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.quote_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.quote_request_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2447,7 +2612,14 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message.dissect
   end
 end
 
--- Indicative Opening Price Message
+-- ***********************************************************************
+-- Indicative Opening Price Message: Carries the price at which a tradable instrument would open,
+-- computed by the uncrossing algorithm during Pre-Open. If there are no crossed prices no IOP is
+-- calculated or disseminated; where the book is not crossed but has both a bid and an offer, a mid
+-- price is calculated and published instead. At the transition from Pre-Open to Open an IOP message
+-- is published for every tradable instrument with both prices null and the volume zero, to indicate
+-- the prices are no longer valid.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_message = {}
 
 -- Size: Indicative Opening Price Message
@@ -2497,12 +2669,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.indicative_opening_price_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2511,7 +2683,11 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_mess
   end
 end
 
--- Market State Instrument Message
+-- ***********************************************************************
+-- Market State Instrument Message: Indicates the trading state of an individual tradable
+-- instrument. Sent when the instrument state differs from that at contract level, for example when
+-- TOM goes into Post Trade before the contract.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_message = {}
 
 -- Size: Market State Instrument Message
@@ -2569,12 +2745,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.market_state_instrument_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.market_state_instrument_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2583,7 +2759,12 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_messa
   end
 end
 
--- Market State Contract Message
+-- ***********************************************************************
+-- Market State Contract Message: Indicates the trading state of instruments at the contract level,
+-- for example Copper Futures or Aluminium Options. The ContractCode field is common across the
+-- Market State - Contract, Outright Definition and Strategy Definition messages and links the
+-- contract state to individual tradable instruments.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message = {}
 
 -- Size: Market State Contract Message
@@ -2637,12 +2818,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.market_state_contract_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.market_state_contract_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2651,7 +2832,12 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message
   end
 end
 
--- Sequence Reset Message
+-- ***********************************************************************
+-- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
+-- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
+-- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
+-- instruments and subscribe to the refresh channels to receive the current state of the market.
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message = {}
 
 -- Size: Sequence Reset Message
@@ -2677,12 +2863,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.sequence_reset_message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2691,7 +2877,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message.dissec
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.payload = {}
 
 -- Dispatch: Payload
@@ -2723,7 +2911,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.payload.dissect = function(bu
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: LMEsource message header, giving the size of the message and its type
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.message_header = {}
 
 -- Size: Message Header
@@ -2753,12 +2943,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message_header, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2767,7 +2957,10 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.message_header.dissect = func
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: LMEsource application messages carried by this packet; a message is never fragmented
+-- across packets
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.message = {}
 
 -- Calculate size of: Message
@@ -2794,8 +2987,8 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.message.fields = function(buf
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2814,12 +3007,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.message, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2828,7 +3021,10 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.message.dissect = function(bu
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
+-- carries, the sequence number of the first of them and the time the packet was sent
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header = {}
 
 -- Size: Packet Header
@@ -2870,12 +3066,12 @@ end
 lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18.fields.packet_header, buffer(offset, 0))
     local index = lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2884,7 +3080,9 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: LMEsource retransmission packet, a packet header followed by Msg Count complete messages
+
 lme_lmeselect_level3retransmission_lmesource_v4_18.packet = {}
 
 -- Verify required size of Tcp packet
@@ -2929,14 +3127,14 @@ function omi_lme_lmeselect_level3retransmission_lmesource_v4_18.dissector(buffer
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_lme_lmeselect_level3retransmission_lmesource_v4_18, buffer(offset), omi_lme_lmeselect_level3retransmission_lmesource_v4_18.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_lme_lmeselect_level3retransmission_lmesource_v4_18, buffer(offset), omi_lme_lmeselect_level3retransmission_lmesource_v4_18.description, "("..(length - offset).." Bytes)")
     local consumed = lme_lmeselect_level3retransmission_lmesource_v4_18.packet.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

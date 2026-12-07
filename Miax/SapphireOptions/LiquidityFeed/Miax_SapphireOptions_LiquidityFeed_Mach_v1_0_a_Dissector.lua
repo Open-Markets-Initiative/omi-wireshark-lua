@@ -208,6 +208,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -265,7 +279,9 @@ end
 -- Miax SapphireOptions LiquidityFeed Mach 1.0.a Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Order Status.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action = {}
 
 -- Size: Action
@@ -290,12 +306,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action.dissect = function(buffer,
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.action, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.action, range, value, display)
 
   return offset + length, value
 end
 
--- Active On Sapphire
+-- ***********************************************************************
+-- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire = {}
 
 -- Size: Active On Sapphire
@@ -321,12 +339,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire.dissect = func
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.active_on_sapphire, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.active_on_sapphire, range, value, display)
 
   return offset + length, value
 end
 
--- Application Protocol
+-- ***********************************************************************
+-- Application Protocol: Miax Application Protocol
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_protocol = {}
 
 -- Size: Application Protocol
@@ -344,12 +364,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_protocol.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_protocol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.application_protocol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.application_protocol, range, value, display)
 
   return offset + length, value
 end
 
--- Call Or Put
+-- ***********************************************************************
+-- Call Or Put: Option Type
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put = {}
 
 -- Size: Call Or Put
@@ -375,12 +397,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.call_or_put, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.call_or_put, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Time
+-- ***********************************************************************
+-- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.closing_time = {}
 
 -- Size: Closing Time
@@ -398,12 +422,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.closing_time.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.closing_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.closing_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.closing_time, range, value, display)
 
   return offset + length, value
 end
 
--- Computer Id
+-- ***********************************************************************
+-- Computer Id: issued by MIAX Sapphire Options Exchange during initial setup
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.computer_id = {}
 
 -- Size: Computer Id
@@ -421,12 +447,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.computer_id.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.computer_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.computer_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.computer_id, range, value, display)
 
   return offset + length, value
 end
 
--- End Sequence Number
+-- ***********************************************************************
+-- End Sequence Number: Sequence number of the last packet to be retransmitted
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number = {}
 
 -- Size: End Sequence Number
@@ -447,12 +475,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number.dissect = fun
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.end_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.end_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Event Reason
+-- ***********************************************************************
+-- Event Reason: Event Reason value
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason = {}
 
 -- Size: Event Reason
@@ -478,12 +508,16 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason.dissect = function(b
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.event_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.event_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Nano Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
+-- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
+-- field.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_nano_seconds_part = {}
 
 -- Size: Expected Event Time Nano Seconds Part
@@ -504,12 +538,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_nano_seconds_
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.expected_event_time_nano_seconds_part, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Event Time Seconds Part
+-- ***********************************************************************
+-- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
+-- in conjunction with the Nano-seconds part field.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_seconds_part = {}
 
 -- Size: Expected Event Time Seconds Part
@@ -530,19 +567,21 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_seconds_part.
 
   if value == 0 then
     -- Null: keeps the field's type, reads as its name
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
   end
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration date of the option in YYYYMMDD format
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expiration_date = {}
 
 -- Size: Expiration Date
@@ -564,12 +603,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expiration_date.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Highest Sequence Number
+-- ***********************************************************************
+-- Highest Sequence Number: the highest sequence number that the server currently has for the client
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number = {}
 
 -- Size: Highest Sequence Number
@@ -590,12 +631,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number.dissect =
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.highest_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio Qty
+-- ***********************************************************************
+-- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
+-- shares for this leg is: LegRatioQty * OrderQty
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
@@ -616,12 +660,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_ratio_qty.dissect = function(
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_ratio_qty.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_ratio_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: The side of this individual leg
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side = {}
 
 -- Size: Leg Side
@@ -647,12 +693,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side.dissect = function(buffe
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_side, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Acceptance Increment Indicator
+-- ***********************************************************************
+-- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
+-- acceptance as per Sapphire rules
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
@@ -679,12 +728,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.liquidity_acceptance_increment_in
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Login Status
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status = {}
 
 -- Size: Login Status
@@ -730,12 +781,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status.dissect = function(b
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_status, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: Logout Request Reason
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason = {}
 
 -- Size: Logout Reason
@@ -769,12 +822,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason.dissect = function(
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Text
+-- ***********************************************************************
+-- Logout Text: Free form human readable text
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_text = {}
 
 -- Display: Logout Text
@@ -788,12 +843,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_text.dissect = function(bu
   local value = range:string()
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_text, range, value, display)
 
   return offset + size, value
 end
 
--- Long Term Option
+-- ***********************************************************************
+-- Long Term Option: Long Term Option value
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option = {}
 
 -- Size: Long Term Option
@@ -819,12 +876,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option.dissect = functi
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.long_term_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.long_term_option, range, value, display)
 
   return offset + length, value
 end
 
--- Matching Engine Id
+-- ***********************************************************************
+-- Matching Engine Id: Matching Engine that originated the packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id = {}
 
 -- Size: Matching Engine Id
@@ -845,12 +904,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id.dissect = func
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.matching_engine_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type = {}
 
 -- Size: Message Type
@@ -882,12 +943,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type.dissect = function(b
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Time at which this product is added/updated on Sapphire system today.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -908,12 +971,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of Legs. Valid values: 2 - 12 (for Options only), 2 - 13 (for Stock-tied)
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -934,12 +999,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs.dissect = function
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Matching Engines
+-- ***********************************************************************
+-- Number Of Matching Engines: Count of all Matching Engines for the exchange
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines = {}
 
 -- Size: Number Of Matching Engines
@@ -960,12 +1027,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines.dissec
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
 
--- Openclose Indicator
+-- ***********************************************************************
+-- Openclose Indicator: Specifies if this order opens a position or closes a position. N/A when
+-- Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.openclose_indicator = {}
 
 -- Size: Openclose Indicator
@@ -996,12 +1066,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.openclose_indicator.dissect = fun
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.openclose_indicator.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.openclose_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.openclose_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.openclose_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Time
+-- ***********************************************************************
+-- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_time = {}
 
 -- Size: Opening Time
@@ -1019,12 +1091,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_time.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.opening_time, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.opening_time, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Underlying Market Code
+-- ***********************************************************************
+-- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
+-- quote/trade from this Underlying market
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_underlying_market_code = {}
 
 -- Size: Opening Underlying Market Code
@@ -1069,12 +1144,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_underlying_market_code.di
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_underlying_market_code.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.opening_underlying_market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Sapphire assigned Order ID
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id = {}
 
 -- Size: Order Id
@@ -1095,12 +1172,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id.dissect = function(buffe
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Instruction
+-- ***********************************************************************
+-- Order Instruction: Order instruction that came with the order.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction = {}
 
 -- Size: Order Instruction
@@ -1126,12 +1205,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction.dissect = funct
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_instruction, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_instruction, range, value, display)
 
   return offset + length, value
 end
 
--- Order Original Volume
+-- ***********************************************************************
+-- Order Original Volume: Number of contracts specified on the order.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume = {}
 
 -- Size: Order Original Volume
@@ -1152,12 +1233,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume.dissect = f
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_original_volume, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_original_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price Long
+-- ***********************************************************************
+-- Order Price Long: Effective limit price of the order (see notes). Not applicable for Market
+-- Orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_long = {}
 
 -- Size: Order Price Long
@@ -1184,12 +1268,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_long.dissect = functi
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_long.translate(raw)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_price_long, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Order Price Short
+-- ***********************************************************************
+-- Order Price Short: Limit price of the order. Zero for market orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short = {}
 
 -- Size: Order Price Short
@@ -1216,12 +1302,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short.dissect = funct
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short.translate(raw)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_price_short, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Order Side
+-- ***********************************************************************
+-- Order Side: Side of order.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side = {}
 
 -- Size: Order Side
@@ -1247,12 +1335,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_side, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_side, range, value, display)
 
   return offset + length, value
 end
 
--- Order Type
+-- ***********************************************************************
+-- Order Type: Order price type.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type = {}
 
 -- Size: Order Type
@@ -1278,12 +1368,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_type, range, value, display)
 
   return offset + length, value
 end
 
--- Origin
+-- ***********************************************************************
+-- Origin: Specifies the order origin type.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin = {}
 
 -- Size: Origin
@@ -1313,12 +1405,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin.dissect = function(buffer,
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.origin, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.origin, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of the packet, including the header and application data
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length = {}
 
 -- Size: Packet Length
@@ -1339,12 +1433,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length.dissect = function(
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.packet_length, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Mach protocol packet type
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type = {}
 
 -- Size: Packet Type
@@ -1372,12 +1468,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.packet_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
+-- is valid for that session.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.product_id = {}
 
 -- Size: Product Id
@@ -1398,12 +1497,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.product_id.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.product_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.product_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Refresh Message Type
+-- ***********************************************************************
+-- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type = {}
 
 -- Size: Refresh Message Type
@@ -1432,12 +1533,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type.dissect = fu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Volume Open
+-- ***********************************************************************
+-- Remaining Volume Open: Number of contracts that are still open for trading at Sapphire.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open = {}
 
 -- Size: Remaining Volume Open
@@ -1458,12 +1561,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open.dissect = f
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.remaining_volume_open, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.remaining_volume_open, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies client requested sequence number
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -1484,12 +1589,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number.dissect
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Trading Session Id
+-- ***********************************************************************
+-- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
+-- log into the currently active session
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_trading_session_id = {}
 
 -- Size: Requested Trading Session Id
@@ -1510,12 +1618,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_trading_session_id.diss
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_trading_session_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.requested_trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1536,12 +1646,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 10
+-- ***********************************************************************
+-- Reserved 10: Reserved for future use
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10 = {}
 
 -- Size: Reserved 10
@@ -1562,12 +1674,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_10, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved for future use
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -1588,12 +1702,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 28
+-- ***********************************************************************
+-- Reserved 28: Reserved for future use
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28 = {}
 
 -- Size: Reserved 28
@@ -1614,12 +1730,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_28, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_28, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1640,12 +1758,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Restricted Option
+-- ***********************************************************************
+-- Restricted Option: Restricted Option value
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option = {}
 
 -- Size: Restricted Option
@@ -1671,12 +1791,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option.dissect = funct
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.restricted_option, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.restricted_option, range, value, display)
 
   return offset + length, value
 end
 
--- Sapphire Bbo Posting Increment Indicator
+-- ***********************************************************************
+-- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
+-- Options industry (penny pilot program) and as published by Sapphire
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sapphire_bbo_posting_increment_indicator = {}
 
 -- Size: Sapphire Bbo Posting Increment Indicator
@@ -1703,12 +1826,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sapphire_bbo_posting_increment_in
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sapphire_bbo_posting_increment_indicator.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sapphire_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
+-- message gets sent again.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.seconds = {}
 
 -- Size: Seconds
@@ -1725,8 +1851,8 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.seconds.generated = function(valu
   -- The preference picks the field declared in its time base
   local field = omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.seconds
   if miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp_format == 3 then field = omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.seconds_utc end
-  local seconds = parent:add(field, range, NSTime.new(value, 0))
-  seconds:set_generated()
+  local seconds = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(seconds)
 end
 
 -- Dissect: Seconds
@@ -1741,12 +1867,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.seconds.dissect = function(buffer
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: Option Security Symbol
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1764,12 +1892,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.security_symbol.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Original sequence number from the live feed (for P/U/S/C refreshes); for Order
+-- Book Refresh, the last sequence number on the live feed at the time of the refresh request.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1790,12 +1921,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequence_number.dissect = functio
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequence_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
+-- channel (matches the MACH UDP Message Type byte; Miax Sapphire Options uses Ascii message codes)
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -1816,12 +1950,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_message_type.dissect = 
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_message_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Length
+-- ***********************************************************************
+-- Sesm Packet Length: The length of rest of the packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length = {}
 
 -- Size: Sesm Packet Length
@@ -1842,12 +1978,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length.dissect = func
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Packet Type
+-- ***********************************************************************
+-- Sesm Packet Type: SesM protocol packet type
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
@@ -1883,12 +2021,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type.dissect = functi
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sesm Version
+-- ***********************************************************************
+-- Sesm Version: Protocol version
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_version = {}
 
 -- Size: Sesm Version
@@ -1906,12 +2046,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_version.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_version, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Sapphire assigned ID for the current trading session
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id = {}
 
 -- Size: Session Id
@@ -1932,12 +2074,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id.dissect = function(buf
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Number
+-- ***********************************************************************
+-- Session Number: The Session this packet was generated from
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number = {}
 
 -- Size: Session Number
@@ -1958,12 +2102,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number.dissect = function
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.session_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.session_number, range, value, display)
 
   return offset + length, value
 end
 
--- Simple Or Complex Order
+-- ***********************************************************************
+-- Simple Or Complex Order: Simple or Complex Order indicator
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order = {}
 
 -- Size: Simple Or Complex Order
@@ -1989,12 +2135,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order.dissect =
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.simple_or_complex_order, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.simple_or_complex_order, range, value, display)
 
   return offset + length, value
 end
 
--- Slf Version
+-- ***********************************************************************
+-- Slf Version: e.g.: SLF1.0
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.slf_version = {}
 
 -- Size: Slf Version
@@ -2012,12 +2160,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.slf_version.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.slf_version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.slf_version, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.slf_version, range, value, display)
 
   return offset + length, value
 end
 
--- Start Sequence Number
+-- ***********************************************************************
+-- Start Sequence Number: Sequence number of the first packet to be retransmitted
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number = {}
 
 -- Size: Start Sequence Number
@@ -2038,12 +2188,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number.dissect = f
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.start_sequence_number, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.start_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Strategy Id
+-- ***********************************************************************
+-- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id = {}
 
 -- Size: Strategy Id
@@ -2064,12 +2216,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id.dissect = function(bu
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.strategy_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.strategy_id, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price = {}
 
 -- Size: Strike Price
@@ -2096,12 +2250,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price.dissect = function(b
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price.translate(raw)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.strike_price, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- System Status
+-- ***********************************************************************
+-- System Status: Current system status
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status = {}
 
 -- Size: System Status
@@ -2129,12 +2285,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status.dissect = function(
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_status, range, value, display)
 
   return offset + length, value
 end
 
--- Test Text
+-- ***********************************************************************
+-- Test Text: Free form human readable text
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_text = {}
 
 -- Display: Test Text
@@ -2148,12 +2306,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_text.dissect = function(buff
   local value = range:string()
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_text.display(value, packet, parent, size)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.test_text, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.test_text, range, value, display)
 
   return offset + size, value
 end
 
--- Time In Force Tif
+-- ***********************************************************************
+-- Time In Force Tif: Specifies how long the order remains in effect.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif = {}
 
 -- Size: Time In Force Tif
@@ -2178,12 +2338,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif.dissect = funct
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.time_in_force_tif, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.time_in_force_tif, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session Id
+-- ***********************************************************************
+-- Trading Session Id: The current trading session ID of the corresponding Matching Engine
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id = {}
 
 -- Size: Trading Session Id
@@ -2204,12 +2366,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id.dissect = func
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status value
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status = {}
 
 -- Size: Trading Status
@@ -2236,12 +2400,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status.dissect = function
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.trading_status, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Symbol
+-- ***********************************************************************
+-- Underlying Symbol: Stock Symbol for the option.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_symbol = {}
 
 -- Size: Underlying Symbol
@@ -2259,12 +2425,15 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.underlying_symbol, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.underlying_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
+-- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -2291,12 +2460,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message_type.dissect 
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message_type.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Update Reason
+-- ***********************************************************************
+-- Update Reason: Update Reason value
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason = {}
 
 -- Size: Update Reason
@@ -2322,12 +2493,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason.dissect = function(
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason.parse(range)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.update_reason, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.update_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: issued by MIAX during initial setup
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.username = {}
 
 -- Size: Username
@@ -2345,12 +2518,14 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.username.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.username, range, value, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.username, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp = {}
 
 -- Translate: Timestamp
@@ -2375,12 +2550,12 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp.composite = function(bu
   local nanoseconds = range:le_uint()
   local value = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp.translate(nanoseconds, stored_seconds)
   local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp.display(nanoseconds, stored_seconds, packet)
-  parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.timestamp, range, value, display)
 
   miax_sapphireoptions_liquidityfeed_mach_v1_0_a.seconds.generated(stored_seconds, range, packet, parent)
 
   display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds.display(nanoseconds)
-  parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2403,7 +2578,10 @@ end
 -- Dissect Miax SapphireOptions LiquidityFeed Mach 1.0.a
 -----------------------------------------------------------------------
 
--- Test Packet
+-- ***********************************************************************
+-- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet = {}
 
 -- Calculate size of: Test Packet
@@ -2442,12 +2620,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.test_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2456,7 +2634,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet.dissect = function(bu
   end
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -2473,7 +2654,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.client_heartbeat.dissect = functi
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the client
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -2490,7 +2674,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.server_heartbeat.dissect = functi
   return offset
 end
 
--- Trading Session Update
+-- ***********************************************************************
+-- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- session is finished
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_update = {}
 
 -- Display: Trading Session Update
@@ -2507,7 +2694,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_update.dissect = 
   return offset
 end
 
--- Goodbye Packet
+-- ***********************************************************************
+-- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
+-- termination of the connection just before it terminates the connection
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet = {}
 
 -- Calculate size of: Goodbye Packet
@@ -2551,12 +2741,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2565,7 +2755,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet.dissect = function
   end
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: The client may send a Logout request packet to request the connection be
+-- terminated
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request = {}
 
 -- Calculate size of: Logout Request
@@ -2609,12 +2802,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.logout_request, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2623,7 +2816,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request.dissect = function
   end
 end
 
--- Retransmission Request
+-- ***********************************************************************
+-- Retransmission Request: The SesM client uses this packet to request a retransmission server to
+-- retransmit a range of packets
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request = {}
 
 -- Size: Retransmission Request
@@ -2653,12 +2849,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.retransmission_request, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2667,7 +2863,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request.dissect = 
   end
 end
 
--- Synchronization Complete
+-- ***********************************************************************
+-- Synchronization Complete: The SesM server sends a Login response packet in response a Login
+-- request packet from the client
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete = {}
 
 -- Size: Synchronization Complete
@@ -2693,12 +2892,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.synchronization_complete, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2707,7 +2906,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete.dissect 
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: The SesM server sends a Login response packet in response a Login request packet
+-- from the client
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response = {}
 
 -- Size: Login Response
@@ -2745,12 +2947,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_response, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2759,7 +2961,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response.dissect = function
   end
 end
 
--- Login Request
+-- ***********************************************************************
+-- Login Request: The SesM client must send a Login request packet immediately upon establishing a
+-- new TCP/IP socket connection to the server
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request = {}
 
 -- Size: Login Request
@@ -2805,12 +3010,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_request, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.login_request, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2819,7 +3024,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request.dissect = function(
   end
 end
 
--- End Of Refresh Notification Message
+-- ***********************************************************************
+-- End Of Refresh Notification Message: Sent by MIAX Sapphire over the SLF Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_message = {}
 
 -- Size: End Of Refresh Notification Message
@@ -2845,12 +3053,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2859,7 +3067,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_messa
   end
 end
 
--- Order Close Message
+-- ***********************************************************************
+-- Order Close Message: This is the message format that will be used to disseminate Order Close for
+-- Sapphire Options Simple and Complex Orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message = {}
 
 -- Size: Order Close Message
@@ -2893,12 +3104,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.order_close_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2907,7 +3118,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message.dissect = fun
   end
 end
 
--- Complex Order Message
+-- ***********************************************************************
+-- Complex Order Message: This is the message format that will be used to disseminate Sapphire
+-- Options Complex Orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message = {}
 
 -- Size: Complex Order Message
@@ -2981,12 +3195,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.complex_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.complex_order_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2995,7 +3209,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message.dissect = f
   end
 end
 
--- Leg Definition
+-- ***********************************************************************
+-- Leg Definition: Complex Strategy Number of Legs
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition = {}
 
 -- Size: Leg Definition
@@ -3016,8 +3232,8 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.fields = function(
 
   -- Implicit Leg Definition Index
   if leg_definition_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_definition_index, leg_definition_index)
+    tree.set_generated(iteration)
   end
 
   -- Product Id: BinaryU
@@ -3043,12 +3259,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.dissect = function(buffer, offset, packet, parent, leg_definition_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.leg_definition, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.fields(buffer, offset, packet, parent, leg_definition_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3057,7 +3273,11 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.dissect = function
   end
 end
 
--- Complex Strategy Definition Update Message
+-- ***********************************************************************
+-- Complex Strategy Definition Update Message: This is the message format that will be used to
+-- disseminate stock option strategies traded on Sapphire for the current session. The Strategy ID
+-- sent in this message is used for the dissemination of Complex Orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_update_message = {}
 
 -- Calculate size of: Complex Strategy Definition Update Message
@@ -3140,12 +3360,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.complex_strategy_definition_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.complex_strategy_definition_update_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3154,7 +3374,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_updat
   end
 end
 
--- Simple Order Message
+-- ***********************************************************************
+-- Simple Order Message: This is the message format that will be used to disseminate Sapphire
+-- Options Simple Orders.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message = {}
 
 -- Size: Simple Order Message
@@ -3236,12 +3459,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.simple_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.simple_order_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3250,7 +3473,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message.dissect = fu
   end
 end
 
--- Underlying Trading Status Notification Message
+-- ***********************************************************************
+-- Underlying Trading Status Notification Message: This message format will be used to notify firms
+-- of changes to the trading status of all the options of an underlying.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notification_message = {}
 
 -- Size: Underlying Trading Status Notification Message
@@ -3296,12 +3522,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.underlying_trading_status_notification_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3310,7 +3536,11 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notific
   end
 end
 
--- System State Message
+-- ***********************************************************************
+-- System State Message: This message format is used to notify the firms of the state changes of the
+-- system. This is a notification that applies to each Underlying group. Firms can use notifications
+-- as triggers in their system to ensure electronic synchronization of systems.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message = {}
 
 -- Size: System State Message
@@ -3348,12 +3578,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_state_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3362,7 +3592,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message.dissect = fu
   end
 end
 
--- Series Update Message
+-- ***********************************************************************
+-- Series Update Message: This is the message format that will be used to disseminate all Option
+-- series traded on Sapphire for the current session.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message = {}
 
 -- Size: Series Update Message
@@ -3452,12 +3685,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.series_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.series_update_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3466,7 +3699,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message.dissect = f
   end
 end
 
--- System Time Message
+-- ***********************************************************************
+-- System Time Message: This is the message format that will be used to disseminate the "seconds"
+-- part of the timestamp that is applicable to all messages that are sent in the current second.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message = {}
 
 -- Size: System Time Message
@@ -3499,12 +3735,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.system_time_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3513,7 +3749,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message.dissect = fun
   end
 end
 
--- Data
+-- ***********************************************************************
+-- Data: Branch
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.data = {}
 
 -- Dispatch: Data
@@ -3538,7 +3776,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.data.dissect = function(buffer, o
   return offset
 end
 
+-- ***********************************************************************
 -- Application Message
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message = {}
 
 -- Display: Application Message
@@ -3568,16 +3808,16 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.application_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.application_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
-    parent:set_len(size_of_application_message)
+    tree.set_len(parent, size_of_application_message)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3593,7 +3833,16 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message.dissect = fun
   end
 end
 
--- Refresh Response Message
+-- ***********************************************************************
+-- Refresh Response Message: Sent by MIAX Sapphire over the SLF Retransmission Interface (SesM
+-- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
+-- Request. When the Refresh Message Type is 'O' (Order Book Refresh), the response is a series of
+-- messages (System Time, latest System State, Series Update, Underlying Trading Status
+-- Notifications, Complex Strategy Definitions, open Simple orders, and open Complex orders) sharing
+-- the last sequence number from the live feed at the time of the request. Note: MIAX Sapphire PDF
+-- assigns Response Type "R" (uppercase) to this message, colliding with the Request Type "R" byte;
+-- lowercase "r" is used here to match the Pearl convention for case-distinct discrimination.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message = {}
 
 -- Calculate size of: Refresh Response Message
@@ -3637,12 +3886,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_response_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3651,7 +3900,11 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message.dissect 
   end
 end
 
--- Refresh Request Message
+-- ***********************************************************************
+-- Refresh Request Message: Sent by the firm over the SLF Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message = {}
 
 -- Size: Refresh Request Message
@@ -3677,12 +3930,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.refresh_request_message, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3691,7 +3944,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message.dissect =
   end
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Branch
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
@@ -3711,7 +3966,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message.dissect = fun
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
+-- higher-lever protocol
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -3749,11 +4007,11 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3764,7 +4022,10 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet.dissect =
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
+-- be recoverable by the client in case of a connection loss
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet = {}
 
 -- Read runtime size of: Sequenced Data Packet
@@ -3808,11 +4069,11 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sequenced_data_packet, buffer(offset, 0))
     local current = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet.fields(buffer, offset, packet, parent, size_of_sequenced_data_packet)
-    parent:set_len(size_of_sequenced_data_packet)
+    tree.set_len(parent, size_of_sequenced_data_packet)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3823,7 +4084,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet.dissect = f
   end
 end
 
--- Sesm Payload
+-- ***********************************************************************
+-- Sesm Payload: Branch
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
@@ -3852,7 +4115,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_payload.dissect = function(b
   return offset
 end
 
+-- ***********************************************************************
 -- Sesm Packet Header
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header = {}
 
 -- Size: Sesm Packet Header
@@ -3882,12 +4147,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_packet_header, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3896,7 +4161,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Sesm Tcp Packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_tcp_packet = {}
 
 -- Display: Sesm Tcp Packet
@@ -3929,16 +4196,16 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_tcp_packet.dissect = functio
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_sesm_tcp_packet)
+    tree.set_len(parent, size_of_sesm_tcp_packet)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3975,7 +4242,9 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Tcp Packet
+-- ***********************************************************************
+-- Tcp Packet: SesM Packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.tcp_packet = {}
 
 -- Verify required size of Tcp packet
@@ -4027,7 +4296,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.tcp_packet.dissect = function(buf
   return index
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mach end of session
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_session = {}
 
 -- Display: End Of Session
@@ -4044,7 +4315,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_session.dissect = function
   return offset
 end
 
--- Start Of Session
+-- ***********************************************************************
+-- Start Of Session: Mach Start of session
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_of_session = {}
 
 -- Display: Start Of Session
@@ -4061,7 +4334,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_of_session.dissect = functi
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mach heartbeat packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4078,7 +4353,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.heartbeat.dissect = function(buff
   return offset
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.payload = {}
 
 -- Dispatch: Payload
@@ -4099,7 +4376,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.payload.dissect = function(buffer
   return offset
 end
 
--- Mach Packet Header
+-- ***********************************************************************
+-- Mach Packet Header: Mach packet header (12 bytes)
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header = {}
 
 -- Size: Mach Packet Header
@@ -4137,12 +4416,12 @@ end
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.mach_packet_header, buffer(offset, 0))
     local index = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4151,7 +4430,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Mach Message
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message = {}
 
 -- Display: Mach Message
@@ -4184,16 +4465,16 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
-    parent:set_len(size_of_mach_message)
+    tree.set_len(parent, size_of_mach_message)
     local display = miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4209,7 +4490,9 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Udp Packet
+
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.udp_packet = {}
 
 -- Verify required size of Udp packet
@@ -4284,13 +4567,13 @@ function omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.dissector(buffer, pa
 
   if packet.port_type == 3 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_sapphireoptions_liquidityfeed_mach_v1_0_a.udp_packet.dissect(buffer, packet, protocol)
   end
 
   if packet.port_type == 2 then
     -- Dissect protocol
-    local protocol = parent:add(omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a, buffer(), omi_miax_sapphireoptions_liquidityfeed_mach_v1_0_a.description, "("..buffer:len().." Bytes)")
     return miax_sapphireoptions_liquidityfeed_mach_v1_0_a.tcp_packet.dissect(buffer, packet, protocol)
   end
 end

@@ -292,10 +292,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Taifex TaifexDerivatives OrderEntry Tmp 2.18.7 Fields
 -----------------------------------------------------------------------
 
--- Ap Code
+-- ***********************************************************************
+-- Ap Code: Application system code, naming the line the session joins.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.ap_code = {}
 
 -- Size: Ap Code
@@ -323,12 +339,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.ap_code.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ap_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ap_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ap_code, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ap_code, range, value, display)
 
   return offset + length, value
 end
 
--- Append No
+-- ***********************************************************************
+-- Append No: Appended check value, a three-digit random number the futures commission merchant is
+-- asked to include in its logon message for the calculation of KEY-VALUE.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.append_no = {}
 
 -- Size: Append No
@@ -349,12 +368,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.append_no.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.append_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.append_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.append_no, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.append_no, range, value, display)
 
   return offset + length, value
 end
 
--- Application Type
+-- ***********************************************************************
+-- Application Type: Application type, naming who applies for the product definition.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.application_type = {}
 
 -- Size: Application Type
@@ -381,12 +402,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.application_type.dissect = funct
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.application_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.application_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.application_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.application_type, range, value, display)
 
   return offset + length, value
 end
 
--- Before Qty
+-- ***********************************************************************
+-- Before Qty: Remaining order quantity before match.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.before_qty = {}
 
 -- Size: Before Qty
@@ -407,12 +430,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.before_qty.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.before_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.before_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.before_qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.before_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Px
+-- ***********************************************************************
+-- Bid Px: Buy order price, an integer whose number of decimal digits is the Decimal_Locator of the
+-- product definition file.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_px = {}
 
 -- Size: Bid Px
@@ -433,12 +459,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_px.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bid_px, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bid_px, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Buy quantity.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_size = {}
 
 -- Size: Bid Size
@@ -459,12 +487,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_size.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bid_size, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Both Leg Pxs
+-- ***********************************************************************
+-- Both Leg Pxs: Execution price for both legs.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_pxs = {}
 
 -- Size: Both Leg Pxs
@@ -485,12 +515,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_pxs.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_pxs.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_pxs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_pxs, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_pxs, range, value, display)
 
   return offset + length, value
 end
 
--- Both Leg Qtys
+-- ***********************************************************************
+-- Both Leg Qtys: Quantity executed for both legs.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_qtys = {}
 
 -- Size: Both Leg Qtys
@@ -511,12 +543,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_qtys.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_qtys.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_qtys.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_qtys, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_qtys, range, value, display)
 
   return offset + length, value
 end
 
--- Both Leg Sides
+-- ***********************************************************************
+-- Both Leg Sides: Buy/sell code for both legs, where 0 in the first element means a single order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_sides = {}
 
 -- Size: Both Leg Sides
@@ -543,12 +577,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_sides.dissect = functio
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_sides.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.both_leg_sides.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_sides, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.both_leg_sides, range, value, display)
 
   return offset + length, value
 end
 
--- Bulletin Req Id
+-- ***********************************************************************
+-- Bulletin Req Id: Bulletin request No, of which only the file request, value 0, is currently
+-- allowed.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_req_id = {}
 
 -- Size: Bulletin Req Id
@@ -573,12 +610,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_req_id.dissect = functi
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_req_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bulletin Seq
+-- ***********************************************************************
+-- Bulletin Seq: Bulletin No, which is 0 for a file ready notice and other than 0 for a bulletin
+-- message.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_seq = {}
 
 -- Size: Bulletin Seq
@@ -599,12 +639,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_seq.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_seq, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Call Put Code
+-- ***********************************************************************
+-- Call Put Code: Call/put option code, left blank for futures.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.call_put_code = {}
 
 -- Size: Call Put Code
@@ -630,12 +672,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.call_put_code.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.call_put_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.call_put_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.call_put_code, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.call_put_code, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel Order Sec
+-- ***********************************************************************
+-- Cancel Order Sec: Reject order second on an order line, and the reply data per second in units of
+-- 100 on a TMPCM or TMPDC session.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.cancel_order_sec = {}
 
 -- Size: Cancel Order Sec
@@ -656,12 +701,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.cancel_order_sec.dissect = funct
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cancel_order_sec.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cancel_order_sec.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cancel_order_sec, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cancel_order_sec, range, value, display)
 
   return offset + length, value
 end
 
--- Check Sum
+-- ***********************************************************************
+-- Check Sum: Check sum, the remainder of the sum of the binary values of every byte from the
+-- front-end field up to the field right before the CheckSum field divided by 256
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.check_sum = {}
 
 -- Size: Check Sum
@@ -682,12 +730,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.check_sum.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.check_sum.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.check_sum.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.check_sum, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.check_sum, range, value, display)
 
   return offset + length, value
 end
 
--- Cm Id
+-- ***********************************************************************
+-- Cm Id: Clearing member ID, read from the FCM ID Mapping File P06.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.cm_id = {}
 
 -- Size: Cm Id
@@ -708,12 +758,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.cm_id.dissect = function(buffer,
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cm_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cm_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Comb Op
+-- ***********************************************************************
+-- Comb Op: ID of multi-leg order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.comb_op = {}
 
 -- Size: Comb Op
@@ -743,12 +795,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.comb_op.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.comb_op.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.comb_op.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.comb_op, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.comb_op, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Date
+-- ***********************************************************************
+-- Contract Date: Contract date, in the form yyyymmdd.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.contract_date = {}
 
 -- Size: Contract Date
@@ -770,12 +824,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.contract_date.dissect = function
   local value = trim_right_spaces(range:string())
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.contract_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.contract_date, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.contract_date, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Total quantity executed.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.cum_qty = {}
 
 -- Size: Cum Qty
@@ -796,12 +852,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.cum_qty.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cum_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Data Char Hdr Msg Length 15
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 15: Data, of variable length, defined per FUNCTION-TYPE and
+-- FUNCTION-CODE by the definition of the data field in R17.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_15 = {}
 
 -- Display: Data Char Hdr Msg Length 15
@@ -815,12 +874,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_15.diss
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_15.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_15, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_15, range, value, display)
 
   return offset + size, value
 end
 
--- Data Char Hdr Msg Length 151
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 151: Data, of variable length, defined per FUNCTION-TYPE and
+-- FUNCTION-CODE.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_151 = {}
 
 -- Display: Data Char Hdr Msg Length 151
@@ -834,12 +896,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_151.dis
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_151.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_151, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_151, range, value, display)
 
   return offset + size, value
 end
 
--- Data Char Hdr Msg Length 1515
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 1515: Bulletin data, of variable length, defined per file by the
+-- definition of the data field in RX13.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1515 = {}
 
 -- Display: Data Char Hdr Msg Length 1515
@@ -853,12 +918,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1515.di
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1515.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1515, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1515, range, value, display)
 
   return offset + size, value
 end
 
--- Data Char Hdr Msg Length 1516
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 1516: Bulletin information, of variable length, which carries the
+-- original R13 data content where the R13 message has errors.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1516 = {}
 
 -- Display: Data Char Hdr Msg Length 1516
@@ -872,12 +940,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1516.di
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1516.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1516, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1516, range, value, display)
 
   return offset + size, value
 end
 
--- Data Char Hdr Msg Length 1525
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 1525: Bulletin information, of variable length, which carries the
+-- original RX13 data content where the RX13 message has errors.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1525 = {}
 
 -- Display: Data Char Hdr Msg Length 1525
@@ -891,12 +962,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1525.di
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_1525.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1525, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_1525, range, value, display)
 
   return offset + size, value
 end
 
--- Data Char Hdr Msg Length 159
+-- ***********************************************************************
+-- Data Char Hdr Msg Length 159: Bulletin data, of variable length, defined per file by the
+-- definition of the data field in R13.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_159 = {}
 
 -- Display: Data Char Hdr Msg Length 159
@@ -910,12 +984,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_159.dis
   local value = range:string()
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_char_hdr_msg_length_159.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_159, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_char_hdr_msg_length_159, range, value, display)
 
   return offset + size, value
 end
 
--- Data Uint 8 Hdr Msg Length 1514
+-- ***********************************************************************
+-- Data Uint 8 Hdr Msg Length 1514: Data, containing all messages between request_start_seq plus one
+-- and end_out_bound_num.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_1514 = {}
 
 -- Display: Data Uint 8 Hdr Msg Length 1514
@@ -929,12 +1006,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_1514.
   local value = range:bytes():tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_1514.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_uint_8_hdr_msg_length_1514, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_uint_8_hdr_msg_length_1514, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Data Uint 8 Hdr Msg Length 156
+-- ***********************************************************************
+-- Data Uint 8 Hdr Msg Length 156: Data, containing all messages between request_start_seq+1 and
+-- end_out_bound_num.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_156 = {}
 
 -- Display: Data Uint 8 Hdr Msg Length 156
@@ -948,12 +1028,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_156.d
   local value = range:bytes():tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.data_uint_8_hdr_msg_length_156.display(value, packet, parent, size)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_uint_8_hdr_msg_length_156, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.data_uint_8_hdr_msg_length_156, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Encrypt Method
+-- ***********************************************************************
+-- Encrypt Method: Encryption method, 0 if unencrypted.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.encrypt_method = {}
 
 -- Size: Encrypt Method
@@ -978,12 +1060,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.encrypt_method.dissect = functio
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.encrypt_method.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.encrypt_method.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.encrypt_method, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.encrypt_method, range, value, display)
 
   return offset + length, value
 end
 
--- End Out Bound Num
+-- ***********************************************************************
+-- End Out Bound Num: The last end message No, the number of the last valid response message Taifex
+-- sent the futures commission merchant.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.end_out_bound_num = {}
 
 -- Size: End Out Bound Num
@@ -1004,12 +1089,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.end_out_bound_num.dissect = func
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.end_out_bound_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.end_out_bound_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.end_out_bound_num, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.end_out_bound_num, range, value, display)
 
   return offset + length, value
 end
 
--- Exec Type
+-- ***********************************************************************
+-- Exec Type: Execution type.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.exec_type = {}
 
 -- Size: Exec Type
@@ -1041,12 +1128,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.exec_type.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.exec_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.exec_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.exec_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.exec_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiry Type
+-- ***********************************************************************
+-- Expiry Type: Expiry type.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.expiry_type = {}
 
 -- Size: Expiry Type
@@ -1071,12 +1160,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.expiry_type.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.expiry_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.expiry_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.expiry_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.expiry_type, range, value, display)
 
   return offset + length, value
 end
 
--- Fcm Id
+-- ***********************************************************************
+-- Fcm Id: FCM ID, read from the FCM ID Mapping File P06.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id = {}
 
 -- Size: Fcm Id
@@ -1097,12 +1188,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.fcm_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.fcm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Fcm Req Id
+-- ***********************************************************************
+-- Fcm Req Id: FCM request No, defined by the futures commission merchant and not to be 0.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_req_id = {}
 
 -- Size: Fcm Req Id
@@ -1123,12 +1216,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_req_id.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.fcm_req_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.fcm_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- File Size
+-- ***********************************************************************
+-- File Size: Total length of file sent.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.file_size = {}
 
 -- Size: File Size
@@ -1149,12 +1244,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.file_size.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.file_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.file_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.file_size, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.file_size, range, value, display)
 
   return offset + length, value
 end
 
--- Flow Group No
+-- ***********************************************************************
+-- Flow Group No: Flow group No, which the futures commission merchant obtains from the Product and
+-- Flow Group Definition File P08/PA8.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flow_group_no = {}
 
 -- Size: Flow Group No
@@ -1175,12 +1273,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flow_group_no.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flow_group_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flow_group_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flow_group_no, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flow_group_no, range, value, display)
 
   return offset + length, value
 end
 
--- Header Epoch S
+-- ***********************************************************************
+-- Header Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_epoch_s = {}
 
 -- Size: Header Epoch S
@@ -1201,12 +1301,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_epoch_s.dissect = functio
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Header Ms
+-- ***********************************************************************
+-- Header Ms: One thousandth of a second, the millisecond fraction of the second carried beside it
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_ms = {}
 
 -- Size: Header Ms
@@ -1227,12 +1329,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_ms.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_ms.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_ms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_ms, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_ms, range, value, display)
 
   return offset + length, value
 end
 
--- Heart Bt Int
+-- ***********************************************************************
+-- Heart Bt Int: Seconds in synchronization, whose default is 30.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.heart_bt_int = {}
 
 -- Size: Heart Bt Int
@@ -1253,12 +1357,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.heart_bt_int.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.heart_bt_int.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.heart_bt_int.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.heart_bt_int, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.heart_bt_int, range, value, display)
 
   return offset + length, value
 end
 
--- Info Source
+-- ***********************************************************************
+-- Info Source: Market data source, a Vendor Code for a vendor and 999 for the futures commission
+-- merchant.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.info_source = {}
 
 -- Size: Info Source
@@ -1279,12 +1386,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.info_source.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.info_source.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.info_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.info_source, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.info_source, range, value, display)
 
   return offset + length, value
 end
 
--- Investor Acno
+-- ***********************************************************************
+-- Investor Acno: Investor account No.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_acno = {}
 
 -- Size: Investor Acno
@@ -1305,12 +1414,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_acno.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_acno.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_acno.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.investor_acno, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.investor_acno, range, value, display)
 
   return offset + length, value
 end
 
--- Investor Flag
+-- ***********************************************************************
+-- Investor Flag: Investor ID code.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_flag = {}
 
 -- Size: Investor Flag
@@ -1331,12 +1442,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_flag.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_flag.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.investor_flag, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.investor_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Is Eof
+-- ***********************************************************************
+-- Is Eof: End-of-file symbol.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.is_eof = {}
 
 -- Size: Is Eof
@@ -1362,12 +1475,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.is_eof.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.is_eof.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.is_eof.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.is_eof, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.is_eof, range, value, display)
 
   return offset + length, value
 end
 
--- Key Value
+-- ***********************************************************************
+-- Key Value: Key value, the two-digit number at the thousandth and hundredth place of append_no
+-- multiplied by the password the futures commission merchant set on line application.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.key_value = {}
 
 -- Size: Key Value
@@ -1388,12 +1504,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.key_value.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.key_value.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.key_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.key_value, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.key_value, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Last execution price, which is the last execution price for an execution report and 0
+-- for a cancel, decrease or modify price order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_px = {}
 
 -- Size: Last Px
@@ -1414,12 +1533,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_px.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.last_px, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Last quantity executed, which is the last execution quantity for an execution report
+-- and 0 for a cancel, decrease or modify price order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_qty = {}
 
 -- Size: Last Qty
@@ -1440,12 +1562,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_qty.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.last_qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Remaining quantity.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1466,12 +1590,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leaves_qty.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leaves_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Px
+-- ***********************************************************************
+-- Leg Px: Execution price for one leg, referring to Order Price.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_px = {}
 
 -- Size: Leg Px
@@ -1492,12 +1618,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_px.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_px, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_px, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Qty
+-- ***********************************************************************
+-- Leg Qty: Quantity for one leg.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_qty = {}
 
 -- Size: Leg Qty
@@ -1518,12 +1646,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_qty.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Buy/sell code for one leg.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_side = {}
 
 -- Size: Leg Side
@@ -1550,12 +1680,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_side.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_side.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_side, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Long Symbol
+-- ***********************************************************************
+-- Long Symbol: Text product ID.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol = {}
 
 -- Size: Long Symbol
@@ -1576,12 +1708,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Max Flow Ctrl Cnt
+-- ***********************************************************************
+-- Max Flow Ctrl Cnt: Maximum flow per second, informing the futures commission merchant of the
+-- limit of input per second in this session.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.max_flow_ctrl_cnt = {}
 
 -- Size: Max Flow Ctrl Cnt
@@ -1602,12 +1737,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.max_flow_ctrl_cnt.dissect = func
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.max_flow_ctrl_cnt.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.max_flow_ctrl_cnt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.max_flow_ctrl_cnt, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.max_flow_ctrl_cnt, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Message code, which section 2.1 names by a letter and a number, L for a Link
+-- Subsystem message and R for a Trading Subsystem message
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_type = {}
 
 -- Size: Message Type
@@ -1676,12 +1814,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_type.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.message_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ms
+-- ***********************************************************************
+-- Ms: One thousandth of a second.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.ms = {}
 
 -- Size: Ms
@@ -1702,12 +1842,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.ms.dissect = function(buffer, of
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ms.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ms.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ms, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ms, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Message length, the total number of bytes behind the msg_length field up to before
+-- the CheckSum field
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_length = {}
 
 -- Size: Msg Length
@@ -1728,12 +1871,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_length.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_length.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_length, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq Num
+-- ***********************************************************************
+-- Msg Seq Num: Message sequence number, assigned to each new order, cancel or change order message
+-- as a unique identification code and entered as zero on the messages that carry none
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_seq_num = {}
 
 -- Size: Msg Seq Num
@@ -1754,12 +1900,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_seq_num.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_seq_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_seq_num, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Time Epoch S
+-- ***********************************************************************
+-- Msg Time Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_epoch_s = {}
 
 -- Size: Msg Time Epoch S
@@ -1780,12 +1928,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_epoch_s.dissect = funct
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Msg Time Ns
+-- ***********************************************************************
+-- Msg Time Ns: Nanosecond-level timing details for the msg_time field in the hdr, of which
+-- currently only data at the microsecond level is available.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_ns = {}
 
 -- Size: Msg Time Ns
@@ -1806,12 +1957,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_ns.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_ns.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_ns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_ns, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_ns, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Time X Epoch S
+-- ***********************************************************************
+-- Msg Time X Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_x_epoch_s = {}
 
 -- Size: Msg Time X Epoch S
@@ -1832,12 +1985,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_x_epoch_s.dissect = fun
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Msg Type Ext
+-- ***********************************************************************
+-- Msg Type Ext: Expanded MessageType, by which additional subcategories of a MessageType assign
+-- different functionalities based on each specific definition.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_type_ext = {}
 
 -- Size: Msg Type Ext
@@ -1867,12 +2023,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_type_ext.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_type_ext.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_type_ext.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_type_ext, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_type_ext, range, value, display)
 
   return offset + length, value
 end
 
--- Nanosecond
+-- ***********************************************************************
+-- Nanosecond: One billionth of a second.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.nanosecond = {}
 
 -- Size: Nanosecond
@@ -1893,12 +2051,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.nanosecond.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.nanosecond.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.nanosecond.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.nanosecond, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.nanosecond, range, value, display)
 
   return offset + length, value
 end
 
--- No Leg
+-- ***********************************************************************
+-- No Leg: Number of legs, which is 1 for a single-leg product and by which the content of the NoLeg
+-- related block is modified.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.no_leg = {}
 
 -- Size: No Leg
@@ -1919,12 +2080,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.no_leg.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.no_leg.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.no_leg.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.no_leg, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.no_leg, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Px
+-- ***********************************************************************
+-- Offer Px: Sell order price, an integer whose number of decimal digits is the Decimal_Locator of
+-- the product definition file.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_px = {}
 
 -- Size: Offer Px
@@ -1945,12 +2109,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_px.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.offer_px, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.offer_px, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size
+-- ***********************************************************************
+-- Offer Size: Sell quantity.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_size = {}
 
 -- Size: Offer Size
@@ -1971,12 +2137,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_size.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.offer_size, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Id
+-- ***********************************************************************
+-- Ord Id: Order serial No, a number of at most seven digits.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_id = {}
 
 -- Size: Ord Id
@@ -1997,12 +2165,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_id.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ord_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ord Type
+-- ***********************************************************************
+-- Ord Type: Order type.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_type = {}
 
 -- Size: Ord Type
@@ -2029,12 +2199,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_type.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ord_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ord_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ord_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order No
+-- ***********************************************************************
+-- Order No: Order No, whose five characters may all be alphanumeric.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_no = {}
 
 -- Size: Order No
@@ -2055,12 +2227,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_no.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_no, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_no, range, value, display)
 
   return offset + length, value
 end
 
--- Order Source
+-- ***********************************************************************
+-- Order Source: Order Source, naming the channel the order came through.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_source = {}
 
 -- Size: Order Source
@@ -2091,12 +2265,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_source.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_source.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_source.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_source, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_source, range, value, display)
 
   return offset + length, value
 end
 
--- Ori Message Type
+-- ***********************************************************************
+-- Ori Message Type: Original message code, the code of the message this error reports on.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.ori_message_type = {}
 
 -- Size: Ori Message Type
@@ -2117,12 +2293,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.ori_message_type.dissect = funct
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ori_message_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.ori_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ori_message_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.ori_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Part Id
+-- ***********************************************************************
+-- Part Id: Partition ID, referring to Section 3.6.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.part_id = {}
 
 -- Size: Part Id
@@ -2148,12 +2326,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.part_id.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.part_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.part_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.part_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.part_id, range, value, display)
 
   return offset + length, value
 end
 
--- Position Effect
+-- ***********************************************************************
+-- Position Effect: Open/offset code.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.position_effect = {}
 
 -- Size: Position Effect
@@ -2183,12 +2363,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.position_effect.dissect = functi
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.position_effect.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.position_effect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.position_effect, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.position_effect, range, value, display)
 
   return offset + length, value
 end
 
--- Preserve
+-- ***********************************************************************
+-- Preserve: Preserve, whose default is 0.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.preserve = {}
 
 -- Size: Preserve
@@ -2209,12 +2391,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.preserve.dissect = function(buff
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.preserve.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.preserve.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.preserve, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.preserve, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Order price, an integer whose number of decimal digits is the Decimal_Locator of the
+-- product definition file.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price = {}
 
 -- Size: Price
@@ -2235,12 +2420,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.price.dissect = function(buffer,
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Prod Id
+-- ***********************************************************************
+-- Prod Id: Textual Product Symbol, referring to the product symbol in XP08.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.prod_id = {}
 
 -- Size: Prod Id
@@ -2261,12 +2448,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.prod_id.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.prod_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.prod_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.prod_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.prod_id, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Type
+-- ***********************************************************************
+-- Protocol Type: Source of new order data, distinguishing the protocol the order was placed over.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.protocol_type = {}
 
 -- Size: Protocol Type
@@ -2293,12 +2482,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.protocol_type.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.protocol_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.protocol_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.protocol_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.protocol_type, range, value, display)
 
   return offset + length, value
 end
 
--- Pseq
+-- ***********************************************************************
+-- Pseq: Numeric product serial number, referring to the product serial number in XP08.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq = {}
 
 -- Size: Pseq
@@ -2319,12 +2510,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq.dissect = function(buffer, 
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq, range, value, display)
 
   return offset + length, value
 end
 
--- Pseq 1
+-- ***********************************************************************
+-- Pseq 1: First leg product ID, whose minimum value is 1.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_1 = {}
 
 -- Size: Pseq 1
@@ -2345,12 +2538,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_1.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_1.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq_1, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq_1, range, value, display)
 
   return offset + length, value
 end
 
--- Pseq 2
+-- ***********************************************************************
+-- Pseq 2: Second leg product ID, where 0 means a single order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_2 = {}
 
 -- Size: Pseq 2
@@ -2371,12 +2566,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_2.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_2.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.pseq_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq_2, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.pseq_2, range, value, display)
 
   return offset + length, value
 end
 
--- Px Subtotal
+-- ***********************************************************************
+-- Px Subtotal: Cumulative weighted execution price, which divided by CumQty is the average price
+-- per contract.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.px_subtotal = {}
 
 -- Size: Px Subtotal
@@ -2397,12 +2595,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.px_subtotal.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.px_subtotal.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.px_subtotal.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.px_subtotal, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.px_subtotal, range, value, display)
 
   return offset + length, value
 end
 
--- Qty
+-- ***********************************************************************
+-- Qty: Order quantity.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.qty = {}
 
 -- Size: Qty
@@ -2423,12 +2623,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.qty.dissect = function(buffer, o
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.qty, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.qty, range, value, display)
 
   return offset + length, value
 end
 
--- Request Start Seq
+-- ***********************************************************************
+-- Request Start Seq: The start message No this time, entered as 0 for the Clearing member order and
+-- execution report Line and the TMPDC Session.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_start_seq = {}
 
 -- Size: Request Start Seq
@@ -2449,12 +2652,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_start_seq.dissect = func
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_start_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_start_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_start_seq, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_start_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 12
+-- ***********************************************************************
+-- Reserved 12: Reserved.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_12 = {}
 
 -- Size: Reserved 12
@@ -2475,12 +2680,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_12.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_12.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_12.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_12, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_12, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 13
+-- ***********************************************************************
+-- Reserved 13: Make up field length.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_13 = {}
 
 -- Size: Reserved 13
@@ -2501,12 +2708,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_13.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_13.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_13.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_13, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_13, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 20
+-- ***********************************************************************
+-- Reserved 20: Space.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_20 = {}
 
 -- Size: Reserved 20
@@ -2527,12 +2736,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_20.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_20.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_20.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_20, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_20, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 33
+-- ***********************************************************************
+-- Reserved 33: Make up field length.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_33 = {}
 
 -- Size: Reserved 33
@@ -2553,12 +2764,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_33.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_33.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_33.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_33, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_33, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -2579,12 +2792,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_8.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_8.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Root Symbol
+-- ***********************************************************************
+-- Root Symbol: Product ID, referring to XP09.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.root_symbol = {}
 
 -- Size: Root Symbol
@@ -2605,12 +2820,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.root_symbol.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.root_symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.root_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.root_symbol, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.root_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Rpt Seq
+-- ***********************************************************************
+-- Rpt Seq: Report sequence No.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_seq = {}
 
 -- Size: Rpt Seq
@@ -2631,12 +2848,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_seq.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_seq, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Rpt Session Id
+-- ***********************************************************************
+-- Rpt Session Id: Session ID of the session the report relates to.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_id = {}
 
 -- Size: Rpt Session Id
@@ -2657,12 +2876,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_id.dissect = functio
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_session_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Rpt Session Seq
+-- ***********************************************************************
+-- Rpt Session Seq: Session serial No, the current session_seq where target_id is 4 and the
+-- session_seq of the original reporting session where it is 8 or 9.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_seq = {}
 
 -- Size: Rpt Session Seq
@@ -2683,12 +2905,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_seq.dissect = functi
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.rpt_session_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_session_seq, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.rpt_session_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Security Req Id
+-- ***********************************************************************
+-- Security Req Id: Unique ID of a Security Definition Request.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id = {}
 
 -- Size: Security Req Id
@@ -2709,12 +2933,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id.dissect = functi
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.security_req_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.security_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Request Type
+-- ***********************************************************************
+-- Security Request Type: Type of Security Definition Request.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_request_type = {}
 
 -- Size: Security Request Type
@@ -2740,12 +2966,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_request_type.dissect = 
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_request_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.security_request_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.security_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: Tcp connection session number, connection to the trading system being allowed only if
+-- fcm_id and session_id are provided together.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.session_id = {}
 
 -- Size: Session Id
@@ -2766,12 +2995,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.session_id.dissect = function(bu
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.session_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.session_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Buy/sell code.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.side = {}
 
 -- Size: Side
@@ -2797,12 +3028,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.side.dissect = function(buffer, 
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.side.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.side, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Start In Bound Num
+-- ***********************************************************************
+-- Start In Bound Num: Order message start No, assigned zero.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.start_in_bound_num = {}
 
 -- Size: Start In Bound Num
@@ -2823,12 +3056,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.start_in_bound_num.dissect = fun
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.start_in_bound_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.start_in_bound_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.start_in_bound_num, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.start_in_bound_num, range, value, display)
 
   return offset + length, value
 end
 
--- Status Code
+-- ***********************************************************************
+-- Status Code: Status code, referring to the Error Message Tables.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.status_code = {}
 
 -- Size: Status Code
@@ -2971,12 +3206,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.status_code.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.status_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.status_code, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.status_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Strike price, which for options refers to the decimal places of the same root
+-- symbol in XP09 and for futures is filled with 0.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.strike_price = {}
 
 -- Size: Strike Price
@@ -2997,12 +3235,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.strike_price.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.strike_price.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.strike_price, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Request Type
+-- ***********************************************************************
+-- Subscription Request Type: Status subscription type.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.subscription_request_type = {}
 
 -- Size: Subscription Request Type
@@ -3029,12 +3269,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.subscription_request_type.dissec
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.subscription_request_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.subscription_request_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.subscription_request_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.subscription_request_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Text product ID.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol = {}
 
 -- Size: Symbol
@@ -3055,12 +3297,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol.dissect = function(buffer
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Type
+-- ***********************************************************************
+-- Symbol Type: Product ID format, 1 for a numeric and 2 for a text product ID.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_type = {}
 
 -- Size: Symbol Type
@@ -3088,12 +3332,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_type.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_type, range, value, display)
 
   return offset + length, value
 end
 
--- System Type
+-- ***********************************************************************
+-- System Type: System type, naming the market and the trading session.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_type = {}
 
 -- Size: System Type
@@ -3121,12 +3367,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_type.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_type, range, value, display)
 
   return offset + length, value
 end
 
--- Target Id
+-- ***********************************************************************
+-- Target Id: Target ID, naming the report this message carries and the line it is sent on.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.target_id = {}
 
 -- Size: Target Id
@@ -3160,12 +3408,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.target_id.dissect = function(buf
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.target_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.target_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.target_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.target_id, range, value, display)
 
   return offset + length, value
 end
 
--- Time In Force
+-- ***********************************************************************
+-- Time In Force: Order condition.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.time_in_force = {}
 
 -- Size: Time In Force
@@ -3193,12 +3443,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.time_in_force.dissect = function
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.time_in_force.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.time_in_force.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.time_in_force, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.time_in_force, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Req Id
+-- ***********************************************************************
+-- Trade Req Id: Status request No, corresponding to the TradeReqID of R12.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_req_id = {}
 
 -- Size: Trade Req Id
@@ -3219,12 +3471,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_req_id.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_req_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_req_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_req_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Status
+-- ***********************************************************************
+-- Trade Status: Trade status, referring to Trade Session Status.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_status = {}
 
 -- Size: Trade Status
@@ -3254,12 +3508,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_status.dissect = function(
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_status.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_status, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_status, range, value, display)
 
   return offset + length, value
 end
 
--- Type
+-- ***********************************************************************
+-- Type: Type of the product the definition is requested for.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.type = {}
 
 -- Size: Type
@@ -3285,12 +3541,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.dissect = function(buffer, 
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type, range, value, display)
 
   return offset + length, value
 end
 
--- Uniq Id
+-- ***********************************************************************
+-- Uniq Id: Unique ID, a system unique No assigned to the order reply of each order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.uniq_id = {}
 
 -- Size: Uniq Id
@@ -3311,12 +3569,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.uniq_id.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.uniq_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.uniq_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.uniq_id, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.uniq_id, range, value, display)
 
   return offset + length, value
 end
 
--- User Define
+-- ***********************************************************************
+-- User Define: FCM defined variable, which the trading system updates in the order status when it
+-- adds, cancels or changes an order.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.user_define = {}
 
 -- Size: User Define
@@ -3337,12 +3598,15 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.user_define.dissect = function(b
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.user_define.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.user_define.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.user_define, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.user_define, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Version, indicating the message version, with 1 denoting the use of the new FLEX
+-- message.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.version = {}
 
 -- Size: Version
@@ -3368,12 +3632,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.version.dissect = function(buffe
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.version.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.version, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Wide Status Code
+-- ***********************************************************************
+-- Wide Status Code: Status code, referring to the Error Message Table.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.wide_status_code = {}
 
 -- Size: Wide Status Code
@@ -3533,7 +3799,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.wide_status_code.dissect = funct
   local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wide_status_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wide_status_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wide_status_code, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wide_status_code, range, value, display)
 
   return offset + length, value
 end
@@ -3543,7 +3809,9 @@ end
 -- Dissect Taifex TaifexDerivatives OrderEntry Tmp 2.18.7
 -----------------------------------------------------------------------
 
--- Message Tail
+-- ***********************************************************************
+-- Message Tail: Tmp Message Tail, carrying the check sum of a message
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_tail = {}
 
 -- Size: Message Tail
@@ -3569,12 +3837,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_tail.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.message_tail, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.message_tail, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_tail.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_tail.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3583,7 +3851,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.message_tail.dissect = function(
   end
 end
 
--- Bulletin Time Msg Time X
+-- ***********************************************************************
+-- Bulletin Time Msg Time X: Tmp Expanded Time Format, the seconds since the epoch and the billionth
+-- of a second, which the FLEX reports carry in place of msg_time
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x = {}
 
 -- Size: Bulletin Time Msg Time X
@@ -3634,7 +3905,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x.dissect
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_x end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -3644,7 +3915,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x.dissect
   end
 end
 
--- Sub Hdr
+-- ***********************************************************************
+-- Sub Hdr: Tmp Expanded Message Header, which assigns different functionalities to a MessageType by
+-- defining additional subcategories for it
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr = {}
 
 -- Size: Sub Hdr
@@ -3678,12 +3952,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.sub_hdr, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.sub_hdr, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3692,7 +3966,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr.dissect = function(buffe
   end
 end
 
--- Flex Bulletin Report Message
+-- ***********************************************************************
+-- Flex Bulletin Report Message: FLEX bulletin news and file ready notice, which Taifex sends to
+-- report a FLEX bulletin or to notify the futures commission merchant that a FLEX file is ready.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_report_message = {}
 
 -- Calculate size of: Flex Bulletin Report Message
@@ -3761,12 +4038,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_bulletin_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_bulletin_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3775,7 +4052,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_report_message.dis
   end
 end
 
--- Flex Bulletin Request Message
+-- ***********************************************************************
+-- Flex Bulletin Request Message: FLEX Bulletin request, with which the futures commission merchant
+-- requests a FLEX file from Taifex, one request per session in ten seconds.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_request_message = {}
 
 -- Calculate size of: Flex Bulletin Request Message
@@ -3834,12 +4114,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_bulletin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_bulletin_request_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3848,7 +4128,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_bulletin_request_message.di
   end
 end
 
--- Flex Product Definition Message
+-- ***********************************************************************
+-- Flex Product Definition Message: FLEX Product Definition message, with which Taifex answers a
+-- FLEX Product Definition request.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_message = {}
 
 -- Size: Flex Product Definition Message
@@ -3886,12 +4169,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_product_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_product_definition_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3900,7 +4183,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_message.
   end
 end
 
--- Send Flex Group Report Resend Message
+-- ***********************************************************************
+-- Send Flex Group Report Resend Message: Send FLEX group report resend message, which carries the
+-- group report messages between request_start_seq plus one and end_out_bound_num, split across
+-- several messages where they exceed one message.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.send_flex_group_report_resend_message = {}
 
 -- Calculate size of: Send Flex Group Report Resend Message
@@ -3964,12 +4251,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.send_flex_group_report_resend_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.send_flex_group_report_resend_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.send_flex_group_report_resend_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.send_flex_group_report_resend_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.send_flex_group_report_resend_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3978,7 +4265,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.send_flex_group_report_resend_me
   end
 end
 
--- Leg Sym Symbol Txt X
+-- ***********************************************************************
+-- Leg Sym Symbol Txt X: FLEX Textual Single Product Symbol, naming a FLEX product by the product
+-- symbol of the XP08 product and time flow group definition file
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_txt_x = {}
 
 -- Size: Leg Sym Symbol Txt X
@@ -4004,12 +4294,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_txt_x.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_sym_symbol_txt_x, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_sym_symbol_txt_x, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_txt_x.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_txt_x.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4018,7 +4308,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_txt_x.dissect = f
   end
 end
 
--- Leg Entry Txt
+-- ***********************************************************************
+-- Leg Entry Txt: One leg of a multi leg FLEX order whose product is named by a textual product
+-- symbol
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt = {}
 
 -- Size: Leg Entry Txt
@@ -4038,8 +4331,8 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt.fields = function(
 
   -- Implicit Leg Entry Txt Index
   if leg_entry_txt_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_txt_index, leg_entry_txt_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_txt_index, leg_entry_txt_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Sym Symbol Txt X: Struct of 1 fields
@@ -4058,12 +4351,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt.dissect = function(buffer, offset, packet, parent, leg_entry_txt_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_txt, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_txt, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt.fields(buffer, offset, packet, parent, leg_entry_txt_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4072,7 +4365,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_txt.dissect = function
   end
 end
 
--- Multi Leg Txt
+-- ***********************************************************************
+-- Multi Leg Txt: Multi leg FLEX product named by textual product symbols, which section 2.17.1 lays
+-- out as a number of legs, the multi leg order code and one block per leg
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_txt = {}
 
 -- Calculate size of: Multi Leg Txt
@@ -4117,12 +4413,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_txt.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_txt, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_txt, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_txt.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_txt.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4131,7 +4427,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_txt.dissect = function
   end
 end
 
--- Leg Sym Symbol Num X
+-- ***********************************************************************
+-- Leg Sym Symbol Num X: FLEX Numeric Single Product Serial number, naming a FLEX product by the
+-- serial number of the XP08 product and time flow group definition file
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_num_x = {}
 
 -- Size: Leg Sym Symbol Num X
@@ -4157,12 +4456,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_num_x.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_sym_symbol_num_x, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_sym_symbol_num_x, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_num_x.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_num_x.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4171,7 +4470,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_sym_symbol_num_x.dissect = f
   end
 end
 
--- Leg Entry Num
+-- ***********************************************************************
+-- Leg Entry Num: One leg of a multi leg FLEX order whose product is named by a numeric product
+-- serial number
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num = {}
 
 -- Size: Leg Entry Num
@@ -4191,8 +4493,8 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num.fields = function(
 
   -- Implicit Leg Entry Num Index
   if leg_entry_num_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_num_index, leg_entry_num_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_num_index, leg_entry_num_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Sym Symbol Num X: Struct of 1 fields
@@ -4211,12 +4513,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num.dissect = function(buffer, offset, packet, parent, leg_entry_num_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_entry_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num.fields(buffer, offset, packet, parent, leg_entry_num_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4225,7 +4527,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_entry_num.dissect = function
   end
 end
 
--- Multi Leg Num
+-- ***********************************************************************
+-- Multi Leg Num: Multi leg FLEX product named by numeric product serial numbers, which section
+-- 2.17.1 lays out as a number of legs, the multi leg order code and one block per leg
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_num = {}
 
 -- Calculate size of: Multi Leg Num
@@ -4270,12 +4575,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_num.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_num.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4284,7 +4589,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_num.dissect = function
   end
 end
 
--- Symbol Txt X
+-- ***********************************************************************
+-- Symbol Txt X: FLEX Textual Single Product Symbol, naming a FLEX product by the product symbol of
+-- the XP08 product and time flow group definition file
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_txt_x = {}
 
 -- Size: Symbol Txt X
@@ -4310,12 +4618,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_txt_x.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_txt_x, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_txt_x, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_txt_x.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_txt_x.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4324,7 +4632,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_txt_x.dissect = function(
   end
 end
 
--- Symbol Num X
+-- ***********************************************************************
+-- Symbol Num X: FLEX Numeric Single Product Serial number, naming a FLEX product by the serial
+-- number of the XP08 product and time flow group definition file
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num_x = {}
 
 -- Size: Symbol Num X
@@ -4350,12 +4661,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num_x.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_num_x, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_num_x, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num_x.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num_x.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4364,7 +4675,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num_x.dissect = function(
   end
 end
 
--- Sym Flex Product X
+-- ***********************************************************************
+-- Sym Flex Product X: Branch
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_flex_product_x = {}
 
 -- Dispatch: Sym Flex Product X
@@ -4385,7 +4698,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_flex_product_x.dissect = fun
   return offset
 end
 
--- Flex Price Inquiry Reply Message
+-- ***********************************************************************
+-- Flex Price Inquiry Reply Message: FLEX Price inquiry reply, with which Taifex answers a FLEX
+-- price inquiry input.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_reply_message = {}
 
 -- Calculate size of: Flex Price Inquiry Reply Message
@@ -4461,12 +4777,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_price_inquiry_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_price_inquiry_reply_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4475,7 +4791,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_reply_message
   end
 end
 
--- Flex Error Report Message
+-- ***********************************************************************
+-- Flex Error Report Message: FLEX Error Report, with which Taifex rejects a FLEX order, quote or
+-- inquiry.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_error_report_message = {}
 
 -- Size: Flex Error Report Message
@@ -4549,12 +4868,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_error_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_error_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_error_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_error_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_error_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4563,7 +4882,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_error_report_message.dissec
   end
 end
 
--- Transact Time Msg Time X
+-- ***********************************************************************
+-- Transact Time Msg Time X: Tmp Expanded Time Format, the seconds since the epoch and the billionth
+-- of a second, which the FLEX reports carry in place of msg_time
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x = {}
 
 -- Size: Transact Time Msg Time X
@@ -4614,7 +4936,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x.dissect
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4624,7 +4946,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x.dissect
   end
 end
 
--- Org Trans Time Msg Time X
+-- ***********************************************************************
+-- Org Trans Time Msg Time X: Tmp Expanded Time Format, the seconds since the epoch and the
+-- billionth of a second, which the FLEX reports carry in place of msg_time
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x = {}
 
 -- Size: Org Trans Time Msg Time X
@@ -4675,7 +5000,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x.dissec
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_x end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4685,7 +5010,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x.dissec
   end
 end
 
--- Leg Report Txt
+-- ***********************************************************************
+-- Leg Report Txt: One leg of a multi leg FLEX order status report whose product is named by a
+-- textual product symbol
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt = {}
 
 -- Size: Leg Report Txt
@@ -4706,8 +5034,8 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt.fields = function
 
   -- Implicit Leg Report Txt Index
   if leg_report_txt_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_txt_index, leg_report_txt_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_txt_index, leg_report_txt_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Sym Symbol Txt X: Struct of 1 fields
@@ -4729,12 +5057,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt.dissect = function(buffer, offset, packet, parent, leg_report_txt_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_txt, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_txt, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt.fields(buffer, offset, packet, parent, leg_report_txt_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4743,7 +5071,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_txt.dissect = functio
   end
 end
 
--- Multi Leg Report Txt
+-- ***********************************************************************
+-- Multi Leg Report Txt: Multi leg FLEX product of an order status report, named by textual product
+-- symbols, which section 2.18.1 lays out as the multi leg order code and one block per leg, NoLeg
+-- standing ahead of it in the report
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_txt = {}
 
 -- Calculate size of: Multi Leg Report Txt
@@ -4786,12 +5118,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_txt.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_report_txt, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_report_txt, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_txt.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_txt.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4800,7 +5132,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_txt.dissect = f
   end
 end
 
--- Leg Report Num
+-- ***********************************************************************
+-- Leg Report Num: One leg of a multi leg FLEX order status report whose product is named by a
+-- numeric product serial number
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num = {}
 
 -- Size: Leg Report Num
@@ -4821,8 +5156,8 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num.fields = function
 
   -- Implicit Leg Report Num Index
   if leg_report_num_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_num_index, leg_report_num_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_num_index, leg_report_num_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Sym Symbol Num X: Struct of 1 fields
@@ -4844,12 +5179,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num.dissect = function(buffer, offset, packet, parent, leg_report_num_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.leg_report_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num.fields(buffer, offset, packet, parent, leg_report_num_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4858,7 +5193,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.leg_report_num.dissect = functio
   end
 end
 
--- Multi Leg Report Num
+-- ***********************************************************************
+-- Multi Leg Report Num: Multi leg FLEX product of an order status report, named by numeric product
+-- serial numbers, which section 2.18.1 lays out as the multi leg order code and one block per leg,
+-- NoLeg standing ahead of it in the report
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_num = {}
 
 -- Calculate size of: Multi Leg Report Num
@@ -4901,12 +5240,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_num.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_report_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.multi_leg_report_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_num.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4915,7 +5254,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.multi_leg_report_num.dissect = f
   end
 end
 
--- Sym Flex Report Product X
+-- ***********************************************************************
+-- Sym Flex Report Product X: Branch
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_flex_report_product_x = {}
 
 -- Dispatch: Sym Flex Report Product X
@@ -4936,7 +5277,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_flex_report_product_x.dissec
   return offset
 end
 
--- Flex Order Status Report Message
+-- ***********************************************************************
+-- Flex Order Status Report Message: FLEX Order status report, with which Taifex answers a FLEX
+-- order input and reports each execution against it, and which is not reported if the L20 version
+-- is 0.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_status_report_message = {}
 
 -- Calculate size of: Flex Order Status Report Message
@@ -5137,12 +5482,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_status_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_order_status_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_order_status_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_status_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_status_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5151,7 +5496,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_status_report_message
   end
 end
 
--- Flex Product Definition Request Message
+-- ***********************************************************************
+-- Flex Product Definition Request Message: FLEX Product Definition request message, which the
+-- futures commission merchant submits through the order and execution report line and Taifex
+-- answers with RX20.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_message = {}
 
 -- Size: Flex Product Definition Request Message
@@ -5229,12 +5578,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_product_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_product_definition_request_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5243,7 +5592,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_
   end
 end
 
--- Temporary Suspension Of Supplementary Flex Group Report Message
+-- ***********************************************************************
+-- Temporary Suspension Of Supplementary Flex Group Report Message: Temporary suspension of
+-- supplementary FLEX group report message, with which the futures commission merchant pauses the
+-- supplementation of a partition.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.temporary_suspension_of_supplementary_flex_group_report_message = {}
 
 -- Size: Temporary Suspension Of Supplementary Flex Group Report Message
@@ -5273,12 +5626,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.temporary_suspension_of_supplementary_flex_group_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.temporary_suspension_of_supplementary_flex_group_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.temporary_suspension_of_supplementary_flex_group_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.temporary_suspension_of_supplementary_flex_group_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.temporary_suspension_of_supplementary_flex_group_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5287,7 +5640,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.temporary_suspension_of_suppleme
   end
 end
 
--- Request For Supplementary Flex Group Report Message
+-- ***********************************************************************
+-- Request For Supplementary Flex Group Report Message: Request for supplementary FLEX group report
+-- message, with which the futures commission merchant requests the group messages from
+-- request_start_seq plus one to end_out_bound_num.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_for_supplementary_flex_group_report_message = {}
 
 -- Size: Request For Supplementary Flex Group Report Message
@@ -5321,12 +5678,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_for_supplementary_flex_group_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_for_supplementary_flex_group_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_for_supplementary_flex_group_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_for_supplementary_flex_group_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_for_supplementary_flex_group_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5335,7 +5692,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_for_supplementary_flex_g
   end
 end
 
--- Flex Quote Input Message
+-- ***********************************************************************
+-- Flex Quote Input Message: FLEX Quote input, sent by a market maker to Taifex.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_quote_input_message = {}
 
 -- Calculate size of: Flex Quote Input Message
@@ -5456,12 +5815,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_quote_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_quote_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_quote_input_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_quote_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_quote_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5470,7 +5829,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_quote_input_message.dissect
   end
 end
 
--- Flex Price Inquiry Input Message
+-- ***********************************************************************
+-- Flex Price Inquiry Input Message: FLEX Price inquiry input, sent by the futures commission
+-- merchant to Taifex.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_input_message = {}
 
 -- Calculate size of: Flex Price Inquiry Input Message
@@ -5536,12 +5898,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_price_inquiry_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_price_inquiry_input_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5550,7 +5912,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_price_inquiry_input_message
   end
 end
 
--- Flex Order Input Single Message
+-- ***********************************************************************
+-- Flex Order Input Single Message: FLEX Order input, sent by the futures commission merchant to
+-- Taifex and not accepted if the L20 version is 0.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_input_single_message = {}
 
 -- Calculate size of: Flex Order Input Single Message
@@ -5671,12 +6036,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_input_single_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_order_input_single_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.flex_order_input_single_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_input_single_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_input_single_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5685,7 +6050,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_order_input_single_message.
   end
 end
 
--- System Notification Message
+-- ***********************************************************************
+-- System Notification Message: System notification, which Taifex sends on its own initiative and
+-- for which the futures commission merchant need not apply.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_notification_message = {}
 
 -- Calculate size of: System Notification Message
@@ -5729,12 +6097,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_notification_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_notification_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_notification_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5743,7 +6111,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_notification_message.diss
   end
 end
 
--- System Setting Message
+-- ***********************************************************************
+-- System Setting Message: System setting, with which the futures commission merchant requests a
+-- setting such as the Kill Switch.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_setting_message = {}
 
 -- Calculate size of: System Setting Message
@@ -5782,12 +6153,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_setting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_setting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.system_setting_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_setting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_setting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5796,7 +6167,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.system_setting_message.dissect =
   end
 end
 
--- Bulletin Time Msg Time
+-- ***********************************************************************
+-- Bulletin Time Msg Time: Tmp time format, the seconds since the epoch and the thousandth of a
+-- second
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time = {}
 
 -- Size: Bulletin Time Msg Time
@@ -5847,7 +6221,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time.dissect =
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -5857,7 +6231,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time.dissect =
   end
 end
 
--- Bulletin Report Message
+-- ***********************************************************************
+-- Bulletin Report Message: Bulletin news and file ready notice, which Taifex sends to report a
+-- bulletin or to notify the futures commission merchant that a file is ready.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_report_message = {}
 
 -- Calculate size of: Bulletin Report Message
@@ -5921,12 +6298,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5935,7 +6312,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_report_message.dissect 
   end
 end
 
--- Bulletin Request Message
+-- ***********************************************************************
+-- Bulletin Request Message: Bulletin request, with which the futures commission merchant requests a
+-- file from Taifex, one request per session in ten seconds.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_request_message = {}
 
 -- Calculate size of: Bulletin Request Message
@@ -5989,12 +6369,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_request_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6003,7 +6383,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_request_message.dissect
   end
 end
 
--- Transact Time Msg Time
+-- ***********************************************************************
+-- Transact Time Msg Time: Tmp time format, the seconds since the epoch and the thousandth of a
+-- second
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time = {}
 
 -- Size: Transact Time Msg Time
@@ -6054,7 +6437,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time.dissect =
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -6064,7 +6447,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time.dissect =
   end
 end
 
--- Org Trans Time Msg Time
+-- ***********************************************************************
+-- Org Trans Time Msg Time: Tmp time format, the seconds since the epoch and the thousandth of a
+-- second
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time = {}
 
 -- Size: Org Trans Time Msg Time
@@ -6115,7 +6501,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time.dissect 
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -6125,7 +6511,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time.dissect 
   end
 end
 
--- Symbol Text
+-- ***********************************************************************
+-- Symbol Text: Text product ID, naming a product by its Ascii character string symbol
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_text = {}
 
 -- Size: Symbol Text
@@ -6151,12 +6539,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_text, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_text, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6165,7 +6553,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_text.dissect = function(b
   end
 end
 
--- Symbol Num
+-- ***********************************************************************
+-- Symbol Num: Numeric product ID, naming a product by the number Taifex assigns it in each session
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num = {}
 
 -- Size: Symbol Num
@@ -6213,12 +6603,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.symbol_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6227,7 +6617,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.symbol_num.dissect = function(bu
   end
 end
 
--- Sym Symbol X
+-- ***********************************************************************
+-- Sym Symbol X: Branch
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_symbol_x = {}
 
 -- Dispatch: Sym Symbol X
@@ -6246,7 +6638,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_symbol_x.dissect = function(
   return offset
 end
 
--- Execution Report Including Head Office And Branch Offices Message
+-- ***********************************************************************
+-- Execution Report Including Head Office And Branch Offices Message: Execution report including
+-- head office and branch offices, which carries the executions of every protocol and neither the
+-- order response nor a deletion or decrease.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.execution_report_including_head_office_and_branch_offices_message = {}
 
 -- Calculate size of: Execution Report Including Head Office And Branch Offices Message
@@ -6446,12 +6842,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.execution_report_including_head_office_and_branch_offices_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.execution_report_including_head_office_and_branch_offices_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.execution_report_including_head_office_and_branch_offices_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.execution_report_including_head_office_and_branch_offices_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.execution_report_including_head_office_and_branch_offices_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6460,7 +6856,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.execution_report_including_head_
   end
 end
 
--- Condensed Version Order Status Report Message
+-- ***********************************************************************
+-- Condensed Version Order Status Report Message: Order status report in its condensed version,
+-- which a session receives in place of R02 and R32 when it entered 6 in the ap_code of its request
+-- logon.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.condensed_version_order_status_report_message = {}
 
 -- Size: Condensed Version Order Status Report Message
@@ -6554,12 +6954,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.condensed_version_order_status_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.condensed_version_order_status_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.condensed_version_order_status_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.condensed_version_order_status_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.condensed_version_order_status_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6568,7 +6968,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.condensed_version_order_status_r
   end
 end
 
--- Long Symbol Text
+-- ***********************************************************************
+-- Long Symbol Text: Text product ID in the long product format, naming a product by its Ascii
+-- character string symbol
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_text = {}
 
 -- Size: Long Symbol Text
@@ -6594,12 +6997,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_text.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol_text, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol_text, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_text.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_text.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6608,7 +7011,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_text.dissect = funct
   end
 end
 
--- Long Symbol Num
+-- ***********************************************************************
+-- Long Symbol Num: Numeric product ID in the long product format, naming a product by the number
+-- Taifex assigns it in each session
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_num = {}
 
 -- Size: Long Symbol Num
@@ -6656,12 +7062,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_num.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol_num, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.long_symbol_num, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_num.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_num.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6670,7 +7076,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.long_symbol_num.dissect = functi
   end
 end
 
--- Sym Long Symbol X
+-- ***********************************************************************
+-- Sym Long Symbol X: Branch
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_long_symbol_x = {}
 
 -- Dispatch: Sym Long Symbol X
@@ -6689,7 +7097,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.sym_long_symbol_x.dissect = func
   return offset
 end
 
--- Quote Input Long Format Message
+-- ***********************************************************************
+-- Quote Input Long Format Message: Quote input, sent by a market maker to Taifex to add, cancel,
+-- decrease, reprice one side of or query a quote, naming its product in the long product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_long_format_message = {}
 
 -- Calculate size of: Quote Input Long Format Message
@@ -6808,12 +7219,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_long_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.quote_input_long_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.quote_input_long_format_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_long_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_long_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6822,7 +7233,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_long_format_message.
   end
 end
 
--- Quote Input Message
+-- ***********************************************************************
+-- Quote Input Message: Quote input, sent by a market maker to Taifex to add, cancel, decrease,
+-- reprice one side of or query a quote, naming its product in the short product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_message = {}
 
 -- Calculate size of: Quote Input Message
@@ -6941,12 +7355,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.quote_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.quote_input_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6955,7 +7369,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.quote_input_message.dissect = fu
   end
 end
 
--- Price Inquiry Reply Long Format Message
+-- ***********************************************************************
+-- Price Inquiry Reply Long Format Message: Price inquiry reply, with which Taifex answers a price
+-- inquiry input, naming its product in the long product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_long_format_message = {}
 
 -- Calculate size of: Price Inquiry Reply Long Format Message
@@ -7014,12 +7431,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_long_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_reply_long_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_reply_long_format_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_long_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_long_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7028,7 +7445,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_long_format_
   end
 end
 
--- Price Inquiry Reply Message
+-- ***********************************************************************
+-- Price Inquiry Reply Message: Price inquiry reply, with which Taifex answers a price inquiry
+-- input, naming its product in the short product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_message = {}
 
 -- Calculate size of: Price Inquiry Reply Message
@@ -7087,12 +7507,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_reply_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_reply_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7101,7 +7521,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_reply_message.diss
   end
 end
 
--- Price Inquiry Input Long Format Message
+-- ***********************************************************************
+-- Price Inquiry Input Long Format Message: Price inquiry input, sent by the futures commission
+-- merchant to Taifex, naming its product in the long product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_long_format_message = {}
 
 -- Calculate size of: Price Inquiry Input Long Format Message
@@ -7165,12 +7588,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_long_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_input_long_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_input_long_format_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_long_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_long_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7179,7 +7602,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_long_format_
   end
 end
 
--- Price Inquiry Input Message
+-- ***********************************************************************
+-- Price Inquiry Input Message: Price inquiry input, sent by the futures commission merchant to
+-- Taifex, naming its product in the short product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_message = {}
 
 -- Calculate size of: Price Inquiry Input Message
@@ -7243,12 +7669,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.price_inquiry_input_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7257,7 +7683,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.price_inquiry_input_message.diss
   end
 end
 
--- Error Report Message
+-- ***********************************************************************
+-- Error Report Message: Error report, with which Taifex rejects an order, quote or inquiry the
+-- futures commission merchant sent.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.error_report_message = {}
 
 -- Size: Error Report Message
@@ -7311,12 +7740,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.error_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.error_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.error_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.error_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.error_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7325,7 +7754,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.error_report_message.dissect = f
   end
 end
 
--- Order Status Report Long Format Message
+-- ***********************************************************************
+-- Order Status Report Long Format Message: Order status report, with which Taifex answers an order
+-- input and reports each execution against it, naming its product in the long product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_long_format_message = {}
 
 -- Calculate size of: Order Status Report Long Format Message
@@ -7520,12 +7952,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_long_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_status_report_long_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_status_report_long_format_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_long_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_long_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7534,7 +7966,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_long_format_
   end
 end
 
--- Order Status Report Message
+-- ***********************************************************************
+-- Order Status Report Message: Order status report, with which Taifex answers an order input and
+-- reports each execution against it, naming its product in the short product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_message = {}
 
 -- Calculate size of: Order Status Report Message
@@ -7729,12 +8164,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_status_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_status_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7743,7 +8178,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_status_report_message.diss
   end
 end
 
--- Order Input Long Format Message
+-- ***********************************************************************
+-- Order Input Long Format Message: Order input, sent by the futures commission merchant to Taifex
+-- to add, cancel, decrease, reprice or query an order, naming its product in the long product
+-- format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_long_format_message = {}
 
 -- Calculate size of: Order Input Long Format Message
@@ -7862,12 +8301,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_long_format_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_input_long_format_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_input_long_format_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_long_format_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_long_format_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7876,7 +8315,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_long_format_message.
   end
 end
 
--- Order Input Message
+-- ***********************************************************************
+-- Order Input Message: Order input, sent by the futures commission merchant to Taifex to add,
+-- cancel, decrease, reprice or query an order, naming its product in the short product format.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_message = {}
 
 -- Calculate size of: Order Input Message
@@ -7995,12 +8437,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_input_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.order_input_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8009,7 +8451,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.order_input_message.dissect = fu
   end
 end
 
--- Trade Session Status Report Message
+-- ***********************************************************************
+-- Trade Session Status Report Message: Trade session status report, with which Taifex answers a
+-- trade session status request and reports each subsequent change of status.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_report_message = {}
 
 -- Size: Trade Session Status Report Message
@@ -8047,12 +8492,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_session_status_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_session_status_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8061,7 +8506,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_report_mess
   end
 end
 
--- Trade Session Status Request Message
+-- ***********************************************************************
+-- Trade Session Status Request Message: Trade session status request, with which a futures
+-- commission merchant queries the trade session status and determines whether the trading system is
+-- halted.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_request_message = {}
 
 -- Size: Trade Session Status Request Message
@@ -8099,12 +8548,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_session_status_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.trade_session_status_request_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8113,7 +8562,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.trade_session_status_request_mes
   end
 end
 
--- Connection Confirmed Message
+-- ***********************************************************************
+-- Connection Confirmed Message: Connection confirmed message, with which a party answers the
+-- confirm connection message of the other.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.connection_confirmed_message = {}
 
 -- Size: Connection Confirmed Message
@@ -8139,12 +8591,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.connection_confirmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.connection_confirmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.connection_confirmed_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.connection_confirmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.connection_confirmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8153,7 +8605,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.connection_confirmed_message.dis
   end
 end
 
--- Confirm Connection Message
+-- ***********************************************************************
+-- Confirm Connection Message: Confirm connection message, which either party sends when no new
+-- message has arrived from the other after the number of seconds set in the HeartBtInt field of
+-- L50.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.confirm_connection_message = {}
 
 -- Size: Confirm Connection Message
@@ -8179,12 +8635,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.confirm_connection_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.confirm_connection_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.confirm_connection_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.confirm_connection_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.confirm_connection_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8193,7 +8649,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.confirm_connection_message.disse
   end
 end
 
--- Logout Confirmed Message
+-- ***********************************************************************
+-- Logout Confirmed Message: Logout confirmed message, sent by Taifex to the futures commission
+-- merchant.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_confirmed_message = {}
 
 -- Size: Logout Confirmed Message
@@ -8219,12 +8678,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_confirmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.logout_confirmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.logout_confirmed_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_confirmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_confirmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8233,7 +8692,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_confirmed_message.dissect
   end
 end
 
--- Logout Message
+-- ***********************************************************************
+-- Logout Message: Logout message, sent by the futures commission merchant to Taifex, and carrying
+-- no field of its own beyond the common message header and the check sum.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_message = {}
 
 -- Display: Logout Message
@@ -8250,7 +8712,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.logout_message.dissect = functio
   return offset
 end
 
--- Activate Application System Confirmed Message
+-- ***********************************************************************
+-- Activate Application System Confirmed Message: Activate application system confirmed, from which
+-- Taifex calculates the round trip time of the L50 message to determine the maximum peak flow per
+-- second.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_confirmed_message = {}
 
 -- Size: Activate Application System Confirmed Message
@@ -8276,12 +8742,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_confirmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.activate_application_system_confirmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.activate_application_system_confirmed_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_confirmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_confirmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8290,7 +8756,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_conf
   end
 end
 
--- Activate Application System Message
+-- ***********************************************************************
+-- Activate Application System Message: Activate application system, sent by Taifex to the futures
+-- commission merchant.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_message = {}
 
 -- Size: Activate Application System Message
@@ -8324,12 +8793,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.activate_application_system_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.activate_application_system_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8338,7 +8807,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.activate_application_system_mess
   end
 end
 
--- Resend Report Confirmed Message
+-- ***********************************************************************
+-- Resend Report Confirmed Message: Resend report message confirmed, sent by the futures commission
+-- merchant to Taifex.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_confirmed_message = {}
 
 -- Size: Resend Report Confirmed Message
@@ -8364,12 +8836,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_confirmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.resend_report_confirmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.resend_report_confirmed_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_confirmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_confirmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8378,7 +8850,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_confirmed_message.
   end
 end
 
--- Resend Report Message
+-- ***********************************************************************
+-- Resend Report Message: Resend report message, carrying the messages in the interval between
+-- request_start_seq+1 and end_out_bound_num.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_message = {}
 
 -- Calculate size of: Resend Report Message
@@ -8432,12 +8907,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.resend_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.resend_report_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8446,7 +8921,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.resend_report_message.dissect = 
   end
 end
 
--- Request Logon Message
+-- ***********************************************************************
+-- Request Logon Message: Request logon, sent by the futures commission merchant to Taifex with the
+-- start sequence of the messages it requests Taifex to resend.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_logon_message = {}
 
 -- Size: Request Logon Message
@@ -8504,12 +8982,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.request_logon_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8518,7 +8996,11 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.request_logon_message.dissect = 
   end
 end
 
--- Final Sequential Number Notification For Group Message
+-- ***********************************************************************
+-- Final Sequential Number Notification For Group Message: Final Sequential Number Notification
+-- Message for Group, transmitting the group's last report sequence number to the futures commission
+-- merchant.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.final_sequential_number_notification_for_group_message = {}
 
 -- Size: Final Sequential Number Notification For Group Message
@@ -8564,12 +9046,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.final_sequential_number_notification_for_group_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.final_sequential_number_notification_for_group_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.final_sequential_number_notification_for_group_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.final_sequential_number_notification_for_group_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.final_sequential_number_notification_for_group_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8578,7 +9060,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.final_sequential_number_notifica
   end
 end
 
--- Logon Notice Message
+-- ***********************************************************************
+-- Logon Notice Message: Logon notice message, carrying the sequence No of the last message Taifex
+-- sent the futures commission merchant in the session.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.logon_notice_message = {}
 
 -- Size: Logon Notice Message
@@ -8620,12 +9105,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.logon_notice_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.logon_notice_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.logon_notice_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.logon_notice_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.logon_notice_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8634,7 +9119,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.logon_notice_message.dissect = f
   end
 end
 
--- Wake Up Call Confirmed Message
+-- ***********************************************************************
+-- Wake Up Call Confirmed Message: Wake up call confirmed message, sent by the futures commission
+-- merchant to Taifex.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_confirmed_message = {}
 
 -- Size: Wake Up Call Confirmed Message
@@ -8660,12 +9148,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_confirmed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wake_up_call_confirmed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wake_up_call_confirmed_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_confirmed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_confirmed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8674,7 +9162,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_confirmed_message.d
   end
 end
 
--- Wake Up Call Message
+-- ***********************************************************************
+-- Wake Up Call Message: Wake up call message, which either Taifex or the futures commission
+-- merchant may initiate in the logon phase of the Link Subsystem.
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_message = {}
 
 -- Size: Wake Up Call Message
@@ -8704,12 +9195,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wake_up_call_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.wake_up_call_message, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8718,7 +9209,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.wake_up_call_message.dissect = f
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.payload = {}
 
 -- Dispatch: Payload
@@ -8780,7 +9273,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.payload.dissect = function(buffe
   return offset
 end
 
--- Header Time
+-- ***********************************************************************
+-- Header Time: Message time, the Tmp time format of section 2.1 carried by the common message
+-- header
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time = {}
 
 -- Size: Header Time
@@ -8831,7 +9327,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time.dissect = function(b
     -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(header_epoch_s, header_ms * 1000000))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(header_epoch_s, header_ms * 1000000))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -8841,7 +9337,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time.dissect = function(b
   end
 end
 
--- Hdr
+-- ***********************************************************************
+-- Hdr: Tmp Common message header, carried by every Tmp message
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.hdr = {}
 
 -- Size: Hdr
@@ -8887,12 +9385,12 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.hdr.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.hdr, buffer(offset, 0))
+    parent = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.hdr, buffer(offset, 0))
     local index = taifex_taifexderivatives_orderentry_tmp_v2_18_7.hdr.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.hdr.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8901,7 +9399,10 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.hdr.dissect = function(buffer, o
   end
 end
 
--- Tmp Message
+-- ***********************************************************************
+-- Tmp Message: Taifex Tmp Tcp Message, a common message header, a message body and a one byte check
+-- sum
+
 taifex_taifexderivatives_orderentry_tmp_v2_18_7.tmp_message = {}
 
 -- Verify required size of Tcp packet
@@ -8970,9 +9471,9 @@ function omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.dissector(buffer, p
       return length
     end
 
-    local protocol = parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7, buffer(index, size), omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7, buffer(index, size), omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.description, "("..size.." Bytes)")
     taifex_taifexderivatives_orderentry_tmp_v2_18_7.tmp_message.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

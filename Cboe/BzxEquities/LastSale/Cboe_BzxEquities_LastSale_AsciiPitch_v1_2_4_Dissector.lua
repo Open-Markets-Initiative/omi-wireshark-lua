@@ -108,6 +108,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -217,7 +231,9 @@ end
 -- Cboe BzxEquities LastSale AsciiPitch 1.2.4 Fields
 -----------------------------------------------------------------------
 
--- Executed Shares
+-- ***********************************************************************
+-- Executed Shares: Number of shares executed
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.executed_shares = {}
 
 -- Size: Executed Shares
@@ -237,25 +253,28 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.executed_shares.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: No Value")
+    tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.executed_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
+-- also referenced in the Trade Break message.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.execution_id = {}
 
 -- Size: Execution Id
@@ -276,12 +295,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.execution_id.dissect = function(buff
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.execution_id.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Type
+-- ***********************************************************************
+-- Packet Type: Code identifying this packet type
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type = {}
 
 -- Size: Packet Type
@@ -314,12 +335,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type.dissect = function(buffe
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.packet_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.password = {}
 
 -- Size: Password
@@ -337,12 +360,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.password.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: The execution price of the order
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long = {}
 
 -- Size: Price Long
@@ -368,13 +393,13 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long.dissect = function(buffer
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: No Value")
+    tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
@@ -382,12 +407,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long.dissect = function(buffer
 
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: The execution price of the order
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_short = {}
 
 -- Size: Price Short
@@ -407,25 +434,27 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_short.dissect = function(buffe
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: No Value")
+    tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -446,12 +475,15 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code.dissect = functio
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -469,12 +501,15 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_sequence_number.dissect = 
   local value = trim_left_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_session = {}
 
 -- Size: Requested Session
@@ -492,12 +527,15 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_session.dissect = function
   local value = trim_left_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.requested_session, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
+-- padded with spaces.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequence_number = {}
 
 -- Size: Sequence Number
@@ -515,12 +553,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequence_number.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequenced Message Type
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -547,12 +587,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type.dissect = fun
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.session = {}
 
 -- Size: Session
@@ -570,12 +612,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.session.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.session, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Soup Lf
+-- ***********************************************************************
+-- Soup Lf: Terminating line feed character
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf = {}
 
 -- Size: Soup Lf
@@ -600,12 +644,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf.dissect = function(buffer, o
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.soup_lf, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.soup_lf, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol
+-- ***********************************************************************
+-- Stock Symbol: Stock symbol right padded with spaces
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.stock_symbol = {}
 
 -- Size: Stock Symbol
@@ -623,12 +669,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.stock_symbol.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.stock_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.stock_symbol, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.stock_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free form human readable text
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.text = {}
 
 -- Size: Text
@@ -649,12 +697,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.text.dissect = function(buffer, offs
   local value = cboe_bzxequities_lastsale_asciipitch_v1_2_4.text.parse(range)
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.text.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.text, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.text, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.timestamp = {}
 
 -- Size: Timestamp
@@ -712,25 +762,27 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.timestamp.dissect = function(buffer,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: No Value")
+    tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
+    local item = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -744,12 +796,14 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_message.dissect = functi
   local value = range:bytes():tohex(false, " ")
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.username = {}
 
 -- Size: Username
@@ -767,7 +821,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.username.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -777,7 +831,11 @@ end
 -- Dissect Cboe BzxEquities LastSale AsciiPitch 1.2.4
 -----------------------------------------------------------------------
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server. These messages are not sequenced and
+-- may be lost in the event of a socket failure.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet = {}
 
 -- Calculate size of: Unsequenced Data Packet
@@ -812,12 +870,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.unsequenced_data_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -826,7 +884,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet.dissect = fu
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -864,12 +925,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_request_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -878,7 +939,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet.dissect = funct
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
+-- Trade breaks are rare and only affect applications that rely upon Cboe execution-based data.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -904,12 +968,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -918,7 +982,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message.dissect = functi
   end
 end
 
--- Last Sale Extended Message
+-- ***********************************************************************
+-- Last Sale Extended Message: The extended version of the Last Sale message accommodates larger
+-- prices.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message = {}
 
 -- Size: Last Sale Extended Message
@@ -956,12 +1023,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_extended_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_extended_message, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -970,7 +1037,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message.dissect =
   end
 end
 
--- Last Sale Message
+-- ***********************************************************************
+-- Last Sale Message: Last Sale messages are sent when an order on the Cboe book is executed in
+-- whole or in part.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message = {}
 
 -- Size: Last Sale Message
@@ -1008,12 +1078,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_message, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1022,7 +1092,9 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message.dissect = function
   end
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Branch
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message = {}
 
 -- Dispatch: Sequenced Message
@@ -1042,7 +1114,9 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message.dissect = function
   return offset
 end
 
+-- ***********************************************************************
 -- Sequenced Message Header
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header = {}
 
 -- Size: Sequenced Message Header
@@ -1072,12 +1146,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_message_header, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1086,7 +1160,11 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header.dissect = f
   end
 end
 
--- Sequenced Data Packet
+-- ***********************************************************************
+-- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
+-- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
+-- Packet carries one message from the higher-lever protocol.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet = {}
 
 -- Calculate size of: Sequenced Data Packet
@@ -1128,12 +1206,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.sequenced_data_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1142,7 +1220,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet.dissect = func
   end
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
+-- Request Packet from the client.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -1168,12 +1249,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_rejected_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1182,7 +1263,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet.dissect = func
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
+-- a valid Login Request from the client.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -1212,12 +1296,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.login_accepted_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1226,7 +1310,10 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet.dissect = func
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems.
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet = {}
 
 -- Size: Debug Packet
@@ -1252,12 +1339,12 @@ end
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.debug_packet, buffer(offset, 0))
     local index = cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1266,7 +1353,9 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet.dissect = function(buff
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.payload = {}
 
 -- Dispatch: Payload
@@ -1289,7 +1378,9 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.payload.dissect = function(buffer, o
   return offset
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Soup 2.0 Lf terminated record
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.frame = {}
 
 -- Display: Frame
@@ -1322,16 +1413,16 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.frame.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.frame, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_bzxequities_lastsale_asciipitch_v1_2_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
-    parent:set_len(size_of_frame)
+    tree.set_len(parent, size_of_frame)
     local display = cboe_bzxequities_lastsale_asciipitch_v1_2_4.frame.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1370,7 +1461,9 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Soup 2.0 Packet
+
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1423,7 +1516,7 @@ function omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.dissector(buffer, packe
   packet.cols.protocol = omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4, buffer(), omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4, buffer(), omi_cboe_bzxequities_lastsale_asciipitch_v1_2_4.description, "("..buffer:len().." Bytes)")
   return cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet.dissect(buffer, packet, protocol)
 end
 

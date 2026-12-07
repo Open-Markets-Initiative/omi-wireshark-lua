@@ -340,6 +340,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -359,7 +373,9 @@ end
 -- Nyse NationalEquities BinaryGateway PillarStream 6.0 Fields
 -----------------------------------------------------------------------
 
--- Access
+-- ***********************************************************************
+-- Access: Available access on the stream
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.access = {}
 
 -- Size: Access
@@ -380,12 +396,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.access.dissect = function(
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.access.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.access.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.access, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.access, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Status
+-- ***********************************************************************
+-- Ack Status: Acknowledgement status of the session configuration.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_status = {}
 
 -- Size: Ack Status
@@ -412,12 +430,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_status.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_status.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ack_status, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ack_status, range, value, display)
 
   return offset + length, value
 end
 
--- Ack Type
+-- ***********************************************************************
+-- Ack Type: Acknowledgement type indicating the result or status of the order action.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_type = {}
 
 -- Size: Ack Type
@@ -457,12 +477,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_type.dissect = functio
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ack_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ack_type, range, value, display)
 
   return offset + length, value
 end
 
--- Adv Risk Range Id
+-- ***********************************************************************
+-- Adv Risk Range Id: ADV risk range identifier used for the Single Order Maximum Quantity as
+-- Percentage of Symbol ADV risk control.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.adv_risk_range_id = {}
 
 -- Size: Adv Risk Range Id
@@ -483,12 +506,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.adv_risk_range_id.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.adv_risk_range_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.adv_risk_range_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.adv_risk_range_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.adv_risk_range_id, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Type
+-- ***********************************************************************
+-- Auction Type: AuctionType enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_type = {}
 
 -- Size: Auction Type
@@ -515,12 +540,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_type.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_type, range, value, display)
 
   return offset + length, value
 end
 
--- Blocked By Breach Indicator
+-- ***********************************************************************
+-- Blocked By Breach Indicator: Indicates whether the entity is blocked due to a breach.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicator = {}
 
 -- Size: Blocked By Breach Indicator
@@ -548,12 +575,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicato
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicator.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.blocked_by_breach_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.blocked_by_breach_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Blocked By Kill Switch Indicator
+-- ***********************************************************************
+-- Blocked By Kill Switch Indicator: Indicates whether the entity is blocked by a kill switch.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_indicator = {}
 
 -- Size: Blocked By Kill Switch Indicator
@@ -579,12 +608,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_ind
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_indicator.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.blocked_by_kill_switch_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.blocked_by_kill_switch_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Bold Designation
+-- ***********************************************************************
+-- Bold Designation: NYSE American Options - Session level default for the BOLD setting on all Order
+-- and Cancel/Replace requests entered on the session. For all other markets - this field will be
+-- treated as filler. Any value specified will not be processed
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bold_designation = {}
 
 -- Size: Bold Designation
@@ -605,12 +638,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bold_designation.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.bold_designation.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bold_designation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bold_designation, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bold_designation, range, value, display)
 
   return offset + length, value
 end
 
--- Book
+-- ***********************************************************************
+-- Book: Book Name
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.book = {}
 
 -- Size: Book
@@ -628,12 +663,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.book.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.book.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.book, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.book, range, value, display)
 
   return offset + length, value
 end
 
--- Breach Action Request
+-- ***********************************************************************
+-- Breach Action Request: Breach Action Request enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_request = {}
 
 -- Size: Breach Action Request
@@ -661,12 +698,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_request.diss
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_request.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_request.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.breach_action_request, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.breach_action_request, range, value, display)
 
   return offset + length, value
 end
 
--- Breach Action Response
+-- ***********************************************************************
+-- Breach Action Response: Action taken when a risk breach occurs.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_response = {}
 
 -- Size: Breach Action Response
@@ -694,12 +733,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_response.dis
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_response.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.breach_action_response.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.breach_action_response, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.breach_action_response, range, value, display)
 
   return offset + length, value
 end
 
--- Bulk Cancel Type
+-- ***********************************************************************
+-- Bulk Cancel Type: Cancellation scope and behavior code
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_type = {}
 
 -- Size: Bulk Cancel Type
@@ -736,12 +777,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_type.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bulk_cancel_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bulk_cancel_type, range, value, display)
 
   return offset + length, value
 end
 
--- Buy Dmm Available Qty
+-- ***********************************************************************
+-- Buy Dmm Available Qty: All buy DMM shares priced at and higher than the specified Price.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty = {}
 
 -- Size: Buy Dmm Available Qty
@@ -762,12 +805,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty.diss
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.buy_dmm_available_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.buy_dmm_available_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Cancel On Disconnect
+-- ***********************************************************************
+-- Cancel On Disconnect: CancelOnDisconnect enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
@@ -794,12 +839,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect.disse
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cancel_on_disconnect, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cancel_on_disconnect, range, value, display)
 
   return offset + length, value
 end
 
--- Cl Ord Id
+-- ***********************************************************************
+-- Cl Ord Id: Unique ID of the new Order, Cancel/Replace, Cancel, Modify, or Bulk Cancel request as
+-- assigned by the firm.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
@@ -820,12 +868,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.cl_ord_id.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.cl_ord_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Clearing Number
+-- ***********************************************************************
+-- Clearing Number: Reserved for future use. Risk Entity – Clearing Number associated with the
+-- specified MPID. Populate if applicable.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.clearing_number = {}
 
 -- Size: Clearing Number
@@ -859,12 +910,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.clearing_number.dissect = 
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.clearing_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.clearing_number, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.clearing_number, range, value, display)
 
   return offset + length, value
 end
 
--- Close On Trade Max Qty
+-- ***********************************************************************
+-- Close On Trade Max Qty: Maximum print quantity for electronic Closing Auction represented in
+-- number of shares
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.close_on_trade_max_qty = {}
 
 -- Size: Close On Trade Max Qty
@@ -885,12 +939,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.close_on_trade_max_qty.dis
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.close_on_trade_max_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.close_on_trade_max_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close_on_trade_max_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close_on_trade_max_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Count Calculation
+-- ***********************************************************************
+-- Count Calculation: Current calculated count for applicable risk controls.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.count_calculation = {}
 
 -- Size: Count Calculation
@@ -911,12 +967,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.count_calculation.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.count_calculation.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.count_calculation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.count_calculation, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.count_calculation, range, value, display)
 
   return offset + length, value
 end
 
--- Count Limit
+-- ***********************************************************************
+-- Count Limit: Count
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.count_limit = {}
 
 -- Size: Count Limit
@@ -937,12 +995,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.count_limit.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.count_limit.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.count_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.count_limit, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.count_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Cum Qty
+-- ***********************************************************************
+-- Cum Qty: Cumulative quantity executed for the order.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.cum_qty = {}
 
 -- Size: Cum Qty
@@ -963,12 +1023,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.cum_qty.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.cum_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.cum_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cum_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cum_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Deal Id
+-- ***********************************************************************
+-- Deal Id: Unique identifier of a transaction assigned by the Exchange.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.deal_id = {}
 
 -- Size: Deal Id
@@ -989,12 +1051,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.deal_id.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.deal_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.deal_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.deal_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.deal_id, range, value, display)
 
   return offset + length, value
 end
 
--- Deliver To Comp Id
+-- ***********************************************************************
+-- Deliver To Comp Id: Not applicable.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.deliver_to_comp_id = {}
 
 -- Size: Deliver To Comp Id
@@ -1028,12 +1092,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.deliver_to_comp_id.dissect
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.deliver_to_comp_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.deliver_to_comp_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.deliver_to_comp_id, range, value, display)
 
   return offset + length, value
 end
 
--- Dmm Allocated Qty
+-- ***********************************************************************
+-- Dmm Allocated Qty: Allocated quantity for the auction trade.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty = {}
 
 -- Size: Dmm Allocated Qty
@@ -1054,12 +1120,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_allocated_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_allocated_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Dmm Available Qty
+-- ***********************************************************************
+-- Dmm Available Qty: DMM available quantity for auction-related actions.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_available_qty = {}
 
 -- Size: Dmm Available Qty
@@ -1080,12 +1148,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_available_qty.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_available_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_available_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_available_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_available_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Dmm Reject Reason
+-- ***********************************************************************
+-- Dmm Reject Reason: Optional reject reason displayed on DBK GUI when ManualResponseType=2.
+-- Printable ASCII only.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_reject_reason = {}
 
 -- Size: Dmm Reject Reason
@@ -1103,12 +1174,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_reject_reason.dissect 
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_reject_reason, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Dmm Requested Qty
+-- ***********************************************************************
+-- Dmm Requested Qty: Requested quantity associated with the manual action.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_requested_qty = {}
 
 -- Size: Dmm Requested Qty
@@ -1129,12 +1202,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_requested_qty.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_requested_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_requested_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_requested_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_requested_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Dmm Unit Num
+-- ***********************************************************************
+-- Dmm Unit Num: DMM Unit Identification Number
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_unit_num = {}
 
 -- Size: Dmm Unit Num
@@ -1152,12 +1227,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_unit_num.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_unit_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_unit_num, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_unit_num, range, value, display)
 
   return offset + length, value
 end
 
--- Effective Time
+-- ***********************************************************************
+-- Effective Time: Reserved for future use
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.effective_time = {}
 
 -- Size: Effective Time
@@ -1178,12 +1255,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.effective_time.dissect = f
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- End Seq
+-- ***********************************************************************
+-- End Seq: End sequence (ignored for write request)
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.end_seq = {}
 
 -- Size: End Seq
@@ -1204,12 +1283,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.end_seq.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.end_seq.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.end_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.end_seq, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.end_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Side
+-- ***********************************************************************
+-- Imbalance Side: Imbalance side enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_side = {}
 
 -- Size: Imbalance Side
@@ -1236,12 +1317,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_side.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_side.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.imbalance_side, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Imbalance Volume
+-- ***********************************************************************
+-- Imbalance Volume: Unpaired better-priced shares relative to Price, excluding DMM.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_volume = {}
 
 -- Size: Imbalance Volume
@@ -1262,12 +1345,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_volume.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_volume.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.imbalance_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.imbalance_volume, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.imbalance_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Intraday Sell Short Qty
+-- ***********************************************************************
+-- Intraday Sell Short Qty: Number of shares to mark as Sell Short for applicable ManualActionTypes.
+-- Populate 0 when not applicable.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.intraday_sell_short_qty = {}
 
 -- Size: Intraday Sell Short Qty
@@ -1288,12 +1374,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.intraday_sell_short_qty.di
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.intraday_sell_short_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.intraday_sell_short_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.intraday_sell_short_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.intraday_sell_short_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Introducing Badge Id
+-- ***********************************************************************
+-- Introducing Badge Id: NYSE Floor DMM supervisor badge when ManualOverride is 1 or 2.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.introducing_badge_id = {}
 
 -- Size: Introducing Badge Id
@@ -1327,12 +1415,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.introducing_badge_id.disse
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.introducing_badge_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.introducing_badge_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.introducing_badge_id, range, value, display)
 
   return offset + length, value
 end
 
--- Ioc Attribution
+-- ***********************************************************************
+-- Ioc Attribution: IOC Attribution enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ioc_attribution = {}
 
 -- Size: Ioc Attribution
@@ -1359,12 +1449,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ioc_attribution.dissect = 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ioc_attribution.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ioc_attribution.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ioc_attribution, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ioc_attribution, range, value, display)
 
   return offset + length, value
 end
 
--- Last Px
+-- ***********************************************************************
+-- Last Px: Price of current partial fill or fill message.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.last_px = {}
 
 -- Size: Last Px
@@ -1391,12 +1483,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.last_px.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.last_px.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.last_px.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.last_px, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.last_px, range, value, display)
 
   return offset + length, value
 end
 
--- Last Qty
+-- ***********************************************************************
+-- Last Qty: Quantity of the current partial fill or fill.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.last_qty = {}
 
 -- Size: Last Qty
@@ -1417,12 +1511,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.last_qty.dissect = functio
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.last_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.last_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.last_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.last_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Leaves Qty
+-- ***********************************************************************
+-- Leaves Qty: Remaining quantity open on the order.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.leaves_qty = {}
 
 -- Size: Leaves Qty
@@ -1443,12 +1539,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.leaves_qty.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.leaves_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.leaves_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.leaves_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Liquidity Indicator
+-- ***********************************************************************
+-- Liquidity Indicator: Liquidity indicator for partial fills and fills.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
@@ -1482,12 +1580,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.liquidity_indicator.dissec
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.liquidity_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Listed Mic
+-- ***********************************************************************
+-- Listed Mic: Market Identifier Code (MIC) of primary market.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.listed_mic = {}
 
 -- Size: Listed Mic
@@ -1505,12 +1605,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.listed_mic.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.listed_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.listed_mic, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.listed_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Lmocp
+-- ***********************************************************************
+-- Lmocp: Listing Market Official Closing Price
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.lmocp = {}
 
 -- Size: Lmocp
@@ -1537,12 +1639,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.lmocp.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.lmocp.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.lmocp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.lmocp, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.lmocp, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Broker
+-- ***********************************************************************
+-- Locate Broker: For orders with Side of Sell Short, Sell Short Exempt, Cross Short, and Cross
+-- Short Exempt, identifies which broker has loaned the stock to settle the short sale.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_broker = {}
 
 -- Size: Locate Broker
@@ -1576,12 +1681,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_broker.dissect = fu
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_broker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_broker, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_broker, range, value, display)
 
   return offset + length, value
 end
 
--- Locate Reqd U 81
+-- ***********************************************************************
+-- Locate Reqd U 81: 0 = No LocateReqd or not applicable. Orders with Side of Sell Short, Sell Short
+-- Exempt, Cross Short, or Cross Short Exempt must be entered with LocateReqd = 0 or will be
+-- rejected.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_reqd_u_81 = {}
 
 -- Size: Locate Reqd U 81
@@ -1607,12 +1716,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_reqd_u_81.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_reqd_u_81.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.locate_reqd_u_81.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_reqd_u_81, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_reqd_u_81, range, value, display)
 
   return offset + length, value
 end
 
--- Luldmpv
+-- ***********************************************************************
+-- Luldmpv: Numeric value of the Minimum Price Variation for LULD bands for securities belonging to
+-- the MPVClass.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.luldmpv = {}
 
 -- Size: Luldmpv
@@ -1639,12 +1751,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.luldmpv.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.luldmpv.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.luldmpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.luldmpv, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.luldmpv, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Action Type
+-- ***********************************************************************
+-- Manual Action Type: Type of manual action performed by the DMM.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_type = {}
 
 -- Size: Manual Action Type
@@ -1675,12 +1789,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_type.dissect
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Override
+-- ***********************************************************************
+-- Manual Override: Indicates whether a DBK GUI manual override occurred.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override = {}
 
 -- Size: Manual Override
@@ -1707,12 +1823,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override.dissect = 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_override, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_override, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Override Reason
+-- ***********************************************************************
+-- Manual Override Reason: Optional reason provided for a manual override.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override_reason = {}
 
 -- Size: Manual Override Reason
@@ -1730,12 +1848,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override_reason.dis
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_override_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_override_reason, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_override_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Manual Response Type
+-- ***********************************************************************
+-- Manual Response Type: Response type: 1=Approve Manual Action Request, 2=Reject Manual Action
+-- Request.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_response_type = {}
 
 -- Size: Manual Response Type
@@ -1761,12 +1882,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_response_type.disse
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_response_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_response_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_response_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_response_type, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker
+-- ***********************************************************************
+-- Market Maker: Character representation of the market maker.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker = {}
 
 -- Size: Market Maker
@@ -1784,12 +1907,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker.dissect = fun
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.market_maker, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.market_maker, range, value, display)
 
   return offset + length, value
 end
 
--- Market Maker NUL
+-- ***********************************************************************
+-- Market Maker NUL: Risk Entity. Options Market Maker identifier – alphanumeric MMID associated
+-- with the specified MPID. Populate if applicable.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker_nul = {}
 
 -- Size: Market Maker NUL
@@ -1823,12 +1949,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker_nul.dissect =
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.market_maker_nul.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.market_maker_nul, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.market_maker_nul, range, value, display)
 
   return offset + length, value
 end
 
--- Max Floor
+-- ***********************************************************************
+-- Max Floor: 0 = No MaxFloor
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.max_floor = {}
 
 -- Size: Max Floor
@@ -1849,12 +1977,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.max_floor.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.max_floor.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.max_floor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.max_floor, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.max_floor, range, value, display)
 
   return offset + length, value
 end
 
--- Max Order Quantity
+-- ***********************************************************************
+-- Max Order Quantity: Maximum allowable order quantity for the session.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.max_order_quantity = {}
 
 -- Size: Max Order Quantity
@@ -1875,12 +2005,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.max_order_quantity.dissect
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.max_order_quantity.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.max_order_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.max_order_quantity, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.max_order_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Median Volume
+-- ***********************************************************************
+-- Median Volume: Depth Guidelines - the symbol’s median adjusted volume for Trailing Period;
+-- minimum is 1 round lot
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.median_volume = {}
 
 -- Size: Median Volume
@@ -1901,12 +2034,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.median_volume.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.median_volume.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.median_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.median_volume, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.median_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Mic
+-- ***********************************************************************
+-- Mic: Market Identifier Code of the connected market.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mic = {}
 
 -- Size: Mic
@@ -1932,12 +2067,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mic.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mic, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mic, range, value, display)
 
   return offset + length, value
 end
 
--- Min Qty
+-- ***********************************************************************
+-- Min Qty: 0 = no MinQty Otherwise, Must be ≥ Round Lot and ≤ OrderQty
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.min_qty = {}
 
 -- Size: Min Qty
@@ -1958,12 +2095,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.min_qty.dissect = function
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.min_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.min_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.min_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.min_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Mmid
+-- ***********************************************************************
+-- Mmid: This value represents the integer representation of a Market Maker, LMM, SLP, SLMM or DMM,
+-- agreed upon between the firm and the Exchange
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid = {}
 
 -- Size: Mmid
@@ -1984,12 +2124,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid.dissect = function(bu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mmid, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mmid, range, value, display)
 
   return offset + length, value
 end
 
--- Mode
+-- ***********************************************************************
+-- Mode: Mode requested
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mode = {}
 
 -- Size: Mode
@@ -2010,12 +2152,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mode.dissect = function(bu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.mode.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mode.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mode, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mode, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid
+-- ***********************************************************************
+-- Mpid: Firm Identifier – MPID.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid = {}
 
 -- Size: Mpid
@@ -2049,12 +2193,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid.dissect = function(bu
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid, range, value, display)
 
   return offset + length, value
 end
 
--- Mpid Status
+-- ***********************************************************************
+-- Mpid Status: Indicates the status of the MPID
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_status = {}
 
 -- Size: Mpid Status
@@ -2081,12 +2227,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_status.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_status.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid_status, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid_status, range, value, display)
 
   return offset + length, value
 end
 
--- MPSubID 1
+-- ***********************************************************************
+-- MPSubID 1: Customer defined – identifies specific entity/trading desk of customer firm.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_1 = {}
 
 -- Size: MPSubID 1
@@ -2107,12 +2255,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_1.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_1.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpsubid_1, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpsubid_1, range, value, display)
 
   return offset + length, value
 end
 
--- MPSubID 4
+-- ***********************************************************************
+-- MPSubID 4: Risk Entity – SubID associated with the specified MPID. Populate if applicable.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_4 = {}
 
 -- Size: MPSubID 4
@@ -2146,12 +2296,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_4.dissect = functi
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpsubid_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpsubid_4, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpsubid_4, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Class Id
+-- ***********************************************************************
+-- Mpv Class Id: Identification number assigned to the MPV class.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_id = {}
 
 -- Size: Mpv Class Id
@@ -2172,12 +2324,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_id.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_class_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_class_id, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Class Name
+-- ***********************************************************************
+-- Mpv Class Name: Name of the Minimum Price Variant (MPV) Class.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_name = {}
 
 -- Size: Mpv Class Name
@@ -2195,12 +2349,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_name.dissect = f
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_class_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_class_name, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_class_name, range, value, display)
 
   return offset + length, value
 end
 
--- Mpv Level Name
+-- ***********************************************************************
+-- Mpv Level Name: Name of the Minimum Price Variant (MPV) Level. Naming convention includes the
+-- MPVClassName
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_name = {}
 
 -- Size: Mpv Level Name
@@ -2218,12 +2375,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_name.dissect = f
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_level_name, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_level_name, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Length
+-- ***********************************************************************
+-- Msg Length: Total message length, including this header
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_length = {}
 
 -- Size: Msg Length
@@ -2244,12 +2403,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_length.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_length.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_length, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Pillar stream message type
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_type = {}
 
 -- Size: Msg Type
@@ -2298,12 +2459,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_type.dissect = functio
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Next Seq
+-- ***********************************************************************
+-- Next Seq: Next sequence number
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.next_seq = {}
 
 -- Size: Next Seq
@@ -2324,12 +2487,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.next_seq.dissect = functio
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.next_seq.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.next_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.next_seq, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.next_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Nyse Symbol
+-- ***********************************************************************
+-- Nyse Symbol: NYSE/XDP Market Data symbology.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.nyse_symbol = {}
 
 -- Size: Nyse Symbol
@@ -2347,12 +2512,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.nyse_symbol.dissect = func
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.nyse_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.nyse_symbol, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.nyse_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Offset Price
+-- ***********************************************************************
+-- Offset Price: 0 = No OffsetPrice. Otherwise, value must be: - For Market Peg order - equal to or
+-- multiple of 0.01 - For Retail Price Improvement order (optional modifier on NYSE only) - equal to
+-- or multiple of 0.001
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.offset_price = {}
 
 -- Size: Offset Price
@@ -2379,12 +2548,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.offset_price.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.offset_price.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.offset_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.offset_price, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.offset_price, range, value, display)
 
   return offset + length, value
 end
 
--- Open On Trade Max Qty
+-- ***********************************************************************
+-- Open On Trade Max Qty: Maximum print quantity for electronic Opening/Re-opening Auction
+-- represented in number of shares
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.open_on_trade_max_qty = {}
 
 -- Size: Open On Trade Max Qty
@@ -2405,12 +2577,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.open_on_trade_max_qty.diss
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.open_on_trade_max_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.open_on_trade_max_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open_on_trade_max_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open_on_trade_max_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Unique order identifier assigned by the Exchange.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_id = {}
 
 -- Size: Order Id
@@ -2431,12 +2605,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_id.dissect = functio
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Priority Update Ack Subscription
+-- ***********************************************************************
+-- Order Priority Update Ack Subscription: OrderPriorityUpdateAckSubscription enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_subscription = {}
 
 -- Size: Order Priority Update Ack Subscription
@@ -2462,12 +2638,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_subscription.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_subscription.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_priority_update_ack_subscription, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_priority_update_ack_subscription, range, value, display)
 
   return offset + length, value
 end
 
--- Order Qty
+-- ***********************************************************************
+-- Order Qty: 1 - 999,999,999
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_qty = {}
 
 -- Size: Order Qty
@@ -2488,12 +2666,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_qty.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Orig Cl Ord Id
+-- ***********************************************************************
+-- Orig Cl Ord Id: Refers to the ClOrdID of a previously entered order.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id = {}
 
 -- Size: Orig Cl Ord Id
@@ -2514,12 +2694,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.orig_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Paired Qty
+-- ***********************************************************************
+-- Paired Qty: Paired shares at the specified Price, excluding DMM.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.paired_qty = {}
 
 -- Size: Paired Qty
@@ -2540,12 +2722,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.paired_qty.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.paired_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.paired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.paired_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.paired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Type
+-- ***********************************************************************
+-- Participant Type: Identifies the participant type.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.participant_type = {}
 
 -- Size: Participant Type
@@ -2574,12 +2758,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.participant_type.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.participant_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.participant_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.participant_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.participant_type, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: User password in plain text
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.password = {}
 
 -- Size: Password
@@ -2613,12 +2799,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.password.dissect = functio
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.password, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Percentage Limit
+-- ***********************************************************************
+-- Percentage Limit: Percentage (%). Must be specified for RiskControlTypes: Activity-based –
+-- Percentage; Limit Order Price Protection – Custom Limits; Single Order Maximum Quantity as
+-- Percentage of Symbol ADV. For other RiskControlTypes set to 0.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.percentage_limit = {}
 
 -- Size: Percentage Limit
@@ -2639,12 +2829,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.percentage_limit.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.percentage_limit.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.percentage_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.percentage_limit, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.percentage_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Post
+-- ***********************************************************************
+-- Post: NYSE Trading Floor Location
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.post = {}
 
 -- Size: Post
@@ -2662,12 +2854,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.post.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.post.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.post, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.post, range, value, display)
 
   return offset + length, value
 end
 
--- Ppp 1
+-- ***********************************************************************
+-- Ppp 1: Depth Guidelines - the symbol’s Price Participation Point 1 for the trade date
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_1 = {}
 
 -- Size: Ppp 1
@@ -2694,12 +2888,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_1.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_1.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_1, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_1, range, value, display)
 
   return offset + length, value
 end
 
--- Ppp 2
+-- ***********************************************************************
+-- Ppp 2: Depth Guidelines - the symbol’s Price Participation Point 2 for the trade date
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_2 = {}
 
 -- Size: Ppp 2
@@ -2726,12 +2922,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_2.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_2.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_2, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_2, range, value, display)
 
   return offset + length, value
 end
 
--- Ppp 3
+-- ***********************************************************************
+-- Ppp 3: Depth Guidelines - the symbol’s Price Participation Point 3 for the trade date
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_3 = {}
 
 -- Size: Ppp 3
@@ -2758,12 +2956,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_3.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_3.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ppp_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_3, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ppp_3, range, value, display)
 
   return offset + length, value
 end
 
--- Pre Liquidity Indicator
+-- ***********************************************************************
+-- Pre Liquidity Indicator: Indicator describing the order’s potential to establish or join a
+-- displayed market.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.pre_liquidity_indicator = {}
 
 -- Size: Pre Liquidity Indicator
@@ -2799,12 +3000,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.pre_liquidity_indicator.di
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.pre_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.pre_liquidity_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.pre_liquidity_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: 0.000001-999999.999999
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.price = {}
 
 -- Size: Price
@@ -2831,12 +3034,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.price.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.price.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.price, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Scale
+-- ***********************************************************************
+-- Price Scale: 0=no decimals; interpret as integer. 2=two decimals; interpret with two decimals
+-- (e.g., USDLimit=25 with PriceScale=2 represents $0.25). Must be specified for Limit Order Price
+-- Protection - Custom Limits and applied to USDLimit; otherwise set to 0.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.price_scale = {}
 
 -- Size: Price Scale
@@ -2862,12 +3069,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.price_scale.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.price_scale.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.price_scale.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.price_scale, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.price_scale, range, value, display)
 
   return offset + length, value
 end
 
--- Quoting Mpv
+-- ***********************************************************************
+-- Quoting Mpv: Numeric value of the Quoting Minimum Price Variation for the MPVLevel and Price
+-- defined in this message.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.quoting_mpv = {}
 
 -- Size: Quoting Mpv
@@ -2894,12 +3104,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.quoting_mpv.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.quoting_mpv.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.quoting_mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.quoting_mpv, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.quoting_mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Rd Seq
+-- ***********************************************************************
+-- Rd Seq: Depth Guidelines - the symbol’s Relevant Depth Sequence size for the trade date
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.rd_seq = {}
 
 -- Size: Rd Seq
@@ -2920,12 +3132,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.rd_seq.dissect = function(
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.rd_seq.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.rd_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.rd_seq, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.rd_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: Matching engine reason code qualifying the event that produced the message.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reason_code = {}
 
 -- Size: Reason Code
@@ -3307,12 +3521,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reason_code.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reason_code.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reason_code, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Ref Cl Ord Id
+-- ***********************************************************************
+-- Ref Cl Ord Id: Refers to the ClOrdID of the incoming Modify, Cancel, or Bulk Cancel Request, or
+-- context-specific value for UROUTs.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_cl_ord_id = {}
 
 -- Size: Ref Cl Ord Id
@@ -3333,12 +3550,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_cl_ord_id.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_cl_ord_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_cl_ord_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ref_cl_ord_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ref_cl_ord_id, range, value, display)
 
   return offset + length, value
 end
 
--- Reinstatement Required By Other
+-- ***********************************************************************
+-- Reinstatement Required By Other: Indicates whether reinstatement approval is required from other
+-- risk users.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_other = {}
 
 -- Size: Reinstatement Required By Other
@@ -3364,12 +3584,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_other.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_other.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reinstatement_required_by_other, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reinstatement_required_by_other, range, value, display)
 
   return offset + length, value
 end
 
--- Reinstatement Required By Self
+-- ***********************************************************************
+-- Reinstatement Required By Self: Indicates whether reinstatement approval is required from the
+-- receiving risk user.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_self = {}
 
 -- Size: Reinstatement Required By Self
@@ -3395,12 +3618,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_self.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_self.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reinstatement_required_by_self, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reinstatement_required_by_self, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Type
+-- ***********************************************************************
+-- Reject Type: Reject type indicating which request was rejected.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reject_type = {}
 
 -- Size: Reject Type
@@ -3435,12 +3660,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reject_type.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reject_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reject_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reject_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reject_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 100
+-- ***********************************************************************
+-- Reserved 100: Bytes reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_100 = {}
 
 -- Size: Reserved 100
@@ -3461,12 +3688,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_100.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_100.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_100.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_100, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_100, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 190
+-- ***********************************************************************
+-- Reserved 190: Bytes reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_190 = {}
 
 -- Size: Reserved 190
@@ -3487,12 +3716,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_190.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_190.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_190.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_190, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_190, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 199
+-- ***********************************************************************
+-- Reserved 199: Reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_199 = {}
 
 -- Size: Reserved 199
@@ -3513,12 +3744,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_199.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_199.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_199.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_199, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_199, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 200
+-- ***********************************************************************
+-- Reserved 200: Reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_200 = {}
 
 -- Size: Reserved 200
@@ -3539,12 +3772,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_200.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_200.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_200.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_200, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_200, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 27
+-- ***********************************************************************
+-- Reserved 27: Reserved for future use
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_27 = {}
 
 -- Size: Reserved 27
@@ -3565,12 +3800,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_27.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_27.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_27.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_27, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_27, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Bytes reserved for future use
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -3591,12 +3828,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_3.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_3.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_3, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_3, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Bytes reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -3617,12 +3856,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_4.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 49
+-- ***********************************************************************
+-- Reserved 49: Bytes reserved for future use
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_49 = {}
 
 -- Size: Reserved 49
@@ -3643,12 +3884,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_49.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_49.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_49.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_49, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_49, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 50
+-- ***********************************************************************
+-- Reserved 50: Bytes reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_50 = {}
 
 -- Size: Reserved 50
@@ -3669,12 +3912,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_50.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_50.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_50.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_50, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_50, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 7
+-- ***********************************************************************
+-- Reserved 7: Bytes reserved for future use.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_7 = {}
 
 -- Size: Reserved 7
@@ -3695,12 +3940,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_7.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_7.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_7.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_7, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_7, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -3721,12 +3968,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_8.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_8.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Ridge Price
+-- ***********************************************************************
+-- Ridge Price: Depth Guidelines - the symbol’s Relevant Individual Depth Guideline for the trade
+-- date
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ridge_price = {}
 
 -- Size: Ridge Price
@@ -3753,12 +4003,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ridge_price.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ridge_price.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ridge_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ridge_price, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ridge_price, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Ack Type
+-- ***********************************************************************
+-- Risk Ack Type: Indicates whether the acknowledgement is solicited or unsolicited.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_ack_type = {}
 
 -- Size: Risk Ack Type
@@ -3784,12 +4036,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_ack_type.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_ack_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_ack_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_ack_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_ack_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Action Type
+-- ***********************************************************************
+-- Risk Action Type: Risk action to perform, including query, kill switch actions, reinstatement,
+-- and symbol-level entity management.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_type = {}
 
 -- Size: Risk Action Type
@@ -3824,12 +4079,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_type.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_action_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_action_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Control Activation
+-- ***********************************************************************
+-- Risk Control Activation: Risk Control Activation enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_activation = {}
 
 -- Size: Risk Control Activation
@@ -3855,12 +4112,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_activation.di
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_activation.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_activation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_activation, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_activation, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Control Type
+-- ***********************************************************************
+-- Risk Control Type: Risk Control Type enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_type = {}
 
 -- Size: Risk Control Type
@@ -3916,12 +4175,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_type.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_type, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Minimum Value
+-- ***********************************************************************
+-- Risk Minimum Value: Minimum value for which to apply the risk control. For RiskControlType 22 may
+-- specify minimum Symbol ADV threshold; for other RiskControlTypes set to 0.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_minimum_value = {}
 
 -- Size: Risk Minimum Value
@@ -3942,12 +4204,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_minimum_value.dissect
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_minimum_value.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_minimum_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_minimum_value, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_minimum_value, range, value, display)
 
   return offset + length, value
 end
 
--- Risk Range Id
+-- ***********************************************************************
+-- Risk Range Id: Quantity or price range to which the risk limit is applied. 0=Not
+-- Applicable/Optional per RiskControlType, 1..10=[see below]. Range meanings depend on
+-- RiskControlType (e.g., ADV buckets for RiskControlType 22; price buckets for RiskControlType 23).
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_range_id = {}
 
 -- Size: Risk Range Id
@@ -3968,12 +4234,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_range_id.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_range_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_range_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_range_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_range_id, range, value, display)
 
   return offset + length, value
 end
 
--- Risk User Crd
+-- ***********************************************************************
+-- Risk User Crd: Risk User – CRD of the firm that owns the risk control represented by this
+-- message.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_crd = {}
 
 -- Size: Risk User Crd
@@ -3994,12 +4263,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_crd.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_crd.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_crd.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_user_crd, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_user_crd, range, value, display)
 
   return offset + length, value
 end
 
--- Risk User Type
+-- ***********************************************************************
+-- Risk User Type: Risk User – type of firm that owns the risk control represented by this message.
+-- E = Entering Firm, C = Clearing Firm, O = Options Market Maker Firm.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_type = {}
 
 -- Size: Risk User Type
@@ -4026,12 +4298,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_type.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_user_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_user_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_user_type, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Round lot size.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -4052,12 +4326,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.round_lot_size.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.round_lot_size.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Routing Strategy
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.routing_strategy = {}
 
 -- Size: Routing Strategy
@@ -4084,12 +4360,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.routing_strategy.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.routing_strategy.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.routing_strategy.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.routing_strategy, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.routing_strategy, range, value, display)
 
   return offset + length, value
 end
 
--- Rpimpv
+-- ***********************************************************************
+-- Rpimpv: Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders
+-- for securities belonging to the MPVClass.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.rpimpv = {}
 
 -- Size: Rpimpv
@@ -4116,12 +4395,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.rpimpv.dissect = function(
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.rpimpv.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.rpimpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.rpimpv, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.rpimpv, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Prevention
+-- ***********************************************************************
+-- Self Trade Prevention: SelfTradePrevention enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
@@ -4150,12 +4431,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_prevention.diss
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_prevention.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_prevention, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_prevention, range, value, display)
 
   return offset + length, value
 end
 
--- Self Trade Type Bits
+-- ***********************************************************************
+-- Self Trade Type Bits: Self-trade prevention setting: 0=Use default/Cancel Newest, 1=No STP,
+-- 2=Cancel Newest, 3=Cancel Oldest, 4=Cancel Both, 5=Cancel Decrement.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_type_bits = {}
 
 -- Size: Self Trade Type Bits
@@ -4185,12 +4469,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_type_bits.disse
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_type_bits.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.self_trade_type_bits.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_type_bits, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_type_bits, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Dmm Available Qty
+-- ***********************************************************************
+-- Sell Dmm Available Qty: All sell DMM shares priced at and lower than the specified Price.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty = {}
 
 -- Size: Sell Dmm Available Qty
@@ -4211,12 +4497,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty.dis
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sell_dmm_available_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sell_dmm_available_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Sell Indicator
+-- ***********************************************************************
+-- Sell Indicator: Sets the side for DMM requested quantity: 0=Not applicable, 2=Sell, 3=Sell Short,
+-- 4=Sell Short Exempt. Applicability depends on ManualActionType and request side.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_indicator = {}
 
 -- Size: Sell Indicator
@@ -4237,12 +4526,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_indicator.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_indicator.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sell_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Seq
+-- ***********************************************************************
+-- Seq: Message sequence number
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq = {}
 
 -- Size: Seq
@@ -4263,12 +4554,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.seq.dissect = function(buf
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Length
+-- ***********************************************************************
+-- Seq Msg Length: Length of sequenced data message including this field
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_length = {}
 
 -- Size: Seq Msg Length
@@ -4289,12 +4582,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_length.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_length.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_length, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Msg Type
+-- ***********************************************************************
+-- Seq Msg Type: Code identifying this message type
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_type = {}
 
 -- Size: Seq Msg Type
@@ -4415,12 +4710,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_type.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Sess
+-- ***********************************************************************
+-- Sess: 32 bit session id (env_id[31:24], sess_num[23:0])
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sess = {}
 
 -- Size: Sess
@@ -4441,12 +4738,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sess.dissect = function(bu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.sess.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sess.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sess, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sess, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Type
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.settlement_type = {}
 
 -- Size: Settlement Type
@@ -4489,12 +4788,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.settlement_type.dissect = 
     display = "Settlement Type: No Value"
   end
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Side
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.side = {}
 
 -- Size: Side
@@ -4526,12 +4827,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.side.dissect = function(bu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.side.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- Side Of Unpaired Qty
+-- ***********************************************************************
+-- Side Of Unpaired Qty: SideOfUnpairedQty enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty = {}
 
 -- Size: Side Of Unpaired Qty
@@ -4558,12 +4861,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty.disse
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side_of_unpaired_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side_of_unpaired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Ssr Filing Price
+-- ***********************************************************************
+-- Ssr Filing Price: Sell Short Restriction Filing Price used for the auction; set to 0 if not
+-- available.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
@@ -4590,12 +4896,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ssr_filing_price.dissect =
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.ssr_filing_price.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ssr_filing_price, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ssr_filing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Start Seq
+-- ***********************************************************************
+-- Start Seq: Start sequence number
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.start_seq = {}
 
 -- Size: Start Seq
@@ -4616,12 +4924,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.start_seq.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.start_seq.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.start_seq.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.start_seq, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.start_seq, range, value, display)
 
   return offset + length, value
 end
 
--- Status
+-- ***********************************************************************
+-- Status: Pillar Status Code
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.status = {}
 
 -- Size: Status
@@ -4661,12 +4971,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.status.dissect = function(
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.status.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.status, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.status, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Msg Length
+-- ***********************************************************************
+-- Sub Msg Length: Length of sub message including this field
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_length = {}
 
 -- Size: Sub Msg Length
@@ -4687,12 +4999,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_length.dissect = f
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_length.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_length, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_length, range, value, display)
 
   return offset + length, value
 end
 
--- Sub Msg Type
+-- ***********************************************************************
+-- Sub Msg Type: Code identifying sub message type
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_type = {}
 
 -- Size: Sub Msg Type
@@ -4713,12 +5027,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_type.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_type, range, value, display)
 
   return offset + length, value
 end
 
--- Subscription Status
+-- ***********************************************************************
+-- Subscription Status: Subscription status enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.subscription_status = {}
 
 -- Size: Subscription Status
@@ -4744,12 +5060,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.subscription_status.dissec
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.subscription_status.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.subscription_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.subscription_status, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.subscription_status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Eligibility
+-- ***********************************************************************
+-- Symbol Eligibility: Session-level permission controlling eligible symbol types.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_eligibility = {}
 
 -- Size: Symbol Eligibility
@@ -4775,12 +5093,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_eligibility.dissect
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_eligibility.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_eligibility.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_eligibility, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_eligibility, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Id
+-- ***********************************************************************
+-- Symbol Id: Identification number assigned to the security
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_id = {}
 
 -- Size: Symbol Id
@@ -4801,12 +5121,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_id.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_id.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_id, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_id, range, value, display)
 
   return offset + length, value
 end
 
--- Test Symbol Indicator
+-- ***********************************************************************
+-- Test Symbol Indicator: Test Symbol Indicator enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.test_symbol_indicator = {}
 
 -- Size: Test Symbol Indicator
@@ -4832,12 +5154,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.test_symbol_indicator.diss
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.test_symbol_indicator.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.test_symbol_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.test_symbol_indicator, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.test_symbol_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Threshold Breach Level
+-- ***********************************************************************
+-- Threshold Breach Level: Percentage level at which the threshold breach occurred.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.threshold_breach_level = {}
 
 -- Size: Threshold Breach Level
@@ -4866,12 +5190,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.threshold_breach_level.dis
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.threshold_breach_level.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.threshold_breach_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.threshold_breach_level, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.threshold_breach_level, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Preference
+-- ***********************************************************************
+-- Throttle Preference: ThrottlePreference enum
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_preference = {}
 
 -- Size: Throttle Preference
@@ -4897,12 +5223,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_preference.dissec
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_preference.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_preference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_preference, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_preference, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Threshold
+-- ***********************************************************************
+-- Throttle Threshold: Maximum number of inbound messages allowed in the throttle window.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_threshold = {}
 
 -- Size: Throttle Threshold
@@ -4923,12 +5251,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_threshold.dissect
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_threshold.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_threshold.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_threshold, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_threshold, range, value, display)
 
   return offset + length, value
 end
 
--- Throttle Window
+-- ***********************************************************************
+-- Throttle Window: Time period over which the throttle threshold is enforced.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_window = {}
 
 -- Size: Throttle Window
@@ -4949,12 +5279,17 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_window.dissect = 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_window.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.throttle_window.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_window, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttle_window, range, value, display)
 
   return offset + length, value
 end
 
--- Time Limit
+-- ***********************************************************************
+-- Time Limit: Microsecond time period. Must be specified for RiskControlTypes: Activity-based
+-- Rolling Transaction/Volume/Percentage; Activity-based Global Risk Mitigation Protection; Max
+-- Duplicative Orders; Order Rate Threshold – Max Orders across All Symbols. For other
+-- RiskControlTypes set to 0.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.time_limit = {}
 
 -- Size: Time Limit
@@ -4975,12 +5310,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.time_limit.dissect = funct
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.time_limit.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.time_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.time_limit, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.time_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Message timestamp
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.timestamp = {}
 
 -- Size: Timestamp
@@ -5001,12 +5338,15 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.timestamp.dissect = functi
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Trading Mpv
+-- ***********************************************************************
+-- Trading Mpv: Numeric value of the Trading Minimum Price Variation for the MPVLevel and Price
+-- defined in this message.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.trading_mpv = {}
 
 -- Size: Trading Mpv
@@ -5033,12 +5373,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.trading_mpv.dissect = func
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.trading_mpv.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.trading_mpv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trading_mpv, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trading_mpv, range, value, display)
 
   return offset + length, value
 end
 
--- Transact Time
+-- ***********************************************************************
+-- Transact Time: Exchange application time.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.transact_time = {}
 
 -- Size: Transact Time
@@ -5059,12 +5401,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.transact_time.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Unpaired Qty
+-- ***********************************************************************
+-- Unpaired Qty: Unpaired at- and better-priced shares relative to Price, excluding DMM.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.unpaired_qty = {}
 
 -- Size: Unpaired Qty
@@ -5085,12 +5429,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.unpaired_qty.dissect = fun
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.unpaired_qty.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.unpaired_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unpaired_qty, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unpaired_qty, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 1
+-- ***********************************************************************
+-- Usd Calculation 1: Gross Credit calculation for open orders.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_1 = {}
 
 -- Size: Usd Calculation 1
@@ -5111,12 +5457,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_1.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_1.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_1, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_1, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 2
+-- ***********************************************************************
+-- Usd Calculation 2: Gross Credit calculation for auction orders.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_2 = {}
 
 -- Size: Usd Calculation 2
@@ -5137,12 +5485,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_2.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_2.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_2, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_2, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 3
+-- ***********************************************************************
+-- Usd Calculation 3: Gross Credit calculation for executed orders.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_3 = {}
 
 -- Size: Usd Calculation 3
@@ -5163,12 +5513,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_3.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_3.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_3, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_3, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Calculation 4
+-- ***********************************************************************
+-- Usd Calculation 4: Gross Credit calculation for executed auction orders.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_4 = {}
 
 -- Size: Usd Calculation 4
@@ -5189,12 +5541,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_4.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_4.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_calculation_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_4, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_calculation_4, range, value, display)
 
   return offset + length, value
 end
 
--- Usd Limit
+-- ***********************************************************************
+-- Usd Limit: US Dollar limit. Must be specified for RiskControlTypes: Single Order Max Notional
+-- Value; Gross Credit – Executed/Open/Open+Executed; Limit Order Price Protection – Custom Limits.
+-- For other RiskControlTypes set to 0.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_limit = {}
 
 -- Size: Usd Limit
@@ -5215,12 +5571,16 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_limit.dissect = functi
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_limit.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.usd_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_limit, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.usd_limit, range, value, display)
 
   return offset + length, value
 end
 
--- User Data
+-- ***********************************************************************
+-- User Data: Customer defined up to 8 characters; only printable ASCII characters allowed,
+-- excluding comma, semicolon, pipe delimiter, “at” symbol, greater than/less than, ampersand (&)
+-- and single/double quotation mark..
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.user_data = {}
 
 -- Size: User Data
@@ -5254,12 +5614,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.user_data.dissect = functi
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.user_data.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_data, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_data, range, value, display)
 
   return offset + length, value
 end
 
--- User Session Status
+-- ***********************************************************************
+-- User Session Status: Indicates the status of the gateway session.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_status = {}
 
 -- Size: User Session Status
@@ -5286,12 +5648,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_status.dissec
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_status.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_session_status, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_session_status, range, value, display)
 
   return offset + length, value
 end
 
--- User Session Type
+-- ***********************************************************************
+-- User Session Type: Defines the permission type assigned to the gateway session.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_type = {}
 
 -- Size: User Session Type
@@ -5320,12 +5684,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_type.dissect 
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_type.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.user_session_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_session_type, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.user_session_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Unique identifier of the gateway session – SenderCompID.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.username = {}
 
 -- Size: Username
@@ -5343,12 +5709,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.username.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.username, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Value
+-- ***********************************************************************
+-- Value: Stream identifier value (stream_type[31:24], user_id[23:8], sub_id[7:0])
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.value = {}
 
 -- Size: Value
@@ -5369,12 +5737,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.value.dissect = function(b
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.value.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.value, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.value, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Protocol version, should be 1.1
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.version = {}
 
 -- Size: Version
@@ -5408,12 +5778,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.version.dissect = function
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.version, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Working Away From Display
+-- ***********************************************************************
+-- Working Away From Display: Indicates whether the working price differs from the display price.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.working_away_from_display = {}
 
 -- Size: Working Away From Display
@@ -5439,12 +5811,14 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.working_away_from_display.
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.working_away_from_display.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.working_away_from_display.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.working_away_from_display, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.working_away_from_display, range, value, display)
 
   return offset + length, value
 end
 
--- Working Price
+-- ***********************************************************************
+-- Working Price: Working price in the range 0.000001 to 999999.999999.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.working_price = {}
 
 -- Size: Working Price
@@ -5471,7 +5845,7 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.working_price.dissect = fu
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.working_price.translate(raw)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.working_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.working_price, range, value, display)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.working_price, range, value, display)
 
   return offset + length, value
 end
@@ -5481,7 +5855,10 @@ end
 -- Dissect Nyse NationalEquities BinaryGateway PillarStream 6.0
 -----------------------------------------------------------------------
 
--- Risk Control Alert Message
+-- ***********************************************************************
+-- Risk Control Alert Message: Provides notification of threshold or breach events, reinstatement
+-- events, and kill switch actions for firms using Pillar Risk Controls.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_alert_message = {}
 
 -- Read runtime size of: Risk Control Alert Message
@@ -5602,11 +5979,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_alert_message
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_alert_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_alert_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_alert_message.fields(buffer, offset, packet, parent, size_of_risk_control_alert_message)
-    parent:set_len(size_of_risk_control_alert_message)
+    tree.set_len(parent, size_of_risk_control_alert_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_alert_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5617,7 +5994,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_alert_message
   end
 end
 
--- Risk Control Acknowledgement Message
+-- ***********************************************************************
+-- Risk Control Acknowledgement Message: Provides current configurations and calculations of a Risk
+-- Entity for Pillar Risk Controls.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgement_message = {}
 
 -- Read runtime size of: Risk Control Acknowledgement Message
@@ -5753,11 +6133,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgeme
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_control_acknowledgement_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_risk_control_acknowledgement_message)
-    parent:set_len(size_of_risk_control_acknowledgement_message)
+    tree.set_len(parent, size_of_risk_control_acknowledgement_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5768,7 +6148,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgeme
   end
 end
 
--- Stream Id
+-- ***********************************************************************
+-- Stream Id: Pillar Stream Protocol Stream Identifier
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_id = {}
 
 -- Size: Stream Id
@@ -5798,12 +6180,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.stream_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.stream_id, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5812,7 +6194,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_id.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Manual Action Id
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_id = {}
 
 -- Size: Manual Action Id
@@ -5842,12 +6226,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_id, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5856,7 +6240,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_id.dissect =
   end
 end
 
--- Manual Action Request Message
+-- ***********************************************************************
+-- Manual Action Request Message: Manual action details initiated by a DMM on the NYSE Trading Floor
+-- via DBK GUI.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_request_message = {}
 
 -- Read runtime size of: Manual Action Request Message
@@ -5933,11 +6320,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_request_mess
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_request_message.fields(buffer, offset, packet, parent, size_of_manual_action_request_message)
-    parent:set_len(size_of_manual_action_request_message)
+    tree.set_len(parent, size_of_manual_action_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -5948,7 +6335,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_request_mess
   end
 end
 
--- Auction Request Message
+-- ***********************************************************************
+-- Auction Request Message: Request from Pillar to open, re-open, or close a symbol with an auction
+-- trade.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_request_message = {}
 
 -- Read runtime size of: Auction Request Message
@@ -5992,11 +6382,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_request_message.di
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_request_message.fields(buffer, offset, packet, parent, size_of_auction_request_message)
-    parent:set_len(size_of_auction_request_message)
+    tree.set_len(parent, size_of_auction_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6007,7 +6397,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_request_message.di
   end
 end
 
--- Auction Price Data Message
+-- ***********************************************************************
+-- Auction Price Data Message: Provides opening, re-opening, and closing auction imbalance and DMM
+-- interest information at each eligible auction price point. Sent as part of a multi-message
+-- between GT Begin and GT End.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_price_data_message = {}
 
 -- Read runtime size of: Auction Price Data Message
@@ -6069,11 +6463,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_price_data_message
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_price_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.auction_price_data_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_price_data_message.fields(buffer, offset, packet, parent, size_of_auction_price_data_message)
-    parent:set_len(size_of_auction_price_data_message)
+    tree.set_len(parent, size_of_auction_price_data_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_price_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6084,7 +6478,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.auction_price_data_message
   end
 end
 
--- Gt End Message
+-- ***********************************************************************
+-- Gt End Message: Defines the ending boundary of a multi-message sequence originating from Pillar
+-- that must be processed atomically by the firm.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_end_message = {}
 
 -- Read runtime size of: Gt End Message
@@ -6119,11 +6516,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_end_message.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.gt_end_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.gt_end_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_end_message.fields(buffer, offset, packet, parent, size_of_gt_end_message)
-    parent:set_len(size_of_gt_end_message)
+    tree.set_len(parent, size_of_gt_end_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_end_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6134,7 +6531,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_end_message.dissect = f
   end
 end
 
--- Gt Begin Message
+-- ***********************************************************************
+-- Gt Begin Message: Defines the beginning boundary of a multi-message sequence originating from
+-- Pillar that must be processed atomically by the firm.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_begin_message = {}
 
 -- Read runtime size of: Gt Begin Message
@@ -6169,11 +6569,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_begin_message.dissect =
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.gt_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.gt_begin_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_begin_message.fields(buffer, offset, packet, parent, size_of_gt_begin_message)
-    parent:set_len(size_of_gt_begin_message)
+    tree.set_len(parent, size_of_gt_begin_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_begin_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6184,7 +6584,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.gt_begin_message.dissect =
   end
 end
 
--- Symbol Subscription Acknowledgement Message
+-- ***********************************************************************
+-- Symbol Subscription Acknowledgement Message: Response to a Symbol Subscription Request indicating
+-- whether the DMM session is subscribed to the symbol.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknowledgement_message = {}
 
 -- Read runtime size of: Symbol Subscription Acknowledgement Message
@@ -6228,11 +6631,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknow
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_subscription_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_subscription_acknowledgement_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_symbol_subscription_acknowledgement_message)
-    parent:set_len(size_of_symbol_subscription_acknowledgement_message)
+    tree.set_len(parent, size_of_symbol_subscription_acknowledgement_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6243,7 +6646,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknow
   end
 end
 
--- Application Layer Reject Message
+-- ***********************************************************************
+-- Application Layer Reject Message: This message informs the firm that a New Order, Cancel,
+-- Cancel/Replace, or Modify request has been rejected. For NYSE DMM sessions it is also used to
+-- reject TG Action and Manual Action Response.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.application_layer_reject_message = {}
 
 -- Read runtime size of: Application Layer Reject Message
@@ -6303,11 +6710,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.application_layer_reject_m
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.application_layer_reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.application_layer_reject_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.application_layer_reject_message.fields(buffer, offset, packet, parent, size_of_application_layer_reject_message)
-    parent:set_len(size_of_application_layer_reject_message)
+    tree.set_len(parent, size_of_application_layer_reject_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.application_layer_reject_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6318,7 +6725,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.application_layer_reject_m
   end
 end
 
--- Ref Seq Msg Id
+-- ***********************************************************************
+-- Ref Seq Msg Id: Pillar reference sequenced message identifier
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id = {}
 
 -- Size: Ref Seq Msg Id
@@ -6348,12 +6757,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ref_seq_msg_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ref_seq_msg_id, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6362,7 +6771,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id.dissect = f
   end
 end
 
--- Trade Bust Correct Message
+-- ***********************************************************************
+-- Trade Bust Correct Message: This message is sent as a result of a report bust or correction (NYSE
+-- Texas only).
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message = {}
 
 -- Read runtime size of: Trade Bust Correct Message
@@ -6427,11 +6839,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trade_bust_correct_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trade_bust_correct_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message.fields(buffer, offset, packet, parent, size_of_trade_bust_correct_message)
-    parent:set_len(size_of_trade_bust_correct_message)
+    tree.set_len(parent, size_of_trade_bust_correct_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6442,7 +6854,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message
   end
 end
 
--- Sub Msg Header
+-- ***********************************************************************
+-- Sub Msg Header: Pillar Stream Sub Message Item Header
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_header = {}
 
 -- Size: Sub Msg Header
@@ -6472,12 +6886,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_msg_header, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6486,7 +6900,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sub_msg_header.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Optional Settlement Type Add On
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_on = {}
 
 -- Size: Optional Settlement Type Add On
@@ -6516,12 +6932,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_on.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_settlement_type_add_on, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_settlement_type_add_on, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_on.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_on.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6530,7 +6946,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_settlement_type_a
   end
 end
 
--- Bitfield Execution Details
+-- ***********************************************************************
+-- Bitfield Execution Details: BitfieldExecutionDetails is a data structure defining the trading
+-- session in which the execution occurred.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details = {}
 
 -- Size: Bitfield Execution Details
@@ -6553,10 +6972,10 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details.bits = function(range, value, packet, parent)
 
   -- Executed Trading Session: 3 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.executed_trading_session, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.executed_trading_session, range, value)
 
   -- Unused 5: 5 Bit
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_5, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_5, range, value)
 end
 
 -- Dissect: Bitfield Execution Details
@@ -6565,7 +6984,7 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details
   local range = buffer(offset, size)
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details.display(range, value, packet, parent)
-  local element = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_execution_details, range, display)
+  local element = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_execution_details, range, display)
 
   if show.structs then
     nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details.bits(range, value, packet, element)
@@ -6574,7 +6993,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_execution_details
   return offset + size, value
 end
 
--- Execution Report Message
+-- ***********************************************************************
+-- Execution Report Message: Returned on executions for Orders and indicates whether an order has
+-- been partially or entirely filled.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.execution_report_message = {}
 
 -- Read runtime size of: Execution Report Message
@@ -6673,11 +7095,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.execution_report_message.d
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.execution_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.execution_report_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.execution_report_message.fields(buffer, offset, packet, parent, size_of_execution_report_message)
-    parent:set_len(size_of_execution_report_message)
+    tree.set_len(parent, size_of_execution_report_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.execution_report_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6688,7 +7110,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.execution_report_message.d
   end
 end
 
--- Order Priority Update Acknowledgment Message
+-- ***********************************************************************
+-- Order Priority Update Acknowledgment Message: Unsolicited message sent by the Exchange to notify
+-- the firm of a Reserve Order replenishment event. The displayed portion of a Reserve Order has
+-- been replenished according to MaxFloor and assigned a new OrderID.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_acknowledgment_message = {}
 
 -- Read runtime size of: Order Priority Update Acknowledgment Message
@@ -6753,11 +7179,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ackn
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_priority_update_acknowledgment_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_priority_update_acknowledgment_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_acknowledgment_message.fields(buffer, offset, packet, parent, size_of_order_priority_update_acknowledgment_message)
-    parent:set_len(size_of_order_priority_update_acknowledgment_message)
+    tree.set_len(parent, size_of_order_priority_update_acknowledgment_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_acknowledgment_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6768,7 +7194,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_priority_update_ackn
   end
 end
 
--- Bitfield Flow Indicator
+-- ***********************************************************************
+-- Bitfield Flow Indicator: BitfieldFlowIndicator is a data structure defining whether the inbound
+-- message was throttled.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator = {}
 
 -- Size: Bitfield Flow Indicator
@@ -6793,10 +7222,10 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.bits = function(range, value, packet, parent)
 
   -- Throttled: 1 Bit Enum with 2 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttled, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.throttled, range, value)
 
   -- Unused 7: 7 Bit
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_7, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_7, range, value)
 end
 
 -- Dissect: Bitfield Flow Indicator
@@ -6805,7 +7234,7 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.di
   local range = buffer(offset, size)
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.display(range, value, packet, parent)
-  local element = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_flow_indicator, range, display)
+  local element = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_flow_indicator, range, display)
 
   if show.structs then
     nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.bits(range, value, packet, element)
@@ -6814,7 +7243,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.di
   return offset + size, value
 end
 
--- Order Modify Cancel Request Acknowledgment And Urout Message
+-- ***********************************************************************
+-- Order Modify Cancel Request Acknowledgment And Urout Message: Used as a Modify Request
+-- Acknowledgement, Cancel Request Acknowledgement, UROUT, and Billable Cancel, distinguished by
+-- AckType.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_cancel_request_acknowledgment_and_urout_message = {}
 
 -- Read runtime size of: Order Modify Cancel Request Acknowledgment And Urout Message
@@ -6891,11 +7324,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_cancel_reques
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_modify_cancel_request_acknowledgment_and_urout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_modify_cancel_request_acknowledgment_and_urout_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_cancel_request_acknowledgment_and_urout_message.fields(buffer, offset, packet, parent, size_of_order_modify_cancel_request_acknowledgment_and_urout_message)
-    parent:set_len(size_of_order_modify_cancel_request_acknowledgment_and_urout_message)
+    tree.set_len(parent, size_of_order_modify_cancel_request_acknowledgment_and_urout_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_cancel_request_acknowledgment_and_urout_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6906,7 +7339,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_cancel_reques
   end
 end
 
+-- ***********************************************************************
 -- Optional Routing Strategy Add On
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add_on = {}
 
 -- Size: Optional Routing Strategy Add On
@@ -6944,12 +7379,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add_on.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_routing_strategy_add_on, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_routing_strategy_add_on, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add_on.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add_on.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -6958,7 +7393,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_
   end
 end
 
+-- ***********************************************************************
 -- Optional Order Add On
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_order_add_on = {}
 
 -- Size: Optional Order Add On
@@ -7012,12 +7449,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_order_add_on.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_order_add_on, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.optional_order_add_on, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_order_add_on.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_order_add_on.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7026,7 +7463,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.optional_order_add_on.diss
   end
 end
 
--- Bitfield Order Instructions
+-- ***********************************************************************
+-- Bitfield Order Instructions: BitfieldOrderInstructions is a data structure defining a number of
+-- order instructions, attributes, and modifiers.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions = {}
 
 -- Size: Bitfield Order Instructions
@@ -7059,58 +7499,58 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions.bits = function(range, value, packet, parent)
 
   -- Unused 12: 12 Bit
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_12, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.unused_12, range, value)
 
   -- Sub Id Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_id_indicator, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.sub_id_indicator, range, value)
 
   -- Special Ord Type: 4 Bit Unsigned Fixed Width Integer Enum with 6 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.special_ord_type, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.special_ord_type, range, value)
 
   -- Locate Reqd 1: 1 Bit
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_reqd_1, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.locate_reqd_1, range, value)
 
   -- Retail Indicator: 1 Bit Enum with 2 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.retail_indicator, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.retail_indicator, range, value)
 
   -- Attributed Quote: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.attributed_quote, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.attributed_quote, range, value)
 
   -- Order Capacity: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_capacity, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_capacity, range, value)
 
   -- Interest Type: 3 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.interest_type, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.interest_type, range, value)
 
   -- Trading Session Id: 3 Bit Unsigned Fixed Width Integer Enum with 8 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trading_session_id, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.trading_session_id, range, value)
 
   -- Time In Force: 3 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.time_in_force, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.time_in_force, range, value)
 
   -- Proactive If Locked: 3 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.proactive_if_locked, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.proactive_if_locked, range, value)
 
   -- Self Trade Type 3: 3 Bit Unsigned Fixed Width Integer
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_type_3, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.self_trade_type_3, range, value)
 
   -- Cancel Instead Of Reprice: 4 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cancel_instead_of_reprice, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.cancel_instead_of_reprice, range, value)
 
   -- Routing Inst: 4 Bit Unsigned Fixed Width Integer Enum with 10 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.routing_inst, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.routing_inst, range, value)
 
   -- Extended Exec Inst: 4 Bit Unsigned Fixed Width Integer Enum with 10 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.extended_exec_inst, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.extended_exec_inst, range, value)
 
   -- Exec Inst: 4 Bit Unsigned Fixed Width Integer Enum with 11 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.exec_inst, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.exec_inst, range, value)
 
   -- Ord Type: 4 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ord_type, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.ord_type, range, value)
 
   -- Side Bits: 4 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side_bits, range, value)
+  tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.side_bits, range, value)
 end
 
 -- Dissect: Bitfield Order Instructions
@@ -7119,7 +7559,7 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instruction
   local range = buffer(offset, size)
   local value = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions.parse(range)
   local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions.display(range, value, packet, parent)
-  local element = parent:add_le(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_order_instructions, range, display)
+  local element = tree.add_le(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bitfield_order_instructions, range, display)
 
   if show.structs then
     nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions.bits(range, value, packet, element)
@@ -7128,7 +7568,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bitfield_order_instruction
   return offset + size, value
 end
 
--- Order And Cancel Replace Acknowledgement Message
+-- ***********************************************************************
+-- Order And Cancel Replace Acknowledgement Message: Exchange acknowledgement in response to an
+-- Order or Cancel/Replace request.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_acknowledgement_message = {}
 
 -- Read runtime size of: Order And Cancel Replace Acknowledgement Message
@@ -7250,11 +7693,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_a
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_and_cancel_replace_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_and_cancel_replace_acknowledgement_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_order_and_cancel_replace_acknowledgement_message)
-    parent:set_len(size_of_order_and_cancel_replace_acknowledgement_message)
+    tree.set_len(parent, size_of_order_and_cancel_replace_acknowledgement_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7265,7 +7708,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_a
   end
 end
 
--- Session Configuration Acknowledgement Message
+-- ***********************************************************************
+-- Session Configuration Acknowledgement Message: Indicates the current configured settings for the
+-- gateway session.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_acknowledgement_message = {}
 
 -- Read runtime size of: Session Configuration Acknowledgement Message
@@ -7349,11 +7795,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_ackn
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.session_configuration_acknowledgement_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_acknowledgement_message.fields(buffer, offset, packet, parent, size_of_session_configuration_acknowledgement_message)
-    parent:set_len(size_of_session_configuration_acknowledgement_message)
+    tree.set_len(parent, size_of_session_configuration_acknowledgement_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_acknowledgement_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7364,7 +7810,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_ackn
   end
 end
 
--- Mmid Configuration Message
+-- ***********************************************************************
+-- Mmid Configuration Message: This message is published for each MMID configured on a gateway
+-- session and provides the character representation of a Market Maker and the integer MMID value
+-- assigned to it.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid_configuration_message = {}
 
 -- Read runtime size of: Mmid Configuration Message
@@ -7415,11 +7865,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid_configuration_message
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mmid_configuration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mmid_configuration_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid_configuration_message.fields(buffer, offset, packet, parent, size_of_mmid_configuration_message)
-    parent:set_len(size_of_mmid_configuration_message)
+    tree.set_len(parent, size_of_mmid_configuration_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid_configuration_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7430,7 +7880,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mmid_configuration_message
   end
 end
 
--- Mpid Configuration Message
+-- ***********************************************************************
+-- Mpid Configuration Message: This message is published for each MPID configured on a gateway
+-- session and indicates the current status of the MPID.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_configuration_message = {}
 
 -- Read runtime size of: Mpid Configuration Message
@@ -7481,11 +7934,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_configuration_message
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid_configuration_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpid_configuration_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_configuration_message.fields(buffer, offset, packet, parent, size_of_mpid_configuration_message)
-    parent:set_len(size_of_mpid_configuration_message)
+    tree.set_len(parent, size_of_mpid_configuration_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_configuration_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7496,7 +7949,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpid_configuration_message
   end
 end
 
+-- ***********************************************************************
 -- Mpv Level Definition
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_definition = {}
 
 -- Size: Mpv Level Definition
@@ -7538,12 +7993,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_definition.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_level_definition, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.mpv_level_definition, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_definition.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_definition.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7552,7 +8007,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.mpv_level_definition.disse
   end
 end
 
--- Minimum Price Variant Level Reference Data Message
+-- ***********************************************************************
+-- Minimum Price Variant Level Reference Data Message: Defines one or more Minimum Price Variant
+-- (MPV) Levels within a single MPV Class. Each embedded MPVLevelDefinition structure defines a
+-- single MPV Level.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_level_reference_data_message = {}
 
 -- Read runtime size of: Minimum Price Variant Level Reference Data Message
@@ -7603,11 +8062,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_leve
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.minimum_price_variant_level_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.minimum_price_variant_level_reference_data_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_level_reference_data_message.fields(buffer, offset, packet, parent, size_of_minimum_price_variant_level_reference_data_message)
-    parent:set_len(size_of_minimum_price_variant_level_reference_data_message)
+    tree.set_len(parent, size_of_minimum_price_variant_level_reference_data_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_level_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7618,7 +8077,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_leve
   end
 end
 
--- Minimum Price Variant Class Reference Data Message
+-- ***********************************************************************
+-- Minimum Price Variant Class Reference Data Message: Defines a single Minimum Price Variant (MPV)
+-- Class by name and identification number and provides attributes belonging to that class.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_class_reference_data_message = {}
 
 -- Read runtime size of: Minimum Price Variant Class Reference Data Message
@@ -7665,11 +8127,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_clas
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.minimum_price_variant_class_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.minimum_price_variant_class_reference_data_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_class_reference_data_message.fields(buffer, offset, packet, parent, size_of_minimum_price_variant_class_reference_data_message)
-    parent:set_len(size_of_minimum_price_variant_class_reference_data_message)
+    tree.set_len(parent, size_of_minimum_price_variant_class_reference_data_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_class_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7680,7 +8142,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.minimum_price_variant_clas
   end
 end
 
--- Dmm Symbol Reference Data Message
+-- ***********************************************************************
+-- Dmm Symbol Reference Data Message: DMM Symbol Reference Data
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_message = {}
 
 -- Read runtime size of: Dmm Symbol Reference Data Message
@@ -7760,11 +8224,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_symbol_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.dmm_symbol_reference_data_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_message.fields(buffer, offset, packet, parent, size_of_dmm_symbol_reference_data_message)
-    parent:set_len(size_of_dmm_symbol_reference_data_message)
+    tree.set_len(parent, size_of_dmm_symbol_reference_data_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7775,7 +8239,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_
   end
 end
 
--- Equities Symbol Reference Data Message
+-- ***********************************************************************
+-- Equities Symbol Reference Data Message: This message is published for each security traded on the
+-- market for which a gateway session is configured to trade and provides the information needed to
+-- enter orders for those securities.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_data_message = {}
 
 -- Read runtime size of: Equities Symbol Reference Data Message
@@ -7838,11 +8306,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.equities_symbol_reference_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.equities_symbol_reference_data_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_data_message.fields(buffer, offset, packet, parent, size_of_equities_symbol_reference_data_message)
-    parent:set_len(size_of_equities_symbol_reference_data_message)
+    tree.set_len(parent, size_of_equities_symbol_reference_data_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_data_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7853,7 +8321,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_
   end
 end
 
--- Server Sequenced Message
+-- ***********************************************************************
+-- Server Sequenced Message: Branch
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.server_sequenced_message = {}
 
 -- Dissect: Server Sequenced Message
@@ -7946,7 +8416,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.server_sequenced_message.d
   return offset
 end
 
--- Seq Msg Header
+-- ***********************************************************************
+-- Seq Msg Header: Pillar Stream Sequenced Message Header
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_header = {}
 
 -- Size: Seq Msg Header
@@ -7976,12 +8448,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_header, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -7990,7 +8462,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_header.dissect = f
   end
 end
 
--- Seq Msg Id
+-- ***********************************************************************
+-- Seq Msg Id: Pillar Stream Sequenced Message Identifier
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_id = {}
 
 -- Size: Seq Msg Id
@@ -8020,12 +8494,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_id, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.seq_msg_id, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_id.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_id.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8034,7 +8508,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.seq_msg_id.dissect = funct
   end
 end
 
--- Msg Header
+-- ***********************************************************************
+-- Msg Header: Pillar Stream Message Header
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_header = {}
 
 -- Size: Msg Header
@@ -8064,12 +8540,12 @@ end
 nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.msg_header, buffer(offset, 0))
     local index = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8078,7 +8554,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.msg_header.dissect = funct
   end
 end
 
--- Server Seq Msg
+-- ***********************************************************************
+-- Server Seq Msg: Used to transmit a stream message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.server_seq_msg = {}
 
 -- Read runtime size of: Server Seq Msg
@@ -8135,11 +8613,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.server_seq_msg.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.server_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.server_seq_msg, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.server_seq_msg.fields(buffer, offset, packet, parent, size_of_server_seq_msg)
-    parent:set_len(size_of_server_seq_msg)
+    tree.set_len(parent, size_of_server_seq_msg)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.server_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8150,7 +8628,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.server_seq_msg.dissect = f
   end
 end
 
--- Close Response
+-- ***********************************************************************
+-- Close Response: Response to Close Message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.close_response = {}
 
 -- Read runtime size of: Close Response
@@ -8191,11 +8671,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.close_response.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close_response, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.close_response.fields(buffer, offset, packet, parent, size_of_close_response)
-    parent:set_len(size_of_close_response)
+    tree.set_len(parent, size_of_close_response)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.close_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8206,7 +8686,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.close_response.dissect = f
   end
 end
 
--- Open Response
+-- ***********************************************************************
+-- Open Response: Response to Open
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.open_response = {}
 
 -- Read runtime size of: Open Response
@@ -8250,11 +8732,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.open_response.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open_response, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.open_response.fields(buffer, offset, packet, parent, size_of_open_response)
-    parent:set_len(size_of_open_response)
+    tree.set_len(parent, size_of_open_response)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.open_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8265,7 +8747,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.open_response.dissect = fu
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Heartbeat must be sent once a second
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.heartbeat = {}
 
 -- Read runtime size of: Heartbeat
@@ -8300,11 +8784,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.heartbeat.dissect = functi
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.heartbeat, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.heartbeat, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.heartbeat.fields(buffer, offset, packet, parent, size_of_heartbeat)
-    parent:set_len(size_of_heartbeat)
+    tree.set_len(parent, size_of_heartbeat)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.heartbeat.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8315,7 +8799,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.heartbeat.dissect = functi
   end
 end
 
--- Stream Avail
+-- ***********************************************************************
+-- Stream Avail: The message contains stream ID and sequence of next message on stream
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_avail = {}
 
 -- Read runtime size of: Stream Avail
@@ -8359,11 +8845,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_avail.dissect = fun
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.stream_avail, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.stream_avail, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_avail.fields(buffer, offset, packet, parent, size_of_stream_avail)
-    parent:set_len(size_of_stream_avail)
+    tree.set_len(parent, size_of_stream_avail)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_avail.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8374,7 +8860,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.stream_avail.dissect = fun
   end
 end
 
--- Login Response
+-- ***********************************************************************
+-- Login Response: Pillar Stream Login Response Message Branch
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.login_response = {}
 
 -- Read runtime size of: Login Response
@@ -8415,11 +8903,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.login_response.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.login_response, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.login_response, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.login_response.fields(buffer, offset, packet, parent, size_of_login_response)
-    parent:set_len(size_of_login_response)
+    tree.set_len(parent, size_of_login_response)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.login_response.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8430,7 +8918,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.login_response.dissect = f
   end
 end
 
--- Server Message
+-- ***********************************************************************
+-- Server Message: Branch
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.server_message = {}
 
 -- Dissect: Server Message
@@ -8464,7 +8954,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.server_message.dissect = f
   return offset
 end
 
--- Server Pillar Message
+-- ***********************************************************************
+-- Server Pillar Message: Pillar Stream message sent by Pillar
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.server_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -8482,7 +8974,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.server_pillar_message.diss
   return index
 end
 
+-- ***********************************************************************
 -- Risk Action Request Message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_request_message = {}
 
 -- Read runtime size of: Risk Action Request Message
@@ -8561,11 +9055,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_request_messag
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_action_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_action_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_request_message.fields(buffer, offset, packet, parent, size_of_risk_action_request_message)
-    parent:set_len(size_of_risk_action_request_message)
+    tree.set_len(parent, size_of_risk_action_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8576,7 +9070,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_action_request_messag
   end
 end
 
--- Risk Limit Update Request Message
+-- ***********************************************************************
+-- Risk Limit Update Request Message: Risk limit update request used by Risk Admin to configure or
+-- update risk controls for a specified risk entity. Field applicability depends on RiskControlType;
+-- non-applicable fields should be set to 0 or ignored as documented.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_message = {}
 
 -- Read runtime size of: Risk Limit Update Request Message
@@ -8679,11 +9177,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_limit_update_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.risk_limit_update_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_message.fields(buffer, offset, packet, parent, size_of_risk_limit_update_request_message)
-    parent:set_len(size_of_risk_limit_update_request_message)
+    tree.set_len(parent, size_of_risk_limit_update_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8694,7 +9192,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_
   end
 end
 
--- Manual Action Response Message
+-- ***********************************************************************
+-- Manual Action Response Message: Response message used by a DMM to approve or reject a Manual
+-- Action Request. Depending on the ManualResponseType, this message may result in order creation or
+-- rejection with an optional reject reason.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_response_message = {}
 
 -- Read runtime size of: Manual Action Response Message
@@ -8759,11 +9261,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_response_mes
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.manual_action_response_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_response_message.fields(buffer, offset, packet, parent, size_of_manual_action_response_message)
-    parent:set_len(size_of_manual_action_response_message)
+    tree.set_len(parent, size_of_manual_action_response_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_response_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8774,7 +9276,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.manual_action_response_mes
   end
 end
 
--- Tg End Message
+-- ***********************************************************************
+-- Tg End Message: This is used to define the ending boundary of a multi-message, which is a set of
+-- messages originating from the firm that is intended to be read and processed atomically by
+-- Pillar.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.tg_end_message = {}
 
 -- Display: Tg End Message
@@ -8791,7 +9297,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.tg_end_message.dissect = f
   return offset
 end
 
--- Tg Begin Message
+-- ***********************************************************************
+-- Tg Begin Message: This is used to define the beginning boundary of a multi-message originating
+-- from the firm, which is a sequence of messages that is intended to be read and processed
+-- atomically by Pillar.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.tg_begin_message = {}
 
 -- Display: Tg Begin Message
@@ -8808,7 +9318,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.tg_begin_message.dissect =
   return offset
 end
 
--- Symbol Subscription Request Message
+-- ***********************************************************************
+-- Symbol Subscription Request Message: This message is sent by a NYSE Designated Market Maker to
+-- designate a gateway session to receive auction price data, auction requests, manual action
+-- requests, and echo messages of DMM manual order activity for a specified symbol.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_request_message = {}
 
 -- Read runtime size of: Symbol Subscription Request Message
@@ -8846,11 +9360,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_reques
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_subscription_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.symbol_subscription_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_request_message.fields(buffer, offset, packet, parent, size_of_symbol_subscription_request_message)
-    parent:set_len(size_of_symbol_subscription_request_message)
+    tree.set_len(parent, size_of_symbol_subscription_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8861,7 +9375,12 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.symbol_subscription_reques
   end
 end
 
--- Bulk Cancel Request Message
+-- ***********************************************************************
+-- Bulk Cancel Request Message: This message is used to bulk cancel multiple orders based on the
+-- specified combination of criteria. MPID must be valid for the session. Depending on
+-- BulkCancelType, cancellation may apply at the session or MPID level. Certain order types are
+-- always excluded from bulk cancellation.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_message = {}
 
 -- Read runtime size of: Bulk Cancel Request Message
@@ -8914,11 +9433,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_messag
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bulk_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.bulk_cancel_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_message.fields(buffer, offset, packet, parent, size_of_bulk_cancel_request_message)
-    parent:set_len(size_of_bulk_cancel_request_message)
+    tree.set_len(parent, size_of_bulk_cancel_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8929,7 +9448,12 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_messag
   end
 end
 
--- Order Modify Request Message
+-- ***********************************************************************
+-- Order Modify Request Message: This message is used to reduce the total order quantity or change
+-- the side of an existing order between Sell, Sell Short, and Sell Short Exempt while preserving
+-- the order’s ranking and original OrderID. The modified order receives a new ClOrdID equal to the
+-- ClOrdID of the Modify Request. Reducing the total quantity to 0 will cancel the order.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_request_message = {}
 
 -- Read runtime size of: Order Modify Request Message
@@ -8982,11 +9506,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_request_messa
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_modify_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_modify_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_request_message.fields(buffer, offset, packet, parent, size_of_order_modify_request_message)
-    parent:set_len(size_of_order_modify_request_message)
+    tree.set_len(parent, size_of_order_modify_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8997,7 +9521,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_modify_request_messa
   end
 end
 
--- Order Cancel Request Message
+-- ***********************************************************************
+-- Order Cancel Request Message: This message is used to cancel a single targeted order. Populate
+-- the field OrigClOrdID with the ClOrdID of the order intended for cancellation.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.order_cancel_request_message = {}
 
 -- Read runtime size of: Order Cancel Request Message
@@ -9041,11 +9568,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_cancel_request_messa
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_cancel_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.order_cancel_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_cancel_request_message.fields(buffer, offset, packet, parent, size_of_order_cancel_request_message)
-    parent:set_len(size_of_order_cancel_request_message)
+    tree.set_len(parent, size_of_order_cancel_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.order_cancel_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9056,7 +9583,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.order_cancel_request_messa
   end
 end
 
--- New Order Single And Cancel Replace Request Message
+-- ***********************************************************************
+-- New Order Single And Cancel Replace Request Message: This message type is used as both a New
+-- Order message or a Cancel/Replacement message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.new_order_single_and_cancel_replace_request_message = {}
 
 -- Read runtime size of: New Order Single And Cancel Replace Request Message
@@ -9151,11 +9681,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.new_order_single_and_cance
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.new_order_single_and_cancel_replace_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.new_order_single_and_cancel_replace_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.new_order_single_and_cancel_replace_request_message.fields(buffer, offset, packet, parent, size_of_new_order_single_and_cancel_replace_request_message)
-    parent:set_len(size_of_new_order_single_and_cancel_replace_request_message)
+    tree.set_len(parent, size_of_new_order_single_and_cancel_replace_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.new_order_single_and_cancel_replace_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9166,7 +9696,10 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.new_order_single_and_cance
   end
 end
 
--- Sequenced Filler Message
+-- ***********************************************************************
+-- Sequenced Filler Message: This message type is used to increase the next expected sequence number
+-- of a TG stream by 1 on a given gateway session.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.sequenced_filler_message = {}
 
 -- Display: Sequenced Filler Message
@@ -9183,7 +9716,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.sequenced_filler_message.d
   return offset
 end
 
--- Session Configuration Request Message
+-- ***********************************************************************
+-- Session Configuration Request Message: This message may be sent by the firm to change their
+-- configuration settings for a given gateway session, as defined by its Username). If accepted by
+-- the gateway, the updated settings will be applied on a go forward basis only.
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_request_message = {}
 
 -- Read runtime size of: Session Configuration Request Message
@@ -9240,11 +9777,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_requ
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.session_configuration_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.session_configuration_request_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_request_message.fields(buffer, offset, packet, parent, size_of_session_configuration_request_message)
-    parent:set_len(size_of_session_configuration_request_message)
+    tree.set_len(parent, size_of_session_configuration_request_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_request_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9255,7 +9792,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.session_configuration_requ
   end
 end
 
--- Client Sequenced Message
+-- ***********************************************************************
+-- Client Sequenced Message: Branch
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.client_sequenced_message = {}
 
 -- Dissect: Client Sequenced Message
@@ -9312,7 +9851,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.client_sequenced_message.d
   return offset
 end
 
--- Client Seq Msg
+-- ***********************************************************************
+-- Client Seq Msg: Used to transmit a stream message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.client_seq_msg = {}
 
 -- Read runtime size of: Client Seq Msg
@@ -9369,11 +9910,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.client_seq_msg.dissect = f
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.client_seq_msg, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.client_seq_msg, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.client_seq_msg.fields(buffer, offset, packet, parent, size_of_client_seq_msg)
-    parent:set_len(size_of_client_seq_msg)
+    tree.set_len(parent, size_of_client_seq_msg)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.client_seq_msg.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9384,7 +9925,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.client_seq_msg.dissect = f
   end
 end
 
--- Close
+-- ***********************************************************************
+-- Close: Request close stream
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.close = {}
 
 -- Read runtime size of: Close
@@ -9422,11 +9965,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.close.dissect = function(b
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.close, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.close.fields(buffer, offset, packet, parent, size_of_close)
-    parent:set_len(size_of_close)
+    tree.set_len(parent, size_of_close)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.close.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9437,7 +9980,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.close.dissect = function(b
   end
 end
 
--- Open
+-- ***********************************************************************
+-- Open: Request open a stream for reading or writing
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.open = {}
 
 -- Read runtime size of: Open
@@ -9487,11 +10032,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.open.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.open.fields(buffer, offset, packet, parent, size_of_open)
-    parent:set_len(size_of_open)
+    tree.set_len(parent, size_of_open)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.open.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9502,7 +10047,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.open.dissect = function(bu
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: Client must send Login before any other message
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.login_message = {}
 
 -- Read runtime size of: Login Message
@@ -9549,11 +10096,11 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.login_message.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.login_message, buffer(offset, 0))
     local current = nyse_nationalequities_binarygateway_pillarstream_v6_0.login_message.fields(buffer, offset, packet, parent, size_of_login_message)
-    parent:set_len(size_of_login_message)
+    tree.set_len(parent, size_of_login_message)
     local display = nyse_nationalequities_binarygateway_pillarstream_v6_0.login_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9564,7 +10111,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.login_message.dissect = fu
   end
 end
 
--- Client Message
+-- ***********************************************************************
+-- Client Message: Branch
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.client_message = {}
 
 -- Dissect: Client Message
@@ -9594,7 +10143,9 @@ nyse_nationalequities_binarygateway_pillarstream_v6_0.client_message.dissect = f
   return offset
 end
 
--- Client Pillar Message
+-- ***********************************************************************
+-- Client Pillar Message: Pillar Stream message sent by the member firm
+
 nyse_nationalequities_binarygateway_pillarstream_v6_0.client_pillar_message = {}
 
 -- Verify required size of Tcp packet
@@ -9740,9 +10291,9 @@ function omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.dissector(buf
         return length
       end
 
-      local protocol = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0, buffer(index, size), omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.description, "("..size.." Bytes)")
+      local protocol = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0, buffer(index, size), omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.description, "("..size.." Bytes)")
       nyse_nationalequities_binarygateway_pillarstream_v6_0.client_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-      protocol:set_len(size)
+      tree.set_len(protocol, size)
       index = index + size
     end
 
@@ -9777,9 +10328,9 @@ function omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.dissector(buf
       return length
     end
 
-    local protocol = parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0, buffer(index, size), omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_nyse_nationalequities_binarygateway_pillarstream_v6_0, buffer(index, size), omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.description, "("..size.." Bytes)")
     nyse_nationalequities_binarygateway_pillarstream_v6_0.server_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

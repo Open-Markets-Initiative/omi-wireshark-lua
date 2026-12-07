@@ -120,6 +120,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -136,7 +150,10 @@ end
 -- Coinbase CoinbaseDerivatives Session Tcp 1.2 Fields
 -----------------------------------------------------------------------
 
--- Block Length
+-- ***********************************************************************
+-- Block Length: Length of the root of the message contained before repeating groups or
+-- variable-length fields
+
 coinbase_coinbasederivatives_session_tcp_v1_2.block_length = {}
 
 -- Size: Block Length
@@ -157,12 +174,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.block_length.dissect = function(bu
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.block_length.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.block_length, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Correlation Id
+
 coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id = {}
 
 -- Size: Correlation Id
@@ -183,12 +202,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.dissect = function(
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.correlation_id, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.correlation_id, range, value, display)
 
   return offset + length, value
 end
 
--- Details
+-- ***********************************************************************
+-- Details: Logout details
+
 coinbase_coinbasederivatives_session_tcp_v1_2.details = {}
 
 -- Size: Details
@@ -222,12 +243,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.details.dissect = function(buffer,
 
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.details.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.details, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.details, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- From Sequence Number
+
 coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number = {}
 
 -- Size: From Sequence Number
@@ -248,12 +271,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.dissect = fun
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.from_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.from_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Gap Fill Padding
+-- ***********************************************************************
+-- Gap Fill Padding: padding
+
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding = {}
 
 -- Size: Gap Fill Padding
@@ -274,12 +299,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.dissect = functio
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.gap_fill_padding, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.gap_fill_padding, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Heartbeat Interval Seconds
+
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds = {}
 
 -- Size: Heartbeat Interval Seconds
@@ -300,12 +327,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.dissect
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.heartbeat_interval_seconds, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.heartbeat_interval_seconds, range, value, display)
 
   return offset + length, value
 end
 
--- Last Processed Seq No
+-- ***********************************************************************
+-- Last Processed Seq No: Highest sequence number the sender has processed from the counterparty
+
 coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no = {}
 
 -- Size: Last Processed Seq No
@@ -326,12 +355,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.dissect = fu
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.last_processed_seq_no, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.last_processed_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Logout Reason
+-- ***********************************************************************
+-- Logout Reason: reason
+
 coinbase_coinbasederivatives_session_tcp_v1_2.logout_reason = {}
 
 -- Size: Logout Reason
@@ -365,12 +396,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logout_reason.dissect = function(b
 
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.logout_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logout_reason, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logout_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Total message length in bytes including this header
+
 coinbase_coinbasederivatives_session_tcp_v1_2.message_length = {}
 
 -- Size: Message Length
@@ -391,12 +424,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.message_length.dissect = function(
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.message_length.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.message_length, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- New Sequence Number
+
 coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number = {}
 
 -- Size: New Sequence Number
@@ -417,12 +452,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.dissect = func
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.new_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.new_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Padding
+-- ***********************************************************************
+-- Padding: Tcp sbe alignment padding
+
 coinbase_coinbasederivatives_session_tcp_v1_2.padding = {}
 
 -- Display: Padding
@@ -436,12 +473,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.padding.dissect = function(buffer,
   local value = range:bytes():tohex(false, " ")
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.padding.display(value, packet, parent, size)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.padding, range, range:raw(), display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.padding, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Logon password
+
 coinbase_coinbasederivatives_session_tcp_v1_2.password = {}
 
 -- Size: Password
@@ -475,12 +514,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.password.dissect = function(buffer
 
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.password, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Protocol Id
+-- ***********************************************************************
+-- Protocol Id: Coinbase protocol identifier
+
 coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id = {}
 
 -- Size: Protocol Id
@@ -505,12 +546,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.dissect = function(buf
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.protocol_id, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.protocol_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ref Sequence Number
+
 coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number = {}
 
 -- Size: Ref Sequence Number
@@ -531,12 +574,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.dissect = func
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.ref_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.ref_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason
+-- ***********************************************************************
+-- Reject Reason: reason
+
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason = {}
 
 -- Size: Reject Reason
@@ -564,12 +609,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.dissect = function(b
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reject_reason, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reject_reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for future use
+
 coinbase_coinbasederivatives_session_tcp_v1_2.reserved = {}
 
 -- Size: Reserved
@@ -590,12 +637,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reserved.dissect = function(buffer
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.reserved.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reserved, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Reset Seq Num
+
 coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num = {}
 
 -- Size: Reset Seq Num
@@ -621,12 +670,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.dissect = function(b
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reset_seq_num, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reset_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema publishing the message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.schema_id = {}
 
 -- Size: Schema Id
@@ -651,12 +702,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.dissect = function(buffe
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.schema_id, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Send Time Epoch Nanos
+
 coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos = {}
 
 -- Size: Send Time Epoch Nanos
@@ -677,12 +730,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.dissect = fu
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Outbound sequence number per session
+
 coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -703,12 +758,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.dissect = function
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template ID used to encode the message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.template_id = {}
 
 -- Size: Template Id
@@ -741,12 +798,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.template_id.dissect = function(buf
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.template_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.template_id, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- To Sequence Number
+
 coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number = {}
 
 -- Size: To Sequence Number
@@ -767,12 +826,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.dissect = funct
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.to_sequence_number, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.to_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Logon username
+
 coinbase_coinbasederivatives_session_tcp_v1_2.username = {}
 
 -- Size: Username
@@ -806,12 +867,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.username.dissect = function(buffer
 
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.username, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.username, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 coinbase_coinbasederivatives_session_tcp_v1_2.version = {}
 
 -- Size: Version
@@ -836,7 +899,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.version.dissect = function(buffer,
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.version.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.version, range, value, display)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.version, range, value, display)
 
   return offset + length, value
 end
@@ -846,7 +909,9 @@ end
 -- Dissect Coinbase CoinbaseDerivatives Session Tcp 1.2
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Reject Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_message = {}
 
 -- Size: Reject Message
@@ -880,12 +945,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reject_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reject_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.reject_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.reject_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -894,7 +959,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reject_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Gap Fill Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message = {}
 
 -- Size: Gap Fill Message
@@ -924,12 +991,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.gap_fill_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.gap_fill_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -938,7 +1005,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message.dissect = functio
   end
 end
 
+-- ***********************************************************************
 -- Resend Request Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message = {}
 
 -- Size: Resend Request Message
@@ -968,12 +1037,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.resend_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.resend_request_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -982,7 +1051,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message.dissect = f
   end
 end
 
+-- ***********************************************************************
 -- Test Request Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message = {}
 
 -- Size: Test Request Message
@@ -1008,12 +1079,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.test_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.test_request_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1022,7 +1093,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message.dissect = fun
   end
 end
 
+-- ***********************************************************************
 -- Heartbeat Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message = {}
 
 -- Size: Heartbeat Message
@@ -1048,12 +1121,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.heartbeat_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.heartbeat_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1062,7 +1135,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message.dissect = functi
   end
 end
 
+-- ***********************************************************************
 -- Logged Out Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message = {}
 
 -- Size: Logged Out Message
@@ -1088,12 +1163,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logged_out_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logged_out_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1102,7 +1177,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Logout Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.logout_message = {}
 
 -- Size: Logout Message
@@ -1128,12 +1205,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.logout_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logout_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logout_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.logout_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.logout_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1142,7 +1219,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logout_message.dissect = function(
   end
 end
 
+-- ***********************************************************************
 -- Logon Conf Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message = {}
 
 -- Size: Logon Conf Message
@@ -1168,12 +1247,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logon_conf_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logon_conf_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1182,7 +1261,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Logon Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_message = {}
 
 -- Size: Logon Message
@@ -1216,12 +1297,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logon_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.logon_message, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.logon_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.logon_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1230,7 +1311,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logon_message.dissect = function(b
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 coinbase_coinbasederivatives_session_tcp_v1_2.payload = {}
 
 -- Dispatch: Payload
@@ -1256,7 +1339,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.payload.dissect = function(buffer,
   return offset
 end
 
--- Session Flags
+-- ***********************************************************************
+-- Session Flags: Uint8 bit set carrying the isResend indicator
+
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags = {}
 
 -- Size: Session Flags
@@ -1281,10 +1366,10 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.bits = function(range, value, packet, parent)
 
   -- Is Resend: choice
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.is_resend, range, value)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.is_resend, range, value)
 
   -- Reserved Bits: 7 Bit
-  parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reserved_bits, range, value)
+  tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reserved_bits, range, value)
 end
 
 -- Dissect: Session Flags
@@ -1293,7 +1378,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.dissect = function(b
   local range = buffer(offset, size)
   local value = coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.session_flags, range, display)
+  local element = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.session_flags, range, display)
 
   if show.structs then
     coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.bits(range, value, packet, element)
@@ -1302,7 +1387,10 @@ coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.dissect = function(b
   return offset + size, value
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Coinbase Orders Api Sbe message header — FIX session fields plus standard SBE
+-- header
+
 coinbase_coinbasederivatives_session_tcp_v1_2.message_header = {}
 
 -- Size: Message Header
@@ -1368,12 +1456,12 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.message_header, buffer(offset, 0))
     local index = coinbase_coinbasederivatives_session_tcp_v1_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1382,7 +1470,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.message_header.dissect = function(
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Coinbase Sbe Message
+
 coinbase_coinbasederivatives_session_tcp_v1_2.sbe_message = {}
 
 -- Display: Sbe Message
@@ -1432,16 +1522,16 @@ coinbase_coinbasederivatives_session_tcp_v1_2.sbe_message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(coinbase_coinbasederivatives_session_tcp_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
-    parent:set_len(size_of_sbe_message)
+    tree.set_len(parent, size_of_sbe_message)
     local display = coinbase_coinbasederivatives_session_tcp_v1_2.sbe_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1478,7 +1568,9 @@ local sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Coinbase Tcp Message Block
+
 coinbase_coinbasederivatives_session_tcp_v1_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1537,7 +1629,7 @@ function omi_coinbase_coinbasederivatives_session_tcp_v1_2.dissector(buffer, pac
   packet.cols.protocol = omi_coinbase_coinbasederivatives_session_tcp_v1_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2, buffer(), omi_coinbase_coinbasederivatives_session_tcp_v1_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_coinbase_coinbasederivatives_session_tcp_v1_2, buffer(), omi_coinbase_coinbasederivatives_session_tcp_v1_2.description, "("..buffer:len().." Bytes)")
   return coinbase_coinbasederivatives_session_tcp_v1_2.packet.dissect(buffer, packet, protocol)
 end
 

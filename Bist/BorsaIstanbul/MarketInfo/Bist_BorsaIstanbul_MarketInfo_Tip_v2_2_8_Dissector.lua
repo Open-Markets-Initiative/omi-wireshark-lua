@@ -529,6 +529,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -675,7 +689,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.abbreviated_name.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.abbreviated_name.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.abbreviated_name, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.abbreviated_name, range, text, display)
   return item, text
 end
 
@@ -697,7 +711,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accrued_interest.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accrued_interest.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accrued_interest, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accrued_interest, range, value, display)
   return item, text
 end
 
@@ -719,7 +733,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accrued_value.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accrued_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accrued_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accrued_value, range, value, display)
   return item, text
 end
 
@@ -741,7 +755,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_notional_value.dissect = fu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_notional_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_notional_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_notional_value, range, value, display)
   return item, text
 end
 
@@ -763,7 +777,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_notional_value_in_value_cur
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_notional_value_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_notional_value_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_notional_value_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -785,7 +799,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_notional_value
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_notional_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_notional_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_notional_value, range, value, display)
   return item, text
 end
 
@@ -807,7 +821,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_notional_value
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_notional_value_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_notional_value_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_notional_value_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -829,7 +843,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_turnover.disse
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_turnover, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_turnover, range, value, display)
   return item, text
 end
 
@@ -851,7 +865,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_turnover_in_va
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_turnover_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_turnover_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_turnover_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -873,7 +887,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_volume.dissect
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_trade_report_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_trade_report_volume, range, value, display)
   return item, text
 end
 
@@ -895,7 +909,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_turnover.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_turnover, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_turnover, range, value, display)
   return item, text
 end
 
@@ -917,7 +931,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_turnover_in_value_currency.
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_turnover_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_turnover_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_turnover_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -939,7 +953,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_volume.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accumulated_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accumulated_volume, range, value, display)
   return item, text
 end
 
@@ -968,7 +982,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.action_status.dissect = function(buffer
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.action_status.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.action_status, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.action_status, range, value, display)
   return item, text
 end
 
@@ -990,7 +1004,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.additional_reference_price.dissect = fu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.additional_reference_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.additional_reference_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.additional_reference_price, range, value, display)
   return item, text
 end
 
@@ -1007,7 +1021,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.aggressive_party.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.aggressive_party.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.aggressive_party, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.aggressive_party, range, text, display)
   return item, text
 end
 
@@ -1029,7 +1043,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.allocation_price.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.allocation_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.allocation_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.allocation_price, range, value, display)
   return item, text
 end
 
@@ -1051,7 +1065,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.amount_of_collateral.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.amount_of_collateral.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.amount_of_collateral, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.amount_of_collateral, range, value, display)
   return item, text
 end
 
@@ -1079,8 +1093,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_collateral_price_at_level.dissect =
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_collateral_price_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_collateral_price_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_collateral_price_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1102,7 +1116,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_collateral_price_at_level1.dissect 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_collateral_price_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_collateral_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_collateral_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -1125,7 +1139,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_level_deleted.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_level_deleted.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_level_deleted, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_level_deleted, range, value, display)
   return item, text
 end
 
@@ -1154,8 +1168,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_orders_at_level.dissect = function(
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_orders_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_orders_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_orders_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1177,7 +1191,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price, range, value, display)
   return item, text
 end
 
@@ -1205,8 +1219,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price_at_level.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1228,7 +1242,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price_at_level1.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_price_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -1250,7 +1264,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_settlement_price.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_settlement_price, range, value, display)
   return item, text
 end
 
@@ -1272,7 +1286,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_volume.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_volume, range, value, display)
   return item, text
 end
 
@@ -1300,8 +1314,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_volume_at_level.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_volume_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_volume_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_volume_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1329,8 +1343,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_yield_at_level.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_yield_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_yield_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_yield_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1352,7 +1366,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_yield_at_level1.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ask_yield_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_yield_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ask_yield_at_level1, range, value, display)
   return item, text
 end
 
@@ -1375,7 +1389,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.automatch.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.automatch.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.automatch, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.automatch, range, text, display)
   return item, text
 end
 
@@ -1395,7 +1409,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.available_qty_end_date.dissect = functi
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.available_qty_end_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_qty_end_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_qty_end_date, range, text, display)
   return item, text
 end
 
@@ -1415,7 +1429,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.available_qty_start_date.dissect = func
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.available_qty_start_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_qty_start_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_qty_start_date, range, text, display)
   return item, text
 end
 
@@ -1437,7 +1451,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.available_quantity_at_start.dissect = f
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.available_quantity_at_start.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_quantity_at_start, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.available_quantity_at_start, range, value, display)
   return item, text
 end
 
@@ -1478,7 +1492,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bar_type.dissect = function(buffer, off
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bar_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bar_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bar_type, range, value, display)
   return item, text
 end
 
@@ -1498,7 +1512,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.base_date.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.base_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_date, range, text, display)
   return item, text
 end
 
@@ -1520,7 +1534,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.base_price.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.base_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_price, range, value, display)
   return item, text
 end
 
@@ -1542,7 +1556,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.base_value.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.base_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.base_value, range, value, display)
   return item, text
 end
 
@@ -1559,7 +1573,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bic_code.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bic_code.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bic_code, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bic_code, range, text, display)
   return item, text
 end
 
@@ -1587,8 +1601,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_collateral_price_at_level.dissect =
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_collateral_price_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_collateral_price_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_collateral_price_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1610,7 +1624,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_collateral_price_at_level1.dissect 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_collateral_price_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_collateral_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_collateral_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -1633,7 +1647,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_level_deleted.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_level_deleted.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_level_deleted, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_level_deleted, range, value, display)
   return item, text
 end
 
@@ -1662,8 +1676,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_orders_at_level.dissect = function(
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_orders_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_orders_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_orders_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1685,7 +1699,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price, range, value, display)
   return item, text
 end
 
@@ -1713,8 +1727,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_at_level.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1736,7 +1750,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_at_level1.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_at_level1, range, value, display)
   return item, text
 end
 
@@ -1758,7 +1772,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_diff.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_price_diff.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_diff, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_price_diff, range, value, display)
   return item, text
 end
 
@@ -1780,7 +1794,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_settlement_price.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_settlement_price, range, value, display)
   return item, text
 end
 
@@ -1802,7 +1816,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_volume.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_volume, range, value, display)
   return item, text
 end
 
@@ -1830,8 +1844,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_volume_at_level.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_volume_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_volume_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_volume_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1859,8 +1873,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_yield_at_level.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_yield_at_level.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_yield_at_level, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_yield_at_level, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -1882,7 +1896,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_yield_at_level1.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.bid_yield_at_level1.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_yield_at_level1, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.bid_yield_at_level1, range, value, display)
   return item, text
 end
 
@@ -1905,7 +1919,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.block_id.dissect = function(buffer, off
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.block_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.block_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.block_id, range, value, display)
   return item, text
 end
 
@@ -1922,7 +1936,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.buy_or_sell.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.buy_or_sell.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.buy_or_sell, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.buy_or_sell, range, text, display)
   return item, text
 end
 
@@ -1945,7 +1959,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.calculation_type.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.calculation_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.calculation_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.calculation_type, range, value, display)
   return item, text
 end
 
@@ -1974,7 +1988,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.clearing_info.dissect = function(buffer
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.clearing_info.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.clearing_info, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.clearing_info, range, value, display)
   return item, text
 end
 
@@ -1997,7 +2011,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.clearing_venue_id.dissect = function(bu
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.clearing_venue_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.clearing_venue_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.clearing_venue_id, range, value, display)
   return item, text
 end
 
@@ -2019,7 +2033,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_auction_price.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_auction_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_auction_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_auction_price, range, value, display)
   return item, text
 end
 
@@ -2041,7 +2055,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_value.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_value, range, value, display)
   return item, text
 end
 
@@ -2063,7 +2077,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_vwap.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.closing_vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.closing_vwap, range, value, display)
   return item, text
 end
 
@@ -2086,7 +2100,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.code_level.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.code_level.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.code_level, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.code_level, range, value, display)
   return item, text
 end
 
@@ -2118,7 +2132,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_group.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_group.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_group, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_group, range, value, display)
   return item, text
 end
 
@@ -2162,7 +2176,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_type.dissect = function(buffer, of
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_type, range, value, display)
   return item, text
 end
 
@@ -2185,7 +2199,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_year.dissect = function(buffer, of
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.coin_year.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_year, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coin_year, range, value, display)
   return item, text
 end
 
@@ -2207,7 +2221,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.collateral_price.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.collateral_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.collateral_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.collateral_price, range, value, display)
   return item, text
 end
 
@@ -2236,7 +2250,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.combo_type.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.combo_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.combo_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.combo_type, range, value, display)
   return item, text
 end
 
@@ -2258,7 +2272,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.compound_yield.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.compound_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.compound_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.compound_yield, range, value, display)
   return item, text
 end
 
@@ -2280,7 +2294,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.compound_yield_vwap.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.compound_yield_vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.compound_yield_vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.compound_yield_vwap, range, value, display)
   return item, text
 end
 
@@ -2302,7 +2316,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.contract_size.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.contract_size.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.contract_size, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.contract_size, range, value, display)
   return item, text
 end
 
@@ -2325,7 +2339,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.corporate_action.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.corporate_action.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.corporate_action, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.corporate_action, range, text, display)
   return item, text
 end
 
@@ -2342,7 +2356,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.country.dissect = function(buffer, offs
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.country.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.country, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.country, range, text, display)
   return item, text
 end
 
@@ -2364,7 +2378,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.coupon_frequency.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.coupon_frequency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coupon_frequency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coupon_frequency, range, value, display)
   return item, text
 end
 
@@ -2386,7 +2400,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.coupon_rate.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.coupon_rate.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coupon_rate, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.coupon_rate, range, value, display)
   return item, text
 end
 
@@ -2409,7 +2423,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.cross_trade.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.cross_trade.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.cross_trade, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.cross_trade, range, text, display)
   return item, text
 end
 
@@ -2426,7 +2440,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.currency.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.currency, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.currency, range, text, display)
   return item, text
 end
 
@@ -2448,7 +2462,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.current_value.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.current_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.current_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.current_value, range, value, display)
   return item, text
 end
 
@@ -2471,7 +2485,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.cycle_class.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.cycle_class.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.cycle_class, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.cycle_class, range, value, display)
   return item, text
 end
 
@@ -2491,7 +2505,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date, range, text, display)
   return item, text
 end
 
@@ -2511,7 +2525,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_agreement.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_agreement.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_agreement, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_agreement, range, text, display)
   return item, text
 end
 
@@ -2531,7 +2545,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_dissemination.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_dissemination.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_dissemination, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_dissemination, range, text, display)
   return item, text
 end
 
@@ -2551,7 +2565,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_exec.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_exec.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_exec, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_exec, range, text, display)
   return item, text
 end
 
@@ -2571,7 +2585,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_settlement_price.dissect = functio
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_settlement_price, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_settlement_price, range, text, display)
   return item, text
 end
 
@@ -2591,7 +2605,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_trade_cancel.dissect = function(bu
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_trade_cancel.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_trade_cancel, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_trade_cancel, range, text, display)
   return item, text
 end
 
@@ -2611,7 +2625,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.date_trade_rectify.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.date_trade_rectify.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_trade_rectify, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.date_trade_rectify, range, text, display)
   return item, text
 end
 
@@ -2664,7 +2678,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.day_count_method.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.day_count_method.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.day_count_method, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.day_count_method, range, value, display)
   return item, text
 end
 
@@ -2687,7 +2701,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.day_type.dissect = function(buffer, off
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.day_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.day_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.day_type, range, value, display)
   return item, text
 end
 
@@ -2710,7 +2724,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.days_to_coupon.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.days_to_coupon.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.days_to_coupon, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.days_to_coupon, range, value, display)
   return item, text
 end
 
@@ -2733,7 +2747,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.days_to_maturity.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.days_to_maturity.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.days_to_maturity, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.days_to_maturity, range, value, display)
   return item, text
 end
 
@@ -2756,7 +2770,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.deliverable_series_id.dissect = functio
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.deliverable_series_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.deliverable_series_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.deliverable_series_id, range, value, display)
   return item, text
 end
 
@@ -2776,7 +2790,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.delivery_date.dissect = function(buffer
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.delivery_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.delivery_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.delivery_date, range, text, display)
   return item, text
 end
 
@@ -2826,7 +2840,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.derivative_type.dissect = function(buff
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.derivative_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.derivative_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.derivative_type, range, value, display)
   return item, text
 end
 
@@ -2843,7 +2857,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.description.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.description.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.description, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.description, range, text, display)
   return item, text
 end
 
@@ -2865,7 +2879,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_day_nom.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_day_nom.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_day_nom, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_day_nom, range, value, display)
   return item, text
 end
 
@@ -2887,7 +2901,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_day_per.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_day_per.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_day_per, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_day_per, range, value, display)
   return item, text
 end
 
@@ -2909,7 +2923,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_price.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_price, range, value, display)
   return item, text
 end
 
@@ -2931,7 +2945,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_settlement_price.dissect = fu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_settlement_price, range, value, display)
   return item, text
 end
 
@@ -2953,7 +2967,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_yield.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_last_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_last_yield, range, value, display)
   return item, text
 end
 
@@ -2975,7 +2989,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_open_interest.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.diff_open_interest.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_open_interest, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.diff_open_interest, range, value, display)
   return item, text
 end
 
@@ -2998,7 +3012,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.dissemination_interval.dissect = functi
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.dissemination_interval.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.dissemination_interval, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.dissemination_interval, range, value, display)
   return item, text
 end
 
@@ -3020,7 +3034,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.divisor.dissect = function(buffer, offs
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.divisor.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.divisor, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.divisor, range, value, display)
   return item, text
 end
 
@@ -3040,7 +3054,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.end_date.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.end_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.end_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.end_date, range, text, display)
   return item, text
 end
 
@@ -3057,7 +3071,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.english_name.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.english_name.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.english_name, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.english_name, range, text, display)
   return item, text
 end
 
@@ -3079,7 +3093,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.equilibrium_price.dissect = function(bu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.equilibrium_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.equilibrium_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.equilibrium_price, range, value, display)
   return item, text
 end
 
@@ -3101,7 +3115,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.equilibrium_volume.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.equilibrium_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.equilibrium_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.equilibrium_volume, range, value, display)
   return item, text
 end
 
@@ -3124,7 +3138,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exchange_id.dissect = function(buffer, 
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exchange_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exchange_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exchange_id, range, value, display)
   return item, text
 end
 
@@ -3147,7 +3161,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exclude_cross_trade_from_stats.dissect 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exclude_cross_trade_from_stats.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exclude_cross_trade_from_stats, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exclude_cross_trade_from_stats, range, text, display)
   return item, text
 end
 
@@ -3164,7 +3178,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_currency.dissect = function(bu
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_currency, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_currency, range, text, display)
   return item, text
 end
 
@@ -3184,7 +3198,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_from_date.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_from_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_from_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_from_date, range, text, display)
   return item, text
 end
 
@@ -3204,7 +3218,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_to_date.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_to_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_to_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_to_date, range, text, display)
   return item, text
 end
 
@@ -3245,7 +3259,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_type.dissect = function(buffer
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.exercise_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.exercise_type, range, value, display)
   return item, text
 end
 
@@ -3267,7 +3281,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.factor.dissect = function(buffer, offse
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.factor.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.factor, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.factor, range, value, display)
   return item, text
 end
 
@@ -3289,7 +3303,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.fineness.dissect = function(buffer, off
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.fineness.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fineness, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fineness, range, value, display)
   return item, text
 end
 
@@ -3312,7 +3326,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.fineness_notation.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.fineness_notation.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fineness_notation, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fineness_notation, range, value, display)
   return item, text
 end
 
@@ -3334,7 +3348,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.first_price.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.first_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_price, range, value, display)
   return item, text
 end
 
@@ -3354,7 +3368,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.first_trading_date.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.first_trading_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_trading_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_trading_date, range, text, display)
   return item, text
 end
 
@@ -3374,7 +3388,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.first_trading_time.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.first_trading_time.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_trading_time, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_trading_time, range, text, display)
   return item, text
 end
 
@@ -3396,7 +3410,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.first_yield.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.first_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.first_yield, range, value, display)
   return item, text
 end
 
@@ -3413,7 +3427,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.fixed_income_classification.dissect = f
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.fixed_income_classification.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fixed_income_classification, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fixed_income_classification, range, text, display)
   return item, text
 end
 
@@ -3475,7 +3489,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.fixed_income_type.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.fixed_income_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fixed_income_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.fixed_income_type, range, value, display)
   return item, text
 end
 
@@ -3493,7 +3507,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.flush.dissect = function(buffer, offset
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local value = true
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.flush.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.flush, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.flush, range, value, display)
   return item, text
 end
 
@@ -3515,7 +3529,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.free_float_ratio.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.free_float_ratio.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.free_float_ratio, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.free_float_ratio, range, value, display)
   return item, text
 end
 
@@ -3538,7 +3552,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.gross_settlement.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.gross_settlement.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.gross_settlement, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.gross_settlement, range, text, display)
   return item, text
 end
 
@@ -3567,7 +3581,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.handled_ccp.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.handled_ccp.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.handled_ccp, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.handled_ccp, range, value, display)
   return item, text
 end
 
@@ -3584,7 +3598,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.head_line.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.head_line.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.head_line, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.head_line, range, text, display)
   return item, text
 end
 
@@ -3606,7 +3620,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price, range, value, display)
   return item, text
 end
 
@@ -3628,7 +3642,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_month.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_month.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_month, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_month, range, value, display)
   return item, text
 end
 
@@ -3648,7 +3662,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_month_date.dissect = functio
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_month_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_month_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_month_date, range, text, display)
   return item, text
 end
 
@@ -3670,7 +3684,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_year.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_year.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_year, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_year, range, value, display)
   return item, text
 end
 
@@ -3690,7 +3704,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_year_date.dissect = function
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_price_year_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_year_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_price_year_date, range, text, display)
   return item, text
 end
 
@@ -3712,7 +3726,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_settlement_price.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_settlement_price, range, value, display)
   return item, text
 end
 
@@ -3734,7 +3748,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_value.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_value, range, value, display)
   return item, text
 end
 
@@ -3756,7 +3770,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield, range, value, display)
   return item, text
 end
 
@@ -3778,7 +3792,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield_month.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield_month.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield_month, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield_month, range, value, display)
   return item, text
 end
 
@@ -3800,7 +3814,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield_year.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.high_yield_year.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield_year, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.high_yield_year, range, value, display)
   return item, text
 end
 
@@ -3818,7 +3832,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.hot_inserted.dissect = function(buffer,
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local value = true
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.hot_inserted.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.hot_inserted, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.hot_inserted, range, value, display)
   return item, text
 end
 
@@ -3841,7 +3855,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.id.dissect = function(buffer, offset, s
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.id, range, value, display)
   return item, text
 end
 
@@ -3864,7 +3878,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.id_leg.dissect = function(buffer, offse
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.id_leg.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.id_leg, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.id_leg, range, value, display)
   return item, text
 end
 
@@ -3887,7 +3901,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_classification.dissect = function
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_classification.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_classification, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_classification, range, value, display)
   return item, text
 end
 
@@ -3910,7 +3924,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_id.dissect = function(buffer, off
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_id, range, value, display)
   return item, text
 end
 
@@ -3927,7 +3941,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_member.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_member.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_member, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_member, range, text, display)
   return item, text
 end
 
@@ -3944,7 +3958,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_name.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_name.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_name, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_name, range, text, display)
   return item, text
 end
 
@@ -3967,7 +3981,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_owner.dissect = function(buffer, 
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_owner.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_owner, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_owner, range, value, display)
   return item, text
 end
 
@@ -3990,7 +4004,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_price_type.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_price_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_price_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_price_type, range, value, display)
   return item, text
 end
 
@@ -4013,7 +4027,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_status.dissect = function(buffer,
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_status.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_status, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_status, range, value, display)
   return item, text
 end
 
@@ -4036,7 +4050,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_type.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.index_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_type, range, value, display)
   return item, text
 end
 
@@ -4058,7 +4072,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.inflation_coefficient.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.inflation_coefficient.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.inflation_coefficient, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.inflation_coefficient, range, value, display)
   return item, text
 end
 
@@ -4081,7 +4095,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.instrument_classification.dissect = fun
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.instrument_classification.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.instrument_classification, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.instrument_classification, range, value, display)
   return item, text
 end
 
@@ -4098,7 +4112,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.instrument_source_id.dissect = function
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.instrument_source_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.instrument_source_id, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.instrument_source_id, range, text, display)
   return item, text
 end
 
@@ -4115,7 +4129,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.isin.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.isin.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.isin, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.isin, range, text, display)
   return item, text
 end
 
@@ -4132,7 +4146,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.issue_currency.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.issue_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issue_currency, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issue_currency, range, text, display)
   return item, text
 end
 
@@ -4152,7 +4166,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.issue_date.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.issue_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issue_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issue_date, range, text, display)
   return item, text
 end
 
@@ -4175,7 +4189,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.issuer_id.dissect = function(buffer, of
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.issuer_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issuer_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.issuer_id, range, value, display)
   return item, text
 end
 
@@ -4198,7 +4212,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_block.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_block.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_block, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_block, range, text, display)
   return item, text
 end
 
@@ -4220,7 +4234,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_compound_yield.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_compound_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_compound_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_compound_yield, range, value, display)
   return item, text
 end
 
@@ -4240,7 +4254,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_paid_date.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_paid_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_paid_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_paid_date, range, text, display)
   return item, text
 end
 
@@ -4262,7 +4276,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_price.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_price, range, value, display)
   return item, text
 end
 
@@ -4284,7 +4298,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_settlement_price.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_settlement_price, range, value, display)
   return item, text
 end
 
@@ -4306,7 +4320,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_price.dissect = funct
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_price, range, value, display)
   return item, text
 end
 
@@ -4329,7 +4343,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_quantity.dissect = fu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_quantity.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_quantity, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_quantity, range, value, display)
   return item, text
 end
 
@@ -4351,7 +4365,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_yield.dissect = funct
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trade_report_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trade_report_yield, range, value, display)
   return item, text
 end
 
@@ -4371,7 +4385,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_traded_date.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_traded_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_traded_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_traded_date, range, text, display)
   return item, text
 end
 
@@ -4391,7 +4405,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trading_date.dissect = function(bu
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trading_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trading_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trading_date, range, text, display)
   return item, text
 end
 
@@ -4411,7 +4425,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trading_time.dissect = function(bu
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_trading_time.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trading_time, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_trading_time, range, text, display)
   return item, text
 end
 
@@ -4433,7 +4447,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_volume.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_volume, range, value, display)
   return item, text
 end
 
@@ -4455,7 +4469,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.last_yield.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.last_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.last_yield, range, value, display)
   return item, text
 end
 
@@ -4478,7 +4492,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.latest_trade.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.latest_trade.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.latest_trade, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.latest_trade, range, text, display)
   return item, text
 end
 
@@ -4501,7 +4515,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.list_id.dissect = function(buffer, offs
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.list_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.list_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.list_id, range, value, display)
   return item, text
 end
 
@@ -4521,7 +4535,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.listing_date.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.listing_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.listing_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.listing_date, range, text, display)
   return item, text
 end
 
@@ -4543,7 +4557,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.lot_size.dissect = function(buffer, off
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.lot_size.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.lot_size, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.lot_size, range, value, display)
   return item, text
 end
 
@@ -4565,7 +4579,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price, range, value, display)
   return item, text
 end
 
@@ -4587,7 +4601,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_month.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_month.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_month, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_month, range, value, display)
   return item, text
 end
 
@@ -4607,7 +4621,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_month_date.dissect = function
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_month_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_month_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_month_date, range, text, display)
   return item, text
 end
 
@@ -4629,7 +4643,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_year.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_year.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_year, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_year, range, value, display)
   return item, text
 end
 
@@ -4649,7 +4663,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_year_date.dissect = function(
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_price_year_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_year_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_price_year_date, range, text, display)
   return item, text
 end
 
@@ -4671,7 +4685,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_settlement_price.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_settlement_price, range, value, display)
   return item, text
 end
 
@@ -4693,7 +4707,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_value.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_value, range, value, display)
   return item, text
 end
 
@@ -4715,7 +4729,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield, range, value, display)
   return item, text
 end
 
@@ -4737,7 +4751,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield_month.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield_month.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield_month, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield_month, range, value, display)
   return item, text
 end
 
@@ -4759,7 +4773,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield_year.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.low_yield_year.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield_year, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.low_yield_year, range, value, display)
   return item, text
 end
 
@@ -4781,7 +4795,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.lower_price_limit.dissect = function(bu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.lower_price_limit.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.lower_price_limit, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.lower_price_limit, range, value, display)
   return item, text
 end
 
@@ -4803,7 +4817,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.margin_price.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.margin_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.margin_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.margin_price, range, value, display)
   return item, text
 end
 
@@ -4825,7 +4839,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_cap.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.market_cap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_cap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_cap, range, value, display)
   return item, text
 end
 
@@ -4848,7 +4862,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_id.dissect = function(buffer, of
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.market_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_id, range, value, display)
   return item, text
 end
 
@@ -4865,7 +4879,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker, range, text, display)
   return item, text
 end
 
@@ -4888,7 +4902,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_segment.dissect = function(buffe
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.market_segment.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_segment, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_segment, range, value, display)
   return item, text
 end
 
@@ -4908,7 +4922,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.maturity_date.dissect = function(buffer
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.maturity_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.maturity_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.maturity_date, range, text, display)
   return item, text
 end
 
@@ -4931,7 +4945,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.max_days_order.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.max_days_order.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.max_days_order, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.max_days_order, range, value, display)
   return item, text
 end
 
@@ -4953,7 +4967,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.max_order_value.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.max_order_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.max_order_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.max_order_value, range, value, display)
   return item, text
 end
 
@@ -4975,7 +4989,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.maximum_lot.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.maximum_lot.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.maximum_lot, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.maximum_lot, range, value, display)
   return item, text
 end
 
@@ -4992,7 +5006,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.message_source.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.message_source.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.message_source, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.message_source, range, text, display)
   return item, text
 end
 
@@ -5027,7 +5041,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_type.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_type, range, value, display)
   return item, text
 end
 
@@ -5049,7 +5063,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight, range, value, display)
   return item, text
 end
 
@@ -5066,7 +5080,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight_conversion_factor.dissect 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight_conversion_factor.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight_conversion_factor, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight_conversion_factor, range, text, display)
   return item, text
 end
 
@@ -5098,7 +5112,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight_unit.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.metal_weight_unit.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight_unit, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.metal_weight_unit, range, value, display)
   return item, text
 end
 
@@ -5115,7 +5129,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.mic_code.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.mic_code.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.mic_code, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.mic_code, range, text, display)
   return item, text
 end
 
@@ -5138,7 +5152,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.min_volume.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.min_volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.min_volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.min_volume, range, value, display)
   return item, text
 end
 
@@ -5160,7 +5174,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.minimum_lot.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.minimum_lot.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minimum_lot, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minimum_lot, range, value, display)
   return item, text
 end
 
@@ -5183,7 +5197,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.minus_bids.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.minus_bids.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minus_bids, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minus_bids, range, value, display)
   return item, text
 end
 
@@ -5206,7 +5220,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.minus_paid.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.minus_paid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minus_paid, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.minus_paid, range, value, display)
   return item, text
 end
 
@@ -5223,7 +5237,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.name.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.name.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.name, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.name, range, text, display)
   return item, text
 end
 
@@ -5246,7 +5260,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.news_id.dissect = function(buffer, offs
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.news_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_id, range, value, display)
   return item, text
 end
 
@@ -5287,7 +5301,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.news_object_type.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.news_object_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_object_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_object_type, range, value, display)
   return item, text
 end
 
@@ -5310,7 +5324,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.no_of_dec_price.dissect = function(buff
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.no_of_dec_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.no_of_dec_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.no_of_dec_price, range, value, display)
   return item, text
 end
 
@@ -5333,7 +5347,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.no_of_dec_yield.dissect = function(buff
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.no_of_dec_yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.no_of_dec_yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.no_of_dec_yield, range, value, display)
   return item, text
 end
 
@@ -5355,7 +5369,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.nominal_value.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.nominal_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.nominal_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.nominal_value, range, value, display)
   return item, text
 end
 
@@ -5378,7 +5392,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.note_code.dissect = function(buffer, of
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.note_code.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.note_code, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.note_code, range, value, display)
   return item, text
 end
 
@@ -5400,7 +5414,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.notional_value.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.notional_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.notional_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.notional_value, range, value, display)
   return item, text
 end
 
@@ -5422,7 +5436,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.notional_value_in_value_currency.dissec
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.notional_value_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.notional_value_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.notional_value_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -5445,7 +5459,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.number_of_trade_reports.dissect = funct
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.number_of_trade_reports.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.number_of_trade_reports, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.number_of_trade_reports, range, value, display)
   return item, text
 end
 
@@ -5468,7 +5482,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.number_of_trades.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.number_of_trades.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.number_of_trades, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.number_of_trades, range, value, display)
   return item, text
 end
 
@@ -5491,7 +5505,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.odd_first.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.odd_first.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.odd_first, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.odd_first, range, text, display)
   return item, text
 end
 
@@ -5514,7 +5528,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.odd_last.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.odd_last.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.odd_last, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.odd_last, range, text, display)
   return item, text
 end
 
@@ -5537,7 +5551,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.official_closing_price.dissect = functi
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.official_closing_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.official_closing_price, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.official_closing_price, range, text, display)
   return item, text
 end
 
@@ -5560,7 +5574,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.official_closing_turnover.dissect = fun
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.official_closing_turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.official_closing_turnover, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.official_closing_turnover, range, text, display)
   return item, text
 end
 
@@ -5582,7 +5596,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.old_index_value.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.old_index_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.old_index_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.old_index_value, range, value, display)
   return item, text
 end
 
@@ -5599,7 +5613,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.old_series.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.old_series.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.old_series, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.old_series, range, text, display)
   return item, text
 end
 
@@ -5621,7 +5635,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.open_interest.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.open_interest.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_interest, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_interest, range, value, display)
   return item, text
 end
 
@@ -5643,7 +5657,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.open_value.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.open_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_value, range, value, display)
   return item, text
 end
 
@@ -5672,7 +5686,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.operational.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.operational.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.operational, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.operational, range, value, display)
   return item, text
 end
 
@@ -5710,7 +5724,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.order_class.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.order_class.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_class, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_class, range, value, display)
   return item, text
 end
 
@@ -5727,7 +5741,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.order_key.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.order_key.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_key, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_key, range, text, display)
   return item, text
 end
 
@@ -5750,7 +5764,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_id.dissect = function(buffer,
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_id, range, value, display)
   return item, text
 end
 
@@ -5773,7 +5787,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.outside_spread.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.outside_spread.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.outside_spread, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.outside_spread, range, text, display)
   return item, text
 end
 
@@ -5795,7 +5809,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.outstanding_amount.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.outstanding_amount.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.outstanding_amount, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.outstanding_amount, range, value, display)
   return item, text
 end
 
@@ -5818,7 +5832,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.parent_id.dissect = function(buffer, of
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.parent_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.parent_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.parent_id, range, value, display)
   return item, text
 end
 
@@ -5835,7 +5849,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.participant.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.participant.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.participant, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.participant, range, text, display)
   return item, text
 end
 
@@ -5858,7 +5872,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.participant_type.dissect = function(buf
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.participant_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.participant_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.participant_type, range, value, display)
   return item, text
 end
 
@@ -5881,7 +5895,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.plus_bids.dissect = function(buffer, of
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.plus_bids.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.plus_bids, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.plus_bids, range, value, display)
   return item, text
 end
 
@@ -5904,7 +5918,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.plus_paid.dissect = function(buffer, of
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.plus_paid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.plus_paid, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.plus_paid, range, value, display)
   return item, text
 end
 
@@ -5927,7 +5941,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.population_type.dissect = function(buff
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.population_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.population_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.population_type, range, value, display)
   return item, text
 end
 
@@ -5962,7 +5976,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.position_increasing_orders.dissect = fu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.position_increasing_orders.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.position_increasing_orders, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.position_increasing_orders, range, value, display)
   return item, text
 end
 
@@ -5991,7 +6005,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.posttrade_anonymity.dissect = function(
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.posttrade_anonymity.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.posttrade_anonymity, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.posttrade_anonymity, range, value, display)
   return item, text
 end
 
@@ -6014,7 +6028,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.pretrade_anonymity.dissect = function(b
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.pretrade_anonymity.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.pretrade_anonymity, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.pretrade_anonymity, range, text, display)
   return item, text
 end
 
@@ -6036,7 +6050,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price.dissect = function(buffer, offset
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price, range, value, display)
   return item, text
 end
 
@@ -6058,7 +6072,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price_from.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price_from.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_from, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_from, range, value, display)
   return item, text
 end
 
@@ -6080,7 +6094,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price_to.dissect = function(buffer, off
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price_to.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_to, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_to, range, value, display)
   return item, text
 end
 
@@ -6127,7 +6141,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price_type.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_type, range, value, display)
   return item, text
 end
 
@@ -6144,7 +6158,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price_unit.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price_unit.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_unit, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_unit, range, text, display)
   return item, text
 end
 
@@ -6176,7 +6190,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.price_weight_unit.dissect = function(bu
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.price_weight_unit.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_weight_unit, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.price_weight_unit, range, value, display)
   return item, text
 end
 
@@ -6198,7 +6212,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.principal_value.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.principal_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.principal_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.principal_value, range, value, display)
   return item, text
 end
 
@@ -6226,8 +6240,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_collateral_price.dissect = f
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_collateral_price.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_collateral_price, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_collateral_price, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6256,8 +6270,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_order_key.dissect = function
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_order_key.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_order_key, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_order_key, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6285,8 +6299,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_price.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_price.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_price, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_price, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6314,8 +6328,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_volume.dissect = function(bu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_volume.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_volume, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_volume, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6343,8 +6357,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_yield.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_ask_yield.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_yield, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_ask_yield, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6372,8 +6386,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_collateral_price.dissect = f
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_collateral_price.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_collateral_price, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_collateral_price, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6402,8 +6416,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_order_key.dissect = function
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_order_key.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_order_key, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_order_key, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6431,8 +6445,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_price.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_price.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_price, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_price, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6460,8 +6474,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_volume.dissect = function(bu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_volume.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_volume, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_volume, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6489,8 +6503,8 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_yield.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranked_bid_yield.display(text, level)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_yield, range, value, display)
-  item:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranked_bid_yield, range, value, display)
+  tree.add(item, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tip_level, range, tonumber(level))
   return item, text
 end
 
@@ -6507,7 +6521,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ranking_type.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ranking_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranking_type, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ranking_type, range, text, display)
   return item, text
 end
 
@@ -6529,7 +6543,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.ratio.dissect = function(buffer, offset
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.ratio.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ratio, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.ratio, range, value, display)
   return item, text
 end
 
@@ -6558,7 +6572,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.refinery_class.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.refinery_class.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.refinery_class, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.refinery_class, range, value, display)
   return item, text
 end
 
@@ -6580,7 +6594,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_ask_volume_at_ep_level.dissec
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_ask_volume_at_ep_level.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_ask_volume_at_ep_level, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_ask_volume_at_ep_level, range, value, display)
   return item, text
 end
 
@@ -6602,7 +6616,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_bid_volume_at_ep_level.dissec
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_bid_volume_at_ep_level.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_bid_volume_at_ep_level, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_bid_volume_at_ep_level, range, value, display)
   return item, text
 end
 
@@ -6624,7 +6638,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_quantity.dissect = function(b
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.remaining_quantity.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_quantity, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.remaining_quantity, range, value, display)
   return item, text
 end
 
@@ -6646,7 +6660,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.repo_interest_amount.dissect = function
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.repo_interest_amount.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.repo_interest_amount, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.repo_interest_amount, range, value, display)
   return item, text
 end
 
@@ -6666,7 +6680,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.reset_date.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.reset_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.reset_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.reset_date, range, text, display)
   return item, text
 end
 
@@ -6689,7 +6703,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.return_type.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.return_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.return_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.return_type, range, value, display)
   return item, text
 end
 
@@ -6712,7 +6726,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sector_id.dissect = function(buffer, of
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.sector_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sector_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sector_id, range, value, display)
   return item, text
 end
 
@@ -6753,7 +6767,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.security_type.dissect = function(buffer
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.security_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.security_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.security_type, range, value, display)
   return item, text
 end
 
@@ -6773,7 +6787,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_date.dissect = function(buff
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_date, range, text, display)
   return item, text
 end
 
@@ -6795,7 +6809,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price, range, value, display)
   return item, text
 end
 
@@ -6817,7 +6831,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_at_end_date.dissect = 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_at_end_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_at_end_date, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_at_end_date, range, value, display)
   return item, text
 end
 
@@ -6839,7 +6853,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_at_start_date.dissect 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_at_start_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_at_start_date, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_at_start_date, range, value, display)
   return item, text
 end
 
@@ -6861,7 +6875,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_vwap.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_vwap, range, value, display)
   return item, text
 end
 
@@ -6890,7 +6904,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_type.dissect = function(buff
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_type, range, value, display)
   return item, text
 end
 
@@ -6922,7 +6936,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.short_sale_restriction.dissect = functi
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.short_sale_restriction.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.short_sale_restriction, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.short_sale_restriction, range, value, display)
   return item, text
 end
 
@@ -6951,7 +6965,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sod_eod.dissect = function(buffer, offs
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.sod_eod.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sod_eod, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sod_eod, range, value, display)
   return item, text
 end
 
@@ -6968,7 +6982,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.source_id.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.source_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.source_id, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.source_id, range, text, display)
   return item, text
 end
 
@@ -6991,7 +7005,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.source_system.dissect = function(buffer
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.source_system.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.source_system, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.source_system, range, value, display)
   return item, text
 end
 
@@ -7011,7 +7025,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.start_date.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.start_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.start_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.start_date, range, text, display)
   return item, text
 end
 
@@ -7031,7 +7045,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.start_time.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.start_time.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.start_time, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.start_time, range, text, display)
   return item, text
 end
 
@@ -7243,7 +7257,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.state_code.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.state_code.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_code, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_code, range, value, display)
   return item, text
 end
 
@@ -7272,7 +7286,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.state_level.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.state_level.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_level, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_level, range, value, display)
   return item, text
 end
 
@@ -7313,7 +7327,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.status.dissect = function(buffer, offse
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.status.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.status, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.status, range, value, display)
   return item, text
 end
 
@@ -7335,7 +7349,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.strike_price.dissect = function(buffer,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.strike_price.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.strike_price, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.strike_price, range, value, display)
   return item, text
 end
 
@@ -7352,7 +7366,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.symbol.dissect = function(buffer, offse
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.symbol.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.symbol, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.symbol, range, text, display)
   return item, text
 end
 
@@ -7429,7 +7443,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.table_entry_type.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.table_entry_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.table_entry_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.table_entry_type, range, value, display)
   return item, text
 end
 
@@ -7452,7 +7466,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tailor_made.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.tailor_made.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tailor_made, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tailor_made, range, text, display)
   return item, text
 end
 
@@ -7469,7 +7483,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.text.dissect = function(buffer, offset,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.text.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.text, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.text, range, text, display)
   return item, text
 end
 
@@ -7491,7 +7505,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tick_size.dissect = function(buffer, of
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.tick_size.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tick_size, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tick_size, range, value, display)
   return item, text
 end
 
@@ -7514,7 +7528,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tick_size_table_id.dissect = function(b
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.tick_size_table_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tick_size_table_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tick_size_table_id, range, value, display)
   return item, text
 end
 
@@ -7534,7 +7548,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.time_exec.dissect = function(buffer, of
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.time_exec.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.time_exec, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.time_exec, range, text, display)
   return item, text
 end
 
@@ -7551,7 +7565,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.time_offset_utc.dissect = function(buff
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.time_offset_utc.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.time_offset_utc, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.time_offset_utc, range, text, display)
   return item, text
 end
 
@@ -7571,7 +7585,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_agreement.dissect = function(
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_agreement.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_agreement, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_agreement, range, text, display)
   return item, text
 end
 
@@ -7591,7 +7605,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_dissemination.dissect = funct
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_dissemination.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_dissemination, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_dissemination, range, text, display)
   return item, text
 end
 
@@ -7611,7 +7625,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_trade_cancel.dissect = functi
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_trade_cancel.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_trade_cancel, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_trade_cancel, range, text, display)
   return item, text
 end
 
@@ -7631,7 +7645,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_trade_rectify.dissect = funct
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.timestamp_trade_rectify.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_trade_rectify, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.timestamp_trade_rectify, range, text, display)
   return item, text
 end
 
@@ -7653,7 +7667,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tot_vol_all_ask.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.tot_vol_all_ask.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tot_vol_all_ask, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tot_vol_all_ask, range, value, display)
   return item, text
 end
 
@@ -7675,7 +7689,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tot_vol_all_bid.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.tot_vol_all_bid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tot_vol_all_bid, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tot_vol_all_bid, range, value, display)
   return item, text
 end
 
@@ -7697,7 +7711,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.total_issue.dissect = function(buffer, 
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.total_issue.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.total_issue, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.total_issue, range, value, display)
   return item, text
 end
 
@@ -7720,7 +7734,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.total_number_of_trades.dissect = functi
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.total_number_of_trades.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.total_number_of_trades, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.total_number_of_trades, range, value, display)
   return item, text
 end
 
@@ -7737,7 +7751,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_buyer.dissect = function(buffer, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_buyer.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_buyer, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_buyer, range, text, display)
   return item, text
 end
 
@@ -7760,7 +7774,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_cancel.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_cancel.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_cancel, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_cancel, range, text, display)
   return item, text
 end
 
@@ -7789,7 +7803,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_class.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_class.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_class, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_class, range, value, display)
   return item, text
 end
 
@@ -7806,7 +7820,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_id.dissect = function(buffer, off
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_id, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_id, range, text, display)
   return item, text
 end
 
@@ -7844,7 +7858,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_info.dissect = function(buffer, o
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_info.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_info, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_info, range, value, display)
   return item, text
 end
 
@@ -7867,7 +7881,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_number.dissect = function(buffer,
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_number.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_number, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_number, range, value, display)
   return item, text
 end
 
@@ -7890,7 +7904,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_rectify.dissect = function(buffer
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_rectify.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_rectify, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_rectify, range, text, display)
   return item, text
 end
 
@@ -7912,7 +7926,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_notional_value.dissect = f
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_notional_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_notional_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_notional_value, range, value, display)
   return item, text
 end
 
@@ -7934,7 +7948,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_notional_value_in_value_cu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_notional_value_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_notional_value_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_notional_value_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -7956,7 +7970,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_turnover.dissect = functio
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_turnover, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_turnover, range, value, display)
   return item, text
 end
 
@@ -7978,7 +7992,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_turnover_in_value_currency
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_turnover_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_turnover_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_turnover_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -8001,7 +8015,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_high_low.dissect =
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_high_low.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_high_low, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_high_low, range, text, display)
   return item, text
 end
 
@@ -8024,7 +8038,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_last_paid.dissect 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_last_paid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_last_paid, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_last_paid, range, text, display)
   return item, text
 end
 
@@ -8047,7 +8061,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_turnover.dissect =
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_report_updates_turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_turnover, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_report_updates_turnover, range, text, display)
   return item, text
 end
 
@@ -8070,7 +8084,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_reports_allowed.dissect = functio
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_reports_allowed.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_reports_allowed, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_reports_allowed, range, text, display)
   return item, text
 end
 
@@ -8087,7 +8101,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_seller.dissect = function(buffer,
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_seller.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_seller, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_seller, range, text, display)
   return item, text
 end
 
@@ -8110,7 +8124,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_type.dissect = function(buffer, o
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_type.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_type, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_type, range, value, display)
   return item, text
 end
 
@@ -8127,7 +8141,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_currency.dissect = function(buf
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_currency, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_currency, range, text, display)
   return item, text
 end
 
@@ -8144,7 +8158,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_method.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_method.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_method, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_method, range, text, display)
   return item, text
 end
 
@@ -8167,7 +8181,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_session.dissect = function(buff
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.trading_session.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_session, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trading_session, range, value, display)
   return item, text
 end
 
@@ -8189,7 +8203,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover.dissect = function(buffer, off
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover, range, value, display)
   return item, text
 end
 
@@ -8212,7 +8226,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_calculation_enabled.dissect = 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_calculation_enabled.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_calculation_enabled, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_calculation_enabled, range, text, display)
   return item, text
 end
 
@@ -8234,7 +8248,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_in_value_currency.dissect = fu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_in_value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_in_value_currency, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_in_value_currency, range, value, display)
   return item, text
 end
 
@@ -8256,7 +8270,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.twap.dissect = function(buffer, offset,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.twap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.twap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.twap, range, value, display)
   return item, text
 end
 
@@ -8279,7 +8293,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unchanged_bids.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unchanged_bids.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unchanged_bids, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unchanged_bids, range, value, display)
   return item, text
 end
 
@@ -8302,7 +8316,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unchanged_paid.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unchanged_paid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unchanged_paid, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unchanged_paid, range, value, display)
   return item, text
 end
 
@@ -8325,7 +8339,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.underlying_id.dissect = function(buffer
   end
   value = UInt64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.underlying_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.underlying_id, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.underlying_id, range, value, display)
   return item, text
 end
 
@@ -8342,7 +8356,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.underlying_source_id.dissect = function
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.underlying_source_id.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.underlying_source_id, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.underlying_source_id, range, text, display)
   return item, text
 end
 
@@ -8365,7 +8379,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.units_of_trading.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.units_of_trading.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.units_of_trading, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.units_of_trading, range, value, display)
   return item, text
 end
 
@@ -8400,7 +8414,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.update_code.dissect = function(buffer, 
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.update_code.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.update_code, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.update_code, range, value, display)
   return item, text
 end
 
@@ -8422,7 +8436,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.upper_price_limit.dissect = function(bu
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.upper_price_limit.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.upper_price_limit, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.upper_price_limit, range, value, display)
   return item, text
 end
 
@@ -8439,7 +8453,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.url.dissect = function(buffer, offset, 
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.url.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.url, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.url, range, text, display)
   return item, text
 end
 
@@ -8461,7 +8475,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.validation_vwap.dissect = function(buff
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.validation_vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.validation_vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.validation_vwap, range, value, display)
   return item, text
 end
 
@@ -8478,7 +8492,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.value_currency.dissect = function(buffe
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.value_currency.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.value_currency, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.value_currency, range, text, display)
   return item, text
 end
 
@@ -8498,7 +8512,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.value_date.dissect = function(buffer, o
   local range = buffer(offset, size)
   local text = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_text(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.value_date.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.value_date, range, text, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.value_date, range, text, display)
   return item, text
 end
 
@@ -8527,7 +8541,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.vault_location.dissect = function(buffe
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.vault_location.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vault_location, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vault_location, range, value, display)
   return item, text
 end
 
@@ -8549,7 +8563,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.volume.dissect = function(buffer, offse
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.volume.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.volume, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.volume, range, value, display)
   return item, text
 end
 
@@ -8578,7 +8592,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.volume_dimension.dissect = function(buf
   end
   value = Int64.new(value)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.volume_dimension.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.volume_dimension, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.volume_dimension, range, value, display)
   return item, text
 end
 
@@ -8600,7 +8614,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.vwap.dissect = function(buffer, offset,
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vwap, range, value, display)
   return item, text
 end
 
@@ -8622,7 +8636,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.vwap_diff_per.dissect = function(buffer
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.vwap_diff_per.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vwap_diff_per, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.vwap_diff_per, range, value, display)
   return item, text
 end
 
@@ -8644,7 +8658,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.w_avg_price_all_ask.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.w_avg_price_all_ask.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.w_avg_price_all_ask, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.w_avg_price_all_ask, range, value, display)
   return item, text
 end
 
@@ -8666,7 +8680,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.w_avg_price_all_bid.dissect = function(
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.w_avg_price_all_bid.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.w_avg_price_all_bid, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.w_avg_price_all_bid, range, value, display)
   return item, text
 end
 
@@ -8688,7 +8702,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.weight_percent.dissect = function(buffe
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.weight_percent.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weight_percent, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weight_percent, range, value, display)
   return item, text
 end
 
@@ -8710,7 +8724,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.weighted_free_float_mkt_value.dissect =
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.weighted_free_float_mkt_value.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weighted_free_float_mkt_value, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weighted_free_float_mkt_value, range, value, display)
   return item, text
 end
 
@@ -8732,7 +8746,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.weighting_factor.dissect = function(buf
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.weighting_factor.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weighting_factor, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.weighting_factor, range, value, display)
   return item, text
 end
 
@@ -8754,7 +8768,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.yield.dissect = function(buffer, offset
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.yield.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.yield, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.yield, range, value, display)
   return item, text
 end
 
@@ -8776,7 +8790,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.yield_vwap.dissect = function(buffer, o
     return
   end
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.yield_vwap.display(text)
-  local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.yield_vwap, range, value, display)
+  local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.yield_vwap, range, value, display)
   return item, text
 end
 
@@ -9232,7 +9246,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields = function(buffer, packet, p
       if lookup and item and text then
         local shown = bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_lookup(packet, lookup, text)
         if shown then
-          item:append_text(" ("..shown..")")
+          tree.append_text(item, " ("..shown..")")
         end
       end
       seen[code] = true
@@ -9265,7 +9279,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.allocation_price_message.mandatory = { 
 
 -- Dissect: Allocation Price Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.allocation_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.allocation_price_message, buffer(offset, size), "Ap")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.allocation_price_message, buffer(offset, size), "Ap")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.allocation_price_message)
   return offset + size
 end
@@ -9284,7 +9298,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_business_date_message.mandat
 
 -- Dissect: Basic Data Business Date Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_business_date_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_business_date_message, buffer(offset, size), "BDBu")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_business_date_message, buffer(offset, size), "BDBu")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_business_date_message)
   return offset + size
 end
@@ -9309,7 +9323,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_clearing_venue_message.manda
 
 -- Dissect: Basic Data Clearing Venue Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_clearing_venue_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_clearing_venue_message, buffer(offset, size), "BDCv")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_clearing_venue_message, buffer(offset, size), "BDCv")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_clearing_venue_message)
   return offset + size
 end
@@ -9331,7 +9345,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_combo_leg_message.mandatory 
 
 -- Dissect: Basic Data Combo Leg Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_combo_leg_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_combo_leg_message, buffer(offset, size), "BDCl")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_combo_leg_message, buffer(offset, size), "BDCl")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_combo_leg_message)
   return offset + size
 end
@@ -9356,7 +9370,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_deliverable_serie_message.ma
 
 -- Dissect: Basic Data Deliverable Serie Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_deliverable_serie_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_deliverable_serie_message, buffer(offset, size), "BDDs")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_deliverable_serie_message, buffer(offset, size), "BDDs")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_deliverable_serie_message)
   return offset + size
 end
@@ -9378,7 +9392,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_derivative_message.mandatory
 
 -- Dissect: Basic Data Derivative Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_derivative_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_derivative_message, buffer(offset, size), "BDDe")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_derivative_message, buffer(offset, size), "BDDe")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_derivative_message)
   return offset + size
 end
@@ -9400,7 +9414,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_exchange_message.mandatory =
 
 -- Dissect: Basic Data Exchange Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_exchange_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_exchange_message, buffer(offset, size), "BDx")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_exchange_message, buffer(offset, size), "BDx")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_exchange_message)
   return offset + size
 end
@@ -9422,7 +9436,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fixed_income_message.mandato
 
 -- Dissect: Basic Data Fixed Income Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fixed_income_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_fixed_income_message, buffer(offset, size), "BDFi")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_fixed_income_message, buffer(offset, size), "BDFi")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fixed_income_message)
   return offset + size
 end
@@ -9444,7 +9458,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fund_message.mandatory = {  
 
 -- Dissect: Basic Data Fund Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fund_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_fund_message, buffer(offset, size), "BDEt")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_fund_message, buffer(offset, size), "BDEt")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_fund_message)
   return offset + size
 end
@@ -9466,7 +9480,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_member_message.mandato
 
 -- Dissect: Basic Data Index Member Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_member_message, buffer(offset, size), "BDIm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_member_message, buffer(offset, size), "BDIm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_member_message)
   return offset + size
 end
@@ -9491,7 +9505,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_message.mandatory = { 
 
 -- Dissect: Basic Data Index Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_message, buffer(offset, size), "BDIn")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_message, buffer(offset, size), "BDIn")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_message)
   return offset + size
 end
@@ -9513,7 +9527,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_supplementary_message.
 
 -- Dissect: Basic Data Index Supplementary Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_supplementary_message, buffer(offset, size), "BDIp")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_index_supplementary_message, buffer(offset, size), "BDIp")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_index_supplementary_message)
   return offset + size
 end
@@ -9538,7 +9552,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_issuer_message.mandatory = {
 
 -- Dissect: Basic Data Issuer Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_issuer_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_issuer_message, buffer(offset, size), "BDIs")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_issuer_message, buffer(offset, size), "BDIs")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_issuer_message)
   return offset + size
 end
@@ -9560,7 +9574,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_member_message.mandator
 
 -- Dissect: Basic Data List Member Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_list_member_message, buffer(offset, size), "BDLm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_list_member_message, buffer(offset, size), "BDLm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_member_message)
   return offset + size
 end
@@ -9585,7 +9599,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_message.mandatory = {  
 
 -- Dissect: Basic Data List Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_list_message, buffer(offset, size), "BDLi")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_list_message, buffer(offset, size), "BDLi")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_list_message)
   return offset + size
 end
@@ -9610,7 +9624,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_market_message.mandatory = {
 
 -- Dissect: Basic Data Market Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_market_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_market_message, buffer(offset, size), "BDm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_market_message, buffer(offset, size), "BDm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_market_message)
   return offset + size
 end
@@ -9632,7 +9646,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_non_trading_days_message.man
 
 -- Dissect: Basic Data Non Trading Days Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_non_trading_days_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_non_trading_days_message, buffer(offset, size), "BDTd")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_non_trading_days_message, buffer(offset, size), "BDTd")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_non_trading_days_message)
   return offset + size
 end
@@ -9654,7 +9668,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_participant_message.mandator
 
 -- Dissect: Basic Data Participant Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_participant_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_participant_message, buffer(offset, size), "BDp")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_participant_message, buffer(offset, size), "BDp")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_participant_message)
   return offset + size
 end
@@ -9676,7 +9690,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_precious_metals_and_diamonds
 
 -- Dissect: Basic Data Precious Metals And Diamonds Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_precious_metals_and_diamonds_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_precious_metals_and_diamonds_message, buffer(offset, size), "BDPm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_precious_metals_and_diamonds_message, buffer(offset, size), "BDPm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_precious_metals_and_diamonds_message)
   return offset + size
 end
@@ -9698,7 +9712,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_right_message.mandatory = { 
 
 -- Dissect: Basic Data Right Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_right_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_right_message, buffer(offset, size), "BDRi")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_right_message, buffer(offset, size), "BDRi")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_right_message)
   return offset + size
 end
@@ -9720,7 +9734,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_member_message.mandat
 
 -- Dissect: Basic Data Sector Member Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_member_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_sector_member_message, buffer(offset, size), "BDSm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_sector_member_message, buffer(offset, size), "BDSm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_member_message)
   return offset + size
 end
@@ -9745,7 +9759,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_message.mandatory = {
 
 -- Dissect: Basic Data Sector Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_sector_message, buffer(offset, size), "BDs")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_sector_message, buffer(offset, size), "BDs")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_sector_message)
   return offset + size
 end
@@ -9767,7 +9781,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_share_message.mandatory = { 
 
 -- Dissect: Basic Data Share Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_share_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_share_message, buffer(offset, size), "BDSh")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_share_message, buffer(offset, size), "BDSh")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_share_message)
   return offset + size
 end
@@ -9789,7 +9803,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_source_message.mandatory = {
 
 -- Dissect: Basic Data Source Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_source_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_source_message, buffer(offset, size), "BDSr")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_source_message, buffer(offset, size), "BDSr")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_source_message)
   return offset + size
 end
@@ -9814,7 +9828,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_table_entry_message.mandator
 
 -- Dissect: Basic Data Table Entry Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_table_entry_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_table_entry_message, buffer(offset, size), "BDTe")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_table_entry_message, buffer(offset, size), "BDTe")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_table_entry_message)
   return offset + size
 end
@@ -9836,7 +9850,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_entry_message.mand
 
 -- Dissect: Basic Data Tick Size Entry Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_entry_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tick_size_entry_message, buffer(offset, size), "BDTz")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tick_size_entry_message, buffer(offset, size), "BDTz")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_entry_message)
   return offset + size
 end
@@ -9861,7 +9875,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_table_message.mand
 
 -- Dissect: Basic Data Tick Size Table Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_table_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tick_size_table_message, buffer(offset, size), "BDTs")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tick_size_table_message, buffer(offset, size), "BDTs")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tick_size_table_message)
   return offset + size
 end
@@ -9886,7 +9900,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_message.mandatory =
 
 -- Dissect: Basic Data Tradable Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tradable_message, buffer(offset, size), "BDt")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tradable_message, buffer(offset, size), "BDt")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_message)
   return offset + size
 end
@@ -9908,7 +9922,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_supplementary_messa
 
 -- Dissect: Basic Data Tradable Supplementary Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tradable_supplementary_message, buffer(offset, size), "BDTr")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_tradable_supplementary_message, buffer(offset, size), "BDTr")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_tradable_supplementary_message)
   return offset + size
 end
@@ -9930,7 +9944,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_trading_scheme_message.manda
 
 -- Dissect: Basic Data Trading Scheme Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_trading_scheme_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_trading_scheme_message, buffer(offset, size), "BDTm")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_trading_scheme_message, buffer(offset, size), "BDTm")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_trading_scheme_message)
   return offset + size
 end
@@ -9952,7 +9966,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_underlying_info_message.mand
 
 -- Dissect: Basic Data Underlying Info Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_underlying_info_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_underlying_info_message, buffer(offset, size), "BDUi")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.basic_data_underlying_info_message, buffer(offset, size), "BDUi")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.basic_data_underlying_info_message)
   return offset + size
 end
@@ -9974,7 +9988,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information1_message.mandatory = {
 
 -- Dissect: Call Information1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.call_information1_message, buffer(offset, size), "c")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.call_information1_message, buffer(offset, size), "c")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information1_message)
   return offset + size
 end
@@ -9996,7 +10010,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information2_message.mandatory = {
 
 -- Dissect: Call Information2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.call_information2_message, buffer(offset, size), "Cl")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.call_information2_message, buffer(offset, size), "Cl")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.call_information2_message)
   return offset + size
 end
@@ -10018,7 +10032,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.corporate_action_message.mandatory = { 
 
 -- Dissect: Corporate Action Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.corporate_action_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.corporate_action_message, buffer(offset, size), "TRh")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.corporate_action_message, buffer(offset, size), "TRh")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.corporate_action_message)
   return offset + size
 end
@@ -10040,7 +10054,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_basic_data_message.mandatory = {
 
 -- Dissect: End Of Basic Data Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_basic_data_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.end_of_basic_data_message, buffer(offset, size), "EOBd")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.end_of_basic_data_message, buffer(offset, size), "EOBd")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_basic_data_message)
   return offset + size
 end
@@ -10062,7 +10076,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_divisor_message.mandatory = {  }
 
 -- Dissect: Index Divisor Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.index_divisor_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_divisor_message, buffer(offset, size), "INd")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_divisor_message, buffer(offset, size), "INd")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.index_divisor_message)
   return offset + size
 end
@@ -10084,7 +10098,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_summary_message.mandatory = {  }
 
 -- Dissect: Index Summary Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.index_summary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_summary_message, buffer(offset, size), "Is")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_summary_message, buffer(offset, size), "Is")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.index_summary_message)
   return offset + size
 end
@@ -10106,7 +10120,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_update_message.mandatory = {  }
 
 -- Dissect: Index Update Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.index_update_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_update_message, buffer(offset, size), "i")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_update_message, buffer(offset, size), "i")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.index_update_message)
   return offset + size
 end
@@ -10128,7 +10142,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.index_weight_message.mandatory = {  }
 
 -- Dissect: Index Weight Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.index_weight_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_weight_message, buffer(offset, size), "Iw")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.index_weight_message, buffer(offset, size), "Iw")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.index_weight_message)
   return offset + size
 end
@@ -10150,7 +10164,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.margin_price_message.mandatory = {  }
 
 -- Dissect: Margin Price Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.margin_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.margin_price_message, buffer(offset, size), "Mp")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.margin_price_message, buffer(offset, size), "Mp")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.margin_price_message)
   return offset + size
 end
@@ -10172,7 +10186,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote1_message.mandatory =
 
 -- Dissect: Market Maker Quote1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker_quote1_message, buffer(offset, size), "q")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker_quote1_message, buffer(offset, size), "q")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote1_message)
   return offset + size
 end
@@ -10194,7 +10208,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote2_message.mandatory =
 
 -- Dissect: Market Maker Quote2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker_quote2_message, buffer(offset, size), "y")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.market_maker_quote2_message, buffer(offset, size), "y")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.market_maker_quote2_message)
   return offset + size
 end
@@ -10216,7 +10230,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.mbp_order_snapshot_message.mandatory = 
 
 -- Dissect: MBP Order Snapshot Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.mbp_order_snapshot_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.mbp_order_snapshot_message, buffer(offset, size), "k")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.mbp_order_snapshot_message, buffer(offset, size), "k")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.mbp_order_snapshot_message)
   return offset + size
 end
@@ -10238,7 +10252,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.news_message.mandatory = {  }
 
 -- Dissect: News Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.news_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_message, buffer(offset, size), "n")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.news_message, buffer(offset, size), "n")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.news_message)
   return offset + size
 end
@@ -10260,7 +10274,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.open_interest_message.mandatory = {  }
 
 -- Dissect: Open Interest Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.open_interest_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_interest_message, buffer(offset, size), "Oi")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.open_interest_message, buffer(offset, size), "Oi")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.open_interest_message)
   return offset + size
 end
@@ -10282,7 +10296,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.order_mbo_message.mandatory = {  }
 
 -- Dissect: Order MBO Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.order_mbo_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_mbo_message, buffer(offset, size), "MBo")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.order_mbo_message, buffer(offset, size), "MBo")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.order_mbo_message)
   return offset + size
 end
@@ -10304,7 +10318,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook1_message.mandatory = {  }
 
 -- Dissect: Orderbook1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook1_message, buffer(offset, size), "o")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook1_message, buffer(offset, size), "o")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook1_message)
   return offset + size
 end
@@ -10326,7 +10340,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook2_message.mandatory = {  }
 
 -- Dissect: Orderbook2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook2_message, buffer(offset, size), "p")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook2_message, buffer(offset, size), "p")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook2_message)
   return offset + size
 end
@@ -10348,7 +10362,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook3_message.mandatory = {  }
 
 -- Dissect: Orderbook3 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook3_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook3_message, buffer(offset, size), "z")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook3_message, buffer(offset, size), "z")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook3_message)
   return offset + size
 end
@@ -10370,7 +10384,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_reference_price_message.manda
 
 -- Dissect: Orderbook Reference Price Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_reference_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_reference_price_message, buffer(offset, size), "r")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_reference_price_message, buffer(offset, size), "r")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_reference_price_message)
   return offset + size
 end
@@ -10392,7 +10406,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_summary_message.mandatory = {
 
 -- Dissect: Orderbook Summary Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_summary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_summary_message, buffer(offset, size), "m")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.orderbook_summary_message, buffer(offset, size), "m")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.orderbook_summary_message)
   return offset + size
 end
@@ -10414,7 +10428,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.quote1_message.mandatory = {  }
 
 -- Dissect: Quote1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.quote1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.quote1_message, buffer(offset, size), "Qo")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.quote1_message, buffer(offset, size), "Qo")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.quote1_message)
   return offset + size
 end
@@ -10436,7 +10450,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.quote2_message.mandatory = {  }
 
 -- Dissect: Quote2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.quote2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.quote2_message, buffer(offset, size), "Qu")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.quote2_message, buffer(offset, size), "Qu")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.quote2_message)
   return offset + size
 end
@@ -10458,7 +10472,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_message.mandatory = { 
 
 -- Dissect: Settlement Price Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_message, buffer(offset, size), "Sp")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.settlement_price_message, buffer(offset, size), "Sp")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.settlement_price_message)
   return offset + size
 end
@@ -10480,7 +10494,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.state_change_message.mandatory = {  }
 
 -- Dissect: State Change Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.state_change_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_change_message, buffer(offset, size), "s")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.state_change_message, buffer(offset, size), "s")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.state_change_message)
   return offset + size
 end
@@ -10502,7 +10516,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.supplementary_message.mandatory = {  }
 
 -- Dissect: Supplementary Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.supplementary_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.supplementary_message, buffer(offset, size), "FIs")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.supplementary_message, buffer(offset, size), "FIs")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.supplementary_message)
   return offset + size
 end
@@ -10524,7 +10538,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_info_message.mandatory = {  }
 
 -- Dissect: Tradable Info Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_info_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tradable_info_message, buffer(offset, size), "Ti")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tradable_info_message, buffer(offset, size), "Ti")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_info_message)
   return offset + size
 end
@@ -10546,7 +10560,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_status_message.mandatory = {  
 
 -- Dissect: Tradable Status Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_status_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tradable_status_message, buffer(offset, size), "Ds")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.tradable_status_message, buffer(offset, size), "Ds")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.tradable_status_message)
   return offset + size
 end
@@ -10568,7 +10582,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade1_message.mandatory = {  }
 
 -- Dissect: Trade1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.trade1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade1_message, buffer(offset, size), "t")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade1_message, buffer(offset, size), "t")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.trade1_message)
   return offset + size
 end
@@ -10590,7 +10604,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade2_message.mandatory = {  }
 
 -- Dissect: Trade2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.trade2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade2_message, buffer(offset, size), "d")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade2_message, buffer(offset, size), "d")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.trade2_message)
   return offset + size
 end
@@ -10612,7 +10626,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics1_message.mandatory = {
 
 -- Dissect: Trade Statistics1 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics1_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics1_message, buffer(offset, size), "u")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics1_message, buffer(offset, size), "u")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics1_message)
   return offset + size
 end
@@ -10634,7 +10648,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics2_message.mandatory = {
 
 -- Dissect: Trade Statistics2 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics2_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics2_message, buffer(offset, size), "v")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics2_message, buffer(offset, size), "v")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics2_message)
   return offset + size
 end
@@ -10656,7 +10670,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics3_message.mandatory = {
 
 -- Dissect: Trade Statistics3 Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics3_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics3_message, buffer(offset, size), "w")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.trade_statistics3_message, buffer(offset, size), "w")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.trade_statistics3_message)
   return offset + size
 end
@@ -10678,7 +10692,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_list_update_message.mandatory 
 
 -- Dissect: Turnover List Update Message
 bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_list_update_message.dissect = function(buffer, offset, size, packet, parent, tokens)
-  parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_list_update_message, buffer(offset, size), "l")
+  parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.turnover_list_update_message, buffer(offset, size), "l")
   bist_borsaistanbul_marketinfo_tip_v2_2_8.tip_fields(buffer, packet, parent, tokens, bist_borsaistanbul_marketinfo_tip_v2_2_8.turnover_list_update_message)
   return offset + size
 end
@@ -10756,7 +10770,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.messages = {
 -- Bist BorsaIstanbul MarketInfo Tip 2.2.8 Fields
 -----------------------------------------------------------------------
 
--- Accepted Sequence Number
+-- ***********************************************************************
+-- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
+-- Left padded with spaces.
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_sequence_number = {}
 
 -- Size: Accepted Sequence Number
@@ -10776,25 +10793,27 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_sequence_number.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Accepted Session
+-- ***********************************************************************
+-- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_session = {}
 
 -- Size: Accepted Session
@@ -10812,12 +10831,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_session.dissect = function(buf
   local value = trim_left_spaces(range:string())
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_session, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_session, range, value, display)
 
   return offset + length, value
 end
 
--- Client Packet Type
+-- ***********************************************************************
+-- Client Packet Type: Code identifying this packet type sent by the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type = {}
 
 -- Size: Client Packet Type
@@ -10846,12 +10867,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.dissect = function(b
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_packet_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Debug Text
+-- ***********************************************************************
+-- Debug Text: Free form human readable text
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_text = {}
 
 -- Display: Debug Text
@@ -10865,12 +10888,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_text.dissect = function(buffer, o
   local value = range:string()
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_text.display(value, packet, parent, size)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.debug_text, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.debug_text, range, value, display)
 
   return offset + size, value
 end
 
--- Packet Length
+-- ***********************************************************************
+-- Packet Length: Length of data message not including this field
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length = {}
 
 -- Size: Packet Length
@@ -10891,12 +10916,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.dissect = function(buffer
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.packet_length, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.packet_length, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Login password
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.password = {}
 
 -- Size: Password
@@ -10914,12 +10941,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.password.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.password, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Reject Reason Code
+-- ***********************************************************************
+-- Reject Reason Code: Login Reject Codes
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code = {}
 
 -- Size: Reject Reason Code
@@ -10945,12 +10974,15 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.dissect = function(b
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.reject_reason_code, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.reject_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Sequence Number
+-- ***********************************************************************
+-- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
+-- receive upon connection, or 0 to start receiving the most recently generated message.
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_sequence_number = {}
 
 -- Size: Requested Sequence Number
@@ -10970,25 +11002,28 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_sequence_number.dissect = fun
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Requested Session
+-- ***********************************************************************
+-- Requested Session: Specifies the session the client would like to log into, or all blanks to log
+-- into the currently active session.
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_session = {}
 
 -- Size: Requested Session
@@ -11006,12 +11041,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_session.dissect = function(bu
   local value = trim_left_spaces(range:string())
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_session, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
 
--- Sequenced Message
+-- ***********************************************************************
+-- Sequenced Message: Raw sequenced message bytes
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message = {}
 
 -- Display: Sequenced Message
@@ -11025,12 +11062,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message.dissect = function(bu
   local value = range:bytes():tohex(false, " ")
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sequenced Message Type
+-- ***********************************************************************
+-- Sequenced Message Type: Value identifying sequenced message type
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
@@ -11051,12 +11090,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.dissect = functi
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_message_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Server Packet Type
+-- ***********************************************************************
+-- Server Packet Type: Code identifying this packet type sent by the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type = {}
 
 -- Size: Server Packet Type
@@ -11086,12 +11127,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.dissect = function(b
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_packet_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_packet_type, range, value, display)
 
   return offset + length, value
 end
 
--- Unsequenced Message
+-- ***********************************************************************
+-- Unsequenced Message: Raw unsequenced message bytes
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message = {}
 
 -- Display: Unsequenced Message
@@ -11105,12 +11148,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message.dissect = function(
   local value = range:bytes():tohex(false, " ")
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message.display(value, packet, parent, size)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_message, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_message, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Unsequenced Message Type
+-- ***********************************************************************
+-- Unsequenced Message Type: Value identifying unsequenced message type
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
@@ -11131,12 +11176,14 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.dissect = func
   local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_message_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Session username
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.username = {}
 
 -- Size: Username
@@ -11154,7 +11201,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.username.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.username, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -11164,7 +11211,10 @@ end
 -- Dissect Bist BorsaIstanbul MarketInfo Tip 2.2.8
 -----------------------------------------------------------------------
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
+-- payload
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_session = {}
 
 -- Display: End Of Session
@@ -11181,7 +11231,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_session.dissect = function(buffe
   return offset
 end
 
--- Server Heartbeat
+-- ***********************************************************************
+-- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_heartbeat = {}
 
 -- Display: Server Heartbeat
@@ -11222,7 +11275,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_data_packet.dissect = functio
   local type = buffer(tokens[1].offset, tokens[1].length):string()
   local message = bist_borsaistanbul_marketinfo_tip_v2_2_8.messages[type]
   if message == nil then
-    local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_data_packet, buffer(offset, size))
+    local item = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_data_packet, buffer(offset, size))
     item:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.unknown_message, "Unknown tip message type: "..type)
   else
     message.dissect(buffer, offset, size, packet, parent, tokens)
@@ -11232,7 +11285,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_data_packet.dissect = functio
   return offset + size, type
 end
 
--- Login Rejected Packet
+-- ***********************************************************************
+-- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
+-- Request Packet from the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet = {}
 
 -- Size: Login Rejected Packet
@@ -11258,12 +11314,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_rejected_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_rejected_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11272,7 +11328,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet.dissect = functio
   end
 end
 
--- Login Accepted Packet
+-- ***********************************************************************
+-- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
+-- receiving a valid Login Request from the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet = {}
 
 -- Size: Login Accepted Packet
@@ -11309,12 +11368,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_accepted_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_accepted_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11323,7 +11382,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet.dissect = functio
   end
 end
 
--- Debug Packet
+-- ***********************************************************************
+-- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
+-- problems
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet = {}
 
 -- Calculate size of: Debug Packet
@@ -11362,12 +11424,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.debug_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.debug_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11376,7 +11438,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet.dissect = function(buffer,
   end
 end
 
--- Server Payload
+-- ***********************************************************************
+-- Server Payload: Branch
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_payload = {}
 
 -- Dispatch: Server Payload
@@ -11399,7 +11463,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_payload.dissect = function(buffe
   return offset
 end
 
--- Server Packet Header
+-- ***********************************************************************
+-- Server Packet Header: Packet header of a packet sent by the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header = {}
 
 -- Size: Server Packet Header
@@ -11429,12 +11495,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_packet_header, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11443,7 +11509,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header.dissect = function
   end
 end
 
--- Server Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet = {}
 
 -- Display: Server Soup Bin Tcp Packet
@@ -11476,16 +11544,16 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_server_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_server_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11522,7 +11590,9 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Server Packet
+-- ***********************************************************************
+-- Server Packet: SoupBinTCP Packet sent by the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet = {}
 
 -- Verify required size of Tcp packet
@@ -11574,7 +11644,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet.dissect = function(buffer
   return index
 end
 
--- Logout Request
+-- ***********************************************************************
+-- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
+-- messages then closes. Carries no payload
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.logout_request = {}
 
 -- Display: Logout Request
@@ -11591,7 +11664,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.logout_request.dissect = function(buffe
   return offset
 end
 
--- Client Heartbeat
+-- ***********************************************************************
+-- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
+-- carries no payload
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_heartbeat = {}
 
 -- Display: Client Heartbeat
@@ -11608,7 +11684,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_heartbeat.dissect = function(buf
   return offset
 end
 
--- Unsequenced Data Packet
+-- ***********************************************************************
+-- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
+-- messages that are transferred from the client to the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet = {}
 
 -- Read runtime size of: Unsequenced Data Packet
@@ -11652,11 +11731,11 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet.dissect = funct
 
   -- Optionally add group/struct element to protocol tree
   if show.session_messages then
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_data_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_data_packet, buffer(offset, 0))
     local current = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet.fields(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
-    parent:set_len(size_of_unsequenced_data_packet)
+    tree.set_len(parent, size_of_unsequenced_data_packet)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11667,7 +11746,10 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet.dissect = funct
   end
 end
 
--- Login Request Packet
+-- ***********************************************************************
+-- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
+-- establishing a new TCP/IP socket connection to the server
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet = {}
 
 -- Size: Login Request Packet
@@ -11705,12 +11787,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet.dissect = function(buffer, offset, packet, parent)
   if show.session_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_request_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.login_request_packet, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11719,7 +11801,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet.dissect = function
   end
 end
 
--- Client Payload
+-- ***********************************************************************
+-- Client Payload: Branch
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_payload = {}
 
 -- Dispatch: Client Payload
@@ -11741,7 +11825,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_payload.dissect = function(buffe
   return offset
 end
 
--- Client Packet Header
+-- ***********************************************************************
+-- Client Packet Header: Packet header of a packet sent by the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header = {}
 
 -- Size: Client Packet Header
@@ -11771,12 +11857,12 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_packet_header, buffer(offset, 0))
     local index = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11785,7 +11871,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header.dissect = function
   end
 end
 
--- Client Soup Bin Tcp Packet
+-- ***********************************************************************
+-- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet = {}
 
 -- Display: Client Soup Bin Tcp Packet
@@ -11818,16 +11906,16 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.dissect = fu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
-    parent:set_len(size_of_client_soup_bin_tcp_packet)
+    tree.set_len(parent, size_of_client_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11864,7 +11952,9 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- Client Packet
+-- ***********************************************************************
+-- Client Packet: SoupBinTCP Packet sent by the client
+
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet = {}
 
 -- Verify required size of Tcp packet
@@ -12012,12 +12102,12 @@ function omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.dissector(buffer, packet, 
 
   if role == "initiator" then
     -- Dissect protocol
-    local protocol = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8, buffer(), omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.description, "("..buffer:len().." Bytes)")
+    local protocol = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8, buffer(), omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.description, "("..buffer:len().." Bytes)")
     return bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet.dissect(buffer, packet, protocol)
   end
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8, buffer(), omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8, buffer(), omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.description, "("..buffer:len().." Bytes)")
   return bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet.dissect(buffer, packet, protocol)
 end
 

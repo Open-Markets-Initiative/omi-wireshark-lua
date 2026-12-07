@@ -124,6 +124,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -162,7 +176,9 @@ end
 -- Finra FinraOtc Bbds Dfi 2018.1A Fields
 -----------------------------------------------------------------------
 
--- Action
+-- ***********************************************************************
+-- Action: Indicates the current trading status for the stated issue
+
 finra_finraotc_bbds_dfi_v2018_1a.action = {}
 
 -- Size: Action
@@ -189,12 +205,14 @@ finra_finraotc_bbds_dfi_v2018_1a.action.dissect = function(buffer, offset, packe
   local value = finra_finraotc_bbds_dfi_v2018_1a.action.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.action, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.action, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Administrative Message Type
+
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type = {}
 
 -- Size: Administrative Message Type
@@ -220,12 +238,15 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.dissect = function(
   local value = finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.administrative_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.administrative_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price
+-- ***********************************************************************
+-- Ask Price: The Ask price is the price at which the quoting participant is willing to sell (offer)
+-- the security for at any given time
+
 finra_finraotc_bbds_dfi_v2018_1a.ask_price = {}
 
 -- Size: Ask Price
@@ -245,25 +266,28 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Price Denominator
+-- ***********************************************************************
+-- Ask Price Denominator: The Ask Price Denominator denotes the whole dollar and decimal digit
+-- composition of the Ask Price field
+
 finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator = {}
 
 -- Size: Ask Price Denominator
@@ -284,12 +308,15 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.dissect = function(buffer
   local value = finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Size
+-- ***********************************************************************
+-- Ask Size: The Ask Size represents the amount of shares available at the quoting participant’s Ask
+-- Price in the given security
+
 finra_finraotc_bbds_dfi_v2018_1a.ask_size = {}
 
 -- Size: Ask Size
@@ -309,25 +336,28 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_size.dissect = function(buffer, offset, pac
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: The Bid Price is the price at which the OTCBB quoting participant is willing to buy
+-- the security for at a given time
+
 finra_finraotc_bbds_dfi_v2018_1a.bid_price = {}
 
 -- Size: Bid Price
@@ -347,25 +377,28 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price.dissect = function(buffer, offset, pa
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Denominator
+-- ***********************************************************************
+-- Bid Price Denominator: The Bid Price Denominator field denotes the whole dollar and decimal digit
+-- composition of the Bid Price field
+
 finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator = {}
 
 -- Size: Bid Price Denominator
@@ -386,12 +419,15 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.dissect = function(buffer
   local value = finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: The Bid Size represents the amount of shares available at the quoting participant’s Bid
+-- Price in the given security
+
 finra_finraotc_bbds_dfi_v2018_1a.bid_size = {}
 
 -- Size: Bid Size
@@ -411,25 +447,27 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_size.dissect = function(buffer, offset, pac
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Block Soh
+-- ***********************************************************************
+-- Block Soh: start of messages
+
 finra_finraotc_bbds_dfi_v2018_1a.block_soh = {}
 
 -- Size: Block Soh
@@ -454,12 +492,14 @@ finra_finraotc_bbds_dfi_v2018_1a.block_soh.dissect = function(buffer, offset, pa
   local value = finra_finraotc_bbds_dfi_v2018_1a.block_soh.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.block_soh.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.block_soh, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.block_soh, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Control Message Type
+
 finra_finraotc_bbds_dfi_v2018_1a.control_message_type = {}
 
 -- Size: Control Message Type
@@ -492,12 +532,14 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message_type.dissect = function(buffer,
   local value = finra_finraotc_bbds_dfi_v2018_1a.control_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.control_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.control_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.control_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Currency
+-- ***********************************************************************
+-- Currency: This field indicates the currency in which the trade transaction was reported
+
 finra_finraotc_bbds_dfi_v2018_1a.currency = {}
 
 -- Size: Currency
@@ -515,12 +557,14 @@ finra_finraotc_bbds_dfi_v2018_1a.currency.dissect = function(buffer, offset, pac
   local value = trim_right_spaces(range:string())
   local display = finra_finraotc_bbds_dfi_v2018_1a.currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.currency, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.currency, range, value, display)
 
   return offset + length, value
 end
 
--- Day
+-- ***********************************************************************
+-- Day: The day of the month the transaction occurred
+
 finra_finraotc_bbds_dfi_v2018_1a.day = {}
 
 -- Size: Day
@@ -575,12 +619,14 @@ finra_finraotc_bbds_dfi_v2018_1a.day.dissect = function(buffer, offset, packet, 
   local value = finra_finraotc_bbds_dfi_v2018_1a.day.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.day, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.day, range, value, display)
 
   return offset + length, value
 end
 
--- Hour
+-- ***********************************************************************
+-- Hour: The hour of the day the transaction occurred in military time
+
 finra_finraotc_bbds_dfi_v2018_1a.hour = {}
 
 -- Size: Hour
@@ -628,12 +674,15 @@ finra_finraotc_bbds_dfi_v2018_1a.hour.dissect = function(buffer, offset, packet,
   local value = finra_finraotc_bbds_dfi_v2018_1a.hour.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.hour.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.hour, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.hour, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Appendage Indicator
+-- ***********************************************************************
+-- Inside Appendage Indicator: The Inside Appendage Indicator field indicates how the Inside quote
+-- for the OTCBB issue is impacted by the current Market Participant update
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator = {}
 
 -- Size: Inside Appendage Indicator
@@ -659,25 +708,28 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Appendage Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Ask Price
+-- ***********************************************************************
+-- Inside Ask Price: The Inside Ask Price indicates the best ask price available in the OTCBB system
+-- for the issue
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price = {}
 
 -- Size: Inside Ask Price
@@ -697,25 +749,28 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Ask Price Denominator
+-- ***********************************************************************
+-- Inside Ask Price Denominator: The Inside Ask Price Denominator field denotes the whole dollar and
+-- decimal digit composition of the Inside Ask Price field
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator = {}
 
 -- Size: Inside Ask Price Denominator
@@ -736,12 +791,15 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.dissect = function
   local value = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Ask Size
+-- ***********************************************************************
+-- Inside Ask Size: This Inside Ask Size field indicates the largest size (in round lots) quoted by
+-- an OTCBB market participant at the Inside Price in the issue.
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size = {}
 
 -- Size: Inside Ask Size
@@ -761,25 +819,28 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Bid Price
+-- ***********************************************************************
+-- Inside Bid Price: The Inside Bid Price indicates the best (highest) bid price available in the
+-- OTCBB system for the issue
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price = {}
 
 -- Size: Inside Bid Price
@@ -799,25 +860,28 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.dissect = function(buffer, off
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Bid Price Denominator
+-- ***********************************************************************
+-- Inside Bid Price Denominator: The Inside Bid Price Denominator field denotes the whole dollar and
+-- decimal digit composition of the Inside Bid Price field
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator = {}
 
 -- Size: Inside Bid Price Denominator
@@ -838,12 +902,15 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.dissect = function
   local value = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price_denominator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price_denominator, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Bid Size
+-- ***********************************************************************
+-- Inside Bid Size: This Inside Bid Size field indicates the largest size (in round lots) quoted by
+-- an OTCBB market participant at the Inside Price in the issue.
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size = {}
 
 -- Size: Inside Bid Size
@@ -863,25 +930,28 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.dissect = function(buffer, offs
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Inside Quote Condition
+-- ***********************************************************************
+-- Inside Quote Condition: This Function field denotes if the original trade report is being
+-- cancelled or was reported in error
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition = {}
 
 -- Size: Inside Quote Condition
@@ -907,12 +977,15 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.dissect = function(buffe
   local value = finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_quote_condition, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Originator Id
+-- ***********************************************************************
+-- Market Center Originator Id: This field indicates the market center or system that originated the
+-- message that follows
+
 finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id = {}
 
 -- Size: Market Center Originator Id
@@ -939,12 +1012,16 @@ finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.dissect = function(
   local value = finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_center_originator_id, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_center_originator_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Identifier
+-- ***********************************************************************
+-- Market Participant Identifier: The Market Participant Identifier (MPID) field indicates the
+-- identifier assigned by FINRA to the OTCBB Market Participant that is responsible for generating a
+-- quotation message
+
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier = {}
 
 -- Size: Market Participant Identifier
@@ -965,12 +1042,16 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.dissect = functio
   local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_identifier, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Location Id
+-- ***********************************************************************
+-- Market Participant Location Id: The Market Participant Location ID field identifies the branch or
+-- trading desk at Market Maker firm or ECN responsible for entering and maintaining quote in the
+-- give OTCBB issue
+
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id = {}
 
 -- Size: Market Participant Location Id
@@ -991,12 +1072,15 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.dissect = functi
   local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_location_id, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_location_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Quote Condition
+-- ***********************************************************************
+-- Market Participant Quote Condition: The Market Participant Quote Condition field indicates the
+-- current quotation state for a Market Participant in a given OTCBB issue
+
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition = {}
 
 -- Size: Market Participant Quote Condition
@@ -1025,12 +1109,15 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.dissect = fu
   local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_quote_condition, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_quote_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Market Participant Status
+-- ***********************************************************************
+-- Market Participant Status: This alphanumeric field indicates the current status for the Market
+-- Participant position for the issue
+
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_status = {}
 
 -- Size: Market Participant Status
@@ -1059,12 +1146,14 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.dissect = function(bu
   local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_status, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_status, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Category
+
 finra_finraotc_bbds_dfi_v2018_1a.message_category = {}
 
 -- Size: Message Category
@@ -1091,12 +1180,14 @@ finra_finraotc_bbds_dfi_v2018_1a.message_category.dissect = function(buffer, off
   local value = finra_finraotc_bbds_dfi_v2018_1a.message_category.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_category, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Message Separator
+
 finra_finraotc_bbds_dfi_v2018_1a.message_separator = {}
 
 -- Size: Message Separator
@@ -1122,12 +1213,15 @@ finra_finraotc_bbds_dfi_v2018_1a.message_separator.dissect = function(buffer, of
   local value = finra_finraotc_bbds_dfi_v2018_1a.message_separator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.message_separator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_separator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_separator, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Message Sequence Number, at the beginning of each operational cycle,
+-- this number will be set to 00000000 of each data channel
+
 finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -1147,25 +1241,27 @@ finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.dissect = function(buff
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Minute
+-- ***********************************************************************
+-- Minute: The minute of the hour the transaction occurred.
+
 finra_finraotc_bbds_dfi_v2018_1a.minute = {}
 
 -- Size: Minute
@@ -1249,12 +1345,14 @@ finra_finraotc_bbds_dfi_v2018_1a.minute.dissect = function(buffer, offset, packe
   local value = finra_finraotc_bbds_dfi_v2018_1a.minute.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.minute.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.minute, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.minute, range, value, display)
 
   return offset + length, value
 end
 
--- Month
+-- ***********************************************************************
+-- Month: The month the transaction occurred
+
 finra_finraotc_bbds_dfi_v2018_1a.month = {}
 
 -- Size: Month
@@ -1290,12 +1388,15 @@ finra_finraotc_bbds_dfi_v2018_1a.month.dissect = function(buffer, offset, packet
   local value = finra_finraotc_bbds_dfi_v2018_1a.month.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.month, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.month, range, value, display)
 
   return offset + length, value
 end
 
--- Otcbb Symbol
+-- ***********************************************************************
+-- Otcbb Symbol: This alphanumeric field indicates the issue symbol for the OTCBB security being
+-- quoted
+
 finra_finraotc_bbds_dfi_v2018_1a.otcbb_symbol = {}
 
 -- Size: Otcbb Symbol
@@ -1313,12 +1414,15 @@ finra_finraotc_bbds_dfi_v2018_1a.otcbb_symbol.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = finra_finraotc_bbds_dfi_v2018_1a.otcbb_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.otcbb_symbol, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.otcbb_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Otcbb Type
+-- ***********************************************************************
+-- Otcbb Type: This alphanumeric field indicates if the OTCBB issue being quoted is eligible for
+-- real-time or indicative updates
+
 finra_finraotc_bbds_dfi_v2018_1a.otcbb_type = {}
 
 -- Size: Otcbb Type
@@ -1339,12 +1443,14 @@ finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.dissect = function(buffer, offset, p
   local value = finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.otcbb_type, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.otcbb_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Quotation Message Type
+
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type = {}
 
 -- Size: Quotation Message Type
@@ -1369,12 +1475,14 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.dissect = function(buffe
   local value = finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.quotation_message_type, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.quotation_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reason Code
+-- ***********************************************************************
+-- Reason Code: The Reason Code indicates the reason for the current trading action status.
+
 finra_finraotc_bbds_dfi_v2018_1a.reason_code = {}
 
 -- Size: Reason Code
@@ -1438,12 +1546,14 @@ finra_finraotc_bbds_dfi_v2018_1a.reason_code.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = finra_finraotc_bbds_dfi_v2018_1a.reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.reason_code, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: This field will be space filled
+
 finra_finraotc_bbds_dfi_v2018_1a.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1464,12 +1574,15 @@ finra_finraotc_bbds_dfi_v2018_1a.reserved_1.dissect = function(buffer, offset, p
   local value = finra_finraotc_bbds_dfi_v2018_1a.reserved_1.parse(range):tohex(false, " ")
   local display = finra_finraotc_bbds_dfi_v2018_1a.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Retransmission Requester
+-- ***********************************************************************
+-- Retransmission Requester: This field indicates if the message is an original transmission or
+-- retransmission
+
 finra_finraotc_bbds_dfi_v2018_1a.retransmission_requester = {}
 
 -- Size: Retransmission Requester
@@ -1487,12 +1600,14 @@ finra_finraotc_bbds_dfi_v2018_1a.retransmission_requester.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = finra_finraotc_bbds_dfi_v2018_1a.retransmission_requester.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.retransmission_requester, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.retransmission_requester, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: The second of the minute the transaction occurred
+
 finra_finraotc_bbds_dfi_v2018_1a.second = {}
 
 -- Size: Second
@@ -1576,12 +1691,14 @@ finra_finraotc_bbds_dfi_v2018_1a.second.dissect = function(buffer, offset, packe
   local value = finra_finraotc_bbds_dfi_v2018_1a.second.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.second.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.second, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.second, range, value, display)
 
   return offset + length, value
 end
 
--- Session Identifier
+-- ***********************************************************************
+-- Session Identifier: This field indicates the market session of the message
+
 finra_finraotc_bbds_dfi_v2018_1a.session_identifier = {}
 
 -- Size: Session Identifier
@@ -1607,12 +1724,15 @@ finra_finraotc_bbds_dfi_v2018_1a.session_identifier.dissect = function(buffer, o
   local value = finra_finraotc_bbds_dfi_v2018_1a.session_identifier.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.session_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.session_identifier, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.session_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Stock Symbol
+-- ***********************************************************************
+-- Stock Symbol: This alphanumeric field indicates the issue symbol for the OTCBB security that is
+-- impacted by the FINRA Trading Action
+
 finra_finraotc_bbds_dfi_v2018_1a.stock_symbol = {}
 
 -- Size: Stock Symbol
@@ -1630,12 +1750,15 @@ finra_finraotc_bbds_dfi_v2018_1a.stock_symbol.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = finra_finraotc_bbds_dfi_v2018_1a.stock_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.stock_symbol, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.stock_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Text
+-- ***********************************************************************
+-- Text: Free-form text is used to notify data feed subscribers of corporate actions or special
+-- trading situations
+
 finra_finraotc_bbds_dfi_v2018_1a.text = {}
 
 -- Size: Text
@@ -1670,12 +1793,15 @@ finra_finraotc_bbds_dfi_v2018_1a.text.dissect = function(buffer, offset, packet,
   local value = range:string()
   local display = finra_finraotc_bbds_dfi_v2018_1a.text.display(value, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.text, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.text, range, value, display)
 
   return offset + length, value
 end
 
--- Unsolicited Indicator
+-- ***********************************************************************
+-- Unsolicited Indicator: The Unsolicited Indicator field indicates if the Market Participant is
+-- entering an unsolicited quote in a given security
+
 finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator = {}
 
 -- Size: Unsolicited Indicator
@@ -1709,12 +1835,15 @@ finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.dissect = function(buffer
   local value = finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.unsolicited_indicator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.unsolicited_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Wanted Indicator
+-- ***********************************************************************
+-- Wanted Indicator: The Offer Wanted/Bid Wanted Indicator field indicates a special, unpriced OTCBB
+-- quotation from a market participant
+
 finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator = {}
 
 -- Size: Wanted Indicator
@@ -1742,12 +1871,14 @@ finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.dissect = function(buffer, off
   local value = finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.wanted_indicator, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.wanted_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Year
+-- ***********************************************************************
+-- Year: The year the transaction occurred
+
 finra_finraotc_bbds_dfi_v2018_1a.year = {}
 
 -- Size: Year
@@ -1767,20 +1898,20 @@ finra_finraotc_bbds_dfi_v2018_1a.year.dissect = function(buffer, offset, packet,
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: No Value")
+    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: Not Applicable")
+    local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: Not Applicable")
     item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = finra_finraotc_bbds_dfi_v2018_1a.year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, display)
+  tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, display)
 
   return offset + length, value
 end
@@ -1790,7 +1921,9 @@ end
 -- Dissect Finra FinraOtc Bbds Dfi 2018.1A
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Datetime
+
 finra_finraotc_bbds_dfi_v2018_1a.datetime = {}
 
 -- Size: Datetime
@@ -1848,12 +1981,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.datetime, buffer(offset, 0))
     local index, value = finra_finraotc_bbds_dfi_v2018_1a.datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.datetime.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1862,7 +1995,9 @@ finra_finraotc_bbds_dfi_v2018_1a.datetime.dissect = function(buffer, offset, pac
   end
 end
 
+-- ***********************************************************************
 -- Message Header
+
 finra_finraotc_bbds_dfi_v2018_1a.message_header = {}
 
 -- Size: Message Header
@@ -1912,12 +2047,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.message_header.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_header, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1926,7 +2061,10 @@ finra_finraotc_bbds_dfi_v2018_1a.message_header.dissect = function(buffer, offse
   end
 end
 
--- End Of Trade Reporting Message
+-- ***********************************************************************
+-- End Of Trade Reporting Message: The End of Trade Reporting Control Message signals that the ORF
+-- system is closed for market participant trade transactions
+
 finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message = {}
 
 -- Size: End Of Trade Reporting Message
@@ -1952,12 +2090,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_trade_reporting_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_trade_reporting_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1966,7 +2104,11 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message.dissect = functi
   end
 end
 
--- Sequence Number Reset Message
+-- ***********************************************************************
+-- Sequence Number Reset Message: The Sequence Number Reset Message forces the resetting of the
+-- Sequence Number. The Sequence Number will either be reset to zero or to a number greater than the
+-- last number previously transmitted
+
 finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message = {}
 
 -- Size: Sequence Number Reset Message
@@ -1992,12 +2134,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.sequence_number_reset_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.sequence_number_reset_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2006,7 +2148,11 @@ finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message.dissect = functio
   end
 end
 
--- Line Integrity Message
+-- ***********************************************************************
+-- Line Integrity Message: The Line Integrity Control Message will be transmitted at approximately
+-- one-minute intervals to verify the operational integrity of the TDDS message transmission, and
+-- will be intermixed with other messages
+
 finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message = {}
 
 -- Size: Line Integrity Message
@@ -2032,12 +2178,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.line_integrity_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.line_integrity_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2046,7 +2192,10 @@ finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message.dissect = function(buffe
   end
 end
 
--- End Of Transmissions Message
+-- ***********************************************************************
+-- End Of Transmissions Message: The End of Transmissions Message signals that there will be no
+-- further transmissions of data sent through the TDDS line.
+
 finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message = {}
 
 -- Size: End Of Transmissions Message
@@ -2072,12 +2221,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_transmissions_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_transmissions_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2086,7 +2235,11 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message.dissect = function
   end
 end
 
--- End Of Retransmission Requests Message
+-- ***********************************************************************
+-- End Of Retransmission Requests Message: This message signals that no further retransmission
+-- requests will be honored. The End of Retransmission Requests message will be sent three times, at
+-- one-minute intervals
+
 finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message = {}
 
 -- Size: End Of Retransmission Requests Message
@@ -2112,12 +2265,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_retransmission_requests_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_retransmission_requests_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2126,7 +2279,10 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message.dissect 
   end
 end
 
--- Market Session Close Message
+-- ***********************************************************************
+-- Market Session Close Message: The Session Close Control Message signals the closing of FINRA’s
+-- market systems for the session indicated in the Message Header
+
 finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message = {}
 
 -- Size: Market Session Close Message
@@ -2152,12 +2308,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_session_close_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_session_close_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2166,7 +2322,10 @@ finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message.dissect = function
   end
 end
 
--- Market Session Open Message
+-- ***********************************************************************
+-- Market Session Open Message: The Market Session Open Control Message signifies the opening of
+-- FINRA’s market systems for the session indicated in the Message Header
+
 finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message = {}
 
 -- Size: Market Session Open Message
@@ -2192,12 +2351,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_session_open_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_session_open_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2206,7 +2365,10 @@ finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message.dissect = function(
   end
 end
 
--- End Of Day Message
+-- ***********************************************************************
+-- End Of Day Message: The End of Day control message signals the end of active message
+-- dissemination for the TDDS operational cycle
+
 finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message = {}
 
 -- Size: End Of Day Message
@@ -2232,12 +2394,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.end_of_day_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2246,7 +2408,10 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message.dissect = function(buffer, o
   end
 end
 
--- Start Of Day Message
+-- ***********************************************************************
+-- Start Of Day Message: The Start of Day control message signifies the beginning of each
+-- operational cycle for TDDS processing
+
 finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message = {}
 
 -- Size: Start Of Day Message
@@ -2272,12 +2437,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.start_of_day_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.start_of_day_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2286,7 +2451,9 @@ finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message.dissect = function(buffer,
   end
 end
 
--- Control Message Payload
+-- ***********************************************************************
+-- Control Message Payload: Branch
+
 finra_finraotc_bbds_dfi_v2018_1a.control_message_payload = {}
 
 -- Dispatch: Control Message Payload
@@ -2312,7 +2479,9 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message_payload.dissect = function(buff
   return offset
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: Control Messages Header
+
 finra_finraotc_bbds_dfi_v2018_1a.control_message = {}
 
 -- Calculate size of: Control Message
@@ -2351,12 +2520,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.control_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.control_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2365,7 +2534,9 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Action Datetime
+
 finra_finraotc_bbds_dfi_v2018_1a.action_datetime = {}
 
 -- Size: Action Datetime
@@ -2426,12 +2597,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.action_datetime.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.action_datetime, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.action_datetime, buffer(offset, 0))
     local index, value = finra_finraotc_bbds_dfi_v2018_1a.action_datetime.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.action_datetime.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2440,7 +2611,11 @@ finra_finraotc_bbds_dfi_v2018_1a.action_datetime.dissect = function(buffer, offs
   end
 end
 
--- Trading Action Message
+-- ***********************************************************************
+-- Trading Action Message: FINRA will disseminate this message to inform customers of trading
+-- actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC
+-- securities
+
 finra_finraotc_bbds_dfi_v2018_1a.trading_action_message = {}
 
 -- Size: Trading Action Message
@@ -2482,12 +2657,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.trading_action_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2496,7 +2671,10 @@ finra_finraotc_bbds_dfi_v2018_1a.trading_action_message.dissect = function(buffe
   end
 end
 
--- General Administrative Message
+-- ***********************************************************************
+-- General Administrative Message: A variable length, free-form text message format will be used on
+-- an as-needed basis
+
 finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message = {}
 
 -- Calculate size of: General Administrative Message
@@ -2532,12 +2710,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.general_administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.general_administrative_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2546,7 +2724,9 @@ finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message.dissect = functi
   end
 end
 
--- Administrative Message Payload
+-- ***********************************************************************
+-- Administrative Message Payload: Branch
+
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_payload = {}
 
 -- Dispatch: Administrative Message Payload
@@ -2565,7 +2745,9 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message_payload.dissect = functi
   return offset
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: Administrative Messages Header
+
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message = {}
 
 -- Calculate size of: Administrative Message
@@ -2604,12 +2786,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.administrative_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.administrative_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.administrative_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2618,7 +2800,9 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Inside Appendage
+
 finra_finraotc_bbds_dfi_v2018_1a.inside_appendage = {}
 
 -- Size: Inside Appendage
@@ -2668,12 +2852,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.inside_appendage.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.inside_appendage.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.inside_appendage.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2682,7 +2866,10 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage.dissect = function(buffer, off
   end
 end
 
--- Market Participant Quote Update Message
+-- ***********************************************************************
+-- Market Participant Quote Update Message: The following message format will be used to disseminate
+-- the best-priced quotation for all OTCBB quoting participants and the Inside Quote in each issue
+
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message = {}
 
 -- Calculate size of: Market Participant Quote Update Message
@@ -2818,12 +3005,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_quote_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_quote_update_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2832,7 +3019,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message.dissect
   end
 end
 
--- Quotation Message Payload
+-- ***********************************************************************
+-- Quotation Message Payload: Branch
+
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_payload = {}
 
 -- Dispatch: Quotation Message Payload
@@ -2850,7 +3039,9 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message_payload.dissect = function(bu
   return offset
 end
 
--- Quotation Message
+-- ***********************************************************************
+-- Quotation Message: Quotation Messages Header
+
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message = {}
 
 -- Calculate size of: Quotation Message
@@ -2889,12 +3080,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.quotation_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.quotation_message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.quotation_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.quotation_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2903,7 +3094,9 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message.dissect = function(buffer, of
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 finra_finraotc_bbds_dfi_v2018_1a.payload = {}
 
 -- Dispatch: Payload
@@ -2923,7 +3116,9 @@ finra_finraotc_bbds_dfi_v2018_1a.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
+-- ***********************************************************************
 -- Message
+
 finra_finraotc_bbds_dfi_v2018_1a.message = {}
 
 -- Calculate size of: Message
@@ -2967,12 +3162,12 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message, buffer(offset, 0))
     local index = finra_finraotc_bbds_dfi_v2018_1a.message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = finra_finraotc_bbds_dfi_v2018_1a.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2981,7 +3176,9 @@ finra_finraotc_bbds_dfi_v2018_1a.message.dissect = function(buffer, offset, pack
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Dfi Udp Packet
+
 finra_finraotc_bbds_dfi_v2018_1a.packet = {}
 
 -- Verify required size of Udp packet
@@ -3030,7 +3227,7 @@ function omi_finra_finraotc_bbds_dfi_v2018_1a.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_finra_finraotc_bbds_dfi_v2018_1a.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a, buffer(), omi_finra_finraotc_bbds_dfi_v2018_1a.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a, buffer(), omi_finra_finraotc_bbds_dfi_v2018_1a.description, "("..buffer:len().." Bytes)")
   return finra_finraotc_bbds_dfi_v2018_1a.packet.dissect(buffer, packet, protocol)
 end
 

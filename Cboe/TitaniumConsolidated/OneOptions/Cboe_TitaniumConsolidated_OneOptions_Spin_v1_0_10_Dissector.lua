@@ -105,6 +105,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -124,7 +138,9 @@ end
 -- Cboe TitaniumConsolidated OneOptions Spin 1.0.10 Fields
 -----------------------------------------------------------------------
 
--- Feed Symbol
+-- ***********************************************************************
+-- Feed Symbol: Symbol right padded with spaces.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.feed_symbol = {}
 
 -- Size: Feed Symbol
@@ -142,12 +158,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.feed_symbol.dissect = function
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.feed_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.feed_symbol, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.feed_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Filler
+-- ***********************************************************************
+-- Filler: (space filled)
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.filler = {}
 
 -- Size: Filler
@@ -165,12 +183,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.filler.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.filler.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.filler, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.filler, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Count
+-- ***********************************************************************
+-- Instrument Count: Number of Symbol Mapping messages which will be contained in this spin.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count = {}
 
 -- Size: Instrument Count
@@ -191,12 +211,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.dissect = fun
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_count, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Definition Response Status
+-- ***********************************************************************
+-- Instrument Definition Response Status: Accepted or reason for reject.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status = {}
 
 -- Size: Instrument Definition Response Status
@@ -223,12 +245,15 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_response_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length = {}
 
 -- Size: Length
@@ -249,12 +274,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.dissect = function(buff
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Login Response Status
+-- ***********************************************************************
+-- Login Response Status: Accepted or reason for reject.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status = {}
 
 -- Size: Login Response Status
@@ -282,12 +309,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.dissect 
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_response_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count = {}
 
 -- Size: Message Count
@@ -308,12 +337,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.dissect = functi
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length = {}
 
 -- Size: Message Length
@@ -334,12 +365,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.dissect = funct
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type = {}
 
 -- Size: Message Type
@@ -400,12 +433,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.dissect = functio
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Order Count
+-- ***********************************************************************
+-- Order Count: Always zero.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count = {}
 
 -- Size: Order Count
@@ -426,12 +461,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.dissect = function
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.order_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.order_count, range, value, display)
 
   return offset + length, value
 end
 
--- Osi Symbol
+-- ***********************************************************************
+-- Osi Symbol: OSI Symbol.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.osi_symbol = {}
 
 -- Size: Osi Symbol
@@ -449,12 +486,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.osi_symbol.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.osi_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.osi_symbol, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.osi_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Password
+-- ***********************************************************************
+-- Password: Password supplied by Cboe.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.password = {}
 
 -- Size: Password
@@ -472,12 +511,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.password.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.password.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.password, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.password, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Spin is available which is current through this sequence number.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence = {}
 
 -- Size: Sequence
@@ -498,12 +539,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.dissect = function(bu
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Session Sub Id
+-- ***********************************************************************
+-- Session Sub Id: SessionSubId supplied by Cboe.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.session_sub_id = {}
 
 -- Size: Session Sub Id
@@ -521,12 +564,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.session_sub_id.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.session_sub_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.session_sub_id, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.session_sub_id, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Response Status
+-- ***********************************************************************
+-- Spin Response Status: Accepted or reason for reject.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status = {}
 
 -- Size: Spin Response Status
@@ -553,12 +598,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.dissect =
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_response_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol Condition
+-- ***********************************************************************
+-- Symbol Condition: Symbol condition indicator.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition = {}
 
 -- Size: Symbol Condition
@@ -584,12 +631,15 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.dissect = fun
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.symbol_condition, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.symbol_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Replay Message Count
+-- ***********************************************************************
+-- Trade Replay Message Count: Number of Trade and Trade Break messages which will be contained in
+-- this spin.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count = {}
 
 -- Size: Trade Replay Message Count
@@ -610,12 +660,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.dis
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_message_count, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Replay Response Status
+-- ***********************************************************************
+-- Trade Replay Response Status: Accepted or reason for reject.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status = {}
 
 -- Size: Trade Replay Response Status
@@ -643,12 +695,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.d
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_response_status, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_response_status, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying
+-- ***********************************************************************
+-- Underlying: Symbol of underlying equity right padded with spaces.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.underlying = {}
 
 -- Size: Underlying
@@ -666,12 +720,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.underlying.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.underlying.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.underlying, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.underlying, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit = {}
 
 -- Size: Unit
@@ -692,12 +748,14 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.dissect = function(buffer
   local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Username
+-- ***********************************************************************
+-- Username: Username supplied by Cboe.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.username = {}
 
 -- Size: Username
@@ -715,7 +773,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.username.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.username.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.username, range, value, display)
+  tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.username, range, value, display)
 
   return offset + length, value
 end
@@ -725,7 +783,11 @@ end
 -- Dissect Cboe TitaniumConsolidated OneOptions Spin 1.0.10
 -----------------------------------------------------------------------
 
--- Trade Replay Finished Message
+-- ***********************************************************************
+-- Trade Replay Finished Message: The Trade Replay Finished message is sent to indicate that all
+-- Trade and Trade Break messages for this unit have been sent. A Trade Replay Finished message is
+-- only sent if a Trade Replay Request message was not rejected.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_finished_message = {}
 
 -- Display: Trade Replay Finished Message
@@ -742,7 +804,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_finished_message.
   return offset
 end
 
--- Trade Replay Response Message
+-- ***********************************************************************
+-- Trade Replay Response Message: The Trade Replay Response message is sent in response to a user's
+-- Trade Replay Request message indicating whether a spin will be sent.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message = {}
 
 -- Size: Trade Replay Response Message
@@ -776,12 +841,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_response_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -790,7 +855,11 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message.
   end
 end
 
--- Trade Replay Request Message
+-- ***********************************************************************
+-- Trade Replay Request Message: The Trade Replay Request message is used by a user's process to
+-- request transmission of all Trade and Trade Break messages previously emitted by this unit prior
+-- to receiving the user's Trade Replay Request message.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message = {}
 
 -- Size: Trade Replay Request Message
@@ -816,12 +885,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_request_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -830,7 +899,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message.d
   end
 end
 
--- Symbol Mapping Message
+-- ***********************************************************************
+-- Symbol Mapping Message: Symbol Mapping messages are sent in response to an Accepted Instrument
+-- Definition Request message.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message = {}
 
 -- Size: Symbol Mapping Message
@@ -868,12 +940,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.symbol_mapping_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -882,7 +954,11 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message.dissect
   end
 end
 
--- Instrument Definition Finished Message
+-- ***********************************************************************
+-- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
+-- indicate that all Symbol Mapping messages for this unit have been sent. An Instrument Definition
+-- Finished message is only sent if an Instrument Definition Request message was not rejected.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_finished_message = {}
 
 -- Display: Instrument Definition Finished Message
@@ -899,7 +975,11 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_finished
   return offset
 end
 
--- Instrument Definition Response Message
+-- ***********************************************************************
+-- Instrument Definition Response Message: The Instrument Definition Response message is sent in
+-- response to a user's Instrument Definition Request message indicating whether a spin will be
+-- sent.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_message = {}
 
 -- Size: Instrument Definition Response Message
@@ -933,12 +1013,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_response_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -947,7 +1027,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response
   end
 end
 
--- Instrument Definition Request Message
+-- ***********************************************************************
+-- Instrument Definition Request Message: The Instrument Definition Request message is used by a
+-- user's process to request transmission of this unit's Symbol Mappings.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_message = {}
 
 -- Size: Instrument Definition Request Message
@@ -973,12 +1056,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_request_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -987,7 +1070,11 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_
   end
 end
 
--- Spin Finished Message
+-- ***********************************************************************
+-- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
+-- spin requested have been sent. A Spin Finished message is only sent if a Spin Request message was
+-- not rejected.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message = {}
 
 -- Size: Spin Finished Message
@@ -1013,12 +1100,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_finished_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_finished_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1027,7 +1114,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message.dissect 
   end
 end
 
--- Spin Response Message
+-- ***********************************************************************
+-- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
+-- message indicating whether a spin will be sent.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message = {}
 
 -- Size: Spin Response Message
@@ -1061,12 +1151,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_response_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1075,7 +1165,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message.dissect 
   end
 end
 
--- Spin Request Message
+-- ***********************************************************************
+-- Spin Request Message: The Spin Request message is used by a user's process to request
+-- transmission of a spin of the unit's order book.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message = {}
 
 -- Size: Spin Request Message
@@ -1101,12 +1194,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_request_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1115,7 +1208,10 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message.dissect =
   end
 end
 
--- Spin Image Available Message
+-- ***********************************************************************
+-- Spin Image Available Message: The Spin Image Available message is sent once per second and
+-- indicates through what sequence number a spin is available.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message = {}
 
 -- Size: Spin Image Available Message
@@ -1141,12 +1237,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_image_available_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_image_available_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1155,7 +1251,12 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message.d
   end
 end
 
--- Login Response Message
+-- ***********************************************************************
+-- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
+-- in response to a Login message. The status field is used to reflect an accepted login or the
+-- reason the session was not accepted. If login fails, the connection will be dropped after the
+-- Login Response message is sent.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message = {}
 
 -- Size: Login Response Message
@@ -1181,12 +1282,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_response_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1195,7 +1296,12 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message.dissect
   end
 end
 
--- Login Message
+-- ***********************************************************************
+-- Login Message: The Login message is the first message sent to the Spin Server by a user's process
+-- after the connection to the Spin Server is established. Failure to login before sending any other
+-- message type will result in the connection being dropped by the Spin Server. The format of the
+-- Login message for the Spin Server is identical to that of the GRP.
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message = {}
 
 -- Size: Login Message
@@ -1233,12 +1339,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_message, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1247,7 +1353,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message.dissect = functi
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.payload = {}
 
 -- Dissect: Payload
@@ -1308,7 +1416,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.payload.dissect = function(buf
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header = {}
 
 -- Size: Message Header
@@ -1338,12 +1448,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1352,7 +1462,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header.dissect = funct
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message = {}
 
 -- Read runtime size of: Message
@@ -1376,8 +1488,8 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.fields = function(buff
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1399,11 +1511,11 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.dissect = function(buf
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message, buffer(offset, 0))
     local current = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1414,7 +1526,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.dissect = function(buf
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.heartbeat = {}
 
 -- Display: Heartbeat
@@ -1431,7 +1545,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.heartbeat.dissect = function(b
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.messages = {}
 
 -- Dispatch: Messages
@@ -1457,7 +1573,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.messages.dissect = function(bu
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header = {}
 
 -- Size: Packet Header
@@ -1495,12 +1613,12 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.packet_header, buffer(offset, 0))
     local index = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1509,7 +1627,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header.dissect = functi
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Tcp Packet
+
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet = {}
 
 -- Verify required size of Tcp packet
@@ -1575,9 +1695,9 @@ function omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.dissector(buffer,
       return length
     end
 
-    local protocol = parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10, buffer(index, size), omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10, buffer(index, size), omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.description, "("..size.." Bytes)")
     cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 

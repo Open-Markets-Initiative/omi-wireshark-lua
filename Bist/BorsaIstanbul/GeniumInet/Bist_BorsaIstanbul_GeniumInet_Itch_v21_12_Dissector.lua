@@ -205,6 +205,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -254,7 +268,9 @@ end
 -- Bist BorsaIstanbul GeniumInet Itch 21.12 Fields
 -----------------------------------------------------------------------
 
--- Available Ask Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
+
 bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price = {}
 
 -- Size: Available Ask Quantity At Equilibrium Price
@@ -275,12 +291,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Available Bid Quantity At Equilibrium Price
+-- ***********************************************************************
+-- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
+
 bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price = {}
 
 -- Size: Available Bid Quantity At Equilibrium Price
@@ -301,12 +319,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Ask Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price = {}
 
 -- Size: Best Ask Price
@@ -332,12 +352,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Ask Quantity
+
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity = {}
 
 -- Size: Best Ask Quantity
@@ -358,12 +380,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_quantity, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Bid Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price = {}
 
 -- Size: Best Bid Price
@@ -389,12 +413,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Best Bid Quantity
+
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity = {}
 
 -- Size: Best Bid Quantity
@@ -415,12 +441,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Block Lot Size
+-- ***********************************************************************
+-- Block Lot Size: Indicates the number of securities that represents a block lot for the order
+-- book. A value of 0 indicates that this lot type is undefined for the order book
+
 bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size = {}
 
 -- Size: Block Lot Size
@@ -441,12 +470,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.block_lot_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.block_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Combination Order Book Id
+-- ***********************************************************************
+-- Combination Order Book Id: Denotes the primary identifier of the combination order book
+
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id = {}
 
 -- Size: Combination Order Book Id
@@ -467,12 +498,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.dissect = fu
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combination_order_book_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combination_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Combo Group Id
+-- ***********************************************************************
+-- Combo Group Id: Used to group combination order book executions and the trades in the constituent
+-- order books together
+
 bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id = {}
 
 -- Size: Combo Group Id
@@ -493,12 +527,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combo_group_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combo_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Decimals In Nominal Value
+-- ***********************************************************************
+-- Decimals In Nominal Value: Number of decimals in Nominal Value
+
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value = {}
 
 -- Size: Decimals In Nominal Value
@@ -532,12 +568,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.dissect = fu
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_nominal_value, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Decimals In Price
+-- ***********************************************************************
+-- Decimals In Price: Number of decimals used in price for this order book. A value of 256 means
+-- that the instrument is traded in fractions (each fraction is 1/256)
+
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price = {}
 
 -- Size: Decimals In Price
@@ -558,12 +597,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_price, range, value, display)
 
   return offset + length, value
 end
 
--- Decimals In Strike Price
+-- ***********************************************************************
+-- Decimals In Strike Price: Number of decimals used in Strike Price for this order book. Only
+-- applicable for derivative instruments
+
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price = {}
 
 -- Size: Decimals In Strike Price
@@ -597,12 +639,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.dissect = fun
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_strike_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Equilibrium Price
+-- ***********************************************************************
+-- Equilibrium Price: Equilibrium Price. If bit 31 is set (MIN_INT) it means that no price is
+-- available
+
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price = {}
 
 -- Size: Equilibrium Price
@@ -628,12 +673,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: The system supports the following event codes on a daily basis
+
 bist_borsaistanbul_geniuminet_itch_v21_12.event_code = {}
 
 -- Size: Event Code
@@ -659,12 +706,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.event_code.dissect = function(buffer, 
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.event_code.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.event_code, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: The quantity being executed
+
 bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -685,12 +734,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Date of order expiration. Only applicable for derivative instruments. Valid
+-- format is YYYYMMDD
+
 bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date = {}
 
 -- Size: Expiration Date
@@ -714,12 +766,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Product
+-- ***********************************************************************
+-- Financial Product: Financial product type of the order book
+
 bist_borsaistanbul_geniuminet_itch_v21_12.financial_product = {}
 
 -- Size: Financial Product
@@ -759,12 +813,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.financial_product, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.financial_product, range, value, display)
 
   return offset + length, value
 end
 
--- Isin
+-- ***********************************************************************
+-- Isin: ISIN code identifying security
+
 bist_borsaistanbul_geniuminet_itch_v21_12.isin = {}
 
 -- Size: Isin
@@ -782,12 +838,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.isin.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.isin.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.isin, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.isin, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Order Book Id
+-- ***********************************************************************
+-- Leg Order Book Id: Order book ID of the leg instrument
+
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id = {}
 
 -- Size: Leg Order Book Id
@@ -808,12 +866,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_order_book_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Leg Ratio
+
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -834,12 +894,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.dissect = function(buffer, o
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Side
+-- ***********************************************************************
+-- Leg Side: Leg side of the combination
+
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_side = {}
 
 -- Size: Leg Side
@@ -865,12 +927,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_side, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_side, range, value, display)
 
   return offset + length, value
 end
 
--- Long Name
+-- ***********************************************************************
+-- Long Name: Human-readable long name of security
+
 bist_borsaistanbul_geniuminet_itch_v21_12.long_name = {}
 
 -- Size: Long Name
@@ -888,12 +952,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.long_name.dissect = function(buffer, o
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.long_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.long_name, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.long_name, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lot Type
+
 bist_borsaistanbul_geniuminet_itch_v21_12.lot_type = {}
 
 -- Size: Lot Type
@@ -918,12 +984,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.lot_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.lot_type, range, value, display)
 
   return offset + length, value
 end
 
--- Match Id
+-- ***********************************************************************
+-- Match Id: Assigned by the system to each match executed
+
 bist_borsaistanbul_geniuminet_itch_v21_12.match_id = {}
 
 -- Size: Match Id
@@ -944,12 +1012,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.match_id.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.match_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.match_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.match_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.match_id, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 bist_borsaistanbul_geniuminet_itch_v21_12.message_count = {}
 
 -- Size: Message Count
@@ -970,12 +1040,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_count.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_count.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_count, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 bist_borsaistanbul_geniuminet_itch_v21_12.message_length = {}
 
 -- Size: Message Length
@@ -996,12 +1068,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_length.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_length.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_length, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 bist_borsaistanbul_geniuminet_itch_v21_12.message_type = {}
 
 -- Size: Message Type
@@ -1041,12 +1115,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_type.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: Nanoseconds portion of the timestamp
+
 bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1067,12 +1143,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.dissect = function(buffer,
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- New Order Book Position
+-- ***********************************************************************
+-- New Order Book Position: New rank within order book. Superseded by ranking time/ranking sequence
+-- number logic; not shown in current ranking logic
+
 bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position = {}
 
 -- Size: New Order Book Position
@@ -1093,12 +1172,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.dissect = func
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.new_order_book_position, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.new_order_book_position, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Nominal Value
+
 bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value = {}
 
 -- Size: Nominal Value
@@ -1119,12 +1200,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nominal_value, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nominal_value, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Legs
+-- ***********************************************************************
+-- Number Of Legs: Number of legs. Only applicable for combination instruments
+
 bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs = {}
 
 -- Size: Number Of Legs
@@ -1145,12 +1228,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.number_of_legs, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.number_of_legs, range, value, display)
 
   return offset + length, value
 end
 
--- Occurred At Cross
+-- ***********************************************************************
+-- Occurred At Cross: Whether the trade occurred at the cross
+
 bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
@@ -1176,12 +1261,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.dissect = function(b
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.occurred_at_cross, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.occurred_at_cross, range, value, display)
 
   return offset + length, value
 end
 
--- Odd Lot Size
+-- ***********************************************************************
+-- Odd Lot Size: Indicates the number of securities that represents an odd lot for the order book. A
+-- value of 0 indicates that this lot type is undefined for the order book
+
 bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size = {}
 
 -- Size: Odd Lot Size
@@ -1202,12 +1290,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.odd_lot_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.odd_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Order Book Id
+-- ***********************************************************************
+-- Order Book Id: Denotes the primary identifier of an order book. Expired Order book IDs may be
+-- reused for new instruments.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id = {}
 
 -- Size: Order Book Id
@@ -1225,7 +1316,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.lookup = function(buffer
 
   if not show.records then
     bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.current = nil
-    parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
+    tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
 
     return offset + length, value
   end
@@ -1241,12 +1332,12 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.lookup = function(buffer
   -- A key with no record clears the last one, so nothing reads another key's values
   bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.current = record
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
 
   if record ~= nil then
     if record.decimals_in_price ~= nil then
-      local entry_decimals_in_price = field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_price, record.decimals_in_price)
-      entry_decimals_in_price:set_generated()
+      local entry_decimals_in_price = tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_price, record.decimals_in_price)
+      tree.set_generated(entry_decimals_in_price)
     end
   end
 
@@ -1265,12 +1356,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.dissect = function(buffe
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: The identifier assigned to the new order. Only unique per order book and side
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_id = {}
 
 -- Size: Order Id
@@ -1291,12 +1384,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_id.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Market participant identifier associated with the entered order
+
 bist_borsaistanbul_geniuminet_itch_v21_12.participant_id = {}
 
 -- Size: Participant Id
@@ -1314,12 +1409,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.participant_id.dissect = function(buff
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.participant_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The display price of the new order. If bit 31 is set (MIN_INT), this represents a market
+-- order
+
 bist_borsaistanbul_geniuminet_itch_v21_12.price = {}
 
 -- Size: Price
@@ -1345,12 +1443,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price.dissect = function(buffer, offse
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price From
+-- ***********************************************************************
+-- Price From: Start of price range for this entry
+
 bist_borsaistanbul_geniuminet_itch_v21_12.price_from = {}
 
 -- Size: Price From
@@ -1376,12 +1476,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_from.dissect = function(buffer, 
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, value, display)
 
   return offset + length, value
 end
 
--- Price To
+-- ***********************************************************************
+-- Price To: End of price range for this entry. Zero (0) means infinity
+
 bist_borsaistanbul_geniuminet_itch_v21_12.price_to = {}
 
 -- Size: Price To
@@ -1410,12 +1512,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_to.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, value, display)
 
   return offset + length, value
 end
 
--- Printable
+-- ***********************************************************************
+-- Printable: Indicates if the trade should be included in trade tickers and volume calculations
+
 bist_borsaistanbul_geniuminet_itch_v21_12.printable = {}
 
 -- Size: Printable
@@ -1441,12 +1545,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.printable.dissect = function(buffer, o
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.printable.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.printable.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.printable, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.printable, range, value, display)
 
   return offset + length, value
 end
 
--- Put Or Call
+-- ***********************************************************************
+-- Put Or Call: Option type. A value of 0 indicates that Put or Call is undefined for the order book
+
 bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call = {}
 
 -- Size: Put Or Call
@@ -1473,12 +1579,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.dissect = function(buffer,
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.put_or_call, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.put_or_call, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: The visible quantity of the order. Orders with an undisclosed quantity will have this
+-- field set to 0
+
 bist_borsaistanbul_geniuminet_itch_v21_12.quantity = {}
 
 -- Size: Quantity
@@ -1499,12 +1608,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.quantity.dissect = function(buffer, of
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.quantity, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Ranking Sequence Number
+-- ***********************************************************************
+-- Ranking Sequence Number: Transaction-based and sequential number starting from 1. Used only in
+-- ranking logic with ranking time. Does not show order book position
+
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number = {}
 
 -- Size: Ranking Sequence Number
@@ -1525,12 +1637,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.dissect = func
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ranking Time
+-- ***********************************************************************
+-- Ranking Time: Ranking timestamp, in nanoseconds
+
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time = {}
 
 -- Size: Ranking Time
@@ -1551,12 +1665,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.dissect = function(buffer
 
   local seconds = (value / UInt64(1000000000)):tonumber()
   local nanos = (value % UInt64(1000000000)):tonumber()
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Ranking Type
+-- ***********************************************************************
+-- Ranking Type: Specifies what ranking type should be used. 1 = Price Time
+
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type = {}
 
 -- Size: Ranking Type
@@ -1581,12 +1697,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_type, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_type, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 14
+-- ***********************************************************************
+-- Reserved 14: Reserved
+
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14 = {}
 
 -- Size: Reserved 14
@@ -1607,12 +1725,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.dissect = function(buffer,
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_14, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_14, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved
+
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1633,12 +1753,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.dissect = function(buffer, 
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Indicates the quantity that represents a round lot for the issue
+
 bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -1659,12 +1781,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.dissect = function(buff
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Second
+-- ***********************************************************************
+-- Second: Unix seconds
+
 bist_borsaistanbul_geniuminet_itch_v21_12.second = {}
 
 -- Size: Second
@@ -1681,8 +1805,8 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second.generated = function(value, ran
   -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second
   if bist_borsaistanbul_geniuminet_itch_v21_12.timestamp_format == 3 then field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second_utc end
-  local second = parent:add(field, range, NSTime.new(value, 0))
-  second:set_generated()
+  local second = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(second)
 end
 
 -- Dissect: Second
@@ -1697,12 +1821,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second.dissect = function(buffer, offs
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number = {}
 
 -- Size: Sequence Number
@@ -1723,12 +1849,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.dissect = function(buf
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 bist_borsaistanbul_geniuminet_itch_v21_12.session = {}
 
 -- Size: Session
@@ -1762,12 +1890,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.session.dissect = function(buffer, off
 
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.session, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Restriction
+-- ***********************************************************************
+-- Short Sale Restriction: Specifies Short Sell status and what Short Sell validation rule should be
+-- used
+
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
@@ -1794,12 +1925,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.dissect = funct
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.short_sale_restriction, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.short_sale_restriction, range, value, display)
 
   return offset + length, value
 end
 
--- Side
+-- ***********************************************************************
+-- Side: Buy or sell order
+
 bist_borsaistanbul_geniuminet_itch_v21_12.side = {}
 
 -- Size: Side
@@ -1825,12 +1958,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.side.dissect = function(buffer, offset
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.side, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.side, range, value, display)
 
   return offset + length, value
 end
 
--- State Name
+-- ***********************************************************************
+-- State Name: Name of Order Book State
+
 bist_borsaistanbul_geniuminet_itch_v21_12.state_name = {}
 
 -- Size: State Name
@@ -1848,12 +1983,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.state_name.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.state_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.state_name, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.state_name, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Only applicable for derivative instruments
+
 bist_borsaistanbul_geniuminet_itch_v21_12.strike_price = {}
 
 -- Size: Strike Price
@@ -1879,12 +2016,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.dissect = function(buffer
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Security short name
+
 bist_borsaistanbul_geniuminet_itch_v21_12.symbol = {}
 
 -- Size: Symbol
@@ -1902,12 +2041,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.symbol.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.symbol, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tick Size
+-- ***********************************************************************
+-- Tick Size: Tick Size for the given price range
+
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size = {}
 
 -- Size: Tick Size
@@ -1928,12 +2069,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.dissect = function(buffer, o
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Execution price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_price = {}
 
 -- Size: Trade Price
@@ -1959,12 +2102,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.dissect = function(buffer,
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Trading Currency
+
 bist_borsaistanbul_geniuminet_itch_v21_12.trading_currency = {}
 
 -- Size: Trading Currency
@@ -1982,12 +2127,15 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trading_currency.dissect = function(bu
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.trading_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trading_currency, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trading_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Order Book Id
+-- ***********************************************************************
+-- Underlying Order Book Id: Order book ID of underlying instrument. Only applicable for derivative
+-- instruments except for combinations
+
 bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id = {}
 
 -- Size: Underlying Order Book Id
@@ -2008,12 +2156,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.dissect = fun
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.underlying_order_book_id, range, value, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.underlying_order_book_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Best Ask Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price = {}
 
 -- Display: Scaled Best Ask Price in fractions
@@ -2036,10 +2186,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price.composite = func
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_ask_price, range, 0/0, "Scaled Best Ask Price: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_ask_price, range, 0/0, "Scaled Best Ask Price: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2055,13 +2205,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price.composite = func
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_ask_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_ask_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2078,7 +2228,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price.dissect = functi
   return bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Best Bid Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price = {}
 
 -- Display: Scaled Best Bid Price in fractions
@@ -2101,10 +2253,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price.composite = func
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_bid_price, range, 0/0, "Scaled Best Bid Price: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_bid_price, range, 0/0, "Scaled Best Bid Price: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2120,13 +2272,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price.composite = func
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_bid_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_best_bid_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2143,7 +2295,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price.dissect = functi
   return bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Equilibrium Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price = {}
 
 -- Display: Scaled Equilibrium Price in fractions
@@ -2166,10 +2320,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price.composite = f
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2185,13 +2339,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price.composite = f
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_equilibrium_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_equilibrium_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2208,7 +2362,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price.dissect = fun
   return bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 bist_borsaistanbul_geniuminet_itch_v21_12.timestamp = {}
 
 -- Translate: Timestamp
@@ -2233,12 +2389,12 @@ bist_borsaistanbul_geniuminet_itch_v21_12.timestamp.composite = function(buffer,
   local nanoseconds = range:uint()
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.timestamp.translate(nanoseconds, stored_second)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.timestamp.display(nanoseconds, stored_second, packet)
-  parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.timestamp, range, value, display)
 
   bist_borsaistanbul_geniuminet_itch_v21_12.second.generated(stored_second, range, packet, parent)
 
   display = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.display(nanoseconds)
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nanoseconds, range, nanoseconds, display)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nanoseconds, range, nanoseconds, display)
 
   return offset + length, value
 end
@@ -2256,7 +2412,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.timestamp.dissect = function(buffer, o
   return bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Nominal Value
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_nominal_value = {}
 
 -- Display: Scaled Nominal Value
@@ -2312,18 +2470,20 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_nominal_value.dissect = functio
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_nominal_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_nominal_value, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_nominal_value, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nominal_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nominal_value, range, mantissa, mantissa_display)
 
-  local decimals_in_nominal_value_entry = field_tree:add("Decimals In Nominal Value: " .. tostring(decimals_in_nominal_value))
-  decimals_in_nominal_value_entry:set_generated()
+  local decimals_in_nominal_value_entry = tree.add(field_tree, "Decimals In Nominal Value: " .. tostring(decimals_in_nominal_value))
+  tree.set_generated(decimals_in_nominal_value_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price = {}
 
 -- Display: Scaled Price in fractions
@@ -2346,10 +2506,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price.composite = function(buff
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2365,13 +2525,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price.composite = function(buff
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2388,7 +2548,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price.dissect = function(buffer
   return bist_borsaistanbul_geniuminet_itch_v21_12.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price From
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from = {}
 
 -- Display: Scaled Price From in fractions
@@ -2411,10 +2573,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from.composite = function
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2430,13 +2592,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from.composite = function
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_from, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_from, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2453,7 +2615,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from.dissect = function(b
   return bist_borsaistanbul_geniuminet_itch_v21_12.price_from.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Price To
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to = {}
 
 -- Display: Scaled Price To in fractions
@@ -2476,17 +2640,17 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to.composite = function(b
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
 
   if mantissa == 0 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, 0/0, "Scaled Price To: Infinity")
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(mantissa))
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, 0/0, "Scaled Price To: Infinity")
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(mantissa))
 
     return offset + length, 0/0
   end
@@ -2502,13 +2666,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to.composite = function(b
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_price_to, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2525,7 +2689,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to.dissect = function(buf
   return bist_borsaistanbul_geniuminet_itch_v21_12.price_to.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -2546,8 +2712,8 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price.dissect = function
   local decimals_in_strike_price = buffer(offset + length + bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.size, bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.size):uint()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, mantissa, bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display(mantissa))
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, mantissa, bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display(mantissa))
 
     return offset + length, 0/0
   end
@@ -2589,18 +2755,20 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price.dissect = function
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_strike_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_strike_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, mantissa, mantissa_display)
 
-  local decimals_in_strike_price_entry = field_tree:add("Decimals In Strike Price: " .. tostring(decimals_in_strike_price))
-  decimals_in_strike_price_entry:set_generated()
+  local decimals_in_strike_price_entry = tree.add(field_tree, "Decimals In Strike Price: " .. tostring(decimals_in_strike_price))
+  tree.set_generated(decimals_in_strike_price_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Tick Size
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size = {}
 
 -- Display: Scaled Tick Size in fractions
@@ -2632,13 +2800,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size.composite = function(
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_tick_size, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_tick_size, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2655,7 +2823,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size.dissect = function(bu
   return bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Scaled Trade Price
+
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_trade_price = {}
 
 -- Display: Scaled Trade Price in fractions
@@ -2678,10 +2848,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_trade_price.composite = functio
   local mantissa = range:int()
 
   if mantissa == -2147483648 then
-    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
+    local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
     local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.display(mantissa)
 
-    field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, mantissa, mantissa_display)
 
     return offset + length, 0/0
   end
@@ -2697,13 +2867,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_trade_price.composite = functio
     display = bist_borsaistanbul_geniuminet_itch_v21_12.scaled_trade_price.display(value)
   end
 
-  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_trade_price, range, value, display)
+  local field_tree = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.scaled_trade_price, range, value, display)
   local mantissa_display = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.display(mantissa)
 
-  field_tree:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, mantissa, mantissa_display)
 
-  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
-  decimals_in_price_entry:set_generated()
+  local decimals_in_price_entry = tree.add(field_tree, "Decimals In Price: " .. tostring(record.decimals_in_price))
+  tree.set_generated(decimals_in_price_entry)
 
   return offset + length, value
 end
@@ -2725,7 +2895,10 @@ end
 -- Dissect Bist BorsaIstanbul GeniumInet Itch 21.12
 -----------------------------------------------------------------------
 
--- Equilibrium Price Update
+-- ***********************************************************************
+-- Equilibrium Price Update: Used when auctions occur. Provides the changes in equilibrium price.
+-- Markets by order dissemination may be disabled during auctions by configuration.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update = {}
 
 -- Size: Equilibrium Price Update
@@ -2783,12 +2956,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price_update, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price_update, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2797,7 +2970,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update.dissect = fun
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: Designed to provide execution details for normal match events involving
+-- non-displayable order types. Also used to publish individual cross trades. Since no Add Order
+-- Message is generated when a non-displayed order is initially received, the Order Executed message
+-- cannot be used for all matches; the Trade Message reports a match for a non-displayable order in
+-- the book. Trade Messages should be included in trade tickers as well as volume and other market
+-- statistics.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_message = {}
 
 -- Size: Trade Message
@@ -2863,12 +3043,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2877,7 +3057,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trade_message.dissect = function(buffe
   end
 end
 
--- Order Book Flush Message
+-- ***********************************************************************
+-- Order Book Flush Message: Sent whenever an order book is flushed. All remaining orders are no
+-- longer accessible and should be removed from the book. Markets by order dissemination may be
+-- disabled during auctions by configuration; in such cases every existing order of the order book
+-- is removed by this message immediately prior to the auction. Owners of these orders must not
+-- interpret this as order cancellations, and should use the private order flow to determine the
+-- state of their orders.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message = {}
 
 -- Size: Order Book Flush Message
@@ -2907,12 +3094,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_flush_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_flush_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2921,7 +3108,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message.dissect = fun
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: Sent whenever an order on the book is being deleted. There will be no
+-- remaining quantity, so the order should be removed from the book. Normally, no Order Delete
+-- message is sent when an order is completely filled.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -2959,12 +3150,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_delete_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2973,7 +3164,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message.dissect = functio
   end
 end
 
--- Order Attributes
+-- ***********************************************************************
+-- Order Attributes: Additional order attributes. Applicable types may be defined by the marketplace
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes = {}
 
 -- Size: Order Attributes
@@ -2998,13 +3191,13 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.bits = function(range, value, packet, parent)
 
   -- Reserved 13: 13 Bit
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_13, range, value)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_13, range, value)
 
   -- Bait Implied Order: 1 Bit
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.bait_implied_order, range, value)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.bait_implied_order, range, value)
 
   -- Reserved 2: 2 Bit
-  parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_2, range, value)
+  tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_2, range, value)
 end
 
 -- Dissect: Order Attributes
@@ -3013,7 +3206,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.dissect = function(bu
   local range = buffer(offset, size)
   local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.display(range, value, packet, parent)
-  local element = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_attributes, range, display)
+  local element = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_attributes, range, display)
 
   if show.structs then
     bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.bits(range, value, packet, element)
@@ -3022,7 +3215,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.dissect = function(bu
   return offset + size, value
 end
 
--- Order Replace Message
+-- ***********************************************************************
+-- Order Replace Message: Note: This message is not used, it remains in the ITCH specification for
+-- future reference and is not applicable for BIST markets. A replace of an existing order would be
+-- represented by an Order Delete Message followed by an Order Add Message but the original order ID
+-- would remain. This message would be sent whenever an order on the book has been cancel-replaced.
+-- The Side and Order book ID remain the same as the original order.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message = {}
 
 -- Size: Order Replace Message
@@ -3076,12 +3275,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_replace_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_replace_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3090,7 +3289,12 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message.dissect = functi
   end
 end
 
--- Order Executed With Price Message
+-- ***********************************************************************
+-- Order Executed With Price Message: Sent in the relatively rare event that an order on the book is
+-- executed in whole or in part with a price different than the initial display price. Combination
+-- orders on the book that execute will always be represented by this message, with the Printable
+-- flag set to N; leg trades are published with the Trade message and are printable.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message = {}
 
 -- Size: Order Executed With Price Message
@@ -3160,12 +3364,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_executed_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_executed_with_price_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3174,7 +3378,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message.diss
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Sent whenever an order on the book is executed in whole or in part.
+-- Modify Order messages always include the Order ID, Order book ID and Side of the Add Order to
+-- which the update applies.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -3232,12 +3440,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_executed_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3246,7 +3454,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message.dissect = funct
   end
 end
 
--- Add Order With Mpid Attribution
+-- ***********************************************************************
+-- Add Order With Mpid Attribution: Note: This message is not used, it remains in the ITCH
+-- specification for future reference and is not applicable for BIST markets. Would be generated for
+-- attributed orders and quotations entered into the Genium INET Trading system.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution = {}
 
 -- Size: Add Order With Mpid Attribution
@@ -3312,12 +3524,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.add_order_with_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.add_order_with_mpid_attribution, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3326,7 +3538,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution.dissec
   end
 end
 
--- Add Order No Mpid Attribution
+-- ***********************************************************************
+-- Add Order No Mpid Attribution: Indicates that a new order has been accepted by the Genium INET
+-- Trading system and was added to the displayable book. Generated for unattributed orders. The
+-- message includes an Order ID that is unique per order book and side.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution = {}
 
 -- Size: Add Order No Mpid Attribution
@@ -3388,12 +3604,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.add_order_no_mpid_attribution, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.add_order_no_mpid_attribution, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3402,7 +3618,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution.dissect 
   end
 end
 
--- Order Book State Message
+-- ***********************************************************************
+-- Order Book State Message: Relays information on order book state changes.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message = {}
 
 -- Size: Order Book State Message
@@ -3436,12 +3654,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_state_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_state_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3450,7 +3668,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message.dissect = fun
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: Used to signal a market or data feed handler event.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message = {}
 
 -- Size: System Event Message
@@ -3480,12 +3700,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.system_event_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3494,7 +3714,13 @@ bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message.dissect = functio
   end
 end
 
--- Short Sell Status
+-- ***********************************************************************
+-- Short Sell Status: Indicates the short sell rules of an order book. Sent for order books which
+-- might have short sell allowing prior to the start of system. If an order book is absent from this
+-- message, clients should assume that the order book has no short selling rules at the start-of-day
+-- reference data messages. If short sell rules change during the day for an order book, this
+-- message will be re-sent for that order book.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status = {}
 
 -- Size: Short Sell Status
@@ -3528,12 +3754,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.short_sell_status, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.short_sell_status, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3542,7 +3768,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status.dissect = function(b
   end
 end
 
--- Tick Size Table Entry
+-- ***********************************************************************
+-- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
+-- Size messages with the same order book ID form a complete Tick Size Table.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry = {}
 
 -- Size: Tick Size Table Entry
@@ -3584,12 +3813,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size_table_entry, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size_table_entry, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3598,7 +3827,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry.dissect = functi
   end
 end
 
--- Combination Order Book Leg
+-- ***********************************************************************
+-- Combination Order Book Leg: Provides a mapping between a combination order book and one of the
+-- combination leg order books. One message is generated per leg that the combination consists of.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg = {}
 
 -- Size: Combination Order Book Leg
@@ -3640,12 +3872,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combination_order_book_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combination_order_book_leg, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3654,7 +3886,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg.dissect = f
   end
 end
 
--- Order Book Directory
+-- ***********************************************************************
+-- Order Book Directory: At the start of each trading day, Order book directory messages are
+-- disseminated for all active securities, including halted securities. Intra-day transmissions may
+-- occur when new order books are added or updates to existing order books occur.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory = {}
 
 -- Size: Order Book Directory
@@ -3766,12 +4002,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_directory, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_directory, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3780,7 +4016,10 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.dissect = functio
   end
 end
 
--- Seconds Message
+-- ***********************************************************************
+-- Seconds Message: Sent every second for which at least one ITCH message is being generated.
+-- Contains the number of seconds since the start of 1970-01-01 00:00:00 UTC, also called Unix Time.
+
 bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message = {}
 
 -- Size: Seconds Message
@@ -3813,12 +4052,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.seconds_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.seconds_message, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3827,7 +4066,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message.dissect = function(buf
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 bist_borsaistanbul_geniuminet_itch_v21_12.payload = {}
 
 -- Dispatch: Payload
@@ -3860,7 +4101,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.payload.dissect = function(buffer, off
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mold Udp 64 Message Header
+
 bist_borsaistanbul_geniuminet_itch_v21_12.message_header = {}
 
 -- Size: Message Header
@@ -3890,12 +4133,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_header, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3904,7 +4147,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_header.dissect = function(buff
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Mold Udp64 Message
+
 bist_borsaistanbul_geniuminet_itch_v21_12.message = {}
 
 -- Read runtime size of: Message
@@ -3928,14 +4173,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message.fields = function(buffer, offs
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and bist_borsaistanbul_geniuminet_itch_v21_12.packet_sequence ~= nil then
-    local sequence = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_sequence_number, UInt64.new(bist_borsaistanbul_geniuminet_itch_v21_12.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_sequence_number, UInt64.new(bist_borsaistanbul_geniuminet_itch_v21_12.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3957,11 +4202,11 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message, buffer(offset, 0))
     local current = bist_borsaistanbul_geniuminet_itch_v21_12.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3972,7 +4217,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message.dissect = function(buffer, off
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 bist_borsaistanbul_geniuminet_itch_v21_12.end_of_session = {}
 
 -- Display: End Of Session
@@ -3989,7 +4236,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.end_of_session.dissect = function(buff
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 bist_borsaistanbul_geniuminet_itch_v21_12.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4006,7 +4255,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 bist_borsaistanbul_geniuminet_itch_v21_12.messages = {}
 
 -- Dispatch: Messages
@@ -4036,7 +4287,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.messages.dissect = function(buffer, of
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 bist_borsaistanbul_geniuminet_itch_v21_12.packet_header = {}
 
 -- Size: Packet Header
@@ -4073,12 +4326,12 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.packet_header, buffer(offset, 0))
     local index = bist_borsaistanbul_geniuminet_itch_v21_12.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = bist_borsaistanbul_geniuminet_itch_v21_12.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4087,7 +4340,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.packet_header.dissect = function(buffe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 bist_borsaistanbul_geniuminet_itch_v21_12.packet = {}
 
 -- Verify required size of Udp packet
@@ -4137,7 +4392,7 @@ function omi_bist_borsaistanbul_geniuminet_itch_v21_12.dissector(buffer, packet,
   packet.cols.protocol = omi_bist_borsaistanbul_geniuminet_itch_v21_12.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12, buffer(), omi_bist_borsaistanbul_geniuminet_itch_v21_12.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_bist_borsaistanbul_geniuminet_itch_v21_12, buffer(), omi_bist_borsaistanbul_geniuminet_itch_v21_12.description, "("..buffer:len().." Bytes)")
   return bist_borsaistanbul_geniuminet_itch_v21_12.packet.dissect(buffer, packet, protocol)
 end
 

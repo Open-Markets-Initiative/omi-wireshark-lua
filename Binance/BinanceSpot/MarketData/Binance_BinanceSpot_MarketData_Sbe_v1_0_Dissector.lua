@@ -147,6 +147,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -180,7 +194,9 @@ binance_binancespot_marketdata_sbe_v1_0.conversation.current = nil
 -- Binance BinanceSpot MarketData Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Ask Price
+
 binance_binancespot_marketdata_sbe_v1_0.ask_price = {}
 
 -- Size: Ask Price
@@ -201,12 +217,14 @@ binance_binancespot_marketdata_sbe_v1_0.ask_price.dissect = function(buffer, off
   local value = binance_binancespot_marketdata_sbe_v1_0.ask_price.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.ask_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Qty
+
 binance_binancespot_marketdata_sbe_v1_0.ask_qty = {}
 
 -- Size: Ask Qty
@@ -227,12 +245,14 @@ binance_binancespot_marketdata_sbe_v1_0.ask_qty.dissect = function(buffer, offse
   local value = binance_binancespot_marketdata_sbe_v1_0.ask_qty.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.ask_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Price
+
 binance_binancespot_marketdata_sbe_v1_0.bid_price = {}
 
 -- Size: Bid Price
@@ -253,12 +273,14 @@ binance_binancespot_marketdata_sbe_v1_0.bid_price.dissect = function(buffer, off
   local value = binance_binancespot_marketdata_sbe_v1_0.bid_price.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Bid Qty
+
 binance_binancespot_marketdata_sbe_v1_0.bid_qty = {}
 
 -- Size: Bid Qty
@@ -279,12 +301,14 @@ binance_binancespot_marketdata_sbe_v1_0.bid_qty.dissect = function(buffer, offse
   local value = binance_binancespot_marketdata_sbe_v1_0.bid_qty.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.bid_qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Length
+
 binance_binancespot_marketdata_sbe_v1_0.block_length = {}
 
 -- Size: Block Length
@@ -305,12 +329,14 @@ binance_binancespot_marketdata_sbe_v1_0.block_length.dissect = function(buffer, 
   local value = binance_binancespot_marketdata_sbe_v1_0.block_length.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.block_length, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.block_length, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Book Update Id
+
 binance_binancespot_marketdata_sbe_v1_0.book_update_id = {}
 
 -- Size: Book Update Id
@@ -331,12 +357,14 @@ binance_binancespot_marketdata_sbe_v1_0.book_update_id.dissect = function(buffer
   local value = binance_binancespot_marketdata_sbe_v1_0.book_update_id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.book_update_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.book_update_id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.book_update_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Event Time
+
 binance_binancespot_marketdata_sbe_v1_0.event_time = {}
 
 -- Size: Event Time
@@ -357,12 +385,14 @@ binance_binancespot_marketdata_sbe_v1_0.event_time.dissect = function(buffer, of
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- First Book Update Id
+
 binance_binancespot_marketdata_sbe_v1_0.first_book_update_id = {}
 
 -- Size: First Book Update Id
@@ -383,12 +413,14 @@ binance_binancespot_marketdata_sbe_v1_0.first_book_update_id.dissect = function(
   local value = binance_binancespot_marketdata_sbe_v1_0.first_book_update_id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.first_book_update_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.first_book_update_id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.first_book_update_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Id
+
 binance_binancespot_marketdata_sbe_v1_0.id = {}
 
 -- Size: Id
@@ -409,12 +441,14 @@ binance_binancespot_marketdata_sbe_v1_0.id.dissect = function(buffer, offset, pa
   local value = binance_binancespot_marketdata_sbe_v1_0.id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Is Buyer Maker
+
 binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker = {}
 
 -- Size: Is Buyer Maker
@@ -440,12 +474,14 @@ binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker.dissect = function(buffer
   local value = binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.is_buyer_maker, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.is_buyer_maker, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Last Book Update Id
+
 binance_binancespot_marketdata_sbe_v1_0.last_book_update_id = {}
 
 -- Size: Last Book Update Id
@@ -466,12 +502,14 @@ binance_binancespot_marketdata_sbe_v1_0.last_book_update_id.dissect = function(b
   local value = binance_binancespot_marketdata_sbe_v1_0.last_book_update_id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.last_book_update_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.last_book_update_id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.last_book_update_id, range, value, display)
 
   return offset + length, value
 end
 
--- Num In Group uint 16
+-- ***********************************************************************
+-- Num In Group uint 16: numInGroup
+
 binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16 = {}
 
 -- Size: Num In Group uint 16
@@ -492,12 +530,14 @@ binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16.dissect = function(
   local value = binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.num_in_group_uint_16, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.num_in_group_uint_16, range, value, display)
 
   return offset + length, value
 end
 
--- Num In Group uint 32
+-- ***********************************************************************
+-- Num In Group uint 32: numInGroup
+
 binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32 = {}
 
 -- Size: Num In Group uint 32
@@ -518,12 +558,14 @@ binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32.dissect = function(
   local value = binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.num_in_group_uint_32, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.num_in_group_uint_32, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price
+
 binance_binancespot_marketdata_sbe_v1_0.price = {}
 
 -- Size: Price
@@ -544,12 +586,14 @@ binance_binancespot_marketdata_sbe_v1_0.price.dissect = function(buffer, offset,
   local value = binance_binancespot_marketdata_sbe_v1_0.price.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.price, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Price Exponent
+
 binance_binancespot_marketdata_sbe_v1_0.price_exponent = {}
 
 -- Size: Price Exponent
@@ -564,8 +608,8 @@ binance_binancespot_marketdata_sbe_v1_0.price_exponent.current = nil
 -- Generated: Price Exponent
 binance_binancespot_marketdata_sbe_v1_0.price_exponent.generated = function(value, range, packet, parent)
   local display = binance_binancespot_marketdata_sbe_v1_0.price_exponent.display(value)
-  local price_exponent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_exponent, range, value, display)
-  price_exponent:set_generated()
+  local price_exponent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_exponent, range, value, display)
+  tree.set_generated(price_exponent)
 end
 
 -- Display: Price Exponent
@@ -580,12 +624,14 @@ binance_binancespot_marketdata_sbe_v1_0.price_exponent.dissect = function(buffer
   local value = binance_binancespot_marketdata_sbe_v1_0.price_exponent.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.price_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_exponent, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_exponent, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Qty
+
 binance_binancespot_marketdata_sbe_v1_0.qty = {}
 
 -- Size: Qty
@@ -606,12 +652,14 @@ binance_binancespot_marketdata_sbe_v1_0.qty.dissect = function(buffer, offset, p
   local value = binance_binancespot_marketdata_sbe_v1_0.qty.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.qty.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Qty Exponent
+
 binance_binancespot_marketdata_sbe_v1_0.qty_exponent = {}
 
 -- Size: Qty Exponent
@@ -626,8 +674,8 @@ binance_binancespot_marketdata_sbe_v1_0.qty_exponent.current = nil
 -- Generated: Qty Exponent
 binance_binancespot_marketdata_sbe_v1_0.qty_exponent.generated = function(value, range, packet, parent)
   local display = binance_binancespot_marketdata_sbe_v1_0.qty_exponent.display(value)
-  local qty_exponent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_exponent, range, value, display)
-  qty_exponent:set_generated()
+  local qty_exponent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_exponent, range, value, display)
+  tree.set_generated(qty_exponent)
 end
 
 -- Display: Qty Exponent
@@ -642,12 +690,14 @@ binance_binancespot_marketdata_sbe_v1_0.qty_exponent.dissect = function(buffer, 
   local value = binance_binancespot_marketdata_sbe_v1_0.qty_exponent.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.qty_exponent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_exponent, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_exponent, range, value, display)
 
   return offset + length, value
 end
 
--- Schema Id
+-- ***********************************************************************
+-- Schema Id: Identifier of the schema the message belongs to
+
 binance_binancespot_marketdata_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
@@ -672,12 +722,14 @@ binance_binancespot_marketdata_sbe_v1_0.schema_id.dissect = function(buffer, off
   local value = binance_binancespot_marketdata_sbe_v1_0.schema_id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.schema_id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.schema_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Symbol Data
+
 binance_binancespot_marketdata_sbe_v1_0.symbol_data = {}
 
 -- Display: Symbol Data
@@ -691,12 +743,14 @@ binance_binancespot_marketdata_sbe_v1_0.symbol_data.dissect = function(buffer, o
   local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_marketdata_sbe_v1_0.symbol_data.display(value, packet, parent, size)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_data, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_data, range, value, display)
 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Symbol Length
+
 binance_binancespot_marketdata_sbe_v1_0.symbol_length = {}
 
 -- Size: Symbol Length
@@ -717,12 +771,14 @@ binance_binancespot_marketdata_sbe_v1_0.symbol_length.dissect = function(buffer,
   local value = binance_binancespot_marketdata_sbe_v1_0.symbol_length.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.symbol_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_length, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_length, range, value, display)
 
   return offset + length, value
 end
 
--- Template Id
+-- ***********************************************************************
+-- Template Id: Template id of the message
+
 binance_binancespot_marketdata_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
@@ -750,12 +806,14 @@ binance_binancespot_marketdata_sbe_v1_0.template_id.dissect = function(buffer, o
   local value = binance_binancespot_marketdata_sbe_v1_0.template_id.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.template_id, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.template_id, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Transact Time
+
 binance_binancespot_marketdata_sbe_v1_0.transact_time = {}
 
 -- Size: Transact Time
@@ -776,12 +834,14 @@ binance_binancespot_marketdata_sbe_v1_0.transact_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000000)):tonumber()
   local nanos = (value % UInt64(1000000)):tonumber() * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Schema version
+
 binance_binancespot_marketdata_sbe_v1_0.version = {}
 
 -- Size: Version
@@ -806,12 +866,14 @@ binance_binancespot_marketdata_sbe_v1_0.version.dissect = function(buffer, offse
   local value = binance_binancespot_marketdata_sbe_v1_0.version.parse(range)
   local display = binance_binancespot_marketdata_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.version, range, value, display)
+  tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.version, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Ask Price Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate = {}
 
 -- Display: Ask Price Calculate
@@ -826,13 +888,13 @@ binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate.composite = function
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_price_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.ask_price.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price, range, mantissa, mantissa_display)
 
-  local stored_price_exponent_entry = field_tree:add("Price Exponent: " .. tostring(stored_price_exponent))
-  stored_price_exponent_entry:set_generated()
+  local stored_price_exponent_entry = tree.add(field_tree, "Price Exponent: " .. tostring(stored_price_exponent))
+  tree.set_generated(stored_price_exponent_entry)
 
   return offset + length, value
 end
@@ -850,7 +912,9 @@ binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate.dissect = function(b
   return binance_binancespot_marketdata_sbe_v1_0.ask_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Ask Qty Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate = {}
 
 -- Display: Ask Qty Calculate
@@ -865,13 +929,13 @@ binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate.composite = function(b
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_qty_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.ask_qty.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty, range, mantissa, mantissa_display)
 
-  local stored_qty_exponent_entry = field_tree:add("Qty Exponent: " .. tostring(stored_qty_exponent))
-  stored_qty_exponent_entry:set_generated()
+  local stored_qty_exponent_entry = tree.add(field_tree, "Qty Exponent: " .. tostring(stored_qty_exponent))
+  tree.set_generated(stored_qty_exponent_entry)
 
   return offset + length, value
 end
@@ -889,7 +953,9 @@ binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate.dissect = function(buf
   return binance_binancespot_marketdata_sbe_v1_0.ask_qty.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Price Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate = {}
 
 -- Display: Bid Price Calculate
@@ -904,13 +970,13 @@ binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate.composite = function
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_price_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.bid_price.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price, range, mantissa, mantissa_display)
 
-  local stored_price_exponent_entry = field_tree:add("Price Exponent: " .. tostring(stored_price_exponent))
-  stored_price_exponent_entry:set_generated()
+  local stored_price_exponent_entry = tree.add(field_tree, "Price Exponent: " .. tostring(stored_price_exponent))
+  tree.set_generated(stored_price_exponent_entry)
 
   return offset + length, value
 end
@@ -928,7 +994,9 @@ binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate.dissect = function(b
   return binance_binancespot_marketdata_sbe_v1_0.bid_price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Bid Qty Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate = {}
 
 -- Display: Bid Qty Calculate
@@ -943,13 +1011,13 @@ binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate.composite = function(b
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_qty_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.bid_qty.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty, range, mantissa, mantissa_display)
 
-  local stored_qty_exponent_entry = field_tree:add("Qty Exponent: " .. tostring(stored_qty_exponent))
-  stored_qty_exponent_entry:set_generated()
+  local stored_qty_exponent_entry = tree.add(field_tree, "Qty Exponent: " .. tostring(stored_qty_exponent))
+  tree.set_generated(stored_qty_exponent_entry)
 
   return offset + length, value
 end
@@ -967,7 +1035,9 @@ binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate.dissect = function(buf
   return binance_binancespot_marketdata_sbe_v1_0.bid_qty.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Price Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.price_calculate = {}
 
 -- Display: Price Calculate
@@ -982,13 +1052,13 @@ binance_binancespot_marketdata_sbe_v1_0.price_calculate.composite = function(buf
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_price_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.price_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.price_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.price.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.price, range, mantissa, mantissa_display)
 
-  local stored_price_exponent_entry = field_tree:add("Price Exponent: " .. tostring(stored_price_exponent))
-  stored_price_exponent_entry:set_generated()
+  local stored_price_exponent_entry = tree.add(field_tree, "Price Exponent: " .. tostring(stored_price_exponent))
+  tree.set_generated(stored_price_exponent_entry)
 
   return offset + length, value
 end
@@ -1006,7 +1076,9 @@ binance_binancespot_marketdata_sbe_v1_0.price_calculate.dissect = function(buffe
   return binance_binancespot_marketdata_sbe_v1_0.price.dissect(buffer, offset, packet, parent)
 end
 
+-- ***********************************************************************
 -- Qty Calculate
+
 binance_binancespot_marketdata_sbe_v1_0.qty_calculate = {}
 
 -- Display: Qty Calculate
@@ -1021,13 +1093,13 @@ binance_binancespot_marketdata_sbe_v1_0.qty_calculate.composite = function(buffe
   local mantissa = range:le_int64()
   local value = mantissa:tonumber() * (10 ^ stored_qty_exponent)
   local display = binance_binancespot_marketdata_sbe_v1_0.qty_calculate.display(value)
-  local field_tree = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_calculate, range, value, display)
+  local field_tree = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty_calculate, range, value, display)
   local mantissa_display = binance_binancespot_marketdata_sbe_v1_0.qty.display(mantissa)
 
-  field_tree:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_binance_binancespot_marketdata_sbe_v1_0.fields.qty, range, mantissa, mantissa_display)
 
-  local stored_qty_exponent_entry = field_tree:add("Qty Exponent: " .. tostring(stored_qty_exponent))
-  stored_qty_exponent_entry:set_generated()
+  local stored_qty_exponent_entry = tree.add(field_tree, "Qty Exponent: " .. tostring(stored_qty_exponent))
+  tree.set_generated(stored_qty_exponent_entry)
 
   return offset + length, value
 end
@@ -1050,7 +1122,9 @@ end
 -- Dissect Binance BinanceSpot MarketData Sbe 1.0
 -----------------------------------------------------------------------
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: symbol data struct
+
 binance_binancespot_marketdata_sbe_v1_0.symbol = {}
 
 -- Calculate size of: Symbol
@@ -1107,12 +1181,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.symbol.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol, buffer(offset, 0))
     local index, value = binance_binancespot_marketdata_sbe_v1_0.symbol.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.symbol.display(packet, parent, value, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1121,7 +1195,9 @@ binance_binancespot_marketdata_sbe_v1_0.symbol.dissect = function(buffer, offset
   end
 end
 
--- Depth Diff Stream Event Message Asks Group
+-- ***********************************************************************
+-- Depth Diff Stream Event Message Asks Group: asks
+
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group = {}
 
 -- Size: Depth Diff Stream Event Message Asks Group
@@ -1140,8 +1216,8 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
 
   -- Implicit Depth Diff Stream Event Message Asks Group Index
   if depth_diff_stream_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group_index, depth_diff_stream_event_message_asks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group_index, depth_diff_stream_event_message_asks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: mantissa64
@@ -1157,12 +1233,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.dissect = function(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1171,7 +1247,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   end
 end
 
+-- ***********************************************************************
 -- Group Size 16 Encoding
+
 binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding = {}
 
 -- Size: Group Size 16 Encoding
@@ -1201,12 +1279,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.group_size_16_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.group_size_16_encoding, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1215,7 +1293,9 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect = functio
   end
 end
 
--- Depth Diff Stream Event Message Asks Groups
+-- ***********************************************************************
+-- Depth Diff Stream Event Message Asks Groups: asks Block
+
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups = {}
 
 -- Calculate size of: Depth Diff Stream Event Message Asks Groups
@@ -1258,12 +1338,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_groups, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1272,7 +1352,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   end
 end
 
--- Depth Diff Stream Event Message Bids Group
+-- ***********************************************************************
+-- Depth Diff Stream Event Message Bids Group: bids
+
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group = {}
 
 -- Size: Depth Diff Stream Event Message Bids Group
@@ -1291,8 +1373,8 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
 
   -- Implicit Depth Diff Stream Event Message Bids Group Index
   if depth_diff_stream_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group_index, depth_diff_stream_event_message_bids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group_index, depth_diff_stream_event_message_bids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: mantissa64
@@ -1308,12 +1390,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.dissect = function(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1322,7 +1404,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   end
 end
 
--- Depth Diff Stream Event Message Bids Groups
+-- ***********************************************************************
+-- Depth Diff Stream Event Message Bids Groups: bids Block
+
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups = {}
 
 -- Calculate size of: Depth Diff Stream Event Message Bids Groups
@@ -1365,12 +1449,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_groups, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1379,7 +1463,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   end
 end
 
+-- ***********************************************************************
 -- Depth Diff Stream Event Message
+
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message = {}
 
 -- Calculate size of: Depth Diff Stream Event Message
@@ -1459,12 +1545,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1473,7 +1559,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.dissect 
   end
 end
 
--- Depth Snapshot Stream Event Message Asks Group
+-- ***********************************************************************
+-- Depth Snapshot Stream Event Message Asks Group: asks
+
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group = {}
 
 -- Size: Depth Snapshot Stream Event Message Asks Group
@@ -1492,8 +1580,8 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks
 
   -- Implicit Depth Snapshot Stream Event Message Asks Group Index
   if depth_snapshot_stream_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group_index, depth_snapshot_stream_event_message_asks_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group_index, depth_snapshot_stream_event_message_asks_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: mantissa64
@@ -1509,12 +1597,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.dissect = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1523,7 +1611,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks
   end
 end
 
--- Depth Snapshot Stream Event Message Asks Groups
+-- ***********************************************************************
+-- Depth Snapshot Stream Event Message Asks Groups: asks Block
+
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups = {}
 
 -- Calculate size of: Depth Snapshot Stream Event Message Asks Groups
@@ -1566,12 +1656,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_groups, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1580,7 +1670,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks
   end
 end
 
--- Depth Snapshot Stream Event Message Bids Group
+-- ***********************************************************************
+-- Depth Snapshot Stream Event Message Bids Group: bids
+
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group = {}
 
 -- Size: Depth Snapshot Stream Event Message Bids Group
@@ -1599,8 +1691,8 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids
 
   -- Implicit Depth Snapshot Stream Event Message Bids Group Index
   if depth_snapshot_stream_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group_index, depth_snapshot_stream_event_message_bids_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group_index, depth_snapshot_stream_event_message_bids_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Price: mantissa64
@@ -1616,12 +1708,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.dissect = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1630,7 +1722,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids
   end
 end
 
--- Depth Snapshot Stream Event Message Bids Groups
+-- ***********************************************************************
+-- Depth Snapshot Stream Event Message Bids Groups: bids Block
+
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups = {}
 
 -- Calculate size of: Depth Snapshot Stream Event Message Bids Groups
@@ -1673,12 +1767,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_groups, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1687,7 +1781,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids
   end
 end
 
+-- ***********************************************************************
 -- Depth Snapshot Stream Event Message
+
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message = {}
 
 -- Calculate size of: Depth Snapshot Stream Event Message
@@ -1762,12 +1858,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1776,7 +1872,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.diss
   end
 end
 
+-- ***********************************************************************
 -- Best Bid Ask Stream Event Message
+
 binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message = {}
 
 -- Calculate size of: Best Bid Ask Stream Event Message
@@ -1861,12 +1959,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.best_bid_ask_stream_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.best_bid_ask_stream_event_message, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1875,7 +1973,9 @@ binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.dissec
   end
 end
 
--- Trades Stream Event Message Trades Group
+-- ***********************************************************************
+-- Trades Stream Event Message Trades Group: trades
+
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group = {}
 
 -- Size: Trades Stream Event Message Trades Group
@@ -1896,8 +1996,8 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
 
   -- Implicit Trades Stream Event Message Trades Group Index
   if trades_stream_event_message_trades_group_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group_index, trades_stream_event_message_trades_group_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group_index, trades_stream_event_message_trades_group_index)
+    tree.set_generated(iteration)
   end
 
   -- Id: tradeId
@@ -1919,12 +2019,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.dissect = function(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.fields(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1933,7 +2033,9 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   end
 end
 
+-- ***********************************************************************
 -- Group Size Encoding
+
 binance_binancespot_marketdata_sbe_v1_0.group_size_encoding = {}
 
 -- Size: Group Size Encoding
@@ -1963,12 +2065,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.group_size_encoding, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1977,7 +2079,9 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.dissect = function(b
   end
 end
 
--- Trades Stream Event Message Trades Groups
+-- ***********************************************************************
+-- Trades Stream Event Message Trades Groups: trades Block
+
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups = {}
 
 -- Calculate size of: Trades Stream Event Message Trades Groups
@@ -2020,12 +2124,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_groups, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_groups, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2034,7 +2138,9 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   end
 end
 
+-- ***********************************************************************
 -- Trades Stream Event Message
+
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message = {}
 
 -- Calculate size of: Trades Stream Event Message
@@ -2104,12 +2210,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2118,7 +2224,9 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.dissect = fu
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 binance_binancespot_marketdata_sbe_v1_0.payload = {}
 
 -- Dispatch: Payload
@@ -2139,7 +2247,10 @@ binance_binancespot_marketdata_sbe_v1_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Binance Sbe message header — block length, template id, schema id and version of
+-- the message root
+
 binance_binancespot_marketdata_sbe_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -2177,12 +2288,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.message_header, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2191,7 +2302,9 @@ binance_binancespot_marketdata_sbe_v1_0.message_header.dissect = function(buffer
   end
 end
 
--- Sbe Message
+-- ***********************************************************************
+-- Sbe Message: Binance Sbe message
+
 binance_binancespot_marketdata_sbe_v1_0.sbe_message = {}
 
 -- Calculate size of: Sbe Message
@@ -2233,12 +2346,12 @@ end
 binance_binancespot_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.sbe_message, buffer(offset, 0))
     local index = binance_binancespot_marketdata_sbe_v1_0.sbe_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = binance_binancespot_marketdata_sbe_v1_0.sbe_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2247,7 +2360,9 @@ binance_binancespot_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, o
   end
 end
 
--- Frame
+-- ***********************************************************************
+-- Frame: Binance WebSocket binary frame payload: one Sbe message
+
 binance_binancespot_marketdata_sbe_v1_0.frame = {}
 
 -- Verify required size of WebSocket packet
@@ -2306,7 +2421,7 @@ function omi_binance_binancespot_marketdata_sbe_v1_0.dissector(buffer, packet, p
   packet.cols.protocol = omi_binance_binancespot_marketdata_sbe_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_binance_binancespot_marketdata_sbe_v1_0, buffer(), omi_binance_binancespot_marketdata_sbe_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0, buffer(), omi_binance_binancespot_marketdata_sbe_v1_0.description, "("..buffer:len().." Bytes)")
   return binance_binancespot_marketdata_sbe_v1_0.frame.dissect(buffer, packet, protocol)
 end
 

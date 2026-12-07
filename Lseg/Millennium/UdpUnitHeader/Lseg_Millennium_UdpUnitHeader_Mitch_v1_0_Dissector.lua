@@ -74,6 +74,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -90,7 +104,9 @@ end
 -- Lseg Millennium UdpUnitHeader Mitch 1.0 Fields
 -----------------------------------------------------------------------
 
--- Length
+-- ***********************************************************************
+-- Length: Length of the message block including the header and all payload messages
+
 lseg_millennium_udpunitheader_mitch_v1_0.length = {}
 
 -- Size: Length
@@ -111,12 +127,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.length.dissect = function(buffer, offse
   local value = lseg_millennium_udpunitheader_mitch_v1_0.length.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.length, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Market Data Group
+-- ***********************************************************************
+-- Market Data Group: Identity of the market data group the payload messages relate to
+
 lseg_millennium_udpunitheader_mitch_v1_0.market_data_group = {}
 
 -- Size: Market Data Group
@@ -137,12 +155,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.dissect = function(bu
   local value = lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.market_data_group, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.market_data_group, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of payload messages that will follow the header
+
 lseg_millennium_udpunitheader_mitch_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -163,12 +183,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_count.dissect = function(buffer
   local value = lseg_millennium_udpunitheader_mitch_v1_0.message_count.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of message including this field
+
 lseg_millennium_udpunitheader_mitch_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -189,12 +211,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_length.dissect = function(buffe
   local value = lseg_millennium_udpunitheader_mitch_v1_0.message_length.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 lseg_millennium_udpunitheader_mitch_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -215,12 +239,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_type.dissect = function(buffer,
   local value = lseg_millennium_udpunitheader_mitch_v1_0.message_type.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Raw bytes
+
 lseg_millennium_udpunitheader_mitch_v1_0.payload = {}
 
 -- Display: Payload
@@ -234,12 +260,14 @@ lseg_millennium_udpunitheader_mitch_v1_0.payload.dissect = function(buffer, offs
   local value = range:bytes():tohex(false, " ")
   local display = lseg_millennium_udpunitheader_mitch_v1_0.payload.display(value, packet, parent, size)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.payload, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first payload message
+
 lseg_millennium_udpunitheader_mitch_v1_0.sequence_number = {}
 
 -- Size: Sequence Number
@@ -260,7 +288,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.dissect = function(buff
   local value = lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
@@ -270,7 +298,9 @@ end
 -- Dissect Lseg Millennium UdpUnitHeader Mitch 1.0
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Mitch Udp Message Header
+
 lseg_millennium_udpunitheader_mitch_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -300,12 +330,12 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_header, buffer(offset, 0))
     local index = lseg_millennium_udpunitheader_mitch_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_udpunitheader_mitch_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -314,7 +344,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_header.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 lseg_millennium_udpunitheader_mitch_v1_0.message = {}
 
 -- Display: Message
@@ -328,8 +360,8 @@ lseg_millennium_udpunitheader_mitch_v1_0.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -356,16 +388,16 @@ lseg_millennium_udpunitheader_mitch_v1_0.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_millennium_udpunitheader_mitch_v1_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = lseg_millennium_udpunitheader_mitch_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -381,7 +413,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.message.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Unit Header
+
 lseg_millennium_udpunitheader_mitch_v1_0.unit_header = {}
 
 -- Size: Unit Header
@@ -419,12 +453,12 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.unit_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.unit_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.unit_header, buffer(offset, 0))
     local index = lseg_millennium_udpunitheader_mitch_v1_0.unit_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = lseg_millennium_udpunitheader_mitch_v1_0.unit_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -433,7 +467,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.unit_header.dissect = function(buffer, 
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Mitch Udp Packet
+
 lseg_millennium_udpunitheader_mitch_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -504,7 +540,7 @@ function omi_lseg_millennium_udpunitheader_mitch_v1_0.dissector(buffer, packet, 
   packet.cols.protocol = omi_lseg_millennium_udpunitheader_mitch_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0, buffer(), omi_lseg_millennium_udpunitheader_mitch_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_lseg_millennium_udpunitheader_mitch_v1_0, buffer(), omi_lseg_millennium_udpunitheader_mitch_v1_0.description, "("..buffer:len().." Bytes)")
   return lseg_millennium_udpunitheader_mitch_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

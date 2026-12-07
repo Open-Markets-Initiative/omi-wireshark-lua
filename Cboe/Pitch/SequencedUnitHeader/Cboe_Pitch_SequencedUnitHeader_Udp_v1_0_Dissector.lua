@@ -65,10 +65,27 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Cboe Pitch SequencedUnitHeader Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_pitch_sequencedunitheader_udp_v1_0.length = {}
 
 -- Size: Length
@@ -89,12 +106,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.length.dissect = function(buffer, offset
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.length.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_pitch_sequencedunitheader_udp_v1_0.message_count = {}
 
 -- Size: Message Count
@@ -115,12 +134,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_count.dissect = function(buffer,
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_count.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_pitch_sequencedunitheader_udp_v1_0.message_length = {}
 
 -- Size: Message Length
@@ -141,12 +162,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_length.dissect = function(buffer
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_length.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_pitch_sequencedunitheader_udp_v1_0.message_type = {}
 
 -- Size: Message Type
@@ -167,12 +190,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_type.dissect = function(buffer, 
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_type.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Raw message bytes
+
 cboe_pitch_sequencedunitheader_udp_v1_0.payload = {}
 
 -- Display: Payload
@@ -186,12 +211,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.payload.dissect = function(buffer, offse
   local value = range:bytes():tohex(false, " ")
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.payload.display(value, packet, parent, size)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.payload, range, range:raw(), display)
 
   return offset + size, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_pitch_sequencedunitheader_udp_v1_0.sequence = {}
 
 -- Size: Sequence
@@ -212,12 +239,14 @@ cboe_pitch_sequencedunitheader_udp_v1_0.sequence.dissect = function(buffer, offs
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.sequence.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_pitch_sequencedunitheader_udp_v1_0.unit = {}
 
 -- Size: Unit
@@ -238,7 +267,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.unit.dissect = function(buffer, offset, 
   local value = cboe_pitch_sequencedunitheader_udp_v1_0.unit.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.unit, range, value, display)
 
   return offset + length, value
 end
@@ -248,7 +277,9 @@ end
 -- Dissect Cboe Pitch SequencedUnitHeader Udp 1.0
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_pitch_sequencedunitheader_udp_v1_0.message_header = {}
 
 -- Size: Message Header
@@ -278,12 +309,12 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_header, buffer(offset, 0))
     local index = cboe_pitch_sequencedunitheader_udp_v1_0.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -292,7 +323,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_header.dissect = function(buffer
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_pitch_sequencedunitheader_udp_v1_0.message = {}
 
 -- Read runtime size of: Message
@@ -316,8 +349,8 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message.fields = function(buffer, offset
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -342,11 +375,11 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message.dissect = function(buffer, offse
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message, buffer(offset, 0))
     local current = cboe_pitch_sequencedunitheader_udp_v1_0.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_pitch_sequencedunitheader_udp_v1_0.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -357,7 +390,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message.dissect = function(buffer, offse
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_pitch_sequencedunitheader_udp_v1_0.heartbeat = {}
 
 -- Display: Heartbeat
@@ -374,7 +409,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_pitch_sequencedunitheader_udp_v1_0.messages = {}
 
 -- Dispatch: Messages
@@ -400,7 +437,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.messages.dissect = function(buffer, offs
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_pitch_sequencedunitheader_udp_v1_0.packet_header = {}
 
 -- Size: Packet Header
@@ -438,12 +477,12 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.packet_header, buffer(offset, 0))
     local index = cboe_pitch_sequencedunitheader_udp_v1_0.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_pitch_sequencedunitheader_udp_v1_0.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -452,7 +491,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.packet_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_pitch_sequencedunitheader_udp_v1_0.packet = {}
 
 -- Verify required size of Udp packet
@@ -491,7 +532,7 @@ function omi_cboe_pitch_sequencedunitheader_udp_v1_0.dissector(buffer, packet, p
   packet.cols.protocol = omi_cboe_pitch_sequencedunitheader_udp_v1_0.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0, buffer(), omi_cboe_pitch_sequencedunitheader_udp_v1_0.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_pitch_sequencedunitheader_udp_v1_0, buffer(), omi_cboe_pitch_sequencedunitheader_udp_v1_0.description, "("..buffer:len().." Bytes)")
   return cboe_pitch_sequencedunitheader_udp_v1_0.packet.dissect(buffer, packet, protocol)
 end
 

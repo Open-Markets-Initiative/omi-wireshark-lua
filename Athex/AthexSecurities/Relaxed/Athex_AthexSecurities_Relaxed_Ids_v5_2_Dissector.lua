@@ -145,6 +145,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -211,7 +225,9 @@ end
 -- Athex AthexSecurities Relaxed Ids 5.2 Fields
 -----------------------------------------------------------------------
 
--- Coaf
+-- ***********************************************************************
+-- Coaf: Mifid II deferral flag COAF
+
 athex_athexsecurities_relaxed_ids_v5_2.coaf = {}
 
 -- Size: Coaf
@@ -237,12 +253,14 @@ athex_athexsecurities_relaxed_ids_v5_2.coaf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.coaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.coaf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.coaf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.coaf, range, value, display)
 
   return offset + length, value
 end
 
--- Datf
+-- ***********************************************************************
+-- Datf: Mifid II deferral flag DATF
+
 athex_athexsecurities_relaxed_ids_v5_2.datf = {}
 
 -- Size: Datf
@@ -268,12 +286,14 @@ athex_athexsecurities_relaxed_ids_v5_2.datf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.datf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.datf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.datf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.datf, range, value, display)
 
   return offset + length, value
 end
 
--- Deferral Indicator
+-- ***********************************************************************
+-- Deferral Indicator: Whether publication of the trade is deferred
+
 athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator = {}
 
 -- Size: Deferral Indicator
@@ -299,12 +319,14 @@ athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.dissect = function(buf
   local value = athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.deferral_indicator, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.deferral_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Delivery Type
+-- ***********************************************************************
+-- Delivery Type: How the instrument settles. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.delivery_type = {}
 
 -- Size: Delivery Type
@@ -328,12 +350,14 @@ athex_athexsecurities_relaxed_ids_v5_2.delivery_type.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.delivery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.delivery_type, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.delivery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Etx
+-- ***********************************************************************
+-- Etx: Signals the end of the packet's text
+
 athex_athexsecurities_relaxed_ids_v5_2.etx = {}
 
 -- Size: Etx
@@ -358,12 +382,15 @@ athex_athexsecurities_relaxed_ids_v5_2.etx.dissect = function(buffer, offset, pa
   local value = athex_athexsecurities_relaxed_ids_v5_2.etx.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.etx, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.etx, range, value, display)
 
   return offset + length, value
 end
 
--- Event Time
+-- ***********************************************************************
+-- Event Time: Time the event was processed, expressed as Utc, which may be prior to the current
+-- trading date
+
 athex_athexsecurities_relaxed_ids_v5_2.event_time = {}
 
 -- Size: Event Time
@@ -392,7 +419,7 @@ athex_athexsecurities_relaxed_ids_v5_2.event_time.dissect = function(buffer, off
   end
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Event Time: " .. text)
     return offset + length, text
   end
@@ -407,12 +434,14 @@ athex_athexsecurities_relaxed_ids_v5_2.event_time.dissect = function(buffer, off
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = micros * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Expiry Date
+-- ***********************************************************************
+-- Expiry Date: Expiry date of the instrument. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.expiry_date = {}
 
 -- Size: Expiry Date
@@ -434,12 +463,14 @@ athex_athexsecurities_relaxed_ids_v5_2.expiry_date.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.expiry_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.expiry_date, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.expiry_date, range, value, display)
 
   return offset + length, value
 end
 
--- Fula
+-- ***********************************************************************
+-- Fula: Mifid II deferral flag FULA
+
 athex_athexsecurities_relaxed_ids_v5_2.fula = {}
 
 -- Size: Fula
@@ -465,12 +496,14 @@ athex_athexsecurities_relaxed_ids_v5_2.fula.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.fula.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fula.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fula, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fula, range, value, display)
 
   return offset + length, value
 end
 
--- Fulf
+-- ***********************************************************************
+-- Fulf: Mifid II deferral flag FULF
+
 athex_athexsecurities_relaxed_ids_v5_2.fulf = {}
 
 -- Size: Fulf
@@ -496,12 +529,14 @@ athex_athexsecurities_relaxed_ids_v5_2.fulf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.fulf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulf, range, value, display)
 
   return offset + length, value
 end
 
--- Fulj
+-- ***********************************************************************
+-- Fulj: Mifid II deferral flag FULJ
+
 athex_athexsecurities_relaxed_ids_v5_2.fulj = {}
 
 -- Size: Fulj
@@ -527,12 +562,14 @@ athex_athexsecurities_relaxed_ids_v5_2.fulj.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.fulj.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulj.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulj, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulj, range, value, display)
 
   return offset + length, value
 end
 
--- Fulv
+-- ***********************************************************************
+-- Fulv: Mifid II deferral flag FULV
+
 athex_athexsecurities_relaxed_ids_v5_2.fulv = {}
 
 -- Size: Fulv
@@ -558,12 +595,14 @@ athex_athexsecurities_relaxed_ids_v5_2.fulv.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.fulv.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulv.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulv, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulv, range, value, display)
 
   return offset + length, value
 end
 
--- Fwaf
+-- ***********************************************************************
+-- Fwaf: Mifid II deferral flag FWAF
+
 athex_athexsecurities_relaxed_ids_v5_2.fwaf = {}
 
 -- Size: Fwaf
@@ -589,12 +628,14 @@ athex_athexsecurities_relaxed_ids_v5_2.fwaf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.fwaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fwaf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fwaf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fwaf, range, value, display)
 
   return offset + length, value
 end
 
--- Idaf
+-- ***********************************************************************
+-- Idaf: Mifid II deferral flag IDAF
+
 athex_athexsecurities_relaxed_ids_v5_2.idaf = {}
 
 -- Size: Idaf
@@ -620,12 +661,14 @@ athex_athexsecurities_relaxed_ids_v5_2.idaf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.idaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.idaf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.idaf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.idaf, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Classification
+-- ***********************************************************************
+-- Instrument Classification: Iso 10962 Cfi code of the instrument
+
 athex_athexsecurities_relaxed_ids_v5_2.instrument_classification = {}
 
 -- Size: Instrument Classification
@@ -643,12 +686,14 @@ athex_athexsecurities_relaxed_ids_v5_2.instrument_classification.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.instrument_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_classification, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Full Name
+-- ***********************************************************************
+-- Instrument Full Name: Full name of the instrument. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.instrument_full_name = {}
 
 -- Size: Instrument Full Name
@@ -666,12 +711,14 @@ athex_athexsecurities_relaxed_ids_v5_2.instrument_full_name.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.instrument_full_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_full_name, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_full_name, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id
+-- ***********************************************************************
+-- Instrument Id: Isin code of the instrument, as Iso 6166 defines it. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.instrument_id = {}
 
 -- Size: Instrument Id
@@ -689,12 +736,14 @@ athex_athexsecurities_relaxed_ids_v5_2.instrument_id.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.instrument_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_id, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_id, range, value, display)
 
   return offset + length, value
 end
 
--- Instrument Id Type
+-- ***********************************************************************
+-- Instrument Id Type: Whether an Isin is available for the instrument
+
 athex_athexsecurities_relaxed_ids_v5_2.instrument_id_type = {}
 
 -- Size: Instrument Id Type
@@ -717,12 +766,14 @@ athex_athexsecurities_relaxed_ids_v5_2.instrument_id_type.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.instrument_id_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_id_type, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.instrument_id_type, range, value, display)
 
   return offset + length, value
 end
 
--- Lmtf
+-- ***********************************************************************
+-- Lmtf: Mifid II deferral flag LMTF
+
 athex_athexsecurities_relaxed_ids_v5_2.lmtf = {}
 
 -- Size: Lmtf
@@ -748,12 +799,15 @@ athex_athexsecurities_relaxed_ids_v5_2.lmtf.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.lmtf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.lmtf.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lmtf, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lmtf, range, value, display)
 
   return offset + length, value
 end
 
--- Lrc
+-- ***********************************************************************
+-- Lrc: Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all
+-- message bytes from the header up to and including the Etx
+
 athex_athexsecurities_relaxed_ids_v5_2.lrc = {}
 
 -- Size: Lrc
@@ -774,12 +828,14 @@ athex_athexsecurities_relaxed_ids_v5_2.lrc.dissect = function(buffer, offset, pa
   local value = athex_athexsecurities_relaxed_ids_v5_2.lrc.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lrc, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lrc, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Date
+-- ***********************************************************************
+-- Maturity Date: Maturity date of the instrument. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.maturity_date = {}
 
 -- Size: Maturity Date
@@ -801,12 +857,15 @@ athex_athexsecurities_relaxed_ids_v5_2.maturity_date.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.maturity_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.maturity_date, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category
+-- ***********************************************************************
+-- Message Category: Identifies the category of the transmitted message, and selects the Message
+-- Text that follows the header
+
 athex_athexsecurities_relaxed_ids_v5_2.message_category = {}
 
 -- Size: Message Category
@@ -832,12 +891,18 @@ athex_athexsecurities_relaxed_ids_v5_2.message_category.dissect = function(buffe
   local value = athex_athexsecurities_relaxed_ids_v5_2.message_category.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_category, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: Sequence number of the packet. The first message sent has a sequence
+-- number of zero and every message thereafter increments it by one, except a Line Verification
+-- control message, which repeats the number of the last message sent. A vendor asks the Ids to
+-- retransmit by naming the first and last sequence numbers to send, and a retransmitted packet
+-- carries its original number
+
 athex_athexsecurities_relaxed_ids_v5_2.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -857,25 +922,29 @@ athex_athexsecurities_relaxed_ids_v5_2.message_sequence_number.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Message Subcategory
+-- ***********************************************************************
+-- Message Subcategory: Identifies the financial product whose information is conveyed and imposes a
+-- second level of categorization upon it. The Ids sends one space when the packet's category is not
+-- directly related to a specific financial product
+
 athex_athexsecurities_relaxed_ids_v5_2.message_subcategory = {}
 
 -- Size: Message Subcategory
@@ -930,12 +999,15 @@ athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.dissect = function(bu
   local value = athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_subcategory, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_subcategory, range, value, display)
 
   return offset + length, value
 end
 
--- Notation Of The Quantity In Measurement Unit
+-- ***********************************************************************
+-- Notation Of The Quantity In Measurement Unit: TOCD for tons of carbon dioxide equivalent, or free
+-- text otherwise Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.notation_of_the_quantity_in_measurement_unit = {}
 
 -- Size: Notation Of The Quantity In Measurement Unit
@@ -953,12 +1025,14 @@ athex_athexsecurities_relaxed_ids_v5_2.notation_of_the_quantity_in_measurement_u
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.notation_of_the_quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notation_of_the_quantity_in_measurement_unit, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notation_of_the_quantity_in_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Amount
+-- ***********************************************************************
+-- Notional Amount: Notional amount of the trade. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.notional_amount = {}
 
 -- Size: Notional Amount
@@ -984,19 +1058,21 @@ athex_athexsecurities_relaxed_ids_v5_2.notional_amount.dissect = function(buffer
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.notional_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_amount, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Notional Currency
+-- ***********************************************************************
+-- Notional Currency: Currency the notional amount is expressed in. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.notional_currency = {}
 
 -- Size: Notional Currency
@@ -1014,12 +1090,14 @@ athex_athexsecurities_relaxed_ids_v5_2.notional_currency.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.notional_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_currency, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Option Exercise Style
+-- ***********************************************************************
+-- Option Exercise Style: Exercise style of the option. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.option_exercise_style = {}
 
 -- Size: Option Exercise Style
@@ -1045,12 +1123,14 @@ athex_athexsecurities_relaxed_ids_v5_2.option_exercise_style.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.option_exercise_style.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.option_exercise_style, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.option_exercise_style, range, value, display)
 
   return offset + length, value
 end
 
--- Option Type
+-- ***********************************************************************
+-- Option Type: Whether the option is a put or a call. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.option_type = {}
 
 -- Size: Option Type
@@ -1074,12 +1154,18 @@ athex_athexsecurities_relaxed_ids_v5_2.option_type.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.option_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.option_type, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.option_type, range, value, display)
 
   return offset + length, value
 end
 
--- Otc Post Trade Indicator
+-- ***********************************************************************
+-- Otc Post Trade Indicator: Bitmap of one or more flags: bit 1 BENC benchmark, bit 2 ACTX agency
+-- cross, bit 3 LRGS large in scale, bit 4 ILQD illiquid instrument, bit 5 SIZE above specified
+-- size, bit 6 CANC cancellations, bit 7 AMND amendments, bit 8 SDIV special dividend, bit 9 RPRI
+-- price improvement, bit 10 DUPL duplicative, bit 11 TNCP not contributing to price discovery
+-- process, bit 12 TPAC package, bit 13 XFPH exchange for physical Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator = {}
 
 -- Size: Otc Post Trade Indicator
@@ -1099,25 +1185,28 @@ athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: No Value")
+    tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Otc Post Trade Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: Eighteen digits of which thirteen may be fraction digits when the price is a monetary
+-- value, ten when it is a percentage or a yield, and seventeen when it is basis points
+
 athex_athexsecurities_relaxed_ids_v5_2.price = {}
 
 -- Size: Price
@@ -1143,19 +1232,21 @@ athex_athexsecurities_relaxed_ids_v5_2.price.dissect = function(buffer, offset, 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Currency
+-- ***********************************************************************
+-- Price Currency: Currency the price is expressed in. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.price_currency = {}
 
 -- Size: Price Currency
@@ -1173,12 +1264,14 @@ athex_athexsecurities_relaxed_ids_v5_2.price_currency.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_currency, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Price Multiplier
+-- ***********************************************************************
+-- Price Multiplier: Price multiplier of the instrument. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.price_multiplier = {}
 
 -- Size: Price Multiplier
@@ -1204,19 +1297,21 @@ athex_athexsecurities_relaxed_ids_v5_2.price_multiplier.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_multiplier, range, value, "Price Multiplier: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_multiplier, range, value, "Price Multiplier: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price Multiplier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.price_multiplier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_multiplier, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_multiplier, range, value, display)
 
   return offset + length, value
 end
 
--- Price Notation
+-- ***********************************************************************
+-- Price Notation: How the price is expressed
+
 athex_athexsecurities_relaxed_ids_v5_2.price_notation = {}
 
 -- Size: Price Notation
@@ -1243,12 +1338,15 @@ athex_athexsecurities_relaxed_ids_v5_2.price_notation.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_notation, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Publication Timestamp
+-- ***********************************************************************
+-- Publication Timestamp: Local time the packet was created in the Ids subsystem, as
+-- YYYYMMDDHHMMSSdddddd to the microsecond
+
 athex_athexsecurities_relaxed_ids_v5_2.publication_timestamp = {}
 
 -- Size: Publication Timestamp
@@ -1277,7 +1375,7 @@ athex_athexsecurities_relaxed_ids_v5_2.publication_timestamp.dissect = function(
   end
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Publication Timestamp: " .. text)
     return offset + length, text
   end
@@ -1292,12 +1390,15 @@ athex_athexsecurities_relaxed_ids_v5_2.publication_timestamp.dissect = function(
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = micros * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Seventeen fraction digits when the quantity is a number of units, and five when it is a
+-- monetary or nominal value
+
 athex_athexsecurities_relaxed_ids_v5_2.quantity = {}
 
 -- Size: Quantity
@@ -1323,19 +1424,22 @@ athex_athexsecurities_relaxed_ids_v5_2.quantity.dissect = function(buffer, offse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity, range, value, "Quantity: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity, range, value, "Quantity: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Currency
+-- ***********************************************************************
+-- Quantity Currency: Currency the quantity is expressed in, and spaces when the Quantity expresses
+-- units. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.quantity_currency = {}
 
 -- Size: Quantity Currency
@@ -1353,12 +1457,14 @@ athex_athexsecurities_relaxed_ids_v5_2.quantity_currency.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.quantity_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_currency, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity In Measurement Unit
+-- ***********************************************************************
+-- Quantity In Measurement Unit: Quantity expressed in the measurement unit. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.quantity_in_measurement_unit = {}
 
 -- Size: Quantity In Measurement Unit
@@ -1384,19 +1490,22 @@ athex_athexsecurities_relaxed_ids_v5_2.quantity_in_measurement_unit.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_in_measurement_unit, range, value, "Quantity In Measurement Unit: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_in_measurement_unit, range, value, "Quantity In Measurement Unit: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity In Measurement Unit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_in_measurement_unit, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_in_measurement_unit, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Id
+-- ***********************************************************************
+-- Quote Id: Unique sequential number generated internally by the Member based on Instrument ID,
+-- Mic, currency and Lei
+
 athex_athexsecurities_relaxed_ids_v5_2.quote_id = {}
 
 -- Size: Quote Id
@@ -1414,12 +1523,14 @@ athex_athexsecurities_relaxed_ids_v5_2.quote_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.quote_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_id, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_id, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Liquidity
+-- ***********************************************************************
+-- Quote Liquidity: Whether the market for the instrument is liquid
+
 athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity = {}
 
 -- Size: Quote Liquidity
@@ -1445,12 +1556,14 @@ athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.dissect = function(buffer
   local value = athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_liquidity, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_liquidity, range, value, display)
 
   return offset + length, value
 end
 
--- Quote Type
+-- ***********************************************************************
+-- Quote Type: Which side of the market the quote is
+
 athex_athexsecurities_relaxed_ids_v5_2.quote_type = {}
 
 -- Size: Quote Type
@@ -1476,12 +1589,14 @@ athex_athexsecurities_relaxed_ids_v5_2.quote_type.dissect = function(buffer, off
   local value = athex_athexsecurities_relaxed_ids_v5_2.quote_type.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.quote_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_type, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_type, range, value, display)
 
   return offset + length, value
 end
 
--- Report Status
+-- ***********************************************************************
+-- Report Status: Whether the report is new or a cancellation
+
 athex_athexsecurities_relaxed_ids_v5_2.report_status = {}
 
 -- Size: Report Status
@@ -1505,12 +1620,14 @@ athex_athexsecurities_relaxed_ids_v5_2.report_status.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.report_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.report_status, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.report_status, range, value, display)
 
   return offset + length, value
 end
 
--- Soh
+-- ***********************************************************************
+-- Soh: First character of every message packet, signalling the beginning of the packet
+
 athex_athexsecurities_relaxed_ids_v5_2.soh = {}
 
 -- Size: Soh
@@ -1535,12 +1652,15 @@ athex_athexsecurities_relaxed_ids_v5_2.soh.dissect = function(buffer, offset, pa
   local value = athex_athexsecurities_relaxed_ids_v5_2.soh.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.soh, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.soh, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: Thirteen fraction digits when the price is a monetary value, ten when it is a
+-- percentage or a yield, and seventeen when it is basis points Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.strike_price = {}
 
 -- Size: Strike Price
@@ -1566,19 +1686,21 @@ athex_athexsecurities_relaxed_ids_v5_2.strike_price.dissect = function(buffer, o
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
+    local item = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
     item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = athex_athexsecurities_relaxed_ids_v5_2.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Currency
+-- ***********************************************************************
+-- Strike Price Currency: Currency the strike price is expressed in. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.strike_price_currency = {}
 
 -- Size: Strike Price Currency
@@ -1596,12 +1718,14 @@ athex_athexsecurities_relaxed_ids_v5_2.strike_price_currency.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.strike_price_currency.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price_currency, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price_currency, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Notation
+-- ***********************************************************************
+-- Strike Price Notation: How the strike price is expressed. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.strike_price_notation = {}
 
 -- Size: Strike Price Notation
@@ -1628,12 +1752,15 @@ athex_athexsecurities_relaxed_ids_v5_2.strike_price_notation.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.strike_price_notation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price_notation, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price_notation, range, value, display)
 
   return offset + length, value
 end
 
--- Submitting Entity Identification Code
+-- ***********************************************************************
+-- Submitting Entity Identification Code: Legal entity identifier of the quote submitting entity, as
+-- Iso 17442 defines it
+
 athex_athexsecurities_relaxed_ids_v5_2.submitting_entity_identification_code = {}
 
 -- Size: Submitting Entity Identification Code
@@ -1651,12 +1778,15 @@ athex_athexsecurities_relaxed_ids_v5_2.submitting_entity_identification_code.dis
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.submitting_entity_identification_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.submitting_entity_identification_code, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.submitting_entity_identification_code, range, value, display)
 
   return offset + length, value
 end
 
--- Term Of The Underlying Index
+-- ***********************************************************************
+-- Term Of The Underlying Index: Three digits of term followed by its unit, DAYS, WEEK, MNTH or YEAR
+-- Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.term_of_the_underlying_index = {}
 
 -- Size: Term Of The Underlying Index
@@ -1674,12 +1804,14 @@ athex_athexsecurities_relaxed_ids_v5_2.term_of_the_underlying_index.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.term_of_the_underlying_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.term_of_the_underlying_index, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.term_of_the_underlying_index, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id
+-- ***********************************************************************
+-- Trade Id: Identifier of the trade
+
 athex_athexsecurities_relaxed_ids_v5_2.trade_id = {}
 
 -- Size: Trade Id
@@ -1697,12 +1829,14 @@ athex_athexsecurities_relaxed_ids_v5_2.trade_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.trade_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.trade_id, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.trade_id, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Id Indicator
+-- ***********************************************************************
+-- Trade Id Indicator: Which system assigned the Trade ID
+
 athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator = {}
 
 -- Size: Trade Id Indicator
@@ -1728,12 +1862,15 @@ athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.dissect = function(buf
   local value = athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.trade_id_indicator, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.trade_id_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date And Time
+-- ***********************************************************************
+-- Trading Date And Time: Date and time of the trade, expressed as Utc, which may be prior to the
+-- current trading date
+
 athex_athexsecurities_relaxed_ids_v5_2.trading_date_and_time = {}
 
 -- Size: Trading Date And Time
@@ -1762,7 +1899,7 @@ athex_athexsecurities_relaxed_ids_v5_2.trading_date_and_time.dissect = function(
   end
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
-    local item = parent:add(field, range, NSTime.new(0, 0))
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
     item:set_text("Trading Date And Time: " .. text)
     return offset + length, text
   end
@@ -1777,12 +1914,14 @@ athex_athexsecurities_relaxed_ids_v5_2.trading_date_and_time.dissect = function(
 
   local seconds = days * 86400 + hour * 3600 + minute * 60 + second
   local nanos = micros * 1000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text
 end
 
--- Transaction To Be Cleared
+-- ***********************************************************************
+-- Transaction To Be Cleared: Whether the transaction is to be cleared
+
 athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared = {}
 
 -- Size: Transaction To Be Cleared
@@ -1808,12 +1947,14 @@ athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.dissect = funct
   local value = athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.transaction_to_be_cleared, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.transaction_to_be_cleared, range, value, display)
 
   return offset + length, value
 end
 
--- Type Emission Allowance
+-- ***********************************************************************
+-- Type Emission Allowance: Type of the emission allowance. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.type_emission_allowance = {}
 
 -- Size: Type Emission Allowance
@@ -1839,12 +1980,15 @@ athex_athexsecurities_relaxed_ids_v5_2.type_emission_allowance.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.type_emission_allowance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.type_emission_allowance, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.type_emission_allowance, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Index Name
+-- ***********************************************************************
+-- Underlying Index Name: One of the index codes of section 5.1, or free text when the index name is
+-- not in that list Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.underlying_index_name = {}
 
 -- Size: Underlying Index Name
@@ -1862,12 +2006,14 @@ athex_athexsecurities_relaxed_ids_v5_2.underlying_index_name.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.underlying_index_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.underlying_index_name, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.underlying_index_name, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Instrument Code
+-- ***********************************************************************
+-- Underlying Instrument Code: Isin code of the underlying instrument. Conditionally required.
+
 athex_athexsecurities_relaxed_ids_v5_2.underlying_instrument_code = {}
 
 -- Size: Underlying Instrument Code
@@ -1885,12 +2031,16 @@ athex_athexsecurities_relaxed_ids_v5_2.underlying_instrument_code.dissect = func
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.underlying_instrument_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.underlying_instrument_code, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.underlying_instrument_code, range, value, display)
 
   return offset + length, value
 end
 
--- Vendor Identifier
+-- ***********************************************************************
+-- Vendor Identifier: Identifies the Data Vendor the packet is intended for: two spaces for every
+-- vendor, which is the value of every packet sent during the trading session, TV for a test vendor,
+-- or a vendor code, which the Ids sends only during retransmission
+
 athex_athexsecurities_relaxed_ids_v5_2.vendor_identifier = {}
 
 -- Size: Vendor Identifier
@@ -1908,12 +2058,15 @@ athex_athexsecurities_relaxed_ids_v5_2.vendor_identifier.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.vendor_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.vendor_identifier, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.vendor_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Venue
+-- ***********************************************************************
+-- Venue: Market Identification Code of the Market the instrument belongs to, XOFF for over the
+-- counter or SINT for a systematic internaliser
+
 athex_athexsecurities_relaxed_ids_v5_2.venue = {}
 
 -- Size: Venue
@@ -1931,12 +2084,16 @@ athex_athexsecurities_relaxed_ids_v5_2.venue.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.venue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue, range, value, display)
 
   return offset + length, value
 end
 
--- Venue ID
+-- ***********************************************************************
+-- Venue ID: Market Identification Code of the Exchange or Regulated Market publishing the packet's
+-- information, as Iso 10383 defines it. Control message packets such as Line Verification carry
+-- four spaces
+
 athex_athexsecurities_relaxed_ids_v5_2.venue_id = {}
 
 -- Size: Venue ID
@@ -1954,12 +2111,15 @@ athex_athexsecurities_relaxed_ids_v5_2.venue_id.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.venue_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue_id, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue_id, range, value, display)
 
   return offset + length, value
 end
 
--- Venue Mic
+-- ***********************************************************************
+-- Venue Mic: Market Identification Code of the Market the instrument belongs to, as Iso 10383
+-- defines it
+
 athex_athexsecurities_relaxed_ids_v5_2.venue_mic = {}
 
 -- Size: Venue Mic
@@ -1977,12 +2137,14 @@ athex_athexsecurities_relaxed_ids_v5_2.venue_mic.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = athex_athexsecurities_relaxed_ids_v5_2.venue_mic.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue_mic, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.venue_mic, range, value, display)
 
   return offset + length, value
 end
 
--- Volo
+-- ***********************************************************************
+-- Volo: Mifid II deferral flag VOLO
+
 athex_athexsecurities_relaxed_ids_v5_2.volo = {}
 
 -- Size: Volo
@@ -2008,12 +2170,14 @@ athex_athexsecurities_relaxed_ids_v5_2.volo.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.volo.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.volo.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volo, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volo, range, value, display)
 
   return offset + length, value
 end
 
--- Volw
+-- ***********************************************************************
+-- Volw: Mifid II deferral flag VOLW
+
 athex_athexsecurities_relaxed_ids_v5_2.volw = {}
 
 -- Size: Volw
@@ -2039,7 +2203,7 @@ athex_athexsecurities_relaxed_ids_v5_2.volw.dissect = function(buffer, offset, p
   local value = athex_athexsecurities_relaxed_ids_v5_2.volw.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.volw.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volw, range, value, display)
+  tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volw, range, value, display)
 
   return offset + length, value
 end
@@ -2049,7 +2213,10 @@ end
 -- Dissect Athex AthexSecurities Relaxed Ids 5.2
 -----------------------------------------------------------------------
 
--- Apa Pre Trade Message
+-- ***********************************************************************
+-- Apa Pre Trade Message: Transmitted whenever a quote is reported to the Ids subsystem by the Athex
+-- Apa service, for the Athex Apa pre trade transparency service
+
 athex_athexsecurities_relaxed_ids_v5_2.apa_pre_trade_message = {}
 
 -- Size: Apa Pre Trade Message
@@ -2199,12 +2366,12 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.apa_pre_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_pre_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_pre_trade_message, buffer(offset, 0))
     local index = athex_athexsecurities_relaxed_ids_v5_2.apa_pre_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexsecurities_relaxed_ids_v5_2.apa_pre_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2213,7 +2380,10 @@ athex_athexsecurities_relaxed_ids_v5_2.apa_pre_trade_message.dissect = function(
   end
 end
 
--- Apa Post Trade Message
+-- ***********************************************************************
+-- Apa Post Trade Message: Transmitted whenever a trade is reported to the Ids subsystem, for the
+-- Athex Apa post trade transparency service required by Mifid II
+
 athex_athexsecurities_relaxed_ids_v5_2.apa_post_trade_message = {}
 
 -- Size: Apa Post Trade Message
@@ -2415,12 +2585,12 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.apa_post_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_post_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_post_trade_message, buffer(offset, 0))
     local index = athex_athexsecurities_relaxed_ids_v5_2.apa_post_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexsecurities_relaxed_ids_v5_2.apa_post_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2429,7 +2599,9 @@ athex_athexsecurities_relaxed_ids_v5_2.apa_post_trade_message.dissect = function
   end
 end
 
--- Message Text
+-- ***********************************************************************
+-- Message Text: Branch
+
 athex_athexsecurities_relaxed_ids_v5_2.message_text = {}
 
 -- Dispatch: Message Text
@@ -2448,7 +2620,9 @@ athex_athexsecurities_relaxed_ids_v5_2.message_text.dissect = function(buffer, o
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Thirty five character header succeeding the Soh character of every message packet
+
 athex_athexsecurities_relaxed_ids_v5_2.message_header = {}
 
 -- Size: Message Header
@@ -2494,12 +2668,12 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_header, buffer(offset, 0))
     local index = athex_athexsecurities_relaxed_ids_v5_2.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = athex_athexsecurities_relaxed_ids_v5_2.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2508,7 +2682,9 @@ athex_athexsecurities_relaxed_ids_v5_2.message_header.dissect = function(buffer,
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Athex Ids Tcp Packet
+
 athex_athexsecurities_relaxed_ids_v5_2.packet = {}
 
 -- Verify required size of Tcp packet
@@ -2560,14 +2736,14 @@ function omi_athex_athexsecurities_relaxed_ids_v5_2.dissector(buffer, packet, pa
 
   -- Dissect each message the segment carries
   while offset < length do
-    local protocol = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2, buffer(offset), omi_athex_athexsecurities_relaxed_ids_v5_2.description, "("..(length - offset).." Bytes)")
+    local protocol = tree.add(parent, omi_athex_athexsecurities_relaxed_ids_v5_2, buffer(offset), omi_athex_athexsecurities_relaxed_ids_v5_2.description, "("..(length - offset).." Bytes)")
     local consumed = athex_athexsecurities_relaxed_ids_v5_2.packet.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset
     end
 
-    protocol:set_len(consumed)
+    tree.set_len(protocol, consumed)
     offset = offset + consumed
   end
 

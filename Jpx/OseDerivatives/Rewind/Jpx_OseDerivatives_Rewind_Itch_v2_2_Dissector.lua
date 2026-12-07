@@ -45,6 +45,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -64,7 +78,9 @@ end
 -- Jpx OseDerivatives Rewind Itch 2.2 Fields
 -----------------------------------------------------------------------
 
--- Requested Message Count
+-- ***********************************************************************
+-- Requested Message Count: The number of data messages being requested for resend
+
 jpx_osederivatives_rewind_itch_v2_2.requested_message_count = {}
 
 -- Size: Requested Message Count
@@ -85,12 +101,14 @@ jpx_osederivatives_rewind_itch_v2_2.requested_message_count.dissect = function(b
   local value = jpx_osederivatives_rewind_itch_v2_2.requested_message_count.parse(range)
   local display = jpx_osederivatives_rewind_itch_v2_2.requested_message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_rewind_itch_v2_2.fields.requested_message_count, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_rewind_itch_v2_2.fields.requested_message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: The sequence number of the first data message being requested for resend
+
 jpx_osederivatives_rewind_itch_v2_2.sequence_number = {}
 
 -- Size: Sequence Number
@@ -111,12 +129,15 @@ jpx_osederivatives_rewind_itch_v2_2.sequence_number.dissect = function(buffer, o
   local value = jpx_osederivatives_rewind_itch_v2_2.sequence_number.parse(range)
   local display = jpx_osederivatives_rewind_itch_v2_2.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_rewind_itch_v2_2.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_rewind_itch_v2_2.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Same as Session in the packet header, only the session number of the current day can be
+-- set
+
 jpx_osederivatives_rewind_itch_v2_2.session = {}
 
 -- Size: Session
@@ -134,7 +155,7 @@ jpx_osederivatives_rewind_itch_v2_2.session.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = jpx_osederivatives_rewind_itch_v2_2.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_jpx_osederivatives_rewind_itch_v2_2.fields.session, range, value, display)
+  tree.add(parent, omi_jpx_osederivatives_rewind_itch_v2_2.fields.session, range, value, display)
 
   return offset + length, value
 end
@@ -144,7 +165,10 @@ end
 -- Dissect Jpx OseDerivatives Rewind Itch 2.2
 -----------------------------------------------------------------------
 
--- Rewind Request Packet
+-- ***********************************************************************
+-- Rewind Request Packet: Sent by the Itch user to the Itch server to request resend of lost
+-- multicast data
+
 jpx_osederivatives_rewind_itch_v2_2.rewind_request_packet = {}
 
 -- Verify required size of Udp packet
@@ -183,7 +207,7 @@ function omi_jpx_osederivatives_rewind_itch_v2_2.dissector(buffer, packet, paren
   packet.cols.protocol = omi_jpx_osederivatives_rewind_itch_v2_2.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_jpx_osederivatives_rewind_itch_v2_2, buffer(), omi_jpx_osederivatives_rewind_itch_v2_2.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_jpx_osederivatives_rewind_itch_v2_2, buffer(), omi_jpx_osederivatives_rewind_itch_v2_2.description, "("..buffer:len().." Bytes)")
   return jpx_osederivatives_rewind_itch_v2_2.rewind_request_packet.dissect(buffer, packet, protocol)
 end
 

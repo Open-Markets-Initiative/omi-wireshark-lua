@@ -317,6 +317,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -402,7 +416,11 @@ end
 -- Koscom MdcsRealtime Commodities Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- A Designated Number For An Issue
+-- ***********************************************************************
+-- A Designated Number For An Issue: A designated number for each issue on a daily basis -
+-- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
+-- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.a_designated_number_for_an_issue = {}
 
 -- Size: A Designated Number For An Issue
@@ -422,25 +440,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.a_designated_number_for_an_issue.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "A Designated Number For An Issue is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.a_designated_number_for_an_issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, display)
 
   return offset + length, value
 end
 
--- A Representative Issue To Calculate Base Price
+-- ***********************************************************************
+-- A Representative Issue To Calculate Base Price: A Representative Issue to Calculate Base Price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.a_representative_issue_to_calculate_base_price = {}
 
 -- Size: A Representative Issue To Calculate Base Price
@@ -458,12 +478,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.a_representative_issue_to_calculat
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.a_representative_issue_to_calculate_base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_representative_issue_to_calculate_base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.a_representative_issue_to_calculate_base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Code
+-- ***********************************************************************
+-- Abbreviated Issue Code: Abbreviated Issue Code.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_code = {}
 
 -- Size: Abbreviated Issue Code
@@ -481,12 +503,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_code, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Name
+-- ***********************************************************************
+-- Abbreviated Issue Name: Abbreviated issue Name.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name = {}
 
 -- Size: Abbreviated Issue Name
@@ -504,12 +528,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_name, range, value, display)
 
   return offset + length, value
 end
 
--- Abbreviated Issue Name In En
+-- ***********************************************************************
+-- Abbreviated Issue Name In En: Abbreviated issue Name in EN.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name_in_en = {}
 
 -- Size: Abbreviated Issue Name In En
@@ -527,12 +553,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name_in_en.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.abbreviated_issue_name_in_en.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_name_in_en, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.abbreviated_issue_name_in_en, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Cash
+-- ***********************************************************************
+-- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_cash = {}
 
 -- Size: Accumulated Cash
@@ -565,19 +593,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_cash.dissect = functio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Accumulated Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Value Long
+-- ***********************************************************************
+-- Accumulated Trading Value Long: Accumulated trading value Trading value=trading amount*trading
+-- price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_long = {}
 
 -- Size: Accumulated Trading Value Long
@@ -610,19 +641,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_long.dis
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_long, range, value, "Accumulated Trading Value Long: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_long, range, value, "Accumulated Trading Value Long: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Accumulated Trading Value Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_long, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_long, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Value Short
+-- ***********************************************************************
+-- Accumulated Trading Value Short: Accumulated trading value of the index constituents (12 ASCII
+-- digits). Unit: Million KRW.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_short = {}
 
 -- Size: Accumulated Trading Value Short
@@ -642,25 +676,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_short.di
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Accumulated Trading Value Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_value_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short, range, value, display)
 
   return offset + length, value
 end
 
--- Accumulated Trading Volume
+-- ***********************************************************************
+-- Accumulated Trading Volume: Accumulated Trading Volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_volume = {}
 
 -- Size: Accumulated Trading Volume
@@ -680,25 +716,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_volume.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- An Issue Of Which Base Price Is Settled With A Todays Single Price
+-- ***********************************************************************
+-- An Issue Of Which Base Price Is Settled With A Todays Single Price: Y/N to an Issue of which base
+-- price is settled with a today's single price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price = {}
 
 -- Size: An Issue Of Which Base Price Is Settled With A Todays Single Price
@@ -719,12 +758,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_se
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
 
   return offset + length, value
 end
 
--- Appraisal Ratio Of Substitute Price
+-- ***********************************************************************
+-- Appraisal Ratio Of Substitute Price: Appraisal ratio of substitute price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.appraisal_ratio_of_substitute_price = {}
 
 -- Size: Appraisal Ratio Of Substitute Price
@@ -757,19 +798,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.appraisal_ratio_of_substitute_pric
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, "Appraisal Ratio Of Substitute Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, "Appraisal Ratio Of Substitute Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Appraisal Ratio Of Substitute Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.appraisal_ratio_of_substitute_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.appraisal_ratio_of_substitute_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 1 Price
+-- ***********************************************************************
+-- Ask Level 1 Price: The best ask.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_price = {}
 
 -- Size: Ask Level 1 Price
@@ -795,19 +838,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_price, range, value, "Ask Level 1 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_price, range, value, "Ask Level 1 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 1 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 1 Volume
+-- ***********************************************************************
+-- Ask Level 1 Volume: The best ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_volume = {}
 
 -- Size: Ask Level 1 Volume
@@ -827,25 +872,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 1 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 10 Price
+-- ***********************************************************************
+-- Ask Level 10 Price: The tenth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_price = {}
 
 -- Size: Ask Level 10 Price
@@ -871,19 +918,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_price.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_price, range, value, "Ask Level 10 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_price, range, value, "Ask Level 10 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 10 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 10 Volume
+-- ***********************************************************************
+-- Ask Level 10 Volume: The tenth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_volume = {}
 
 -- Size: Ask Level 10 Volume
@@ -903,25 +952,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_volume.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 10 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_10_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_10_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 2 Price
+-- ***********************************************************************
+-- Ask Level 2 Price: The second highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_price = {}
 
 -- Size: Ask Level 2 Price
@@ -947,19 +998,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_price, range, value, "Ask Level 2 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_price, range, value, "Ask Level 2 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 2 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 2 Volume
+-- ***********************************************************************
+-- Ask Level 2 Volume: The second highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_volume = {}
 
 -- Size: Ask Level 2 Volume
@@ -979,25 +1032,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 2 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 3 Price
+-- ***********************************************************************
+-- Ask Level 3 Price: The third highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_price = {}
 
 -- Size: Ask Level 3 Price
@@ -1023,19 +1078,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_price, range, value, "Ask Level 3 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_price, range, value, "Ask Level 3 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 3 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 3 Volume
+-- ***********************************************************************
+-- Ask Level 3 Volume: The third highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_volume = {}
 
 -- Size: Ask Level 3 Volume
@@ -1055,25 +1112,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 3 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 4 Price
+-- ***********************************************************************
+-- Ask Level 4 Price: The fourth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_price = {}
 
 -- Size: Ask Level 4 Price
@@ -1099,19 +1158,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_price, range, value, "Ask Level 4 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_price, range, value, "Ask Level 4 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 4 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 4 Volume
+-- ***********************************************************************
+-- Ask Level 4 Volume: The fourth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_volume = {}
 
 -- Size: Ask Level 4 Volume
@@ -1131,25 +1192,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 4 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 5 Price
+-- ***********************************************************************
+-- Ask Level 5 Price: The fifth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_price = {}
 
 -- Size: Ask Level 5 Price
@@ -1175,19 +1238,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_price, range, value, "Ask Level 5 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_price, range, value, "Ask Level 5 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 5 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 5 Volume
+-- ***********************************************************************
+-- Ask Level 5 Volume: The fifth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_volume = {}
 
 -- Size: Ask Level 5 Volume
@@ -1207,25 +1272,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 5 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 6 Price
+-- ***********************************************************************
+-- Ask Level 6 Price: The sixth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_price = {}
 
 -- Size: Ask Level 6 Price
@@ -1251,19 +1318,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_price, range, value, "Ask Level 6 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_price, range, value, "Ask Level 6 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 6 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 6 Volume
+-- ***********************************************************************
+-- Ask Level 6 Volume: The sixth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_volume = {}
 
 -- Size: Ask Level 6 Volume
@@ -1283,25 +1352,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 6 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_6_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_6_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 7 Price
+-- ***********************************************************************
+-- Ask Level 7 Price: The seventh highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_price = {}
 
 -- Size: Ask Level 7 Price
@@ -1327,19 +1398,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_price, range, value, "Ask Level 7 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_price, range, value, "Ask Level 7 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 7 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 7 Volume
+-- ***********************************************************************
+-- Ask Level 7 Volume: The seventh highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_volume = {}
 
 -- Size: Ask Level 7 Volume
@@ -1359,25 +1432,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 7 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_7_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_7_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 8 Price
+-- ***********************************************************************
+-- Ask Level 8 Price: The eighth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_price = {}
 
 -- Size: Ask Level 8 Price
@@ -1403,19 +1478,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_price, range, value, "Ask Level 8 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_price, range, value, "Ask Level 8 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 8 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 8 Volume
+-- ***********************************************************************
+-- Ask Level 8 Volume: The eighth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_volume = {}
 
 -- Size: Ask Level 8 Volume
@@ -1435,25 +1512,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 8 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_8_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_8_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 9 Price
+-- ***********************************************************************
+-- Ask Level 9 Price: The ninth highest ask price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_price = {}
 
 -- Size: Ask Level 9 Price
@@ -1479,19 +1558,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_price, range, value, "Ask Level 9 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_price, range, value, "Ask Level 9 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 9 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Level 9 Volume
+-- ***********************************************************************
+-- Ask Level 9 Volume: The ninth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_volume = {}
 
 -- Size: Ask Level 9 Volume
@@ -1511,25 +1592,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Ask Level 9 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_level_9_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_9_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Ask Quote
+-- ***********************************************************************
+-- Ask Quote: 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.ask_quote = {}
 
 -- Size: Ask Quote
@@ -1547,12 +1630,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.ask_quote.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.ask_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_quote, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Bid Volume
+-- ***********************************************************************
+-- Auction Bid Volume: Auction_Bid Volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.auction_bid_volume = {}
 
 -- Size: Auction Bid Volume
@@ -1572,25 +1657,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.auction_bid_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, "Auction Bid Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, "Auction Bid Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, "Auction Bid Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, "Auction Bid Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Auction Bid Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.auction_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Price
+-- ***********************************************************************
+-- Auction Price: Auction Price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.auction_price = {}
 
 -- Size: Auction Price
@@ -1616,19 +1703,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.auction_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_price, range, value, "Auction Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_price, range, value, "Auction Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Auction Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.auction_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_price, range, value, display)
 
   return offset + length, value
 end
 
--- Auction Volume
+-- ***********************************************************************
+-- Auction Volume: Auction Volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.auction_volume = {}
 
 -- Size: Auction Volume
@@ -1648,25 +1737,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.auction_volume.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, "Auction Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, "Auction Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, "Auction Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, "Auction Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Auction Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.auction_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.auction_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Average Convexity
+-- ***********************************************************************
+-- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_convexity = {}
 
 -- Size: Average Convexity
@@ -1699,19 +1791,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_convexity.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Average Coupon Price
+-- ***********************************************************************
+-- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_coupon_price = {}
 
 -- Size: Average Coupon Price
@@ -1744,19 +1838,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_coupon_price.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Coupon Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_coupon_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_coupon_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_coupon_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Current Yield
+-- ***********************************************************************
+-- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_current_yield = {}
 
 -- Size: Average Current Yield
@@ -1789,19 +1885,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_current_yield.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Current Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_current_yield.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_current_yield, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_current_yield, range, value, display)
 
   return offset + length, value
 end
 
--- Average Duration
+-- ***********************************************************************
+-- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_duration = {}
 
 -- Size: Average Duration
@@ -1834,19 +1933,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_duration.dissect = functio
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_duration, range, value, "Average Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_duration, range, value, display)
 
   return offset + length, value
 end
 
--- Average Forward Ytm
+-- ***********************************************************************
+-- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_forward_ytm = {}
 
 -- Size: Average Forward Ytm
@@ -1879,19 +1981,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_forward_ytm.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_forward_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_forward_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_forward_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Average Remaining Maturity Price
+-- ***********************************************************************
+-- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
+-- decimal places). Unit: year.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_remaining_maturity_price = {}
 
 -- Size: Average Remaining Maturity Price
@@ -1924,19 +2029,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_remaining_maturity_price.d
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Remaining Maturity Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_remaining_maturity_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_remaining_maturity_price, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread
+-- ***********************************************************************
+-- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_spread = {}
 
 -- Size: Average Spread
@@ -1969,19 +2076,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_spread.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread, range, value, "Average Spread: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Spread is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_spread.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread, range, value, display)
 
   return offset + length, value
 end
 
--- Average Spread Sign
+-- ***********************************************************************
+-- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_spread_sign = {}
 
 -- Size: Average Spread Sign
@@ -2012,12 +2121,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_spread_sign.dissect = func
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.average_spread_sign.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_spread_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread_sign, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_spread_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Average Yld
+-- ***********************************************************************
+-- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
+-- places). Unit: percent.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_yld = {}
 
 -- Size: Average Yld
@@ -2050,19 +2162,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_yld.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_yld, range, value, "Average Yld: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Yld is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_yld.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_yld, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_yld, range, value, display)
 
   return offset + length, value
 end
 
--- Average Ytm
+-- ***********************************************************************
+-- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
+-- percent.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.average_ytm = {}
 
 -- Size: Average Ytm
@@ -2095,19 +2210,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.average_ytm.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.average_ytm.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_ytm, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.average_ytm, range, value, display)
 
   return offset + length, value
 end
 
--- Base Date
+-- ***********************************************************************
+-- Base Date: Base date for the index calculation in YYYYMMDD format.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.base_date = {}
 
 -- Size: Base Date
@@ -2129,12 +2246,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.base_date.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.base_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_date, range, value, display)
 
   return offset + length, value
 end
 
--- Base Price
+-- ***********************************************************************
+-- Base Price: A base price of a day. A base price to calculate a upper/lower price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.base_price = {}
 
 -- Size: Base Price
@@ -2160,19 +2279,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.base_price.dissect = function(buff
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_price, range, value, "Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_price, range, value, "Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Base Time
+-- ***********************************************************************
+-- Base Time: Base time for the index calculation in HHMMSS format.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.base_time = {}
 
 -- Size: Base Time
@@ -2197,12 +2318,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.base_time.dissect = function(buffe
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.base_time.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.base_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.base_time, range, value, display)
 
   return offset + length, value
 end
 
--- Basis Price
+-- ***********************************************************************
+-- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.basis_price = {}
 
 -- Size: Basis Price
@@ -2235,19 +2358,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.basis_price.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.basis_price, range, value, "Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 1 Price
+-- ***********************************************************************
+-- Bid Level 1 Price: The best bid.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_price = {}
 
 -- Size: Bid Level 1 Price
@@ -2273,19 +2398,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_price, range, value, "Bid Level 1 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_price, range, value, "Bid Level 1 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 1 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 1 Volume
+-- ***********************************************************************
+-- Bid Level 1 Volume: The best bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_volume = {}
 
 -- Size: Bid Level 1 Volume
@@ -2305,25 +2432,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 1 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 10 Price
+-- ***********************************************************************
+-- Bid Level 10 Price: The tenth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_price = {}
 
 -- Size: Bid Level 10 Price
@@ -2349,19 +2478,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_price.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_price, range, value, "Bid Level 10 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_price, range, value, "Bid Level 10 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 10 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 10 Volume
+-- ***********************************************************************
+-- Bid Level 10 Volume: The tenth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_volume = {}
 
 -- Size: Bid Level 10 Volume
@@ -2381,25 +2512,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_volume.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 10 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_10_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_10_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 2 Price
+-- ***********************************************************************
+-- Bid Level 2 Price: The second lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_price = {}
 
 -- Size: Bid Level 2 Price
@@ -2425,19 +2558,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_price, range, value, "Bid Level 2 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_price, range, value, "Bid Level 2 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 2 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 2 Volume
+-- ***********************************************************************
+-- Bid Level 2 Volume: The second lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_volume = {}
 
 -- Size: Bid Level 2 Volume
@@ -2457,25 +2592,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 2 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 3 Price
+-- ***********************************************************************
+-- Bid Level 3 Price: The third lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_price = {}
 
 -- Size: Bid Level 3 Price
@@ -2501,19 +2638,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_price, range, value, "Bid Level 3 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_price, range, value, "Bid Level 3 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 3 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 3 Volume
+-- ***********************************************************************
+-- Bid Level 3 Volume: The third lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_volume = {}
 
 -- Size: Bid Level 3 Volume
@@ -2533,25 +2672,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 3 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 4 Price
+-- ***********************************************************************
+-- Bid Level 4 Price: The fourth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_price = {}
 
 -- Size: Bid Level 4 Price
@@ -2577,19 +2718,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_price, range, value, "Bid Level 4 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_price, range, value, "Bid Level 4 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 4 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 4 Volume
+-- ***********************************************************************
+-- Bid Level 4 Volume: The fourth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_volume = {}
 
 -- Size: Bid Level 4 Volume
@@ -2609,25 +2752,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 4 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 5 Price
+-- ***********************************************************************
+-- Bid Level 5 Price: The fifth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_price = {}
 
 -- Size: Bid Level 5 Price
@@ -2653,19 +2798,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_price, range, value, "Bid Level 5 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_price, range, value, "Bid Level 5 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 5 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 5 Volume
+-- ***********************************************************************
+-- Bid Level 5 Volume: The fifth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_volume = {}
 
 -- Size: Bid Level 5 Volume
@@ -2685,25 +2832,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 5 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 6 Price
+-- ***********************************************************************
+-- Bid Level 6 Price: The sixth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_price = {}
 
 -- Size: Bid Level 6 Price
@@ -2729,19 +2878,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_price, range, value, "Bid Level 6 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_price, range, value, "Bid Level 6 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 6 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 6 Volume
+-- ***********************************************************************
+-- Bid Level 6 Volume: The sixth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_volume = {}
 
 -- Size: Bid Level 6 Volume
@@ -2761,25 +2912,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 6 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_6_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_6_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 7 Price
+-- ***********************************************************************
+-- Bid Level 7 Price: The seventh lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_price = {}
 
 -- Size: Bid Level 7 Price
@@ -2805,19 +2958,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_price, range, value, "Bid Level 7 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_price, range, value, "Bid Level 7 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 7 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 7 Volume
+-- ***********************************************************************
+-- Bid Level 7 Volume: The seventh lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_volume = {}
 
 -- Size: Bid Level 7 Volume
@@ -2837,25 +2992,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 7 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_7_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_7_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 8 Price
+-- ***********************************************************************
+-- Bid Level 8 Price: The eighth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_price = {}
 
 -- Size: Bid Level 8 Price
@@ -2881,19 +3038,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_price, range, value, "Bid Level 8 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_price, range, value, "Bid Level 8 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 8 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 8 Volume
+-- ***********************************************************************
+-- Bid Level 8 Volume: The eighth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_volume = {}
 
 -- Size: Bid Level 8 Volume
@@ -2913,25 +3072,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 8 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_8_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_8_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 9 Price
+-- ***********************************************************************
+-- Bid Level 9 Price: The ninth lowest bid price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_price = {}
 
 -- Size: Bid Level 9 Price
@@ -2957,19 +3118,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_price, range, value, "Bid Level 9 Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_price, range, value, "Bid Level 9 Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 9 Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Level 9 Volume
+-- ***********************************************************************
+-- Bid Level 9 Volume: The ninth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_volume = {}
 
 -- Size: Bid Level 9 Volume
@@ -2989,25 +3152,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_volume.dissect = funct
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid Level 9 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_level_9_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_level_9_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Quote
+-- ***********************************************************************
+-- Bid Quote: 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_quote = {}
 
 -- Size: Bid Quote
@@ -3025,12 +3190,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_quote.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_quote.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_quote, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_quote, range, value, display)
 
   return offset + length, value
 end
 
--- Bid To Cover Ratio
+-- ***********************************************************************
+-- Bid To Cover Ratio: Bid-to-cover Ratio.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bid_to_cover_ratio = {}
 
 -- Size: Bid To Cover Ratio
@@ -3063,19 +3230,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bid_to_cover_ratio.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_to_cover_ratio, range, value, "Bid To Cover Ratio: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_to_cover_ratio, range, value, "Bid To Cover Ratio: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Bid To Cover Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bid_to_cover_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_to_cover_ratio, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bid_to_cover_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Block Trading Lower Limit Price
+-- ***********************************************************************
+-- Block Trading Lower Limit Price: Lower Limit Price of Block Trading After hours.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_lower_limit_price = {}
 
 -- Size: Block Trading Lower Limit Price
@@ -3101,19 +3270,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_lower_limit_price.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_lower_limit_price, range, value, "Block Trading Lower Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_lower_limit_price, range, value, "Block Trading Lower Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Block Trading Lower Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_lower_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_lower_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_lower_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Block Trading Upper Limit Price
+-- ***********************************************************************
+-- Block Trading Upper Limit Price: Upper Limit Price of Block Trading After hours.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_upper_limit_price = {}
 
 -- Size: Block Trading Upper Limit Price
@@ -3139,19 +3310,23 @@ koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_upper_limit_price.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_upper_limit_price, range, value, "Block Trading Upper Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_upper_limit_price, range, value, "Block Trading Upper Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Block Trading Upper Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.block_trading_upper_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_upper_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.block_trading_upper_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Group Code
+-- ***********************************************************************
+-- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
+-- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
+-- (Not a discrete-time traded issue.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.board_event_group_code = {}
 
 -- Size: Board Event Group Code
@@ -3171,25 +3346,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.board_event_group_code.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Board Event Group Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.board_event_group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_group_code, range, value, display)
 
   return offset + length, value
 end
 
--- Board Event Id
+-- ***********************************************************************
+-- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.board_event_id = {}
 
 -- Size: Board Event Id
@@ -3207,12 +3384,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.board_event_id.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.board_event_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_event_id, range, value, display)
 
   return offset + length, value
 end
 
--- Board Id
+-- ***********************************************************************
+-- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
+-- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
+-- schedule and with d.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.board_id = {}
 
 -- Size: Board Id
@@ -3230,12 +3411,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.board_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.board_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.board_id, range, value, display)
 
   return offset + length, value
 end
 
--- Bond Index Id
+-- ***********************************************************************
+-- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_id = {}
 
 -- Size: Bond Index Id
@@ -3253,12 +3436,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_id.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Business Date
+-- ***********************************************************************
+-- Business Date: Business Date.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.business_date = {}
 
 -- Size: Business Date
@@ -3280,12 +3465,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.business_date.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.business_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.business_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.business_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Date
+-- ***********************************************************************
+-- Calculating Date: Calculation date in YYYYMMDD format.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.calculating_date = {}
 
 -- Size: Calculating Date
@@ -3307,12 +3494,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.calculating_date.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.calculating_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculating_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculating_date, range, value, display)
 
   return offset + length, value
 end
 
--- Calculating Time
+-- ***********************************************************************
+-- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.calculating_time = {}
 
 -- Size: Calculating Time
@@ -3334,12 +3523,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.calculating_time.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.calculating_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculating_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculating_time, range, value, display)
 
   return offset + length, value
 end
 
--- Calculation Time
+-- ***********************************************************************
+-- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
+-- regular session: final calculation timestamp.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.calculation_time = {}
 
 -- Size: Calculation Time
@@ -3364,12 +3556,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.calculation_time.dissect = functio
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.calculation_time.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.calculation_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculation_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.calculation_time, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re Investment Index Weight
+-- ***********************************************************************
+-- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.call_re_investment_index_weight = {}
 
 -- Size: Call Re Investment Index Weight
@@ -3402,19 +3597,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.call_re_investment_index_weight.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Call Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.call_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Krx
+-- ***********************************************************************
+-- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_krx = {}
 
 -- Size: Call Re-Investment Index Krx
@@ -3447,19 +3645,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_krx.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Call Re-Investment Index Ktb
+-- ***********************************************************************
+-- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_ktb = {}
 
 -- Size: Call Re-Investment Index Ktb
@@ -3492,19 +3693,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_ktb.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Call Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.call_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.call_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Cash Inflow
+-- ***********************************************************************
+-- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
+-- places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.cash_inflow = {}
 
 -- Size: Cash Inflow
@@ -3537,19 +3741,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.cash_inflow.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Cash Inflow is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.cash_inflow.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.cash_inflow, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.cash_inflow, range, value, display)
 
   return offset + length, value
 end
 
--- Change From Previous Day
+-- ***********************************************************************
+-- Change From Previous Day: 999999V99 ex) : " 1471".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day = {}
 
 -- Size: Change From Previous Day
@@ -3567,12 +3773,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.change_from_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.change_from_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Change From Previous Day Sign
+-- ***********************************************************************
+-- Change From Previous Day Sign: +' : up ' ' : steady '-' : down.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day_sign = {}
 
 -- Size: Change From Previous Day Sign
@@ -3593,12 +3801,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day_sign.diss
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day_sign.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.change_from_previous_day_sign.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.change_from_previous_day_sign, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.change_from_previous_day_sign, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price
+-- ***********************************************************************
+-- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.clean_price = {}
 
 -- Size: Clean Price
@@ -3631,19 +3841,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.clean_price.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price, range, value, "Clean Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Clean Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.clean_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Krx
+-- ***********************************************************************
+-- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_krx = {}
 
 -- Size: Clean Price Index Krx
@@ -3676,19 +3888,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_krx.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Clean Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Ktb
+-- ***********************************************************************
+-- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_ktb = {}
 
 -- Size: Clean Price Index Ktb
@@ -3721,19 +3935,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_ktb.dissect = fu
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Clean Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Clean Price Index Weight
+-- ***********************************************************************
+-- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_weight = {}
 
 -- Size: Clean Price Index Weight
@@ -3766,19 +3983,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_weight.dissect =
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Clean Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.clean_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.clean_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Base Price Of Buy In
+-- ***********************************************************************
+-- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_base_price_of_buy_in = {}
 
 -- Size: Closing Price Base Price Of Buy In
@@ -3804,19 +4023,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_base_price_of_buy_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Closing Price Base Price Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_base_price_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_base_price_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Long
+-- ***********************************************************************
+-- Closing Price Long: Closing price on the day's regular session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_long = {}
 
 -- Size: Closing Price Long
@@ -3842,19 +4063,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_long.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_long, range, value, "Closing Price Long: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_long, range, value, "Closing Price Long: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Closing Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_long, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Lower Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_lower_limit_of_buy_in = {}
 
 -- Size: Closing Price Lower Limit Of Buy In
@@ -3880,19 +4103,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_lower_limit_of_buy_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Closing Price Lower Limit Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_lower_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_lower_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Short
+-- ***********************************************************************
+-- Closing Price Short: Average Price of Bid/Ask Quote 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_short = {}
 
 -- Size: Closing Price Short
@@ -3910,12 +4135,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_short.dissect = func
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_short, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Type Code
+-- ***********************************************************************
+-- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
+-- which base price is settled with a today's single price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_type_code = {}
 
 -- Size: Closing Price Type Code
@@ -3946,12 +4174,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_type_code.dissect = 
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Upper Limit Of Buy In
+-- ***********************************************************************
+-- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_upper_limit_of_buy_in = {}
 
 -- Size: Closing Price Upper Limit Of Buy In
@@ -3977,19 +4207,23 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_upper_limit_of_buy_i
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Closing Price Upper Limit Of Buy In is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_upper_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_upper_limit_of_buy_in, range, value, display)
 
   return offset + length, value
 end
 
--- Closing Price Weighted Stock Price Average
+-- ***********************************************************************
+-- Closing Price Weighted Stock Price Average: - Weighted Average is calculated by adding up an
+-- issue's aggregated market value, which is part of a certain index or markets, and dividing it
+-- with the total shares listed. - Weighted Stock Price Aver.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_weighted_stock_price_average = {}
 
 -- Size: Closing Price Weighted Stock Price Average
@@ -4015,19 +4249,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_weighted_stock_price
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Closing Price Weighted Stock Price Average is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.closing_price_weighted_stock_price_average.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.closing_price_weighted_stock_price_average, range, value, display)
 
   return offset + length, value
 end
 
--- Conversion Basic Exchange Rate
+-- ***********************************************************************
+-- Conversion Basic Exchange Rate: Provided only in case of "USDKRW" - GOLDKRWGR ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.conversion_basic_exchange_rate = {}
 
 -- Size: Conversion Basic Exchange Rate
@@ -4045,12 +4281,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.conversion_basic_exchange_rate.dis
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.conversion_basic_exchange_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.conversion_basic_exchange_rate, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.conversion_basic_exchange_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Convexity
+-- ***********************************************************************
+-- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.convexity = {}
 
 -- Size: Convexity
@@ -4083,19 +4321,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.convexity.dissect = function(buffe
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.convexity, range, value, "Convexity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.convexity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.convexity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.convexity, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code Long
+-- ***********************************************************************
+-- Currency Code Long: Provided only in case of "USDKRW" - GOLDKRWGR.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_long = {}
 
 -- Size: Currency Code Long
@@ -4113,12 +4353,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_long.dissect = funct
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.currency_code_long, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.currency_code_long, range, value, display)
 
   return offset + length, value
 end
 
--- Currency Code Short
+-- ***********************************************************************
+-- Currency Code Short: ISO 4217 currency code of the index value.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_short = {}
 
 -- Size: Currency Code Short
@@ -4147,12 +4389,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_short.dissect = func
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.currency_code_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.currency_code_short, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.currency_code_short, range, value, display)
 
   return offset + length, value
 end
 
--- Current Price
+-- ***********************************************************************
+-- Current Price: The last traded price at the current page.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.current_price = {}
 
 -- Size: Current Price
@@ -4178,19 +4422,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.current_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_price, range, value, "Current Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_price, range, value, "Current Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Current Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.current_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Time
+-- ***********************************************************************
+-- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.current_time = {}
 
 -- Size: Current Time
@@ -4222,12 +4468,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.current_time.dissect = function(bu
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.current_time.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.current_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.current_time, range, value, display)
 
   return offset + length, value
 end
 
--- Data Type
+-- ***********************************************************************
+-- Data Type: 1 : Real-Time 2 : Closing price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.data_type = {}
 
 -- Size: Data Type
@@ -4248,12 +4496,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.data_type.dissect = function(buffe
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.data_type.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.data_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.data_type, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.data_type, range, value, display)
 
   return offset + length, value
 end
 
--- Delisting Date
+-- ***********************************************************************
+-- Delisting Date: Delisting date for Issues (Spot: the next of a last trading date, Derv: the last
+-- payment date).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.delisting_date = {}
 
 -- Size: Delisting Date
@@ -4271,12 +4522,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.delisting_date.dissect = function(
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.delisting_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.delisting_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.delisting_date, range, value, display)
 
   return offset + length, value
 end
 
--- Duration
+-- ***********************************************************************
+-- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.duration = {}
 
 -- Size: Duration
@@ -4309,19 +4562,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.duration.dissect = function(buffer
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.duration, range, value, "Duration: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.duration.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.duration, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.duration, range, value, display)
 
   return offset + length, value
 end
 
--- End Keyword
+-- ***********************************************************************
+-- End Keyword: End of text sentinel (0xFF).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.end_keyword = {}
 
 -- Size: End Keyword
@@ -4346,12 +4601,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.end_keyword.dissect = function(buf
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.end_keyword.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.end_keyword, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.end_keyword, range, value, display)
 
   return offset + length, value
 end
 
--- English Issue Name
+-- ***********************************************************************
+-- English Issue Name: English Issue Name.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.english_issue_name = {}
 
 -- Size: English Issue Name
@@ -4369,12 +4626,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.english_issue_name.dissect = funct
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.english_issue_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.english_issue_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.english_issue_name, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Price
+-- ***********************************************************************
+-- Estimated Trading Price: An estimated trading price before the single price trade session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_price = {}
 
 -- Size: Estimated Trading Price
@@ -4400,19 +4659,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_price.dissect = 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Estimated Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Estimated Trading Volume
+-- ***********************************************************************
+-- Estimated Trading Volume: An estimated trading volume before the single price trade session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_volume = {}
 
 -- Size: Estimated Trading Volume
@@ -4432,25 +4693,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_volume.dissect =
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Estimated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.estimated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.estimated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Expected Time Of Expanding Price Limit Range
+-- ***********************************************************************
+-- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.expected_time_of_expanding_price_limit_range = {}
 
 -- Size: Expected Time Of Expanding Price Limit Range
@@ -4468,12 +4731,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.expected_time_of_expanding_price_l
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.expected_time_of_expanding_price_limit_range.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.expected_time_of_expanding_price_limit_range, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.expected_time_of_expanding_price_limit_range, range, value, display)
 
   return offset + length, value
 end
 
--- Filler 11
+-- ***********************************************************************
+-- Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.filler_11 = {}
 
 -- Size: Filler 11
@@ -4494,12 +4759,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.filler_11.dissect = function(buffe
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.filler_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.filler_11, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.filler_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Filler 4
+-- ***********************************************************************
+-- Filler 4: Reserved filler. Always 4 ASCII space characters.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.filler_4 = {}
 
 -- Size: Filler 4
@@ -4520,12 +4787,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.filler_4.dissect = function(buffer
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.filler_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.filler_4, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.filler_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Final Ask Bid Type Code
+-- ***********************************************************************
+-- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2:
+-- BID.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.final_ask_bid_type_code = {}
 
 -- Size: Final Ask Bid Type Code
@@ -4559,12 +4829,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.final_ask_bid_type_code.dissect = 
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.final_ask_bid_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.final_ask_bid_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.final_ask_bid_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Fluctuating Rate
+-- ***********************************************************************
+-- Fluctuating Rate: +999999V99 ex1) +1% = " +100" ex2) : -1% = " -100" ex3) : 0% = " 0".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.fluctuating_rate = {}
 
 -- Size: Fluctuating Rate
@@ -4582,12 +4854,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.fluctuating_rate.dissect = functio
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.fluctuating_rate.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.fluctuating_rate, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.fluctuating_rate, range, value, display)
 
   return offset + length, value
 end
 
--- Futures Basis Price
+-- ***********************************************************************
+-- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.futures_basis_price = {}
 
 -- Size: Futures Basis Price
@@ -4620,19 +4894,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.futures_basis_price.dissect = func
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.futures_basis_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.futures_basis_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.futures_basis_price, range, value, display)
 
   return offset + length, value
 end
 
--- Group Code
+-- ***********************************************************************
+-- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
+-- specific group.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.group_code = {}
 
 -- Size: Group Code
@@ -4650,12 +4927,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.group_code.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.group_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.group_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.group_code, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.high_price = {}
 
 -- Size: High Price
@@ -4673,12 +4952,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.high_price.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.high_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Index
+-- ***********************************************************************
+-- Index: Current index value (9 ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index = {}
 
 -- Size: Index
@@ -4711,19 +4992,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index.dissect = function(buffer, o
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index, range, value, "Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Against The Previous Day
+-- ***********************************************************************
+-- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
+-- ASCII digits with 2 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_change_against_the_previous_day = {}
 
 -- Size: Index Change Against The Previous Day
@@ -4756,19 +5040,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_change_against_the_previous_
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Index Change Against The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Change Sign Against The Previous Day
+-- ***********************************************************************
+-- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
+-- '+' ascended, ' ' unchanged, '-' declined.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_change_sign_against_the_previous_day = {}
 
 -- Size: Index Change Sign Against The Previous Day
@@ -4799,12 +5086,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_change_sign_against_the_prev
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.index_change_sign_against_the_previous_day.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
 
   return offset + length, value
 end
 
--- Index Constituent
+-- ***********************************************************************
+-- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
+-- are included in the ETF but not in the Index; '1' securities are included in the Index.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_constituent = {}
 
 -- Size: Index Constituent
@@ -4830,12 +5120,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_constituent.dissect = functi
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.index_constituent.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_constituent.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_constituent, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_constituent, range, value, display)
 
   return offset + length, value
 end
 
--- Index Id
+-- ***********************************************************************
+-- Index Id: Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_id = {}
 
 -- Size: Index Id
@@ -4853,12 +5145,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_id, range, value, display)
 
   return offset + length, value
 end
 
--- Index Market Capitalization
+-- ***********************************************************************
+-- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
+-- digits). Unit: KRW.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_market_capitalization = {}
 
 -- Size: Index Market Capitalization
@@ -4878,25 +5173,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_market_capitalization.dissec
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Index Market Capitalization is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_market_capitalization.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_market_capitalization, range, value, display)
 
   return offset + length, value
 end
 
--- Index Number Of Securities
+-- ***********************************************************************
+-- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
+-- digits).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.index_number_of_securities = {}
 
 -- Size: Index Number Of Securities
@@ -4916,25 +5214,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.index_number_of_securities.dissect
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Index Number Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.index_number_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.index_number_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code
+-- ***********************************************************************
+-- Isin Code: ISIN Code.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.isin_code = {}
 
 -- Size: Isin Code
@@ -4952,12 +5252,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.isin_code.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.isin_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.isin_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.isin_code, range, value, display)
 
   return offset + length, value
 end
 
--- Isin Code Of A Common Stock
+-- ***********************************************************************
+-- Isin Code Of A Common Stock: ISIN code of a Common Stock.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.isin_code_of_a_common_stock = {}
 
 -- Size: Isin Code Of A Common Stock
@@ -4975,12 +5277,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.isin_code_of_a_common_stock.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.isin_code_of_a_common_stock, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.isin_code_of_a_common_stock, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Name
+-- ***********************************************************************
+-- Issue Name: Issue Name.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.issue_name = {}
 
 -- Size: Issue Name
@@ -4998,12 +5302,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.issue_name.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.issue_name.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issue_name, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issue_name, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount
+-- ***********************************************************************
+-- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount = {}
 
 -- Size: Issued Amount
@@ -5023,25 +5329,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount.dissect = function(b
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Issued Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Issued Amount Weight
+-- ***********************************************************************
+-- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount_weight = {}
 
 -- Size: Issued Amount Weight
@@ -5074,19 +5382,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount_weight.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Issued Amount Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.issued_amount_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.issued_amount_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Job Code Symbol
+-- ***********************************************************************
+-- Job Code Symbol: "GOLDUSDOZ " or "GOLDKRWGR ".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.job_code_symbol = {}
 
 -- Size: Job Code Symbol
@@ -5104,12 +5414,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.job_code_symbol.dissect = function
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.job_code_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.job_code_symbol, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.job_code_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Listing Date
+-- ***********************************************************************
+-- Listing Date: Listing Date of derivatives(CLASS) or issues.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.listing_date = {}
 
 -- Size: Listing Date
@@ -5127,12 +5439,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.listing_date.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.listing_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.listing_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.listing_date, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.low_price = {}
 
 -- Size: Low Price
@@ -5150,12 +5464,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.low_price.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.low_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Of Base Price
+-- ***********************************************************************
+-- Lower Limit Of Base Price: Lower Price of Base Price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_of_base_price = {}
 
 -- Size: Lower Limit Of Base Price
@@ -5181,19 +5497,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_of_base_price.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_of_base_price, range, value, "Lower Limit Of Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_of_base_price, range, value, "Lower Limit Of Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lower Limit Of Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_of_base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_of_base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_of_base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lower Limit Price
+-- ***********************************************************************
+-- Lower Limit Price: A price subtracting the price limit from the base price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_price = {}
 
 -- Size: Lower Limit Price
@@ -5219,19 +5537,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lower Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lower_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lower_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 1 Volume
+-- ***********************************************************************
+-- Lp Ask Level 1 Volume: LP_The best ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_1_volume = {}
 
 -- Size: Lp Ask Level 1 Volume
@@ -5251,25 +5571,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_1_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 1 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 10 Volume
+-- ***********************************************************************
+-- Lp Ask Level 10 Volume: LP_The tenth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_10_volume = {}
 
 -- Size: Lp Ask Level 10 Volume
@@ -5289,25 +5611,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_10_volume.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 10 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_10_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_10_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 2 Volume
+-- ***********************************************************************
+-- Lp Ask Level 2 Volume: LP_The second highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_2_volume = {}
 
 -- Size: Lp Ask Level 2 Volume
@@ -5327,25 +5651,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_2_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 2 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 3 Volume
+-- ***********************************************************************
+-- Lp Ask Level 3 Volume: LP_The third highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_3_volume = {}
 
 -- Size: Lp Ask Level 3 Volume
@@ -5365,25 +5691,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_3_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 3 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 4 Volume
+-- ***********************************************************************
+-- Lp Ask Level 4 Volume: LP_The fourth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_4_volume = {}
 
 -- Size: Lp Ask Level 4 Volume
@@ -5403,25 +5731,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_4_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 4 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 5 Volume
+-- ***********************************************************************
+-- Lp Ask Level 5 Volume: LP_The fifth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_5_volume = {}
 
 -- Size: Lp Ask Level 5 Volume
@@ -5441,25 +5771,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_5_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 5 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 6 Volume
+-- ***********************************************************************
+-- Lp Ask Level 6 Volume: LP_The sixth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_6_volume = {}
 
 -- Size: Lp Ask Level 6 Volume
@@ -5479,25 +5811,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_6_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 6 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_6_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_6_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 7 Volume
+-- ***********************************************************************
+-- Lp Ask Level 7 Volume: LP_The seventh highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_7_volume = {}
 
 -- Size: Lp Ask Level 7 Volume
@@ -5517,25 +5851,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_7_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 7 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_7_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_7_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 8 Volume
+-- ***********************************************************************
+-- Lp Ask Level 8 Volume: LP_The eighth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_8_volume = {}
 
 -- Size: Lp Ask Level 8 Volume
@@ -5555,25 +5891,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_8_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 8 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_8_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_8_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Ask Level 9 Volume
+-- ***********************************************************************
+-- Lp Ask Level 9 Volume: LP_The ninth highest ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_9_volume = {}
 
 -- Size: Lp Ask Level 9 Volume
@@ -5593,25 +5931,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_9_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Ask Level 9 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_ask_level_9_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_ask_level_9_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 1 Volume
+-- ***********************************************************************
+-- Lp Bid Level 1 Volume: LP_The best bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_1_volume = {}
 
 -- Size: Lp Bid Level 1 Volume
@@ -5631,25 +5971,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_1_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 1 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_1_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 10 Volume
+-- ***********************************************************************
+-- Lp Bid Level 10 Volume: LP_The tenth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_10_volume = {}
 
 -- Size: Lp Bid Level 10 Volume
@@ -5669,25 +6011,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_10_volume.dissect = f
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 10 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_10_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_10_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 2 Volume
+-- ***********************************************************************
+-- Lp Bid Level 2 Volume: LP_The second lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_2_volume = {}
 
 -- Size: Lp Bid Level 2 Volume
@@ -5707,25 +6051,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_2_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 2 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_2_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 3 Volume
+-- ***********************************************************************
+-- Lp Bid Level 3 Volume: LP_The third lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_3_volume = {}
 
 -- Size: Lp Bid Level 3 Volume
@@ -5745,25 +6091,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_3_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 3 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_3_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 4 Volume
+-- ***********************************************************************
+-- Lp Bid Level 4 Volume: LP_The fourth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_4_volume = {}
 
 -- Size: Lp Bid Level 4 Volume
@@ -5783,25 +6131,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_4_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 4 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_4_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 5 Volume
+-- ***********************************************************************
+-- Lp Bid Level 5 Volume: LP_The fifth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_5_volume = {}
 
 -- Size: Lp Bid Level 5 Volume
@@ -5821,25 +6171,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_5_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 5 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_5_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 6 Volume
+-- ***********************************************************************
+-- Lp Bid Level 6 Volume: LP_The sixth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_6_volume = {}
 
 -- Size: Lp Bid Level 6 Volume
@@ -5859,25 +6211,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_6_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 6 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_6_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_6_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 7 Volume
+-- ***********************************************************************
+-- Lp Bid Level 7 Volume: LP_The seventh lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_7_volume = {}
 
 -- Size: Lp Bid Level 7 Volume
@@ -5897,25 +6251,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_7_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 7 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_7_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_7_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 8 Volume
+-- ***********************************************************************
+-- Lp Bid Level 8 Volume: LP_The eighth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_8_volume = {}
 
 -- Size: Lp Bid Level 8 Volume
@@ -5935,25 +6291,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_8_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 8 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_8_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_8_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Bid Level 9 Volume
+-- ***********************************************************************
+-- Lp Bid Level 9 Volume: LP_The ninth lowest bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_9_volume = {}
 
 -- Size: Lp Bid Level 9 Volume
@@ -5973,25 +6331,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_9_volume.dissect = fu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Bid Level 9 Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_bid_level_9_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_bid_level_9_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Lp Holding Quantity
+-- ***********************************************************************
+-- Lp Holding Quantity: LP holding quantity per each account.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.lp_holding_quantity = {}
 
 -- Size: Lp Holding Quantity
@@ -6011,25 +6371,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.lp_holding_quantity.dissect = func
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Lp Holding Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.lp_holding_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Market Capitalization Weight
+-- ***********************************************************************
+-- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_capitalization_weight = {}
 
 -- Size: Market Capitalization Weight
@@ -6062,19 +6425,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_capitalization_weight.disse
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Market Capitalization Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_capitalization_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_capitalization_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_capitalization_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Market Id
+-- ***********************************************************************
+-- Market Id: Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives
+-- etc.).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_id = {}
 
 -- Size: Market Id
@@ -6092,12 +6458,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_id.dissect = function(buffe
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Operation Product Id
+-- ***********************************************************************
+-- Market Operation Product Id: The ID refers to a group of products that are traded with the same
+-- trading schedule control.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_operation_product_id = {}
 
 -- Size: Market Operation Product Id
@@ -6115,12 +6484,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_operation_product_id.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_operation_product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_operation_product_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_operation_product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Krx
+-- ***********************************************************************
+-- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_krx = {}
 
 -- Size: Market Price Index Krx
@@ -6153,19 +6524,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_krx.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Market Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Ktb
+-- ***********************************************************************
+-- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_ktb = {}
 
 -- Size: Market Price Index Ktb
@@ -6198,19 +6571,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_ktb.dissect = f
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Market Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_ktb, range, value, display)
 
   return offset + length, value
 end
 
--- Market Price Index Weight
+-- ***********************************************************************
+-- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_weight = {}
 
 -- Size: Market Price Index Weight
@@ -6243,19 +6619,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_weight.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Market Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.market_price_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.market_price_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Maturity Code
+-- ***********************************************************************
+-- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
+-- the specific maturity bucket.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.maturity_code = {}
 
 -- Size: Maturity Code
@@ -6273,12 +6652,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.maturity_code.dissect = function(b
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.maturity_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.maturity_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.maturity_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Sequence Number
+-- ***********************************************************************
+-- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
+-- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
+-- number is given by Information Ca.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number = {}
 
 -- Size: Message Sequence Number
@@ -6306,12 +6689,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.dissect = 
     display = "Message Sequence Number: No Value"
   end
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.message_sequence_number, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiated Block Trade Trading Value
+-- ***********************************************************************
+-- Negotiated Block Trade Trading Value: Negotiated Block Trade_Trading Value.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_value = {}
 
 -- Size: Negotiated Block Trade Trading Value
@@ -6344,19 +6729,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_val
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_value, range, value, "Negotiated Block Trade Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_value, range, value, "Negotiated Block Trade Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Negotiated Block Trade Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiated Block Trade Trading Volume
+-- ***********************************************************************
+-- Negotiated Block Trade Trading Volume: Negotiated Block Trade_Trading Volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_volume = {}
 
 -- Size: Negotiated Block Trade Trading Volume
@@ -6376,25 +6763,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_vol
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, "Negotiated Block Trade Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, "Negotiated Block Trade Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, "Negotiated Block Trade Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, "Negotiated Block Trade Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Negotiated Block Trade Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_block_trade_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_block_trade_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiated Trade Accumulated Trading Value
+-- ***********************************************************************
+-- Negotiated Trade Accumulated Trading Value: Negotiated Trade_Accumulated Trading value.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_trading_value = {}
 
 -- Size: Negotiated Trade Accumulated Trading Value
@@ -6427,19 +6816,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_tradi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_value, range, value, "Negotiated Trade Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_value, range, value, "Negotiated Trade Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Negotiated Trade Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Negotiated Trade Accumulated Trading Volume
+-- ***********************************************************************
+-- Negotiated Trade Accumulated Trading Volume: Negotiated Trade_Accumulated Trading volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_trading_volume = {}
 
 -- Size: Negotiated Trade Accumulated Trading Volume
@@ -6459,25 +6850,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_tradi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Negotiated Trade Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.negotiated_trade_accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.negotiated_trade_accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Number Of Bidders
+-- ***********************************************************************
+-- Number Of Bidders: Number of Bidders.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.number_of_bidders = {}
 
 -- Size: Number Of Bidders
@@ -6497,25 +6890,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.number_of_bidders.dissect = functi
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, "Number Of Bidders: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, "Number Of Bidders: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, "Number Of Bidders: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, "Number Of Bidders: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Number Of Bidders is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.number_of_bidders.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.number_of_bidders, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Long
+-- ***********************************************************************
+-- Opening Price Long: The first price that a security traded upon the opening of the regular
+-- session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_long = {}
 
 -- Size: Opening Price Long
@@ -6541,19 +6937,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_long.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_long, range, value, "Opening Price Long: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_long, range, value, "Opening Price Long: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Opening Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_long, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Opening Price Short
+-- ***********************************************************************
+-- Opening Price Short: 999999V999 ex) : " 1209855".
+
 koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_short = {}
 
 -- Size: Opening Price Short
@@ -6571,12 +6969,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_short.dissect = func
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.opening_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_short, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.opening_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Previous Price
+-- ***********************************************************************
+-- Previous Price: A trading price made right before the final trading price as of now but with a
+-- differenct value. E.g.) 10 am: 90 KRW, 10:10 a.m: 100 KRW, 10:20 a.m (now): 100 -> the previous
+-- price is 90 KRW.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.previous_price = {}
 
 -- Size: Previous Price
@@ -6602,19 +7004,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.previous_price.dissect = function(
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.previous_price, range, value, "Previous Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.previous_price, range, value, "Previous Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Previous Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.previous_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.previous_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.previous_price, range, value, display)
 
   return offset + length, value
 end
 
--- Price Limit Range Expansion For Base Issue Type Code
+-- ***********************************************************************
+-- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
+-- Issue D: descending U: Up X: N/A.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code = {}
 
 -- Size: Price Limit Range Expansion For Base Issue Type Code
@@ -6635,12 +7040,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.price_limit_range_expansion_for_ba
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Processing Time Of Trading System
+-- ***********************************************************************
+-- Processing Time Of Trading System: HHMMSSuuuuuu.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.processing_time_of_trading_system = {}
 
 -- Size: Processing Time Of Trading System
@@ -6665,12 +7072,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.processing_time_of_trading_system.
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.processing_time_of_trading_system.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.processing_time_of_trading_system, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.processing_time_of_trading_system, range, value, display)
 
   return offset + length, value
 end
 
--- Product Id
+-- ***********************************************************************
+-- Product Id: Product ID.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.product_id = {}
 
 -- Size: Product Id
@@ -6688,12 +7097,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.product_id.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.product_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.product_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
--- Random End Trigger Code
+-- ***********************************************************************
+-- Random End Trigger Code: 1: Trigger of Random End in the opening single price session 2: Removal
+-- of Random End in the opening single price session 3: Trigger of Random End in the closing single
+-- price session 4: Removal of Ran.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.random_end_trigger_code = {}
 
 -- Size: Random End Trigger Code
@@ -6714,12 +7127,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.random_end_trigger_code.dissect = 
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.random_end_trigger_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.random_end_trigger_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.random_end_trigger_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.random_end_trigger_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reinvest Call Cash
+-- ***********************************************************************
+-- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.reinvest_call_cash = {}
 
 -- Size: Reinvest Call Cash
@@ -6752,19 +7168,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.reinvest_call_cash.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Reinvest Call Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.reinvest_call_cash.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.reinvest_call_cash, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.reinvest_call_cash, range, value, display)
 
   return offset + length, value
 end
 
--- Second Filler 11
+-- ***********************************************************************
+-- Second Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.second_filler_11 = {}
 
 -- Size: Second Filler 11
@@ -6785,12 +7203,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.second_filler_11.dissect = functio
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.second_filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.second_filler_11.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.second_filler_11, range, range:raw(), display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.second_filler_11, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Security Group Id
+-- ***********************************************************************
+-- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
+-- etc.).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.security_group_id = {}
 
 -- Size: Security Group Id
@@ -6808,12 +7229,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.security_group_id.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.security_group_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.security_group_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.security_group_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Id
+-- ***********************************************************************
+-- Session Id: A Session is a subordinate concept of a Board and each session follows different
+-- trading methods and rules.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.session_id = {}
 
 -- Size: Session Id
@@ -6831,12 +7255,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.session_id.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.session_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.session_id, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.session_id, range, value, display)
 
   return offset + length, value
 end
 
--- Session Start End Code
+-- ***********************************************************************
+-- Session Start End Code: A code refers to the start/end of session. Board will end when the last
+-- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
+-- SR: Session Resumption.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.session_start_end_code = {}
 
 -- Size: Session Start End Code
@@ -6854,12 +7282,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.session_start_end_code.dissect = f
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.session_start_end_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.session_start_end_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.session_start_end_code, range, value, display)
 
   return offset + length, value
 end
 
--- Start Time Of A Board Event
+-- ***********************************************************************
+-- Start Time Of A Board Event: The time when a Board Event occurs.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.start_time_of_a_board_event = {}
 
 -- Size: Start Time Of A Board Event
@@ -6877,12 +7307,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.start_time_of_a_board_event.dissec
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.start_time_of_a_board_event.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.start_time_of_a_board_event, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.start_time_of_a_board_event, range, value, display)
 
   return offset + length, value
 end
 
--- Step Applied
+-- ***********************************************************************
+-- Step Applied: Managing steps to be applied.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.step_applied = {}
 
 -- Size: Step Applied
@@ -6902,25 +7334,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.step_applied.dissect = function(bu
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, "Step Applied: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, "Step Applied: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, "Step Applied: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, "Step Applied: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Step Applied is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.step_applied.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.step_applied, range, value, display)
 
   return offset + length, value
 end
 
--- Substitute Price Of Securities
+-- ***********************************************************************
+-- Substitute Price Of Securities: Substitute price of securities as a consignment guarantee money.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.substitute_price_of_securities = {}
 
 -- Size: Substitute Price Of Securities
@@ -6946,19 +7380,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.substitute_price_of_securities.dis
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Substitute Price Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.substitute_price_of_securities.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.substitute_price_of_securities, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.substitute_price_of_securities, range, value, display)
 
   return offset + length, value
 end
 
--- Todays High
+-- ***********************************************************************
+-- Todays High: The highest price at which an issue traded during the course of the trading day.
+-- Also, the record high of a year refers to the highest price of a year.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.todays_high = {}
 
 -- Size: Todays High
@@ -6984,19 +7421,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.todays_high.dissect = function(buf
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_high, range, value, "Todays High: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_high, range, value, "Todays High: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Todays High is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.todays_high.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_high, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_high, range, value, display)
 
   return offset + length, value
 end
 
--- Todays Low
+-- ***********************************************************************
+-- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
+-- month or year.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.todays_low = {}
 
 -- Size: Todays Low
@@ -7022,19 +7462,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.todays_low.dissect = function(buff
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_low, range, value, "Todays Low: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_low, range, value, "Todays Low: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Todays Low is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.todays_low.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_low, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.todays_low, range, value, display)
 
   return offset + length, value
 end
 
--- Total Accumulated Trading Value
+-- ***********************************************************************
+-- Total Accumulated Trading Value: Total Accumulated Trading Value.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_value = {}
 
 -- Size: Total Accumulated Trading Value
@@ -7067,19 +7509,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_value.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_value, range, value, "Total Accumulated Trading Value: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_value, range, value, "Total Accumulated Trading Value: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_value, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_value, range, value, display)
 
   return offset + length, value
 end
 
--- Total Accumulated Trading Volume
+-- ***********************************************************************
+-- Total Accumulated Trading Volume: Total Accumulated Trading volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_volume = {}
 
 -- Size: Total Accumulated Trading Volume
@@ -7099,25 +7543,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_volume.d
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_accumulated_trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Ask Volume
+-- ***********************************************************************
+-- Total Ask Volume: Total ask volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_ask_volume = {}
 
 -- Size: Total Ask Volume
@@ -7137,25 +7583,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_ask_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Ask Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_ask_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_ask_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Bid Volume
+-- ***********************************************************************
+-- Total Bid Volume: Total bid volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_bid_volume = {}
 
 -- Size: Total Bid Volume
@@ -7175,25 +7623,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_bid_volume.dissect = functio
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, "Total Bid Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Bid Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_bid_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_bid_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index
+-- ***********************************************************************
+-- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index = {}
 
 -- Size: Total Earnings Index
@@ -7226,19 +7676,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index.dissect = fun
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Earnings Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index, range, value, display)
 
   return offset + length, value
 end
 
--- Total Earnings Index Weight
+-- ***********************************************************************
+-- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index_weight = {}
 
 -- Size: Total Earnings Index Weight
@@ -7271,19 +7724,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index_weight.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Earnings Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_earnings_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_earnings_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Total Number Of Instruments Of The Contract
+-- ***********************************************************************
+-- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
+-- Category.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_number_of_instruments_of_the_contract = {}
 
 -- Size: Total Number Of Instruments Of The Contract
@@ -7303,25 +7759,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_number_of_instruments_of_the
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = 0
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Number Of Instruments Of The Contract is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_number_of_instruments_of_the_contract.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, display)
 
   return offset + length, value
 end
 
--- Total Profit Index
+-- ***********************************************************************
+-- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.total_profit_index = {}
 
 -- Size: Total Profit Index
@@ -7354,19 +7812,25 @@ koscom_mdcsrealtime_commodities_exture_v2_020.total_profit_index.dissect = funct
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.total_profit_index.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_profit_index, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.total_profit_index, range, value, display)
 
   return offset + length, value
 end
 
--- Tr Code
+-- ***********************************************************************
+-- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
+-- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
+-- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
+-- (market/product variant, typically 2-digit information code plus 1-character market code, e.g.
+-- "01S" = Equities/KOSPI, "01F" = Derivatives, "000" = All Market).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.tr_code = {}
 
 -- Size: Tr Code
@@ -7420,12 +7884,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.tr_code.dissect = function(buffer,
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.tr_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.tr_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.tr_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Date
+-- ***********************************************************************
+-- Trading Date: YYYYMMDD.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_date = {}
 
 -- Size: Trading Date
@@ -7447,12 +7913,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_date.dissect = function(bu
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_date, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt
+-- ***********************************************************************
+-- Trading Halt: Y/N to Trading Halt.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt = {}
 
 -- Size: Trading Halt
@@ -7473,12 +7941,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt.dissect = function(bu
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt Reason Code
+-- ***********************************************************************
+-- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
+-- BXX: Bond RXX: REPO.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_reason_code = {}
 
 -- Size: Trading Halt Reason Code
@@ -7496,12 +7967,16 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_reason_code.dissect =
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_reason_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt_reason_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt_reason_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Halt Type Code
+-- ***********************************************************************
+-- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
+-- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
+-- Issue (New securities).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_type_code = {}
 
 -- Size: Trading Halt Type Code
@@ -7522,12 +7997,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_type_code.dissect = f
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_halt_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_halt_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Price
+-- ***********************************************************************
+-- Trading Price: The price at which a security is currently selling in the market.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_price = {}
 
 -- Size: Trading Price
@@ -7553,19 +8030,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_price.dissect = function(b
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_price, range, value, "Trading Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Time
+-- ***********************************************************************
+-- Trading Time: HHMMSS.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_time = {}
 
 -- Size: Trading Time
@@ -7590,12 +8069,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_time.dissect = function(bu
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.trading_time.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_time, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Volume
+-- ***********************************************************************
+-- Trading Volume: Trading volume.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.trading_volume = {}
 
 -- Size: Trading Volume
@@ -7615,25 +8096,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.trading_volume.dissect = function(
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.trading_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.trading_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Transmission Time
+-- ***********************************************************************
+-- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.transmission_time = {}
 
 -- Size: Transmission Time
@@ -7658,12 +8141,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.transmission_time.dissect = functi
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.transmission_time.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.transmission_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.transmission_time, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.transmission_time, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Of Volume In Main Board
+-- ***********************************************************************
+-- Unit Of Volume In Main Board: Unit of Volume in Main Board.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.unit_of_volume_in_main_board = {}
 
 -- Size: Unit Of Volume In Main Board
@@ -7683,25 +8168,27 @@ koscom_mdcsrealtime_commodities_exture_v2_020.unit_of_volume_in_main_board.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Unit Of Volume In Main Board is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.unit_of_volume_in_main_board.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Of Base Price
+-- ***********************************************************************
+-- Upper Limit Of Base Price: Upper Price of Base Price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_of_base_price = {}
 
 -- Size: Upper Limit Of Base Price
@@ -7727,19 +8214,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_of_base_price.dissect 
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_of_base_price, range, value, "Upper Limit Of Base Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_of_base_price, range, value, "Upper Limit Of Base Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Upper Limit Of Base Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_of_base_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_of_base_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_of_base_price, range, value, display)
 
   return offset + length, value
 end
 
--- Upper Limit Price
+-- ***********************************************************************
+-- Upper Limit Price: A price adding up the price limit to the base price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_price = {}
 
 -- Size: Upper Limit Price
@@ -7765,19 +8254,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_price.dissect = functi
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_price, range, value, "Upper Limit Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_price, range, value, "Upper Limit Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Upper Limit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.upper_limit_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.upper_limit_price, range, value, display)
 
   return offset + length, value
 end
 
--- Volume In The Bid Invitation
+-- ***********************************************************************
+-- Volume In The Bid Invitation: Volume in the Bid Invitation.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.volume_in_the_bid_invitation = {}
 
 -- Size: Volume In The Bid Invitation
@@ -7797,25 +8288,28 @@ koscom_mdcsrealtime_commodities_exture_v2_020.volume_in_the_bid_invitation.disse
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
     value = UInt64.new("0")
-    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, "Volume In The Bid Invitation: No Value")
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, "Volume In The Bid Invitation: No Value")
     return offset + length, value
   end
 
   if value == nil then
     value = UInt64.new("0")
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, "Volume In The Bid Invitation: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, "Volume In The Bid Invitation: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Volume In The Bid Invitation is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.volume_in_the_bid_invitation.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.volume_in_the_bid_invitation, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Call Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Call Re Investment Index Value For Integrity Index Weight
@@ -7848,19 +8342,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_call_re_investment_index
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Weight Of Call Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_call_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Clean Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
+-- index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Clean Index Value For Integrity Index Weight
@@ -7893,19 +8390,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_clean_index_value_for_in
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Weight Of Clean Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_clean_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Sum Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
+-- value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Sum Index Value For Integrity Index Weight
@@ -7938,19 +8438,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_sum_index_value_for_inte
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Weight Of Sum Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_sum_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Weight Of Zero Re Investment Index Value For Integrity Index Weight
+-- ***********************************************************************
+-- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
+-- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight = {}
 
 -- Size: Weight Of Zero Re Investment Index Value For Integrity Index Weight
@@ -7983,19 +8486,21 @@ koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_zero_re_investment_index
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Weight Of Zero Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.weight_of_zero_re_investment_index_value_for_integrity_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Closing Price
+-- ***********************************************************************
+-- Yesterdays Closing Price: Yesterday's Closing Price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price = {}
 
 -- Size: Yesterdays Closing Price
@@ -8021,19 +8526,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price.dissect =
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price, range, value, "Yesterdays Closing Price: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price, range, value, "Yesterdays Closing Price: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Yesterdays Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Yesterdays Closing Price Type Code
+-- ***********************************************************************
+-- Yesterdays Closing Price Type Code: 1: Regular closing price 2: Quotation 3: No Trades 4:
+-- Quotation of an Issue of which base price is settled with a today's single price.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price_type_code = {}
 
 -- Size: Yesterdays Closing Price Type Code
@@ -8054,12 +8562,15 @@ koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price_type_code
   local value = koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.yesterdays_closing_price_type_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price_type_code, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.yesterdays_closing_price_type_code, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re Investment Index Weight
+-- ***********************************************************************
+-- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
+-- implied decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.zero_re_investment_index_weight = {}
 
 -- Size: Zero Re Investment Index Weight
@@ -8092,19 +8603,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.zero_re_investment_index_weight.di
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Zero Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.zero_re_investment_index_weight.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_re_investment_index_weight, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Krx
+-- ***********************************************************************
+-- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
+-- decimal places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_krx = {}
 
 -- Size: Zero Re-Investment Index Krx
@@ -8137,19 +8651,22 @@ koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_krx.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_krx.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_krx, range, value, display)
 
   return offset + length, value
 end
 
--- Zero Re-Investment Index Ktb
+-- ***********************************************************************
+-- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
+-- places).
+
 koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_ktb = {}
 
 -- Size: Zero Re-Investment Index Ktb
@@ -8182,14 +8699,14 @@ koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_ktb.dissec
 
   if value == nil then
     value = 0
-    local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Zero Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.zero_reinvestment_index_ktb.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.zero_reinvestment_index_ktb, range, value, display)
 
   return offset + length, value
 end
@@ -8199,7 +8716,10 @@ end
 -- Dissect Koscom MdcsRealtime Commodities Exture 2.020
 -----------------------------------------------------------------------
 
--- Spot Gold Random End Message
+-- ***********************************************************************
+-- Spot Gold Random End Message: Spot Gold Random End. Reports random extension of the call auction
+-- window when conditional random-end is triggered.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_random_end_message = {}
 
 -- Size: Spot Gold Random End Message
@@ -8245,12 +8765,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_random_end_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_random_end_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_random_end_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_random_end_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_random_end_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8259,7 +8779,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_random_end_message.disse
   end
 end
 
--- Emissions Market Operation Schedule Message
+-- ***********************************************************************
+-- Emissions Market Operation Schedule Message: Emissions Market Operation Schedule.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_schedule_message = {}
 
 -- Size: Emissions Market Operation Schedule Message
@@ -8345,12 +8867,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_schedule_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_schedule_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_schedule_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_schedule_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_schedule_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8359,7 +8881,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_schedul
   end
 end
 
--- Emissions Issue Closing Message
+-- ***********************************************************************
+-- Emissions Issue Closing Message: Emissions Issue Closing.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_issue_closing_message = {}
 
 -- Size: Emissions Issue Closing Message
@@ -8441,12 +8965,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_issue_closing_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_issue_closing_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_issue_closing_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_issue_closing_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_issue_closing_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8455,7 +8979,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_issue_closing_message.di
   end
 end
 
--- Emissions Market Operation Ts Message
+-- ***********************************************************************
+-- Emissions Market Operation Ts Message: Emissions Market Operation TS.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_message = {}
 
 -- Size: Emissions Market Operation Ts Message
@@ -8521,12 +9047,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_ts_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_ts_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8535,7 +9061,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_mess
   end
 end
 
--- Spot Gold Market Operation Schedule Message
+-- ***********************************************************************
+-- Spot Gold Market Operation Schedule Message: Spot Gold Market Operation Schedule.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_schedule_message = {}
 
 -- Size: Spot Gold Market Operation Schedule Message
@@ -8621,12 +9149,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_schedule_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_schedule_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_schedule_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_schedule_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_schedule_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8635,7 +9163,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_schedul
   end
 end
 
--- Spot Gold Issue Closing Message
+-- ***********************************************************************
+-- Spot Gold Issue Closing Message: Spot Gold Issue Closing.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_issue_closing_message = {}
 
 -- Size: Spot Gold Issue Closing Message
@@ -8717,12 +9247,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_issue_closing_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_issue_closing_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_issue_closing_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_issue_closing_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_issue_closing_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8731,7 +9261,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_issue_closing_message.di
   end
 end
 
--- Spot Gold Market Operation Ts Message
+-- ***********************************************************************
+-- Spot Gold Market Operation Ts Message: Spot Gold Market Operation TS.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_message = {}
 
 -- Size: Spot Gold Market Operation Ts Message
@@ -8797,12 +9329,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_ts_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_ts_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8811,7 +9343,13 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_mess
   end
 end
 
--- External Gold Spot Closing Price Message
+-- ***********************************************************************
+-- External Gold Spot Closing Price Message: External Gold Spot (Closing Price) (IFMSRID0036) —
+-- Commodities A CMD variant. NESTED-BRANCH NOTE: TR-CODE M200G is shared with the Real-time variant
+-- (IFMSRID0035); the Data Type field (field 3) discriminates between Closing Price and Real-time.
+-- The loader will need an inner Branch on Data Type once the nested-Branch shape is settled.
+-- Real-time variant deferred.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.external_gold_spot_closing_price_message = {}
 
 -- Size: External Gold Spot Closing Price Message
@@ -8897,12 +9435,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.external_gold_spot_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.external_gold_spot_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.external_gold_spot_closing_price_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.external_gold_spot_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.external_gold_spot_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -8911,7 +9449,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.external_gold_spot_closing_price_m
   end
 end
 
--- Emissions Batch Data Message
+-- ***********************************************************************
+-- Emissions Batch Data Message: Emissions Batch Data. Per-issue reference data dumped at
+-- start-of-day.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message = {}
 
 -- Size: Emissions Batch Data Message
@@ -9045,12 +9586,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9059,7 +9600,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.disse
   end
 end
 
--- Spot Gold Batch Data Message
+-- ***********************************************************************
+-- Spot Gold Batch Data Message: Spot Gold Batch Data. Per-issue reference data dumped at
+-- start-of-day.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_batch_data_message = {}
 
 -- Size: Spot Gold Batch Data Message
@@ -9189,12 +9733,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_batch_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_batch_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_batch_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_batch_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_batch_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9203,7 +9747,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_batch_data_message.disse
   end
 end
 
--- Emissions Auction Results Message
+-- ***********************************************************************
+-- Emissions Auction Results Message: Emissions Auction Results per Issue.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_auction_results_message = {}
 
 -- Size: Emissions Auction Results Message
@@ -9261,12 +9807,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_auction_results_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_auction_results_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_auction_results_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_auction_results_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_auction_results_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9275,7 +9821,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_auction_results_message.
   end
 end
 
--- Emissions Determination Of Base Price Message
+-- ***********************************************************************
+-- Emissions Determination Of Base Price Message: Emissions Determination of Base Price. Per-issue
+-- base price assignment.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_determination_of_base_price_message = {}
 
 -- Size: Emissions Determination Of Base Price Message
@@ -9337,12 +9886,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_determination_of_base_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_determination_of_base_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_determination_of_base_price_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_determination_of_base_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_determination_of_base_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9351,7 +9900,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_determination_of_base_pr
   end
 end
 
--- Emissions Negotiated Trade Message
+-- ***********************************************************************
+-- Emissions Negotiated Trade Message: Emissions Negotiated Trade Data.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_negotiated_trade_message = {}
 
 -- Size: Emissions Negotiated Trade Message
@@ -9405,12 +9956,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_negotiated_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_negotiated_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_negotiated_trade_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_negotiated_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_negotiated_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9419,7 +9970,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_negotiated_trade_message
   end
 end
 
--- Emissions Snapshot Message
+-- ***********************************************************************
+-- Emissions Snapshot Message: Emissions Market Data Snapshot. Periodic full state snapshot.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_snapshot_message = {}
 
 -- Size: Emissions Snapshot Message
@@ -9593,12 +10146,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_snapshot_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9607,7 +10160,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_snapshot_message.dissect
   end
 end
 
--- Emissions Market Operation Ts Plus Quote Message
+-- ***********************************************************************
+-- Emissions Market Operation Ts Plus Quote Message: Emissions Market Operation TS plus Quote.
+-- Session-state event followed by full quote state.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_plus_quote_message = {}
 
 -- Size: Emissions Market Operation Ts Plus Quote Message
@@ -9769,12 +10325,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_plus_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_ts_plus_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_market_operation_ts_plus_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_plus_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_plus_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9783,7 +10339,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_market_operation_ts_plus
   end
 end
 
--- Emissions Order Filled Plus Quote Message
+-- ***********************************************************************
+-- Emissions Order Filled Plus Quote Message: Emissions Order Filled plus Quote. Trade print
+-- followed by full quote state.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_plus_quote_message = {}
 
 -- Size: Emissions Order Filled Plus Quote Message
@@ -9957,12 +10516,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_plus_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_order_filled_plus_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_order_filled_plus_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_plus_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_plus_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -9971,7 +10530,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_plus_quote_
   end
 end
 
--- Emissions Order Filled Message
+-- ***********************************************************************
+-- Emissions Order Filled Message: Emissions Order Filled. Real-time trade prints with running
+-- totals.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_message = {}
 
 -- Size: Emissions Order Filled Message
@@ -10057,12 +10619,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_order_filled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_order_filled_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10071,7 +10633,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_order_filled_message.dis
   end
 end
 
--- Emissions Quote Message
+-- ***********************************************************************
+-- Emissions Quote Message: Emissions Quote. Multi-level bid/ask quotes for Emissions.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_quote_message = {}
 
 -- Size: Emissions Quote Message
@@ -10217,12 +10781,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.emissions_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.emissions_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.emissions_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10231,7 +10795,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_quote_message.dissect = 
   end
 end
 
--- Spot Gold Negotiated Trade Message
+-- ***********************************************************************
+-- Spot Gold Negotiated Trade Message: Spot Gold Negotiated Trade Data.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_negotiated_trade_message = {}
 
 -- Size: Spot Gold Negotiated Trade Message
@@ -10281,12 +10847,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_negotiated_trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_negotiated_trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_negotiated_trade_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_negotiated_trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_negotiated_trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10295,7 +10861,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_negotiated_trade_message
   end
 end
 
--- Spot Gold Snapshot Message
+-- ***********************************************************************
+-- Spot Gold Snapshot Message: Spot Gold Market Data Snapshot. Periodic full state snapshot.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_snapshot_message = {}
 
 -- Size: Spot Gold Snapshot Message
@@ -10621,12 +11189,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_snapshot_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_snapshot_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_snapshot_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_snapshot_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_snapshot_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10635,7 +11203,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_snapshot_message.dissect
   end
 end
 
--- Spot Gold Market Operation Ts Plus Quote Message
+-- ***********************************************************************
+-- Spot Gold Market Operation Ts Plus Quote Message: Spot Gold Market Operation TS plus Quote.
+-- Session-state event followed by full quote state.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_plus_quote_message = {}
 
 -- Size: Spot Gold Market Operation Ts Plus Quote Message
@@ -10957,12 +11528,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_plus_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_ts_plus_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_market_operation_ts_plus_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_plus_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_plus_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -10971,7 +11542,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_market_operation_ts_plus
   end
 end
 
--- Spot Gold Order Filled Plus Quote Message
+-- ***********************************************************************
+-- Spot Gold Order Filled Plus Quote Message: Spot Gold Order Filled plus Quote. Trade print
+-- followed by full quote state.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_plus_quote_message = {}
 
 -- Size: Spot Gold Order Filled Plus Quote Message
@@ -11309,12 +11883,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_plus_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_order_filled_plus_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_order_filled_plus_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_plus_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_plus_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11323,7 +11897,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_plus_quote_
   end
 end
 
--- Spot Gold Order Filled Message
+-- ***********************************************************************
+-- Spot Gold Order Filled Message: Spot Gold Order Filled. Real-time trade prints with running
+-- totals.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_message = {}
 
 -- Size: Spot Gold Order Filled Message
@@ -11413,12 +11990,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_order_filled_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_order_filled_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11427,7 +12004,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_order_filled_message.dis
   end
 end
 
--- Spot Gold Quote Message
+-- ***********************************************************************
+-- Spot Gold Quote Message: Spot Gold Quote. Multi-level bid/ask quotes for Spot Gold.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_quote_message = {}
 
 -- Size: Spot Gold Quote Message
@@ -11733,12 +12312,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.spot_gold_quote_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11747,7 +12326,12 @@ koscom_mdcsrealtime_commodities_exture_v2_020.spot_gold_quote_message.dissect = 
   end
 end
 
--- Bond Index Krx Message
+-- ***********************************************************************
+-- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
+-- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
+-- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
+-- market capitalization, and accumulated cash flows for one Bond Index ID.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_krx_message = {}
 
 -- Size: Bond Index Krx Message
@@ -11905,12 +12489,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_krx_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_index_krx_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_krx_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_krx_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11919,7 +12503,11 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bond_index_krx_message.dissect = f
   end
 end
 
--- Bond Ktb Index Term Structure Message
+-- ***********************************************************************
+-- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
+-- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
+-- flag.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_term_structure_message = {}
 
 -- Size: Bond Ktb Index Term Structure Message
@@ -11977,12 +12565,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_term_structure_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_ktb_index_term_structure_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_term_structure_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_term_structure_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -11991,7 +12579,11 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_term_structure_mess
   end
 end
 
--- Bond Ktb Index Message
+-- ***********************************************************************
+-- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
+-- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
+-- YTM for one KTB-based Bond Index ID.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_message = {}
 
 -- Size: Bond Ktb Index Message
@@ -12069,12 +12661,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_ktb_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12083,7 +12675,11 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bond_ktb_index_message.dissect = f
   end
 end
 
--- Bond Prime Index Message
+-- ***********************************************************************
+-- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
+-- index values plus their weighted variants and average duration / convexity / yield for one Group
+-- Code and Maturity Code pair.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_prime_index_message = {}
 
 -- Size: Bond Prime Index Message
@@ -12165,12 +12761,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.bond_prime_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.bond_prime_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.bond_prime_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.bond_prime_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12179,7 +12775,11 @@ koscom_mdcsrealtime_commodities_exture_v2_020.bond_prime_index_message.dissect =
   end
 end
 
--- Global Index Message
+-- ***********************************************************************
+-- Global Index Message: Global Index real-time message. Reports the current value of a foreign
+-- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
+-- currency.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.global_index_message = {}
 
 -- Size: Global Index Message
@@ -12245,12 +12845,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.global_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.global_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.global_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.global_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.global_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12259,7 +12859,11 @@ koscom_mdcsrealtime_commodities_exture_v2_020.global_index_message.dissect = fun
   end
 end
 
--- Krx Estimated Index Message
+-- ***********************************************************************
+-- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
+-- value during the pre-opening simultaneous-trading window or during regular session estimation.
+-- Identical field layout to the Krx Index Message.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.krx_estimated_index_message = {}
 
 -- Size: Krx Estimated Index Message
@@ -12325,12 +12929,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.krx_estimated_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.krx_estimated_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.krx_estimated_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.krx_estimated_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12339,7 +12943,12 @@ koscom_mdcsrealtime_commodities_exture_v2_020.krx_estimated_index_message.dissec
   end
 end
 
--- Krx Index Message
+-- ***********************************************************************
+-- Krx Index Message: Krx Index real-time message. Reports current index value, change against
+-- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
+-- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
+-- Derivatives) this record belongs to.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.krx_index_message = {}
 
 -- Size: Krx Index Message
@@ -12405,12 +13014,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.krx_index_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.krx_index_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.krx_index_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.krx_index_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12419,7 +13028,10 @@ koscom_mdcsrealtime_commodities_exture_v2_020.krx_index_message.dissect = functi
   end
 end
 
--- Polling Data Message
+-- ***********************************************************************
+-- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
+-- Carries Current Time as a heartbeat.
+
 koscom_mdcsrealtime_commodities_exture_v2_020.polling_data_message = {}
 
 -- Size: Polling Data Message
@@ -12449,12 +13061,12 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.polling_data_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_020.polling_data_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = koscom_mdcsrealtime_commodities_exture_v2_020.polling_data_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -12463,7 +13075,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.polling_data_message.dissect = fun
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 koscom_mdcsrealtime_commodities_exture_v2_020.payload = {}
 
 -- Dispatch: Payload
@@ -12513,7 +13127,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.payload.dissect = function(buffer,
   return offset
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Koscom MDCS Exture Udp Packet
+
 koscom_mdcsrealtime_commodities_exture_v2_020.packet = {}
 
 -- Verify required size of Udp packet
@@ -12555,7 +13171,7 @@ function omi_koscom_mdcsrealtime_commodities_exture_v2_020.dissector(buffer, pac
   packet.cols.protocol = omi_koscom_mdcsrealtime_commodities_exture_v2_020.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_commodities_exture_v2_020.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020, buffer(), omi_koscom_mdcsrealtime_commodities_exture_v2_020.description, "("..buffer:len().." Bytes)")
   return koscom_mdcsrealtime_commodities_exture_v2_020.packet.dissect(buffer, packet, protocol)
 end
 

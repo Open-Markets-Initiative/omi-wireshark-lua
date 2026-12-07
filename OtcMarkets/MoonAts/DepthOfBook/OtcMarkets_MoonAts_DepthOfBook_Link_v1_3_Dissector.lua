@@ -170,10 +170,26 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- OtcMarkets MoonAts DepthOfBook Link 1.3 Fields
 -----------------------------------------------------------------------
 
--- Asset Class
+-- ***********************************************************************
+-- Asset Class: Asset class.
+
 otcmarkets_moonats_depthofbook_link_v1_3.asset_class = {}
 
 -- Size: Asset Class
@@ -199,12 +215,16 @@ otcmarkets_moonats_depthofbook_link_v1_3.asset_class.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.asset_class.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.asset_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.asset_class, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.asset_class, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Closing Price
+-- ***********************************************************************
+-- Current Inside Closing Price: The calculated closing price without Day / extended Day orders,
+-- bounded by the inside. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_moonats_depthofbook_link_v1_3.current_inside_closing_price = {}
 
 -- Size: Current Inside Closing Price
@@ -231,12 +251,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.current_inside_closing_price.dissect = 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_closing_price.translate(raw)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Imbalance Quantity
+-- ***********************************************************************
+-- Current Inside Imbalance Quantity: Number of marketable OC and IO shares that would be left
+-- unmatched at the Current Inside Closing Price.
+
 otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_quantity = {}
 
 -- Size: Current Inside Imbalance Quantity
@@ -257,12 +280,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_quantity.disse
   local value = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_quantity.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_imbalance_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_imbalance_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Imbalance Side
+-- ***********************************************************************
+-- Current Inside Imbalance Side: Buy or sell side of the Current Inside Imbalance Quantity.
+
 otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_side = {}
 
 -- Size: Current Inside Imbalance Side
@@ -290,12 +315,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_side.dissect =
   local value = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_side.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_imbalance_side.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_imbalance_side, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_imbalance_side, range, value, display)
 
   return offset + length, value
 end
 
--- Current Inside Paired Shares
+-- ***********************************************************************
+-- Current Inside Paired Shares: Number of OC and IO shares that would be matched at the Current
+-- Inside Closing Price.
+
 otcmarkets_moonats_depthofbook_link_v1_3.current_inside_paired_shares = {}
 
 -- Size: Current Inside Paired Shares
@@ -316,12 +344,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.current_inside_paired_shares.dissect = 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_paired_shares.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.current_inside_paired_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_paired_shares, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.current_inside_paired_shares, range, value, display)
 
   return offset + length, value
 end
 
--- Deprecated
+-- ***********************************************************************
+-- Deprecated: Deprecated.
+
 otcmarkets_moonats_depthofbook_link_v1_3.deprecated = {}
 
 -- Size: Deprecated
@@ -342,12 +372,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.deprecated.dissect = function(buffer, o
   local value = otcmarkets_moonats_depthofbook_link_v1_3.deprecated.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.deprecated.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.deprecated, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.deprecated, range, value, display)
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of shares executed.
+
 otcmarkets_moonats_depthofbook_link_v1_3.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -368,12 +400,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.executed_quantity.dissect = function(bu
   local value = otcmarkets_moonats_depthofbook_link_v1_3.executed_quantity.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: System generated day-unique execution identifier of this execution.
+
 otcmarkets_moonats_depthofbook_link_v1_3.execution_id = {}
 
 -- Size: Execution Id
@@ -394,12 +428,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.execution_id.dissect = function(buffer,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.execution_id.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.execution_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Firm Id
+-- ***********************************************************************
+-- Firm Id: Firm's MPID.
+
 otcmarkets_moonats_depthofbook_link_v1_3.firm_id = {}
 
 -- Size: Firm Id
@@ -420,12 +456,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.firm_id.dissect = function(buffer, offs
   local value = otcmarkets_moonats_depthofbook_link_v1_3.firm_id.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.firm_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.firm_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.firm_id, range, value, display)
 
   return offset + length, value
 end
 
--- Full Closing Price
+-- ***********************************************************************
+-- Full Closing Price: The calculated closing price. The long value represents the price scaled by
+-- 1,000,000 (6 decimal places).
+
 otcmarkets_moonats_depthofbook_link_v1_3.full_closing_price = {}
 
 -- Size: Full Closing Price
@@ -452,12 +491,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.full_closing_price.dissect = function(b
   local value = otcmarkets_moonats_depthofbook_link_v1_3.full_closing_price.translate(raw)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.full_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.full_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.full_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Last Update Milli
+-- ***********************************************************************
+-- Last Update Milli: Milliseconds from UTC epoch.
+
 otcmarkets_moonats_depthofbook_link_v1_3.last_update_milli = {}
 
 -- Size: Last Update Milli
@@ -478,12 +519,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.last_update_milli.dissect = function(bu
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages in packet
+
 otcmarkets_moonats_depthofbook_link_v1_3.message_count = {}
 
 -- Size: Message Count
@@ -504,12 +547,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.message_count.dissect = function(buffer
   local value = otcmarkets_moonats_depthofbook_link_v1_3.message_count.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_count, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Size
+-- ***********************************************************************
+-- Message Size: Size of message in bytes
+
 otcmarkets_moonats_depthofbook_link_v1_3.message_size = {}
 
 -- Size: Message Size
@@ -530,12 +575,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.message_size.dissect = function(buffer,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.message_size.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.message_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_size, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 otcmarkets_moonats_depthofbook_link_v1_3.message_type = {}
 
 -- Size: Message Type
@@ -571,12 +618,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.message_type.dissect = function(buffer,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.message_type.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Moc Shares Unmatched
+-- ***********************************************************************
+-- Moc Shares Unmatched: Indicates if any MOC shares are left unmatched.
+
 otcmarkets_moonats_depthofbook_link_v1_3.moc_shares_unmatched = {}
 
 -- Size: Moc Shares Unmatched
@@ -603,12 +652,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.moc_shares_unmatched.dissect = function
   local value = otcmarkets_moonats_depthofbook_link_v1_3.moc_shares_unmatched.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.moc_shares_unmatched.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.moc_shares_unmatched, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.moc_shares_unmatched, range, value, display)
 
   return offset + length, value
 end
 
--- Next Sequence Number
+-- ***********************************************************************
+-- Next Sequence Number: Sequence Number that you should use when recovery starts. If set to 0,
+-- sequence number will not reset. Only set when Recovery Type is 'S'.
+
 otcmarkets_moonats_depthofbook_link_v1_3.next_sequence_number = {}
 
 -- Size: Next Sequence Number
@@ -629,12 +681,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.next_sequence_number.dissect = function
   local value = otcmarkets_moonats_depthofbook_link_v1_3.next_sequence_number.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.next_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.next_sequence_number, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.next_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Ocio Only Closing Price
+-- ***********************************************************************
+-- Ocio Only Closing Price: The calculated closing price without Day / extended Day orders. The long
+-- value represents the price scaled by 1,000,000 (6 decimal places).
+
 otcmarkets_moonats_depthofbook_link_v1_3.ocio_only_closing_price = {}
 
 -- Size: Ocio Only Closing Price
@@ -661,12 +716,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.ocio_only_closing_price.dissect = funct
   local value = otcmarkets_moonats_depthofbook_link_v1_3.ocio_only_closing_price.translate(raw)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.ocio_only_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.ocio_only_closing_price, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.ocio_only_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Flags
+-- ***********************************************************************
+-- Order Flags: TBD.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_flags = {}
 
 -- Size: Order Flags
@@ -687,12 +744,16 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_flags.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.order_flags.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.order_flags.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_flags, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_flags, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order. The Order ID consists of 14
+-- alphanumeric characters; use the first 12 characters and convert them from base-36 to a 64-bit
+-- integer.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_id = {}
 
 -- Size: Order Id
@@ -713,12 +774,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_id.dissect = function(buffer, off
   local value = otcmarkets_moonats_depthofbook_link_v1_3.order_id.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Milli
+-- ***********************************************************************
+-- Packet Milli: Milliseconds since local time midnight (EST/EDT)
+
 otcmarkets_moonats_depthofbook_link_v1_3.packet_milli = {}
 
 -- Size: Packet Milli
@@ -770,12 +833,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.packet_milli.dissect = function(buffer,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.packet_milli.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.packet_milli.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_milli, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_milli, range, value, display)
 
   return offset + length, value
 end
 
--- Packet Size
+-- ***********************************************************************
+-- Packet Size: Size of packet in bytes
+
 otcmarkets_moonats_depthofbook_link_v1_3.packet_size = {}
 
 -- Size: Packet Size
@@ -796,12 +861,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.packet_size.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.packet_size.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.packet_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_size, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_size, range, value, display)
 
   return offset + length, value
 end
 
--- Price
+-- ***********************************************************************
+-- Price: The limit order price. The long value represents the price scaled by 1,000,000 (6 decimal
+-- places).
+
 otcmarkets_moonats_depthofbook_link_v1_3.price = {}
 
 -- Size: Price
@@ -828,12 +896,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.price.dissect = function(buffer, offset
   local value = otcmarkets_moonats_depthofbook_link_v1_3.price.translate(raw)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.price, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.price, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity
+-- ***********************************************************************
+-- Quantity: Number of shares being added to the book.
+
 otcmarkets_moonats_depthofbook_link_v1_3.quantity = {}
 
 -- Size: Quantity
@@ -854,12 +924,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.quantity.dissect = function(buffer, off
   local value = otcmarkets_moonats_depthofbook_link_v1_3.quantity.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Recovery Start Time
+-- ***********************************************************************
+-- Recovery Start Time: Expected time recovery spin will start.
+
 otcmarkets_moonats_depthofbook_link_v1_3.recovery_start_time = {}
 
 -- Size: Recovery Start Time
@@ -880,12 +952,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.recovery_start_time.dissect = function(
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Recovery Type
+-- ***********************************************************************
+-- Recovery Type: Recovery event type.
+
 otcmarkets_moonats_depthofbook_link_v1_3.recovery_type = {}
 
 -- Size: Recovery Type
@@ -911,12 +985,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.recovery_type.dissect = function(buffer
   local value = otcmarkets_moonats_depthofbook_link_v1_3.recovery_type.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.recovery_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.recovery_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.recovery_type, range, value, display)
 
   return offset + length, value
 end
 
--- Remaining Quantity
+-- ***********************************************************************
+-- Remaining Quantity: Number of shares remaining after the execution. Will be zero if fully filled.
+
 otcmarkets_moonats_depthofbook_link_v1_3.remaining_quantity = {}
 
 -- Size: Remaining Quantity
@@ -937,12 +1013,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.remaining_quantity.dissect = function(b
   local value = otcmarkets_moonats_depthofbook_link_v1_3.remaining_quantity.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.remaining_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.remaining_quantity, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.remaining_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Reporting Status
+-- ***********************************************************************
+-- Reporting Status: Reporting status of the security.
+
 otcmarkets_moonats_depthofbook_link_v1_3.reporting_status = {}
 
 -- Size: Reporting Status
@@ -976,12 +1054,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.reporting_status.dissect = function(buf
   local value = otcmarkets_moonats_depthofbook_link_v1_3.reporting_status.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.reporting_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reporting_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reporting_status, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved Binary Long 8
+-- ***********************************************************************
+-- Reserved Binary Long 8: Reserved.
+
 otcmarkets_moonats_depthofbook_link_v1_3.reserved_binary_long_8 = {}
 
 -- Size: Reserved Binary Long 8
@@ -1002,12 +1082,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.reserved_binary_long_8.dissect = functi
   local value = otcmarkets_moonats_depthofbook_link_v1_3.reserved_binary_long_8.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.reserved_binary_long_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_binary_long_8, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_binary_long_8, range, value, display)
 
   return offset + length, value
 end
 
--- Security Action
+-- ***********************************************************************
+-- Security Action: Security action.
+
 otcmarkets_moonats_depthofbook_link_v1_3.security_action = {}
 
 -- Size: Security Action
@@ -1035,12 +1117,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_action.dissect = function(buff
   local value = otcmarkets_moonats_depthofbook_link_v1_3.security_action.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.security_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_action, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_action, range, value, display)
 
   return offset + length, value
 end
 
--- Security Id
+-- ***********************************************************************
+-- Security Id: Unique security ID issued by OTC Markets.
+
 otcmarkets_moonats_depthofbook_link_v1_3.security_id = {}
 
 -- Size: Security Id
@@ -1061,12 +1145,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_id.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.security_id.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.security_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_id, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_id, range, value, display)
 
   return offset + length, value
 end
 
--- Security Status
+-- ***********************************************************************
+-- Security Status: Security trading status.
+
 otcmarkets_moonats_depthofbook_link_v1_3.security_status = {}
 
 -- Size: Security Status
@@ -1098,12 +1184,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_status.dissect = function(buff
   local value = otcmarkets_moonats_depthofbook_link_v1_3.security_status.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.security_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_status, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_status, range, value, display)
 
   return offset + length, value
 end
 
--- Seq Num
+-- ***********************************************************************
+-- Seq Num: Channel specific Sequence number of packet
+
 otcmarkets_moonats_depthofbook_link_v1_3.seq_num = {}
 
 -- Size: Seq Num
@@ -1124,12 +1212,15 @@ otcmarkets_moonats_depthofbook_link_v1_3.seq_num.dissect = function(buffer, offs
   local value = otcmarkets_moonats_depthofbook_link_v1_3.seq_num.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Session Time
+-- ***********************************************************************
+-- Session Time: "Time" in the PDF, renamed to disambiguate from the 4-byte midnight "Time" field
+-- used in other messages. Milliseconds since UTC epoch.
+
 otcmarkets_moonats_depthofbook_link_v1_3.session_time = {}
 
 -- Size: Session Time
@@ -1150,12 +1241,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.session_time.dissect = function(buffer,
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: "B" = Buy Order, "S" = Sell Order.
+
 otcmarkets_moonats_depthofbook_link_v1_3.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1181,12 +1274,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.side_indicator.dissect = function(buffe
   local value = otcmarkets_moonats_depthofbook_link_v1_3.side_indicator.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Spin End Time Milli
+-- ***********************************************************************
+-- Spin End Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_moonats_depthofbook_link_v1_3.spin_end_time_milli = {}
 
 -- Size: Spin End Time Milli
@@ -1207,12 +1302,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.spin_end_time_milli.dissect = function(
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spin Last Seq Num
+-- ***********************************************************************
+-- Spin Last Seq Num: Ignore, not used.
+
 otcmarkets_moonats_depthofbook_link_v1_3.spin_last_seq_num = {}
 
 -- Size: Spin Last Seq Num
@@ -1233,12 +1330,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.spin_last_seq_num.dissect = function(bu
   local value = otcmarkets_moonats_depthofbook_link_v1_3.spin_last_seq_num.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_last_seq_num, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_last_seq_num, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Msg Ct
+-- ***********************************************************************
+-- Spin Msg Ct: Total messages in spin.
+
 otcmarkets_moonats_depthofbook_link_v1_3.spin_msg_ct = {}
 
 -- Size: Spin Msg Ct
@@ -1259,12 +1358,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.spin_msg_ct.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.spin_msg_ct.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_msg_ct, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_msg_ct, range, value, display)
 
   return offset + length, value
 end
 
--- Spin Start Time Milli
+-- ***********************************************************************
+-- Spin Start Time Milli: Milliseconds since UTC epoch.
+
 otcmarkets_moonats_depthofbook_link_v1_3.spin_start_time_milli = {}
 
 -- Size: Spin Start Time Milli
@@ -1285,12 +1386,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.spin_start_time_milli.dissect = functio
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Spin Type
+-- ***********************************************************************
+-- Spin Type: Spin type.
+
 otcmarkets_moonats_depthofbook_link_v1_3.spin_type = {}
 
 -- Size: Spin Type
@@ -1315,12 +1418,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.spin_type.dissect = function(buffer, of
   local value = otcmarkets_moonats_depthofbook_link_v1_3.spin_type.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.spin_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_type, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.spin_type, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Ticker symbol.
+
 otcmarkets_moonats_depthofbook_link_v1_3.symbol = {}
 
 -- Size: Symbol
@@ -1341,12 +1446,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.symbol.dissect = function(buffer, offse
   local value = otcmarkets_moonats_depthofbook_link_v1_3.symbol.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.symbol, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Tier
+-- ***********************************************************************
+-- Tier: The market tier assigned by OTC Markets Group.
+
 otcmarkets_moonats_depthofbook_link_v1_3.tier = {}
 
 -- Size: Tier
@@ -1371,12 +1478,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.tier.dissect = function(buffer, offset,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.tier.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.tier, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.tier, range, value, display)
 
   return offset + length, value
 end
 
--- Time
+-- ***********************************************************************
+-- Time: Milliseconds from midnight.
+
 otcmarkets_moonats_depthofbook_link_v1_3.time = {}
 
 -- Size: Time
@@ -1428,12 +1537,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.time.dissect = function(buffer, offset,
   local value = otcmarkets_moonats_depthofbook_link_v1_3.time.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.time, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.time, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Session
+-- ***********************************************************************
+-- Trading Session: Trading session indicator.
+
 otcmarkets_moonats_depthofbook_link_v1_3.trading_session = {}
 
 -- Size: Trading Session
@@ -1460,12 +1571,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.trading_session.dissect = function(buff
   local value = otcmarkets_moonats_depthofbook_link_v1_3.trading_session.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.trading_session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trading_session, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trading_session, range, value, display)
 
   return offset + length, value
 end
 
--- Unsolicited
+-- ***********************************************************************
+-- Unsolicited: "Y" = Unsolicited, "N" = Not Unsolicited.
+
 otcmarkets_moonats_depthofbook_link_v1_3.unsolicited = {}
 
 -- Size: Unsolicited
@@ -1491,7 +1604,7 @@ otcmarkets_moonats_depthofbook_link_v1_3.unsolicited.dissect = function(buffer, 
   local value = otcmarkets_moonats_depthofbook_link_v1_3.unsolicited.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.unsolicited.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.unsolicited, range, value, display)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.unsolicited, range, value, display)
 
   return offset + length, value
 end
@@ -1501,7 +1614,12 @@ end
 -- Dissect OtcMarkets MoonAts DepthOfBook Link 1.3
 -----------------------------------------------------------------------
 
--- System Recovery Event Message
+-- ***********************************************************************
+-- System Recovery Event Message: In case of a catastrophic issue at the exchange, the system sends
+-- a System Recovery Event. The first event (type 'S') instructs clients to prepare and reset
+-- caches; clients must clean all cached state. A second event (type 'B') indicates recovery begins,
+-- after which the system performs a spin for all symbols and open orders.
+
 otcmarkets_moonats_depthofbook_link_v1_3.system_recovery_event_message = {}
 
 -- Size: System Recovery Event Message
@@ -1539,12 +1657,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.system_recovery_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.system_recovery_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.system_recovery_event_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.system_recovery_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.system_recovery_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1553,7 +1671,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.system_recovery_event_message.dissect =
   end
 end
 
--- Imbalance Message
+-- ***********************************************************************
+-- Imbalance Message: This message appears on all channels. This message is not available in the
+-- Overnight TradingSession.
+
 otcmarkets_moonats_depthofbook_link_v1_3.imbalance_message = {}
 
 -- Size: Imbalance Message
@@ -1611,12 +1732,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.imbalance_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.imbalance_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.imbalance_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.imbalance_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.imbalance_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1625,7 +1746,11 @@ otcmarkets_moonats_depthofbook_link_v1_3.imbalance_message.dissect = function(bu
   end
 end
 
--- Trade Message
+-- ***********************************************************************
+-- Trade Message: This message appears on the DOB channel. A Trade message will be published when
+-- non-displayed quantity of a previously published reserve order executes or when an order executes
+-- that is less than Min Quote Size and does not currently have an active Order Add message.
+
 otcmarkets_moonats_depthofbook_link_v1_3.trade_message = {}
 
 -- Size: Trade Message
@@ -1675,12 +1800,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.trade_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trade_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trade_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.trade_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.trade_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1689,7 +1814,11 @@ otcmarkets_moonats_depthofbook_link_v1_3.trade_message.dissect = function(buffer
   end
 end
 
--- Order Execution With Price Message
+-- ***********************************************************************
+-- Order Execution With Price Message: This message appears on the DOB channel. An Order Executed
+-- with Price message will be published when all or some of the displayed quantity of a previously
+-- published order executes at a price different than the published price.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_execution_with_price_message = {}
 
 -- Size: Order Execution With Price Message
@@ -1735,12 +1864,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.order_execution_with_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_execution_with_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_execution_with_price_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.order_execution_with_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.order_execution_with_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1749,7 +1878,11 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_execution_with_price_message.diss
   end
 end
 
--- Order Execution Message
+-- ***********************************************************************
+-- Order Execution Message: This message appears on the DOB channel. An Order Executed message will
+-- be published when all or some of the displayed quantity of a previously published order executes
+-- at the published price.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_execution_message = {}
 
 -- Size: Order Execution Message
@@ -1791,12 +1924,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.order_execution_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_execution_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_execution_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.order_execution_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.order_execution_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1805,7 +1938,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_execution_message.dissect = funct
   end
 end
 
--- Order Delete Message
+-- ***********************************************************************
+-- Order Delete Message: This message appears on the DOB channel. Indicates an existing order has
+-- been deleted from the book.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_delete_message = {}
 
 -- Size: Order Delete Message
@@ -1835,12 +1971,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.order_delete_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_delete_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_delete_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.order_delete_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.order_delete_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1849,7 +1985,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_delete_message.dissect = function
   end
 end
 
--- Order Update Message
+-- ***********************************************************************
+-- Order Update Message: This message appears on the DOB channel. Indicates an existing order has
+-- been modified.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_update_message = {}
 
 -- Size: Order Update Message
@@ -1891,12 +2030,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.order_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_update_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.order_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.order_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1905,7 +2044,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_update_message.dissect = function
   end
 end
 
--- Order Add Message
+-- ***********************************************************************
+-- Order Add Message: This message appears on the DOB channel. Indicates a new order added to the
+-- book.
+
 otcmarkets_moonats_depthofbook_link_v1_3.order_add_message = {}
 
 -- Size: Order Add Message
@@ -1963,12 +2105,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.order_add_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_add_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.order_add_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.order_add_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.order_add_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1977,7 +2119,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.order_add_message.dissect = function(bu
   end
 end
 
--- Security Flags
+-- ***********************************************************************
+-- Security Flags: This flag notes security level attributes and is only included in the Security
+-- Message.
+
 otcmarkets_moonats_depthofbook_link_v1_3.security_flags = {}
 
 -- Size: Security Flags
@@ -2018,22 +2163,22 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.security_flags.bits = function(range, value, packet, parent)
 
   -- Piggyback Flag: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.piggyback_flag, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.piggyback_flag, range, value)
 
   -- Caveat Flag: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.caveat_flag, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.caveat_flag, range, value)
 
   -- Qib Only 144 A: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.qib_only_144_a, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.qib_only_144_a, range, value)
 
   -- Unsolicited Only Flag: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.unsolicited_only_flag, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.unsolicited_only_flag, range, value)
 
   -- Closing Cross Auction: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.closing_cross_auction, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.closing_cross_auction, range, value)
 
   -- Reserved 11: 11 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_11, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_11, range, value)
 end
 
 -- Dissect: Security Flags
@@ -2042,7 +2187,7 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_flags.dissect = function(buffe
   local range = buffer(offset, size)
   local value = otcmarkets_moonats_depthofbook_link_v1_3.security_flags.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.security_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_flags, range, display)
+  local element = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_flags, range, display)
 
   if show.structs then
     otcmarkets_moonats_depthofbook_link_v1_3.security_flags.bits(range, value, packet, element)
@@ -2051,7 +2196,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- Security Message
+-- ***********************************************************************
+-- Security Message: The Security Message appears on all channels and provides basic security
+-- attribute information for all OTC equity securities.
+
 otcmarkets_moonats_depthofbook_link_v1_3.security_message = {}
 
 -- Size: Security Message
@@ -2109,12 +2257,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.security_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.security_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.security_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.security_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2123,7 +2271,12 @@ otcmarkets_moonats_depthofbook_link_v1_3.security_message.dissect = function(buf
   end
 end
 
--- Trading Session Message
+-- ***********************************************************************
+-- Trading Session Message: This message appears on all channels and is sent out at the start of
+-- each MOON trading session: Order Acceptance at 7:30 PM, Market Open at 8:00 PM, Market Close at 4
+-- AM. The message can also be sent mid-day if a technical outage caused a temporary closure of the
+-- market.
+
 otcmarkets_moonats_depthofbook_link_v1_3.trading_session_message = {}
 
 -- Size: Trading Session Message
@@ -2153,12 +2306,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.trading_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trading_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.trading_session_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.trading_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.trading_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2167,7 +2320,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.trading_session_message.dissect = funct
   end
 end
 
--- End Of Spin Message
+-- ***********************************************************************
+-- End Of Spin Message: This message appears on all channels and indicates the end of a spin message
+-- cycle. It will be followed by a Spin Response Message, with status 'E'.
+
 otcmarkets_moonats_depthofbook_link_v1_3.end_of_spin_message = {}
 
 -- Size: End Of Spin Message
@@ -2205,12 +2361,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.end_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.end_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.end_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.end_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.end_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2219,7 +2375,10 @@ otcmarkets_moonats_depthofbook_link_v1_3.end_of_spin_message.dissect = function(
   end
 end
 
--- Start Of Spin Message
+-- ***********************************************************************
+-- Start Of Spin Message: After a Spin Response Message, with status 'S', this message appears on
+-- all channels and indicates the beginning of a spin message cycle.
+
 otcmarkets_moonats_depthofbook_link_v1_3.start_of_spin_message = {}
 
 -- Size: Start Of Spin Message
@@ -2253,12 +2412,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.start_of_spin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.start_of_spin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.start_of_spin_message, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.start_of_spin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.start_of_spin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2267,7 +2426,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.start_of_spin_message.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 otcmarkets_moonats_depthofbook_link_v1_3.payload = {}
 
 -- Dispatch: Payload
@@ -2296,7 +2457,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.payload.dissect = function(buffer, offs
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Otc Udp Message Header
+
 otcmarkets_moonats_depthofbook_link_v1_3.message_header = {}
 
 -- Size: Message Header
@@ -2326,12 +2489,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_header, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2340,7 +2503,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.message_header.dissect = function(buffe
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 otcmarkets_moonats_depthofbook_link_v1_3.message = {}
 
 -- Read runtime size of: Message
@@ -2364,14 +2529,14 @@ otcmarkets_moonats_depthofbook_link_v1_3.message.fields = function(buffer, offse
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and otcmarkets_moonats_depthofbook_link_v1_3.packet_sequence ~= nil then
-    local sequence = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_sequence_number, UInt64.new(otcmarkets_moonats_depthofbook_link_v1_3.packet_sequence))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message_sequence_number, UInt64.new(otcmarkets_moonats_depthofbook_link_v1_3.packet_sequence))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -2393,11 +2558,11 @@ otcmarkets_moonats_depthofbook_link_v1_3.message.dissect = function(buffer, offs
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.message, buffer(offset, 0))
     local current = otcmarkets_moonats_depthofbook_link_v1_3.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2408,7 +2573,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.message.dissect = function(buffer, offs
   end
 end
 
--- Heartbeat Packet
+-- ***********************************************************************
+-- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
+
 otcmarkets_moonats_depthofbook_link_v1_3.heartbeat_packet = {}
 
 -- Display: Heartbeat Packet
@@ -2425,7 +2592,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- Message Block
+-- ***********************************************************************
+-- Message Block: Branch
+
 otcmarkets_moonats_depthofbook_link_v1_3.message_block = {}
 
 -- Dispatch: Message Block
@@ -2451,7 +2620,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.message_block.dissect = function(buffer
   end
 end
 
--- Packet Flag
+-- ***********************************************************************
+-- Packet Flag: Packet Flags
+
 otcmarkets_moonats_depthofbook_link_v1_3.packet_flag = {}
 
 -- Size: Packet Flag
@@ -2488,19 +2659,19 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.bits = function(range, value, packet, parent)
 
   -- Heartbeat: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.heartbeat, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.heartbeat, range, value)
 
   -- Seq Num Reset: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.seq_num_reset, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.seq_num_reset, range, value)
 
   -- Reserved 4: 4 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_4, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.reserved_4, range, value)
 
   -- Replay: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.replay, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.replay, range, value)
 
   -- Test: 1 Bit
-  parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.test, range, value)
+  tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.test, range, value)
 end
 
 -- Dissect: Packet Flag
@@ -2509,7 +2680,7 @@ otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.dissect = function(buffer, 
   local range = buffer(offset, size)
   local value = otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.parse(range)
   local display = otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.display(range, value, packet, parent)
-  local element = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_flag, range, display)
+  local element = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_flag, range, display)
 
   if show.structs then
     otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.bits(range, value, packet, element)
@@ -2518,7 +2689,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.packet_flag.dissect = function(buffer, 
   return offset + size, value
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 otcmarkets_moonats_depthofbook_link_v1_3.packet_header = {}
 
 -- Size: Packet Header
@@ -2563,12 +2736,12 @@ end
 otcmarkets_moonats_depthofbook_link_v1_3.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3.fields.packet_header, buffer(offset, 0))
     local index = otcmarkets_moonats_depthofbook_link_v1_3.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = otcmarkets_moonats_depthofbook_link_v1_3.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2577,7 +2750,9 @@ otcmarkets_moonats_depthofbook_link_v1_3.packet_header.dissect = function(buffer
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Otc Udp Packet
+
 otcmarkets_moonats_depthofbook_link_v1_3.packet = {}
 
 -- Verify required size of Udp packet
@@ -2613,7 +2788,7 @@ function omi_otcmarkets_moonats_depthofbook_link_v1_3.dissector(buffer, packet, 
   packet.cols.protocol = omi_otcmarkets_moonats_depthofbook_link_v1_3.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_otcmarkets_moonats_depthofbook_link_v1_3, buffer(), omi_otcmarkets_moonats_depthofbook_link_v1_3.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_otcmarkets_moonats_depthofbook_link_v1_3, buffer(), omi_otcmarkets_moonats_depthofbook_link_v1_3.description, "("..buffer:len().." Bytes)")
   return otcmarkets_moonats_depthofbook_link_v1_3.packet.dissect(buffer, packet, protocol)
 end
 

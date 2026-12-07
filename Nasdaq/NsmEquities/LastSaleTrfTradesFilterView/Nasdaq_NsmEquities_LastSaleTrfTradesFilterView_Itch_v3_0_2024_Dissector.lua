@@ -189,6 +189,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -208,7 +222,10 @@ end
 -- Nasdaq NsmEquities LastSaleTrfTradesFilterView Itch 3.0.2024 Fields
 -----------------------------------------------------------------------
 
--- Adjusted Closing Price
+-- ***********************************************************************
+-- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
+-- applicable corporate actions.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price = {}
 
 -- Size: Adjusted Closing Price
@@ -235,12 +252,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_p
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price, range, value, display)
 
   return offset + length, value
 end
 
--- Adjusted Closing Price Long
+-- ***********************************************************************
+-- Adjusted Closing Price Long: The previous trading day's official closing price adjusted for any
+-- applicable corporate actions.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_long = {}
 
 -- Size: Adjusted Closing Price Long
@@ -267,12 +287,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_p
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_long.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Authenticity
+-- ***********************************************************************
+-- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
+-- live/production, test, or demo state.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.authenticity = {}
 
 -- Size: Authenticity
@@ -298,12 +321,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.authenticity.disse
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.authenticity.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.authenticity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.authenticity, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.authenticity, range, value, display)
 
   return offset + length, value
 end
 
--- Bloomberg Id
+-- ***********************************************************************
+-- Bloomberg Id: The composite ID that Bloomberg has assigned to the security.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.bloomberg_id = {}
 
 -- Size: Bloomberg Id
@@ -321,12 +346,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.bloomberg_id.disse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.bloomberg_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.bloomberg_id, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.bloomberg_id, range, value, display)
 
   return offset + length, value
 end
 
--- Breached Level
+-- ***********************************************************************
+-- Breached Level: Denotes the MWCB Level that was breached.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.breached_level = {}
 
 -- Size: Breached Level
@@ -353,12 +380,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.breached_level.dis
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.breached_level.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.breached_level.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.breached_level, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.breached_level, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Extended Hours Or Sold Code
+-- ***********************************************************************
+-- Corrected Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours
+-- or Sold Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_extended_hours_or_sold_code = {}
 
 -- Size: Corrected Extended Hours Or Sold Code
@@ -395,12 +425,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_extended
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_extended_hours_or_sold_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_extended_hours_or_sold_code, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Nav Premium Discount Amount
+-- ***********************************************************************
+-- Corrected Nav Premium Discount Amount: Indicates the corrected NAV premium or discount originally
+-- applied to the Proxy Price. This is a signed (+/-) field.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_nav_premium_discount_amount = {}
 
 -- Size: Corrected Nav Premium Discount Amount
@@ -427,12 +460,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_nav_prem
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_nav_premium_discount_amount.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_nav_premium_discount_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_nav_premium_discount_amount, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_nav_premium_discount_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Settlement Type
+-- ***********************************************************************
+-- Corrected Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_settlement_type = {}
 
 -- Size: Corrected Settlement Type
@@ -460,12 +495,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_settleme
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_settlement_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Special Sale Condition
+-- ***********************************************************************
+-- Corrected Special Sale Condition: Sale Condition Modifier Level 4, used for special sale
+-- condition codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_special_sale_condition = {}
 
 -- Size: Corrected Special Sale Condition
@@ -529,12 +567,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_special_
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_special_sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_special_sale_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_special_sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Control Number
+-- ***********************************************************************
+-- Corrected Trade Control Number: Indicates the Nasdaq internal control number associated with the
+-- adjusted trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_control_number = {}
 
 -- Size: Corrected Trade Control Number
@@ -552,12 +593,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_co
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_control_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_control_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_control_number, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price
+-- ***********************************************************************
+-- Corrected Trade Price: Indicates the price for the corrected trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
@@ -584,12 +627,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_pr
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Price Long
+-- ***********************************************************************
+-- Corrected Trade Price Long: Indicates the price for the corrected trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price_long = {}
 
 -- Size: Corrected Trade Price Long
@@ -616,12 +661,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_pr
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price_long.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Size
+-- ***********************************************************************
+-- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_size = {}
 
 -- Size: Corrected Trade Size
@@ -642,12 +689,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_si
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_size.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Corrected Trade Through Exemption
+-- ***********************************************************************
+-- Corrected Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS
+-- Trade Through Exemption Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_through_exemption = {}
 
 -- Size: Corrected Trade Through Exemption
@@ -690,12 +740,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_th
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_trade_through_exemption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_through_exemption, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_trade_through_exemption, range, value, display)
 
   return offset + length, value
 end
 
--- Current Trading State
+-- ***********************************************************************
+-- Current Trading State: Reflects the current trading state for the issue.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.current_trading_state = {}
 
 -- Size: Current Trading State
@@ -723,12 +775,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.current_trading_st
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.current_trading_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.current_trading_state, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.current_trading_state, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Flag
+-- ***********************************************************************
+-- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_flag = {}
 
 -- Size: Etp Flag
@@ -759,12 +813,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_flag.dissect =
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_flag.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.etp_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.etp_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Etp Leverage Factor
+-- ***********************************************************************
+-- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_leverage_factor = {}
 
 -- Size: Etp Leverage Factor
@@ -785,12 +841,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_leverage_facto
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_leverage_factor.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.etp_leverage_factor.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.etp_leverage_factor, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.etp_leverage_factor, range, value, display)
 
   return offset + length, value
 end
 
--- Event Code
+-- ***********************************************************************
+-- Event Code: Denotes the NLS type of system event for which the message is being generated.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.event_code = {}
 
 -- Size: Event Code
@@ -820,12 +878,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.event_code.dissect
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.event_code.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.event_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.event_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.event_code, range, value, display)
 
   return offset + length, value
 end
 
--- Extended Hours Or Sold Code
+-- ***********************************************************************
+-- Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours or Sold
+-- Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.extended_hours_or_sold_code = {}
 
 -- Size: Extended Hours Or Sold Code
@@ -862,12 +923,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.extended_hours_or_
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.extended_hours_or_sold_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.extended_hours_or_sold_code, range, value, display)
 
   return offset + length, value
 end
 
--- Financial Status Indicator
+-- ***********************************************************************
+-- Financial Status Indicator: For Nasdaq-listed issues, this field indicates when a firm is not in
+-- compliance with Nasdaq continued listing requirements.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
@@ -922,12 +986,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.financial_status_i
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.financial_status_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.financial_status_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Inverse Indicator
+-- ***********************************************************************
+-- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.inverse_indicator = {}
 
 -- Size: Inverse Indicator
@@ -953,12 +1019,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.inverse_indicator.
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.inverse_indicator.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.inverse_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.inverse_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.inverse_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Flag
+-- ***********************************************************************
+-- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_flag = {}
 
 -- Size: Ipo Flag
@@ -989,12 +1057,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_flag.dissect =
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_flag.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_flag.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_flag, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_flag, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Price
+-- ***********************************************************************
+-- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_price = {}
 
 -- Size: Ipo Price
@@ -1021,12 +1091,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_price.dissect 
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_price, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Qualifier
+-- ***********************************************************************
+-- Ipo Quotation Release Qualifier: IPO Quotation Release Qualifier.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_qualifier = {}
 
 -- Size: Ipo Quotation Release Qualifier
@@ -1052,12 +1124,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_rele
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_qualifier.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_qualifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quotation_release_qualifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quotation_release_qualifier, range, value, display)
 
   return offset + length, value
 end
 
--- Ipo Quotation Release Time
+-- ***********************************************************************
+-- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
+-- quotation to the nearest second.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_time = {}
 
 -- Size: Ipo Quotation Release Time
@@ -1078,12 +1153,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_rele
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_time.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quotation_release_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quotation_release_time, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quotation_release_time, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Classification
+-- ***********************************************************************
+-- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_classification = {}
 
 -- Size: Issue Classification
@@ -1123,12 +1200,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_classificati
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_classification.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_classification.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_classification, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_classification, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Sub Type
+-- ***********************************************************************
+-- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_sub_type = {}
 
 -- Size: Issue Sub Type
@@ -1207,12 +1286,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_sub_type.dis
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_sub_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_sub_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_sub_type, range, value, display)
 
   return offset + length, value
 end
 
--- Issue Symbol
+-- ***********************************************************************
+-- Issue Symbol: Denotes the Nasdaq-assigned issue symbol of the security for which the trade report
+-- is being generated.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_symbol = {}
 
 -- Size: Issue Symbol
@@ -1230,12 +1312,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_symbol.disse
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.issue_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.issue_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Level 1
+-- ***********************************************************************
+-- Level 1: Denotes the MWCB Level 1 Value.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_1 = {}
 
 -- Size: Level 1
@@ -1262,12 +1346,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_1.dissect = 
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_1.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_1, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_1, range, value, display)
 
   return offset + length, value
 end
 
--- Level 2
+-- ***********************************************************************
+-- Level 2: Denotes the MWCB Level 2 Value.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_2 = {}
 
 -- Size: Level 2
@@ -1294,12 +1380,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_2.dissect = 
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_2.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_2, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_2, range, value, display)
 
   return offset + length, value
 end
 
--- Level 3
+-- ***********************************************************************
+-- Level 3: Denotes the MWCB Level 3 Value.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_3 = {}
 
 -- Size: Level 3
@@ -1326,12 +1414,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_3.dissect = 
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_3.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.level_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_3, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.level_3, range, value, display)
 
   return offset + length, value
 end
 
--- Luld Reference Price Tier
+-- ***********************************************************************
+-- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
+-- is to be used for the instrument.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.luld_reference_price_tier = {}
 
 -- Size: Luld Reference Price Tier
@@ -1362,12 +1453,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.luld_reference_pri
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.luld_reference_price_tier.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.luld_reference_price_tier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.luld_reference_price_tier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.luld_reference_price_tier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Category
+-- ***********************************************************************
+-- Market Category: Indicates Listing market or listing market tier for the issue.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_category = {}
 
 -- Size: Market Category
@@ -1416,12 +1509,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_category.di
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_category.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_category, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_category, range, value, display)
 
   return offset + length, value
 end
 
--- Market Center Identifier
+-- ***********************************************************************
+-- Market Center Identifier: Denotes the Nasdaq market system that generated the trade report
+-- message.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_center_identifier = {}
 
 -- Size: Market Center Identifier
@@ -1448,12 +1544,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_center_iden
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_center_identifier.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_center_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_center_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_center_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Market Code
+-- ***********************************************************************
+-- Market Code: Market Code.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_code = {}
 
 -- Size: Market Code
@@ -1480,12 +1578,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_code.dissec
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_code.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.market_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.market_code, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_count = {}
 
 -- Size: Message Count
@@ -1506,12 +1606,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_count.diss
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_count.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_count, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Length of data message not including this field
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_length = {}
 
 -- Size: Message Length
@@ -1532,12 +1634,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_length.dis
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_length.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_length, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_type = {}
 
 -- Size: Message Type
@@ -1580,12 +1684,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_type.disse
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_type.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Nav Premium Discount Amount
+-- ***********************************************************************
+-- Nav Premium Discount Amount: The NAV premium or discount that should be applied to the Proxy
+-- Price. This is a signed (+/-) field.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.nav_premium_discount_amount = {}
 
 -- Size: Nav Premium Discount Amount
@@ -1612,12 +1719,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.nav_premium_discou
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.nav_premium_discount_amount.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.nav_premium_discount_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.nav_premium_discount_amount, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.nav_premium_discount_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Next Shares Symbol
+-- ***********************************************************************
+-- Next Shares Symbol: Denotes the symbol of the NextShares for which the trade report is being
+-- generated.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_symbol = {}
 
 -- Size: Next Shares Symbol
@@ -1635,12 +1745,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_symbol
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_symbol, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Operational Halt Action
+-- ***********************************************************************
+-- Operational Halt Action: Indicates the operational halt action for the security.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_action = {}
 
 -- Size: Operational Halt Action
@@ -1666,12 +1778,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_a
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_action.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.operational_halt_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.operational_halt_action, range, value, display)
 
   return offset + length, value
 end
 
--- Original Extended Hours Or Sold Code
+-- ***********************************************************************
+-- Original Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours or
+-- Sold Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_extended_hours_or_sold_code = {}
 
 -- Size: Original Extended Hours Or Sold Code
@@ -1708,12 +1823,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_extended_
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_extended_hours_or_sold_code, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_extended_hours_or_sold_code, range, value, display)
 
   return offset + length, value
 end
 
--- Original Nav Premium Discount Amount
+-- ***********************************************************************
+-- Original Nav Premium Discount Amount: Original NAV premium or discount originally applied to the
+-- Proxy Price. This is a signed (+/-) field.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_nav_premium_discount_amount = {}
 
 -- Size: Original Nav Premium Discount Amount
@@ -1740,12 +1858,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_nav_premi
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_nav_premium_discount_amount.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_nav_premium_discount_amount.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_nav_premium_discount_amount, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_nav_premium_discount_amount, range, value, display)
 
   return offset + length, value
 end
 
--- Original Settlement Type
+-- ***********************************************************************
+-- Original Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_settlement_type = {}
 
 -- Size: Original Settlement Type
@@ -1773,12 +1893,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_settlemen
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_settlement_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Original Special Sale Condition
+-- ***********************************************************************
+-- Original Special Sale Condition: Sale Condition Modifier Level 4, used for special sale condition
+-- codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_special_sale_condition = {}
 
 -- Size: Original Special Sale Condition
@@ -1842,12 +1965,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_special_s
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_special_sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_special_sale_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_special_sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Control Number
+-- ***********************************************************************
+-- Original Trade Control Number: Indicates the source's internal control number associated with the
+-- given trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_control_number = {}
 
 -- Size: Original Trade Control Number
@@ -1865,12 +1991,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_con
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_control_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_control_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_control_number, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price
+-- ***********************************************************************
+-- Original Trade Price: Reported price for the transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price = {}
 
 -- Size: Original Trade Price
@@ -1897,12 +2025,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_pri
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Price Long
+-- ***********************************************************************
+-- Original Trade Price Long: Reported price for the original trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price_long = {}
 
 -- Size: Original Trade Price Long
@@ -1929,12 +2059,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_pri
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price_long.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Size
+-- ***********************************************************************
+-- Original Trade Size: Reported number of shares for transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_size = {}
 
 -- Size: Original Trade Size
@@ -1955,12 +2087,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_siz
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_size.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Original Trade Through Exemption
+-- ***********************************************************************
+-- Original Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS
+-- Trade Through Exemption Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_through_exemption = {}
 
 -- Size: Original Trade Through Exemption
@@ -2003,12 +2138,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_thr
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_trade_through_exemption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_through_exemption, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_trade_through_exemption, range, value, display)
 
   return offset + length, value
 end
 
--- Originating Market Center Identifier
+-- ***********************************************************************
+-- Originating Market Center Identifier: Denotes the Nasdaq market system that generated the trade
+-- report message.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.originating_market_center_identifier = {}
 
 -- Size: Originating Market Center Identifier
@@ -2035,12 +2173,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.originating_market
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.originating_market_center_identifier.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.originating_market_center_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.originating_market_center_identifier, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.originating_market_center_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Proxy Price
+-- ***********************************************************************
+-- Proxy Price: Denotes the proxy price on the NextShares trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.proxy_price = {}
 
 -- Size: Proxy Price
@@ -2067,12 +2207,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.proxy_price.dissec
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.proxy_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.proxy_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.proxy_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.proxy_price, range, value, display)
 
   return offset + length, value
 end
 
--- Reason
+-- ***********************************************************************
+-- Reason: Reflects the Market Ops or Market Watch code for the trading state change (Appendix C).
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reason = {}
 
 -- Size: Reason
@@ -2193,12 +2335,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reason.dissect = f
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reason.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reason, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reason, range, value, display)
 
   return offset + length, value
 end
 
--- Reg Sho Action
+-- ***********************************************************************
+-- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
+-- time of the message dissemination.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_action = {}
 
 -- Size: Reg Sho Action
@@ -2225,12 +2370,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_action.dis
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_action.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reg_sho_action, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reg_sho_action, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lot Size
+-- ***********************************************************************
+-- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lot_size = {}
 
 -- Size: Round Lot Size
@@ -2251,12 +2398,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lot_size.dis
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lot_size.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lot_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.round_lot_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.round_lot_size, range, value, display)
 
   return offset + length, value
 end
 
--- Round Lots Only
+-- ***********************************************************************
+-- Round Lots Only: Indicates if Nasdaq system limits order entry for issue.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lots_only = {}
 
 -- Size: Round Lots Only
@@ -2282,12 +2431,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lots_only.di
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.round_lots_only.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.round_lots_only, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.round_lots_only, range, value, display)
 
   return offset + length, value
 end
 
--- Security Class
+-- ***********************************************************************
+-- Security Class: Indicates the primary listing market for the issue.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.security_class = {}
 
 -- Size: Security Class
@@ -2317,12 +2468,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.security_class.dis
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.security_class.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.security_class.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.security_class, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.security_class, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence Number
+-- ***********************************************************************
+-- Sequence Number: Sequence number of the first message to follow this header
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sequence_number = {}
 
 -- Size: Sequence Number
@@ -2343,12 +2496,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sequence_number.di
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sequence_number.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.sequence_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Session
+-- ***********************************************************************
+-- Session: Identity of the multicast session
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.session = {}
 
 -- Size: Session
@@ -2382,12 +2537,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.session.dissect = 
 
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.session.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.session, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.session, range, value, display)
 
   return offset + length, value
 end
 
--- Settlement Type
+-- ***********************************************************************
+-- Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.settlement_type = {}
 
 -- Size: Settlement Type
@@ -2415,12 +2572,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.settlement_type.di
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.settlement_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.settlement_type, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.settlement_type, range, value, display)
 
   return offset + length, value
 end
 
--- Short Sale Threshold Indicator
+-- ***********************************************************************
+-- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
+-- short sales under SEC Rule 203(b)(3).
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
@@ -2451,12 +2611,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.short_sale_thresho
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.short_sale_threshold_indicator, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.short_sale_threshold_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Special Sale Condition
+-- ***********************************************************************
+-- Special Sale Condition: Sale Condition Modifier Level 4, used for special sale condition codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.special_sale_condition = {}
 
 -- Size: Special Sale Condition
@@ -2520,12 +2682,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.special_sale_condi
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.special_sale_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.special_sale_condition, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.special_sale_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Stock
+-- ***********************************************************************
+-- Stock: Denotes the security symbol for the issue in Nasdaq execution system.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock = {}
 
 -- Size: Stock
@@ -2543,12 +2707,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock.dissect = fu
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock, range, value, display)
 
   return offset + length, value
 end
 
--- Timestamp
+-- ***********************************************************************
+-- Timestamp: Number of nanoseconds past midnight
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.timestamp = {}
 
 -- Size: Timestamp
@@ -2600,12 +2766,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.timestamp.dissect 
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.timestamp.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.timestamp, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.timestamp, range, value, display)
 
   return offset + length, value
 end
 
--- Tracking Number
+-- ***********************************************************************
+-- Tracking Number: Internal tracking number
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.tracking_number = {}
 
 -- Size: Tracking Number
@@ -2626,12 +2794,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.tracking_number.di
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.tracking_number.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.tracking_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.tracking_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.tracking_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Control Number
+-- ***********************************************************************
+-- Trade Control Number: Indicates the source's internal control number associated with the given
+-- trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_control_number = {}
 
 -- Size: Trade Control Number
@@ -2649,12 +2820,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_control_numb
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_control_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_control_number, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_control_number, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price
+-- ***********************************************************************
+-- Trade Price: Denotes the report price on the trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price = {}
 
 -- Size: Trade Price
@@ -2681,12 +2854,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price.dissec
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_price, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_price, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Price Long
+-- ***********************************************************************
+-- Trade Price Long: The price associated with the trade transaction being reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price_long = {}
 
 -- Size: Trade Price Long
@@ -2713,12 +2888,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price_long.d
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price_long.translate(raw)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_price_long, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Size
+-- ***********************************************************************
+-- Trade Size: Indicates the reported number of shares on the trade transaction.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_size = {}
 
 -- Size: Trade Size
@@ -2739,12 +2916,15 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_size.dissect
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_size.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_size, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_size, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Through Exemption
+-- ***********************************************************************
+-- Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS Trade
+-- Through Exemption Codes
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_through_exemption = {}
 
 -- Size: Trade Through Exemption
@@ -2787,7 +2967,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_through_exem
   local value = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_through_exemption.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_through_exemption, range, value, display)
+  tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_through_exemption, range, value, display)
 
   return offset + length, value
 end
@@ -2797,7 +2977,10 @@ end
 -- Dissect Nasdaq NsmEquities LastSaleTrfTradesFilterView Itch 3.0.2024
 -----------------------------------------------------------------------
 
--- Operational Halt Message
+-- ***********************************************************************
+-- Operational Halt Message: An Operational Halt means that there has been an interruption of
+-- service on the identified security impacting only the designated Market Center.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_message = {}
 
 -- Size: Operational Halt Message
@@ -2831,12 +3014,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.operational_halt_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.operational_halt_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2845,7 +3028,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.operational_halt_m
   end
 end
 
--- Ipo Quoting Period Update Message
+-- ***********************************************************************
+-- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
+-- security.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quoting_period_update_message = {}
 
 -- Size: Ipo Quoting Period Update Message
@@ -2883,12 +3069,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quoting_period_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quoting_period_update_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.ipo_quoting_period_update_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quoting_period_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quoting_period_update_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2897,7 +3083,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.ipo_quoting_period
   end
 end
 
--- Mwcb Status Message
+-- ***********************************************************************
+-- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
+-- levels.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_status_message = {}
 
 -- Size: Mwcb Status Message
@@ -2923,12 +3112,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.mwcb_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.mwcb_status_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2937,7 +3126,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_status_messag
   end
 end
 
--- Mwcb Decline Level Message
+-- ***********************************************************************
+-- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
+-- for the current trading day.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_decline_level_message = {}
 
 -- Size: Mwcb Decline Level Message
@@ -2971,12 +3163,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_decline_level_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.mwcb_decline_level_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.mwcb_decline_level_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_decline_level_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_decline_level_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2985,7 +3177,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.mwcb_decline_level
   end
 end
 
--- Long Form Adjusted Closing Price Message
+-- ***********************************************************************
+-- Long Form Adjusted Closing Price Message: At the start of each trading day, Nasdaq disseminates
+-- the adjusted closing price for all active symbols in the Nasdaq system, only for securities that
+-- have exceeded the upper limit of a 4-byte price.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_adjusted_closing_price_message = {}
 
 -- Size: Long Form Adjusted Closing Price Message
@@ -3019,12 +3215,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_adjusted_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_adjusted_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_adjusted_closing_price_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_adjusted_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_adjusted_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3033,7 +3229,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_adjusted
   end
 end
 
--- Adjusted Closing Price Message
+-- ***********************************************************************
+-- Adjusted Closing Price Message: At the start of each trading day, Nasdaq disseminates the
+-- adjusted closing price for all active symbols in the Nasdaq system.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_message = {}
 
 -- Size: Adjusted Closing Price Message
@@ -3067,12 +3266,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.adjusted_closing_price_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_price_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3081,7 +3280,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.adjusted_closing_p
   end
 end
 
--- Stock Directory Message
+-- ***********************************************************************
+-- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
+-- messages for all active symbols in the Nasdaq system.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_directory_message = {}
 
 -- Size: Stock Directory Message
@@ -3163,12 +3365,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock_directory_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock_directory_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_directory_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3177,7 +3379,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_directory_me
   end
 end
 
--- Reg Sho Short Sale Price Test Restricted Indicator Message
+-- ***********************************************************************
+-- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasdaq processes orders based on the
+-- most recent Reg SHO Restriction status value.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_short_sale_price_test_restricted_indicator_message = {}
 
 -- Size: Reg Sho Short Sale Price Test Restricted Indicator Message
@@ -3207,12 +3412,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_short_sale_price_test_restricted_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_short_sale_price_test_restricted_indicator_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3221,7 +3426,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.reg_sho_short_sale
   end
 end
 
--- Stock Trading Action Message
+-- ***********************************************************************
+-- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
+-- trading status of a security to the trading community.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_trading_action_message = {}
 
 -- Size: Stock Trading Action Message
@@ -3259,12 +3467,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock_trading_action_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.stock_trading_action_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_trading_action_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3273,7 +3481,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.stock_trading_acti
   end
 end
 
--- Corrected Sale Condition Modifier
+-- ***********************************************************************
+-- Corrected Sale Condition Modifier: The sale condition modifiers associated with the corrected
+-- trade transaction
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_sale_condition_modifier = {}
 
 -- Size: Corrected Sale Condition Modifier
@@ -3311,12 +3522,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_sale_condition_modifier.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_sale_condition_modifier, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.corrected_sale_condition_modifier, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_sale_condition_modifier.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_sale_condition_modifier.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3325,7 +3536,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.corrected_sale_con
   end
 end
 
--- Original Sale Condition Modifier
+-- ***********************************************************************
+-- Original Sale Condition Modifier: The sale condition modifiers as reported on the original trade
+-- transaction
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_sale_condition_modifier = {}
 
 -- Size: Original Sale Condition Modifier
@@ -3363,12 +3577,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_sale_condition_modifier.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_sale_condition_modifier, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.original_sale_condition_modifier, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_sale_condition_modifier.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_sale_condition_modifier.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3377,7 +3591,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.original_sale_cond
   end
 end
 
--- Next Shares Trade Correction Message
+-- ***********************************************************************
+-- Next Shares Trade Correction Message: The following message is used in the event that a TRF trade
+-- transaction for an NextShares is corrected on the same business day that it is reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_correction_message = {}
 
 -- Size: Next Shares Trade Correction Message
@@ -3451,12 +3668,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_correction_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3465,7 +3682,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_
   end
 end
 
--- Long Form Trade Correction Message
+-- ***********************************************************************
+-- Long Form Trade Correction Message: The following message is used in the event that a Nasdaq
+-- trade transaction is corrected on the same business day that it is reported, only for trades that
+-- have exceeded the upper limit of a 4-byte price.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_correction_message = {}
 
 -- Size: Long Form Trade Correction Message
@@ -3531,12 +3752,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_correction_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3545,7 +3766,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_co
   end
 end
 
--- Trade Correction Message
+-- ***********************************************************************
+-- Trade Correction Message: The following message is used in the event that a TRF trade transaction
+-- is corrected on the same business day that it is reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_correction_message = {}
 
 -- Size: Trade Correction Message
@@ -3611,12 +3835,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_correction_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_correction_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_correction_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_correction_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_correction_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3625,7 +3849,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_correction_m
   end
 end
 
--- Next Shares Trade Cancel Error Message
+-- ***********************************************************************
+-- Next Shares Trade Cancel Error Message: The following message is used in the event that a Nasdaq
+-- or TRF trade transaction for an NextShares is cancelled on the same business day that it is
+-- reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_cancel_error_message = {}
 
 -- Size: Next Shares Trade Cancel Error Message
@@ -3679,12 +3907,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_cancel_error_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3693,7 +3921,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_
   end
 end
 
--- Long Form Trade Cancel Error Message
+-- ***********************************************************************
+-- Long Form Trade Cancel Error Message: The following message is used in the event that a Nasdaq
+-- trade transaction, exceeding the upper limit of a 4-byte price, is cancelled on the same business
+-- day that it is reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_cancel_error_message = {}
 
 -- Size: Long Form Trade Cancel Error Message
@@ -3743,12 +3975,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_cancel_error_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3757,7 +3989,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_ca
   end
 end
 
--- Trade Cancel Error Message
+-- ***********************************************************************
+-- Trade Cancel Error Message: The following message is used in the event that a Nasdaq or TRF trade
+-- transaction is cancelled on the same business day that it is reported.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_cancel_error_message = {}
 
 -- Size: Trade Cancel Error Message
@@ -3807,12 +4042,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_cancel_error_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_cancel_error_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_cancel_error_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_cancel_error_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_cancel_error_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3821,7 +4056,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_cancel_error
   end
 end
 
--- Sale Condition Modifier
+-- ***********************************************************************
+-- Sale Condition Modifier: Sale condition modifier consists of four levels
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sale_condition_modifier = {}
 
 -- Size: Sale Condition Modifier
@@ -3859,12 +4096,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sale_condition_modifier.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.sale_condition_modifier, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.sale_condition_modifier, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sale_condition_modifier.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sale_condition_modifier.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3873,7 +4110,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.sale_condition_mod
   end
 end
 
--- Next Shares Trade Report Message
+-- ***********************************************************************
+-- Next Shares Trade Report Message: The following message is used to relay Nasdaq execution system
+-- and TRF trade transactions for Exchange Traded Managed Funds (NextShares) that are reported for
+-- the current business day.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_report_message = {}
 
 -- Size: Next Shares Trade Report Message
@@ -3927,12 +4168,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.next_shares_trade_report_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3941,7 +4182,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.next_shares_trade_
   end
 end
 
--- Long Form Trade Report Message
+-- ***********************************************************************
+-- Long Form Trade Report Message: The following message is used to relay Nasdaq execution system
+-- and TRF trade transactions that are reported for the current business day, for long form trades
+-- exceeding the upper limit of a 4-byte price.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_report_message = {}
 
 -- Size: Long Form Trade Report Message
@@ -3991,12 +4236,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.long_form_trade_report_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4005,7 +4250,12 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.long_form_trade_re
   end
 end
 
--- Trade Report Message
+-- ***********************************************************************
+-- Trade Report Message: The following message is used to relay Nasdaq execution system and TRF
+-- trade transactions that are reported for the current business day. Please note that Nasdaq only
+-- reports one-side of a trade execution on the Nasdaq Last Sale (NLS) feed and other data feed
+-- products.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_report_message = {}
 
 -- Size: Trade Report Message
@@ -4055,12 +4305,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_report_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_report_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.trade_report_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_report_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_report_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4069,7 +4319,10 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.trade_report_messa
   end
 end
 
--- System Event Message
+-- ***********************************************************************
+-- System Event Message: System Event Messages is used to signal key market or data feed control
+-- events.
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.system_event_message = {}
 
 -- Size: System Event Message
@@ -4095,12 +4348,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.system_event_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.system_event_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.system_event_message, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.system_event_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.system_event_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4109,7 +4362,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.system_event_messa
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.payload = {}
 
 -- Dispatch: Payload
@@ -4145,7 +4400,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.payload.dissect = 
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_header = {}
 
 -- Size: Message Header
@@ -4183,12 +4440,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4197,7 +4454,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message_header.dis
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Itch Message
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message = {}
 
 -- Read runtime size of: Message
@@ -4221,14 +4480,14 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message.fields = f
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_sequence ~= nil then
-    local sequence = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message_sequence_number, UInt64.new(nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 4 fields
@@ -4250,11 +4509,11 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message.dissect = 
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.message, buffer(offset, 0))
     local current = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4265,7 +4524,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.message.dissect = 
   end
 end
 
--- End Of Session
+-- ***********************************************************************
+-- End Of Session: Mold Udp64 end of session
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.end_of_session = {}
 
 -- Display: End Of Session
@@ -4282,7 +4543,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.end_of_session.dis
   return offset
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Mold Udp64 heartbeat
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.heartbeat = {}
 
 -- Display: Heartbeat
@@ -4299,7 +4562,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.heartbeat.dissect 
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.messages = {}
 
 -- Dispatch: Messages
@@ -4329,7 +4594,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.messages.dissect =
   end
 end
 
--- Packet Header
+-- ***********************************************************************
+-- Packet Header: Itch Mold Udp 64 Packet Header
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_header = {}
 
 -- Size: Packet Header
@@ -4366,12 +4633,12 @@ end
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.fields.packet_header, buffer(offset, 0))
     local index = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4380,7 +4647,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet_header.diss
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Itch Mold Udp 64 Packet
+
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet = {}
 
 -- Verify required size of Udp packet
@@ -4419,7 +4688,7 @@ function omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.disse
   packet.cols.protocol = omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024, buffer(), omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024, buffer(), omi_nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v3_0_2024.packet.dissect(buffer, packet, protocol)
 end
 

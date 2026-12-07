@@ -61,6 +61,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -77,7 +91,9 @@ end
 -- A2X A2XEquities TcpHeader Atp 1 Fields
 -----------------------------------------------------------------------
 
--- Length
+-- ***********************************************************************
+-- Length: Length of message including this header
+
 a2x_a2xequities_tcpheader_atp_v1.length = {}
 
 -- Size: Length
@@ -98,12 +114,14 @@ a2x_a2xequities_tcpheader_atp_v1.length.dissect = function(buffer, offset, packe
   local value = a2x_a2xequities_tcpheader_atp_v1.length.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.length, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Seq No
+-- ***********************************************************************
+-- Msg Seq No: Message sequence number from the user or A2X
+
 a2x_a2xequities_tcpheader_atp_v1.msg_seq_no = {}
 
 -- Size: Msg Seq No
@@ -124,12 +142,14 @@ a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.dissect = function(buffer, offset, p
   local value = a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_seq_no, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_seq_no, range, value, display)
 
   return offset + length, value
 end
 
--- Msg Type
+-- ***********************************************************************
+-- Msg Type: Message type
+
 a2x_a2xequities_tcpheader_atp_v1.msg_type = {}
 
 -- Size: Msg Type
@@ -150,12 +170,14 @@ a2x_a2xequities_tcpheader_atp_v1.msg_type.dissect = function(buffer, offset, pac
   local value = a2x_a2xequities_tcpheader_atp_v1.msg_type.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.msg_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_type, range, value, display)
+  tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Payload
+
 a2x_a2xequities_tcpheader_atp_v1.payload = {}
 
 -- Display: Payload
@@ -169,7 +191,7 @@ a2x_a2xequities_tcpheader_atp_v1.payload.dissect = function(buffer, offset, pack
   local value = range:bytes():tohex(false, " ")
   local display = a2x_a2xequities_tcpheader_atp_v1.payload.display(value, packet, parent, size)
 
-  parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.payload, range, range:raw(), display)
+  tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.payload, range, range:raw(), display)
 
   return offset + size, value
 end
@@ -179,7 +201,9 @@ end
 -- Dissect A2X A2XEquities TcpHeader Atp 1
 -----------------------------------------------------------------------
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: A2X Atp message header
+
 a2x_a2xequities_tcpheader_atp_v1.message_header = {}
 
 -- Size: Message Header
@@ -213,12 +237,12 @@ end
 a2x_a2xequities_tcpheader_atp_v1.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.message_header, buffer(offset, 0))
     local index = a2x_a2xequities_tcpheader_atp_v1.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = a2x_a2xequities_tcpheader_atp_v1.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -227,7 +251,9 @@ a2x_a2xequities_tcpheader_atp_v1.message_header.dissect = function(buffer, offse
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: A2X Atp Message
+
 a2x_a2xequities_tcpheader_atp_v1.message = {}
 
 -- Display: Message
@@ -263,16 +289,16 @@ a2x_a2xequities_tcpheader_atp_v1.message.dissect = function(buffer, offset, pack
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_tcpheader_atp_v1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
       parent:add_tvb_expert_info(omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = a2x_a2xequities_tcpheader_atp_v1.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -309,7 +335,9 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: A2X Atp Tcp Message Block
+
 a2x_a2xequities_tcpheader_atp_v1.packet = {}
 
 -- Verify required size of Tcp packet
@@ -368,7 +396,7 @@ function omi_a2x_a2xequities_tcpheader_atp_v1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_a2x_a2xequities_tcpheader_atp_v1.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_a2x_a2xequities_tcpheader_atp_v1, buffer(), omi_a2x_a2xequities_tcpheader_atp_v1.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_a2x_a2xequities_tcpheader_atp_v1, buffer(), omi_a2x_a2xequities_tcpheader_atp_v1.description, "("..buffer:len().." Bytes)")
   return a2x_a2xequities_tcpheader_atp_v1.packet.dissect(buffer, packet, protocol)
 end
 

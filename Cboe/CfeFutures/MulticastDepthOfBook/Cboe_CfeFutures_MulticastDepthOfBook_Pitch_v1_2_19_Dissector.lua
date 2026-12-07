@@ -207,6 +207,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Conversation State
 -----------------------------------------------------------------------
 
@@ -256,7 +270,10 @@ end
 -- Cboe CfeFutures MulticastDepthOfBook Pitch 1.2.19 Fields
 -----------------------------------------------------------------------
 
--- Accrued Day Variance
+-- ***********************************************************************
+-- Accrued Day Variance: Accrued day variance as of the start of the trading day (signed 64-bit
+-- decimal with twelve implied decimal places).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.accrued_day_variance = {}
 
 -- Size: Accrued Day Variance
@@ -283,12 +300,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.accrued_day_variance.dissect 
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.accrued_day_variance.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.accrued_day_variance.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.accrued_day_variance, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.accrued_day_variance, range, value, display)
 
   return offset + length, value
 end
 
--- Block Volume
+-- ***********************************************************************
+-- Block Volume: Total number of block and derived contracts traded for the day.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.block_volume = {}
 
 -- Size: Block Volume
@@ -309,12 +328,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.block_volume.dissect = functi
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.block_volume.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.block_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.block_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.block_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Quantity Long
+-- ***********************************************************************
+-- Canceled Quantity Long: Number of contracts canceled.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_long = {}
 
 -- Size: Canceled Quantity Long
@@ -335,12 +356,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_long.dissec
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_long.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.canceled_quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.canceled_quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Quantity Short
+-- ***********************************************************************
+-- Canceled Quantity Short: Number of contracts canceled.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_short = {}
 
 -- Size: Canceled Quantity Short
@@ -361,12 +384,16 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_short.disse
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_short.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.canceled_quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.canceled_quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.canceled_quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Close Price
+-- ***********************************************************************
+-- Close Price: The last trade on the day (in any session) will set the Close Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update
+-- Close Price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.close_price = {}
 
 -- Size: Close Price
@@ -393,12 +420,16 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.close_price.dissect = functio
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.close_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.close_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.close_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.close_price, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Date
+-- ***********************************************************************
+-- Contract Date: Populated for single leg instruments only. Zero-filled for spread instruments. The
+-- date that should be used in describing the future's third party symbol and the measurement period
+-- of the contract.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_date = {}
 
 -- Size: Contract Date
@@ -422,12 +453,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_date.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_date.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.contract_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.contract_date, range, value, display)
 
   return offset + length, value
 end
 
--- Contract Size
+-- ***********************************************************************
+-- Contract Size: Contract size of Instrument. Contract sizes less than 1 are represented with a 0
+-- value; refer to the product specification for the contract size.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_size = {}
 
 -- Size: Contract Size
@@ -448,12 +482,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_size.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_size.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.contract_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.contract_size, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.contract_size, range, value, display)
 
   return offset + length, value
 end
 
--- Ecrp Volume
+-- ***********************************************************************
+-- Ecrp Volume: Total number of contracts traded for the day.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.ecrp_volume = {}
 
 -- Size: Ecrp Volume
@@ -474,12 +510,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.ecrp_volume.dissect = functio
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.ecrp_volume.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.ecrp_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.ecrp_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.ecrp_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Epoch Time
+-- ***********************************************************************
+-- Epoch Time: Number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.epoch_time = {}
 
 -- Size: Epoch Time
@@ -500,12 +538,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.epoch_time.dissect = function
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Executed Quantity
+-- ***********************************************************************
+-- Executed Quantity: Number of contracts executed.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.executed_quantity = {}
 
 -- Size: Executed Quantity
@@ -526,12 +566,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.executed_quantity.dissect = f
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.executed_quantity.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.executed_quantity.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.executed_quantity, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.executed_quantity, range, value, display)
 
   return offset + length, value
 end
 
--- Execution Id
+-- ***********************************************************************
+-- Execution Id: CFE generated day-unique execution identifier of this execution. Execution Id is
+-- also referenced in the Trade Break message.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.execution_id = {}
 
 -- Size: Execution Id
@@ -552,12 +595,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.execution_id.dissect = functi
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.execution_id.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.execution_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.execution_id, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.execution_id, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Date
+-- ***********************************************************************
+-- Expiration Date: Expiration Date of Instrument.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.expiration_date = {}
 
 -- Size: Expiration Date
@@ -581,12 +626,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.expiration_date.dissect = fun
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.expiration_date.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.expiration_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.expiration_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.expiration_date, range, value, display)
 
   return offset + length, value
 end
 
--- Feed Symbol
+-- ***********************************************************************
+-- Feed Symbol: Six character, base 62 symbol.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.feed_symbol = {}
 
 -- Size: Feed Symbol
@@ -604,12 +651,16 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.feed_symbol.dissect = functio
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.feed_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.feed_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.feed_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Futures Symbol
+-- ***********************************************************************
+-- Futures Symbol: Twelve character textual definition of the symbol where the first six characters
+-- contain the product symbol, left justified, and padded on the right with spaces, and the right
+-- most six characters are the expiration date in YYMMDD format.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_symbol = {}
 
 -- Size: Futures Symbol
@@ -627,12 +678,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_symbol.dissect = func
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP
+-- trades (Trade Condition=B or E) do not update High Price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.high_price = {}
 
 -- Size: High Price
@@ -659,12 +713,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.high_price.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.high_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Issue
+-- ***********************************************************************
+-- Issue: Issue Values
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.issue = {}
 
 -- Size: Issue
@@ -692,12 +748,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.issue.dissect = function(buff
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.issue.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.issue.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.issue, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.issue, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Count
+-- ***********************************************************************
+-- Leg Count: Values greater than 0 indicate this is a spread instrument.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_count = {}
 
 -- Size: Leg Count
@@ -718,12 +776,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_count.dissect = function(
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_count.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_count, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Offset
+-- ***********************************************************************
+-- Leg Offset: Leg definitions, if any, begin at this offset from the beginning of the message.
+-- Possible values are 0 (no legs present) or 45 (spread instrument).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_offset = {}
 
 -- Size: Leg Offset
@@ -744,12 +805,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_offset.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_offset.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Ratio
+-- ***********************************************************************
+-- Leg Ratio: Leg ratio (positive for buy, negative for sell).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_ratio = {}
 
 -- Size: Leg Ratio
@@ -770,12 +833,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_ratio.dissect = function(
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_ratio.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_ratio.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_ratio, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_ratio, range, value, display)
 
   return offset + length, value
 end
 
--- Leg Symbol
+-- ***********************************************************************
+-- Leg Symbol: Symbol of leg.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_symbol = {}
 
 -- Size: Leg Symbol
@@ -793,12 +858,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_symbol.dissect = function
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.leg_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.leg_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Length
+-- ***********************************************************************
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.length = {}
 
 -- Size: Length
@@ -819,12 +887,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.length.dissect = function(buf
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.length.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.length, range, value, display)
 
   return offset + length, value
 end
 
--- Listing State
+-- ***********************************************************************
+-- Listing State: Listing State Values
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.listing_state = {}
 
 -- Size: Listing State
@@ -851,12 +921,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.listing_state.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.listing_state.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.listing_state.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.listing_state, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.listing_state, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP
+-- trades (Trade Condition=B or E) do not update Low Price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.low_price = {}
 
 -- Size: Low Price
@@ -883,12 +956,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.low_price.dissect = function(
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.low_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Lower Price Limit
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.lower_price_limit = {}
 
 -- Size: Lower Price Limit
@@ -915,12 +990,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.lower_price_limit.dissect = f
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.lower_price_limit.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.lower_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.lower_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.lower_price_limit, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Number of messages to follow this header
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_count = {}
 
 -- Size: Message Count
@@ -941,12 +1018,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_count.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_count.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_count, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Length
+-- ***********************************************************************
+-- Message Length: Current Pitch message length
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_length = {}
 
 -- Size: Message Length
@@ -967,12 +1046,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_length.dissect = func
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_length.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_length, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_length, range, value, display)
 
   return offset + length, value
 end
 
--- Message Type
+-- ***********************************************************************
+-- Message Type: Code identifying this message type
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_type = {}
 
 -- Size: Message Type
@@ -1066,12 +1147,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_type.dissect = functi
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_type.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_type, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Midnight Reference
+-- ***********************************************************************
+-- Midnight Reference: Midnight Central Time reference time for subsequent Time messages, expressed
+-- as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.midnight_reference = {}
 
 -- Size: Midnight Reference
@@ -1088,8 +1172,8 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.midnight_reference.generated 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.midnight_reference
   if cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp_format == 3 then field = omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.midnight_reference_utc end
-  local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
-  midnight_reference:set_generated()
+  local midnight_reference = tree.add(parent, field, range, NSTime.new(value, 0))
+  tree.set_generated(midnight_reference)
 end
 
 -- Dissect: Midnight Reference
@@ -1107,17 +1191,19 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.midnight_reference.dissect = 
   -- Read on America/Chicago's clock: the instant moved by the offset the reader states for it
   if cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp_format == 4 and cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.zone_offset ~= 0 then
     local clock = seconds + cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.zone_offset
-    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
     item:set_text("Midnight Reference: "..os.date("!%Y-%m-%d %H:%M:%S", clock).." America/Chicago")
     return offset + length, value
   end
 
-  parent:add(field, range, NSTime.new(seconds, 0))
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, value
 end
 
--- Num Elapsed Returns
+-- ***********************************************************************
+-- Num Elapsed Returns: Number of elapsed S&P 500 Index returns including the current day.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_elapsed_returns = {}
 
 -- Size: Num Elapsed Returns
@@ -1138,12 +1224,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_elapsed_returns.dissect =
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_elapsed_returns.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_elapsed_returns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.num_elapsed_returns, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.num_elapsed_returns, range, value, display)
 
   return offset + length, value
 end
 
--- Num Final Returns
+-- ***********************************************************************
+-- Num Final Returns: Number of S&P 500 Index returns used in the Final Settlement Value
+-- calculation.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_final_returns = {}
 
 -- Size: Num Final Returns
@@ -1164,12 +1253,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_final_returns.dissect = f
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_final_returns.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.num_final_returns.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.num_final_returns, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.num_final_returns, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest
+-- ***********************************************************************
+-- Open Interest: Open Interest for this symbol.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest = {}
 
 -- Size: Open Interest
@@ -1190,12 +1281,16 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_interest, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_interest, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: The first trade on the day (in any session) will set the Open Price for the day
+-- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update
+-- Open Price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_price = {}
 
 -- Size: Open Price
@@ -1222,12 +1317,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_price.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Order Id
+-- ***********************************************************************
+-- Order Id: Day-specific identifier assigned to this order.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_id = {}
 
 -- Size: Order Id
@@ -1248,12 +1345,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_id.dissect = function(b
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_id.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.order_id, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.order_id, range, value, display)
 
   return offset + length, value
 end
 
--- Price Increment
+-- ***********************************************************************
+-- Price Increment: Minimum Price Increment.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_increment = {}
 
 -- Size: Price Increment
@@ -1280,12 +1379,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_increment.dissect = fun
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_increment.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_increment.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_increment, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_increment, range, value, display)
 
   return offset + length, value
 end
 
--- Price Long
+-- ***********************************************************************
+-- Price Long: The limit order price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_long = {}
 
 -- Size: Price Long
@@ -1312,12 +1413,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_long.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_long.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_long, range, value, display)
 
   return offset + length, value
 end
 
--- Price Short
+-- ***********************************************************************
+-- Price Short: The limit order price.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_short = {}
 
 -- Size: Price Short
@@ -1344,12 +1447,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_short.dissect = functio
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_short.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Long
+-- ***********************************************************************
+-- Quantity Long: Number of contracts being added to the book (may be less than the number entered).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_long = {}
 
 -- Size: Quantity Long
@@ -1370,12 +1475,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_long.dissect = funct
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_long.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.quantity_long, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.quantity_long, range, value, display)
 
   return offset + length, value
 end
 
--- Quantity Short
+-- ***********************************************************************
+-- Quantity Short: Number of contracts being added to the book (may be less than the number
+-- entered).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_short = {}
 
 -- Size: Quantity Short
@@ -1396,12 +1504,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_short.dissect = func
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_short.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.quantity_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.quantity_short, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.quantity_short, range, value, display)
 
   return offset + length, value
 end
 
--- Report Symbol
+-- ***********************************************************************
+-- Report Symbol: Symbol for product or underlying security.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.report_symbol = {}
 
 -- Size: Report Symbol
@@ -1419,12 +1529,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.report_symbol.dissect = funct
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.report_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.report_symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.report_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved. Value will always be zero.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1445,12 +1557,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_1.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_1.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_1, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_1, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 2
+-- ***********************************************************************
+-- Reserved 2: Reserved
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_2 = {}
 
 -- Size: Reserved 2
@@ -1468,12 +1582,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_2.dissect = function
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_2.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_2, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_2, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 3
+-- ***********************************************************************
+-- Reserved 3: Reserved
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_3 = {}
 
 -- Size: Reserved 3
@@ -1491,12 +1607,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_3.dissect = function
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reserved_3.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_3, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_3, range, value, display)
 
   return offset + length, value
 end
 
--- Sequence
+-- ***********************************************************************
+-- Sequence: Sequence Number of the first message to follow this header
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.sequence = {}
 
 -- Size: Sequence
@@ -1517,12 +1635,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.sequence.dissect = function(b
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.sequence.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.sequence.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.sequence, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.sequence, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Settlement Price
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_price = {}
 
 -- Size: Settlement Price
@@ -1549,12 +1669,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_price.dissect = fu
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.settlement_price, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.settlement_price, range, value, display)
 
   return offset + length, value
 end
 
--- Side Indicator
+-- ***********************************************************************
+-- Side Indicator: Side Indicator Values
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.side_indicator = {}
 
 -- Size: Side Indicator
@@ -1580,12 +1702,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.side_indicator.dissect = func
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.side_indicator.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.side_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.side_indicator, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.side_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Symbol
+-- ***********************************************************************
+-- Symbol: Six character, base 62 symbol.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.symbol = {}
 
 -- Size: Symbol
@@ -1603,12 +1727,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.symbol.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.symbol, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Time Offset
+-- ***********************************************************************
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_offset = {}
 
 -- Size: Time Offset
@@ -1629,12 +1755,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_offset.dissect = functio
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_offset.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_offset.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_offset, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_offset, range, value, display)
 
   return offset + length, value
 end
 
--- Time Reference
+-- ***********************************************************************
+-- Time Reference: Number of whole seconds from midnight Central Time.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference = {}
 
 -- Size: Time Reference
@@ -1649,8 +1777,8 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.current = nil
 -- Generated: Time Reference
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.generated = function(value, range, packet, parent)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.display(value)
-  local time_reference = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference, range, value, display)
-  time_reference:set_generated()
+  local time_reference = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference, range, value, display)
+  tree.set_generated(time_reference)
 end
 
 -- Display: Time Reference
@@ -1665,12 +1793,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.dissect = func
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference, range, value, display)
 
   return offset + length, value
 end
 
--- Total Volume
+-- ***********************************************************************
+-- Total Volume: Total number of contracts traded for the day, including block and ECRP trades.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.total_volume = {}
 
 -- Size: Total Volume
@@ -1691,12 +1821,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.total_volume.dissect = functi
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.total_volume.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.total_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.total_volume, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.total_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Condition
+-- ***********************************************************************
+-- Trade Condition: Trade Condition Values
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_condition = {}
 
 -- Size: Trade Condition
@@ -1736,12 +1868,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_condition.dissect = fun
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_condition.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_condition.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_condition, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_condition, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Date
+-- ***********************************************************************
+-- Trade Date: Current Trade Date
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_date = {}
 
 -- Size: Trade Date
@@ -1765,12 +1899,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_date.dissect = function
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_date.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_date, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
 
--- Trading Status
+-- ***********************************************************************
+-- Trading Status: Trading Status Values
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status = {}
 
 -- Size: Trading Status
@@ -1798,12 +1934,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status.dissect = func
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trading_status, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trading_status, range, value, display)
 
   return offset + length, value
 end
 
--- Unit
+-- ***********************************************************************
+-- Unit: Unit that applies to messages included in this header
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit = {}
 
 -- Size: Unit
@@ -1824,12 +1962,15 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit.dissect = function(buffe
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.unit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.unit, range, value, display)
 
   return offset + length, value
 end
 
--- Unit Timestamp
+-- ***********************************************************************
+-- Unit Timestamp: Unit timestamp expressed as number of whole seconds since the Epoch (Midnight,
+-- January 1, 1970 UTC).
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_timestamp = {}
 
 -- Size: Unit Timestamp
@@ -1850,12 +1991,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_timestamp.dissect = func
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Upper Price Limit
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.upper_price_limit = {}
 
 -- Size: Upper Price Limit
@@ -1882,12 +2025,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.upper_price_limit.dissect = f
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.upper_price_limit.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.upper_price_limit.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.upper_price_limit, range, value, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.upper_price_limit, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Timestamp
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp = {}
 
 -- Translate: Timestamp
@@ -1912,12 +2057,12 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp.composite = functio
   local time_offset = range:le_uint()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp.translate(time_offset, stored_midnight_reference, stored_time_reference)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.timestamp.display(time_offset, stored_midnight_reference, stored_time_reference)
-  parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.timestamp, range, value, display)
+  parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.timestamp, range, value, display)
 
   cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference.generated(stored_time_reference, range, packet, parent)
 
   display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_offset.display(time_offset)
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_offset, range, time_offset, display)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_offset, range, time_offset, display)
 
   return offset + length, value
 end
@@ -1939,7 +2084,11 @@ end
 -- Dissect Cboe CfeFutures MulticastDepthOfBook Pitch 1.2.19
 -----------------------------------------------------------------------
 
--- End Of Session Message
+-- ***********************************************************************
+-- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
+-- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
+-- may be received.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_session_message = {}
 
 -- Size: End Of Session Message
@@ -1965,12 +2114,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_session_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.end_of_session_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.end_of_session_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_session_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_session_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -1979,7 +2128,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_session_message.dissec
   end
 end
 
--- Trading Status Message
+-- ***********************************************************************
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a Futures contract.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status_message = {}
 
 -- Size: Trading Status Message
@@ -2021,12 +2173,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trading_status_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trading_status_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2035,7 +2187,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trading_status_message.dissec
   end
 end
 
--- Summary Flags
+-- ***********************************************************************
+-- Summary Flags: Summary Flags bitfields
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags = {}
 
 -- Size: Summary Flags
@@ -2076,22 +2230,22 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.bits = function(range, value, packet, parent)
 
   -- High Price Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price_valid, range, value)
 
   -- High Price Is Bid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price_is_bid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.high_price_is_bid, range, value)
 
   -- Low Price Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price_valid, range, value)
 
   -- Low Price Is Offer: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price_is_offer, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.low_price_is_offer, range, value)
 
   -- Open Close Valid: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_close_valid, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_close_valid, range, value)
 
   -- Reserved Flags 3: 3 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_flags_3, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_flags_3, range, value)
 end
 
 -- Dissect: Summary Flags
@@ -2100,7 +2254,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.dissect = funct
   local range = buffer(offset, size)
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.summary_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.summary_flags, range, display)
 
   if show.structs then
     cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.bits(range, value, packet, element)
@@ -2109,7 +2263,11 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.summary_flags.dissect = funct
   return offset + size, value
 end
 
--- End Of Day Summary Message
+-- ***********************************************************************
+-- End Of Day Summary Message: The End of Day Summary message is sent immediately after trading ends
+-- for a symbol. No more Market Update messages will follow an End of Day Summary message for a
+-- particular symbol.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_day_summary_message = {}
 
 -- Size: End Of Day Summary Message
@@ -2179,12 +2337,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.end_of_day_summary_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2193,7 +2351,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.end_of_day_summary_message.di
   end
 end
 
--- Open Interest Message
+-- ***********************************************************************
+-- Open Interest Message: The Open Interest message is sent to communicate a symbol's open interest,
+-- usually for the prior trading date.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest_message = {}
 
 -- Size: Open Interest Message
@@ -2231,12 +2392,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_interest_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.open_interest_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2245,7 +2406,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.open_interest_message.dissect
   end
 end
 
--- Settlement Message
+-- ***********************************************************************
+-- Settlement Message: Settlement messages are used to provide information concerning indicative,
+-- approved, or corrected daily and final settlement prices for CFE products.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_message = {}
 
 -- Size: Settlement Message
@@ -2287,12 +2451,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.settlement_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.settlement_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2301,7 +2465,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.settlement_message.dissect = 
   end
 end
 
--- Trade Break Message
+-- ***********************************************************************
+-- Trade Break Message: The Trade Break message is sent whenever an execution on CFE is broken.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_break_message = {}
 
 -- Size: Trade Break Message
@@ -2331,12 +2497,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_break_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_break_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_break_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2345,7 +2511,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_break_message.dissect =
   end
 end
 
--- Transaction End Message
+-- ***********************************************************************
+-- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
+-- previous Transaction Begin message has completed.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_end_message = {}
 
 -- Size: Transaction End Message
@@ -2371,12 +2540,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_end_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.transaction_end_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.transaction_end_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_end_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_end_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2385,7 +2554,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_end_message.disse
   end
 end
 
--- Transaction Begin Message
+-- ***********************************************************************
+-- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
+-- the accompanying Transaction End message, are all part of the same transaction block.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_begin_message = {}
 
 -- Size: Transaction Begin Message
@@ -2411,12 +2583,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_begin_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.transaction_begin_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.transaction_begin_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_begin_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_begin_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2425,7 +2597,11 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.transaction_begin_message.dis
   end
 end
 
--- Trade Short Message
+-- ***********************************************************************
+-- Trade Short Message: The Trade message provides information about executions that occur off of
+-- the CFE book (such as ECRP/Block trades). Trade messages are necessary to calculate CFE execution
+-- data.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_short_message = {}
 
 -- Size: Trade Short Message
@@ -2479,12 +2655,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2493,7 +2669,11 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_short_message.dissect =
   end
 end
 
--- Trade Long Message
+-- ***********************************************************************
+-- Trade Long Message: The Trade message provides information about executions that occur off of the
+-- CFE book (such as ECRP/Block trades). Trade messages are necessary to calculate CFE execution
+-- data.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_long_message = {}
 
 -- Size: Trade Long Message
@@ -2547,12 +2727,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.trade_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2561,7 +2741,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.trade_long_message.dissect = 
   end
 end
 
--- Delete Order Message
+-- ***********************************************************************
+-- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
+-- leaves the order book.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.delete_order_message = {}
 
 -- Size: Delete Order Message
@@ -2591,12 +2774,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.delete_order_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.delete_order_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.delete_order_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.delete_order_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.delete_order_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2605,7 +2788,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.delete_order_message.dissect 
   end
 end
 
--- Modify Order Short Message
+-- ***********************************************************************
+-- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
+-- modified. The Order Id refers to the Order Id of the original Add Order message.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_short_message = {}
 
 -- Size: Modify Order Short Message
@@ -2643,12 +2829,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.modify_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.modify_order_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2657,7 +2843,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_short_message.di
   end
 end
 
--- Modify Order Long Message
+-- ***********************************************************************
+-- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
+-- modified. The Order Id refers to the Order Id of the original Add Order message.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_long_message = {}
 
 -- Size: Modify Order Long Message
@@ -2695,12 +2884,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.modify_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.modify_order_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2709,7 +2898,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.modify_order_long_message.dis
   end
 end
 
--- Reduce Size Short Message
+-- ***********************************************************************
+-- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the CFE book is
+-- partially reduced.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_short_message = {}
 
 -- Size: Reduce Size Short Message
@@ -2743,12 +2935,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reduce_size_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reduce_size_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2757,7 +2949,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_short_message.dis
   end
 end
 
--- Reduce Size Long Message
+-- ***********************************************************************
+-- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the CFE book is
+-- partially reduced.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_long_message = {}
 
 -- Size: Reduce Size Long Message
@@ -2791,12 +2986,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reduce_size_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reduce_size_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2805,7 +3000,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.reduce_size_long_message.diss
   end
 end
 
--- Order Executed Message
+-- ***********************************************************************
+-- Order Executed Message: Order Executed messages are sent when an order on the CFE book is
+-- executed in whole or in part.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_executed_message = {}
 
 -- Size: Order Executed Message
@@ -2847,12 +3045,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_executed_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.order_executed_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.order_executed_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_executed_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_executed_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2861,7 +3059,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.order_executed_message.dissec
   end
 end
 
--- Add Order Short Message
+-- ***********************************************************************
+-- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
+-- CFE book.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_short_message = {}
 
 -- Size: Add Order Short Message
@@ -2907,12 +3108,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_short_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.add_order_short_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.add_order_short_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_short_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_short_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2921,7 +3122,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_short_message.disse
   end
 end
 
--- Add Order Long Message
+-- ***********************************************************************
+-- Add Order Long Message: An Add Order message represents a newly accepted visible order on the CFE
+-- book.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_long_message = {}
 
 -- Size: Add Order Long Message
@@ -2967,12 +3171,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_long_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.add_order_long_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.add_order_long_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_long_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_long_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -2981,7 +3185,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.add_order_long_message.dissec
   end
 end
 
--- Price Limits Message
+-- ***********************************************************************
+-- Price Limits Message: The Price Limits message is sent out at the start of a session for products
+-- subject to price limits per the contract specifications.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_limits_message = {}
 
 -- Size: Price Limits Message
@@ -3019,12 +3226,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_limits_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_limits_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.price_limits_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_limits_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_limits_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3033,7 +3240,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.price_limits_message.dissect 
   end
 end
 
--- Futures Variance Symbol Mapping Message
+-- ***********************************************************************
+-- Futures Variance Symbol Mapping Message: The Futures Variance Symbol Mapping message is used to
+-- disseminate symbol reference data for S&P 500 Variance Futures (VA Futures) symbols.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_variance_symbol_mapping_message = {}
 
 -- Size: Futures Variance Symbol Mapping Message
@@ -3083,12 +3293,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_variance_symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_variance_symbol_mapping_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_variance_symbol_mapping_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_variance_symbol_mapping_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_variance_symbol_mapping_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3097,7 +3307,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_variance_symbol_mappi
   end
 end
 
+-- ***********************************************************************
 -- Future Leg
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg = {}
 
 -- Size: Future Leg
@@ -3116,8 +3328,8 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg.fields = function(
 
   -- Implicit Future Leg Index
   if future_leg_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.future_leg_index, future_leg_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.future_leg_index, future_leg_index)
+    tree.set_generated(iteration)
   end
 
   -- Leg Ratio: Signed Binary
@@ -3133,12 +3345,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg.dissect = function(buffer, offset, packet, parent, future_leg_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.future_leg, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.future_leg, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg.fields(buffer, offset, packet, parent, future_leg_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3147,7 +3359,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.future_leg.dissect = function
   end
 end
 
--- Futures Flags
+-- ***********************************************************************
+-- Futures Flags: Futures Flags bitfields
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags = {}
 
 -- Size: Futures Flags
@@ -3172,10 +3386,10 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.bits = function(range, value, packet, parent)
 
   -- Variance: 1 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.variance, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.variance, range, value)
 
   -- Reserved Flags 7: 7 Bit
-  parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_flags_7, range, value)
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.reserved_flags_7, range, value)
 end
 
 -- Dissect: Futures Flags
@@ -3184,7 +3398,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.dissect = funct
   local range = buffer(offset, size)
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.parse(range)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_flags, range, display)
+  local element = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_flags, range, display)
 
   if show.structs then
     cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.bits(range, value, packet, element)
@@ -3193,7 +3407,12 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_flags.dissect = funct
   return offset + size, value
 end
 
--- Futures Instrument Definition Message
+-- ***********************************************************************
+-- Futures Instrument Definition Message: The Futures Instrument Definition message can be sent as a
+-- sequenced message or an un-sequenced message. It is sent as a sequenced message when the system
+-- starts up at the beginning of a trading session or an the instrument is created or modified
+-- during a trading day.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_instrument_definition_message = {}
 
 -- Calculate size of: Futures Instrument Definition Message
@@ -3293,12 +3512,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_instrument_definition_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_instrument_definition_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.futures_instrument_definition_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_instrument_definition_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_instrument_definition_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3307,7 +3526,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.futures_instrument_definition
   end
 end
 
--- Unit Clear Message
+-- ***********************************************************************
+-- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
+-- CFE book in the unit specified in the Sequenced Unit Header message header.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_clear_message = {}
 
 -- Size: Unit Clear Message
@@ -3333,12 +3555,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_clear_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.unit_clear_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.unit_clear_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_clear_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_clear_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3347,7 +3569,10 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.unit_clear_message.dissect = 
   end
 end
 
--- Time Message
+-- ***********************************************************************
+-- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
+-- given clock second.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_message = {}
 
 -- Size: Time Message
@@ -3384,12 +3609,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3398,7 +3623,11 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_message.dissect = functi
   end
 end
 
--- Time Reference Message
+-- ***********************************************************************
+-- Time Reference Message: The Time Reference message is used to provide a midnight reference point
+-- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
+-- a midnight boundary.
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference_message = {}
 
 -- Size: Time Reference Message
@@ -3450,12 +3679,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.time_reference_message, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3464,7 +3693,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.time_reference_message.dissec
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.payload = {}
 
 -- Dissect: Payload
@@ -3569,7 +3800,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.payload.dissect = function(bu
   return offset
 end
 
+-- ***********************************************************************
 -- Message Header
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_header = {}
 
 -- Size: Message Header
@@ -3599,12 +3832,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3613,7 +3846,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message_header.dissect = func
   end
 end
 
+-- ***********************************************************************
 -- Message
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message = {}
 
 -- Read runtime size of: Message
@@ -3637,14 +3872,14 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message.fields = function(buf
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Implicit Message Sequence Number
   if message_index ~= nil and show.sequences and cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_sequence ~= nil then
-    local sequence = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_sequence_number, UInt64.new(cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_sequence + message_index - 1))
-    sequence:set_generated()
+    local sequence = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message_sequence_number, UInt64.new(cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -3666,11 +3901,11 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message.dissect = function(bu
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.message, buffer(offset, 0))
     local current = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
-    parent:set_len(size_of_message)
+    tree.set_len(parent, size_of_message)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3681,7 +3916,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.message.dissect = function(bu
   end
 end
 
--- Heartbeat
+-- ***********************************************************************
+-- Heartbeat: Cboe Pitch heartbeat packet
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.heartbeat = {}
 
 -- Display: Heartbeat
@@ -3698,7 +3935,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.heartbeat.dissect = function(
   return offset
 end
 
--- Messages
+-- ***********************************************************************
+-- Messages: Branch
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.messages = {}
 
 -- Dispatch: Messages
@@ -3724,7 +3963,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.messages.dissect = function(b
   end
 end
 
+-- ***********************************************************************
 -- Packet Header
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_header = {}
 
 -- Size: Packet Header
@@ -3765,12 +4006,12 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.packet_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.fields.packet_header, buffer(offset, 0))
     local index = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3779,7 +4020,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet_header.dissect = funct
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Pitch Udp Packet
+
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet = {}
 
 -- Verify required size of Udp packet
@@ -3834,7 +4077,7 @@ function omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.dissector(buffer
   packet.cols.protocol = omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.name
 
   -- Dissect protocol
-  local protocol = parent:add(omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19, buffer(), omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.description, "("..buffer:len().." Bytes)")
+  local protocol = tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19, buffer(), omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.description, "("..buffer:len().." Bytes)")
   return cboe_cfefutures_multicastdepthofbook_pitch_v1_2_19.packet.dissect(buffer, packet, protocol)
 end
 

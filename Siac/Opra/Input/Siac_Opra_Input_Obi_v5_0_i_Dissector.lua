@@ -211,6 +211,20 @@ end
 
 
 -----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
 -- Protocol Functions
 -----------------------------------------------------------------------
 
@@ -243,7 +257,9 @@ end
 -- Siac Opra Input Obi 5.0.i Fields
 -----------------------------------------------------------------------
 
+-- ***********************************************************************
 -- Administrative Message Type
+
 siac_opra_input_obi_v5_0_i.administrative_message_type = {}
 
 -- Size: Administrative Message Type
@@ -268,12 +284,14 @@ siac_opra_input_obi_v5_0_i.administrative_message_type.dissect = function(buffer
   local value = siac_opra_input_obi_v5_0_i.administrative_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.administrative_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.administrative_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.administrative_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Index Value
+-- ***********************************************************************
+-- Bid Index Value: Index value using current bid values of component securities.
+
 siac_opra_input_obi_v5_0_i.bid_index_value = {}
 
 -- Size: Bid Index Value
@@ -294,12 +312,14 @@ siac_opra_input_obi_v5_0_i.bid_index_value.dissect = function(buffer, offset, pa
   local value = siac_opra_input_obi_v5_0_i.bid_index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_index_value, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.bid_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price
+-- ***********************************************************************
+-- Bid Price: Represents the price at which a buyer is willing to buy an option.
+
 siac_opra_input_obi_v5_0_i.bid_price = {}
 
 -- Size: Bid Price
@@ -320,12 +340,14 @@ siac_opra_input_obi_v5_0_i.bid_price.dissect = function(buffer, offset, packet, 
   local value = siac_opra_input_obi_v5_0_i.bid_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.bid_price, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Price Short
+-- ***********************************************************************
+-- Bid Price Short: Bid Price with implied Premium Denominator Code B. Short quote variant.
+
 siac_opra_input_obi_v5_0_i.bid_price_short = {}
 
 -- Size: Bid Price Short
@@ -352,12 +374,14 @@ siac_opra_input_obi_v5_0_i.bid_price_short.dissect = function(buffer, offset, pa
   local value = siac_opra_input_obi_v5_0_i.bid_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.bid_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_price_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.bid_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size
+-- ***********************************************************************
+-- Bid Size: Number of contracts at the Bid Price.
+
 siac_opra_input_obi_v5_0_i.bid_size = {}
 
 -- Size: Bid Size
@@ -378,12 +402,14 @@ siac_opra_input_obi_v5_0_i.bid_size.dissect = function(buffer, offset, packet, p
   local value = siac_opra_input_obi_v5_0_i.bid_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_size, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.bid_size, range, value, display)
 
   return offset + length, value
 end
 
--- Bid Size Short
+-- ***********************************************************************
+-- Bid Size Short: Number of contracts at the Bid Price. Short quote variant.
+
 siac_opra_input_obi_v5_0_i.bid_size_short = {}
 
 -- Size: Bid Size Short
@@ -404,12 +430,15 @@ siac_opra_input_obi_v5_0_i.bid_size_short.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.bid_size_short.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_size_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.bid_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Block Checksum
+-- ***********************************************************************
+-- Block Checksum: Lower 16 Bits Of The 32 Bit Sum Of All Bytes In The Block Excluding The Block
+-- Checksum Field
+
 siac_opra_input_obi_v5_0_i.block_checksum = {}
 
 -- Size: Block Checksum
@@ -430,7 +459,7 @@ siac_opra_input_obi_v5_0_i.block_checksum.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.block_checksum.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_checksum.display(value, buffer, offset, packet, parent)
 
-  local item = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_checksum, range, value, display)
+  local item = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_checksum, range, value, display)
 
   -- Verified only where the reader asks: the sum of the bytes covered, its own left out
   if siac_opra_input_obi_v5_0_i.verify_checksums then
@@ -438,21 +467,23 @@ siac_opra_input_obi_v5_0_i.block_checksum.dissect = function(buffer, offset, pac
     local computed = checksum_sum(buffer(start, buffer:len() - start), offset - start, length, 65536)
 
     if computed == nil then
-      item:append_text(" [unverified]")
+      tree.append_text(item, " [unverified]")
     elseif computed == value then
-      item:append_text(" [correct]")
+      tree.append_text(item, " [correct]")
     else
-      item:append_text(" [incorrect, should be "..computed.."]")
+      tree.append_text(item, " [incorrect, should be "..computed.."]")
       item:add_proto_expert_info(omi_siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
-    item:append_text(" [unverified]")
+    tree.append_text(item, " [unverified]")
   end
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Block Pad Byte
+
 siac_opra_input_obi_v5_0_i.block_pad_byte = {}
 
 -- Size: Block Pad Byte
@@ -473,12 +504,14 @@ siac_opra_input_obi_v5_0_i.block_pad_byte.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.block_pad_byte.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_pad_byte.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_pad_byte, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_pad_byte, range, value, display)
 
   return offset + length, value
 end
 
--- Block Separator
+-- ***********************************************************************
+-- Block Separator: Two byte sequence (Hex 0xA5 0x5A) preceding every block
+
 siac_opra_input_obi_v5_0_i.block_separator = {}
 
 -- Size: Block Separator
@@ -499,12 +532,14 @@ siac_opra_input_obi_v5_0_i.block_separator.dissect = function(buffer, offset, pa
   local value = siac_opra_input_obi_v5_0_i.block_separator.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_separator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_separator, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_separator, range, value, display)
 
   return offset + length, value
 end
 
--- Block Sequence Number
+-- ***********************************************************************
+-- Block Sequence Number: Last Block Sequence Number received on the input line.
+
 siac_opra_input_obi_v5_0_i.block_sequence_number = {}
 
 -- Size: Block Sequence Number
@@ -525,12 +560,14 @@ siac_opra_input_obi_v5_0_i.block_sequence_number.dissect = function(buffer, offs
   local value = siac_opra_input_obi_v5_0_i.block_sequence_number.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_sequence_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number, range, value, display)
 
   return offset + length, value
 end
 
--- Block Size
+-- ***********************************************************************
+-- Block Size: Size In Bytes Of Entire Transmission Block
+
 siac_opra_input_obi_v5_0_i.block_size = {}
 
 -- Size: Block Size
@@ -551,12 +588,14 @@ siac_opra_input_obi_v5_0_i.block_size.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.block_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_size, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_size, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Control Message Type
+
 siac_opra_input_obi_v5_0_i.control_message_type = {}
 
 -- Size: Control Message Type
@@ -585,12 +624,14 @@ siac_opra_input_obi_v5_0_i.control_message_type.dissect = function(buffer, offse
   local value = siac_opra_input_obi_v5_0_i.control_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.control_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.control_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.control_message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Equity And Index End Of Day Summary Message Type
+
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type = {}
 
 -- Size: Equity And Index End Of Day Summary Message Type
@@ -615,12 +656,14 @@ siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.diss
   local value = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_message_type, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Equity And Index Last Sale Message Type
+
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type = {}
 
 -- Size: Equity And Index Last Sale Message Type
@@ -677,12 +720,14 @@ siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.dissect = fun
   local value = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Day
+-- ***********************************************************************
+-- Expiration Day: Day of the month the series expires. Hex 0x01 to 0x1F.
+
 siac_opra_input_obi_v5_0_i.expiration_day = {}
 
 -- Size: Expiration Day
@@ -703,12 +748,14 @@ siac_opra_input_obi_v5_0_i.expiration_day.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.expiration_day.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_day.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_day, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.expiration_day, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Month
+-- ***********************************************************************
+-- Expiration Month: Expiration Month identifying Call or Put.
+
 siac_opra_input_obi_v5_0_i.expiration_month = {}
 
 -- Size: Expiration Month
@@ -756,12 +803,14 @@ siac_opra_input_obi_v5_0_i.expiration_month.dissect = function(buffer, offset, p
   local value = siac_opra_input_obi_v5_0_i.expiration_month.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_month.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_month, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.expiration_month, range, value, display)
 
   return offset + length, value
 end
 
--- Expiration Year
+-- ***********************************************************************
+-- Expiration Year: Year starting with year 2000. Hex 0x00 to 0x63.
+
 siac_opra_input_obi_v5_0_i.expiration_year = {}
 
 -- Size: Expiration Year
@@ -782,12 +831,14 @@ siac_opra_input_obi_v5_0_i.expiration_year.dissect = function(buffer, offset, pa
   local value = siac_opra_input_obi_v5_0_i.expiration_year.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_year.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_year, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.expiration_year, range, value, display)
 
   return offset + length, value
 end
 
--- High Price
+-- ***********************************************************************
+-- High Price: Highest price paid during the day.
+
 siac_opra_input_obi_v5_0_i.high_price = {}
 
 -- Size: High Price
@@ -808,12 +859,14 @@ siac_opra_input_obi_v5_0_i.high_price.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.high_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.high_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.high_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.high_price, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value
+-- ***********************************************************************
+-- Index Value: Last Sale Index Value.
+
 siac_opra_input_obi_v5_0_i.index_value = {}
 
 -- Size: Index Value
@@ -834,12 +887,15 @@ siac_opra_input_obi_v5_0_i.index_value.dissect = function(buffer, offset, packet
   local value = siac_opra_input_obi_v5_0_i.index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.index_value, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Index Value Denominator Code
+-- ***********************************************************************
+-- Index Value Denominator Code: Indicates the position of the floating decimal point within the
+-- Index Value field.
+
 siac_opra_input_obi_v5_0_i.index_value_denominator_code = {}
 
 -- Size: Index Value Denominator Code
@@ -871,12 +927,14 @@ siac_opra_input_obi_v5_0_i.index_value_denominator_code.dissect = function(buffe
   local value = siac_opra_input_obi_v5_0_i.index_value_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.index_value_denominator_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.index_value_denominator_code, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.index_value_denominator_code, range, value, display)
 
   return offset + length, value
 end
 
--- Last Price
+-- ***********************************************************************
+-- Last Price: Last price paid during the day.
+
 siac_opra_input_obi_v5_0_i.last_price = {}
 
 -- Size: Last Price
@@ -897,12 +955,14 @@ siac_opra_input_obi_v5_0_i.last_price.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.last_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.last_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.last_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.last_price, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Long Equity And Index Quote Message Type
+
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type = {}
 
 -- Size: Long Equity And Index Quote Message Type
@@ -957,12 +1017,14 @@ siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.dissect = fu
   local value = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Low Price
+-- ***********************************************************************
+-- Low Price: Lowest price paid during the day.
+
 siac_opra_input_obi_v5_0_i.low_price = {}
 
 -- Size: Low Price
@@ -983,12 +1045,14 @@ siac_opra_input_obi_v5_0_i.low_price.dissect = function(buffer, offset, packet, 
   local value = siac_opra_input_obi_v5_0_i.low_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.low_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.low_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.low_price, range, value, display)
 
   return offset + length, value
 end
 
--- Message Category
+-- ***********************************************************************
+-- Message Category: Identifies the message category, drives first level dispatch
+
 siac_opra_input_obi_v5_0_i.message_category = {}
 
 -- Size: Message Category
@@ -1020,12 +1084,14 @@ siac_opra_input_obi_v5_0_i.message_category.dissect = function(buffer, offset, p
   local value = siac_opra_input_obi_v5_0_i.message_category.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_category.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_category, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_category, range, value, display)
 
   return offset + length, value
 end
 
--- Message Count
+-- ***********************************************************************
+-- Message Count: Count of messages received on the line since startup.
+
 siac_opra_input_obi_v5_0_i.message_count = {}
 
 -- Size: Message Count
@@ -1046,12 +1112,14 @@ siac_opra_input_obi_v5_0_i.message_count.dissect = function(buffer, offset, pack
   local value = siac_opra_input_obi_v5_0_i.message_count.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_count.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_count, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_count, range, value, display)
 
   return offset + length, value
 end
 
--- Message Data
+-- ***********************************************************************
+-- Message Data: Variable length printable Ascii text up to 200 characters.
+
 siac_opra_input_obi_v5_0_i.message_data = {}
 
 -- Display: Message Data
@@ -1065,12 +1133,14 @@ siac_opra_input_obi_v5_0_i.message_data.dissect = function(buffer, offset, packe
   local value = range:string()
   local display = siac_opra_input_obi_v5_0_i.message_data.display(value, packet, parent, size)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_data, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_data, range, value, display)
 
   return offset + size, value
 end
 
--- Message Data Length
+-- ***********************************************************************
+-- Message Data Length: Length of the Message Data field, can be zero.
+
 siac_opra_input_obi_v5_0_i.message_data_length = {}
 
 -- Size: Message Data Length
@@ -1091,12 +1161,14 @@ siac_opra_input_obi_v5_0_i.message_data_length.dissect = function(buffer, offset
   local value = siac_opra_input_obi_v5_0_i.message_data_length.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_data_length.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_data_length, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_data_length, range, value, display)
 
   return offset + length, value
 end
 
--- Messages In Block
+-- ***********************************************************************
+-- Messages In Block: The Number Of Messages Contained In The Block Data
+
 siac_opra_input_obi_v5_0_i.messages_in_block = {}
 
 -- Size: Messages In Block
@@ -1117,12 +1189,14 @@ siac_opra_input_obi_v5_0_i.messages_in_block.dissect = function(buffer, offset, 
   local value = siac_opra_input_obi_v5_0_i.messages_in_block.parse(range)
   local display = siac_opra_input_obi_v5_0_i.messages_in_block.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.messages_in_block, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.messages_in_block, range, value, display)
 
   return offset + length, value
 end
 
--- Nanoseconds
+-- ***********************************************************************
+-- Nanoseconds: The Nanosecond Portion Of The Time
+
 siac_opra_input_obi_v5_0_i.nanoseconds = {}
 
 -- Size: Nanoseconds
@@ -1143,12 +1217,14 @@ siac_opra_input_obi_v5_0_i.nanoseconds.dissect = function(buffer, offset, packet
   local value = siac_opra_input_obi_v5_0_i.nanoseconds.parse(range)
   local display = siac_opra_input_obi_v5_0_i.nanoseconds.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.nanoseconds, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.nanoseconds, range, value, display)
 
   return offset + length, value
 end
 
--- Net Change
+-- ***********************************************************************
+-- Net Change: Change from previous day close.
+
 siac_opra_input_obi_v5_0_i.net_change = {}
 
 -- Size: Net Change
@@ -1169,12 +1245,14 @@ siac_opra_input_obi_v5_0_i.net_change.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.net_change.parse(range)
   local display = siac_opra_input_obi_v5_0_i.net_change.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.net_change, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.net_change, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Index Value
+-- ***********************************************************************
+-- Offer Index Value: Index value using current offer values of component securities.
+
 siac_opra_input_obi_v5_0_i.offer_index_value = {}
 
 -- Size: Offer Index Value
@@ -1195,12 +1273,14 @@ siac_opra_input_obi_v5_0_i.offer_index_value.dissect = function(buffer, offset, 
   local value = siac_opra_input_obi_v5_0_i.offer_index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_index_value.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_index_value, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.offer_index_value, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price
+-- ***********************************************************************
+-- Offer Price: Represents the price at which a seller is offering to sell an option.
+
 siac_opra_input_obi_v5_0_i.offer_price = {}
 
 -- Size: Offer Price
@@ -1221,12 +1301,14 @@ siac_opra_input_obi_v5_0_i.offer_price.dissect = function(buffer, offset, packet
   local value = siac_opra_input_obi_v5_0_i.offer_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.offer_price, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Price Short
+-- ***********************************************************************
+-- Offer Price Short: Offer Price with implied Premium Denominator Code B. Short quote variant.
+
 siac_opra_input_obi_v5_0_i.offer_price_short = {}
 
 -- Size: Offer Price Short
@@ -1253,12 +1335,14 @@ siac_opra_input_obi_v5_0_i.offer_price_short.dissect = function(buffer, offset, 
   local value = siac_opra_input_obi_v5_0_i.offer_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.offer_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_price_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.offer_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size
+-- ***********************************************************************
+-- Offer Size: Number of contracts at the Offer Price.
+
 siac_opra_input_obi_v5_0_i.offer_size = {}
 
 -- Size: Offer Size
@@ -1279,12 +1363,14 @@ siac_opra_input_obi_v5_0_i.offer_size.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.offer_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_size.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_size, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.offer_size, range, value, display)
 
   return offset + length, value
 end
 
--- Offer Size Short
+-- ***********************************************************************
+-- Offer Size Short: Number of contracts at the Offer Price. Short quote variant.
+
 siac_opra_input_obi_v5_0_i.offer_size_short = {}
 
 -- Size: Offer Size Short
@@ -1305,12 +1391,14 @@ siac_opra_input_obi_v5_0_i.offer_size_short.dissect = function(buffer, offset, p
   local value = siac_opra_input_obi_v5_0_i.offer_size_short.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_size_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_size_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.offer_size_short, range, value, display)
 
   return offset + length, value
 end
 
--- Open Interest Volume
+-- ***********************************************************************
+-- Open Interest Volume: Total open option contracts.
+
 siac_opra_input_obi_v5_0_i.open_interest_volume = {}
 
 -- Size: Open Interest Volume
@@ -1331,12 +1419,14 @@ siac_opra_input_obi_v5_0_i.open_interest_volume.dissect = function(buffer, offse
   local value = siac_opra_input_obi_v5_0_i.open_interest_volume.parse(range)
   local display = siac_opra_input_obi_v5_0_i.open_interest_volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.open_interest_volume, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.open_interest_volume, range, value, display)
 
   return offset + length, value
 end
 
--- Open Price
+-- ***********************************************************************
+-- Open Price: Opening price for the day.
+
 siac_opra_input_obi_v5_0_i.open_price = {}
 
 -- Size: Open Price
@@ -1357,12 +1447,14 @@ siac_opra_input_obi_v5_0_i.open_price.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.open_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.open_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.open_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.open_price, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Id
+-- ***********************************************************************
+-- Participant Id: Identifies the Participant or Processor that initiated the message
+
 siac_opra_input_obi_v5_0_i.participant_id = {}
 
 -- Size: Participant Id
@@ -1407,12 +1499,15 @@ siac_opra_input_obi_v5_0_i.participant_id.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.participant_id.parse(range)
   local display = siac_opra_input_obi_v5_0_i.participant_id.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.participant_id, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.participant_id, range, value, display)
 
   return offset + length, value
 end
 
--- Participant Reference Number
+-- ***********************************************************************
+-- Participant Reference Number: Optional reference number for use by the Participant. Does not need
+-- to be unique on a per security basis.
+
 siac_opra_input_obi_v5_0_i.participant_reference_number = {}
 
 -- Size: Participant Reference Number
@@ -1433,12 +1528,14 @@ siac_opra_input_obi_v5_0_i.participant_reference_number.dissect = function(buffe
   local value = siac_opra_input_obi_v5_0_i.participant_reference_number.parse(range)
   local display = siac_opra_input_obi_v5_0_i.participant_reference_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.participant_reference_number, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.participant_reference_number, range, value, display)
 
   return offset + length, value
 end
 
--- Premium Price
+-- ***********************************************************************
+-- Premium Price: Premium Price of the option.
+
 siac_opra_input_obi_v5_0_i.premium_price = {}
 
 -- Size: Premium Price
@@ -1459,12 +1556,15 @@ siac_opra_input_obi_v5_0_i.premium_price.dissect = function(buffer, offset, pack
   local value = siac_opra_input_obi_v5_0_i.premium_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.premium_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.premium_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.premium_price, range, value, display)
 
   return offset + length, value
 end
 
--- Premium Price Denominator Code
+-- ***********************************************************************
+-- Premium Price Denominator Code: Indicates the position of the floating decimal point within the
+-- Premium Price field.
+
 siac_opra_input_obi_v5_0_i.premium_price_denominator_code = {}
 
 -- Size: Premium Price Denominator Code
@@ -1496,12 +1596,14 @@ siac_opra_input_obi_v5_0_i.premium_price_denominator_code.dissect = function(buf
   local value = siac_opra_input_obi_v5_0_i.premium_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.premium_price_denominator_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.premium_price_denominator_code, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.premium_price_denominator_code, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved
+-- ***********************************************************************
+-- Reserved: Reserved for future use
+
 siac_opra_input_obi_v5_0_i.reserved = {}
 
 -- Size: Reserved
@@ -1522,12 +1624,14 @@ siac_opra_input_obi_v5_0_i.reserved.dissect = function(buffer, offset, packet, p
   local value = siac_opra_input_obi_v5_0_i.reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Reserved 1
+-- ***********************************************************************
+-- Reserved 1: Reserved for future use. Filled with Hex 0x00.
+
 siac_opra_input_obi_v5_0_i.reserved_1 = {}
 
 -- Size: Reserved 1
@@ -1548,12 +1652,14 @@ siac_opra_input_obi_v5_0_i.reserved_1.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.reserved_1.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_1, range, range:raw(), display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.reserved_1, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 4
+-- ***********************************************************************
+-- Reserved 4: Reserved for future use. Filled with Hex 0x00.
+
 siac_opra_input_obi_v5_0_i.reserved_4 = {}
 
 -- Size: Reserved 4
@@ -1574,12 +1680,14 @@ siac_opra_input_obi_v5_0_i.reserved_4.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.reserved_4.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Reserved 8
+-- ***********************************************************************
+-- Reserved 8: Reserved for future use. Filled with Hex 0x00.
+
 siac_opra_input_obi_v5_0_i.reserved_8 = {}
 
 -- Size: Reserved 8
@@ -1600,12 +1708,14 @@ siac_opra_input_obi_v5_0_i.reserved_8.dissect = function(buffer, offset, packet,
   local value = siac_opra_input_obi_v5_0_i.reserved_8.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_8.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_8, range, range:raw(), display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.reserved_8, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Second Reserved
+-- ***********************************************************************
+-- Second Reserved: Reserved for future use
+
 siac_opra_input_obi_v5_0_i.second_reserved = {}
 
 -- Size: Second Reserved
@@ -1626,12 +1736,14 @@ siac_opra_input_obi_v5_0_i.second_reserved.dissect = function(buffer, offset, pa
   local value = siac_opra_input_obi_v5_0_i.second_reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.second_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.second_reserved, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.second_reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Second Reserved 4
+-- ***********************************************************************
+-- Second Reserved 4: Reserved for future use. Filled with Hex 0x00.
+
 siac_opra_input_obi_v5_0_i.second_reserved_4 = {}
 
 -- Size: Second Reserved 4
@@ -1652,12 +1764,14 @@ siac_opra_input_obi_v5_0_i.second_reserved_4.dissect = function(buffer, offset, 
   local value = siac_opra_input_obi_v5_0_i.second_reserved_4.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.second_reserved_4.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.second_reserved_4, range, range:raw(), display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.second_reserved_4, range, range:raw(), display)
 
   return offset + length, value
 end
 
--- Seconds
+-- ***********************************************************************
+-- Seconds: Number Of Seconds From Epoch 1/1/1970 00:00:00 UTC
+
 siac_opra_input_obi_v5_0_i.seconds = {}
 
 -- Size: Seconds
@@ -1678,12 +1792,15 @@ siac_opra_input_obi_v5_0_i.seconds.dissect = function(buffer, offset, packet, pa
 
   local seconds = value
   local nanos = 0
-  parent:add(field, range, NSTime.new(seconds, nanos))
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
 
--- Security Symbol
+-- ***********************************************************************
+-- Security Symbol: The security symbol is used for Equity and Index options. It identifies the
+-- unique symbol assigned to the underlying security. Left justified, space filled.
+
 siac_opra_input_obi_v5_0_i.security_symbol = {}
 
 -- Size: Security Symbol
@@ -1701,12 +1818,15 @@ siac_opra_input_obi_v5_0_i.security_symbol.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = siac_opra_input_obi_v5_0_i.security_symbol.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.security_symbol, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.security_symbol, range, value, display)
 
   return offset + length, value
 end
 
--- Security Symbol Short
+-- ***********************************************************************
+-- Security Symbol Short: Security Symbol restricted to four characters for short quote messages
+-- (category 'q'). Left justified, space filled.
+
 siac_opra_input_obi_v5_0_i.security_symbol_short = {}
 
 -- Size: Security Symbol Short
@@ -1724,12 +1844,14 @@ siac_opra_input_obi_v5_0_i.security_symbol_short.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = siac_opra_input_obi_v5_0_i.security_symbol_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.security_symbol_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.security_symbol_short, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Sequence Number Status Message Type
+
 siac_opra_input_obi_v5_0_i.sequence_number_status_message_type = {}
 
 -- Size: Sequence Number Status Message Type
@@ -1750,12 +1872,15 @@ siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.dissect = functio
   local value = siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.sequence_number_status_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.sequence_number_status_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Session Indicator
+-- ***********************************************************************
+-- Session Indicator: Session Indicator value on messages from Participant to OPRA. 0x00 for regular
+-- trading session, 0x01 to 0x05 for Pre-Market trading session (Global Trading Hours).
+
 siac_opra_input_obi_v5_0_i.session_indicator = {}
 
 -- Size: Session Indicator
@@ -1785,12 +1910,14 @@ siac_opra_input_obi_v5_0_i.session_indicator.dissect = function(buffer, offset, 
   local value = siac_opra_input_obi_v5_0_i.session_indicator.parse(range)
   local display = siac_opra_input_obi_v5_0_i.session_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.session_indicator, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.session_indicator, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Short Equity And Index Quote Message Type
+
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type = {}
 
 -- Size: Short Equity And Index Quote Message Type
@@ -1845,12 +1972,14 @@ siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.dissect = f
   local value = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price
+-- ***********************************************************************
+-- Strike Price: The Strike Price of the option series.
+
 siac_opra_input_obi_v5_0_i.strike_price = {}
 
 -- Size: Strike Price
@@ -1871,12 +2000,15 @@ siac_opra_input_obi_v5_0_i.strike_price.dissect = function(buffer, offset, packe
   local value = siac_opra_input_obi_v5_0_i.strike_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.strike_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.strike_price, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Denominator Code
+-- ***********************************************************************
+-- Strike Price Denominator Code: Indicates the position of the floating decimal point within the
+-- Strike Price field.
+
 siac_opra_input_obi_v5_0_i.strike_price_denominator_code = {}
 
 -- Size: Strike Price Denominator Code
@@ -1906,12 +2038,15 @@ siac_opra_input_obi_v5_0_i.strike_price_denominator_code.dissect = function(buff
   local value = siac_opra_input_obi_v5_0_i.strike_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.strike_price_denominator_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price_denominator_code, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.strike_price_denominator_code, range, value, display)
 
   return offset + length, value
 end
 
--- Strike Price Short
+-- ***********************************************************************
+-- Strike Price Short: The Strike Price of the option series with implied Denominator Code A. Short
+-- quote variant.
+
 siac_opra_input_obi_v5_0_i.strike_price_short = {}
 
 -- Size: Strike Price Short
@@ -1938,12 +2073,14 @@ siac_opra_input_obi_v5_0_i.strike_price_short.dissect = function(buffer, offset,
   local value = siac_opra_input_obi_v5_0_i.strike_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.strike_price_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price_short, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.strike_price_short, range, value, display)
 
   return offset + length, value
 end
 
--- Third Reserved
+-- ***********************************************************************
+-- Third Reserved: Reserved for future use
+
 siac_opra_input_obi_v5_0_i.third_reserved = {}
 
 -- Size: Third Reserved
@@ -1964,12 +2101,14 @@ siac_opra_input_obi_v5_0_i.third_reserved.dissect = function(buffer, offset, pac
   local value = siac_opra_input_obi_v5_0_i.third_reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.third_reserved.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.third_reserved, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.third_reserved, range, value, display)
 
   return offset + length, value
 end
 
--- Trade Identifier
+-- ***********************************************************************
+-- Trade Identifier: Reserved for future use. Filled with Hex 0x00.
+
 siac_opra_input_obi_v5_0_i.trade_identifier = {}
 
 -- Size: Trade Identifier
@@ -1990,12 +2129,14 @@ siac_opra_input_obi_v5_0_i.trade_identifier.dissect = function(buffer, offset, p
   local value = siac_opra_input_obi_v5_0_i.trade_identifier.parse(range)
   local display = siac_opra_input_obi_v5_0_i.trade_identifier.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.trade_identifier, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.trade_identifier, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Price
+-- ***********************************************************************
+-- Underlying Price: Price of the underlying security.
+
 siac_opra_input_obi_v5_0_i.underlying_price = {}
 
 -- Size: Underlying Price
@@ -2016,12 +2157,15 @@ siac_opra_input_obi_v5_0_i.underlying_price.dissect = function(buffer, offset, p
   local value = siac_opra_input_obi_v5_0_i.underlying_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_price.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_price, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_price, range, value, display)
 
   return offset + length, value
 end
 
--- Underlying Price Denominator Code
+-- ***********************************************************************
+-- Underlying Price Denominator Code: Indicates the position of the floating decimal point within
+-- the Underlying Price field.
+
 siac_opra_input_obi_v5_0_i.underlying_price_denominator_code = {}
 
 -- Size: Underlying Price Denominator Code
@@ -2054,12 +2198,14 @@ siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.dissect = function(
   local value = siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_price_denominator_code, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_price_denominator_code, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Underlying Value Message Message Type
+
 siac_opra_input_obi_v5_0_i.underlying_value_message_message_type = {}
 
 -- Size: Underlying Value Message Message Type
@@ -2080,12 +2226,14 @@ siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.dissect = funct
   local value = siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_message_message_type, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_message_message_type, range, value, display)
 
   return offset + length, value
 end
 
--- Version
+-- ***********************************************************************
+-- Version: Indicates The Opra Binary Protocol Version
+
 siac_opra_input_obi_v5_0_i.version = {}
 
 -- Size: Version
@@ -2110,12 +2258,14 @@ siac_opra_input_obi_v5_0_i.version.dissect = function(buffer, offset, packet, pa
   local value = siac_opra_input_obi_v5_0_i.version.parse(range)
   local display = siac_opra_input_obi_v5_0_i.version.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.version, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.version, range, value, display)
 
   return offset + length, value
 end
 
--- Volume
+-- ***********************************************************************
+-- Volume: Number of contracts traded.
+
 siac_opra_input_obi_v5_0_i.volume = {}
 
 -- Size: Volume
@@ -2136,12 +2286,14 @@ siac_opra_input_obi_v5_0_i.volume.dissect = function(buffer, offset, packet, par
   local value = siac_opra_input_obi_v5_0_i.volume.parse(range)
   local display = siac_opra_input_obi_v5_0_i.volume.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_opra_input_obi_v5_0_i.fields.volume, range, value, display)
+  tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.volume, range, value, display)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Index Value
+
 siac_opra_input_obi_v5_0_i.scaled_bid_index_value = {}
 
 -- Display: Scaled Bid Index Value
@@ -2191,18 +2343,20 @@ siac_opra_input_obi_v5_0_i.scaled_bid_index_value.dissect = function(buffer, off
     display = siac_opra_input_obi_v5_0_i.scaled_bid_index_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_bid_index_value, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_bid_index_value, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.bid_index_value.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_index_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.bid_index_value, range, mantissa, mantissa_display)
 
-  local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
-  index_value_denominator_code_entry:set_generated()
+  local index_value_denominator_code_entry = tree.add(field_tree, "Index Value Denominator Code: " .. tostring(index_value_denominator_code))
+  tree.set_generated(index_value_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Bid Price
+
 siac_opra_input_obi_v5_0_i.scaled_bid_price = {}
 
 -- Display: Scaled Bid Price
@@ -2252,18 +2406,20 @@ siac_opra_input_obi_v5_0_i.scaled_bid_price.dissect = function(buffer, offset, p
     display = siac_opra_input_obi_v5_0_i.scaled_bid_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_bid_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_bid_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.bid_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.bid_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled High Price
+
 siac_opra_input_obi_v5_0_i.scaled_high_price = {}
 
 -- Display: Scaled High Price
@@ -2313,18 +2469,20 @@ siac_opra_input_obi_v5_0_i.scaled_high_price.dissect = function(buffer, offset, 
     display = siac_opra_input_obi_v5_0_i.scaled_high_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_high_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_high_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.high_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.high_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.high_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Index Value
+
 siac_opra_input_obi_v5_0_i.scaled_index_value = {}
 
 -- Display: Scaled Index Value
@@ -2374,18 +2532,20 @@ siac_opra_input_obi_v5_0_i.scaled_index_value.dissect = function(buffer, offset,
     display = siac_opra_input_obi_v5_0_i.scaled_index_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_index_value, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_index_value, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.index_value.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.index_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.index_value, range, mantissa, mantissa_display)
 
-  local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
-  index_value_denominator_code_entry:set_generated()
+  local index_value_denominator_code_entry = tree.add(field_tree, "Index Value Denominator Code: " .. tostring(index_value_denominator_code))
+  tree.set_generated(index_value_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Last Price
+
 siac_opra_input_obi_v5_0_i.scaled_last_price = {}
 
 -- Display: Scaled Last Price
@@ -2435,18 +2595,20 @@ siac_opra_input_obi_v5_0_i.scaled_last_price.dissect = function(buffer, offset, 
     display = siac_opra_input_obi_v5_0_i.scaled_last_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_last_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_last_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.last_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.last_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.last_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Low Price
+
 siac_opra_input_obi_v5_0_i.scaled_low_price = {}
 
 -- Display: Scaled Low Price
@@ -2496,18 +2658,20 @@ siac_opra_input_obi_v5_0_i.scaled_low_price.dissect = function(buffer, offset, p
     display = siac_opra_input_obi_v5_0_i.scaled_low_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_low_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_low_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.low_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.low_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.low_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Net Change
+
 siac_opra_input_obi_v5_0_i.scaled_net_change = {}
 
 -- Display: Scaled Net Change
@@ -2557,18 +2721,20 @@ siac_opra_input_obi_v5_0_i.scaled_net_change.dissect = function(buffer, offset, 
     display = siac_opra_input_obi_v5_0_i.scaled_net_change.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_net_change, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_net_change, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.net_change.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.net_change, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.net_change, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Offer Index Value
+
 siac_opra_input_obi_v5_0_i.scaled_offer_index_value = {}
 
 -- Display: Scaled Offer Index Value
@@ -2618,18 +2784,20 @@ siac_opra_input_obi_v5_0_i.scaled_offer_index_value.dissect = function(buffer, o
     display = siac_opra_input_obi_v5_0_i.scaled_offer_index_value.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_offer_index_value, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_offer_index_value, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.offer_index_value.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_index_value, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.offer_index_value, range, mantissa, mantissa_display)
 
-  local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
-  index_value_denominator_code_entry:set_generated()
+  local index_value_denominator_code_entry = tree.add(field_tree, "Index Value Denominator Code: " .. tostring(index_value_denominator_code))
+  tree.set_generated(index_value_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Offer Price
+
 siac_opra_input_obi_v5_0_i.scaled_offer_price = {}
 
 -- Display: Scaled Offer Price
@@ -2679,18 +2847,20 @@ siac_opra_input_obi_v5_0_i.scaled_offer_price.dissect = function(buffer, offset,
     display = siac_opra_input_obi_v5_0_i.scaled_offer_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_offer_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_offer_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.offer_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.offer_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Open Price
+
 siac_opra_input_obi_v5_0_i.scaled_open_price = {}
 
 -- Display: Scaled Open Price
@@ -2740,18 +2910,20 @@ siac_opra_input_obi_v5_0_i.scaled_open_price.dissect = function(buffer, offset, 
     display = siac_opra_input_obi_v5_0_i.scaled_open_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_open_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_open_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.open_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.open_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.open_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Premium Price
+
 siac_opra_input_obi_v5_0_i.scaled_premium_price = {}
 
 -- Display: Scaled Premium Price
@@ -2801,18 +2973,20 @@ siac_opra_input_obi_v5_0_i.scaled_premium_price.dissect = function(buffer, offse
     display = siac_opra_input_obi_v5_0_i.scaled_premium_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_premium_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_premium_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.premium_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.premium_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.premium_price, range, mantissa, mantissa_display)
 
-  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
-  premium_price_denominator_code_entry:set_generated()
+  local premium_price_denominator_code_entry = tree.add(field_tree, "Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  tree.set_generated(premium_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Strike Price
+
 siac_opra_input_obi_v5_0_i.scaled_strike_price = {}
 
 -- Display: Scaled Strike Price
@@ -2856,18 +3030,20 @@ siac_opra_input_obi_v5_0_i.scaled_strike_price.dissect = function(buffer, offset
     display = siac_opra_input_obi_v5_0_i.scaled_strike_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_strike_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_strike_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.strike_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.strike_price, range, mantissa, mantissa_display)
 
-  local strike_price_denominator_code_entry = field_tree:add("Strike Price Denominator Code: " .. tostring(strike_price_denominator_code))
-  strike_price_denominator_code_entry:set_generated()
+  local strike_price_denominator_code_entry = tree.add(field_tree, "Strike Price Denominator Code: " .. tostring(strike_price_denominator_code))
+  tree.set_generated(strike_price_denominator_code_entry)
 
   return offset + length, value
 end
 
+-- ***********************************************************************
 -- Scaled Underlying Price
+
 siac_opra_input_obi_v5_0_i.scaled_underlying_price = {}
 
 -- Display: Scaled Underlying Price
@@ -2920,13 +3096,13 @@ siac_opra_input_obi_v5_0_i.scaled_underlying_price.dissect = function(buffer, of
     display = siac_opra_input_obi_v5_0_i.scaled_underlying_price.display_uncoded(value)
   end
 
-  local field_tree = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.scaled_underlying_price, range, value, display)
+  local field_tree = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.scaled_underlying_price, range, value, display)
   local mantissa_display = siac_opra_input_obi_v5_0_i.underlying_price.display(mantissa)
 
-  field_tree:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_siac_opra_input_obi_v5_0_i.fields.underlying_price, range, mantissa, mantissa_display)
 
-  local underlying_price_denominator_code_entry = field_tree:add("Underlying Price Denominator Code: " .. tostring(underlying_price_denominator_code))
-  underlying_price_denominator_code_entry:set_generated()
+  local underlying_price_denominator_code_entry = tree.add(field_tree, "Underlying Price Denominator Code: " .. tostring(underlying_price_denominator_code))
+  tree.set_generated(underlying_price_denominator_code_entry)
 
   return offset + length, value
 end
@@ -2936,7 +3112,10 @@ end
 -- Dissect Siac Opra Input Obi 5.0.i
 -----------------------------------------------------------------------
 
--- Underlying Value Bid And Offer Message
+-- ***********************************************************************
+-- Underlying Value Bid And Offer Message: Underlying Value Bid and Offer message containing the
+-- Last Sale Bid Offer Index Value
+
 siac_opra_input_obi_v5_0_i.underlying_value_bid_and_offer_message = {}
 
 -- Size: Underlying Value Bid And Offer Message
@@ -2990,12 +3169,12 @@ end
 siac_opra_input_obi_v5_0_i.underlying_value_bid_and_offer_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_bid_and_offer_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_bid_and_offer_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.underlying_value_bid_and_offer_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.underlying_value_bid_and_offer_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3004,7 +3183,10 @@ siac_opra_input_obi_v5_0_i.underlying_value_bid_and_offer_message.dissect = func
   end
 end
 
--- Underlying Value Last Sale Message
+-- ***********************************************************************
+-- Underlying Value Last Sale Message: Underlying Value Last Sale message containing the Last Sale
+-- Index Value
+
 siac_opra_input_obi_v5_0_i.underlying_value_last_sale_message = {}
 
 -- Size: Underlying Value Last Sale Message
@@ -3062,12 +3244,12 @@ end
 siac_opra_input_obi_v5_0_i.underlying_value_last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_last_sale_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.underlying_value_last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.underlying_value_last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3076,7 +3258,9 @@ siac_opra_input_obi_v5_0_i.underlying_value_last_sale_message.dissect = function
   end
 end
 
--- Underlying Value Message Message Payload
+-- ***********************************************************************
+-- Underlying Value Message Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.underlying_value_message_message_payload = {}
 
 -- Dispatch: Underlying Value Message Message Payload
@@ -3095,7 +3279,10 @@ siac_opra_input_obi_v5_0_i.underlying_value_message_message_payload.dissect = fu
   return offset
 end
 
--- Underlying Value Message Category
+-- ***********************************************************************
+-- Underlying Value Message Category: Underlying Value Message Containing Index Values For The
+-- Underlying Security
+
 siac_opra_input_obi_v5_0_i.underlying_value_message_category = {}
 
 -- Calculate size of: Underlying Value Message Category
@@ -3134,12 +3321,12 @@ end
 siac_opra_input_obi_v5_0_i.underlying_value_message_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_message_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_message_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.underlying_value_message_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.underlying_value_message_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3148,7 +3335,10 @@ siac_opra_input_obi_v5_0_i.underlying_value_message_category.dissect = function(
   end
 end
 
--- Message Count Status Response Message
+-- ***********************************************************************
+-- Message Count Status Response Message: Message Count Status Response sent from Opra to the
+-- Participant containing the count of messages received on an individual line since startup
+
 siac_opra_input_obi_v5_0_i.message_count_status_response_message = {}
 
 -- Size: Message Count Status Response Message
@@ -3182,12 +3372,12 @@ end
 siac_opra_input_obi_v5_0_i.message_count_status_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_count_status_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_count_status_response_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.message_count_status_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.message_count_status_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3196,7 +3386,10 @@ siac_opra_input_obi_v5_0_i.message_count_status_response_message.dissect = funct
   end
 end
 
--- Message Count Status Inquiry Request Message
+-- ***********************************************************************
+-- Message Count Status Inquiry Request Message: Message Count Status Inquiry Request sent by the
+-- Participant to request the message count on that line
+
 siac_opra_input_obi_v5_0_i.message_count_status_inquiry_request_message = {}
 
 -- Size: Message Count Status Inquiry Request Message
@@ -3234,12 +3427,12 @@ end
 siac_opra_input_obi_v5_0_i.message_count_status_inquiry_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_count_status_inquiry_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_count_status_inquiry_request_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.message_count_status_inquiry_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.message_count_status_inquiry_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3248,7 +3441,11 @@ siac_opra_input_obi_v5_0_i.message_count_status_inquiry_request_message.dissect 
   end
 end
 
--- Block Sequence Number Status Response Message
+-- ***********************************************************************
+-- Block Sequence Number Status Response Message: Block Sequence Number Status Response sent to the
+-- Participant by Opra in response to a Type L message contains the last Block Sequence Number
+-- received on that input line
+
 siac_opra_input_obi_v5_0_i.block_sequence_number_status_response_message = {}
 
 -- Size: Block Sequence Number Status Response Message
@@ -3290,12 +3487,12 @@ end
 siac_opra_input_obi_v5_0_i.block_sequence_number_status_response_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number_status_response_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number_status_response_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.block_sequence_number_status_response_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.block_sequence_number_status_response_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3304,7 +3501,10 @@ siac_opra_input_obi_v5_0_i.block_sequence_number_status_response_message.dissect
   end
 end
 
--- Block Sequence Number Status Inquiry Request Message
+-- ***********************************************************************
+-- Block Sequence Number Status Inquiry Request Message: Block Sequence Number Status Inquiry
+-- Request sent by the Participant to request the last Block Sequence Number received on that line
+
 siac_opra_input_obi_v5_0_i.block_sequence_number_status_inquiry_request_message = {}
 
 -- Size: Block Sequence Number Status Inquiry Request Message
@@ -3350,12 +3550,12 @@ end
 siac_opra_input_obi_v5_0_i.block_sequence_number_status_inquiry_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number_status_inquiry_request_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number_status_inquiry_request_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.block_sequence_number_status_inquiry_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.block_sequence_number_status_inquiry_request_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3364,7 +3564,9 @@ siac_opra_input_obi_v5_0_i.block_sequence_number_status_inquiry_request_message.
   end
 end
 
--- Sequence Number Status Message Payload
+-- ***********************************************************************
+-- Sequence Number Status Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.sequence_number_status_message_payload = {}
 
 -- Dispatch: Sequence Number Status Message Payload
@@ -3385,7 +3587,10 @@ siac_opra_input_obi_v5_0_i.sequence_number_status_message_payload.dissect = func
   return offset
 end
 
--- Sequence Number Status Category
+-- ***********************************************************************
+-- Sequence Number Status Category: Sequence Number Status Messages Synchronize Block Sequence
+-- Numbers And Retrieve Message Counts
+
 siac_opra_input_obi_v5_0_i.sequence_number_status_category = {}
 
 -- Calculate size of: Sequence Number Status Category
@@ -3424,12 +3629,12 @@ end
 siac_opra_input_obi_v5_0_i.sequence_number_status_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.sequence_number_status_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.sequence_number_status_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.sequence_number_status_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.sequence_number_status_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3438,7 +3643,10 @@ siac_opra_input_obi_v5_0_i.sequence_number_status_category.dissect = function(bu
   end
 end
 
--- Control Message
+-- ***********************************************************************
+-- Control Message: Control message performs specified control functions consists of standard
+-- Message Header only
+
 siac_opra_input_obi_v5_0_i.control_message = {}
 
 -- Size: Control Message
@@ -3468,12 +3676,12 @@ end
 siac_opra_input_obi_v5_0_i.control_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.control_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.control_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.control_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.control_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3482,7 +3690,9 @@ siac_opra_input_obi_v5_0_i.control_message.dissect = function(buffer, offset, pa
   end
 end
 
--- Control Message Payload
+-- ***********************************************************************
+-- Control Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.control_message_payload = {}
 
 -- Dissect: Control Message Payload
@@ -3495,7 +3705,10 @@ siac_opra_input_obi_v5_0_i.control_message_payload.dissect = function(buffer, of
   return offset
 end
 
--- Control Category
+-- ***********************************************************************
+-- Control Category: Control Message Performs Specified Control Functions Consists Of Standard
+-- Message Header Only
+
 siac_opra_input_obi_v5_0_i.control_category = {}
 
 -- Calculate size of: Control Category
@@ -3534,12 +3747,12 @@ end
 siac_opra_input_obi_v5_0_i.control_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.control_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.control_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.control_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.control_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3548,7 +3761,10 @@ siac_opra_input_obi_v5_0_i.control_category.dissect = function(buffer, offset, p
   end
 end
 
--- Administrative Message
+-- ***********************************************************************
+-- Administrative Message: Administrative unformatted message carrying free form printable Ascii
+-- text up to 200 characters
+
 siac_opra_input_obi_v5_0_i.administrative_message = {}
 
 -- Read runtime size of: Administrative Message
@@ -3600,11 +3816,11 @@ siac_opra_input_obi_v5_0_i.administrative_message.dissect = function(buffer, off
 
   -- Optionally add group/struct element to protocol tree
   if show.application_messages then
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.administrative_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.administrative_message, buffer(offset, 0))
     local current = siac_opra_input_obi_v5_0_i.administrative_message.fields(buffer, offset, packet, parent, size_of_administrative_message)
-    parent:set_len(size_of_administrative_message)
+    tree.set_len(parent, size_of_administrative_message)
     local display = siac_opra_input_obi_v5_0_i.administrative_message.display(buffer, packet, parent)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3615,7 +3831,9 @@ siac_opra_input_obi_v5_0_i.administrative_message.dissect = function(buffer, off
   end
 end
 
--- Administrative Message Payload
+-- ***********************************************************************
+-- Administrative Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.administrative_message_payload = {}
 
 -- Dispatch: Administrative Message Payload
@@ -3633,7 +3851,10 @@ siac_opra_input_obi_v5_0_i.administrative_message_payload.dissect = function(buf
   return offset
 end
 
--- Administrative Category
+-- ***********************************************************************
+-- Administrative Category: Administrative Unformatted Message Carrying Free Form Printable Ascii
+-- Text Up To 200 Characters
+
 siac_opra_input_obi_v5_0_i.administrative_category = {}
 
 -- Calculate size of: Administrative Category
@@ -3672,12 +3893,12 @@ end
 siac_opra_input_obi_v5_0_i.administrative_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.administrative_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.administrative_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.administrative_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.administrative_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3686,7 +3907,9 @@ siac_opra_input_obi_v5_0_i.administrative_category.dissect = function(buffer, of
   end
 end
 
+-- ***********************************************************************
 -- Expiration Block
+
 siac_opra_input_obi_v5_0_i.expiration_block = {}
 
 -- Size: Expiration Block
@@ -3720,12 +3943,12 @@ end
 siac_opra_input_obi_v5_0_i.expiration_block.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_block, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.expiration_block, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.expiration_block.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.expiration_block.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3734,7 +3957,10 @@ siac_opra_input_obi_v5_0_i.expiration_block.dissect = function(buffer, offset, p
   end
 end
 
--- Short Equity And Index Quote Message
+-- ***********************************************************************
+-- Short Equity And Index Quote Message: Short Equity and Index Quote message containing a short
+-- quote using two byte unsigned integers for prices and sizes
+
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message = {}
 
 -- Size: Short Equity And Index Quote Message
@@ -3792,12 +4018,12 @@ end
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3806,7 +4032,9 @@ siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message.dissect = functi
   end
 end
 
--- Short Equity And Index Quote Message Payload
+-- ***********************************************************************
+-- Short Equity And Index Quote Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_payload = {}
 
 -- Dissect: Short Equity And Index Quote Message Payload
@@ -3819,7 +4047,10 @@ siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_payload.dissect 
   return offset
 end
 
--- Short Equity And Index Quote Category
+-- ***********************************************************************
+-- Short Equity And Index Quote Category: Short Equity And Index Quote Message Containing A Short
+-- Quote Using Two Byte Unsigned Integers For Prices And Sizes
+
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_category = {}
 
 -- Calculate size of: Short Equity And Index Quote Category
@@ -3858,12 +4089,12 @@ end
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3872,7 +4103,10 @@ siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_category.dissect = funct
   end
 end
 
--- Long Equity And Index Quote Message
+-- ***********************************************************************
+-- Long Equity And Index Quote Message: Long Equity and Index Quote message containing a full quote
+-- using four byte integers for prices and sizes
+
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message = {}
 
 -- Size: Long Equity And Index Quote Message
@@ -3946,12 +4180,12 @@ end
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -3960,7 +4194,9 @@ siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message.dissect = functio
   end
 end
 
--- Long Equity And Index Quote Message Payload
+-- ***********************************************************************
+-- Long Equity And Index Quote Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_payload = {}
 
 -- Dissect: Long Equity And Index Quote Message Payload
@@ -3973,7 +4209,10 @@ siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_payload.dissect =
   return offset
 end
 
--- Long Equity And Index Quote Category
+-- ***********************************************************************
+-- Long Equity And Index Quote Category: Long Equity And Index Quote Message Containing A Full Quote
+-- Using Four Byte Integers For Prices And Sizes
+
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_category = {}
 
 -- Calculate size of: Long Equity And Index Quote Category
@@ -4012,12 +4251,12 @@ end
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4026,7 +4265,10 @@ siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_category.dissect = functi
   end
 end
 
--- Equity And Index End Of Day Summary Message
+-- ***********************************************************************
+-- Equity And Index End Of Day Summary Message: Equity and Index End of Day Summary message
+-- providing per symbol open high low last net change and underlying information
+
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message = {}
 
 -- Size: Equity And Index End Of Day Summary Message
@@ -4128,12 +4370,12 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4142,7 +4384,9 @@ siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message.dissect =
   end
 end
 
--- Equity And Index End Of Day Summary Message Payload
+-- ***********************************************************************
+-- Equity And Index End Of Day Summary Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_payload = {}
 
 -- Dispatch: Equity And Index End Of Day Summary Message Payload
@@ -4160,7 +4404,10 @@ siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_payload.d
   return offset
 end
 
--- Equity And Index End Of Day Summary Category
+-- ***********************************************************************
+-- Equity And Index End Of Day Summary Category: Equity And Index End Of Day Summary Message
+-- Providing Per Symbol Open High Low Last Net Change And Underlying Information
+
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_category = {}
 
 -- Calculate size of: Equity And Index End Of Day Summary Category
@@ -4199,12 +4446,12 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4213,7 +4460,10 @@ siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_category.dissect 
   end
 end
 
--- Equity And Index Last Sale Message
+-- ***********************************************************************
+-- Equity And Index Last Sale Message: Equity and Index Last Sale message used to report equity and
+-- index options last sale information
+
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message = {}
 
 -- Size: Equity And Index Last Sale Message
@@ -4291,12 +4541,12 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4305,7 +4555,9 @@ siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message.dissect = function
   end
 end
 
--- Equity And Index Last Sale Message Payload
+-- ***********************************************************************
+-- Equity And Index Last Sale Message Payload: Branch
+
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_payload = {}
 
 -- Dissect: Equity And Index Last Sale Message Payload
@@ -4318,7 +4570,10 @@ siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_payload.dissect = 
   return offset
 end
 
--- Equity And Index Last Sale Category
+-- ***********************************************************************
+-- Equity And Index Last Sale Category: Equity And Index Last Sale Message Used To Report Equity And
+-- Index Options Last Sale Information
+
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_category = {}
 
 -- Calculate size of: Equity And Index Last Sale Category
@@ -4357,12 +4612,12 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_category.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_category, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_category, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_category.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_category.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4371,7 +4626,9 @@ siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_category.dissect = functio
   end
 end
 
--- Payload
+-- ***********************************************************************
+-- Payload: Branch
+
 siac_opra_input_obi_v5_0_i.payload = {}
 
 -- Dispatch: Payload
@@ -4396,7 +4653,9 @@ siac_opra_input_obi_v5_0_i.payload.dissect = function(buffer, offset, packet, pa
   return offset
 end
 
--- Message Header
+-- ***********************************************************************
+-- Message Header: Opra Message Header first level dispatch
+
 siac_opra_input_obi_v5_0_i.message_header = {}
 
 -- Size: Message Header
@@ -4426,12 +4685,12 @@ end
 siac_opra_input_obi_v5_0_i.message_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_header, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.message_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.message_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4440,7 +4699,9 @@ siac_opra_input_obi_v5_0_i.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- Message
+-- ***********************************************************************
+-- Message: Opra Obi Block Data containing messages
+
 siac_opra_input_obi_v5_0_i.message = {}
 
 -- Calculate size of: Message
@@ -4468,8 +4729,8 @@ siac_opra_input_obi_v5_0_i.message.fields = function(buffer, offset, packet, par
 
   -- Implicit Message Index
   if message_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_index, message_index)
-    iteration:set_generated()
+    local iteration = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message_index, message_index)
+    tree.set_generated(iteration)
   end
 
   -- Message Header: Struct of 2 fields
@@ -4488,12 +4749,12 @@ end
 siac_opra_input_obi_v5_0_i.message.dissect = function(buffer, offset, packet, parent, message_index)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.message, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.message.fields(buffer, offset, packet, parent, message_index)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.message.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4502,7 +4763,9 @@ siac_opra_input_obi_v5_0_i.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- Block Timestamp
+-- ***********************************************************************
+-- Block Timestamp: Opra block timestamp
+
 siac_opra_input_obi_v5_0_i.block_timestamp = {}
 
 -- Size: Block Timestamp
@@ -4553,7 +4816,7 @@ siac_opra_input_obi_v5_0_i.block_timestamp.dissect = function(buffer, offset, pa
     -- The preference picks the field declared in its time base
     local field = omi_siac_opra_input_obi_v5_0_i.fields.block_timestamp_utc
     if siac_opra_input_obi_v5_0_i.timestamp_format == 2 then field = omi_siac_opra_input_obi_v5_0_i.fields.block_timestamp end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    parent = tree.add(parent, field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
     local index = siac_opra_input_obi_v5_0_i.block_timestamp.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -4563,7 +4826,9 @@ siac_opra_input_obi_v5_0_i.block_timestamp.dissect = function(buffer, offset, pa
   end
 end
 
--- Block Header
+-- ***********************************************************************
+-- Block Header: Opra Tcp block header
+
 siac_opra_input_obi_v5_0_i.block_header = {}
 
 -- Size: Block Header
@@ -4621,12 +4886,12 @@ end
 siac_opra_input_obi_v5_0_i.block_header.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_header, buffer(offset, 0))
+    parent = tree.add(parent, omi_siac_opra_input_obi_v5_0_i.fields.block_header, buffer(offset, 0))
     local index = siac_opra_input_obi_v5_0_i.block_header.fields(buffer, offset, packet, parent)
     local length = index - offset
-    parent:set_len(length)
+    tree.set_len(parent, length)
     local display = siac_opra_input_obi_v5_0_i.block_header.display(packet, parent, length)
-    parent:append_text(display)
+    tree.append_text(parent, display)
 
     return index, parent
   else
@@ -4635,7 +4900,9 @@ siac_opra_input_obi_v5_0_i.block_header.dissect = function(buffer, offset, packe
   end
 end
 
--- Packet
+-- ***********************************************************************
+-- Packet: Opra Tcp Block
+
 siac_opra_input_obi_v5_0_i.packet = {}
 
 -- Verify required size of Tcp packet
@@ -4717,9 +4984,9 @@ function omi_siac_opra_input_obi_v5_0_i.dissector(buffer, packet, parent)
       return length
     end
 
-    local protocol = parent:add(omi_siac_opra_input_obi_v5_0_i, buffer(index, size), omi_siac_opra_input_obi_v5_0_i.description, "("..size.." Bytes)")
+    local protocol = tree.add(parent, omi_siac_opra_input_obi_v5_0_i, buffer(index, size), omi_siac_opra_input_obi_v5_0_i.description, "("..size.." Bytes)")
     siac_opra_input_obi_v5_0_i.packet.dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
+    tree.set_len(protocol, size)
     index = index + size
   end
 
